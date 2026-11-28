@@ -247,7 +247,7 @@ Flags: `pick`, `adaptive`, `settle`. Legacy saved picking IDs (`travis`, `pick-f
 ## 8. Persistence, Sheet Overrides & Verification
 
 - **Per-Hymn Storage:** Style choices are stored per hymn in `localStorage` (`handsByHymn` for piano sheet, `strumByHymn` for guitar sheet). Legacy device-wide/Advanced keys are cleared on load (`forgetOldChoices()`).
-- **Sheet Default Override:** A sheet MEI may declare its own default accompaniment via `<identifier type="hands">family/kind/rhythm [rh=add:on]</identifier>` (surfaced under the **Hymn's own** tab). Sheets without one default to **Flowing** on piano and **Folk strum · Warm** on guitar.
+- **Sheet Default Override:** A sheet MEI may declare its own default accompaniment via `<identifier type="hands">family/kind/rhythm [rh=add:on]</identifier>` (surfaced under the **Hymn's own** tab). Sheets without one default to **Flowing** on piano and **Folk strum · Warm** on guitar. Every English (`E`), Chinese (`C`) and Simplified Chinese (`CS`) sheet names `dynamic/chorale/half rh=1:beat` (Piano · Chorale), so these hymns open and play in Chorale by default (the dock and the hymn page's Play button); a new `E`, `C` or `CS` sheet gets the same identifier (`finish_mei.py` with `dynamic/chorale/half rh=1:beat`).
 - **Verification:**
   - `node tools/lead-sheet-editor/test_music.js` — unit tests covering chord parsing, guitar capo/slash voicings, every time signature, all dynamic moods, deterministic shuffling, fast-tempo relaxation, dynamics, and Verovio MEI output.
   - `python3 tools/web/build.py` — bundles `music.js` and `tools/web/src` into `tools/web/dist/`.
