@@ -3,7 +3,7 @@ BEGIN TRANSACTION;
 CREATE TABLE SEQUENCE (SEQ_NAME VARCHAR(50) NOT NULL, SEQ_COUNT NUMBER(19), PRIMARY KEY (SEQ_NAME));
 INSERT INTO SEQUENCE VALUES('SEQ_GEN',X'3530');
 INSERT INTO SEQUENCE VALUES('stanza',420838);
-INSERT INTO SEQUENCE VALUES('link',180112);
+INSERT INTO SEQUENCE VALUES('link',180113);
 INSERT INTO SEQUENCE VALUES('related',X'36323439');
 CREATE TABLE IF NOT EXISTS "hymns" (
 	 "_id" VARCHAR NOT NULL,
@@ -119161,6 +119161,7 @@ INSERT INTO link VALUES(180109,'E1238','youtube','','https://www.youtube.com/wat
 INSERT INTO link VALUES(180110,'E309','youtube','','https://www.youtube.com/watch?v=n8dkbAvMnPA',3,'God''s Hidden Secret',NULL);
 INSERT INTO link VALUES(180111,'BF542','youtube','','https://www.youtube.com/watch?v=a0JoRkYZl9Y',1,'God''s Hidden Secret',NULL);
 INSERT INTO link VALUES(180112,'BF329','youtube',NULL,'https://www.youtube.com/watch?v=79suuYW7WRE',1,NULL,NULL);
+INSERT INTO link VALUES(180113,'NS321','youtube',NULL,'https://www.youtube.com/watch?v=ykyi0VhCQJA',1,NULL,NULL);
 CREATE VIEW "hymns_stanza" AS select * from hymns inner join stanza on hymns._id=stanza.parent_hymn;
 CREATE INDEX stanza_parent_hymn on stanza (parent_hymn,n_order);
 CREATE INDEX hymns_first_lines on hymns (first_stanza_line,first_chorus_line);
