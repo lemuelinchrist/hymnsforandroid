@@ -3,7 +3,7 @@ BEGIN TRANSACTION;
 CREATE TABLE SEQUENCE (SEQ_NAME VARCHAR(50) NOT NULL, SEQ_COUNT NUMBER(19), PRIMARY KEY (SEQ_NAME));
 INSERT INTO SEQUENCE VALUES('SEQ_GEN',X'3530');
 INSERT INTO SEQUENCE VALUES('stanza',420838);
-INSERT INTO SEQUENCE VALUES('link',180111);
+INSERT INTO SEQUENCE VALUES('link',180112);
 INSERT INTO SEQUENCE VALUES('related',X'36323439');
 CREATE TABLE IF NOT EXISTS "hymns" (
 	 "_id" VARCHAR NOT NULL,
@@ -2819,7 +2819,7 @@ INSERT INTO hymns VALUES('BF325','','','OH, MAY THY LIVING LIGHT, LORD,','Remove
 INSERT INTO hymns VALUES('BF326','','',NULL,'Lord, I open to Your light','BF',NULL,NULL,NULL,'326',NULL,NULL,NULL,'NS716',NULL,'',NULL,NULL);
 INSERT INTO hymns VALUES('BF327','','',NULL,'On the cross You gave Your life for me,','BF',NULL,NULL,NULL,'327',NULL,NULL,NULL,'NS521',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF328','','',NULL,'Good morning Lord Jesus','BF',NULL,NULL,NULL,'328',NULL,NULL,NULL,'NS115',NULL,'SY277,',NULL,NULL);
-INSERT INTO hymns VALUES('BF329','','',NULL,'Good morning to You, Lord Jesus.','BF',NULL,'Consecration',NULL,'329',NULL,NULL,NULL,NULL,NULL,'',NULL,NULL);
+INSERT INTO hymns VALUES('BF329','','',NULL,'Good morning to You, Lord Jesus.','BF','E Major','Consecration',NULL,'329',NULL,'4/4','1511613211551166',NULL,NULL,'',NULL,NULL);
 INSERT INTO hymns VALUES('BF330','','',NULL,'New day, new start — Oh, I love the Lord.','BF',NULL,NULL,NULL,'330',NULL,NULL,NULL,'NS649',NULL,'',NULL,NULL);
 INSERT INTO hymns VALUES('BF331','','','HE IS DWELLING IN OUR SPIRIT;','Everybody ought to know,','BF',NULL,NULL,NULL,'331',NULL,NULL,NULL,'NS170',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF332','','',NULL,'Behold, the New Jerusalem descends from God —','BF',NULL,NULL,NULL,'332',NULL,NULL,NULL,'E1348',NULL,NULL,NULL,NULL);
@@ -119160,6 +119160,7 @@ INSERT INTO link VALUES(180108,'BF99','youtube','','https://www.youtube.com/watc
 INSERT INTO link VALUES(180109,'E1238','youtube','','https://www.youtube.com/watch?v=GxkpC4OkKzU',1,'God''s Hidden Secret',NULL);
 INSERT INTO link VALUES(180110,'E309','youtube','','https://www.youtube.com/watch?v=n8dkbAvMnPA',3,'God''s Hidden Secret',NULL);
 INSERT INTO link VALUES(180111,'BF542','youtube','','https://www.youtube.com/watch?v=a0JoRkYZl9Y',1,'God''s Hidden Secret',NULL);
+INSERT INTO link VALUES(180112,'BF329','youtube',NULL,'https://www.youtube.com/watch?v=79suuYW7WRE',1,NULL,NULL);
 CREATE VIEW "hymns_stanza" AS select * from hymns inner join stanza on hymns._id=stanza.parent_hymn;
 CREATE INDEX stanza_parent_hymn on stanza (parent_hymn,n_order);
 CREATE INDEX hymns_first_lines on hymns (first_stanza_line,first_chorus_line);
