@@ -2826,7 +2826,7 @@ INSERT INTO hymns VALUES('BF332','','',NULL,'Behold, the New Jerusalem descends 
 INSERT INTO hymns VALUES('BF333','','','THE CHURCH LIFE IS NOT PERFECT','Sometimes there are situations','BF','C Major','Encouragement',NULL,'333',NULL,'4/4','3232356133323212',NULL,NULL,'',NULL,'The Genuine Church Life');
 INSERT INTO hymns VALUES('BF334','','','THOUGH YOU MAY HAVE THOSE BUTTERFLIES,','Do you know that you','BF',NULL,NULL,NULL,'334',NULL,NULL,NULL,'NS687',NULL,'',NULL,NULL);
 INSERT INTO hymns VALUES('BF335','','','I AM CRUCIFIED WITH CHRIST:','And now I''m walking by the Spirit.','BF',NULL,NULL,NULL,'335',NULL,NULL,NULL,'NS283',NULL,NULL,NULL,NULL);
-INSERT INTO hymns VALUES('BF336','','','LOVE UNRIVALED','Your face melts me','BF',NULL,'Experience of Christ',NULL,'336','Loving Him',NULL,NULL,NULL,NULL,'',NULL,NULL);
+INSERT INTO hymns VALUES('BF336','','','LOVE UNRIVALED','Your face melts me','BF','G Major','Experience of Christ',NULL,'336','Loving Him','4/4','3141315421713141',NULL,NULL,'',NULL,NULL);
 INSERT INTO hymns VALUES('BF337','','',NULL,'Lord, You are more precious than silver;','BF',NULL,NULL,NULL,'337',NULL,NULL,NULL,'NS24',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF338','','','GODLINESS IS A LIVING THAT EXPRESSES','The faith is the economy,','BF',NULL,NULL,NULL,'338',NULL,NULL,NULL,'NS173',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF339','','','EVERYTHING UNDER THE SUN IS VANITY','Jesus Lord, I just love You','BF',NULL,NULL,NULL,'339',NULL,NULL,NULL,'NS232',NULL,NULL,NULL,NULL);

@@ -488,10 +488,15 @@ const verovio = require(vfile);
     assert.strictEqual(M.splitNote(s, s.notes, 5, 'n'), true);
     assert.deepStrictEqual(s.notes[5], {p: 74, d: 2, w: ['Thee']});
     assert.deepStrictEqual(s.notes[6], {p: 74, d: 12, w: [''], tie: true});
-    // in-bar note splits in two halves without a tie
+    // in-bar single notehead splits in two halves without a tie
     assert.strictEqual(M.splitNote(s, s.notes, 3, 'n'), true);
     assert.strictEqual(s.notes[3].d, 4);
     assert.deepStrictEqual(s.notes[4], {p: 74, d: 4, w: ['']});
+    // in-bar note already rendered as multiple tied pieces (e.g. 6 at beat 2.5 -> 2 + 4 across beat 3) splits on that boundary
+    const sc = {title: 'C', key: 'G', mode: 'major', time: [4, 4], pickup: 0, notes: [{p: 72, d: 6, w: ['ri-']}, {p: 69, d: 6, w: ['valed']}]};
+    assert.strictEqual(M.splitNote(sc, sc.notes, 1, 'n'), true);
+    assert.deepStrictEqual(sc.notes[1], {p: 69, d: 2, w: ['valed']});
+    assert.deepStrictEqual(sc.notes[2], {p: 69, d: 4, w: ['']});
     // rest crossing a barline splits at the barline without tie or words
     const sr = {title: 'R', key: 'C', mode: 'major', time: [4, 4], pickup: 0, notes: [{p: 60, d: 12, w: ['a']}, {p: null, d: 8, hide: true}]};
     assert.strictEqual(M.splitNote(sr, sr.notes, 1, 'n'), true);

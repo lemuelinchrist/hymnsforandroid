@@ -162,14 +162,16 @@
   function tied(events, i) { var n = events[i], b = events[i - 1]; return !!(n && b && n.tie && samePitches(n, b)); }
 
   // Split event `idx` in `list`: at the next barline when it crosses one (tying non-rests across it),
+  // otherwise at the first piece boundary if layout already splits it in-bar (e.g. 2+4 across beat 3),
   // otherwise into two halves.
   function splitNote(sheet, list, idx, hand) {
     var n = list && list[idx];
     if (!n || !(n.d > 1)) return false;
     var bar = barLen(sheet), off = gridOff(sheet), t = 0;
     for (var i = 0; i < idx; i++) t += len(list[i]);
-    var rem = bar - ((t + off) % bar), cross = n.d > rem;
-    var leftD = cross ? rem : Math.floor(n.d / 2), rightD = n.d - leftD;
+    var barPos = (t + off) % bar, rem = bar - barPos, cross = n.d > rem;
+    var ps = !cross ? pieces(bar, barPos, n.d) : null;
+    var leftD = cross ? rem : (ps.length > 1 ? ps[0] : Math.floor(n.d / 2)), rightD = n.d - leftD;
     var m;
     if (hand === 'l') {
       m = {p: isRest(n) ? null : pitchesOf(n), d: rightD};

@@ -28,7 +28,8 @@ for i, ln in enumerate(lines):
     written = text.split()                 # the words as written here (case from the line or the fix)
     shown = [w.lower() for w in written]   # what the aligner gets
     # from just before the line, but not back into the line before (its last word would take this line's first)
-    t0 = max(0, ln['start'] - 0.6, out[-1]['end'] if out else 0); t1 = lines[i + 1]['start'] if i + 1 < len(lines) else ln['end'] + 1.0
+    t0 = max(0, ln['start'] - 0.6, out[-1]['end'] if out else 0)
+    t1 = ln['end'] if cfg.get('lines') and 'end' in cfg['lines'][i] else (lines[i + 1]['start'] if i + 1 < len(lines) else ln['end'] + 1.0)
     t1 = max(t1, ln['end'] + 0.3)
     wav = torch.tensor(y[int(t0 * sr):int(t1 * sr)])[None].to('cuda')
     with torch.inference_mode():
