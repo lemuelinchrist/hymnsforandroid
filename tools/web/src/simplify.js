@@ -9,11 +9,14 @@
 // stays recognizable. A secondary dominant (a major chord or seventh that goes to the chord a fifth below it: E7 -> Am) is
 // kept too. The other chords (iii, vii, chromatic and passing chords) are colour.
 //
-//   Medium   light touch-ups: the same chords at the same places, in a simple shape (a triad or a plain seventh) with their
-//            slash bass; a chord equal to the one before it is not written again. (Until 2026-11-28 a bar had at most three
-//            changes; no more.) A sheet with its four voices has hand-made Medium chords and does not use this (sheet.js levelOf).
-//   Easy     plain triads in root position, no slash bass; each main chord and secondary dominant at its place; a colour chord
-//            becomes the main chord that shares most of its notes and holds the melody best.
+//   Medium   (2026-11-29) a chord for each half of a bar of four beats or more (beats 1 and 3), one for a bar of two or three beats;
+//            in a window the chord that sounds longest (one root counts as one chord and a seventh wins; a tie goes to the later chord);
+//            a change of the bass only (a walk) is kept where it falls; a bar left with no chord of its own gets a passing chord (the
+//            chord before it in second inversion). Triads and plain sevenths with their slash bass.
+//   Easy     the same places, plain triads without slash bass (a dominant seventh stays, no passing chord); each main chord and secondary
+//            dominant at its place; a colour chord becomes the main chord that shares most of its notes and holds the melody best.
+//
+// Every sheet has one set of chords, the Original ones (polished by hand where that was done): both levels are worked out from them.
 
 export const LEVELS = ['medium', 'easy'];
 
@@ -24,7 +27,6 @@ const SUFFIX = {M: '', m: 'm', d: '°', a: '+', 7: '7'};
 const SHARPS = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
 const FLATS = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
 const CHORD = /^([A-G])(𝄫|𝄪|♭|♯|b|#)?(.*?)(?:\/([A-G])(𝄫|𝄪|♭|♯|b|#)?)?$/;
-const MAX_MEDIUM = 3;   // chord changes in a bar of four beats or more (fewer beats: two)
 
 // "B♭m7/E" -> {pc: 10, spell: 'B♭', type: 'm'}; null when it is not a chord (N.C., a word)
 export function shapeOf(text) {
@@ -103,84 +105,104 @@ export function simplifyBars(bars, level, skip) {
     return notes;
   };
 
-  list.forEach((x) => {
-    if (x.unknown) return;
-    x.out = x.c.spell + SUFFIX[x.c.type] + (x.c.bass != null && x.c.bass !== x.c.pc ? '/' + x.c.bassSpell : '');
-  });
+  const nameOf = (c) => c.spell + SUFFIX[c.type] + (c.bass != null && c.bass !== c.pc ? '/' + c.bassSpell : '');
 
-  // Medium: per bar, the chords where they change, at most MAX_MEDIUM changes
-  let prev = null;   // the chord the bar before ended on
-  const kept = bars.map((b, i) => {
+  // ---- Medium (2026-11-29): one chord for each half of a bar of four beats or more (beats 1 and 3), one for a bar of two or three
+  // beats; the chord of a window is the one that sounds longest in it (the same root counts as one chord and a seventh in it wins;
+  // a tie goes to the later chord, which leads on). A change of the bass only (C, C/B, C/A: a walk) is kept where it falls, and so
+  // is its chord when it is the same as before. A bar left with no chord of its own gets a passing chord: the chord before it
+  // in its second inversion (C/G), when the bar before it had a chord of its own.
+  const compound = (b) => b.unit === 8 && b.count % 3 === 0 && b.count > 3;
+  const windowsOf = (b) => {
+    const lenQ = b.len * 4 / b.unit, bq = compound(b) ? 1.5 : 1, beats = lenQ / bq;
+    if (beats >= 4 || (compound(b) && beats >= 2)) return [0, Math.round(beats / 2) * bq, lenQ];
+    return [0, lenQ];
+  };
+  let carry = null, passedBefore = false;   // the chord that sounds into the bar (a shape), and whether the bar before had a passing chord
+  const events = bars.map((b, i) => {
     const mine = list.filter((x) => x.bar === i);
-    if (!mine.length) return null;   // no chord here: the one before goes on
-    if (mine.some((x) => x.unknown)) { prev = null; return null; }
-    let res = [];
-    mine.forEach((x) => { if ((res.length ? res[res.length - 1].out : null) !== x.out) res.push(Object.assign({}, x)); });
-    // no limit on the changes since 2026-11-28 (the chords in simple shapes are simple enough); MAX_MEDIUM stays for the tools
-    const max = Infinity;
-    const changes = () => res.length - (res.length && res[0].out === prev ? 1 : 0);
-    // what goes first: colour (the shortest first), then a change of the bass only; never the first chord of the bar,
-    // a main chord that changes the harmony, or a secondary dominant
-    const rank = (x, k) => (k === 0 ? null : x.role === 'colour' ? 0 : res[k - 1].c.pc === x.c.pc ? 1 : null);
-    while (changes() > max) {
-      let pick = -1;
-      res.forEach((x, k) => {
-        const r = rank(x, k);
-        if (r == null) return;
-        if (pick < 0 || r < rank(res[pick], pick) || (r === rank(res[pick], pick) && x.to - x.from < res[pick].to - res[pick].from)) pick = k;
+    if (mine.some((x) => x.unknown)) { carry = null; passedBefore = false; return null; }
+    const wins = windowsOf(b);
+    const segs = mine.map((x) => ({from: x.from, to: x.to, x}));
+    if (carry && (!segs.length || segs[0].from > 1e-6)) segs.unshift({from: 0, to: segs.length ? segs[0].from : wins[wins.length - 1], x: carry, carried: true});
+    const picks = [];
+    for (let w = 0; w + 1 < wins.length; w++) {
+      const groups = new Map();
+      segs.forEach((g) => {
+        const ov = Math.min(g.to, wins[w + 1]) - Math.max(g.from, wins[w]);
+        if (ov <= 1e-6) return;
+        const k = g.x.c.pc, gr = groups.get(k) || {dur: 0, last: 0, seven: false, best: null, bestDur: 0};
+        gr.dur += ov; gr.last = Math.max(gr.last, Math.min(g.to, wins[w + 1])); if (g.x.c.type === '7') gr.seven = true;
+        if (ov > gr.bestDur + 1e-6) { gr.best = g; gr.bestDur = ov; }
+        groups.set(k, gr);
       });
-      if (pick < 0) break;
-      res[pick - 1].to = res[pick].to;
-      res.splice(pick, 1);
-      res = res.filter((x, k) => k === 0 || x.out !== res[k - 1].out);
+      let pick = null;
+      groups.forEach((gr) => { if (!pick || gr.dur > pick.dur + 1e-6 || (Math.abs(gr.dur - pick.dur) < 1e-6 && gr.last >= pick.last)) pick = gr; });
+      if (pick) picks.push({q: wins[w], x: pick.best.x, c: Object.assign({}, pick.best.x.c, pick.seven && pick.best.x.c.type === 'M' ? {type: '7'} : {})});
     }
-    prev = res.length ? res[res.length - 1].out : prev;
-    return {mine, res};
+    // a change of the bass only, where it falls (off the window starts too)
+    const res = picks.slice();
+    let cur = picks.length ? picks[0] : null;
+    segs.filter((g) => !g.carried).forEach((g) => {
+      const at = g.from;
+      const ref = res.filter((r) => r.q <= at + 1e-6).pop() || cur;
+      if (!ref || wins.some((q) => Math.abs(q - at) < 1e-6)) return;
+      const same = g.x.c.pc === ref.c.pc && g.x.c.type === ref.c.type, bass = (c) => (c.bass != null ? c.bass : c.pc);
+      if (same && bass(g.x.c) !== bass(ref.c)) res.push({q: at, x: g.x, c: g.x.c, walk: true});
+    });
+    res.sort((p, q) => p.q - q.q);
+    const kept = res.filter((r, k) => k === 0 ? true : nameOf(r.c) !== nameOf(res[k - 1].c));
+    const lastC = res.length ? res[res.length - 1] : null;
+    // a bar whose only chord is the one that sounds into it has no chord of its own
+    const ownless = !kept.some((r, k) => !(k === 0 && carry && r.q < 1e-6 && nameOf(r.c) === nameOf(carry.c)));
+    const evs = ownless ? [] : kept.map((r) => ({q: r.q, x: r.x, c: r.c}));
+    if (ownless && carry && !passedBefore && (carry.c.type === 'M' || carry.c.type === 'm')) {   // the passing chord
+      const fifth = (carry.c.pc + 7) % 12;
+      evs.push({q: wins.length > 2 ? wins[1] : 0, x: carry, c: Object.assign({}, carry.c, {bass: fifth, bassSpell: spellPc(fifth)}), passing: true});
+    }
+    passedBefore = ownless;
+    if (lastC) carry = {c: lastC.c, role: lastC.x.role, from: 0, to: 0, bar: i};
+    return evs;
   });
+  carry = null;
+
+  const kept = events.map((evs, i) => evs && ({mine: list.filter((x) => x.bar === i), res: evs.map((e) => Object.assign({}, e.x, {t: 1 + e.q * bars[i].unit / 4, c: e.c, out: nameOf(e.c), passing: e.passing, role: e.x.role}))}));
 
   if (level === 'easy') {
-    const flat = [];
-    kept.forEach((k) => { if (k) k.res.forEach((x) => flat.push(x)); else flat.push({unknown: true}); });
-    // each chord as a plain triad; a colour chord as the main chord nearest to it
-    flat.forEach((x) => {
-      if (x.unknown) return;
-      let c = {pc: x.c.pc, type: x.c.type === '7' ? 'M' : x.c.type};
-      if (x.role === 'colour') {
-        const own = tones(x.c), notes = melody(x);
-        let best = null;
-        main.forEach((m) => {
-          const t = tones(m);
-          const score = 2 * own.filter((p) => t.includes(p)).length + notes.reduce((s, [pc, w]) => s + (t.includes(pc) ? w : 0), 0)
-            + (t.includes(x.c.bass != null ? x.c.bass : x.c.pc) ? 0.5 : 0);
-          if (!best || score > best.score) best = {score, c: m};
-        });
-        c = best.c;
-      }
-      x.out = (c.pc === x.c.pc ? x.c.spell : spellPc(c.pc)) + SUFFIX[c.type];
-      x.pcOut = c.pc;
+    // Easy: plain triads without slash bass, a dominant seventh stays; a colour chord is the main chord nearest to it
+    kept.forEach((k) => {
+      if (!k) return;
+      k.res = k.res.filter((x) => !x.passing);
+      k.res.forEach((x) => {
+        let c = {pc: x.c.pc, type: x.c.type};
+        if (x.role === 'colour') {
+          const own = tones(x.c), notes = x.from == null ? [] : melody(x);
+          let best = null;
+          main.forEach((m) => {
+            const t = tones(m);
+            const score = 2 * own.filter((p) => t.includes(p)).length + notes.reduce((s, [pc, w]) => s + (t.includes(pc) ? w : 0), 0)
+              + (t.includes(x.c.bass != null ? x.c.bass : x.c.pc) ? 0.5 : 0);
+            if (!best || score > best.score) best = {score, c: m};
+          });
+          c = best.c;
+        }
+        x.out = (c.pc === x.c.pc ? x.c.spell : spellPc(c.pc)) + SUFFIX[c.type];
+      });
     });
-    // a chord shorter than a beat goes on in the one before it (one change a beat at most), but a V that resolves to I stays
-    const beatQ = (b) => (b.unit === 8 && b.count % 3 === 0 && b.count > 3 ? 1.5 : b.unit === 2 ? 2 : 1);
-    let last = null;
-    flat.forEach((x, k) => {
-      if (x.unknown) { last = null; return; }
-      const next = flat[k + 1], short = x.to - x.from < beatQ(bars[x.bar]) - 1e-6 && x.from > 1e-6;
-      const cadence = x.pcOut === (key.tonic + 7) % 12 && next && !next.unknown && next.pcOut === key.tonic && x.to - x.from >= beatQ(bars[x.bar]) / 2 - 1e-6;
-      if (short && !cadence && last) x.out = last.out;
-      else last = x;
-    });
-    kept.forEach((k) => { if (k) k.res = k.res.filter((x, j) => j === 0 || x.out !== k.res[j - 1].out); });
   }
+  // (a chord equal to the one before it is not written again, across the bars too)
+  let before = null;
+  kept.forEach((k) => {
+    if (!k) { before = null; return; }
+    k.res = k.res.filter((x) => { const keep = x.out !== before; before = x.out; return keep; });
+  });
 
   // the chords of each bar, written where they change
-  let before = null;
   kept.forEach((k, i) => {
     if (!k) return;
-    const texts = [];
-    k.res.forEach((x) => { if ((texts.length ? texts[texts.length - 1][1] : null) !== x.out) texts.push([x.t, x.out]); });
+    const texts = k.res.map((x) => [Math.round(x.t * 1000) / 1000, x.out]);
     const orig = bars[i].chords.slice().sort((p, q) => p[0] - q[0]);
-    if (texts.length !== orig.length || texts.some(([t, o], j) => o !== orig[j][1] || t !== orig[j][0])) out[i] = texts;
-    before = texts.length ? texts[texts.length - 1][1] : before;
+    if (texts.length !== orig.length || texts.some(([t, o], j) => o !== orig[j][1] || Math.abs(t - orig[j][0]) > 1e-3)) out[i] = texts;
   });
   return out;
 }

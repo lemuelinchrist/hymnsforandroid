@@ -12,7 +12,6 @@
 </layer>
 <layer n="2"><note xml:id="v1" dur="4" pname="c" oct="3"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v2" dur="4" pname="c" oct="3"/></layer><layer n="2"><note xml:id="v3" dur="4" pname="c" oct="3"/></layer></staff>
-<harm type="medium-auto" staff="1" tstamp="1" place="above">C7</harm>
 </measure>
 <measure n="2"><staff n="1"><layer n="1">
 <note xml:id="n2" pname="f" oct="4" dur="4">
@@ -29,7 +28,6 @@
 
 
 
-<harm type="medium-auto" staff="1" tstamp="1" place="above">F</harm>
 <harm staff="1" tstamp="1" place="above">F</harm>
 </measure>
 <measure n="3"><staff n="1"><layer n="1">
@@ -51,8 +49,6 @@
 
 
 
-<harm type="medium-auto" staff="1" tstamp="1" place="above">Dm</harm>
-<harm type="medium-auto" staff="1" tstamp="4" place="above">Dm7/C</harm>
 <harm staff="1" tstamp="1" place="above">Dm</harm>
 <harm staff="1" tstamp="4" place="above">Dm7/C</harm>
 </measure>
@@ -67,8 +63,6 @@
 
 
 
-<harm type="medium-auto" staff="1" tstamp="1" place="above">Gm/B♭</harm>
-<harm type="medium-auto" staff="1" tstamp="4" place="above">Gm</harm>
 <harm staff="1" tstamp="1" place="above">Gm/B♭</harm>
 <harm staff="1" tstamp="4" place="above">G</harm>
 </measure>
@@ -84,8 +78,6 @@
 
 
 
-<harm type="medium-auto" staff="1" tstamp="1" place="above">C7</harm>
-<harm type="medium-auto" staff="1" tstamp="4" place="above">C</harm>
 <harm staff="1" tstamp="1" place="above">Am7/C</harm>
 <harm staff="1" tstamp="4" place="above">C</harm>
 </measure>
@@ -104,8 +96,6 @@
 
 
 
-<harm type="medium-auto" staff="1" tstamp="1" place="above">F</harm>
-<harm type="medium-auto" staff="1" tstamp="4" place="above">FMaj7/E</harm>
 <harm staff="1" tstamp="1" place="above">F</harm>
 <harm staff="1" tstamp="4" place="above">FMaj7/E</harm>
 </measure>
@@ -124,7 +114,6 @@
 
 
 
-<harm type="medium-auto" staff="1" tstamp="1" place="above">Dm</harm>
 <harm staff="1" tstamp="1" place="above">Dm</harm>
 </measure>
 <measure n="8"><staff n="1"><layer n="1">
@@ -138,10 +127,6 @@
 
 
 
-<harm type="medium-auto" staff="1" tstamp="1" place="above">B♭</harm>
-<harm type="medium-auto" staff="1" tstamp="2" place="above">B♭Maj7/A</harm>
-<harm type="medium-auto" staff="1" tstamp="3" place="above">Gm7</harm>
-<harm type="medium-auto" staff="1" tstamp="4" place="above">B♭Maj7</harm>
 <harm staff="1" tstamp="1" place="above">B♭</harm>
 <harm staff="1" tstamp="2" place="above">B♭Maj7/A</harm>
 <harm staff="1" tstamp="3" place="above">Gm7</harm>
@@ -162,9 +147,6 @@
 
 
 
-<harm type="medium-auto" staff="1" tstamp="1" place="above">Am7/C</harm>
-<harm type="medium-auto" staff="1" tstamp="2" place="above">C</harm>
-<harm type="medium-auto" staff="1" tstamp="4" place="above">C7</harm>
 <harm staff="1" tstamp="1" place="above">Am7/C</harm>
 <harm staff="1" tstamp="2" place="above">C</harm>
 <harm staff="1" tstamp="4" place="above">C7</harm>
@@ -184,7 +166,6 @@
 
 
 
-<harm type="medium-auto" staff="1" tstamp="1" place="above">F</harm>
 <harm staff="1" tstamp="1" place="above">F</harm>
 </measure>
 <measure n="11"><staff n="1"><layer n="1">
@@ -202,9 +183,6 @@
 
 
 
-<harm type="medium-auto" staff="1" tstamp="1" place="above">Fsus2</harm>
-<harm type="medium-auto" staff="1" tstamp="3" place="above">F7</harm>
-<harm type="medium-auto" staff="1" tstamp="4" place="above">Fsus2</harm>
 <harm staff="1" tstamp="1" place="above">Fsus2</harm>
 <harm staff="1" tstamp="3" place="above">F7</harm>
 <harm staff="1" tstamp="4" place="above">Fsus2</harm>
@@ -220,7 +198,6 @@
 
 
 
-<harm type="medium-auto" staff="1" tstamp="1" place="above">B♭</harm>
 <harm staff="1" tstamp="1" place="above">B♭</harm>
 </measure>
 <sb/>
@@ -235,7 +212,6 @@
 
 
 
-<harm type="medium-auto" staff="1" tstamp="1" place="above">E♭/G</harm>
 <harm staff="1" tstamp="1" place="above">E♭/G</harm>
 </measure>
 <measure n="14"><staff n="1"><layer n="1">
@@ -253,7 +229,6 @@
 
 
 
-<harm type="medium-auto" staff="1" tstamp="1" place="above">F</harm>
 <harm staff="1" tstamp="1" place="above">F</harm>
 </measure>
 <measure n="15"><staff n="1"><layer n="1">
@@ -275,7 +250,6 @@
 
 
 
-<harm type="medium-auto" staff="1" tstamp="1" place="above">Dm</harm>
 <harm staff="1" tstamp="1" place="above">Dm</harm>
 </measure>
 <measure n="16"><staff n="1"><layer n="1">
@@ -289,8 +263,6 @@
 
 
 
-<harm type="medium-auto" staff="1" tstamp="1" place="above">Gm7/B♭</harm>
-<harm type="medium-auto" staff="1" tstamp="3" place="above">Gm/B♭</harm>
 <harm staff="1" tstamp="1" place="above">Gm7/B♭</harm>
 <harm staff="1" tstamp="3" place="above">Gm/B♭</harm>
 </measure>
@@ -306,7 +278,6 @@
 
 
 
-<harm type="medium-auto" staff="1" tstamp="1" place="above">C7</harm>
 <harm staff="1" tstamp="1" place="above">Am7/C</harm>
 </measure>
 <measure n="18"><staff n="1"><layer n="1">
@@ -324,8 +295,6 @@
 
 
 
-<harm type="medium-auto" staff="1" tstamp="1" place="above">F</harm>
-<harm type="medium-auto" staff="1" tstamp="4" place="above">FMaj7/E</harm>
 <harm staff="1" tstamp="1" place="above">F</harm>
 <harm staff="1" tstamp="4" place="above">FMaj7/E</harm>
 </measure>
@@ -348,7 +317,6 @@
 
 
 
-<harm type="medium-auto" staff="1" tstamp="1" place="above">Dm</harm>
 <harm staff="1" tstamp="1" place="above">Dm</harm>
 </measure>
 <measure n="20"><staff n="1"><layer n="1">
@@ -362,7 +330,6 @@
 
 
 
-<harm type="medium-auto" staff="1" tstamp="1" place="above">Gm/B♭</harm>
 <harm staff="1" tstamp="1" place="above">Gm/B♭</harm>
 </measure>
 <sb/>
@@ -377,8 +344,6 @@
 
 
 
-<harm type="medium-auto" staff="1" tstamp="1" place="above">Am/C</harm>
-<harm type="medium-auto" staff="1" tstamp="4" place="above">C7</harm>
 <harm staff="1" tstamp="1" place="above">Am/C</harm>
 <harm staff="1" tstamp="4" place="above">C7</harm>
 </measure>
@@ -394,9 +359,6 @@
 </layer>
 <layer n="2"><note xml:id="v130" dur="2" pname="f" oct="4"/><note xml:id="v131" dur="2" pname="c" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v132" dur="2" pname="c" oct="4"/><note xml:id="v133" dur="4" pname="a" oct="3"/><note xml:id="v134" dur="4" pname="c" oct="4"/></layer><layer n="2"><note xml:id="v135" dur="2" pname="f" oct="3"/><note xml:id="v136" dur="4" pname="f" oct="3"/><note xml:id="v137" dur="4" pname="e" oct="3"/></layer></staff>
-<harm type="medium-auto" staff="1" tstamp="1" place="above">F</harm>
-<harm type="medium-auto" staff="1" tstamp="3.5" place="above">Am/E</harm>
-<harm type="medium-auto" staff="1" tstamp="4" place="above">Dm</harm>
 <harm staff="1" tstamp="1" place="above">F</harm>
 <harm staff="1" tstamp="4" place="above">Am/E</harm>
 </measure>
@@ -415,8 +377,6 @@
 
 
 
-<harm type="medium-auto" staff="1" tstamp="1" place="above">Dm</harm>
-<harm type="medium-auto" staff="1" tstamp="4" place="above">Gm/B♭</harm>
 <harm staff="1" tstamp="1" place="above">Dm</harm>
 </measure>
 <measure n="24"><staff n="1"><layer n="1">
@@ -430,8 +390,6 @@
 
 
 
-<harm type="medium-auto" staff="1" tstamp="1" place="above">B♭</harm>
-<harm type="medium-auto" staff="1" tstamp="4" place="above">E♭/B♭</harm>
 <harm staff="1" tstamp="1" place="above">B♭</harm>
 <harm staff="1" tstamp="4" place="above">E♭/B♭</harm>
 </measure>
@@ -449,9 +407,6 @@
 
 
 
-<harm type="medium-auto" staff="1" tstamp="1" place="above">Am/C</harm>
-<harm type="medium-auto" staff="1" tstamp="2" place="above">C7</harm>
-<harm type="medium-auto" staff="1" tstamp="4" place="above">Fsus4/C</harm>
 <harm staff="1" tstamp="1" place="above">Am/C</harm>
 <harm staff="1" tstamp="2" place="above">C7</harm>
 <harm staff="1" tstamp="4" place="above">Fsus4/C</harm>
@@ -471,8 +426,6 @@
 
 
 
-<harm type="medium-auto" staff="1" tstamp="1" place="above">F</harm>
-<harm type="medium-auto" staff="1" tstamp="3" place="above">F/A</harm>
 <harm staff="1" tstamp="1" place="above">F</harm>
 <harm staff="1" tstamp="3" place="above">F/A</harm>
 </measure>
@@ -491,8 +444,6 @@
 
 
 
-<harm type="medium-auto" staff="1" tstamp="1" place="above">Fsus2</harm>
-<harm type="medium-auto" staff="1" tstamp="3" place="above">F7</harm>
 <harm staff="1" tstamp="1" place="above">Fsus2</harm>
 <harm staff="1" tstamp="3" place="above">F7</harm>
 </measure>
@@ -507,7 +458,6 @@
 
 
 
-<harm type="medium-auto" staff="1" tstamp="1" place="above">Gm7/B♭</harm>
 <harm staff="1" tstamp="1" place="above">Gm7/B♭</harm>
 <harm staff="1" tstamp="4" place="above">Gm/B♭</harm>
 </measure>
@@ -525,8 +475,6 @@
 
 
 
-<harm type="medium-auto" staff="1" tstamp="1" place="above">B♭m</harm>
-<harm type="medium-auto" staff="1" tstamp="4" place="above">E♭/G</harm>
 <harm staff="1" tstamp="1" place="above">B♭m</harm>
 <harm staff="1" tstamp="4" place="above">E♭/G</harm>
 </measure>
@@ -545,9 +493,6 @@
 
 
 
-<harm type="medium-auto" staff="1" tstamp="1" place="above">F</harm>
-<harm type="medium-auto" staff="1" tstamp="3" place="above">F/A</harm>
-<harm type="medium-auto" staff="1" tstamp="4" place="above">Csus4</harm>
 <harm staff="1" tstamp="1" place="above">F</harm>
 <harm staff="1" tstamp="3" place="above">F/A</harm>
 <harm staff="1" tstamp="4" place="above">Csus4</harm>
@@ -571,7 +516,6 @@
 
 
 
-<harm type="medium-auto" staff="1" tstamp="1" place="above">Dm</harm>
 <harm staff="1" tstamp="1" place="above">Dm</harm>
 </measure>
 <measure n="32"><staff n="1"><layer n="1">
@@ -587,8 +531,6 @@
 
 
 
-<harm type="medium-auto" staff="1" tstamp="1" place="above">Gm7/B♭</harm>
-<harm type="medium-auto" staff="1" tstamp="4.5" place="above">C7</harm>
 <harm staff="1" tstamp="1" place="above">Gm7/B♭</harm>
 </measure>
 <measure n="33"><staff n="1"><layer n="1">
@@ -602,7 +544,6 @@
 
 
 
-<harm type="medium-auto" staff="1" tstamp="1" place="above">C7</harm>
 <harm staff="1" tstamp="1" place="above">Am7/C</harm>
 <harm staff="1" tstamp="4" place="above">C</harm>
 </measure>
@@ -616,7 +557,6 @@
 
 
 
-<harm type="medium-auto" staff="1" tstamp="1" place="above">F</harm>
 <harm staff="1" tstamp="1" place="above">F</harm>
 </measure>
 <measure n="35" right="end"><staff n="1"><layer n="1">
@@ -628,7 +568,6 @@
 
 
 
-<harm type="medium-auto" staff="1" tstamp="1" place="above">F</harm>
 </measure>
 </section></score></mdiv></body>
 </music></mei>

@@ -15,7 +15,8 @@ function read(xml) {
   const bars = [];
   for (const mm of xml.matchAll(/<measure\b[^>]*>([\s\S]*?)<\/measure>/g)) {
     const body = mm[1], events = []; let t = 0;
-    for (const e of body.matchAll(/<(note|rest)\b([^>]*?)\/?>/g)) {
+    const melody = (/<staff\b[^>]*n="1"[^>]*>[\s\S]*?<layer\b[^>]*n="1"[^>]*>([\s\S]*?)<\/layer>/.exec(body) || [0, body])[1];   // (the soprano of a voiced sheet)
+    for (const e of melody.matchAll(/<(note|rest)\b([^>]*?)\/?>/g)) {
       const at = Object.fromEntries([...e[2].matchAll(/([\w.:]+)="([^"]*)"/g)].map((x) => [x[1], x[2]]));
       const len = unit / +at.dur * (at.dots === '1' ? 1.5 : 1);
       let pc = null;

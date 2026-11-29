@@ -193,3 +193,17 @@ Decided after batch 3: the cleaned chords lost complexity, so a sheet keeps the 
   The sheet we had (hymnal.net's) had the page's melody but the wrong rhythm of its last phrase ('hand,' alone before the double bar, then
   3/4: Choose, out and A-flat as two eighths, the); the MIDI of the tune code is another tune and was not used. The page's one accidental
   (a flat before the tenor's C in 'own') is C-flat, so the chord there is a diminished one (F dim over A-flat).
+
+## 9. The levels redesigned (2026-11-29)
+
+After the first reviews: the voice-named chords are too crude and detailed, and hand polishing belongs in Original, not Medium.
+
+- **Original** = the notes and the chords of the notes. Where a hymn's chords were polished by hand they are the Original chords (the chords named from the voices go);
+  elsewhere the chords named from the voices stay (`tools/chords_to_original.py` made the change: 52 sheets with hand chords, 896 with the converter's chords dropped).
+  A voiced sheet has one set of chords again; there is no `type="medium"` any more.
+- **Medium and Easy are worked out from Original** by the viewer (`tools/web/src/simplify.js`), for every sheet:
+  - Medium: a chord for each half of a bar of four beats or more (beats 1 and 3), one for a bar of two or three beats. In a window the chord that sounds
+    longest (one root is one chord, a seventh wins, a tie goes to the later chord: C C7 C F becomes C7 F). A change of the bass only (a walk) stays where it falls.
+    A bar left with no chord of its own gets a passing chord (the chord before it in second inversion), when the bar before it had its own.
+  - Easy: the same places, plain triads without slash bass, a dominant seventh stays, no passing chord, colour chords become main chords.
+- Open: a seventh that only comes and goes inside one window is merged (C C7 shows C7); a walk is shown even when it leaves three chords in a bar.
