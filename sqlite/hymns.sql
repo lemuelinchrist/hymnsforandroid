@@ -2823,7 +2823,7 @@ INSERT INTO hymns VALUES('BF329','','',NULL,'Good morning to You, Lord Jesus.','
 INSERT INTO hymns VALUES('BF330','','',NULL,'New day, new start — Oh, I love the Lord.','BF',NULL,NULL,NULL,'330',NULL,NULL,NULL,'NS649',NULL,'',NULL,NULL);
 INSERT INTO hymns VALUES('BF331','','','HE IS DWELLING IN OUR SPIRIT;','Everybody ought to know,','BF',NULL,NULL,NULL,'331',NULL,NULL,NULL,'NS170',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF332','','',NULL,'Behold, the New Jerusalem descends from God —','BF',NULL,NULL,NULL,'332',NULL,NULL,NULL,'E1348',NULL,NULL,NULL,NULL);
-INSERT INTO hymns VALUES('BF333','','','THE CHURCH LIFE IS NOT PERFECT','Sometimes there are situations','BF',NULL,'Encouragement',NULL,'333',NULL,NULL,NULL,NULL,NULL,'',NULL,'The Genuine Church Life');
+INSERT INTO hymns VALUES('BF333','','','THE CHURCH LIFE IS NOT PERFECT','Sometimes there are situations','BF','C Major','Encouragement',NULL,'333',NULL,'4/4','3232356133323212',NULL,NULL,'',NULL,'The Genuine Church Life');
 INSERT INTO hymns VALUES('BF334','','','THOUGH YOU MAY HAVE THOSE BUTTERFLIES,','Do you know that you','BF',NULL,NULL,NULL,'334',NULL,NULL,NULL,'NS687',NULL,'',NULL,NULL);
 INSERT INTO hymns VALUES('BF335','','','I AM CRUCIFIED WITH CHRIST:','And now I''m walking by the Spirit.','BF',NULL,NULL,NULL,'335',NULL,NULL,NULL,'NS283',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF336','','','LOVE UNRIVALED','Your face melts me','BF',NULL,'Experience of Christ',NULL,'336','Loving Him',NULL,NULL,NULL,NULL,'',NULL,NULL);
