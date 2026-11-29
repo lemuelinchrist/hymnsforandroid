@@ -2805,7 +2805,7 @@ INSERT INTO hymns VALUES('BF311','','','BE STRONG, BE STRONG, GOD''S DWELLING PL
 INSERT INTO hymns VALUES('BF312','','','OVERCOME! OVERCOME!','Christ has called us once to Him,','BF',NULL,NULL,NULL,'312',NULL,NULL,NULL,'E1273',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF313','','',NULL,'God''s complete salvation','BF',NULL,NULL,NULL,'313',NULL,NULL,NULL,'NS248',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF314','','',NULL,'Though the world may promise me more,','BF',NULL,NULL,NULL,'314',NULL,NULL,NULL,'NS292',NULL,NULL,NULL,NULL);
-INSERT INTO hymns VALUES('BF315','','','LET ICY HEARTS HAVE WARM REPRIEVE,','From all corners of earth we''re called,','BF',NULL,'The Church',NULL,'315',NULL,NULL,NULL,NULL,NULL,'',NULL,NULL);
+INSERT INTO hymns VALUES('BF315','','','LET ICY HEARTS HAVE WARM REPRIEVE,','From all corners of earth we''re called,','BF','G Major','The Church',NULL,'315',NULL,'4/4','3455434553451214',NULL,NULL,'',NULL,NULL);
 INSERT INTO hymns VALUES('BF316','Translated from Watchman Nee (1903-1972)','',NULL,'If I would only stray a bit','BF','G Major','The Way of the Cross','8.6.8.6.','316','The Way of Following the Lord','3/4','132165612323532','',NULL,'POY11,C468,',NULL,NULL);
 INSERT INTO hymns VALUES('BF317','','',NULL,'Let me love and not be requited,','BF',NULL,NULL,NULL,'317',NULL,NULL,NULL,'NS19',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF318','','',NULL,'Let me love and not be respected;','BF',NULL,NULL,NULL,'318',NULL,NULL,NULL,'NS19',NULL,NULL,NULL,NULL);

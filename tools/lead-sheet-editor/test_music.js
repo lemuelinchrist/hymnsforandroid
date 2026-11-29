@@ -481,5 +481,26 @@ const verovio = require(vfile);
     const svg = tk.renderToSVG(1);
     assert.ok(svg.includes('id="v1"') && svg.includes('id="l1"'));
   });
+  test('splitNote splits at the barline when crossing one, otherwise into halves', () => {
+    const s = song();
+    // pickup 2 + bar 1 = 18; add a 14-sixteenth note starting at beat 4.5 of bar 2 (t=32, 2 sixteenths before bar 3)
+    s.notes.splice(4, 2, {p: 76, d: 14, w: ['to']}, {p: 74, d: 14, w: ['Thee']});
+    assert.strictEqual(M.splitNote(s, s.notes, 5, 'n'), true);
+    assert.deepStrictEqual(s.notes[5], {p: 74, d: 2, w: ['Thee']});
+    assert.deepStrictEqual(s.notes[6], {p: 74, d: 12, w: [''], tie: true});
+    // in-bar note splits in two halves without a tie
+    assert.strictEqual(M.splitNote(s, s.notes, 3, 'n'), true);
+    assert.strictEqual(s.notes[3].d, 4);
+    assert.deepStrictEqual(s.notes[4], {p: 74, d: 4, w: ['']});
+    // rest crossing a barline splits at the barline without tie or words
+    const sr = {title: 'R', key: 'C', mode: 'major', time: [4, 4], pickup: 0, notes: [{p: 60, d: 12, w: ['a']}, {p: null, d: 8, hide: true}]};
+    assert.strictEqual(M.splitNote(sr, sr.notes, 1, 'n'), true);
+    assert.deepStrictEqual(sr.notes[1], {p: null, d: 4, hide: true});
+    assert.deepStrictEqual(sr.notes[2], {p: null, d: 4, hide: true});
+    // left-hand chord crossing a barline splits at the barline and preserves tie + pitches
+    const sl = {title: 'L', key: 'C', mode: 'major', time: [4, 4], pickup: 0, notes: [], left: [{p: [48, 55], d: 28}]};
+    assert.strictEqual(M.splitNote(sl, sl.left, 0, 'l'), true);
+    assert.deepStrictEqual(sl.left, [{p: [48, 55], d: 16}, {p: [48, 55], d: 12, tie: true}]);
+  });
   console.log(count + ' tests passed');
 })();

@@ -161,6 +161,32 @@
   // A note with "tie" is not sounded again: it is the note before it held on (same pitch), e.g. under a new chord.
   function tied(events, i) { var n = events[i], b = events[i - 1]; return !!(n && b && n.tie && samePitches(n, b)); }
 
+  // Split event `idx` in `list`: at the next barline when it crosses one (tying non-rests across it),
+  // otherwise into two halves.
+  function splitNote(sheet, list, idx, hand) {
+    var n = list && list[idx];
+    if (!n || !(n.d > 1)) return false;
+    var bar = barLen(sheet), off = gridOff(sheet), t = 0;
+    for (var i = 0; i < idx; i++) t += len(list[i]);
+    var rem = bar - ((t + off) % bar), cross = n.d > rem;
+    var leftD = cross ? rem : Math.floor(n.d / 2), rightD = n.d - leftD;
+    var m;
+    if (hand === 'l') {
+      m = {p: isRest(n) ? null : pitchesOf(n), d: rightD};
+    } else {
+      m = {p: isRest(n) ? null : n.p, d: rightD};
+      if (!isRest(n)) m.w = (n.w || ['']).map(function () { return ''; });
+    }
+    if (isRest(n) && n.hide) m.hide = true;
+    if (cross && !isRest(n)) {
+      m.tie = true;
+      if (n.e && hand !== 'l') m.e = true;
+    }
+    list.splice(idx + 1, 0, m);
+    n.d = leftD;
+    return true;
+  }
+
   // the written lengths of a note of `n` sixteenths that starts at `pos` in its bar
   function pieces(bar, pos, n) {
     var out = [], vals = [16, 12, 8, 6, 4, 3, 2, 1], four = bar === 16;
@@ -1577,7 +1603,7 @@
     mod12: mod12, esc: esc, len: len, isRest: isRest, pitchesOf: pitchesOf, samePitches: samePitches,
     splitChord: splitChord, composeChord: composeChord, trChord: trChord, chordInfo: chordInfo, chordPitches: chordPitches,
     tonicPc: tonicPc, fifths: fifths, keyAlter: keyAlter, scalePcs: scalePcs, spell: spell, spellInChord: spellInChord, noteName: noteName, keyChords: keyChords,
-    barLen: barLen, beatLen: beatLen, gridOff: gridOff, meter: meter, onsets: onsets, total: total, tied: tied, pieces: pieces, layout: layout,
+    barLen: barLen, beatLen: beatLen, gridOff: gridOff, meter: meter, onsets: onsets, total: total, tied: tied, splitNote: splitNote, pieces: pieces, layout: layout,
     chordSpans: chordSpans, chordFit: chordFit, parsePattern: parsePattern, patternText: patternText, voicing: voicing, styles: styles,
     findStyle: findStyle, styleName: styleName, rightHand: rightHand, fillUnder: fillUnder, chordsOnBeat: chordsOnBeat,
     accompany: accompany, accompanyOn: accompanyOn, barMei: barMei, leftHand: leftHand, sliceEvents: sliceEvents, replaceRange: replaceRange,

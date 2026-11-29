@@ -107,8 +107,8 @@ A long note that crosses a bar line is still one note here: give it its whole le
 - **A note is missing**: click the note before it and press **N** (or **+ After**; **+ Before** for the other side).
   The new note copies the pitch and length of the chosen one: correct them as in steps 3 and 4.
 - **A note too many**: click it and press **Delete**.
-- **One note should be two** (a syllable sung on two notes): click it and press **S**. It is cut into two halves of the
-  same pitch; move the second one with ↑ ↓. The second half has no word, so it is slurred to the first.
+- **One note should be two** (a syllable sung on two notes): click it and press **S** (or **Split**). Inside one bar, it is cut into two halves of the
+  same pitch; move the second one with ↑ ↓. The second half has no word, so it is slurred to the first. When a note crosses a barline, **S** splits it at the barline instead (and ties non-rests across the barline) so a chord can be placed on beat 1 of the next bar.
 - **A note held on, not sung again** (a tie, for example a long note under which the chord changes): make it two
   notes (**S**), click the second and press **T** (or **Tie**). It takes the pitch of the note before it, is drawn tied
   to it and is not played again; its own chord stays on it. T again makes it a separate note. In the file: `"tie": true`.

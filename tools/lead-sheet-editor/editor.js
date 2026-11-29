@@ -783,7 +783,7 @@
         });
       }
     }
-    else if (a === 'split') { if (n && n.d > 1) edit(function () { var h = Math.floor(n.d / 2), m = blank(n); m.d = n.d - h; if (M.isRest(n)) m.p = null; L.splice(sel + 1, 0, m); n.d = h; anchor = sel; }); }
+    else if (a === 'split') { if (n && n.d > 1) edit(function () { M.splitNote(sheet, L, sel, hand); anchor = sel; }); }
     else if (a === 'merge') {
       var m0 = lo(), m1 = hi();
       if (m0 === m1) m1 = m0 + 1;
