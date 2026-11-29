@@ -1840,7 +1840,7 @@ INSERT INTO hymns VALUES('C464','','','不死就不生，','我若認識復活�
 INSERT INTO hymns VALUES('C465','','',NULL,'我們現在默思','C','C大調6/8','十字架的道路','66668866','465','結果之路',NULL,' 55535617655453','E635',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('C466','','',NULL,'『若是死了！』','C','F大調6/4','十字架的道路','8585','466','結果之路',NULL,' 3721413217555','E636',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('C467','','',NULL,'祢怎沒有傷痕？','C','F大調9/4','十字架的道路','61010106','467','跟隨主的路',NULL,' 3217655613333212','E629',NULL,NULL,NULL,NULL);
-INSERT INTO hymns VALUES('C468','','',NULL,'我若稍微偏離正路，','C','降A大調3/4','十字架的道路','8686','468','跟隨主的路',NULL,' 132165612323532',NULL,NULL,'UR8468,Z468,I468,',NULL,NULL);
+INSERT INTO hymns VALUES('C468','','',NULL,'我若稍微偏離正路，','C','降A大調3/4','十字架的道路','8686','468','跟隨主的路',NULL,' 132165612323532',NULL,NULL,'UR8468,Z468,I468,BF316,',NULL,NULL);
 INSERT INTO hymns VALUES('C469','','',NULL,'從伯利恆我們動身，','C','F大調4/4','十字架的道路','8787雙','469','跟隨主的路',NULL,' 556531165131532','E628',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('C470','','','惟有常出代價，','惟有常出代價，','C','降E大調4/4','十字架的道路','6565雙副','470','得勝的路',NULL,' 516217731432','E634',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('C471','','',NULL,'『破毀帶我到主懷！』','C','C大調3/4','十字架的道路','777777','471','得安息的途徑',NULL,' 534512171616535432','E637',NULL,NULL,NULL,NULL);
@@ -2806,7 +2806,7 @@ INSERT INTO hymns VALUES('BF312','','','OVERCOME! OVERCOME!','Christ has called 
 INSERT INTO hymns VALUES('BF313','','',NULL,'God''s complete salvation','BF',NULL,NULL,NULL,'313',NULL,NULL,NULL,'NS248',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF314','','',NULL,'Though the world may promise me more,','BF',NULL,NULL,NULL,'314',NULL,NULL,NULL,'NS292',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF315','','','LET ICY HEARTS HAVE WARM REPRIEVE,','From all corners of earth we''re called,','BF',NULL,'The Church',NULL,'315',NULL,NULL,NULL,NULL,NULL,'',NULL,NULL);
-INSERT INTO hymns VALUES('BF316','','',NULL,'If I would only stray a bit','BF',NULL,'Comfort in Trials',NULL,'316',NULL,NULL,NULL,NULL,NULL,'POY11,',NULL,NULL);
+INSERT INTO hymns VALUES('BF316','Translated from Watchman Nee (1903-1972)','',NULL,'If I would only stray a bit','BF','G Major','The Way of the Cross','8.6.8.6.','316','The Way of Following the Lord','3/4','132165612323532','',NULL,'POY11,C468,',NULL,NULL);
 INSERT INTO hymns VALUES('BF317','','',NULL,'Let me love and not be requited,','BF',NULL,NULL,NULL,'317',NULL,NULL,NULL,'NS19',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF318','','',NULL,'Let me love and not be respected;','BF',NULL,NULL,NULL,'318',NULL,NULL,NULL,'NS19',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF319','','','LORD, IN THESE DAYS I WANT TO SET MY HEART,','Lord, write your law, inscribe on our hearts,','BF',NULL,NULL,NULL,'319',NULL,NULL,NULL,'NS236',NULL,NULL,NULL,NULL);
