@@ -225,3 +225,14 @@ has a chord on every beat). What we do instead:
   start. Diminished sevenths are written as the dominant they stand for (B°7 → G7/B, F♯°7 → D7/F♯). Unison bars take hymnal.net's chord.
 - **The checks** of apply_polish.py report a chord whose bass note is outside it, or with two voices outside it: in this batch the ones left are
   appoggiaturas on the beat (E5 bar 3, E19 bars 18 and 20, E32 bar 2) and unison bars (E18 bar 16, E21 bars 6 and 12).
+
+## 11. Batch 3 (2026-11-30): 100 sheets, 51 tunes (E44 to E144 with their tune-mates)
+
+- `tools/polish_auto.py` writes a first draft by the rules of section 10 (a chord a beat, or a dotted beat in 6/8 and 9/8; a half-beat chord only
+  where the bass walks to a note held a beat; colours to the plain chord, diminished to its dominant; neighbours over one bass, 7 -> triad over
+  one bass, an anticipation of the next bar and repeats left out). Against the hand-polished batch 2 it agreed on 73% of the bars. Each tune's
+  draft was read bar by bar with the voices and hymnal.net's chords (`polish_auto.py <hymn>`), and corrected with
+  `polish_auto.py --take <hymn> "<bar>: <chords>; ..."` (the draft with those bars replaced, into polished.tsv).
+- The corrections were mostly: a bass leaping under one chord, a 6/4 or sus over a pedal, a cadential 6/4 -> V7 written as two chords instead of
+  three, unison bars given hymnal.net's chord, and a few chromatic passing chords (B°7, F♯°7) left out.
+- Tune-mates whose melody differs from the polished hymn are skipped (E151 and E1301 for E128, E422 and E893 for E142).
