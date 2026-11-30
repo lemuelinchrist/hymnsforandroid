@@ -52,14 +52,13 @@ $V/python $T/grid.py $D <s> [<s> ...]          # the raw pitch per eighth, every
 Look at `sheet.png` with the Read tool and review with `show.py`. `make_sheet.py` prints per section the syllables, how many
 were placed and any lost (must be none).
 
-Give the user: `sheet.pdf` (to read), `sheet.midi`, and say plainly what is uncertain (bars, why).
-
-**Correcting it together**: the user fixes notes by ear in the lead sheet editor (`tools/lead-sheet-editor/`, see its
-README), not in MuseScore:
+Give the user: `sheet.pdf` (to read), `sheet.midi`, and say plainly what is uncertain (bars, why). Also convert the draft to `leadsheet.json` and start the lead sheet editor (`tools/lead-sheet-editor/`, see its README) if it is not already running, then give the user the `http://localhost:8777/?song=<song>` link so they can review and polish it by ear right away:
 ```sh
 $V/python tools/lead-sheet-editor/from_musicxml.py $D        # sheet.musicxml -> $D/leadsheet.json (kept if it exists: --force)
 python3 tools/lead-sheet-editor/server.py                    # in the background; http://localhost:8777/?song=<song>
 ```
+
+**Correcting it together**: the user fixes notes by ear in the lead sheet editor (`tools/lead-sheet-editor/`), not in MuseScore.
 From then on `leadsheet.json` is the sheet: the user's edits are saved into it, so do not run `from_musicxml.py --force`
 over them. Read their `message` and note comments (`c`) there, see what they changed against the newest file in
 `leadsheet.history/`, and make your own changes in the file (`server.dump`); the page shows them in blue. What the

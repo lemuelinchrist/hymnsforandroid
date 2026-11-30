@@ -2564,7 +2564,7 @@ INSERT INTO hymns VALUES('BF68','','','HALLELUJAH FOR THE BODY!','Oh, the church
 INSERT INTO hymns VALUES('BF70','','','DO COME, OH, DO COME,','Drink! A river pure and clear that''s flowing from the throne;','BF',NULL,NULL,NULL,'70',NULL,NULL,NULL,'E1151',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF71','','','THIS DIVINE ROMANCE','How could a country girl like me','BF',NULL,NULL,NULL,'71',NULL,NULL,NULL,'NS10082',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF72','','',NULL,'He''s the Spirit of Reality','BF',NULL,NULL,NULL,'72',NULL,NULL,NULL,'NS72',NULL,NULL,NULL,NULL);
-INSERT INTO hymns VALUES('BF73','','',NULL,'Marvelous, marvelous,','BF',NULL,'Praise of the Lord',NULL,'73',NULL,NULL,NULL,NULL,NULL,'',NULL,NULL);
+INSERT INTO hymns VALUES('BF73','','',NULL,'Marvelous, marvelous,','BF','G Major','Praise of the Lord',NULL,'73',NULL,'3/4','5655655655651111',NULL,NULL,'',NULL,NULL);
 INSERT INTO hymns VALUES('BF74','','','FOR THE UNION, MINGLING','Christ is the complete God','BF',NULL,'Praise of the Lord',NULL,'74',NULL,NULL,NULL,NULL,NULL,'',NULL,NULL);
 INSERT INTO hymns VALUES('BF75','','',NULL,'Abide in Thee! In that deep love of Thine,','BF',NULL,NULL,NULL,'75',NULL,NULL,NULL,'E563',NULL,NULL,1,NULL);
 INSERT INTO hymns VALUES('BF76','','',NULL,'What miracle! What mystery!','BF',NULL,NULL,NULL,'76',NULL,NULL,NULL,'NS151',NULL,NULL,NULL,NULL);
