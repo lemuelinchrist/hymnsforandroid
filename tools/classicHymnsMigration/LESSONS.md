@@ -270,3 +270,10 @@ has a chord on every beat). What we do instead:
 - Unison bars and unison pickups take hymnal.net's chord (E467 C, E567 C7, E469 bars 17–20 the chord already sounding).
 - E993 (a tune-mate in this batch) stays without voices: STATUS.tsv has it skipped (its MIDI has another melody).
 
+## 15. Batch 7 (2026-11-30): 99 sheets, 84 tunes (E587 to E771 with their tune-mates)
+
+- More augmented sixths, written as the dominant seventh they sound like: E709 F7 → A/E, E718 G♭7 → B♭/F, E621 G♭7 → F, E636 E♭7 → D.
+  Diminished sevenths are written as the dominant they stand for (E589 G7/B → Cm, E612 F♯7/C♯ → Bm, E660 E7/B → Am, E699 C7/B♭ over a pedal).
+- A chord whose bass moves a half beat before its upper voices (the upper voices still hold the chord before) is written from the beat where
+  the upper voices change (E685 bar 10, E717 C/G → G at 1.5).
+- Skipped tune-mates (melody differs): E730 (E605's tune), E897 (E666's tune). E384 has no voices on classic/sheets.
