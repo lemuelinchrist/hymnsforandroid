@@ -277,3 +277,14 @@ has a chord on every beat). What we do instead:
 - A chord whose bass moves a half beat before its upper voices (the upper voices still hold the chord before) is written from the beat where
   the upper voices change (E685 bar 10, E717 C/G → G at 1.5).
 - Skipped tune-mates (melody differs): E730 (E605's tune), E897 (E666's tune). E384 has no voices on classic/sheets.
+
+## 16. Batch 8 (2026-11-30): 99 sheets, 81 tunes (E772 to E1009 with their tune-mates)
+
+- Pedal tunes (E931, E939, E974, E990, E1007) keep the pedal chord through the bar; only a chord the upper voices really change to
+  gets a name, and a bar that only repeats the chord of the bar before stays empty.
+- A diminished seventh over the tonic pedal is written as the dominant it stands for over that bass (E777 B♭7/E♭, E898 B♭7/A♭,
+  E978 D7/E♭). The same sound against a moving bass keeps the dominant with that bass (E995 E7/A♯, E955 C7/G).
+- When the tenor and alto leave the named chord on beat 1 and come back on the next beat (suspensions over the bass), the chord stays
+  (E772, E777 bars 7 and 15, E781, E790, E834, E872); the checker lists them as "voices outside" and they are left as they are.
+  A beat-1 sound that is a real chord gets its own name instead (E986 and E990 A7/G before G, E804 F7/E♭ before E♭).
+- Skipped tune-mates (melody differs): E416 (E811's tune), E284 (E839's tune), E1023 and E941 (E915's tune).
