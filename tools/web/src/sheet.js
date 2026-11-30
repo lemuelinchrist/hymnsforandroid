@@ -315,8 +315,8 @@ function applyEdits(doc, bars, edits) {
 // ones, hand-made (<harm type="medium">). Original shows the four parts with their chords; Medium and Easy show the melody with
 // the Medium chords (Easy simplified from them by simplify.js). Any other sheet has one set: Medium and Easy are worked out from it.
 export function levelOf(state) {
-  // Simplify is switched off for now (its button is hidden, sheetpanel.js): every sheet shows its own chords, as in v5.11
-  return 'original';
+  const v = state && state.simplify;
+  return v === 'original' || v === 'easy' ? v : 'medium';
 }
 
 // the chords of a level kept, the other set taken out (a voiced sheet; Easy keeps the Medium chords to simplify them)
@@ -617,7 +617,8 @@ export class SheetView {
     const tonic = TONIC[fifths + 7];
     // Simplify: the chords worked out on the sheet as it is (before the guitar's capo and the piano part)
     // (a voiced sheet's Medium chords are its own, hand-made: only Easy is worked out, from them)
-    const simplifyTo = !this.chorale || this.editing || this.chordsOnly || level === 'original' || (this.hand && level === 'medium') ? '' : level;
+    // Medium is the sheet's own chords (hymnal.net's arrangement, or hand-made on a voiced sheet): nothing is worked out; only Easy is
+    const simplifyTo = !this.chorale || this.editing || this.chordsOnly || level !== 'easy' ? '' : level;
     const plan = simplifyTo ? simplifyPlan(doc, simplifyTo) : null;
     if (voiced && level !== 'original') melodyOnly(doc);   // Medium and Easy: the melody, Original: the four parts
     this.steps = LETTERS.indexOf(tonic[0]) - LETTERS.indexOf(TONIC[this.baseFifths + 7][0]);
