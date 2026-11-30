@@ -193,3 +193,20 @@ Decided after batch 3: the cleaned chords lost complexity, so a sheet keeps the 
   The sheet we had (hymnal.net's) had the page's melody but the wrong rhythm of its last phrase ('hand,' alone before the double bar, then
   3/4: Choose, out and A-flat as two eighths, the); the MIDI of the tune code is another tune and was not used. The page's one accidental
   (a flat before the tenor's C in 'own') is C-flat, so the chord there is a diminished one (F dim over A-flat).
+
+## 9. The levels after the first reviews (2026-11-30, pilot of 46 sheets)
+
+Reviewing the bulk import showed that Medium and Easy cannot be worked out well by rules (the important chords fall anywhere in the bar, a 3/2 hymn
+has a chord on every beat). What we do instead:
+
+- **Original** = the notes (our four voices) with our polished chords (`<harm>` with no type).
+- **Medium** = hymnal.net's own chords, as they are on its sheet (`<harm type="medium">`); nothing is worked out. A sheet without voices has one set: its own chords.
+- **Easy** = worked out from Medium by `tools/web/src/simplify.js` (plain triads, no slash bass, dominant sevenths). The rules are still to be learned from listening.
+- **How a sheet is made** (`tools/graft_voices.py`): the hymnal.net sheet as it is (melody, words, its chords as Medium) plus our alto, tenor, bass and
+  Original chords from a voiced sheet (default ref `classic/sheets`, the archive of the bulk work). The melodies are the same note for note in 13 of the 50 pilot
+  hymns and in 33 more except the last note, which hymnal.net shortens; E659 (note lengths) and E1302, E1311, E74 (pitches) were left out.
+- **Playback**: what sounds always has the Medium chords; the written voices play at the Original level (sheet view), and by default in the jukebox and the hymn
+  page's Play (the hymn's own style or Chorale). Any other style is made from the Medium chords (made from the Original chords it sounds crude).
+- Polished chords are checked against the voices and hymnal.net before they are shown (a bass note outside its chord with two other voices outside it is a flag;
+  most flags are walks): E11 family, E934/E958 and E418 were corrected this way.
+- `tests/levels.cjs` runs the three levels and playing in a browser for given hymns.
