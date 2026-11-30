@@ -601,9 +601,11 @@ export class SheetView {
       tk.setOptions({transpose: ''});
     }
     const voiced = this.voiced, level = state.guitar && voiced && levelOf(state) === 'original' ? 'medium' : levelOf(state);   // (the guitar sheet: Medium's chords at most)
+    // what sounds always has the Medium chords: a style made from the Original chords sounds crude. The level only decides whether the
+    // written voices play (sheetplayer.js: Original plays them, Medium and Easy play the melody with the Medium chords or a style)
+    this.soundXml = voiced ? new XMLSerializer().serializeToString(chordLevel(parseXml(xml), 'medium')) : xml;
     let doc = parseXml(xml);
     if (voiced) { chordLevel(doc, level); xml = new XMLSerializer().serializeToString(doc); }
-    this.soundXml = xml;
     this.level = level;
     // chord symbols that never sound (two on one beat: only the one nearest the beat is played) are marked here and not drawn (taken out
     // below, once the piano part and the capo are made from all the chords); what plays (soundXml) is untouched, and while the chords

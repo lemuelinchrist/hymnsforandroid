@@ -442,11 +442,12 @@ export function silentChords(doc) {
   return A.harms.filter((h) => !kept.has(h)).map((h) => ({m: bars.indexOf(h.el.parentNode), t: h.el.getAttribute('tstamp'), ch: h.ch, el: h.el}));
 }
 
-export function scoreOf(doc, choice, {hands = false, loop = false} = {}) {
+export function scoreOf(doc, choice, {hands = false, loop = false, voices = true} = {}) {
   // a sheet with its four voices plays them as written in Chorale (and under the melody alone): the hymnal's own parts, not a
-  // part made from the chords; any other style is made from the chords as usual
+  // part made from the chords; any other style is made from the chords as usual. voices: false (the sheet at its Medium or Easy
+  // level) plays the melody with the chords, or the style, as any other sheet does
   const chorale = !!(choice && choice.lh && choice.lh.family === 'dynamic' && choice.lh.kind === 'chorale');
-  const useParts = isVoiced(doc) && (!(hands && choice) || chorale);
+  const useParts = voices && isVoiced(doc) && (!(hands && choice) || chorale);
   const A = analyse(doc, hands && choice && !useParts ? choice : {lh: null, rh: {add: 0}}, loop);
   if (!A) return null;
   const {M, bars, notes, chords, gapG} = A;

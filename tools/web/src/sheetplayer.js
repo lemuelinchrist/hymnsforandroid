@@ -75,13 +75,14 @@ export function createSheetPlayer(view, {tune, store, stopTune, onchange, onprog
   const handsOn = () => !!(!view.state.melody && view.piano && !view.state.guitar && view.state.staff);
   const strumOn = () => !!(view.state.guitar && view.strum);   // the guitar sheet always plays strummed
   const accompaniment = () => (handsOn() ? view.piano : strumOn() ? strumChoice(view.strum, view.info.capo) : null);
-  const choiceNow = () => JSON.stringify([accompaniment(), prefs.loop]);
+  const voicesNow = () => view.level === 'original';   // the written voices play at the Original level only (a sheet without voices has none)
+  const choiceNow = () => JSON.stringify([accompaniment(), prefs.loop, voicesNow()]);
   const stale = () => !score || scoreXml !== view.soundXml || scoreChoice !== choiceNow();
   function currentScore() {
     if (!stale()) return score;
     const doc = new DOMParser().parseFromString(view.soundXml, 'application/xml');
     const with_ = accompaniment();
-    score = scoreOf(doc, with_ || view.piano, {hands: !!with_, loop: prefs.loop});
+    score = scoreOf(doc, with_ || view.piano, {hands: !!with_, loop: prefs.loop, voices: voicesNow()});
     scoreXml = view.soundXml; scoreChoice = choiceNow();
     totalBars = score ? score.bars : 0;
     return score;
