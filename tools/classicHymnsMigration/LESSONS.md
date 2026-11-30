@@ -250,3 +250,13 @@ has a chord on every beat). What we do instead:
   such (E252 bar 4, C°7); short chromatic passing ones are left out.
 - `tools/fix_naturals.py` reads a double sharp (`accid="x"`), first met in E26.
 - The checker of `apply_polish.py` does not know `m7♭5` (E252 bar 19); the viewer reads it.
+
+## 13. Batch 5 (2026-11-30): 100 sheets, 63 tunes (E294 to E434 with their tune-mates)
+
+- Same method as sections 11 and 12. More of these tunes move a chord on every beat (E327, E332, E339, E366, E411): there the walking bass is kept
+  and only the half-beat passing chords and the leaps under one chord are left out.
+- Augmented-sixth and chromatic chords: an augmented sixth that goes to the cadential 6/4 is written as the dominant seventh it sounds like
+  (E420 D♭7 → F/C); a ♯iv°7 that goes to I6/4 as the dominant it stands for (E390 F♯°7 → D7/F♯); a diminished chord held two beats over a pedal as
+  its dominant over the pedal (E420 C7/B♭).
+- A sus or added-ninth chord on the first beat is named by its resolution (E373 C9sus → C7, E414 D7sus → D7, G7sus → G7, E432 Esus4 → Em).
+- Reviewers now serve a frozen copy of the build (`scratchpad/dist<n>`) so a later build cannot change a page that is being reviewed.
