@@ -260,3 +260,13 @@ has a chord on every beat). What we do instead:
   its dominant over the pedal (E420 C7/B♭).
 - A sus or added-ninth chord on the first beat is named by its resolution (E373 C9sus → C7, E414 D7sus → D7, G7sus → G7, E432 Esus4 → Em).
 - Reviewers now serve a frozen copy of the build (`scratchpad/dist<n>`) so a later build cannot change a page that is being reviewed.
+
+## 14. Batch 6 (2026-11-30): 101 sheets, 65 tunes (E435 to E585 with their tune-mates)
+
+- In 6/4 and 9/4 a "beat" for the neighbour rule is the dotted half: a 6/4 or colour chord over a pedal that lasts three quarters or less is left
+  out (E447, E498, E503, E513, E529, E584).
+- Augmented chords: a V+ that leads to I or IV is kept as written (E486 F+ → B♭, E493 G+ → C, E565 A♭+ → D♭); one with the seventh in it is a
+  dominant seventh. Borrowed chords are kept: minor iv (E523 Fm/A♭, E546 D♭m, E562 B♭m/F), ♭VI (E530 F♭ written E), minor v (E508 A♭m/C♭).
+- Unison bars and unison pickups take hymnal.net's chord (E467 C, E567 C7, E469 bars 17–20 the chord already sounding).
+- E993 (a tune-mate in this batch) stays without voices: STATUS.tsv has it skipped (its MIDI has another melody).
+
