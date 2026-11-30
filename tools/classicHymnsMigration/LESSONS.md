@@ -210,3 +210,18 @@ has a chord on every beat). What we do instead:
 - Polished chords are checked against the voices and hymnal.net before they are shown (a bass note outside its chord with two other voices outside it is a flag;
   most flags are walks): E11 family, E934/E958 and E418 were corrected this way.
 - `tests/levels.cjs` runs the three levels and playing in a browser for given hymns.
+
+## 10. Polishing the Original chords by hand (2026-11-30, batch 2: 50 sheets, 20 tunes)
+
+- **Which hymns**: voiced on `classic/sheets`, a four-part MIDI, the melody the same as hymnal.net's (or only the last note longer), whole tunes
+  in hymn-number order (E3 to E42 and their tune-mates).
+- **How**: `python3 tools/polish_view.py <hymn>` prints the four voices at every moment a voice moves, with the chord they make and hymnal.net's
+  chords. The polished chords go in `polished.tsv` (one line a tune, `bar: tstamp chord, ...`), and `python3 tools/apply_polish.py --write <hymn>...`
+  grafts the voices onto the hymnal.net sheet (graft_voices.py) and writes them, for every hymn of the tune with the same melody (a tune can have
+  more than one STATUS.tsv row: E41 and E1128).
+- **What is kept**: a chord a beat where the harmony moves, walking and slash basses, secondary dominants (V/V, V/ii), cadential 6/4 (B♭/F → F7),
+  the 7th where it sounds. **Left out**: neighbour and passing chords that come back within a beat (a 6/4 over a pedal, a sus or maj7 from a
+  passing melody note), an anticipation of the next bar's chord on the last half beat, a bass leaping under one chord, a chord repeated at a bar's
+  start. Diminished sevenths are written as the dominant they stand for (B°7 → G7/B, F♯°7 → D7/F♯). Unison bars take hymnal.net's chord.
+- **The checks** of apply_polish.py report a chord whose bass note is outside it, or with two voices outside it: in this batch the ones left are
+  appoggiaturas on the beat (E5 bar 3, E19 bars 18 and 20, E32 bar 2) and unison bars (E18 bar 16, E21 bars 6 and 12).
