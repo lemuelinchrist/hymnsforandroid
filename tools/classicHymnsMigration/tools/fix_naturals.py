@@ -10,7 +10,7 @@ import re, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import midi_to_sheet as M
 
-ACC = {'s': 1, 'f': -1, 'n': 0, 'ss': 2, 'ff': -2}
+ACC = {'s': 1, 'f': -1, 'n': 0, 'ss': 2, 'x': 2, 'ff': -2}
 NAME = {1: 's', -1: 'f', 0: 'n', 2: 'ss', -2: 'ff'}
 
 

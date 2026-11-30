@@ -236,3 +236,17 @@ has a chord on every beat). What we do instead:
 - The corrections were mostly: a bass leaping under one chord, a 6/4 or sus over a pedal, a cadential 6/4 -> V7 written as two chords instead of
   three, unison bars given hymnal.net's chord, and a few chromatic passing chords (B°7, F♯°7) left out.
 - Tune-mates whose melody differs from the polished hymn are skipped (E151 and E1301 for E128, E422 and E893 for E142).
+
+## 12. Batch 4 (2026-11-30): 100 sheets, 48 tunes (E145 to E293 with their tune-mates)
+
+- **What is left** after this batch: 475 sheets in 357 tunes that qualify (voiced on `classic/sheets`, a four-part MIDI, the melody the same as
+  hymnal.net's or only its last note longer). Not in this process yet: about 60 sheets with a "mostly four-part" MIDI and about 115 whose melody
+  differs from hymnal.net's (E1, E7, E26, E36, E53 are among them).
+- **A neighbour 6/4 over a pedal** is left out when it lasts a beat or less; one that holds two beats or more (E241 B♭/F, E286 B♭m7/A♭, E159 Cm7/B♭)
+  is a chord of its own and is written.
+- **Misread names in the draft** to watch for: a 6th colour read as the relative minor over the same bass (F♯m/A for A, Am/C for C), a sus or
+  added-tone chord (C7sus → C7, F7 with a 13 → F7), an augmented passing chord (D+ → D7 when it goes to G; dropped when it only passes), a diminished
+  seventh spelled as a dominant on the wrong root (E♭7/G for C♯°7 over G). Common-tone diminished chords that hold a whole bar are written as
+  such (E252 bar 4, C°7); short chromatic passing ones are left out.
+- `tools/fix_naturals.py` reads a double sharp (`accid="x"`), first met in E26.
+- The checker of `apply_polish.py` does not know `m7♭5` (E252 bar 19); the viewer reads it.
