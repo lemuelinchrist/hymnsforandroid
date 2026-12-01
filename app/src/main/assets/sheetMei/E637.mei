@@ -290,7 +290,7 @@
 <note xml:id="n53" pname="b" oct="3" dur="2" dots="1">
 <verse n="1"><syl eol="1">rest.</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v142" dur="2" dots="1" pname="d" oct="3" accid.ges="s"/></layer></staff>
+<layer n="2"><space xml:id="v142" dur="2" dots="1"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v143" dur="2" dots="1" pname="d" oct="3" accid.ges="s"/></layer><layer n="2"><note xml:id="v144" dur="2" dots="1" pname="b" oct="2"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">B</harm>
 <harm staff="1" tstamp="1" place="above">B</harm>

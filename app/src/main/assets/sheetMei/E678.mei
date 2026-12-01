@@ -77,7 +77,7 @@
 <verse n="1"><syl>look</syl></verse></note>
 </beam>
 </layer>
-<layer n="2"><note xml:id="v39" dur="4" pname="b" oct="2" accid.ges="f"/><note xml:id="v40" dur="4" pname="b" oct="3" accid.ges="f"/><note xml:id="v41" dur="8" pname="b" oct="2" accid.ges="f"/><note xml:id="v42" dur="8" pname="b" oct="3" accid.ges="f"/><note xml:id="v43" dur="8" pname="c" oct="4"/><note xml:id="v44" dur="8" pname="d" oct="4"/></layer></staff>
+<layer n="2"><space xml:id="v39" dur="4"/><note xml:id="v40" dur="4" pname="b" oct="3" accid.ges="f"/><space xml:id="v41" dur="8"/><note xml:id="v42" dur="8" pname="b" oct="3" accid.ges="f"/><note xml:id="v43" dur="8" pname="c" oct="4"/><note xml:id="v44" dur="8" pname="d" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v45" dur="4" pname="b" oct="2" accid.ges="f"/><note xml:id="v46" dur="4" pname="f" oct="3"/><note xml:id="v47" dur="4" pname="b" oct="2" accid.ges="f"/><note xml:id="v48" dur="8" pname="c" oct="4"/><note xml:id="v49" dur="8" pname="d" oct="4"/></layer><layer n="2"><note xml:id="v50" dur="4" pname="b" oct="1" accid.ges="f"/><note xml:id="v51" dur="4" pname="d" oct="3"/><note xml:id="v52" dur="4" pname="b" oct="1" accid.ges="f"/><note xml:id="v53" dur="8" pname="c" oct="4"/><note xml:id="v54" dur="8" pname="d" oct="4"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">B♭</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">B♭/D</harm>

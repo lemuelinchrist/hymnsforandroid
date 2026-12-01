@@ -47,7 +47,7 @@
 <verse n="1"><syl wordpos="i" con="d">Jer</syl></verse></note>
 </beam>
 </layer>
-<layer n="2"><note xml:id="v19" dur="2" pname="e" oct="4" accid.ges="f"/><note xml:id="v20" dur="8" pname="c" oct="3"/><note xml:id="v21" dur="8" pname="e" oct="4" accid.ges="f"/></layer></staff>
+<layer n="2"><note xml:id="v19" dur="2" pname="e" oct="4" accid.ges="f"/><space xml:id="v20" dur="8"/><note xml:id="v21" dur="8" pname="e" oct="4" accid.ges="f"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v22" dur="2" pname="b" oct="3" accid.ges="f"/><note xml:id="v23" dur="8" pname="c" oct="3"/><note xml:id="v24" dur="8" pname="b" oct="2" accid="n"/></layer><layer n="2"><note xml:id="v25" dur="2" pname="g" oct="3"/><note xml:id="v26" dur="8" pname="c" oct="3"/><note xml:id="v27" dur="8" pname="b" oct="2" accid="n"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">E♭/G</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">A♭</harm>

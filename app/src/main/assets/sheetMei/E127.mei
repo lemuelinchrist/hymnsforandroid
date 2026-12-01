@@ -53,7 +53,7 @@
 <verse n="1"><syl>of</syl></verse></note>
 </beam>
 </layer>
-<layer n="2"><note xml:id="v22" dur="4" dots="1" pname="d" oct="4"/><note xml:id="v23" dur="4" dots="1" pname="f" oct="3" accid.ges="s"/><note xml:id="v24" dur="8" pname="f" oct="3" accid.ges="s"/><note xml:id="v25" dur="8" pname="d" oct="4"/><note xml:id="v26" dur="8" pname="f" oct="3" accid.ges="s"/></layer></staff>
+<layer n="2"><note xml:id="v22" dur="4" dots="1" pname="d" oct="4"/><space xml:id="v23" dur="4" dots="1"/><space xml:id="v24" dur="8"/><note xml:id="v25" dur="8" pname="d" oct="4"/><space xml:id="v26" dur="8"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v27" dur="4" dots="1" pname="f" oct="3" accid.ges="s"/><note xml:id="v28" dur="4" dots="1" pname="f" oct="3" accid.ges="s"/><note xml:id="v29" dur="8" pname="f" oct="3" accid.ges="s"/><note xml:id="v30" dur="8" pname="g" oct="3"/><note xml:id="v31" dur="8" pname="f" oct="3" accid.ges="s"/></layer><layer n="2"><note xml:id="v32" dur="4" dots="1" pname="d" oct="3"/><note xml:id="v33" dur="4" dots="1" pname="d" oct="3"/><note xml:id="v34" dur="4" pname="d" oct="3"/><note xml:id="v35" dur="8" pname="d" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">D</harm>
 <harm type="medium" staff="1" tstamp="7" place="above">D/A</harm>

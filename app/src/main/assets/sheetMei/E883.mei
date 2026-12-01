@@ -154,7 +154,7 @@
 <note xml:id="n35" pname="b" oct="3" dur="2">
 <verse n="1"><syl eol="1">through!</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v81" dur="4" pname="b" oct="3"/><note xml:id="v82" dur="4" pname="a" oct="3" accid.ges="s"/><note xml:id="v83" dur="2" pname="d" oct="3" accid.ges="s"/></layer></staff>
+<layer n="2"><note xml:id="v81" dur="4" pname="b" oct="3"/><note xml:id="v82" dur="4" pname="a" oct="3" accid.ges="s"/><space xml:id="v83" dur="2"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v84" dur="4" pname="f" oct="3" accid.ges="s"/><note xml:id="v85" dur="4" pname="e" oct="3"/><note xml:id="v86" dur="2" pname="d" oct="3" accid.ges="s"/></layer><layer n="2"><note xml:id="v87" dur="4" pname="f" oct="3" accid.ges="s"/><note xml:id="v88" dur="4" pname="f" oct="2" accid.ges="s"/><note xml:id="v89" dur="2" pname="b" oct="2"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">F♯7</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">B</harm>

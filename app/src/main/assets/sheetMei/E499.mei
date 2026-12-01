@@ -109,7 +109,7 @@
 <note xml:id="n21" pname="d" oct="4" dur="1">
 <verse n="1"><syl>lives.</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v55" dur="1" pname="f" oct="3" accid.ges="s"/></layer></staff>
+<layer n="2"><space xml:id="v55" dur="1"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v56" dur="1" pname="f" oct="3" accid.ges="s"/></layer><layer n="2"><note xml:id="v57" dur="1" pname="d" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">D</harm>
 <harm staff="1" tstamp="1" place="above">D</harm>
@@ -123,7 +123,7 @@
 <note xml:id="n24" pname="g" oct="4" dur="4">
 <verse n="1"><syl>I</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v58" dur="2" pname="f" oct="3" accid.ges="s"/><note xml:id="v59" dur="4" pname="d" oct="4"/><note xml:id="v60" dur="4" pname="d" oct="4"/></layer></staff>
+<layer n="2"><space xml:id="v58" dur="2"/><note xml:id="v59" dur="4" pname="d" oct="4"/><note xml:id="v60" dur="4" pname="d" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v61" dur="2" pname="f" oct="3" accid.ges="s"/><note xml:id="v62" dur="4" pname="a" oct="3"/><note xml:id="v63" dur="4" pname="b" oct="3"/></layer><layer n="2"><note xml:id="v64" dur="2" pname="d" oct="3"/><note xml:id="v65" dur="4" pname="d" oct="3"/><note xml:id="v66" dur="4" pname="d" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">D</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">D7</harm>
@@ -136,7 +136,7 @@
 <verse n="1"><syl>been</syl></verse></note>
 <note xml:id="n27" pname="d" oct="4" dur="4"/>
 </layer>
-<layer n="2"><note xml:id="v67" dur="2" dots="1" pname="d" oct="4"/><note xml:id="v68" dur="4" pname="f" oct="3" accid.ges="s"/></layer></staff>
+<layer n="2"><note xml:id="v67" dur="2" dots="1" pname="d" oct="4"/><space xml:id="v68" dur="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v69" dur="2" pname="b" oct="3"/><note xml:id="v70" dur="4" pname="a" oct="3"/><note xml:id="v71" dur="4" pname="f" oct="3" accid.ges="s"/></layer><layer n="2"><note xml:id="v72" dur="2" dots="1" pname="d" oct="3"/><note xml:id="v73" dur="4" pname="c" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">G/D</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">D</harm>
@@ -229,7 +229,7 @@
 <note xml:id="n43" pname="d" oct="4" dur="4">
 <verse n="1"><syl>no</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v109" dur="2" pname="d" oct="4"/><note xml:id="v110" dur="4" pname="d" oct="4"/><note xml:id="v111" dur="4" pname="f" oct="3" accid.ges="s"/></layer></staff>
+<layer n="2"><note xml:id="v109" dur="2" pname="d" oct="4"/><note xml:id="v110" dur="4" pname="d" oct="4"/><space xml:id="v111" dur="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v112" dur="2" pname="g" oct="3"/><note xml:id="v113" dur="4" pname="f" oct="3" accid.ges="s"/><note xml:id="v114" dur="4" pname="f" oct="3" accid.ges="s"/></layer><layer n="2"><note xml:id="v115" dur="2" pname="g" oct="2"/><note xml:id="v116" dur="4" pname="d" oct="3"/><note xml:id="v117" dur="4" pname="c" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">G</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">D</harm>
@@ -279,7 +279,7 @@
 <note xml:id="n54" pname="d" oct="4" dur="4">
 <verse n="1"><syl>But</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v133" dur="2" pname="d" oct="4"/><note xml:id="v134" dur="4" pname="f" oct="3" accid.ges="s"/><note xml:id="v135" dur="4" pname="a" oct="3"/></layer></staff>
+<layer n="2"><note xml:id="v133" dur="2" pname="d" oct="4"/><space xml:id="v134" dur="4"/><note xml:id="v135" dur="4" pname="a" oct="3"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v136" dur="4" dots="1" pname="a" oct="3"/><note xml:id="v137" dur="8" pname="g" oct="3"/><note xml:id="v138" dur="4" pname="f" oct="3" accid.ges="s"/><note xml:id="v139" dur="4" pname="f" oct="3" accid.ges="s"/></layer><layer n="2"><note xml:id="v140" dur="2" dots="1" pname="d" oct="3"/><note xml:id="v141" dur="4" pname="d" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">D</harm>
 <slur startid="#n51" endid="#n53"/>

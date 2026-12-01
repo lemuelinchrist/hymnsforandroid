@@ -25,7 +25,7 @@
 <note xml:id="n5" pname="e" oct="4" dur="4">
 <verse n="1"><syl>Lord</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v4" dur="4" dots="1" pname="d" oct="4"/><note xml:id="v5" dur="8" pname="f" oct="3" accid.ges="s"/><note xml:id="v6" dur="4" pname="f" oct="3" accid.ges="s"/><note xml:id="v7" dur="4" pname="d" oct="4"/></layer></staff>
+<layer n="2"><note xml:id="v4" dur="4" dots="1" pname="d" oct="4"/><space xml:id="v5" dur="8"/><space xml:id="v6" dur="4"/><note xml:id="v7" dur="4" pname="d" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v8" dur="4" dots="1" pname="a" oct="3"/><note xml:id="v9" dur="8" pname="f" oct="3" accid.ges="s"/><note xml:id="v10" dur="4" pname="f" oct="3" accid.ges="s"/><note xml:id="v11" dur="4" pname="g" oct="3"/></layer><layer n="2"><note xml:id="v12" dur="4" dots="1" pname="d" oct="3"/><note xml:id="v13" dur="8" pname="d" oct="3"/><note xml:id="v14" dur="4" pname="d" oct="3"/><note xml:id="v15" dur="4" pname="d" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="4" place="above">A/C♯</harm>
 </measure>
@@ -117,7 +117,7 @@
 <note xml:id="n25" pname="e" oct="4" dur="4">
 <verse n="1"><syl>that</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v64" dur="4" dots="1" pname="d" oct="4"/><note xml:id="v65" dur="8" pname="f" oct="3" accid.ges="s"/><note xml:id="v66" dur="4" pname="f" oct="3" accid.ges="s"/><note xml:id="v67" dur="4" pname="d" oct="4"/></layer></staff>
+<layer n="2"><note xml:id="v64" dur="4" dots="1" pname="d" oct="4"/><space xml:id="v65" dur="8"/><space xml:id="v66" dur="4"/><note xml:id="v67" dur="4" pname="d" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v68" dur="4" dots="1" pname="a" oct="3"/><note xml:id="v69" dur="8" pname="f" oct="3" accid.ges="s"/><note xml:id="v70" dur="4" pname="f" oct="3" accid.ges="s"/><note xml:id="v71" dur="4" pname="g" oct="3"/></layer><layer n="2"><note xml:id="v72" dur="4" dots="1" pname="d" oct="3"/><note xml:id="v73" dur="8" pname="d" oct="3"/><note xml:id="v74" dur="4" pname="d" oct="3"/><note xml:id="v75" dur="4" pname="d" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">D</harm>
 <harm type="medium" staff="1" tstamp="4" place="above">A/C♯</harm>
@@ -256,7 +256,7 @@
 <note xml:id="n55" pname="d" oct="4" dur="4">
 <verse n="1"><syl>for</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v154" dur="4" pname="c" oct="4" accid.ges="s"/><note xml:id="v155" dur="4" pname="d" oct="4"/><note xml:id="v156" dur="4" pname="c" oct="4" accid.ges="s"/><note xml:id="v157" dur="4" pname="f" oct="3" accid.ges="s"/></layer></staff>
+<layer n="2"><note xml:id="v154" dur="4" pname="c" oct="4" accid.ges="s"/><note xml:id="v155" dur="4" pname="d" oct="4"/><note xml:id="v156" dur="4" pname="c" oct="4" accid.ges="s"/><space xml:id="v157" dur="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v158" dur="4" pname="a" oct="3"/><note xml:id="v159" dur="4" pname="a" oct="3"/><note xml:id="v160" dur="4" pname="g" oct="3"/><note xml:id="v161" dur="4" pname="f" oct="3" accid.ges="s"/></layer><layer n="2"><note xml:id="v162" dur="4" pname="e" oct="3"/><note xml:id="v163" dur="4" pname="d" oct="3"/><note xml:id="v164" dur="4" pname="a" oct="2"/><note xml:id="v165" dur="4" pname="b" oct="2"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">G</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">D/F♯</harm>
@@ -288,7 +288,7 @@
 <verse n="1"><syl eol="1">God.</syl></verse></note>
 <rest xml:id="r61" dur="4"/>
 </layer>
-<layer n="2"><note xml:id="v178" dur="2" dots="1" pname="f" oct="3" accid.ges="s"/><rest xml:id="v179" dur="4"/></layer></staff>
+<layer n="2"><space xml:id="v178" dur="2" dots="1"/><rest xml:id="v179" dur="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v180" dur="2" dots="1" pname="f" oct="3" accid.ges="s"/><rest xml:id="v181" dur="4"/></layer><layer n="2"><note xml:id="v182" dur="2" dots="1" pname="d" oct="3"/><rest xml:id="v183" dur="4"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">D</harm>
 <harm staff="1" tstamp="1" place="above">D</harm>

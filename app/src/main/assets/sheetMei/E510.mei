@@ -191,7 +191,7 @@
 <note xml:id="n33" pname="d" oct="4" dur="2" dots="1">
 <verse n="1"><syl eol="1">I!</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v87" dur="2" dots="1" pname="f" oct="3" accid.ges="s" tie="i"/></layer></staff>
+<layer n="2"><space xml:id="v87" dur="2" dots="1"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v88" dur="2" dots="1" pname="f" oct="3" accid.ges="s" tie="i"/></layer><layer n="2"><note xml:id="v89" dur="2" dots="1" pname="d" oct="3" tie="i"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">G/D</harm>
 <tie startid="#n33" endid="#n34"/>
@@ -201,7 +201,7 @@
 <note xml:id="n34" pname="d" oct="4" dur="2"/>
 <rest xml:id="r35" dur="4"/>
 </layer>
-<layer n="2"><note xml:id="v90" dur="2" pname="f" oct="3" accid.ges="s" tie="t"/><rest xml:id="v91" dur="4"/></layer></staff>
+<layer n="2"><space xml:id="v90" dur="2"/><rest xml:id="v91" dur="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v92" dur="2" pname="f" oct="3" accid.ges="s" tie="t"/><rest xml:id="v93" dur="4"/></layer><layer n="2"><note xml:id="v94" dur="2" pname="d" oct="3" tie="t"/><rest xml:id="v95" dur="4"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">D</harm>
 </measure>

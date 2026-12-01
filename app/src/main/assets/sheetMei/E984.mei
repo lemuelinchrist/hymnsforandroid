@@ -66,7 +66,7 @@
 <note xml:id="n15" pname="g" oct="4" dur="1" dots="1">
 <verse n="1"><syl eol="1">throne,</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v43" dur="2" dots="1" pname="c" oct="4"/><note xml:id="v44" dur="2" pname="d" oct="3"/><note xml:id="v45" dur="4" pname="e" oct="3"/></layer></staff>
+<layer n="2"><note xml:id="v43" dur="2" dots="1" pname="c" oct="4"/><space xml:id="v44" dur="2"/><space xml:id="v45" dur="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v46" dur="2" dots="1" pname="e" oct="3"/><note xml:id="v47" dur="2" pname="d" oct="3"/><note xml:id="v48" dur="4" pname="e" oct="3"/></layer><layer n="2"><note xml:id="v49" dur="2" dots="1" pname="c" oct="3"/><note xml:id="v50" dur="2" pname="d" oct="3"/><note xml:id="v51" dur="4" pname="e" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">Gm/B♭</harm>
 <harm type="medium" staff="1" tstamp="4" place="above">C7</harm>
@@ -102,7 +102,7 @@
 <note xml:id="n23" pname="f" oct="4" dur="2" dots="1">
 <verse n="1"><syl eol="1" wordpos="t">ing</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v70" dur="2" dots="1" pname="f" oct="3"/><note xml:id="v71" dur="2" dots="1" pname="c" oct="4"/></layer></staff>
+<layer n="2"><space xml:id="v70" dur="2" dots="1"/><note xml:id="v71" dur="2" dots="1" pname="c" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v72" dur="2" dots="1" pname="f" oct="3"/><note xml:id="v73" dur="4" pname="f" oct="3"/><note xml:id="v74" dur="4" pname="e" oct="3"/><note xml:id="v75" dur="4" pname="d" oct="3"/></layer><layer n="2"><note xml:id="v76" dur="2" dots="1" pname="a" oct="2"/><note xml:id="v77" dur="2" dots="1" pname="a" oct="2" accid="f"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">Am</harm>
 <harm type="medium" staff="1" tstamp="4" place="above">Dm</harm>

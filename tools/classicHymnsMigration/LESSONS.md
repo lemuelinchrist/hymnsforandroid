@@ -454,3 +454,14 @@ E895, E97) and E379, E393 and E992 (another number of bars).
   four-part setting) and E398, E1154, E1340, E1343 (the melody is not the MIDI's top voice) are in SCANS.tsv.
 - E1083 moves chromatically over held chords (A♭, A♭+, A♭6, A♭7 under the melody's E♭, E, F, G♭): the augmented and sixth chords are
   passing notes over the held chord and are left out of the Original level.
+
+## 26. Low alto notes that double the tenor or bass (2026-12-01)
+
+- Where the MIDI has fewer than four notes sounding (a unison line, the bass alone under the melody, a pickup), add_voices.py gave
+  the alto the tenor's or bass's note, and it printed three or four ledger lines under the treble staff (E1204 bars 1-3, reported by
+  the reader). `tools/low_alto.py` finds alto notes under G3 that the tenor or bass sounds at the same moment (the same note or an
+  octave away) and replaces them with `<space>` (nothing printed or played; the note still sounds in the tenor or bass): 1,458
+  notes in 465 English sheets. The sound of every other note was compared before and after (the player's accidental carry over a
+  staff's layers): no change. polish_view.py and written_accidentals.py now count `<space>` in a layer's time.
+- About 150 low alto notes double nothing (one to four in about 70 sheets, mostly F-sharp 3 to D3, and 34 in E1336, whose MIDI is
+  piano-like): left as they are; `low_alto.py` lists them.

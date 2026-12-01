@@ -174,7 +174,7 @@
 <note xml:id="n32" pname="d" oct="4" dur="2" dots="1">
 <verse n="1"><syl eol="1">way.</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v96" dur="2" dots="1" pname="f" oct="3" accid.ges="s"/></layer></staff>
+<layer n="2"><space xml:id="v96" dur="2" dots="1"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v97" dur="2" dots="1" pname="f" oct="3" accid.ges="s"/></layer><layer n="2"><note xml:id="v98" dur="2" dots="1" pname="d" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">G/D</harm>
 <tie startid="#n32" endid="#n33"/>

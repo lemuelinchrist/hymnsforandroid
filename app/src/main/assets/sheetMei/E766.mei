@@ -175,7 +175,7 @@
 <verse n="1"><syl>in</syl></verse></note>
 </beam>
 </layer>
-<layer n="2"><note xml:id="v106" dur="2" dots="1" pname="e" oct="3"/><note xml:id="v107" dur="8" pname="e" oct="4"/><note xml:id="v108" dur="8" pname="e" oct="4"/><note xml:id="v109" dur="8" pname="e" oct="4"/></layer></staff>
+<layer n="2"><space xml:id="v106" dur="2" dots="1"/><note xml:id="v107" dur="8" pname="e" oct="4"/><note xml:id="v108" dur="8" pname="e" oct="4"/><note xml:id="v109" dur="8" pname="e" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v110" dur="2" dots="1" pname="e" oct="3"/><note xml:id="v111" dur="8" pname="c" oct="4"/><note xml:id="v112" dur="8" pname="c" oct="4"/><note xml:id="v113" dur="8" pname="c" oct="4"/></layer><layer n="2"><note xml:id="v114" dur="2" dots="1" pname="c" oct="3"/><note xml:id="v115" dur="8" pname="c" oct="3"/><note xml:id="v116" dur="8" pname="c" oct="3"/><note xml:id="v117" dur="8" pname="c" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">C</harm>
 <harm type="medium" staff="1" tstamp="7" place="above">G7</harm>
@@ -330,7 +330,7 @@
 <note xml:id="n80" pname="c" oct="4" dur="4" dots="1"/>
 <rest xml:id="r81" dur="4" dots="1"/>
 </layer>
-<layer n="2"><note xml:id="v214" dur="2" dots="1" pname="e" oct="3"/><rest xml:id="v215" dur="4" dots="1"/></layer></staff>
+<layer n="2"><space xml:id="v214" dur="2" dots="1"/><rest xml:id="v215" dur="4" dots="1"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v216" dur="2" dots="1" pname="e" oct="3"/><rest xml:id="v217" dur="4" dots="1"/></layer><layer n="2"><note xml:id="v218" dur="2" dots="1" pname="c" oct="3"/><rest xml:id="v219" dur="4" dots="1"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">C</harm>
 <tie startid="#n79" endid="#n80"/>

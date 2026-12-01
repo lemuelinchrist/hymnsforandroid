@@ -280,7 +280,7 @@
 <note xml:id="n60" pname="e" oct="4" dur="2">
 <verse n="1"><syl eol="1">AM.”</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v175" dur="4" pname="f" oct="3"/><note xml:id="v176" dur="4" pname="b" oct="3" accid.ges="f"/><note xml:id="v177" dur="2" pname="b" oct="3" accid.ges="f"/></layer></staff>
+<layer n="2"><space xml:id="v175" dur="4"/><note xml:id="v176" dur="4" pname="b" oct="3" accid.ges="f"/><note xml:id="v177" dur="2" pname="b" oct="3" accid.ges="f"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v178" dur="4" pname="f" oct="3"/><note xml:id="v179" dur="4" pname="a" oct="3" accid.ges="f"/><note xml:id="v180" dur="2" pname="g" oct="3"/></layer><layer n="2"><note xml:id="v181" dur="4" pname="a" oct="2" accid.ges="f"/><note xml:id="v182" dur="4" pname="b" oct="2" accid.ges="f"/><note xml:id="v183" dur="2" pname="e" oct="2" accid.ges="f"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">B♭7</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">E♭</harm>

@@ -31,7 +31,7 @@
 <verse n="1"><syl>the</syl></verse></note>
 </beam>
 </layer>
-<layer n="2"><note xml:id="v7" dur="4" dots="1" pname="d" oct="4"/><note xml:id="v8" dur="8" pname="f" oct="3" accid.ges="s"/><note xml:id="v9" dur="8" pname="d" oct="4"/><note xml:id="v10" dur="8" pname="d" oct="4"/></layer></staff>
+<layer n="2"><note xml:id="v7" dur="4" dots="1" pname="d" oct="4"/><space xml:id="v8" dur="8"/><note xml:id="v9" dur="8" pname="d" oct="4"/><note xml:id="v10" dur="8" pname="d" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v11" dur="4" dots="1" pname="a" oct="3"/><note xml:id="v12" dur="8" pname="f" oct="3" accid.ges="s"/><note xml:id="v13" dur="8" pname="a" oct="3"/><note xml:id="v14" dur="8" pname="b" oct="3"/></layer><layer n="2"><note xml:id="v15" dur="4" dots="1" pname="d" oct="3"/><note xml:id="v16" dur="8" pname="d" oct="3"/><note xml:id="v17" dur="8" pname="d" oct="3"/><note xml:id="v18" dur="8" pname="d" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">D</harm>
 <harm type="medium" staff="1" tstamp="3.5000" place="above">A7/E</harm>
@@ -85,7 +85,7 @@
 <verse n="1"><syl>the</syl></verse></note>
 </beam>
 </layer>
-<layer n="2"><note xml:id="v43" dur="2" pname="c" oct="4" accid.ges="s"/><note xml:id="v44" dur="8" dots="1" pname="f" oct="3" accid.ges="s"/><note xml:id="v45" dur="16" pname="d" oct="4"/></layer></staff>
+<layer n="2"><note xml:id="v43" dur="2" pname="c" oct="4" accid.ges="s"/><space xml:id="v44" dur="8" dots="1"/><note xml:id="v45" dur="16" pname="d" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v46" dur="2" pname="a" oct="3"/><note xml:id="v47" dur="8" dots="1" pname="f" oct="3" accid.ges="s"/><note xml:id="v48" dur="16" pname="g" oct="3"/></layer><layer n="2"><note xml:id="v49" dur="2" pname="a" oct="2"/><note xml:id="v50" dur="8" dots="1" pname="d" oct="3"/><note xml:id="v51" dur="16" pname="d" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">A</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">A/C♯</harm>
@@ -104,7 +104,7 @@
 <verse n="1"><syl wordpos="i" con="d">be</syl></verse></note>
 </beam>
 </layer>
-<layer n="2"><note xml:id="v52" dur="4" dots="1" pname="d" oct="4"/><note xml:id="v53" dur="8" pname="f" oct="3" accid.ges="s"/><note xml:id="v54" dur="8" pname="d" oct="4"/><note xml:id="v55" dur="8" pname="d" oct="4"/></layer></staff>
+<layer n="2"><note xml:id="v52" dur="4" dots="1" pname="d" oct="4"/><space xml:id="v53" dur="8"/><note xml:id="v54" dur="8" pname="d" oct="4"/><note xml:id="v55" dur="8" pname="d" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v56" dur="4" dots="1" pname="a" oct="3"/><note xml:id="v57" dur="8" pname="f" oct="3" accid.ges="s"/><note xml:id="v58" dur="8" pname="a" oct="3"/><note xml:id="v59" dur="8" pname="b" oct="3"/></layer><layer n="2"><note xml:id="v60" dur="4" dots="1" pname="d" oct="3"/><note xml:id="v61" dur="8" pname="d" oct="3"/><note xml:id="v62" dur="8" pname="d" oct="3"/><note xml:id="v63" dur="8" pname="d" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">D</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">A7/C♯</harm>
@@ -160,7 +160,7 @@
 <verse n="1"><syl wordpos="t">er</syl></verse></note>
 </beam>
 </layer>
-<layer n="2"><note xml:id="v88" dur="2" pname="f" oct="3" accid.ges="s"/><note xml:id="v89" dur="8" dots="1" pname="d" oct="4"/><note xml:id="v90" dur="16" pname="e" oct="4"/></layer></staff>
+<layer n="2"><space xml:id="v88" dur="2"/><note xml:id="v89" dur="8" dots="1" pname="d" oct="4"/><note xml:id="v90" dur="16" pname="e" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v91" dur="2" pname="f" oct="3" accid.ges="s"/><note xml:id="v92" dur="8" dots="1" pname="a" oct="3"/><note xml:id="v93" dur="16" pname="a" oct="3"/></layer><layer n="2"><note xml:id="v94" dur="2" pname="d" oct="3"/><note xml:id="v95" dur="8" dots="1" pname="d" oct="3"/><note xml:id="v96" dur="16" pname="d" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">D</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">A7</harm>
@@ -257,7 +257,7 @@
 <verse n="1"><syl>or</syl></verse></note>
 </beam>
 </layer>
-<layer n="2"><note xml:id="v144" dur="4" dots="1" pname="d" oct="4"/><note xml:id="v145" dur="8" pname="f" oct="3" accid.ges="s"/><note xml:id="v146" dur="8" pname="d" oct="4"/><note xml:id="v147" dur="8" pname="d" oct="4"/></layer></staff>
+<layer n="2"><note xml:id="v144" dur="4" dots="1" pname="d" oct="4"/><space xml:id="v145" dur="8"/><note xml:id="v146" dur="8" pname="d" oct="4"/><note xml:id="v147" dur="8" pname="d" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v148" dur="4" dots="1" pname="a" oct="3"/><note xml:id="v149" dur="8" pname="f" oct="3" accid.ges="s"/><note xml:id="v150" dur="8" pname="a" oct="3"/><note xml:id="v151" dur="8" pname="b" oct="3"/></layer><layer n="2"><note xml:id="v152" dur="4" dots="1" pname="d" oct="3"/><note xml:id="v153" dur="8" pname="d" oct="3"/><note xml:id="v154" dur="8" pname="d" oct="3"/><note xml:id="v155" dur="8" pname="d" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">D</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">A7/C♯</harm>
@@ -307,7 +307,7 @@
 <verse n="1"><syl eol="1">all.</syl></verse></note>
 <rest xml:id="r62" dur="4"/>
 </layer>
-<layer n="2"><note xml:id="v181" dur="2" pname="f" oct="3" accid.ges="s"/><rest xml:id="v182" dur="4"/></layer></staff>
+<layer n="2"><space xml:id="v181" dur="2"/><rest xml:id="v182" dur="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v183" dur="2" pname="f" oct="3" accid.ges="s"/><rest xml:id="v184" dur="4"/></layer><layer n="2"><note xml:id="v185" dur="2" pname="d" oct="3"/><rest xml:id="v186" dur="4"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">G/D</harm>
 <harm type="medium" staff="1" tstamp="2" place="above">D</harm>
