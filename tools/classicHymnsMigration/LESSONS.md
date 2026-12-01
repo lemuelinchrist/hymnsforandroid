@@ -288,3 +288,16 @@ has a chord on every beat). What we do instead:
   (E772, E777 bars 7 and 15, E781, E790, E834, E872); the checker lists them as "voices outside" and they are left as they are.
   A beat-1 sound that is a real chord gets its own name instead (E986 and E990 A7/G before G, E804 F7/E♭ before E♭).
 - Skipped tune-mates (melody differs): E416 (E811's tune), E284 (E839's tune), E1023 and E941 (E915's tune).
+
+## 17. Batch 9 (2026-12-01): 73 sheets, 64 tunes (E1010 to E1348 with their tune-mates), the last of the English four-part tunes
+
+- Neighbour and passing chords over a held bass are dropped and the bar keeps its chord (E1171 bar 1, E1305 Gm7/F over F in bars 2,
+  6, 10, 14, 20 and 30, E1338 D/A between G and G/B).
+- A suspension that lasts a whole beat or more is a chord of its own and gets a name: E1046 D7/G before G, E1085 F/G before G7,
+  E1106 G7/D and D7, E1228 Am7/G before G, E1324 F7/B♭ before B♭. A half-beat one stays inside the chord (E1085 bars 14 and 30,
+  E1228 bar 10, E1141, E1283 bars 8 and 24).
+- The minor iv over a moving bass (E1305 bars 13 and 29, E1348 bars 13 and 29) is written the house way: the half-diminished
+  G-B♭-D♭-F becomes E♭7/G, next to B♭m.
+- A beat where the voices hold only the root and fifth (E1348 bar 4, G-D) gets no new name; the chord before it carries on.
+- Minor tunes (E1222) keep i and V only where the voices say so; the relative-major F that the alto and tenor imply on beat 4 is
+  dropped as part of D minor.
