@@ -325,3 +325,18 @@ The polishing rules of sections 16 and 17 held. Two more:
   head's, the head's polished chords are the starting point (E284 took E839's).
 - A whole beat of a suspension in a one- or two-beat bar is named (E561 and E659 D7/G before Gm, E659 G7/C before C); half a beat
   stays inside the chord.
+
+## 19. Batch 11 (2026-12-01): 39 sheets, 26 melodies whose four-part MIDI never reached classic/sheets
+
+Of the 133 English sheets whose tune has a four-part MIDI (midi_kinds.tsv) but no voices on classic/sheets:
+- 37 had their voices taken out after the listening check of section 8 (piano arpeggio patterns): left out.
+- 52 are still refused by add_voices.py: the melody is not the MIDI's top voice (33), the MIDI's lower notes are not a chorale's (19)
+  or the sheet has tuplets, repeats or endings (3).
+- 41 are accepted when add_voices.py lays the MIDI directly on the hymnal.net sheet. Most had no voices only because the MIDI is
+  in another key than the classic/sheets sheet; add_voices.py transposes it to the hymnal.net key. E456 and E1168 stay out (the
+  MIDI's top voice is a descant from bar 17, section 8). The other 39 got their voices this way, then the same treatment as a
+  grafted sheet: the hymnal.net chords renamed from medium-auto to medium (they are Medium, as on every hymnal.net sheet), the
+  missing naturals written (fix_naturals.py) and the Original chords polished (polished.tsv).
+- E1279 shares E1103's tune but not its melody note for note, so it has its own polished row (the same chords).
+- Neighbour chords over a pedal that change every beat (E1334's E7/A♭ between A♭ chords, the B-natural and D-natural notes against
+  the held A♭) are left out, as in section 16; hymnal.net names them (E/A♭), so Medium still shows them.
