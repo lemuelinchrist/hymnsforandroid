@@ -476,3 +476,6 @@ E895, E97) and E379, E393 and E992 (another number of bars).
   is the "one new low note over held notes" the section 8 score counts. The Original level names the chord once, not each bass note
   (a bass leap under one chord, section 10).
 - `C♯m7♭5/B` is not read by the chord checker: E657 bar 6 is written A7/B (the dominant the half-diminished chord stands for).
+- On review the reader refused E501, E702, E1030, E1278 and E1345 and their tune-mate E1403 (E501's tune): they stay without
+  voices and are listed in SCANS.tsv for a printed page. The other 31 sheets were accepted. E886 plays its fermatas
+  (`requiredFermata`) at 105 bpm.
