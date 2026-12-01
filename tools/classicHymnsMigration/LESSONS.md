@@ -304,3 +304,113 @@ has a chord on every beat). What we do instead:
 - The tune-mates skipped in batches 7 and 8 (E897, E941, E1023) did have their own voices on classic/sheets; only the head's chords
   did not fit their melody. Each melody got its own polished.tsv row (E897; E941, which E1023 shares) and apply_polish.py put them on,
   leaving the heads E666 and E915 as they were. A skipped tune-mate is polished as a head of its own, not left behind.
+
+## 18. Batch 10 (2026-12-01): 57 sheets, 44 tunes whose hymnal.net melody differs a little from the MIDI's
+
+These had voices on classic/sheets (made from the MIDI by midi_to_sheet.py) and the same bars, key and meter as hymnal.net, but were
+left out of batches 2 to 9 because the melodies were not note for note the same. Comparing each hymnal.net melody note with the
+voices sounding under it (classic/sheets) split them:
+
+- 44 sheets differ only in rhythm (the MIDI repeats a note hymnal.net holds, or the reverse): every hymnal.net note is the pitch the
+  MIDI soprano sounds at that moment. Grafted as they are.
+- 14 differ in a few pitches, but every hymnal.net note that differs is a note of the chord the alto, tenor and bass sound there.
+  Grafted as they are.
+- 44 have at least one hymnal.net note outside the chord under it (84 notes, mostly a semitone, F against F-sharp): left for a
+  note-by-note look. 3 more have a different number of bars (E379, E393, E992).
+- E1302 (left out of the pilot for its pitches) passed the check, but its MIDI voices double the melody in the alto and sit on
+  open fifths; it goes back to the hand-check pile.
+
+The polishing rules of sections 16 and 17 held. Two more:
+- A tune-mate skipped earlier (E284 with E839, E416 with E811, E730 with E605) is polished as its own head; where the bars match the
+  head's, the head's polished chords are the starting point (E284 took E839's).
+- A whole beat of a suspension in a one- or two-beat bar is named (E561 and E659 D7/G before Gm, E659 G7/C before C); half a beat
+  stays inside the chord.
+
+## 19. Batch 11 (2026-12-01): 39 sheets, 26 melodies whose four-part MIDI never reached classic/sheets
+
+Of the 133 English sheets whose tune has a four-part MIDI (midi_kinds.tsv) but no voices on classic/sheets:
+- 37 had their voices taken out after the listening check of section 8 (piano arpeggio patterns): left out.
+- 52 are still refused by add_voices.py: the melody is not the MIDI's top voice (33), the MIDI's lower notes are not a chorale's (19)
+  or the sheet has tuplets, repeats or endings (3).
+- 41 are accepted when add_voices.py lays the MIDI directly on the hymnal.net sheet. Most had no voices only because the MIDI is
+  in another key than the classic/sheets sheet; add_voices.py transposes it to the hymnal.net key. E456 and E1168 stay out (the
+  MIDI's top voice is a descant from bar 17, section 8). The other 39 got their voices this way, then the same treatment as a
+  grafted sheet: the hymnal.net chords renamed from medium-auto to medium (they are Medium, as on every hymnal.net sheet), the
+  missing naturals written (fix_naturals.py) and the Original chords polished (polished.tsv).
+- E1279 shares E1103's tune but not its melody note for note, so it has its own polished row (the same chords).
+- Neighbour chords over a pedal that change every beat (E1334's E7/A♭ between A♭ chords, the B-natural and D-natural notes against
+  the held A♭) are left out, as in section 16; hymnal.net names them (E/A♭), so Medium still shows them.
+
+## 20. Batch 12 (2026-12-01): 33 sheets from the note-by-note look at the clash sheets, and three reader mistakes
+
+The 44 sheets of section 18 with a hymnal.net melody note outside the voices were put on a listening page, a few bars around each
+clash: the hymnal.net melody over our voices, the MIDI's melody over them, and, where it was a small step, our voices moved to fit.
+For each tune one answer: it sounds fine as printed, the MIDI's melody is right, fix the voices, or leave it out.
+
+- **Two reading mistakes made 18 of the 44 clashes.** The reader behind the check (and behind polish_view.py) took an accidental
+  written earlier in the bar before the note's own sounding accidental (accid.ges): after an F-natural, an F that sounds F-sharp was
+  read as F. The player reads the sound first. And it kept the first key signature through a change of key between bars (E323 goes
+  from four flats to none at bar 9, E879 from one sharp to four). Read the way the player reads, those 18 sheets (13 tunes) have no
+  clash: the hymnal.net melody is the MIDI's soprano note for note. They are grafted as they are, whatever the answer on the page
+  (E1120 and E244 had "the MIDI is right", which is the same melody). The page now lists only the 20 tunes with a real clash.
+- **Sounds fine as printed** (3 tunes, 5 sheets with a real clash: E1024/E353, E1173/E807, E453): grafted as they are.
+- **The MIDI's melody is right** (5 tunes, 10 sheets: E1092/E875, E1139/E1156/E7/E93, E1149, E422/E893, E545): every hymnal.net melody note
+  that differs from the MIDI's soprano at the same moment takes the MIDI's pitch and spelling; the rhythm and words stay. 13 notes a
+  tune, the most in E545 (6, bars 8, 11 and 12) and E1149 (4, bars 8 and 16: G E becomes E A).
+- **graft_voices.py with a key change**: where the hymnal.net sheet's key differs from our voiced sheet's for a bar, the alto, tenor and
+  bass copied from ours get the accidentals the hymnal.net key needs, each note keeping its sound (respell()). Only E323 and E879 so far.
+- **Accidentals that sound but do not print** (tools/written_accidentals.py): a note whose sound (accid.ges) differs from what the printed
+  bar gives it (an accidental written earlier in the bar on that line of the staff, in any voice, else the key) gets its accidental
+  written. 32 notes in 20 sheets, most of them an alto note after the melody's accidental (E1113 bar 16, E64 bars 2, 6 and 14), five
+  of them hymnal.net melody notes (E142 bar 11, NS405, NS722, NS991). fix_naturals.py does not see these (it skips notes with accid.ges).
+- **polish_auto.py placed a seventh a beat late**: its neighbour rule (X Y X over one bass) compared roots only, so E E7 E7 lost the
+  middle chord and the seventh was written where it was already sounding for a beat. Fixed (the two sides must be the same chord). The
+  hand checks of batches 2 to 11 had caught most of them; 8 were left in 7 sheets (E1064, E1075 twice, E1158, E294, E338, E521, E929)
+  and are moved to the beat where the seventh starts.
+- Polishing as in sections 16 and 17. Third-less tonic chords in a minor key are named minor (E879 Em); a dim7 that comes for one
+  beat over the tonic and goes back (E1092 bar 7, C♯°7 over G) is left out, one before the tonic's return as its dominant over the
+  pedal (E1092 bar 2, D7/G); a double-sharp bass the viewer cannot read is written as its plain name (E237 D♯7/G).
+- E422 bar 11 keeps a cross-relation of the MIDI (an A-flat in the tenor against the bass's A on beat 4); the chord follows the bass (F/A).
+- Still to come from the page: the other 12 tunes (E572, E641, E677, E678, E700, E74, E793, E902, E967, E968, E973 and E1302).
+
+## 21. Batch 13 (2026-12-01): the last 12 clash tunes, answered from the printed hymnal
+
+The answers on the clash page were given again, this time from the printed copy of the hymnal; these are the final ones and replace
+the earlier answers of section 20 where they differ.
+- **Changed answers**: E1139 (with E1156, E7, E93) and E1149 are as printed after all: their melody goes back to hymnal.net's
+  (E1139 bar 12 F, E1149 bars 8 and 16 G E). Their Original chords still fit (B♭, A7). E453 bar 7 beat 4 is an F in the hymnal, not
+  hymnal.net's G♭: the MIDI's note.
+- **The MIDI's melody is right** (9 tunes: E572, E677, E700, E74, E793, E902, E967, E968, E973): 15 melody notes take the MIDI's pitch,
+  as in section 20. E902 bar 12 is an octave lower (D4, not D5).
+- **As printed** (E1302): grafted as it is. Its MIDI voices are thin (open fifths, the alto doubling the melody in bars 9 to 20):
+  the chords there follow the progression the voices outline (Cm7, F7, Dm7, A7/C♯) rather than the two notes sounding.
+- **Fix the voices**: the melody is right and the MIDI's lower notes are wrong. E641 bars 2, 10 and 26, beat 2: the MIDI had the alto,
+  tenor and bass on one low G (G2); the alto is B♭3 (the hymnal), the tenor stays on its G3. E678 bar 2: the MIDI had the three lower
+  voices on B♭1 under the melody's D4; it is a B♭ chord now (alto B♭3, tenor F3, bass B♭2). The rest of E678's MIDI is piano-like too
+  (bass in octaves down to F1, the alto at B♭2 in bar 4): listen to it before the sheet goes out.
+- **E1335** (batch 11): its notes are wrong against the hymnal (the MIDI is a piano part with six voices). Its voices are taken out
+  again (strip_voices.py), so the sheet is hymnal.net's as on master, and its polished row is removed from polished.tsv. E678 (six
+  voices in its MIDI too) is the same kind of MIDI.
+- Spelling of the MIDI voices: midi_to_sheet.py spells a raised note in a flat key as the flat above (D♭ for the C♯ of an A chord in
+  E968 bars 11 to 13, G♭ for the F♯ of D7/F♯ in E74, E1302 and E678, A♯ for B♭ in E967 bar 13). The sound is right; the printed
+  Original level reads oddly there. Not corrected yet (it is in every batch).
+
+## 22. Batch 14 (2026-12-01): 63 sheets, 50 tunes with a "mostly four-part" MIDI
+
+The batches so far took only tunes whose MIDI midi_kind.py calls four-part. 75 English sheets had voices on `classic/sheets` from a
+"mostly four-part" MIDI (some bars are piano-like) and were never grafted; their voices had passed the listening review on master
+before the English sheets went back to v5.11. This batch is the 63 whose hymnal.net melody is the classic/sheets soprano note for
+note (pitches and starts). Left for later: 9 whose melody differs in one to four notes (E1157, E1204, E123, E139, E331, E620, E623,
+E895, E97) and E379, E393 and E992 (another number of bars).
+- Same method as sections 11 to 17 (polish_auto.py drafts, read bar by bar, apply_polish.py).
+- These MIDIs are often written in octaves for a bar or two (the alto, tenor and bass on one note, or a run in unison): those bars
+  take hymnal.net's chord or keep the chord before (E1172, E1240, E1286, E452 bars 17 to 20, E909 bars 9 to 12), and a slash bass is
+  only written where the bass holds a note.
+- A neighbour 6/4 over a held bass is left out also on beat 1 of a bar (E300 bars 4 and 10, E538 bars 3 and 7, E900 bars 10 and 14):
+  the checker lists them as "voices outside", as for suspensions (section 16).
+- Where the draft missed the dominant of a cadence because it lasts half a beat or less, it is written (E387 bar 16 D7 at 4.5, E457 and
+  E1062 C7, E788 A7 at 3.75, E1230 C at 2.5, E1146 D7, E928 bar 17 E7): every phrase ends V -> I.
+- A diminished triad of the leading tone written by the draft on the wrong root (C♯7/E♯ for B-F over F in E1005, C♯7/B for G♯-B-F in
+  E452) is the dominant it stands for (G7/F, E7/B) or, when it comes back within a beat, left out.
+- Tune-mates with a melody that differs in rhythm (E1252 and E558 for E276/E1144, E1080 for E1045, E953 for E1316) have their own rows
+  with the same chords.
