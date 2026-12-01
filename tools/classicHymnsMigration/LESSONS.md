@@ -414,3 +414,16 @@ E895, E97) and E379, E393 and E992 (another number of bars).
   E452) is the dominant it stands for (G7/F, E7/B) or, when it comes back within a beat, left out.
 - Tune-mates with a melody that differs in rhythm (E1252 and E558 for E276/E1144, E1080 for E1045, E953 for E1316) have their own rows
   with the same chords.
+
+## 23. Batch 15 (2026-12-01): seven more from the group with voices ready, and a list of hymns that want a scan
+
+- E139, E331 and E895 differ from the MIDI's melody only in rhythm, E123 and E623 in one note that belongs to the chord under it:
+  grafted as they are (the rule of section 18) and polished.
+- E379 and E393 (one tune): the sheet made from the photo of the printed page (section 8) is used whole, melody and words included,
+  since hymnal.net's last phrase has the wrong rhythm. Its hand-made chords become Medium and the Original chords are polished from its
+  voices (bar 9: the page's C-flat makes F dim over A-flat, written D♭7/A♭).
+- Left for the printed hymnal (a review page): E1157 bars 7 and 15, E1204 and E620 bar 10, E97 bar 7 (a hymnal.net melody note outside
+  the chord of the voices), and E992 (hymnal.net writes seven bars in 3/2; the MIDI holds a half rest at the end of these lines).
+- `SCANS.tsv` lists the hymns for which a scan of the printed page is wanted: sheets voiced from a MIDI with piano-like bars (lower
+  voices in unison or octaves for 10% or more of the moments: E1172, E1005, E1240, E917, E670, E775, E468, E554, E1062, E452, and
+  E678), E1335, and the 196 sheets without voices whose MIDI is not four-part (piano, one line or other).
