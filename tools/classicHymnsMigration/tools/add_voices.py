@@ -162,8 +162,28 @@ def convert(h, write):
     shift = min(range(shift - 11, shift + 12), key=lambda sh: (count(sh), abs(sh - shift)))
     bad = count(shift)
     nmel0 = sum(len(b[2]) for b in bars)
+    timing = ''
+    if bad > max(2, nmel0 // 10):
+        # 2026-12-01: some MIDIs count in another note value than the sheet (a 3/2 or 9/4 sheet over a MIDI in quarters: twice as
+        # fast; a 6/8 sheet over one in quarters: half) or start a pickup earlier or later. Try those readings: the MIDI's time is
+        # stretched by f and moved by off sixteenths (of the sheet) until its top voice is the melody.
+        best = None
+        mel = [n for b in bars for n in b[2]]
+        def top_at(tm): return max([pp for s, e, pp in mnotes if s <= tm < e] or [-99])
+        for f in (0.5, 1, 2):
+            for off in range(-48, 49, 2):
+                tl = [top_at(t0 + ((o - first[0]) * f + off) * q16 + q16 * 0.2) for o, d, p in mel]
+                for sh in range(-12, 13):
+                    b2 = sum(1 for t, (o, d, p) in zip(tl, mel) if (t + sh) % 12 != p % 12)
+                    if best is None or b2 < best[0]: best = (b2, f, off, sh)
+        if best[0] <= max(2, nmel0 // 10) and best[0] < bad:
+            b2, f, off, sh = best
+            mnotes = [(t0 + ((s - t0) - off * q16) / f, t0 + ((e - t0) - off * q16) / f, p) for s, e, p in mnotes]
+            t0 = min(s for s, e, p in mnotes); shift = sh; bad = count(shift)
+            if bad > max(2, nmel0 // 10): bad = b2
+            timing = ', MIDI read %s%s' % ({0.5: 'twice as slow', 2: 'twice as fast', 1: 'at its speed'}[f], ', moved %+d sixteenths' % off if off else '')
     if bad > max(2, nmel0 // 10): return '%s: refused (%d melody notes are not the top voice of the MIDI)' % (h, bad)
-    note = ', %d melody notes differ from the MIDI top' % bad if bad else ''
+    note = timing + (', %d melody notes differ from the MIDI top' % bad if bad else '')
     hand = h in HAND
     vs = voices(bars, mnotes, div, shift, t0, first[0])
     # a MIDI that is a piano accompaniment (broken chords, sixteenths in the lower voices) or has one line only is no four-part setting:
