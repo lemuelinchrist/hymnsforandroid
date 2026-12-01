@@ -372,3 +372,25 @@ For each tune one answer: it sounds fine as printed, the MIDI's melody is right,
   pedal (E1092 bar 2, D7/G); a double-sharp bass the viewer cannot read is written as its plain name (E237 D♯7/G).
 - E422 bar 11 keeps a cross-relation of the MIDI (an A-flat in the tenor against the bass's A on beat 4); the chord follows the bass (F/A).
 - Still to come from the page: the other 12 tunes (E572, E641, E677, E678, E700, E74, E793, E902, E967, E968, E973 and E1302).
+
+## 21. Batch 13 (2026-12-01): the last 12 clash tunes, answered from the printed hymnal
+
+The answers on the clash page were given again, this time from the printed copy of the hymnal; these are the final ones and replace
+the earlier answers of section 20 where they differ.
+- **Changed answers**: E1139 (with E1156, E7, E93) and E1149 are as printed after all: their melody goes back to hymnal.net's
+  (E1139 bar 12 F, E1149 bars 8 and 16 G E). Their Original chords still fit (B♭, A7). E453 bar 7 beat 4 is an F in the hymnal, not
+  hymnal.net's G♭: the MIDI's note.
+- **The MIDI's melody is right** (9 tunes: E572, E677, E700, E74, E793, E902, E967, E968, E973): 15 melody notes take the MIDI's pitch,
+  as in section 20. E902 bar 12 is an octave lower (D4, not D5).
+- **As printed** (E1302): grafted as it is. Its MIDI voices are thin (open fifths, the alto doubling the melody in bars 9 to 20):
+  the chords there follow the progression the voices outline (Cm7, F7, Dm7, A7/C♯) rather than the two notes sounding.
+- **Fix the voices**: the melody is right and the MIDI's lower notes are wrong. E641 bars 2, 10 and 26, beat 2: the MIDI had the alto,
+  tenor and bass on one low G (G2); the alto is B♭3 (the hymnal), the tenor stays on its G3. E678 bar 2: the MIDI had the three lower
+  voices on B♭1 under the melody's D4; it is a B♭ chord now (alto B♭3, tenor F3, bass B♭2). The rest of E678's MIDI is piano-like too
+  (bass in octaves down to F1, the alto at B♭2 in bar 4): listen to it before the sheet goes out.
+- **E1335** (batch 11): its notes are wrong against the hymnal (the MIDI is a piano part with six voices). Its voices are taken out
+  again (strip_voices.py), so the sheet is hymnal.net's as on master, and its polished row is removed from polished.tsv. E678 (six
+  voices in its MIDI too) is the same kind of MIDI.
+- Spelling of the MIDI voices: midi_to_sheet.py spells a raised note in a flat key as the flat above (D♭ for the C♯ of an A chord in
+  E968 bars 11 to 13, G♭ for the F♯ of D7/F♯ in E74, E1302 and E678, A♯ for B♭ in E967 bar 13). The sound is right; the printed
+  Original level reads oddly there. Not corrected yet (it is in every batch).
