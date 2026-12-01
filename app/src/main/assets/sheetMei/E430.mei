@@ -183,7 +183,7 @@
 <note xml:id="n29" pname="d" oct="4" dur="2" dots="1">
 <verse n="1"><syl eol="1">am.</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v87" dur="2" dots="1" pname="f" oct="3" tie="i"/></layer></staff>
+<layer n="2"><space xml:id="v87" dur="2" dots="1"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v88" dur="2" dots="1" pname="f" oct="3" tie="i"/></layer><layer n="2"><note xml:id="v89" dur="2" dots="1" pname="d" oct="3" tie="i"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">Dm</harm>
 <tie startid="#n29" endid="#n30"/>
@@ -192,7 +192,7 @@
 <measure n="16" right="end"><staff n="1"><layer n="1">
 <note xml:id="n30" pname="d" oct="4" dur="2" dots="1"/>
 </layer>
-<layer n="2"><note xml:id="v90" dur="2" dots="1" pname="f" oct="3" tie="t"/></layer></staff>
+<layer n="2"><space xml:id="v90" dur="2" dots="1"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v91" dur="2" dots="1" pname="f" oct="3" tie="t"/></layer><layer n="2"><note xml:id="v92" dur="2" dots="1" pname="d" oct="3" tie="t"/></layer></staff>
 </measure>
 </section></score></mdiv></body>

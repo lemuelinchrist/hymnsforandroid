@@ -117,7 +117,7 @@
 <verse n="1"><syl>us</syl></verse></note>
 </beam>
 </layer>
-<layer n="2"><note xml:id="v55" dur="8" dots="1" pname="e" oct="4"/><note xml:id="v56" dur="16" pname="c" oct="4"/><note xml:id="v57" dur="8" dots="1" pname="e" oct="4"/><note xml:id="v58" dur="16" pname="c" oct="4"/><note xml:id="v59" dur="4" pname="b" oct="3"/><note xml:id="v60" dur="8" dots="1" pname="b" oct="3"/><note xml:id="v61" dur="16" pname="e" oct="3"/></layer></staff>
+<layer n="2"><note xml:id="v55" dur="8" dots="1" pname="e" oct="4"/><note xml:id="v56" dur="16" pname="c" oct="4"/><note xml:id="v57" dur="8" dots="1" pname="e" oct="4"/><note xml:id="v58" dur="16" pname="c" oct="4"/><note xml:id="v59" dur="4" pname="b" oct="3"/><note xml:id="v60" dur="8" dots="1" pname="b" oct="3"/><space xml:id="v61" dur="16"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v62" dur="4" pname="c" oct="4"/><note xml:id="v63" dur="4" pname="c" oct="4"/><note xml:id="v64" dur="4" pname="g" oct="3"/><note xml:id="v65" dur="4" pname="e" oct="3"/></layer><layer n="2"><note xml:id="v66" dur="4" pname="c" oct="3"/><note xml:id="v67" dur="4" pname="c" oct="3"/><note xml:id="v68" dur="4" pname="g" oct="2"/><note xml:id="v69" dur="4" pname="e" oct="2"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">C</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">G</harm>
@@ -148,7 +148,7 @@
 <verse n="1"><syl>the</syl></verse></note>
 </beam>
 </layer>
-<layer n="2"><note xml:id="v70" dur="8" dots="1" pname="d" oct="4"/><note xml:id="v71" dur="16" pname="d" oct="3"/><note xml:id="v72" dur="8" dots="1" pname="d" oct="4"/><note xml:id="v73" dur="16" pname="d" oct="3"/><note xml:id="v74" dur="8" dots="1" pname="c" oct="4"/><note xml:id="v75" dur="16" pname="d" oct="3"/><note xml:id="v76" dur="8" dots="1" pname="g" oct="4"/><note xml:id="v77" dur="16" pname="d" oct="3"/></layer></staff>
+<layer n="2"><note xml:id="v70" dur="8" dots="1" pname="d" oct="4"/><space xml:id="v71" dur="16"/><note xml:id="v72" dur="8" dots="1" pname="d" oct="4"/><space xml:id="v73" dur="16"/><note xml:id="v74" dur="8" dots="1" pname="c" oct="4"/><space xml:id="v75" dur="16"/><note xml:id="v76" dur="8" dots="1" pname="g" oct="4"/><space xml:id="v77" dur="16"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v78" dur="4" pname="d" oct="3"/><note xml:id="v79" dur="4" pname="d" oct="3"/><note xml:id="v80" dur="4" pname="d" oct="3"/><note xml:id="v81" dur="4" pname="d" oct="3"/></layer><layer n="2"><note xml:id="v82" dur="4" pname="d" oct="2"/><note xml:id="v83" dur="4" pname="d" oct="2"/><note xml:id="v84" dur="4" pname="d" oct="2"/><note xml:id="v85" dur="4" pname="d" oct="2"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">G/D</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">D7</harm>
@@ -174,7 +174,7 @@
 <note xml:id="n39" pname="d" oct="5" dur="4">
 <verse n="1"><label>(C)</label><syl wordpos="i" con="d">Je</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v89" dur="4" pname="g" oct="2"/><note xml:id="v90" dur="4" pname="g" oct="4"/></layer></staff>
+<layer n="2"><space xml:id="v89" dur="4"/><note xml:id="v90" dur="4" pname="g" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v91" dur="4" pname="g" oct="2"/><note xml:id="v92" dur="4" pname="b" oct="3"/></layer><layer n="2"><note xml:id="v93" dur="4" pname="g" oct="2"/><note xml:id="v94" dur="4" pname="g" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">G</harm>
 <dir startid="#n39" place="above" staff="1"><rend rend="box" fontweight="bold">Chorus</rend></dir>
@@ -231,7 +231,7 @@
 <verse n="1"><syl>and</syl></verse></note>
 </beam>
 </layer>
-<layer n="2"><note xml:id="v115" dur="4" pname="g" oct="2"/><note xml:id="v116" dur="8" pname="g" oct="4"/><note xml:id="v117" dur="8" pname="g" oct="4"/></layer></staff>
+<layer n="2"><space xml:id="v115" dur="4"/><note xml:id="v116" dur="8" pname="g" oct="4"/><note xml:id="v117" dur="8" pname="g" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v118" dur="4" pname="g" oct="2"/><note xml:id="v119" dur="4" pname="b" oct="3"/></layer><layer n="2"><note xml:id="v120" dur="4" pname="g" oct="2"/><note xml:id="v121" dur="4" pname="g" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">G</harm>
 <harm staff="1" tstamp="1" place="above">G</harm>
@@ -366,7 +366,7 @@
 <verse n="1"><syl>the</syl></verse></note>
 </beam>
 </layer>
-<layer n="2"><note xml:id="v177" dur="8" dots="1" pname="f" oct="4" accid.ges="s"/><note xml:id="v178" dur="16" pname="d" oct="3"/><note xml:id="v179" dur="8" dots="1" pname="e" oct="4"/><note xml:id="v180" dur="16" pname="f" oct="4" accid.ges="s"/></layer></staff>
+<layer n="2"><note xml:id="v177" dur="8" dots="1" pname="f" oct="4" accid.ges="s"/><space xml:id="v178" dur="16"/><note xml:id="v179" dur="8" dots="1" pname="e" oct="4"/><note xml:id="v180" dur="16" pname="f" oct="4" accid.ges="s"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v181" dur="4" pname="d" oct="3"/><note xml:id="v182" dur="4" pname="f" oct="3" accid.ges="s"/></layer><layer n="2"><note xml:id="v183" dur="4" pname="d" oct="2"/><note xml:id="v184" dur="4" pname="d" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">D7</harm>
 <harm staff="1" tstamp="1" place="above">D</harm>

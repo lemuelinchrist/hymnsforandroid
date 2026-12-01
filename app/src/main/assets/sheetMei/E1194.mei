@@ -277,7 +277,7 @@
 <verse n="1"><syl>will</syl></verse></note>
 </beam>
 </layer>
-<layer n="2"><note xml:id="v199" dur="8" pname="f" oct="4" accid.ges="s"/><note xml:id="v200" dur="4" pname="f" oct="4" accid.ges="s"/><note xml:id="v201" dur="8" pname="f" oct="4" accid.ges="s"/><note xml:id="v202" dur="8" pname="g" oct="4"/><note xml:id="v203" dur="8" pname="f" oct="4" accid.ges="s"/><note xml:id="v204" dur="8" pname="d" oct="4"/><note xml:id="v205" dur="8" pname="f" oct="3" accid.ges="s"/></layer></staff>
+<layer n="2"><note xml:id="v199" dur="8" pname="f" oct="4" accid.ges="s"/><note xml:id="v200" dur="4" pname="f" oct="4" accid.ges="s"/><note xml:id="v201" dur="8" pname="f" oct="4" accid.ges="s"/><note xml:id="v202" dur="8" pname="g" oct="4"/><note xml:id="v203" dur="8" pname="f" oct="4" accid.ges="s"/><note xml:id="v204" dur="8" pname="d" oct="4"/><space xml:id="v205" dur="8"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v206" dur="8" pname="a" oct="3"/><note xml:id="v207" dur="4" pname="a" oct="3"/><note xml:id="v208" dur="8" pname="a" oct="3"/><note xml:id="v209" dur="8" pname="d" oct="4"/><note xml:id="v210" dur="8" pname="d" oct="4"/><note xml:id="v211" dur="8" pname="a" oct="3"/><note xml:id="v212" dur="8" pname="f" oct="3" accid.ges="s"/></layer><layer n="2"><note xml:id="v213" dur="8" pname="d" oct="3"/><note xml:id="v214" dur="4" pname="d" oct="3"/><note xml:id="v215" dur="8" pname="d" oct="3"/><note xml:id="v216" dur="8" pname="d" oct="3"/><note xml:id="v217" dur="8" pname="d" oct="3"/><note xml:id="v218" dur="8" pname="d" oct="3"/><note xml:id="v219" dur="8" pname="d" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">Bm</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">D/A</harm>
@@ -394,7 +394,7 @@
 <verse n="1"><syl eol="1">stay.</syl></verse></note>
 <rest xml:id="r103" dur="4"/>
 </layer>
-<layer n="2"><note xml:id="v295" dur="8" pname="d" oct="4"/><note xml:id="v296" dur="4" pname="c" oct="4" accid.ges="s"/><note xml:id="v297" dur="8" pname="a" oct="3"/><note xml:id="v298" dur="4" pname="f" oct="3" accid.ges="s"/><rest xml:id="v299" dur="4"/></layer></staff>
+<layer n="2"><note xml:id="v295" dur="8" pname="d" oct="4"/><note xml:id="v296" dur="4" pname="c" oct="4" accid.ges="s"/><note xml:id="v297" dur="8" pname="a" oct="3"/><space xml:id="v298" dur="4"/><rest xml:id="v299" dur="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v300" dur="8" pname="a" oct="3"/><note xml:id="v301" dur="4" pname="g" oct="3"/><note xml:id="v302" dur="8" pname="g" oct="3"/><note xml:id="v303" dur="4" pname="f" oct="3" accid.ges="s"/><rest xml:id="v304" dur="4"/></layer><layer n="2"><note xml:id="v305" dur="8" pname="a" oct="2"/><note xml:id="v306" dur="4" pname="a" oct="2"/><note xml:id="v307" dur="8" pname="a" oct="2"/><note xml:id="v308" dur="4" pname="d" oct="3"/><rest xml:id="v309" dur="4"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">G</harm>
 <harm type="medium" staff="1" tstamp="2" place="above">A7</harm>

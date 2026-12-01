@@ -67,7 +67,7 @@
 <note xml:id="n14" pname="g" oct="4" dur="4">
 <verse n="1"><syl>On</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v34" dur="2" dots="1" pname="e" oct="3"/><note xml:id="v35" dur="4" pname="e" oct="4"/></layer></staff>
+<layer n="2"><space xml:id="v34" dur="2" dots="1"/><note xml:id="v35" dur="4" pname="e" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v36" dur="2" dots="1" pname="e" oct="3"/><note xml:id="v37" dur="4" pname="g" oct="3"/></layer><layer n="2"><note xml:id="v38" dur="2" dots="1" pname="c" oct="3"/><note xml:id="v39" dur="4" pname="c" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">C</harm>
 <harm type="medium" staff="1" tstamp="4" place="above">G7/D</harm>
@@ -166,7 +166,7 @@
 <verse n="1"><syl>My</syl></verse></note>
 <note xml:id="n34" pname="e" oct="4" dur="4"/>
 </layer>
-<layer n="2"><note xml:id="v91" dur="2" pname="b" oct="3"/><note xml:id="v92" dur="4" pname="e" oct="3"/><note xml:id="v93" dur="4" pname="c" oct="4"/></layer></staff>
+<layer n="2"><note xml:id="v91" dur="2" pname="b" oct="3"/><space xml:id="v92" dur="4"/><note xml:id="v93" dur="4" pname="c" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v94" dur="2" pname="g" oct="3"/><note xml:id="v95" dur="4" pname="e" oct="3"/><note xml:id="v96" dur="4" pname="g" oct="3"/></layer><layer n="2"><note xml:id="v97" dur="2" pname="g" oct="2"/><note xml:id="v98" dur="4" pname="c" oct="3"/><note xml:id="v99" dur="4" pname="c" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">G</harm>
 <harm type="medium" staff="1" tstamp="4" place="above">G7/F</harm>
@@ -208,7 +208,7 @@
 <note xml:id="n42" pname="c" oct="4" dur="1">
 <verse n="1"><syl eol="1">all!</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v119" dur="2" dots="1" pname="e" oct="3"/><rest xml:id="v120" dur="4"/></layer></staff>
+<layer n="2"><space xml:id="v119" dur="2" dots="1"/><rest xml:id="v120" dur="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v121" dur="2" dots="1" pname="e" oct="3"/><rest xml:id="v122" dur="4"/></layer><layer n="2"><note xml:id="v123" dur="2" dots="1" pname="c" oct="3"/><rest xml:id="v124" dur="4"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">C</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">F/C</harm>

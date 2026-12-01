@@ -173,7 +173,7 @@
 <note xml:id="n35" pname="e" oct="4" dur="4">
 <verse n="1"><label>(C)</label><syl>As</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v89" dur="2" pname="c" oct="4" accid.ges="s"/><note xml:id="v90" dur="4" pname="e" oct="3"/></layer></staff>
+<layer n="2"><note xml:id="v89" dur="2" pname="c" oct="4" accid.ges="s"/><space xml:id="v90" dur="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v91" dur="2" pname="a" oct="3"/><note xml:id="v92" dur="4" pname="e" oct="3"/></layer><layer n="2"><note xml:id="v93" dur="2" pname="a" oct="2"/><note xml:id="v94" dur="4" pname="e" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">A</harm>
 <dir startid="#n35" place="above" staff="1"><rend rend="box" fontweight="bold">Chorus</rend></dir>
@@ -218,7 +218,7 @@
 <note xml:id="n43" pname="e" oct="4" dur="4">
 <verse n="1"><syl>On</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v113" dur="2" pname="c" oct="4" accid.ges="s"/><note xml:id="v114" dur="4" pname="e" oct="3"/></layer></staff>
+<layer n="2"><note xml:id="v113" dur="2" pname="c" oct="4" accid.ges="s"/><space xml:id="v114" dur="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v115" dur="2" pname="e" oct="3"/><note xml:id="v116" dur="4" pname="e" oct="3"/></layer><layer n="2"><note xml:id="v117" dur="2" pname="a" oct="2"/><note xml:id="v118" dur="4" pname="e" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">A/C♯</harm>
 </measure>

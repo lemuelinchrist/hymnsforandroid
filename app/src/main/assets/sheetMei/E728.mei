@@ -14,7 +14,7 @@
 <verse n="1"><syl>have</syl></verse></note>
 </beam>
 </layer>
-<layer n="2"><note xml:id="v1" dur="8" pname="d" oct="3"/><note xml:id="v2" dur="8" pname="d" oct="3"/></layer></staff>
+<layer n="2"><space xml:id="v1" dur="8"/><space xml:id="v2" dur="8"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v3" dur="8" pname="d" oct="3"/><note xml:id="v4" dur="8" pname="d" oct="3"/></layer><layer n="2"><note xml:id="v5" dur="8" pname="d" oct="3"/><note xml:id="v6" dur="8" pname="d" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">D7</harm>
 <harm staff="1" tstamp="1" place="above">D7</harm>
@@ -161,7 +161,7 @@
 <note xml:id="n33" pname="e" oct="4" dur="4">
 <verse n="1"><syl>all</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v83" dur="4" pname="e" oct="4"/><note xml:id="v84" dur="4" pname="c" oct="4"/><note xml:id="v85" dur="4" pname="c" oct="3"/></layer></staff>
+<layer n="2"><note xml:id="v83" dur="4" pname="e" oct="4"/><note xml:id="v84" dur="4" pname="c" oct="4"/><space xml:id="v85" dur="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v86" dur="4" pname="b" oct="3"/><note xml:id="v87" dur="4" pname="c" oct="4"/><note xml:id="v88" dur="4" pname="c" oct="3"/></layer><layer n="2"><note xml:id="v89" dur="4" pname="e" oct="3"/><note xml:id="v90" dur="4" pname="a" oct="2"/><note xml:id="v91" dur="4" pname="c" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">Em</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">G/D</harm>

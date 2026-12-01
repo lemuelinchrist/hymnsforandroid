@@ -30,7 +30,7 @@ def bad_notes(x):
             notes = []
             for ly in re.finditer(r'<layer n="(\d)">(.*?)</layer>', st.group(2), re.S):
                 pos = 0
-                for el in re.finditer(r'<(note|rest|chord|tuplet)\b([^>]*)>', ly.group(2)):
+                for el in re.finditer(r'<(note|rest|space|chord|tuplet)\b([^>]*)>', ly.group(2)):
                     a = dict(re.findall(r'([\w.:]+)="([^"]*)"', el.group(2)))
                     if el.group(1) in ('chord', 'tuplet'): continue
                     if el.group(1) == 'note' and 'pname' in a: notes.append((pos, ly.group(1), a))

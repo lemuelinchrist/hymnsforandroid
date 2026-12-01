@@ -170,7 +170,7 @@
 <note xml:id="n39" pname="e" oct="4" dur="4">
 <verse n="1"><syl>and</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v87" dur="4" pname="e" oct="3" accid.ges="f"/><note xml:id="v88" dur="8" dots="1" pname="g" oct="3"/><note xml:id="v89" dur="16" pname="f" oct="4"/><note xml:id="v90" dur="4" pname="e" oct="4" accid.ges="f"/><note xml:id="v91" dur="4" pname="b" oct="3" accid.ges="f"/></layer></staff>
+<layer n="2"><space xml:id="v87" dur="4"/><note xml:id="v88" dur="8" dots="1" pname="g" oct="3"/><note xml:id="v89" dur="16" pname="f" oct="4"/><note xml:id="v90" dur="4" pname="e" oct="4" accid.ges="f"/><note xml:id="v91" dur="4" pname="b" oct="3" accid.ges="f"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v92" dur="4" pname="e" oct="3" accid.ges="f"/><note xml:id="v93" dur="8" dots="1" pname="g" oct="3"/><note xml:id="v94" dur="16" pname="a" oct="3" accid.ges="f"/><note xml:id="v95" dur="4" pname="g" oct="3"/><note xml:id="v96" dur="4" pname="d" oct="3" accid.ges="f"/></layer><layer n="2"><note xml:id="v97" dur="4" pname="e" oct="3" accid.ges="f"/><note xml:id="v98" dur="8" dots="1" pname="g" oct="3"/><note xml:id="v99" dur="16" pname="f" oct="3"/><note xml:id="v100" dur="4" pname="g" oct="2"/><note xml:id="v101" dur="4" pname="e" oct="2" accid.ges="f"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">E♭</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">E♭/G</harm>

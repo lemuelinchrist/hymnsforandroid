@@ -233,7 +233,7 @@
 <note xml:id="n44" pname="d" oct="4" dur="2">
 <verse n="1"><syl eol="1">done.</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v130" dur="2" pname="f" oct="3" accid.ges="s"/></layer></staff>
+<layer n="2"><space xml:id="v130" dur="2"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v131" dur="2" pname="f" oct="3" accid.ges="s"/></layer><layer n="2"><note xml:id="v132" dur="2" pname="d" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">D</harm>
 <harm staff="1" tstamp="1" place="above">D</harm>
@@ -447,7 +447,7 @@
 <note xml:id="n82" pname="d" oct="4" dur="2">
 <verse n="1"><syl eol="1">done.</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v268" dur="2" pname="f" oct="3" accid.ges="s"/></layer></staff>
+<layer n="2"><space xml:id="v268" dur="2"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v269" dur="2" pname="f" oct="3" accid.ges="s"/></layer><layer n="2"><note xml:id="v270" dur="2" pname="d" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">D</harm>
 <harm staff="1" tstamp="1" place="above">D</harm>

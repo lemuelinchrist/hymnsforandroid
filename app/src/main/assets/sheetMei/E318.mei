@@ -141,7 +141,7 @@
 <note xml:id="n33" pname="d" oct="4" dur="4">
 <verse n="1"><syl wordpos="t">ry,</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v90" dur="1" pname="b" oct="3"/><note xml:id="v91" dur="4" pname="d" oct="3"/><note xml:id="v92" dur="4" pname="d" oct="3"/></layer></staff>
+<layer n="2"><note xml:id="v90" dur="1" pname="b" oct="3"/><space xml:id="v91" dur="4"/><space xml:id="v92" dur="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v93" dur="1" pname="g" oct="3"/><note xml:id="v94" dur="4" pname="d" oct="3"/><note xml:id="v95" dur="4" pname="d" oct="3"/></layer><layer n="2"><note xml:id="v96" dur="1" pname="g" oct="2"/><note xml:id="v97" dur="4" pname="d" oct="3"/><note xml:id="v98" dur="4" pname="d" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">G</harm>
 <dir startid="#n33" place="above" staff="1"><rend rend="box" fontweight="bold">Chorus</rend></dir>
@@ -157,7 +157,7 @@
 <note xml:id="n37" pname="d" oct="4" dur="4">
 <verse n="1"><syl wordpos="m" con="d">le</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v99" dur="2" dots="1" pname="c" oct="4"/><note xml:id="v100" dur="4" pname="a" oct="3"/><note xml:id="v101" dur="4" pname="f" oct="3" accid.ges="s"/><note xml:id="v102" dur="4" pname="d" oct="3"/></layer></staff>
+<layer n="2"><note xml:id="v99" dur="2" dots="1" pname="c" oct="4"/><note xml:id="v100" dur="4" pname="a" oct="3"/><space xml:id="v101" dur="4"/><space xml:id="v102" dur="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v103" dur="2" dots="1" pname="c" oct="4"/><note xml:id="v104" dur="4" pname="a" oct="3"/><note xml:id="v105" dur="4" pname="f" oct="3" accid.ges="s"/><note xml:id="v106" dur="4" pname="d" oct="3"/></layer><layer n="2"><note xml:id="v107" dur="2" dots="1" pname="c" oct="4"/><note xml:id="v108" dur="4" pname="a" oct="3"/><note xml:id="v109" dur="4" pname="f" oct="3" accid.ges="s"/><note xml:id="v110" dur="4" pname="d" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">D7/F♯</harm>
 <harm type="medium" staff="1" tstamp="5" place="above">D7</harm>
@@ -205,7 +205,7 @@
 <note xml:id="n48" pname="g" oct="4" dur="4">
 <verse n="1"><syl>the</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v135" dur="1" pname="f" oct="3" accid.ges="s"/><note xml:id="v136" dur="4" pname="b" oct="3"/><note xml:id="v137" dur="4" pname="d" oct="4"/></layer></staff>
+<layer n="2"><space xml:id="v135" dur="1"/><note xml:id="v136" dur="4" pname="b" oct="3"/><note xml:id="v137" dur="4" pname="d" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v138" dur="1" pname="f" oct="3" accid.ges="s"/><note xml:id="v139" dur="4" pname="g" oct="3"/><note xml:id="v140" dur="4" pname="b" oct="3"/></layer><layer n="2"><note xml:id="v141" dur="1" pname="d" oct="3"/><note xml:id="v142" dur="4" pname="g" oct="3"/><note xml:id="v143" dur="4" pname="g" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">D</harm>
 <harm type="medium" staff="1" tstamp="5" place="above">D7</harm>

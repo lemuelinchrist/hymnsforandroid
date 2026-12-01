@@ -168,7 +168,7 @@
 <note xml:id="n32" pname="c" oct="4" dur="2">
 <verse n="1"><syl eol="1">sad.</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v94" dur="2" pname="e" oct="3" tie="i"/></layer></staff>
+<layer n="2"><space xml:id="v94" dur="2"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v95" dur="2" pname="e" oct="3" tie="i"/></layer><layer n="2"><note xml:id="v96" dur="2" pname="c" oct="3" tie="i"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">C</harm>
 <tie startid="#n32" endid="#n33"/>
@@ -178,7 +178,7 @@
 <note xml:id="n33" pname="c" oct="4" dur="4"/>
 <rest xml:id="r34" dur="4"/>
 </layer>
-<layer n="2"><note xml:id="v97" dur="4" pname="e" oct="3" tie="t"/><rest xml:id="v98" dur="4"/></layer></staff>
+<layer n="2"><space xml:id="v97" dur="4"/><rest xml:id="v98" dur="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v99" dur="4" pname="e" oct="3" tie="t"/><rest xml:id="v100" dur="4"/></layer><layer n="2"><note xml:id="v101" dur="4" pname="c" oct="3" tie="t"/><rest xml:id="v102" dur="4"/></layer></staff>
 </measure>
 <sb/>

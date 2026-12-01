@@ -165,7 +165,7 @@
 <note xml:id="n27" pname="d" oct="4" dur="4">
 <verse n="1"><syl>O</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v71" dur="2" pname="d" oct="4"/><note xml:id="v72" dur="4" pname="f" oct="3" accid.ges="s"/></layer></staff>
+<layer n="2"><note xml:id="v71" dur="2" pname="d" oct="4"/><space xml:id="v72" dur="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v73" dur="2" pname="a" oct="3"/><note xml:id="v74" dur="4" pname="f" oct="3" accid.ges="s"/></layer><layer n="2"><note xml:id="v75" dur="2" pname="d" oct="3"/><note xml:id="v76" dur="4" pname="c" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">D</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">D/C</harm>

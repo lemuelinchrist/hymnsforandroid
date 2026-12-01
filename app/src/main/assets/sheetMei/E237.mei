@@ -42,7 +42,7 @@
 <note xml:id="n9" pname="c" oct="4" dur="4">
 <verse n="1"><syl>for</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v16" dur="4" pname="b" oct="3"/><note xml:id="v17" dur="4" pname="f" oct="3" accid.ges="s"/><note xml:id="v18" dur="4" pname="b" oct="3"/><note xml:id="v19" dur="4" pname="a" oct="3" accid.ges="s"/></layer></staff>
+<layer n="2"><note xml:id="v16" dur="4" pname="b" oct="3"/><space xml:id="v17" dur="4"/><note xml:id="v18" dur="4" pname="b" oct="3"/><note xml:id="v19" dur="4" pname="a" oct="3" accid.ges="s"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v20" dur="4" pname="f" oct="3" accid.ges="s"/><note xml:id="v21" dur="4" pname="f" oct="3" accid.ges="s"/><note xml:id="v22" dur="4" pname="g" oct="3" accid.ges="s"/><note xml:id="v23" dur="4" pname="f" oct="3" accid.ges="s"/></layer><layer n="2"><note xml:id="v24" dur="4" pname="b" oct="2"/><note xml:id="v25" dur="4" pname="d" oct="3" accid.ges="s"/><note xml:id="v26" dur="4" pname="e" oct="3"/><note xml:id="v27" dur="4" pname="f" oct="3" accid.ges="s"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">B/F♯</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">F♯7</harm>
@@ -69,7 +69,7 @@
 <note xml:id="n13" pname="e" oct="4" dur="4" accid="s" accid.ges="s">
 <verse n="1"><syl wordpos="i" con="d">re</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v31" dur="2" pname="b" oct="3"/><note xml:id="v32" dur="4" pname="f" oct="3" accid.ges="s"/><note xml:id="v33" dur="4" pname="d" oct="4" accid.ges="s"/></layer></staff>
+<layer n="2"><note xml:id="v31" dur="2" pname="b" oct="3"/><space xml:id="v32" dur="4"/><note xml:id="v33" dur="4" pname="d" oct="4" accid.ges="s"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v34" dur="2" pname="f" oct="3" accid.ges="s"/><note xml:id="v35" dur="4" pname="f" oct="3" accid.ges="s"/><note xml:id="v36" dur="4" pname="g" oct="3" accid.ges="s"/></layer><layer n="2"><note xml:id="v37" dur="2" pname="b" oct="2"/><note xml:id="v38" dur="4" pname="b" oct="2"/><note xml:id="v39" dur="4" pname="b" oct="2"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">G♯m</harm>
 <harm staff="1" tstamp="4" place="above">C♯7/B</harm>
@@ -213,7 +213,7 @@
 <note xml:id="n40" pname="b" oct="3" dur="1">
 <verse n="1"><syl eol="1">name.</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v118" dur="1" pname="d" oct="3" accid.ges="s"/></layer></staff>
+<layer n="2"><space xml:id="v118" dur="1"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v119" dur="1" pname="d" oct="3" accid.ges="s"/></layer><layer n="2"><note xml:id="v120" dur="1" pname="b" oct="2"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">B</harm>
 <harm staff="1" tstamp="1" place="above">B</harm>

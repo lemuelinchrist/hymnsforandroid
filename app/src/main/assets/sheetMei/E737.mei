@@ -113,7 +113,7 @@
 <note xml:id="n22" pname="d" oct="4" dur="1">
 <verse n="1"><syl eol="1">strife.</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v65" dur="1" pname="f" oct="3" accid.ges="s"/></layer></staff>
+<layer n="2"><space xml:id="v65" dur="1"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v66" dur="1" pname="f" oct="3" accid.ges="s"/></layer><layer n="2"><note xml:id="v67" dur="1" pname="d" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">D</harm>
 <harm type="medium" staff="1" tstamp="2" place="above">G/D</harm>

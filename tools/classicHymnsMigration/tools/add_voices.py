@@ -6,7 +6,8 @@ bass as staff 2 (bass clef), layers 1 and 2. The chords the sheet had move to <h
 what the converter gave: type="medium-auto" when it was not cleaned by hand, so Medium works it out with Simplify; hymns listed in hand_medium.txt are type="medium"), and new chords without a type are named from the four voices, as they sound: the Original level.
 
 The MIDI is laid on the sheet by time from its first note, so only MIDIs on the sixteenth grid that play the sheet once as written are
-taken (tools/read_hymn.py shows whether the top voice is the melody in every bar); tuplets, repeats and endings are refused.
+taken (tools/read_hymn.py shows whether the top voice is the melody in every bar); repeats and endings are refused (tuplets in the
+melody are counted at their real length since 2026-12-01).
 
 usage: python3 tools/add_voices.py <hymn>... [--write]   (prints what it would do without --write)
 """
@@ -35,10 +36,14 @@ def sheet_bars(x, alt):
     for m in re.findall(r'<measure\b.*?</measure>', x, re.S):
         pos = 0; notes = []
         layer1 = re.search(r'<layer\b[^>]*n="1"[^>]*>(.*?)</layer>', m, re.S)
-        for tok in re.finditer(r'<(?:note|rest)\b[^>]*>', layer1.group(1) if layer1 else m):
+        scale = 1   # 2026-12-01: inside <tuplet num="3" numbase="2"> a note lasts numbase/num of its written value (a triplet eighth: 4/3 sixteenths)
+        for tok in re.finditer(r'<(?:note|rest|tuplet|/tuplet)\b[^>]*>', layer1.group(1) if layer1 else m):
+            if tok.group(0).startswith('</tuplet'): scale = 1; continue
             a = dict(re.findall(r'([\w.]+)="([^"]*)"', tok.group(0)))
+            if tok.group(0).startswith('<tuplet'): scale = int(a.get('numbase', '2')) / int(a.get('num', '3')); continue
             if 'dur' not in a: continue
             d = 16 // int(a['dur']); d += d // 2 if a.get('dots') == '1' else 0
+            if scale != 1: d = d * scale
             if tok.group(0).startswith('<note') and 'pname' in a:
                 al = ACC.get(a.get('accid'), ACC.get(a.get('accid.ges'), alt[a['pname']]))
                 notes.append((t + pos, d, (int(a['oct']) + 1) * 12 + M.NAT_PC[a['pname']] + al))
@@ -133,7 +138,7 @@ def chords_of(bars, mel_by_bar, vs, kind, unit):
 
 def convert(h, write):
     path = os.path.join(SHEETS, h + '.mei'); x = open(path, encoding='utf8').read()
-    if re.search(r'<tuplet|rptstart|rptend|<ending', x): return '%s: refused (tuplets, repeats or endings)' % h
+    if re.search(r'rptstart|rptend|<ending', x): return '%s: refused (repeats or endings)' % h
     if 'type="parts"' in x: return '%s: has its voices already' % h
     tune = tune_of(h)
     if not tune: return '%s: no tune in STATUS.tsv' % h
@@ -162,8 +167,28 @@ def convert(h, write):
     shift = min(range(shift - 11, shift + 12), key=lambda sh: (count(sh), abs(sh - shift)))
     bad = count(shift)
     nmel0 = sum(len(b[2]) for b in bars)
+    timing = ''
+    if bad > max(2, nmel0 // 10):
+        # 2026-12-01: some MIDIs count in another note value than the sheet (a 3/2 or 9/4 sheet over a MIDI in quarters: twice as
+        # fast; a 6/8 sheet over one in quarters: half) or start a pickup earlier or later. Try those readings: the MIDI's time is
+        # stretched by f and moved by off sixteenths (of the sheet) until its top voice is the melody.
+        best = None
+        mel = [n for b in bars for n in b[2]]
+        def top_at(tm): return max([pp for s, e, pp in mnotes if s <= tm < e] or [-99])
+        for f in (0.5, 1, 2):
+            for off in range(-48, 49, 2):
+                tl = [top_at(t0 + ((o - first[0]) * f + off) * q16 + q16 * 0.2) for o, d, p in mel]
+                for sh in range(-12, 13):
+                    b2 = sum(1 for t, (o, d, p) in zip(tl, mel) if (t + sh) % 12 != p % 12)
+                    if best is None or b2 < best[0]: best = (b2, f, off, sh)
+        if best[0] <= max(2, nmel0 // 10) and best[0] < bad:
+            b2, f, off, sh = best
+            mnotes = [(t0 + ((s - t0) - off * q16) / f, t0 + ((e - t0) - off * q16) / f, p) for s, e, p in mnotes]
+            t0 = min(s for s, e, p in mnotes); shift = sh; bad = count(shift)
+            if bad > max(2, nmel0 // 10): bad = b2
+            timing = ', MIDI read %s%s' % ({0.5: 'twice as slow', 2: 'twice as fast', 1: 'at its speed'}[f], ', moved %+d sixteenths' % off if off else '')
     if bad > max(2, nmel0 // 10): return '%s: refused (%d melody notes are not the top voice of the MIDI)' % (h, bad)
-    note = ', %d melody notes differ from the MIDI top' % bad if bad else ''
+    note = timing + (', %d melody notes differ from the MIDI top' % bad if bad else '')
     hand = h in HAND
     vs = voices(bars, mnotes, div, shift, t0, first[0])
     # a MIDI that is a piano accompaniment (broken chords, sixteenths in the lower voices) or has one line only is no four-part setting:

@@ -28,7 +28,7 @@
 <note xml:id="n5" pname="b" oct="4" dur="2">
 <verse n="1"><syl wordpos="i" con="d">Him</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v10" dur="2" pname="f" oct="3" accid.ges="s"/><note xml:id="v11" dur="2" pname="d" oct="4"/></layer></staff>
+<layer n="2"><space xml:id="v10" dur="2"/><note xml:id="v11" dur="2" pname="d" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v12" dur="2" pname="f" oct="3" accid.ges="s"/><note xml:id="v13" dur="2" pname="g" oct="3"/></layer><layer n="2"><note xml:id="v14" dur="2" pname="b" oct="2"/><note xml:id="v15" dur="2" pname="g" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">Bm</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">G</harm>

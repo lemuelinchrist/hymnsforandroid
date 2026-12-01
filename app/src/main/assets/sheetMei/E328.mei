@@ -45,7 +45,7 @@
 <note xml:id="n11" pname="f" oct="4" dur="4">
 <verse n="1"><syl>dear</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v22" dur="2" dots="1" pname="c" oct="4"/><note xml:id="v23" dur="4" pname="e" oct="3"/><note xml:id="v24" dur="4" pname="b" oct="3" accid.ges="f"/><note xml:id="v25" dur="4" pname="a" oct="3"/></layer></staff>
+<layer n="2"><note xml:id="v22" dur="2" dots="1" pname="c" oct="4"/><space xml:id="v23" dur="4"/><note xml:id="v24" dur="4" pname="b" oct="3" accid.ges="f"/><note xml:id="v25" dur="4" pname="a" oct="3"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v26" dur="2" dots="1" pname="g" oct="3"/><note xml:id="v27" dur="4" pname="e" oct="3"/><note xml:id="v28" dur="4" pname="g" oct="3"/><note xml:id="v29" dur="4" pname="f" oct="3"/></layer><layer n="2"><note xml:id="v30" dur="2" dots="1" pname="c" oct="3"/><note xml:id="v31" dur="4" pname="c" oct="3"/><note xml:id="v32" dur="4" pname="c" oct="3"/><note xml:id="v33" dur="4" pname="c" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">Gm</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">Gm/B♭</harm>

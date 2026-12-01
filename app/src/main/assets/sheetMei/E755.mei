@@ -159,7 +159,7 @@
 <note xml:id="n37" pname="g" oct="4" dur="4">
 <verse n="1"><label>(C)</label><syl>He</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v91" dur="4" dots="1" pname="c" oct="4"/><note xml:id="v92" dur="8" pname="b" oct="3"/><note xml:id="v93" dur="4" pname="e" oct="3"/><note xml:id="v94" dur="4" pname="e" oct="4"/></layer></staff>
+<layer n="2"><note xml:id="v91" dur="4" dots="1" pname="c" oct="4"/><note xml:id="v92" dur="8" pname="b" oct="3"/><space xml:id="v93" dur="4"/><note xml:id="v94" dur="4" pname="e" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v95" dur="4" dots="1" pname="g" oct="3"/><note xml:id="v96" dur="8" pname="f" oct="3"/><note xml:id="v97" dur="4" pname="e" oct="3"/><note xml:id="v98" dur="4" pname="g" oct="3"/></layer><layer n="2"><note xml:id="v99" dur="4" dots="1" pname="g" oct="2"/><note xml:id="v100" dur="8" pname="g" oct="2"/><note xml:id="v101" dur="4" pname="c" oct="3"/><note xml:id="v102" dur="4" pname="c" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">C/G</harm>
 <harm type="medium" staff="1" tstamp="2" place="above">G7</harm>
@@ -332,7 +332,7 @@
 <verse n="1"><syl eol="1">me!</syl></verse></note>
 <rest xml:id="r75" dur="4"/>
 </layer>
-<layer n="2"><note xml:id="v193" dur="4" dots="1" pname="c" oct="4"/><note xml:id="v194" dur="8" pname="b" oct="3"/><note xml:id="v195" dur="4" pname="e" oct="3"/><rest xml:id="v196" dur="4"/></layer></staff>
+<layer n="2"><note xml:id="v193" dur="4" dots="1" pname="c" oct="4"/><note xml:id="v194" dur="8" pname="b" oct="3"/><space xml:id="v195" dur="4"/><rest xml:id="v196" dur="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v197" dur="4" dots="1" pname="g" oct="3"/><note xml:id="v198" dur="8" pname="f" oct="3"/><note xml:id="v199" dur="4" pname="e" oct="3"/><rest xml:id="v200" dur="4"/></layer><layer n="2"><note xml:id="v201" dur="4" dots="1" pname="g" oct="2"/><note xml:id="v202" dur="8" pname="g" oct="2"/><note xml:id="v203" dur="4" pname="c" oct="3"/><rest xml:id="v204" dur="4"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">C/G</harm>
 <harm type="medium" staff="1" tstamp="2" place="above">G7</harm>

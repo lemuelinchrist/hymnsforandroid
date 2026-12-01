@@ -414,3 +414,54 @@ E895, E97) and E379, E393 and E992 (another number of bars).
   E452) is the dominant it stands for (G7/F, E7/B) or, when it comes back within a beat, left out.
 - Tune-mates with a melody that differs in rhythm (E1252 and E558 for E276/E1144, E1080 for E1045, E953 for E1316) have their own rows
   with the same chords.
+
+## 23. Batch 15 (2026-12-01): seven more from the group with voices ready, and a list of hymns that want a scan
+
+- E139, E331 and E895 differ from the MIDI's melody only in rhythm, E123 and E623 in one note that belongs to the chord under it:
+  grafted as they are (the rule of section 18) and polished.
+- E379 and E393 (one tune): the sheet made from the photo of the printed page (section 8) is used whole, melody and words included,
+  since hymnal.net's last phrase has the wrong rhythm. Its hand-made chords become Medium and the Original chords are polished from its
+  voices (bar 9: the page's C-flat makes F dim over A-flat, written D♭7/A♭).
+- Left for the printed hymnal (a review page): E1157 bars 7 and 15, E1204 and E620 bar 10, E97 bar 7 (a hymnal.net melody note outside
+  the chord of the voices), and E992 (hymnal.net writes seven bars in 3/2; the MIDI holds a half rest at the end of these lines).
+- `SCANS.tsv` lists the hymns for which a scan of the printed page is wanted: sheets voiced from a MIDI with piano-like bars (lower
+  voices in unison or octaves for 10% or more of the moments: E1172, E1005, E1240, E917, E670, E775, E468, E554, E1062, E452, and
+  E678), E1335, and the 196 sheets without voices whose MIDI is not four-part (piano, one line or other).
+
+## 24. Batch 16 (2026-12-01): the printed-hymnal answers, and MIDIs read at another speed
+
+- From the review page (the printed hymnal): E1157 bars 7 and 15, E1204 and E620 bar 10, and E97 bar 7 take the MIDI's melody note
+  (graft, then the midi_melody step of section 20). E992 is printed with a half rest at the end of bars 2, 3, 6, 7, 10, 14 and 15, not
+  with 3/2 bars: the hymnal.net sheet gets the half rests in its melody and loses its meter changes, then is grafted.
+- `add_voices.py` refused 47 sheets because "the melody is not the top voice of the MIDI". Most of these MIDIs are right but count in
+  another note value than the sheet (a 3/2, 6/4 or 9/4 sheet over a MIDI in quarters, read twice as fast; a 6/8 sheet over a MIDI in
+  quarters, twice as slow) or start a pickup earlier. add_voices.py now tries these readings (time x0.5, x1, x2, moved up to three
+  beats) when the plain one fails, and says which it took. 22 sheets lined up; E25, E52, E1178 and E1180 then show broken chords in
+  the lower voices (the section 8 score, rebuilt: onsets where one lower voice moves alone over held notes, over all lower onsets;
+  rejected sheets score 0.08 to 0.25, accepted ones 0 to 0.09) and stay without voices; E501 stays out (marked wrong by ear). The other
+  18 (E29, E67, E70, E82, E127, E132, E889, E1021, E1088, E1100, E1166, E1227, E1267, E1336, E273, E1176, E1261, E586) got their voices,
+  their hymnal.net chords as Medium, fix_naturals.py and polished Original chords. E889's tune scores 0.09: listen.
+- `SCANS.tsv` now has every English sheet still without voices (358) with the reason, and the 23 voiced ones that want a check
+  against the printed page (piano-like bars, or the borderline score).
+
+## 25. Batch 17 (2026-12-01): melodies with triplets
+
+- The 12 sheets add_voices.py refused for "tuplets, repeats or endings" all have triplets only. add_voices.py now counts a note inside
+  `<tuplet num="3" numbase="2">` at its real length (a triplet eighth is 4/3 of a sixteenth), so the bars add up; the voices it writes
+  stay on the sixteenth grid (the MIDIs' lower voices do not move in triplets), and repeats and endings are still refused.
+- E279 (with E481), E303, E343, E392 and E1083 got their voices, hymnal.net's chords as Medium and polished Original chords; the
+  viewer and player passed tests/levels.cjs with the triplets. E1086 lined up but scores 0.12 (broken chords): left out. E130 (not a
+  four-part setting) and E398, E1154, E1340, E1343 (the melody is not the MIDI's top voice) are in SCANS.tsv.
+- E1083 moves chromatically over held chords (A♭, A♭+, A♭6, A♭7 under the melody's E♭, E, F, G♭): the augmented and sixth chords are
+  passing notes over the held chord and are left out of the Original level.
+
+## 26. Low alto notes that double the tenor or bass (2026-12-01)
+
+- Where the MIDI has fewer than four notes sounding (a unison line, the bass alone under the melody, a pickup), add_voices.py gave
+  the alto the tenor's or bass's note, and it printed three or four ledger lines under the treble staff (E1204 bars 1-3, reported by
+  the reader). `tools/low_alto.py` finds alto notes under G3 that the tenor or bass sounds at the same moment (the same note or an
+  octave away) and replaces them with `<space>` (nothing printed or played; the note still sounds in the tenor or bass): 1,458
+  notes in 465 English sheets. The sound of every other note was compared before and after (the player's accidental carry over a
+  staff's layers): no change. polish_view.py and written_accidentals.py now count `<space>` in a layer's time.
+- About 150 low alto notes double nothing (one to four in about 70 sheets, mostly F-sharp 3 to D3, and 34 in E1336, whose MIDI is
+  piano-like): left as they are; `low_alto.py` lists them.
