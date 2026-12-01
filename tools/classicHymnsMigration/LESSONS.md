@@ -304,3 +304,24 @@ has a chord on every beat). What we do instead:
 - The tune-mates skipped in batches 7 and 8 (E897, E941, E1023) did have their own voices on classic/sheets; only the head's chords
   did not fit their melody. Each melody got its own polished.tsv row (E897; E941, which E1023 shares) and apply_polish.py put them on,
   leaving the heads E666 and E915 as they were. A skipped tune-mate is polished as a head of its own, not left behind.
+
+## 18. Batch 10 (2026-12-01): 57 sheets, 44 tunes whose hymnal.net melody differs a little from the MIDI's
+
+These had voices on classic/sheets (made from the MIDI by midi_to_sheet.py) and the same bars, key and meter as hymnal.net, but were
+left out of batches 2 to 9 because the melodies were not note for note the same. Comparing each hymnal.net melody note with the
+voices sounding under it (classic/sheets) split them:
+
+- 44 sheets differ only in rhythm (the MIDI repeats a note hymnal.net holds, or the reverse): every hymnal.net note is the pitch the
+  MIDI soprano sounds at that moment. Grafted as they are.
+- 14 differ in a few pitches, but every hymnal.net note that differs is a note of the chord the alto, tenor and bass sound there.
+  Grafted as they are.
+- 44 have at least one hymnal.net note outside the chord under it (84 notes, mostly a semitone, F against F-sharp): left for a
+  note-by-note look. 3 more have a different number of bars (E379, E393, E992).
+- E1302 (left out of the pilot for its pitches) passed the check, but its MIDI voices double the melody in the alto and sit on
+  open fifths; it goes back to the hand-check pile.
+
+The polishing rules of sections 16 and 17 held. Two more:
+- A tune-mate skipped earlier (E284 with E839, E416 with E811, E730 with E605) is polished as its own head; where the bars match the
+  head's, the head's polished chords are the starting point (E284 took E839's).
+- A whole beat of a suspension in a one- or two-beat bar is named (E561 and E659 D7/G before Gm, E659 G7/C before C); half a beat
+  stays inside the chord.
