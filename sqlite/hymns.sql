@@ -2566,7 +2566,7 @@ INSERT INTO hymns VALUES('BF71','','','THIS DIVINE ROMANCE','How could a country
 INSERT INTO hymns VALUES('BF72','','',NULL,'He''s the Spirit of Reality','BF',NULL,NULL,NULL,'72',NULL,NULL,NULL,'NS72',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF73','','',NULL,'Marvelous, marvelous,','BF','G Major','Praise of the Lord',NULL,'73',NULL,'3/4','5655655655651111',NULL,NULL,'',NULL,NULL);
 INSERT INTO hymns VALUES('BF74','','','FOR THE UNION, MINGLING','Christ is the complete God','BF',NULL,'Praise of the Lord',NULL,'74',NULL,NULL,NULL,NULL,NULL,'',NULL,NULL);
-INSERT INTO hymns VALUES('BF75','','',NULL,'Abide in Thee! In that deep love of Thine,','BF',NULL,NULL,NULL,'75',NULL,NULL,NULL,'E563',NULL,NULL,1,NULL);
+INSERT INTO hymns VALUES('BF75','','',NULL,'Abide in Thee! In that deep love of Thine,','BF','D Major',NULL,NULL,'75',NULL,'4/4','5453211712354535','E563',NULL,NULL,1,NULL);
 INSERT INTO hymns VALUES('BF76','','',NULL,'What miracle! What mystery!','BF',NULL,NULL,NULL,'76',NULL,NULL,NULL,'NS151',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF77','','',NULL,'The spirit of the prophet is subject to the prophet:','BF',NULL,NULL,NULL,'77',NULL,NULL,NULL,'NS185',NULL,'',NULL,NULL);
 INSERT INTO hymns VALUES('BF78','','',NULL,'My God, my Portion, and my Love,','BF','D Major',NULL,NULL,'78',NULL,'4/4','51212353567653','E600',NULL,NULL,1,NULL);
