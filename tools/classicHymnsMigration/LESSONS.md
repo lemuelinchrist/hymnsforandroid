@@ -443,3 +443,14 @@ E895, E97) and E379, E393 and E992 (another number of bars).
   their hymnal.net chords as Medium, fix_naturals.py and polished Original chords. E889's tune scores 0.09: listen.
 - `SCANS.tsv` now has every English sheet still without voices (358) with the reason, and the 23 voiced ones that want a check
   against the printed page (piano-like bars, or the borderline score).
+
+## 25. Batch 17 (2026-12-01): melodies with triplets
+
+- The 12 sheets add_voices.py refused for "tuplets, repeats or endings" all have triplets only. add_voices.py now counts a note inside
+  `<tuplet num="3" numbase="2">` at its real length (a triplet eighth is 4/3 of a sixteenth), so the bars add up; the voices it writes
+  stay on the sixteenth grid (the MIDIs' lower voices do not move in triplets), and repeats and endings are still refused.
+- E279 (with E481), E303, E343, E392 and E1083 got their voices, hymnal.net's chords as Medium and polished Original chords; the
+  viewer and player passed tests/levels.cjs with the triplets. E1086 lined up but scores 0.12 (broken chords): left out. E130 (not a
+  four-part setting) and E398, E1154, E1340, E1343 (the melody is not the MIDI's top voice) are in SCANS.tsv.
+- E1083 moves chromatically over held chords (A♭, A♭+, A♭6, A♭7 under the melody's E♭, E, F, G♭): the augmented and sixth chords are
+  passing notes over the held chord and are left out of the Original level.

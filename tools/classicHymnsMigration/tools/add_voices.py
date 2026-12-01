@@ -6,7 +6,8 @@ bass as staff 2 (bass clef), layers 1 and 2. The chords the sheet had move to <h
 what the converter gave: type="medium-auto" when it was not cleaned by hand, so Medium works it out with Simplify; hymns listed in hand_medium.txt are type="medium"), and new chords without a type are named from the four voices, as they sound: the Original level.
 
 The MIDI is laid on the sheet by time from its first note, so only MIDIs on the sixteenth grid that play the sheet once as written are
-taken (tools/read_hymn.py shows whether the top voice is the melody in every bar); tuplets, repeats and endings are refused.
+taken (tools/read_hymn.py shows whether the top voice is the melody in every bar); repeats and endings are refused (tuplets in the
+melody are counted at their real length since 2026-12-01).
 
 usage: python3 tools/add_voices.py <hymn>... [--write]   (prints what it would do without --write)
 """
@@ -35,10 +36,14 @@ def sheet_bars(x, alt):
     for m in re.findall(r'<measure\b.*?</measure>', x, re.S):
         pos = 0; notes = []
         layer1 = re.search(r'<layer\b[^>]*n="1"[^>]*>(.*?)</layer>', m, re.S)
-        for tok in re.finditer(r'<(?:note|rest)\b[^>]*>', layer1.group(1) if layer1 else m):
+        scale = 1   # 2026-12-01: inside <tuplet num="3" numbase="2"> a note lasts numbase/num of its written value (a triplet eighth: 4/3 sixteenths)
+        for tok in re.finditer(r'<(?:note|rest|tuplet|/tuplet)\b[^>]*>', layer1.group(1) if layer1 else m):
+            if tok.group(0).startswith('</tuplet'): scale = 1; continue
             a = dict(re.findall(r'([\w.]+)="([^"]*)"', tok.group(0)))
+            if tok.group(0).startswith('<tuplet'): scale = int(a.get('numbase', '2')) / int(a.get('num', '3')); continue
             if 'dur' not in a: continue
             d = 16 // int(a['dur']); d += d // 2 if a.get('dots') == '1' else 0
+            if scale != 1: d = d * scale
             if tok.group(0).startswith('<note') and 'pname' in a:
                 al = ACC.get(a.get('accid'), ACC.get(a.get('accid.ges'), alt[a['pname']]))
                 notes.append((t + pos, d, (int(a['oct']) + 1) * 12 + M.NAT_PC[a['pname']] + al))
@@ -133,7 +138,7 @@ def chords_of(bars, mel_by_bar, vs, kind, unit):
 
 def convert(h, write):
     path = os.path.join(SHEETS, h + '.mei'); x = open(path, encoding='utf8').read()
-    if re.search(r'<tuplet|rptstart|rptend|<ending', x): return '%s: refused (tuplets, repeats or endings)' % h
+    if re.search(r'rptstart|rptend|<ending', x): return '%s: refused (repeats or endings)' % h
     if 'type="parts"' in x: return '%s: has its voices already' % h
     tune = tune_of(h)
     if not tune: return '%s: no tune in STATUS.tsv' % h
