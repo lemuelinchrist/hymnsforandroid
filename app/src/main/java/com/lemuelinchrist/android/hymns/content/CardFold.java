@@ -20,7 +20,7 @@ import com.lemuelinchrist.android.hymns.style.BookColors;
  */
 public final class CardFold {
     /** Preferences: the card is folded on every hymn. */
-    public static final String JUKEBOX = "jukeboxFolded", LINKS = "linksFolded";
+    public static final String JUKEBOX = "jukeboxFolded", LINKS = "linksFolded", SAME_TUNE = "sameTuneFolded";
 
     private final SharedPreferences prefs;
     private final String key;
@@ -78,7 +78,8 @@ public final class CardFold {
     private static void animateNextChange(View from) {
         ViewParent parent = from.getParent();
         while (parent instanceof ViewGroup) {
-            if (((ViewGroup) parent).getId() == R.id.lyric_container) {
+            int id = ((ViewGroup) parent).getId();
+            if (id == R.id.lyric_container || id == R.id.companion_container) {
                 TransitionManager.beginDelayedTransition((ViewGroup) parent);
                 return;
             }

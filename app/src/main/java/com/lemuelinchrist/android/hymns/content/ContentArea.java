@@ -48,6 +48,7 @@ public class ContentArea extends Fragment {
     private HashSet<OnLyricVisibleListener> onLyricVisibleLIsteners = new HashSet<>();
     private HymnStack hymnStack;
     private NestedScrollView scrollView;
+    private NestedScrollView companionScrollView;
 
     private CardView buttonContainer;
     private PlayButton playButton;
@@ -83,6 +84,18 @@ public class ContentArea extends Fragment {
 
         // This onTouchListener will solve the problem of the scrollView undesiringly focusing on the lyric portion
         scrollView = rootView.findViewById(R.id.jellybeanContentScrollView);
+        companionScrollView = rootView.findViewById(R.id.companionScrollView);
+        View twoPane = rootView.findViewById(R.id.twoPaneContainer);
+        if (twoPane != null) {
+            final int maxPx = Math.round(1280 * getResources().getDisplayMetrics().density);
+            final int basePad = twoPane.getPaddingLeft();
+            twoPane.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+                int side = Math.max(basePad, ((r - l) - maxPx) / 2);
+                if (v.getPaddingLeft() != side || v.getPaddingRight() != side) {
+                    v.setPadding(side, v.getPaddingTop(), side, v.getPaddingBottom());
+                }
+            });
+        }
         scrollView.setDescendantFocusability(ViewGroup.FOCUS_BEFORE_DESCENDANTS);
         scrollView.setFocusable(true);
         scrollView.setFocusableInTouchMode(true);
@@ -125,7 +138,7 @@ public class ContentArea extends Fragment {
             return rootView;
         }
 
-        LyricsArea lyricsArea = new LyricsArea(hymn,this,scrollView);
+        LyricsArea lyricsArea = new LyricsArea(hymn,this,rootView);
 
         if (hymnId != null) {
             lyricsArea.displayLyrics();
@@ -233,6 +246,7 @@ public class ContentArea extends Fragment {
     /** A page that was scrolled earlier (or kept its position) opens at its top again. */
     public void scrollToTop() {
         if (scrollView != null) scrollView.scrollTo(0, 0);
+        if (companionScrollView != null) companionScrollView.scrollTo(0, 0);
     }
 
     /** How far down the page is scrolled: 0 at the top, 1 at the end of the hymn. */

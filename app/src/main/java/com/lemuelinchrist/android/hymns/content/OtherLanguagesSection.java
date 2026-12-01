@@ -62,6 +62,9 @@ public class OtherLanguagesSection extends ContentComponent<ViewGroup> {
         List<String> relatedIds = enabledRelatedIds();
         if (relatedIds.isEmpty()) {
             view.setVisibility(View.GONE);
+            if (view.getParent() instanceof View && ((View) view.getParent()).getId() == R.id.otherLanguagesCard) {
+                ((View) view.getParent()).setVisibility(View.GONE);
+            }
             return;
         }
         view.removeAllViews();
@@ -182,6 +185,9 @@ public class OtherLanguagesSection extends ContentComponent<ViewGroup> {
     /** As many columns as fit the card at this text size: 4 on most phones at the default size. */
     private int columns(float numberSize) {
         int availableDp = context.getResources().getConfiguration().screenWidthDp - 70;
+        if (context.getResources().getBoolean(R.bool.two_pane)) {
+            availableDp = Math.min(availableDp, 310);
+        }
         int cellDp = Math.round(numberSize * 4.5f + 14);
         return Math.max(2, Math.min(8, availableDp / cellDp));
     }
@@ -196,7 +202,8 @@ public class OtherLanguagesSection extends ContentComponent<ViewGroup> {
     private void animateNextChange() {
         ViewParent parent = view.getParent();
         while (parent instanceof ViewGroup) {
-            if (((ViewGroup) parent).getId() == R.id.lyric_container) {
+            int id = ((ViewGroup) parent).getId();
+            if (id == R.id.lyric_container || id == R.id.companion_container) {
                 TransitionManager.beginDelayedTransition((ViewGroup) parent);
                 return;
             }

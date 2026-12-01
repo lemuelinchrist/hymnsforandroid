@@ -176,9 +176,13 @@ public class JukeboxCard extends ContentComponent<View> implements SheetPlayer.L
         });
         updateLoopButton();
 
+        boolean defaultOpen = context.getResources().getBoolean(R.bool.jukebox_default_open);
+        boolean defaultExpanded = context.getResources().getBoolean(R.bool.jukebox_default_expanded);
+
         ImageButton closeButton = card.findViewById(R.id.jukeboxClose);
         closeButton.setImageTintList(ColorStateList.valueOf(mutedCol));
         closeButton.setOnClickListener(v -> close());
+        if (defaultOpen) closeButton.setVisibility(View.GONE);
 
         categoryRow = card.findViewById(R.id.jukeboxCategories);
         categoryRow.setBackground(roundedRect(badgeBg, dp(11), 0, 0));
@@ -253,10 +257,11 @@ public class JukeboxCard extends ContentComponent<View> implements SheetPlayer.L
             if (playing) start();
         });
 
-        setExpanded(true);
+        setExpanded(defaultExpanded);
         renderStyles();
         showTempo();
         showStopped();
+        if (defaultOpen) cardView.setVisibility(View.VISIBLE);
     }
 
     private void setExpanded(boolean on) {

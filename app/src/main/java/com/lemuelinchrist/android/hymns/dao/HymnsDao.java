@@ -12,7 +12,10 @@ import com.lemuelinchrist.android.hymns.entities.Recording;
 import com.lemuelinchrist.android.hymns.entities.Stanza;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Created by lemuelcantos on 24/7/13.
@@ -412,6 +415,86 @@ public class HymnsDao {
         }
         hymns.remove(targetHymn);
         return hymns;
+    }
+
+    /**
+     * Other hymns sung to the exact same tune (matching the web app's "Also sung to this tune"):
+     * one entry per hymn family (excluding the current hymn's own family), preferring the version in
+     * {@code targetHymn}'s hymnal when available, otherwise an enabled hymnal, sorted with the current
+     * hymnal first, then book order and hymn number.
+     */
+    public List<Hymn> getSameTuneHymns(Hymn targetHymn, Set<String> disabledLanguages) {
+        ArrayList<Hymn> out = new ArrayList<>();
+        if (targetHymn == null) return out;
+        String tune = targetHymn.getTune() == null ? "" : targetHymn.getTune().trim();
+        if (tune.isEmpty() || "0".equals(tune)) return out;
+
+        String myRoot = isEmpty(targetHymn.getParentHymn()) ? targetHymn.getHymnId() : targetHymn.getParentHymn();
+        LinkedHashSet<String> roots = new LinkedHashSet<>();
+        try (Cursor cursor = database.rawQuery(
+                "select _id, parent_hymn from hymns where trim(tune) = ?", new String[]{tune})) {
+            while (cursor.moveToNext()) {
+                String id = cursor.getString(0);
+                String parent = cursor.getString(1);
+                String root = isEmpty(parent) ? id : parent;
+                if (!root.equals(myRoot)) roots.add(root);
+            }
+        }
+
+        HymnGroup currentGroup = targetHymn.getHymnGroup();
+        for (String rootId : roots) {
+            Hymn root = get(rootId);
+            if (root == null) continue;
+            Hymn pick = null;
+            if (root.getHymnGroup() == currentGroup) {
+                pick = root;
+            } else {
+                String inCurrent = root.getRelatedHymnOf(currentGroup);
+                if (inCurrent != null) pick = get(inCurrent);
+            }
+            if (pick == null) {
+                if (!isDisabled(root.getHymnGroup(), disabledLanguages)) {
+                    pick = root;
+                } else {
+                    for (String relId : root.getRelated()) {
+                        try {
+                            HymnGroup g = HymnGroup.getHymnGroupFromID(relId);
+                            if (!isDisabled(g, disabledLanguages)) {
+                                pick = get(relId);
+                                if (pick != null) break;
+                            }
+                        } catch (Exception ignored) {
+                        }
+                    }
+                }
+            }
+            if (pick != null && !pick.getHymnId().equals(targetHymn.getHymnId()) && !out.contains(pick)) {
+                out.add(pick);
+            }
+        }
+
+        Collections.sort(out, (a, b) -> {
+            int ga = a.getHymnGroup() == currentGroup ? 0 : 1;
+            int gb = b.getHymnGroup() == currentGroup ? 0 : 1;
+            if (ga != gb) return ga - gb;
+            int oa = a.getHymnGroup().ordinal(), ob = b.getHymnGroup().ordinal();
+            if (oa != ob) return oa - ob;
+            return compareHymnNo(a.getNo(), b.getNo());
+        });
+        return out;
+    }
+
+    private static boolean isDisabled(HymnGroup group, Set<String> disabledLanguages) {
+        if (group == null || disabledLanguages == null) return false;
+        return disabledLanguages.contains(group.name()) || disabledLanguages.contains(group.languageBook().name());
+    }
+
+    private static int compareHymnNo(String a, String b) {
+        try {
+            return Integer.compare(Integer.parseInt(a.replaceAll("\\D+", "")), Integer.parseInt(b.replaceAll("\\D+", "")));
+        } catch (Exception e) {
+            return (a == null ? "" : a).compareTo(b == null ? "" : b);
+        }
     }
 
     public Hymn get(String hymnId) {

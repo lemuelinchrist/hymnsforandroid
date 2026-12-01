@@ -2,4 +2,7 @@
 <resources>
     <!-- dark status bar icons, for screens with a light bar at the top (Settings); light ones at night (values-night) -->
     <bool name="light_status_bar">true</bool>
+    <bool name="two_pane">false</bool>
+    <bool name="jukebox_default_open">false</bool>
+    <bool name="jukebox_default_expanded">true</bool>
 </resources>

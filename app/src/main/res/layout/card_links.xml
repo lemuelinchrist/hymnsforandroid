@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:id="@+id/linksCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="5dp"
+        app:cardElevation="?attr/hymnCardElevation"
+        app:cardBackgroundColor="?attr/hymnCardBackground"
+        android:layout_marginLeft="10dp"
+        android:layout_marginRight="10dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="5dp">
+    <!-- piano videos and other links outside the app (filled by LinksSection; the card is hidden when there are none) -->
+    <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="20dp"
+            android:paddingRight="20dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp">
+        <!-- the title row: a tap folds the card into it (CardFold); Hide / Show in the book's colour -->
+        <LinearLayout
+                android:id="@+id/linksHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:minHeight="44dp"
+                android:background="@drawable/other_languages_row_ripple"
+                android:clickable="true"
+                android:focusable="true">
+            <TextView
+                    style="@style/HymnLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/linksCard"/>
+            <TextView
+                    android:id="@+id/linksFold"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="end"
+                    android:textSize="14sp"
+                    android:fontFamily="sans-serif-medium"/>
+        </LinearLayout>
+        <LinearLayout
+                android:id="@+id/linksList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="10dp"/>
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

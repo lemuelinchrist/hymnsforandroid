@@ -40,10 +40,11 @@ import java.util.*;
  * @author Lemuel Cantos
  * @since 22/2/2020
  */
-public class LyricsArea extends ContentComponent<NestedScrollView> {
+public class LyricsArea extends ContentComponent<ViewGroup> {
     private final TextView subjectHeader;
     private final ViewGroup stanzaView;
     private final OtherLanguagesSection otherLanguages;
+    private final SameTuneSection sameTune;
     private final LinksSection links;
     private final TableLayout detailsTable;
     private final SharedPreferences sharedPreferences;
@@ -53,7 +54,7 @@ public class LyricsArea extends ContentComponent<NestedScrollView> {
     private final Set<String> disabledLanguages;
 
 
-    public LyricsArea(Hymn hymn, Fragment parentFragment, NestedScrollView view) {
+    public LyricsArea(Hymn hymn, Fragment parentFragment, ViewGroup view) {
         super(hymn, parentFragment, view);
 
         // Load saved data
@@ -72,6 +73,8 @@ public class LyricsArea extends ContentComponent<NestedScrollView> {
         detailsTable = view.findViewById(getRid("detailsTable"));
 
         otherLanguages = new OtherLanguagesSection(hymn, parentFragment, (ViewGroup) view.findViewById(getRid("otherLanguagesContainer")));
+        View sameTuneCard = view.findViewById(R.id.sameTuneCard);
+        sameTune = sameTuneCard != null ? new SameTuneSection(hymn, parentFragment, sameTuneCard, fontSize) : null;
         links = new LinksSection(hymn, parentFragment, view.findViewById(getRid("linksCard")), fontSize);
 
     }
@@ -127,7 +130,8 @@ public class LyricsArea extends ContentComponent<NestedScrollView> {
             if (detailsTable.getChildCount() == 0) {
                 view.findViewById(getRid("detailsCard")).setVisibility(View.GONE);
             }
-            // the card below it: piano videos and the hymnal.net page
+            // the cards below it: other hymns sung to this tune, piano videos and links
+            if (sameTune != null) sameTune.display();
             links.display();
 
             // ######################## Build Lyric Text

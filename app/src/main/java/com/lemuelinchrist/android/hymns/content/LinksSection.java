@@ -202,6 +202,17 @@ public class LinksSection extends ContentComponent<View> {
                 addTile(grid, item);
                 for (Item child : item.children) addTile(grid, child);
             }
+            // Keep tiles at a consistent column width when a section has fewer items than `columns`
+            for (int n = grid.getChildCount(); n > 0 && n < columns; n++) {
+                android.widget.Space spacer = new android.widget.Space(context);
+                GridLayout.LayoutParams sp = new GridLayout.LayoutParams(
+                        GridLayout.spec(GridLayout.UNDEFINED, 1f), GridLayout.spec(GridLayout.UNDEFINED, 1f));
+                sp.width = 0;
+                sp.height = 0;
+                sp.setMargins(dp(3), dp(3), dp(3), dp(3));
+                spacer.setLayoutParams(sp);
+                grid.addView(spacer);
+            }
             list.addView(grid);
         } else {
             LinearLayout rows = new LinearLayout(context);
