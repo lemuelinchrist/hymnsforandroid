@@ -68,7 +68,7 @@ def draft(x, fifths):
         k = 1
         while k + 1 < len(got):
             a, b, c = got[k - 1], got[k], got[k + 1]
-            if a[2][0] == c[2][0] and a[2][2] == b[2][2] == c[2][2] and c[0] - b[0] <= beat + 1e-6: del got[k]
+            if a[2] == c[2] and a[2][2] == b[2][2] and c[0] - b[0] <= beat + 1e-6: del got[k]   # X the same chord both sides (2026-12-01: E E7 E7 is no neighbour)
             else: k += 1
         # a seventh that resolves into its own triad over the same bass (F7 -> F) is one chord
         got = [g for j, g in enumerate(got) if not (j and got[j - 1][2][0] == g[2][0] and got[j - 1][2][2] == g[2][2] and got[j - 1][2][1] == '7' and g[2][1] == '')]

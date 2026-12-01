@@ -340,3 +340,35 @@ Of the 133 English sheets whose tune has a four-part MIDI (midi_kinds.tsv) but n
 - E1279 shares E1103's tune but not its melody note for note, so it has its own polished row (the same chords).
 - Neighbour chords over a pedal that change every beat (E1334's E7/A♭ between A♭ chords, the B-natural and D-natural notes against
   the held A♭) are left out, as in section 16; hymnal.net names them (E/A♭), so Medium still shows them.
+
+## 20. Batch 12 (2026-12-01): 33 sheets from the note-by-note look at the clash sheets, and three reader mistakes
+
+The 44 sheets of section 18 with a hymnal.net melody note outside the voices were put on a listening page, a few bars around each
+clash: the hymnal.net melody over our voices, the MIDI's melody over them, and, where it was a small step, our voices moved to fit.
+For each tune one answer: it sounds fine as printed, the MIDI's melody is right, fix the voices, or leave it out.
+
+- **Two reading mistakes made 18 of the 44 clashes.** The reader behind the check (and behind polish_view.py) took an accidental
+  written earlier in the bar before the note's own sounding accidental (accid.ges): after an F-natural, an F that sounds F-sharp was
+  read as F. The player reads the sound first. And it kept the first key signature through a change of key between bars (E323 goes
+  from four flats to none at bar 9, E879 from one sharp to four). Read the way the player reads, those 18 sheets (13 tunes) have no
+  clash: the hymnal.net melody is the MIDI's soprano note for note. They are grafted as they are, whatever the answer on the page
+  (E1120 and E244 had "the MIDI is right", which is the same melody). The page now lists only the 20 tunes with a real clash.
+- **Sounds fine as printed** (3 tunes, 5 sheets with a real clash: E1024/E353, E1173/E807, E453): grafted as they are.
+- **The MIDI's melody is right** (5 tunes, 10 sheets: E1092/E875, E1139/E1156/E7/E93, E1149, E422/E893, E545): every hymnal.net melody note
+  that differs from the MIDI's soprano at the same moment takes the MIDI's pitch and spelling; the rhythm and words stay. 13 notes a
+  tune, the most in E545 (6, bars 8, 11 and 12) and E1149 (4, bars 8 and 16: G E becomes E A).
+- **graft_voices.py with a key change**: where the hymnal.net sheet's key differs from our voiced sheet's for a bar, the alto, tenor and
+  bass copied from ours get the accidentals the hymnal.net key needs, each note keeping its sound (respell()). Only E323 and E879 so far.
+- **Accidentals that sound but do not print** (tools/written_accidentals.py): a note whose sound (accid.ges) differs from what the printed
+  bar gives it (an accidental written earlier in the bar on that line of the staff, in any voice, else the key) gets its accidental
+  written. 32 notes in 20 sheets, most of them an alto note after the melody's accidental (E1113 bar 16, E64 bars 2, 6 and 14), five
+  of them hymnal.net melody notes (E142 bar 11, NS405, NS722, NS991). fix_naturals.py does not see these (it skips notes with accid.ges).
+- **polish_auto.py placed a seventh a beat late**: its neighbour rule (X Y X over one bass) compared roots only, so E E7 E7 lost the
+  middle chord and the seventh was written where it was already sounding for a beat. Fixed (the two sides must be the same chord). The
+  hand checks of batches 2 to 11 had caught most of them; 8 were left in 7 sheets (E1064, E1075 twice, E1158, E294, E338, E521, E929)
+  and are moved to the beat where the seventh starts.
+- Polishing as in sections 16 and 17. Third-less tonic chords in a minor key are named minor (E879 Em); a dim7 that comes for one
+  beat over the tonic and goes back (E1092 bar 7, C♯°7 over G) is left out, one before the tonic's return as its dominant over the
+  pedal (E1092 bar 2, D7/G); a double-sharp bass the viewer cannot read is written as its plain name (E237 D♯7/G).
+- E422 bar 11 keeps a cross-relation of the MIDI (an A-flat in the tenor against the bass's A on beat 4); the chord follows the bass (F/A).
+- Still to come from the page: the other 12 tunes (E572, E641, E677, E678, E700, E74, E793, E902, E967, E968, E973 and E1302).

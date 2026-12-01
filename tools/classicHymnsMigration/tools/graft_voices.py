@@ -43,7 +43,61 @@ def graft(base, ours):
     x = x.replace('<staffGrp>', '<staffGrp symbol="brace" bar.thru="true">', 1)
     x = re.sub(r'(<staffDef n="1"[^>]*/>)', r'\1<staffDef n="2" lines="5" clef.shape="F" clef.line="4"/>', x, count=1)
     x = x.replace('</pubStmt>', '<identifier type="parts">SATB</identifier></pubStmt>', 1)
-    return fix_naturals.fix(x)[0]
+    return fix_naturals.fix(respell(x, ours))[0]
+
+
+ACC = {'s': 1, 'f': -1, 'n': 0, 'ss': 2, 'x': 2, 'ff': -2}
+NAME = {1: 's', -1: 'f', 0: 'n', 2: 'ss', -2: 'ff'}
+
+
+def keys_by_bar(x):
+    """the key signature in force in each bar: the first scoreDef's, changed by a <scoreDef key.sig=".."/> between bars"""
+    out = []; cur = re.search(r'key\.sig="([^"]*)"', re.search(r'<scoreDef\b[^>]*>', x).group(0))
+    cur = cur.group(1) if cur else '0'; pos = 0
+    for mm in MEAS.finditer(x):
+        for k in re.findall(r'<scoreDef\b[^>]*key\.sig="([^"]*)"', x[pos:mm.start()])[(1 if pos == 0 else 0):]: cur = k
+        out.append(cur); pos = mm.end()
+    return out
+
+
+def respell(x, ours):
+    """2026-12-01 (E323): where the hymnal.net sheet changes key and our voiced sheet does not (or the other way), the alto, tenor and
+    bass copied from ours were written for ours' key: in those bars each of their notes keeps its sound and gets the accidental the
+    hymnal.net key needs (the player and the reader carry a written accidental through the bar over every layer of a staff)"""
+    kx, ko = keys_by_bar(x), keys_by_bar(ours)
+    if kx == ko: return x
+    out = []; last = 0
+    for i, mm in enumerate(MEAS.finditer(x)):
+        if kx[i] == ko[i]: continue
+        ax, _ = fix_naturals.M.key_alters(kx[i]); ao, _ = fix_naturals.M.key_alters(ko[i]); m = mm.group(0)
+        def staff(st):
+            seg = st.group(0); state = {}
+            def lay(ly):
+                if 'n="1"' in ly.group(0)[:20] and 'staff n="1"' in seg[:20]:   # the hymnal.net melody: kept, its accidentals count
+                    for a in re.findall(r'<note\b[^>]*>', ly.group(0)):
+                        d = dict(re.findall(r'([\w.:]+)="([^"]*)"', a))
+                        if 'accid' in d and 'pname' in d: state[(d['pname'], d['oct'])] = ACC[d['accid']]
+                    return ly.group(0)
+                own = {}   # ours' reading of the layer
+                def note(t):
+                    d = dict(re.findall(r'([\w.:]+)="([^"]*)"', t.group(0)))
+                    if 'pname' not in d: return t.group(0)
+                    k = (d['pname'], d['oct'])
+                    if 'accid' in d: own[k] = ACC[d['accid']]; a = own[k]
+                    elif k in own: a = own[k]
+                    elif 'accid.ges' in d: a = ACC[d['accid.ges']]
+                    else: a = ao[d['pname']]
+                    tag = re.sub(r'\s(?:accid|accid\.ges)="[^"]*"', '', t.group(0))
+                    if a == state.get(k, ax[d['pname']]):   # carried through the bar: the sound stays explicit (fix_naturals reads it)
+                        return tag if a == ax[d['pname']] else tag.replace('<note ', '<note accid.ges="%s" ' % NAME[a], 1)
+                    state[k] = a
+                    return tag.replace('<note ', '<note accid="%s" ' % NAME[a], 1)
+                return re.sub(r'<note\b[^>]*>', note, ly.group(0))
+            return re.sub(r'<layer\b[^>]*>.*?</layer>', lay, seg, flags=re.S)
+        new = re.sub(r'<staff\b[^>]*>.*?</staff>', staff, m, flags=re.S)
+        out.append(x[last:mm.start()]); out.append(new); last = mm.end()
+    out.append(x[last:])
+    return ''.join(out)
 
 
 if __name__ == '__main__':

@@ -19,8 +19,12 @@ def bars_of(x):
     sd = re.search(r'<scoreDef\b[^>]*>', x).group(0)
     alt, kind = M.key_alters(re.search(r'key\.sig="([^"]*)"', sd).group(1)); unit = int(re.search(r'meter\.unit="(\d+)"', sd).group(1))
     out = []
-    for piece in re.finditer(r'<scoreDef\b[^>]*meter\.unit="(\d+)"|<measure\b.*?</measure>', x, re.S):
-        if piece.group(0).startswith('<scoreDef'): unit = int(piece.group(1)); continue
+    for piece in re.finditer(r'<scoreDef\b[^>]*>|<measure\b.*?</measure>', x, re.S):
+        if piece.group(0).startswith('<scoreDef'):   # a change of meter or (2026-12-01, E323) of key between bars
+            u = re.search(r'meter\.unit="(\d+)"', piece.group(0)); k = re.search(r'key\.sig="([^"]*)"', piece.group(0))
+            if u: unit = int(u.group(1))
+            if k: alt = M.key_alters(k.group(1))[0]
+            continue
         m = piece.group(0); notes = []
         for st in re.finditer(r'<staff n="(\d)">(.*?)</staff>', m, re.S):
             state = {}
@@ -32,7 +36,7 @@ def bars_of(x):
                     if t.startswith('<note'):
                         key = (a['pname'], a['oct'])
                         if a.get('accid') in ACC: state[key] = ACC[a['accid']]
-                        al = state.get(key, ACC.get(a.get('accid.ges'), alt[a['pname']]))
+                        al = ACC[a['accid.ges']] if a.get('accid.ges') in ACC else state.get(key, alt[a['pname']])   # the sound first, as the player
                         p = (int(a['oct']) + 1) * 12 + M.NAT_PC[a['pname']] + al
                         if a.get('tie') in ('m', 't') and notes and any(n[0] == v and n[3] == p and abs(n[1] + n[2] - pos) < 1e-6 for n in notes):
                             n = next(n for n in notes if n[0] == v and n[3] == p and abs(n[1] + n[2] - pos) < 1e-6); n[2] += d
