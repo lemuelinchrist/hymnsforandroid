@@ -301,3 +301,6 @@ has a chord on every beat). What we do instead:
 - A beat where the voices hold only the root and fifth (E1348 bar 4, G-D) gets no new name; the chord before it carries on.
 - Minor tunes (E1222) keep i and V only where the voices say so; the relative-major F that the alto and tenor imply on beat 4 is
   dropped as part of D minor.
+- The tune-mates skipped in batches 7 and 8 (E897, E941, E1023) did have their own voices on classic/sheets; only the head's chords
+  did not fit their melody. Each melody got its own polished.tsv row (E897; E941, which E1023 shares) and apply_polish.py put them on,
+  leaving the heads E666 and E915 as they were. A skipped tune-mate is polished as a head of its own, not left behind.
