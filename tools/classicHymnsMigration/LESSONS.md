@@ -465,3 +465,17 @@ E895, E97) and E379, E393 and E992 (another number of bars).
   staff's layers): no change. polish_view.py and written_accidentals.py now count `<space>` in a layer's time.
 - About 150 low alto notes double nothing (one to four in about 70 sheets, mostly F-sharp 3 to D3, and 34 in E1336, whose MIDI is
   piano-like): left as they are; `low_alto.py` lists them.
+
+## 27. Batch 18 (2026-12-01): the sheets taken out after the first listening, heard again
+
+- The reader listened again to the 42 sheets whose voices were taken out in section 8 (broken-chord score over 0.10, and E501 marked
+  wrong by ear) with the MIDI's voices laid on the sheet, and found them alright except E66, E1022, E847 and E844 (a piano part);
+  E1220 has E66's MIDI and stays out with it. The other 37 (21 tunes) got their voices (add_voices.py), hymnal.net's chords as
+  Medium, fix_naturals.py, low_alto.py and polished Original chords.
+- Many of these MIDIs move the bass between the root and the fifth of one chord on every beat (E1278, E1326, E1345, E1403): that
+  is the "one new low note over held notes" the section 8 score counts. The Original level names the chord once, not each bass note
+  (a bass leap under one chord, section 10).
+- `C♯m7♭5/B` is not read by the chord checker: E657 bar 6 is written A7/B (the dominant the half-diminished chord stands for).
+- On review the reader refused E501, E702, E1030, E1278 and E1345 and their tune-mate E1403 (E501's tune): they stay without
+  voices and are listed in SCANS.tsv for a printed page. The other 31 sheets were accepted. E886 plays its fermatas
+  (`requiredFermata`) at 105 bpm.

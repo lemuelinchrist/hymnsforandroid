@@ -11,6 +11,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 HERE = os.path.dirname(os.path.abspath(__file__)); PROJ = os.path.dirname(HERE)
 REVIEW = os.environ.get('REVIEW_DIR') or os.path.join(PROJ, 'review')   # REVIEW_DIR: another folder for the answers (and only.txt)
 VERDICTS = os.path.join(REVIEW, 'verdicts.json')
+GROUPS = os.environ.get('REVIEW_GROUPS')   # a TSV (hymn, group): the list shows the hymns under these headings, in only.txt's order
 COMPARE = os.environ.get('REVIEW_DIFFS')   # a TSV (hymn, bar, beat, before, after): compare two builds hymn by hymn, the chord changes as notes
 LABELS = {'old': os.environ.get('REVIEW_OLD_LABEL', 'OLD sheet'), 'new': os.environ.get('REVIEW_NEW_LABEL', 'NEW sheet (from the MIDI) — plays in Chorale style'),
           'diffs': os.environ.get('REVIEW_DIFFS_LABEL', 'Notes that follow the MIDI:')}
@@ -33,8 +34,22 @@ def hymns():
         ids = open(only, encoding='utf8').read().split()
         seen = {}
         for h in _cache[0]: seen.setdefault(h['id'], h)
-        return [dict(seen[i], first=True) for i in dict.fromkeys(ids) if i in seen]
+        grp = {}
+        if GROUPS:
+            for l in open(GROUPS, encoding='utf8').read().split('\n'):
+                c = l.split('\t')
+                if len(c) >= 2: grp[c[0]] = c[1]
+        return [dict(seen.get(i) or _bare(i), first=True, group=grp.get(i, '')) for i in dict.fromkeys(ids)]
     return [h for h in _cache[0] if h['first'] and ok.get(h['id'], {}).get('verdict') != 'ok']
+
+def _bare(h):
+    """a hymn that STATUS.tsv does not list as imported (skipped ones): its title only"""
+    import sqlite3
+    root = os.path.abspath(os.path.join(PROJ, '..', '..'))
+    if not _db: _db.append(sqlite3.connect(':memory:', check_same_thread=False)); _db[0].executescript(open(os.path.join(root, 'sqlite/hymns.sql'), encoding='utf8').read())
+    r = _db[0].execute('select ifnull(title, ""), ifnull(first_stanza_line, "") from hymns where _id=?', (h,)).fetchone()
+    return {'id': h, 'tune': '', 'first': True, 'diffs': [], 'title': (r[0] or r[1] or '') if r else ''}
+_db = []
 
 def _compare():
     import sqlite3
