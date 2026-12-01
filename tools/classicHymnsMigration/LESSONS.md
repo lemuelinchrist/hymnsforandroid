@@ -394,3 +394,23 @@ the earlier answers of section 20 where they differ.
 - Spelling of the MIDI voices: midi_to_sheet.py spells a raised note in a flat key as the flat above (D♭ for the C♯ of an A chord in
   E968 bars 11 to 13, G♭ for the F♯ of D7/F♯ in E74, E1302 and E678, A♯ for B♭ in E967 bar 13). The sound is right; the printed
   Original level reads oddly there. Not corrected yet (it is in every batch).
+
+## 22. Batch 14 (2026-12-01): 63 sheets, 50 tunes with a "mostly four-part" MIDI
+
+The batches so far took only tunes whose MIDI midi_kind.py calls four-part. 75 English sheets had voices on `classic/sheets` from a
+"mostly four-part" MIDI (some bars are piano-like) and were never grafted; their voices had passed the listening review on master
+before the English sheets went back to v5.11. This batch is the 63 whose hymnal.net melody is the classic/sheets soprano note for
+note (pitches and starts). Left for later: 9 whose melody differs in one to four notes (E1157, E1204, E123, E139, E331, E620, E623,
+E895, E97) and E379, E393 and E992 (another number of bars).
+- Same method as sections 11 to 17 (polish_auto.py drafts, read bar by bar, apply_polish.py).
+- These MIDIs are often written in octaves for a bar or two (the alto, tenor and bass on one note, or a run in unison): those bars
+  take hymnal.net's chord or keep the chord before (E1172, E1240, E1286, E452 bars 17 to 20, E909 bars 9 to 12), and a slash bass is
+  only written where the bass holds a note.
+- A neighbour 6/4 over a held bass is left out also on beat 1 of a bar (E300 bars 4 and 10, E538 bars 3 and 7, E900 bars 10 and 14):
+  the checker lists them as "voices outside", as for suspensions (section 16).
+- Where the draft missed the dominant of a cadence because it lasts half a beat or less, it is written (E387 bar 16 D7 at 4.5, E457 and
+  E1062 C7, E788 A7 at 3.75, E1230 C at 2.5, E1146 D7, E928 bar 17 E7): every phrase ends V -> I.
+- A diminished triad of the leading tone written by the draft on the wrong root (C♯7/E♯ for B-F over F in E1005, C♯7/B for G♯-B-F in
+  E452) is the dominant it stands for (G7/F, E7/B) or, when it comes back within a beat, left out.
+- Tune-mates with a melody that differs in rhythm (E1252 and E558 for E276/E1144, E1080 for E1045, E953 for E1316) have their own rows
+  with the same chords.
