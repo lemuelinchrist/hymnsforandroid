@@ -250,3 +250,57 @@ has a chord on every beat). What we do instead:
   such (E252 bar 4, C°7); short chromatic passing ones are left out.
 - `tools/fix_naturals.py` reads a double sharp (`accid="x"`), first met in E26.
 - The checker of `apply_polish.py` does not know `m7♭5` (E252 bar 19); the viewer reads it.
+
+## 13. Batch 5 (2026-11-30): 100 sheets, 63 tunes (E294 to E434 with their tune-mates)
+
+- Same method as sections 11 and 12. More of these tunes move a chord on every beat (E327, E332, E339, E366, E411): there the walking bass is kept
+  and only the half-beat passing chords and the leaps under one chord are left out.
+- Augmented-sixth and chromatic chords: an augmented sixth that goes to the cadential 6/4 is written as the dominant seventh it sounds like
+  (E420 D♭7 → F/C); a ♯iv°7 that goes to I6/4 as the dominant it stands for (E390 F♯°7 → D7/F♯); a diminished chord held two beats over a pedal as
+  its dominant over the pedal (E420 C7/B♭).
+- A sus or added-ninth chord on the first beat is named by its resolution (E373 C9sus → C7, E414 D7sus → D7, G7sus → G7, E432 Esus4 → Em).
+- Reviewers now serve a frozen copy of the build (`scratchpad/dist<n>`) so a later build cannot change a page that is being reviewed.
+
+## 14. Batch 6 (2026-11-30): 101 sheets, 65 tunes (E435 to E585 with their tune-mates)
+
+- In 6/4 and 9/4 a "beat" for the neighbour rule is the dotted half: a 6/4 or colour chord over a pedal that lasts three quarters or less is left
+  out (E447, E498, E503, E513, E529, E584).
+- Augmented chords: a V+ that leads to I or IV is kept as written (E486 F+ → B♭, E493 G+ → C, E565 A♭+ → D♭); one with the seventh in it is a
+  dominant seventh. Borrowed chords are kept: minor iv (E523 Fm/A♭, E546 D♭m, E562 B♭m/F), ♭VI (E530 F♭ written E), minor v (E508 A♭m/C♭).
+- Unison bars and unison pickups take hymnal.net's chord (E467 C, E567 C7, E469 bars 17–20 the chord already sounding).
+- E993 (a tune-mate in this batch) stays without voices: STATUS.tsv has it skipped (its MIDI has another melody).
+
+## 15. Batch 7 (2026-11-30): 99 sheets, 84 tunes (E587 to E771 with their tune-mates)
+
+- More augmented sixths, written as the dominant seventh they sound like: E709 F7 → A/E, E718 G♭7 → B♭/F, E621 G♭7 → F, E636 E♭7 → D.
+  Diminished sevenths are written as the dominant they stand for (E589 G7/B → Cm, E612 F♯7/C♯ → Bm, E660 E7/B → Am, E699 C7/B♭ over a pedal).
+- A chord whose bass moves a half beat before its upper voices (the upper voices still hold the chord before) is written from the beat where
+  the upper voices change (E685 bar 10, E717 C/G → G at 1.5).
+- Skipped tune-mates (melody differs): E730 (E605's tune), E897 (E666's tune). E384 has no voices on classic/sheets.
+
+## 16. Batch 8 (2026-11-30): 99 sheets, 81 tunes (E772 to E1009 with their tune-mates)
+
+- Pedal tunes (E931, E939, E974, E990, E1007) keep the pedal chord through the bar; only a chord the upper voices really change to
+  gets a name, and a bar that only repeats the chord of the bar before stays empty.
+- A diminished seventh over the tonic pedal is written as the dominant it stands for over that bass (E777 B♭7/E♭, E898 B♭7/A♭,
+  E978 D7/E♭). The same sound against a moving bass keeps the dominant with that bass (E995 E7/A♯, E955 C7/G).
+- When the tenor and alto leave the named chord on beat 1 and come back on the next beat (suspensions over the bass), the chord stays
+  (E772, E777 bars 7 and 15, E781, E790, E834, E872); the checker lists them as "voices outside" and they are left as they are.
+  A beat-1 sound that is a real chord gets its own name instead (E986 and E990 A7/G before G, E804 F7/E♭ before E♭).
+- Skipped tune-mates (melody differs): E416 (E811's tune), E284 (E839's tune), E1023 and E941 (E915's tune).
+
+## 17. Batch 9 (2026-12-01): 73 sheets, 64 tunes (E1010 to E1348 with their tune-mates), the last of the English four-part tunes
+
+- Neighbour and passing chords over a held bass are dropped and the bar keeps its chord (E1171 bar 1, E1305 Gm7/F over F in bars 2,
+  6, 10, 14, 20 and 30, E1338 D/A between G and G/B).
+- A suspension that lasts a whole beat or more is a chord of its own and gets a name: E1046 D7/G before G, E1085 F/G before G7,
+  E1106 G7/D and D7, E1228 Am7/G before G, E1324 F7/B♭ before B♭. A half-beat one stays inside the chord (E1085 bars 14 and 30,
+  E1228 bar 10, E1141, E1283 bars 8 and 24).
+- The minor iv over a moving bass (E1305 bars 13 and 29, E1348 bars 13 and 29) is written the house way: the half-diminished
+  G-B♭-D♭-F becomes E♭7/G, next to B♭m.
+- A beat where the voices hold only the root and fifth (E1348 bar 4, G-D) gets no new name; the chord before it carries on.
+- Minor tunes (E1222) keep i and V only where the voices say so; the relative-major F that the alto and tenor imply on beat 4 is
+  dropped as part of D minor.
+- The tune-mates skipped in batches 7 and 8 (E897, E941, E1023) did have their own voices on classic/sheets; only the head's chords
+  did not fit their melody. Each melody got its own polished.tsv row (E897; E941, which E1023 shares) and apply_polish.py put them on,
+  leaving the heads E666 and E915 as they were. A skipped tune-mate is polished as a head of its own, not left behind.
