@@ -40,8 +40,8 @@ classic project, and their tempos have drifted apart (E50 at 120 bpm, the other 
 ## 3. Step 1: one sheet per tune
 
 ### 3.1 Data
-- **Tune sheet**: kept as `sheetMei/<hymnId>.mei` under the id of the tune's **head hymn** (the first English hymn of the
-  tune, by number). Keeping hymn ids as file names means the existing loading code, the review tools and the bar-numbered
+- **Tune sheet**: kept as `sheetMei/<hymnId>.mei` under the id of the tune's **head hymn**, the English hymn of the tune
+  with the lowest number (decided 2026-12-02). Keeping hymn ids as file names means the existing loading code, the review tools and the bar-numbered
   chord edits all keep working. The head hymn's words stay in its sheet.
 - **Every other hymn of the tune**: no `.mei` of its own; a `sheetLyrics/<hymnId>.json` with its words for the head
   hymn's sheet, in the format translations already use.
@@ -62,7 +62,9 @@ classic project, and their tempos have drifted apart (E50 at 120 bpm, the other 
    align.py and checked by the existing test (SheetLyricsFilesTest).
 5. Tempo, playback style and fermatas come from the head sheet: **one tempo per tune** (decided 2026-12-02). Until the
    conversion, a tempo change on one hymn is made on all its tune-mates too (done on 2026-12-02 for the tunes of E50,
-   E55, E384, E886 and E953; E886's mates also got its fermata playback).
+   E55, E384, E886 and E953, and for E142 (110), E334 (75), E472 (75) and E149 (170); E886's mates also got its fermata
+   playback). The bpm counts quarter notes: E149 is written in 3/2 with quarters where its tune-mates (3/4) have eighths, so
+   they play at 85 to sound at E149's speed. The conversion must compare the notes' lengths too, not only the pitches.
 
 ### 3.3 Note ids must stay put
 Words files point at note `xml:id`s. Any tool that rewrites a tune sheet (build_page.py, the polish tools, the
@@ -134,10 +136,10 @@ polished as in the classic project).
 1. Step 1 tools: the conversion script with its report (same / different per tune), the id-stability and words tests.
 2. Convert the English tunes with the same notes (248 tunes); review the 23 others.
 3. Move the translations' words files to the head sheets.
+3b. Then the Chinese books (decided 2026-12-02): the C and CS sheets that are full copies of an English tune (57 and 62
+    on 2026-12-02) become words files on the English tune sheet where the notes are the same. NS and CH copies after.
 4. Web app, then an Android release with the new column.
 5. Step 2: the table, the switcher, E501 as the first hymn, then the New Tunes (4.3).
 
 ## 6. Open questions
-- Head hymn: the lowest English number of the tune, or the hymn the tune is best known by?
 - Recordings (YouTube, SoundCloud) per tune: see 4.3.
-- Other books' own sheets (C, S, ...) that copy an English tune: convert them too, or later?
