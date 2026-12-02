@@ -15,8 +15,26 @@ its MIDI, the MIDI is archived (`archive/midi/`) and the file leaves the app.
   the sixteenth grid); `midi_align.py` (the old sheet keeps its notes and words, only the chords come from the MIDI, lined up with the melody note for note;
   for the rest); `review_server.py` with `review_page.html` (old and new sheet side by side); `show_hymn.py` (a hymn bar by bar next to what the MIDI plays) and
   `set_chords.py` (write chords by hand into a hymn and its same-melody tune-mates); `add_offbeat.py`, `simplify_dim.py`, `tuplet_chords.py` (one-off fixes, see LESSONS.md).
-- State on 2026-11-26: 1,333 of the 1,362 English hymns have a sheet made from the MIDI (978 by `midi_to_sheet.py`, 355 by `midi_align.py`), E142 was
-  made by hand, and 28 stay on their hymnal.net sheets because no MIDI has their melody (`STATUS.tsv`, state `skipped`).
+- `polished.tsv`: the Original chords as polished by hand, one row per hymn (`tools/polish_auto.py`, `tools/apply_polish.py`).
+- `SCANS.tsv`: the hymns that want a photo of the printed page (no usable four-part MIDI); `pages/`: the page reader
+  (`check_page.py` first, then `read_page.py`, `build_page.py`) and `pages/voices/<hymn>.py`, the voices read from each page.
+  The photos come from the Hymnal Page Scanner (a phone page; one entry per tune). LESSONS.md sections 28-30.
 
-Daily (while there is a tune left): pick the next tune from `INDEX.tsv` (the ones without `needs care`, the most English hymns first), follow PLAN.md section 5,
-update `STATUS.tsv`, commit on `media/work`.
+## State on 2026-12-02 (on master)
+- The design changed on 2026-11-28: every English sheet keeps hymnal.net's melody and words, and has three levels
+  (LESSONS.md): **Original** = the four voices (alto, tenor, bass under the melody) with chords named
+  from them (`<harm>` without a type, polished by hand), **Medium** = hymnal.net's chords (`<harm type="medium">`), **Easy** =
+  derived from Medium.
+- 1,089 of the 1,362 English sheets have four voices and all three levels: from the four-part MIDI where it is a real four-part
+  setting, else from a photo of the printed page (48 sheets so far: E66, E847, E702, E1030, E1278, E1345, E4, E8, E9, E10, E13,
+  E20, E25, E31, E33, E50, E65, E1022 and their tune-mates).
+- The other 273 show hymnal.net's melody and chords only. 295 hymns (191 tunes) are in `SCANS.tsv` waiting for a photo
+  (24 of them have MIDI voices kept for now). E501 and E1403 are set aside for the multiple-tunes feature (LESSONS.md section 30).
+
+Daily: photos from the scanner -> `pages/check_page.py` -> read -> build with the tune-mates -> polish -> checks -> review page
+(`tools/review_server.py`) -> merge on the reader's word (LESSONS.md section 30 has the steps). Work is on the branch
+`classic/pilot3`, merged into master when the reader accepts a batch.
+
+## Next
+After this project: one sheet per tune (each hymn only its words for it), then hymns with more than one tune.
+The design is in `docs/FEATURE_MULTIPLE_TUNES.md`.

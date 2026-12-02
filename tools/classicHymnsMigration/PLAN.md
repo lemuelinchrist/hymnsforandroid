@@ -1,5 +1,10 @@
 # Classic hymns migration: plan (started 2026-11-24)
 
+> The first plan, kept as written. Since 2026-11-28 the sheets keep hymnal.net's melody and words and add three levels
+> (Original four voices, Medium, Easy), and pages without a usable MIDI are read from photos of the printed hymnal: see
+> README.md (state and daily routine) and LESSONS.md. Decision 3.1 (one tune's music made once, each hymn only its words)
+> becomes its own feature after this project: docs/FEATURE_MULTIPLE_TUNES.md.
+
 ## 1. Goal
 The English hymns' sheets come from hymnal.net's lead sheets: a melody with modern chord symbols (sus2, 7ths, 9ths ...). Lemuel
 prefers the **purer classical hymnary** way of playing (the four-part settings in the hymnal), and the English MIDI files
