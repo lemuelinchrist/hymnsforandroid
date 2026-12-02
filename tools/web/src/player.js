@@ -511,15 +511,17 @@ export function playScore(score, o) {
   const out = c.createGain();
   out.connect(master);
   const spq = 60 / (o.bpm * (o.speed || 1));            // seconds to a quarter note
-  const full = Math.max(0.25, score.length), from = Math.max(0, Math.min(o.from || 0, full - 0.25));
-  const lapLen = o.loop ? full + (score.loopGap || 0) : full;   // round again, an upbeat's missing beats are a rest first
+  const merged = o.loop && score.loop;                    // round again, the first bar over the last (see piano.js loopMerge)
+  const full = Math.max(0.25, score.length), from = Math.max(0, Math.min(o.from || 0, merged ? score.loop.lapLen - 0.25 : full - 0.25));
+  const lapLen = merged ? score.loop.lapLen : o.loop ? full + (score.loopGap || 0) : full;   // round again, an upbeat's missing beats are a rest first
   const mute = o.mute || {};
-  const evs = score.events.filter((e) => !mute[e.hand]);
+  const evs = (merged ? score.loop.first : score.events).filter((e) => !mute[e.hand]);
+  const steady = merged ? score.loop.steady.filter((e) => !mute[e.hand]) : evs;   // the events of every lap after the first
   let first = 0;
   while (first < evs.length && evs[first].q < from - 1e-6) first++;
   const t0Ref = {t0: 0, started: false};
   const oscs = new Set();
-  let i = first, laps = 0, stopped = false, timer = null, raf = 0, shown = '';
+  let list = evs, i = first, laps = 0, stopped = false, timer = null, raf = 0, shown = '';
   const position = () => {
     if (!t0Ref.started) return from;
     const q = (c.currentTime - t0Ref.t0) / spq;
@@ -530,12 +532,12 @@ export function playScore(score, o) {
     if (stopped) return;
     const horizon = c.currentTime + 2.5;
     for (;;) {
-      if (i >= evs.length) {
+      if (i >= list.length) {
         if (!o.loop || !evs.length) break;
         if (t0Ref.t0 + ((laps + 1) * lapLen - from) * spq > horizon) break;
-        laps++; i = 0; continue;
+        laps++; i = 0; list = steady; continue;
       }
-      const e = evs[i], when = t0Ref.t0 + (laps * lapLen + e.q - from) * spq + (e.off || 0);
+      const e = list[i], when = t0Ref.t0 + (laps * lapLen + e.q - from) * spq + (e.off || 0);
       if (when > horizon) break;
       i++;
       if (when < c.currentTime - 0.3) continue;         // the page was suspended: skip what is long past
@@ -550,9 +552,10 @@ export function playScore(score, o) {
   // (a binary search), not at the first event, so a frame costs the same at the end of a long hymn as at the start.
   let longest = 0.25;
   for (const e of evs) if (e.d > longest) longest = e.d;
-  const firstNear = (q) => {
-    let lo = 0, hi = evs.length;
-    while (lo < hi) { const mid = (lo + hi) >> 1; if (evs[mid].q < q - longest) lo = mid + 1; else hi = mid; }
+  for (const e of steady) if (e.d > longest) longest = e.d;
+  const firstNear = (q, l = evs) => {
+    let lo = 0, hi = l.length;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (l[mid].q < q - longest) lo = mid + 1; else hi = mid; }
     return lo;
   };
   let lastFrame = -1e9;
@@ -566,7 +569,8 @@ export function playScore(score, o) {
     if (o.barsOnly) { if (o.onFrame) o.onFrame(q, null); }
     else {
       const ids = new Set();
-      for (let k = firstNear(q); k < evs.length; k++) { const e = evs[k]; if (e.q > q) break; if (e.ids.length && q < e.q + Math.max(e.d, 0.25)) e.ids.forEach((id) => ids.add(id)); }
+      const l = merged && (from + (c.currentTime - t0Ref.t0) / spq) >= lapLen ? steady : evs;   // after the first lap the merged list sounds
+      for (let k = firstNear(q, l); k < l.length; k++) { const e = l[k]; if (e.q > q) break; if (e.ids.length && q < e.q + Math.max(e.d, 0.25)) e.ids.forEach((id) => ids.add(id)); }
       const list = Array.from(ids), sig = list.join(',');
       if (o.onFrame) o.onFrame(q, sig !== shown ? list : null);
       shown = sig;

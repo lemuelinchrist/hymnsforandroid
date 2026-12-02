@@ -359,6 +359,32 @@ async function ui(page) {
     assert(r.gapNotes > 2 && r.gapHands === 'l' && r.gapEnd && r.once === 0, 'the rest keeps the accompaniment going (and only when looping): ' + JSON.stringify(r));
     assert(Math.abs(r.e8 - 3) < 1e-6, 'E8: a one-beat upbeat and a whole last bar: 3 beats of rest: ' + JSON.stringify(r));
   });
+  await test('played round and round, a first bar with a rest at its start, or an upbeat, is laid over the rest at the end of the last bar when no sounding notes meet', async () => {
+    const r = await page.evaluate(async () => {
+      const {scoreOf, DEFAULT} = await import('./piano.js'), {fetchGzJson} = await import('./files.js');
+      const v = await (await fetch('data/version.json')).json(), E = await fetchGzJson(v.sheets.E), BF = await fetchGzJson(v.sheets.BF);
+      const doc = (t) => new DOMParser().parseFromString(t.replace(/<back>[\s\S]*<\/back>/, ''), 'application/xml');
+      const look = (t) => {
+        const lp = scoreOf(doc(t), DEFAULT, {hands: true, loop: true}), once = scoreOf(doc(t), DEFAULT, {hands: true});
+        const o = {merged: !!lp.loop, onceLoop: !!once.loop, sameEvents: once.events.length === lp.events.length};
+        if (lp.loop) {
+          const L = lp.loop;
+          o.lapShort = L.lapLen < lp.length - 0.99;   // at least a beat shorter than the sheet
+          o.cut = L.steady.filter((e) => e.hand === 'm' && e.q >= 0).length > 0;
+          o.sorted = L.steady.every((e, i, a) => !i || a[i - 1].q <= e.q + 1e-9);
+          o.inside = L.steady.every((e) => e.q > -1e-9 && e.q < L.lapLen && e.d > 0);
+          o.firstNoTail = L.first.every((e) => e.q < L.lapLen);
+          const m = L.steady.filter((e) => e.hand === 'm');
+          o.melodyApart = m.every((e, i) => !i || m[i - 1].q + m[i - 1].d <= e.q + 1e-6);
+        }
+        return o;
+      };
+      return {bf155: look(BF.BF155), e1097: look(E.E1097), bf202: look(BF.BF202), e8: look(E.E8), e1293: look(E.E1293)};
+    });
+    for (const id of ['bf155', 'e1097', 'bf202', 'e8']) assert(r[id].merged && r[id].lapShort && r[id].sorted && r[id].inside && r[id].firstNoTail && !r[id].onceLoop, id + ' comes back one bar early: ' + JSON.stringify(r[id]));
+    assert(r.bf155.melodyApart, 'the melody notes do not sound over each other after the merge: ' + JSON.stringify(r.bf155));
+    for (const id of ['e1293']) assert(!r[id].merged, id + ' (its notes meet) is played in full laps: ' + JSON.stringify(r[id]));
+  });
   await test('played round and round, the last bar goes on with the pattern instead of one closing strike', async () => {
     const r = await page.evaluate(async () => {
       const {scoreOf, strumChoice, DEFAULT} = await import('./piano.js'), {fetchGzJson} = await import('./files.js');

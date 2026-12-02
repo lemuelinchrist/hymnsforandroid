@@ -325,7 +325,7 @@ function analyse(doc, choice, loop = false) {
         chords: [Object.assign({}, gapChord, {g: at, end: at + gapG})], mel: [], last: -1, base: gapBase, bpm: sheetBpm}).events;
     }
   }
-  return {M, bars, notes, harms, chords, left, upbeat, first, endG, base, gapG, gapLeft, gapChord};
+  return {M, bars, notes, sound, harms, chords, left, upbeat, first, endG, base, gapG, gapLeft, gapChord};
 }
 
 // Adds the piano part to a parsed sheet (in place): choice as above. Returns what it added: {left, right} (numbers
@@ -590,5 +590,86 @@ export function scoreOf(doc, choice, {hands = false, loop = false, voices = true
     kept.push(e);
   });
   const loopGap = A.gapG / 4;
-  return {events: kept, length: at / 4, order, bars: bars.length, idQ, barAt, loopGap};
+  const score = {events: kept, length: at / 4, order, bars: bars.length, idQ, barAt, loopGap};
+  if (loop && !waits.length) {
+    const merge = loopMerge(A, useParts, order);
+    if (merge) applyLoopMerge(score, merge, useParts);
+  }
+  return score;
+}
+
+// The sounding notes of a voice list as intervals [from, to] in sixteenths, a tied note one (per layer).
+function soundOf(list) {
+  const out = [], prev = {};
+  list.forEach((n) => {
+    const p = prev[n.layer || 1];
+    if (n.tiedTo && p && Math.abs(p[1] - n.g) < 0.01) p[1] = n.g + n.d;
+    else { const s = [n.g, n.g + n.d]; out.push(s); prev[n.layer || 1] = s; }
+  });
+  return out;
+}
+
+// Played round and round, a sheet whose last bar ends in a rest and whose first bar starts with one (or with an upbeat) comes
+// back early: the first bar is laid over the end of the last bar, on the same beats, so that the singing goes on without
+// waiting out both rests. A first bar that is a whole bar goes over the whole last bar (the loop is a bar shorter); an upbeat
+// goes over the last beats of a whole last bar (the loop is as much shorter as the upbeat is long). Only when no sounding note
+// of the last bar meets one of the first (all voices; the melody, and the alto, tenor and bass), with a breath of half a beat
+// between: a note that comes too close is shortened by it (it must still sound half its length). A note held for more than a bar
+// into the last bar may be cut for it (it must still sound a beat). A sheet whose fermatas make the music wait is not touched.
+// Returns {cut, acc, D, U} (sixteenths; cut and acc counted from the start of the last bar: where the melody is cut, and where
+// the first bar's accompaniment takes over from the last bar's; D: where the next lap begins in the last bar; U: the first
+// bar's length) or null.
+function loopMerge(A, useParts, order) {
+  const {bars} = A;
+  if (bars.length < 2 || order[0] !== 0 || order[order.length - 1] !== bars.length - 1) return null;
+  const F = bars[0], L = bars[bars.length - 1], nom = L.len;
+  if (L.len < L.nominal - 1e-6 || F.nominal !== L.nominal || F.len > F.nominal + 1e-6) return null;
+  const U = F.len, D = nom - U;                                     // a whole first bar: D is 0
+  if (U < 1e-6) return null;
+  const all = A.sound.concat(useParts ? soundOf([].concat(...bars.map((b) => b.parts))) : []);
+  const heads = all.filter((s) => s[0] >= F.g - 1e-6 && s[0] < F.g + U - 1e-6).map((s) => D + s[0] - F.g);
+  const hmin = Math.min(nom, ...heads), breath = L.beat / 2, cut = hmin - breath;
+  let any = false;
+  for (const [s, e] of all) {
+    if (e <= L.g + 1e-6 || s >= L.g + nom - 1e-6) continue;
+    const rs = Math.max(s, L.g) - L.g, re = Math.min(e, L.g + nom) - L.g, hold = e - s > nom + 1e-6;
+    if (re <= cut + 1e-6) continue;                                   // ends before the breath
+    if (hold) { if (cut - rs < L.beat - 1e-6) return null; any = true; continue; }
+    if (re > hmin + 1e-6) return null;                                // the notes meet
+    if (cut - rs < Math.max(0.5 * (re - rs), 1e-6)) return null;       // too little would be left of it
+    any = true;
+  }
+  const acc = Math.max(D, Math.floor((hmin + 1e-6) / L.beat) * L.beat);
+  return {cut, acc, D, U, cuts: any};
+}
+
+// Makes the lap of a merged sheet: score.loop = {lapLen, first, steady} (quarter notes; events of the first lap, events of
+// each lap after it). A lap is the sheet up to where the next lap begins in the last bar; what is left of the last bar sounds
+// together with the first bar of the next lap, so the steady list has those events moved to the lap's start, and the first
+// bar's accompaniment clipped to start where the last bar's accompaniment stops. Melody notes that sound past the cut are shortened.
+function applyLoopMerge(score, m, useParts) {
+  const Lq = score.barAt[score.barAt.length - 1].q, T = Lq + m.D / 4, W = m.U / 4, cutAt = Lq + m.cut / 4, accAt = Lq + m.acc / 4, accRel = (m.acc - m.D) / 4;
+  const mel = (e) => e.hand === 'm' || e.hand === 'f' || (useParts && e.hand === 'l');
+  const events = [];
+  score.events.forEach((e) => {
+    if (e.q >= score.length - 1e-6) return;                         // the rest an upbeat would have had
+    const lim = mel(e) ? cutAt : accAt;
+    if (e.q >= lim - 1e-6) return;                                  // the last bar's notes after the cut
+    const c = Object.assign({}, e);
+    if (c.q + c.d > lim + 1e-6) c.d = lim - c.q;
+    events.push(c);
+  });
+  const first = events.filter((e) => e.q < T - 1e-6), steady = [];
+  events.forEach((e) => {
+    if (e.q >= T - 1e-6) { steady.push(Object.assign({}, e, {q: e.q - T})); return; }
+    if (e.q < W && !mel(e) && e.q < accRel - 1e-6) {               // the first bar's accompaniment, before the last bar's stops
+      const end = e.q + e.d;
+      if (end <= accRel + 1e-6) return;
+      steady.push(Object.assign({}, e, {q: accRel, d: end - accRel}));
+      return;
+    }
+    steady.push(e);
+  });
+  steady.sort((x, y) => x.q - y.q || x.note - y.note);
+  score.loop = {lapLen: T, first, steady};
 }
