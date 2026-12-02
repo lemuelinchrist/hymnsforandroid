@@ -15,8 +15,52 @@ import add_voices as A, midi_to_sheet as M
 
 
 def bar(*notes):
-    """'Eb4 Eb4 Eb4 Eb4/.5 C4/.5' -> [(pitch name, beats)]"""
-    return [(t.split('/')[0], float(t.split('/')[1]) if '/' in t else 1.0) for t in ' '.join(notes).split()]
+    """'Eb4 Eb4 Eb4 Eb4/.5 C4/.5' -> [(pitch name, beats, triplet units, tied)]; 'G3/t' is a triplet eighth (a third of a beat), 'G3/2t' a
+    triplet quarter (two thirds), three units of them make one beat; a '~' at the end ties the note to the next one ('G3~ G3/t')"""
+    out = []
+    for t in ' '.join(notes).split():
+        tie = t.endswith('~'); t = t.rstrip('~')
+        name, d = (t.split('/') + [''])[:2]
+        if d.endswith('t'):
+            u = int(d[:-1] or 1); out.append((name, u / 3, u, tie))
+        else: out.append((name, float(d) if d else 1.0, 0, tie))
+    return out
+
+
+TICKS = {(1, 1, 1): [1, 2, 1], (2, 1): [3, 1], (1, 2): [1, 3]}   # a one-beat triplet on the sixteenth grid (the build's), written as a triplet after
+
+
+def triplets(notes):
+    """the notes of one voice in one bar with ticks: [(name, ticks, unit or 0, tied, group number or None)]"""
+    out = []; i = 0; g = 0
+    while i < len(notes):
+        name, beats, u, tie = notes[i]
+        if not u: out.append((name, int(round(beats * 4)), 0, tie, None)); i += 1; continue
+        j = i; us = []
+        while j < len(notes) and notes[j][2] and sum(us) < 3: us.append(notes[j][2]); j += 1
+        assert tuple(us) in TICKS, ('a triplet must fill one beat', us)
+        for k, tk in zip(range(i, j), TICKS[tuple(us)]): out.append((notes[k][0], tk, notes[k][2], notes[k][3], g))
+        g += 1; i = j
+    return out
+
+
+def retime(xml, plan, show=False):
+    """write the triplet notes of a voice's bar as a triplet (<tuplet>, eighths and quarters) and add the ties"""
+    parts = re.split(r'(<note\b[^>]*/>)', xml)
+    notes = [k for k in range(1, len(parts), 2)]
+    if len(notes) != len(plan): return xml   # (a note split in pieces: leave it on the grid)
+    for k, (name, tk, u, tie, g) in zip(notes, plan):
+        e = parts[k]
+        if u: e = re.sub(r' dots="1"', '', re.sub(r'dur="\d+"', 'dur="%d"' % (8 if u == 1 else 4), e))
+        parts[k] = e
+    for i, (k, (name, tk, u, tie, g)) in enumerate(zip(notes, plan)):
+        if tie and i + 1 < len(notes):
+            parts[k] = parts[k].replace('/>', ' tie="i"/>'); nk = notes[i + 1]; parts[nk] = parts[nk].replace('/>', ' tie="t"/>')
+    for i, (k, (name, tk, u, tie, g)) in enumerate(zip(notes, plan)):
+        if g is None: continue
+        if i == 0 or plan[i - 1][4] != g: parts[k] = '<tuplet num="3" numbase="2" num.visible="%s" bracket.visible="false">' % ('true' if show else 'false') + parts[k]
+        if i + 1 == len(plan) or plan[i + 1][4] != g: parts[k] = parts[k] + '</tuplet>'
+    return ''.join(parts)
 
 
 class P(int):
@@ -62,15 +106,16 @@ def build(HYMN, write):
     for bi, (b0, blen, notes) in enumerate(bars):
         for v, tab in (('A', ALTO), ('T', TENOR), ('B', BASS)):
             t = b0
-            for name, beats in tab[bi]:
-                d = int(round(beats * 4)); vs[v].append((t, d, n(name))); t += d
-            assert t - b0 == (sum(d for o, d, p in notes) if bi == len(bars) - 1 else blen), (HYMN, bi + 1, v, t - b0, blen)   # the last bar: as long as its melody
+            for name, d, u, tie, g in triplets(tab[bi]):
+                vs[v].append((t, d, n(name))); t += d
+            assert abs(t - b0 - (sum(d for o, d, p in notes) if bi == len(bars) - 1 else blen)) < 1e-6, (HYMN, bi + 1, v, t - b0, blen)   # the last bar: as long as its melody (a triplet bar's length is a float)
     original = A.chords_of(bars, [m for b in bars for m in b[2]], vs, kind, 4)
     ids = [100]; ms = list(re.finditer(r'<measure\b.*?</measure>', x, re.S)); out = []; last = 0
     for bi, mm in enumerate(ms):
         m = mm.group(0); b = bars[bi]; acc1, acc2 = {}, {}
-        alto = A.layer_xml(b, vs['A'], alt, kind, ids, acc1)
-        ten = A.layer_xml(b, vs['T'], alt, kind, ids, acc2); bas = A.layer_xml(b, vs['B'], alt, kind, ids, dict())
+        alto = retime(A.layer_xml(b, vs['A'], alt, kind, ids, acc1), triplets(ALTO[bi]))
+        ten = retime(A.layer_xml(b, vs['T'], alt, kind, ids, acc2), triplets(TENOR[bi]), True)   # the 3 once, over the lower staff
+        bas = retime(A.layer_xml(b, vs['B'], alt, kind, ids, dict()), triplets(BASS[bi]))
         m = re.sub(r'(<staff n="1">.*?</layer>)', lambda g: g.group(1) + '\n<layer n="2">' + alto + '</layer>', m, count=1, flags=re.S)
         m = m.replace('</staff>', '</staff>\n<staff n="2"><layer n="1">' + ten + '</layer><layer n="2">' + bas + '</layer></staff>', 1)
         m = re.sub(r'<harm\b(?![^>]*type=)', '<harm type="medium"', m)   # hymnal.net's chords: the Medium level

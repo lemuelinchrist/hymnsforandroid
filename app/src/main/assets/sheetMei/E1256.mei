@@ -429,10 +429,10 @@
 <rest xml:id="r85" dur="8"/>
 </layer>
 <layer n="2"><note xml:id="v203" dur="4" pname="a" oct="4" accid.ges="f"/><rest xml:id="v204" dur="8"/><note xml:id="v205" dur="4" pname="a" oct="4" accid.ges="f"/><rest xml:id="v206" dur="8"/></layer></staff>
-<staff n="2"><layer n="1"><note xml:id="v207" dur="4" pname="d" oct="3" accid="n"/><rest xml:id="v208" dur="8"/><note accid="f" xml:id="v209" dur="4" pname="d" oct="3"/><rest xml:id="v210" dur="8"/></layer><layer n="2"><note xml:id="v211" dur="4" pname="d" oct="2" accid="n"/><rest xml:id="v212" dur="8"/><note accid="f" xml:id="v213" dur="4" pname="d" oct="2"/><rest xml:id="v214" dur="8"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v207" dur="4" pname="d" oct="3" accid="n"/><rest xml:id="v208" dur="8"/><note accid.ges="n" xml:id="v209" dur="4" pname="d" oct="3"/><rest xml:id="v210" dur="8"/></layer><layer n="2"><note xml:id="v211" dur="4" pname="d" oct="2" accid="n"/><rest xml:id="v212" dur="8"/><note accid.ges="n" xml:id="v213" dur="4" pname="d" oct="2"/><rest xml:id="v214" dur="8"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">G7</harm>
 <harm staff="1" tstamp="1" place="above">G7/D</harm>
-<harm staff="1" tstamp="4" place="above">D♭7</harm>
+<harm staff="1" tstamp="4" place="above">E7/D</harm>
 </measure>
 <measure n="29"><staff n="1"><layer n="1">
 <beam>

@@ -552,3 +552,36 @@ E895, E97) and E379, E393 and E992 (another number of bars).
   one kept as well, as a second tune of the hymn, not as a level of one sheet. That waits for the multiple-tunes feature
   (docs/FEATURE_MULTIPLE_TUNES.md). Both stay on hymnal.net's melody-only sheets and are out of SCANS.tsv; the photo is kept in
   the scanner's store (its `scans` record for E501).
+
+## 31. The third photo batch (2026-12-02)
+
+- Nine pages, all right and complete by `pages/check_page.py` (E82 on two photos: CHECK, five whole notes the reader skips).
+  Read by Sonnet helpers (65,000 to 175,000 tokens a page) and built with their tune-mates: E68, E70 (its MIDI voices replaced
+  by the page's), E77 (E896), E80 (E146, E192, E1187), E81 (E609, E736, E942, E1322), E82, E91, E116 (E1126, E1262), E119:
+  19 sheets. E882 has E116's tune but adds an eight-bar chorus that E116's page does not print: left out, and it has its own entry
+  in the scanner now (SCANS.tsv).
+- E68's first two lines are printed in two parts (the tune over a men's line a sixth below); as printed, the alto doubles the tune
+  and tenor and bass share the men's line there; its Original chords are named as root chords in those bars, not from the two notes.
+- E82's page has bass pickups under the tune's rests (F2, C2 and a low B-flat 1 in the page's key) and E91's lower voices rest
+  now and then: a rest is held as the next or the last note (the build has no rests).
+- `pages/build_page.py` compares a bar's length with a tolerance: a triplet bar's length is not a whole number of sixteenths (E68).
+  The voices of a triplet bar stay on the sixteenth grid, as in section 25.
+- E68 again, on the reader's word: the page has seven triplets; hymnal.net's melody had two of them (bars 6 and 8) as dotted eighths
+  and sixteenths: they are triplets now, as printed. `pages/build_page.py` writes triplets in the lower voices too ('G3/t' a triplet
+  eighth, 'G3/2t' a triplet quarter; three units fill one beat; 'G3~' ties a note to the next) and `tools/polish_view.py` counts
+  them at their real length. E68 plays at 105 bpm.
+
+## 32. fix_naturals.py had turned 373 naturals of the voices into flats or sharps (2026-12-02)
+
+- add_voices.layer_xml writes `accid.ges` for every sharp or flat a voice sings and writes nothing on a natural that needs no sign,
+  so a plain voice note is natural. tools/fix_naturals.py read a plain note as the key's flat or sharp, and where the same voice had
+  written a natural earlier in the bar it wrote the key's sign on it (`<note accid="f" ...`, its mark: accid before xml:id): E1 bar 5
+  sang E-flat under a C chord where the MIDI has E. 373 notes in 209 sheets since 2026-11-28; the melody's fixes (E789) were right.
+- Repaired: those notes sound natural again (accid.ges="n", or a written natural where the bar had no natural before); the MIDI was
+  checked at E1, E92, E237, E422, E700, E1085, E1256, E1311 and E320. E323 and E879 change key within the hymn: their plain notes
+  follow the new key and the tool's signs there were right (E879 bar 13 C-sharp in the MIDI): left as they were.
+- The Original chords named from the wrong notes (188): a minor chord whose third the fix had lowered is major again (Gm7 -> G7,
+  Cm -> C ...), the others take the chord polish_auto names from the corrected voices at that beat; a chord that now repeats the one
+  before it in the bar is dropped. By hand: E1311 bars 2 and 6 D♭7/F (B natural, the MIDI's), E320 bar 8 G7.
+- fix_naturals.py now reads a plain voice note (xml:id v...) as natural.
+- E48 (photo added later; with E463, E646, E710): built from its page as the batch above; no triplets on it.

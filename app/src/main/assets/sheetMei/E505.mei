@@ -85,12 +85,12 @@
 <note xml:id="n18" pname="f" oct="4" dur="4">
 <verse n="1"><syl>He’s</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v45" dur="4" pname="c" oct="4"/><note xml:id="v46" dur="4" pname="d" oct="4" accid="n"/><note xml:id="v47" dur="4" pname="e" oct="4" accid.ges="f"/><note accid="f" xml:id="v48" dur="4" pname="d" oct="4"/></layer></staff>
+<layer n="2"><note xml:id="v45" dur="4" pname="c" oct="4"/><note xml:id="v46" dur="4" pname="d" oct="4" accid="n"/><note xml:id="v47" dur="4" pname="e" oct="4" accid.ges="f"/><note accid.ges="n" xml:id="v48" dur="4" pname="d" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v49" dur="2" pname="a" oct="3" accid.ges="f"/><note xml:id="v50" dur="4" pname="b" oct="3" accid.ges="f"/><note xml:id="v51" dur="4" pname="b" oct="3" accid.ges="f"/></layer><layer n="2"><note xml:id="v52" dur="2" pname="f" oct="3"/><note xml:id="v53" dur="4" pname="e" oct="3" accid.ges="f"/><note xml:id="v54" dur="4" pname="b" oct="2" accid.ges="f"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">Fm</harm>
 <harm staff="1" tstamp="2" place="above">B♭7/F</harm>
 <harm staff="1" tstamp="3" place="above">E♭</harm>
-<harm staff="1" tstamp="4" place="above">B♭m</harm>
+<harm staff="1" tstamp="4" place="above">B♭</harm>
 </measure>
 <measure n="7"><staff n="1"><layer n="1">
 <note xml:id="n19" pname="g" oct="4" dur="4">

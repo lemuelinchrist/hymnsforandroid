@@ -30,9 +30,12 @@ def bars_of(x):
             state = {}
             for ly in re.finditer(r'<layer n="(\d)">(.*?)</layer>', st.group(2), re.S):
                 v = {('1', '1'): 'S', ('1', '2'): 'A', ('2', '1'): 'T', ('2', '2'): 'B'}[(st.group(1), ly.group(1))]
-                pos = 0.0
-                for t in re.findall(r'<(?:note|rest|space)\b[^>]*>', ly.group(2)):
-                    a = dict(re.findall(r'([\w.]+)="([^"]*)"', t)); d = 4 / int(a['dur']) * (1.5 if a.get('dots') == '1' else 1)
+                pos = 0.0; scale = 1   # (2026-12-02, E68) inside <tuplet num="3" numbase="2"> a note lasts 2/3 of its written value
+                for t in re.findall(r'<(?:note|rest|space|tuplet|/tuplet)\b[^>]*>', ly.group(2)):
+                    if t.startswith('</tuplet'): scale = 1; continue
+                    a = dict(re.findall(r'([\w.]+)="([^"]*)"', t))
+                    if t.startswith('<tuplet'): scale = int(a.get('numbase', '2')) / int(a.get('num', '3')); continue
+                    d = 4 / int(a['dur']) * (1.5 if a.get('dots') == '1' else 1) * scale
                     if t.startswith('<note'):
                         key = (a['pname'], a['oct'])
                         if a.get('accid') in ACC: state[key] = ACC[a['accid']]

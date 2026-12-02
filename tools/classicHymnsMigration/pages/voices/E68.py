@@ -1,0 +1,62 @@
+# E68, from the printed page (photo 2026-12-02); the page is in D major (2 sharps)
+# Lines 1-2 of the page are two-part (melody on the treble staff, one men's line a sixth below on the bass staff, no alto):
+# ALTO doubles the melody there, TENOR and BASS both take the men's line.  Lines 3-4 are four-part.
+# Triplets as printed ('/t' a triplet eighth, '/2t' a triplet quarter; '~' a tie): bars 3, 6, 8, 10, 14 (the page has seven).
+SHIFT = -4
+ALTO = [
+    bar('F#4/.75 F#4/.25'),
+    bar('F#4/1.5 D4/.5 G4/.75 F#4/.25'),
+    bar('F#4 D4 D4/t E4/t F#4/t'),
+    bar('G4/1.5 B4/.5 A4/.75 G4/.25'),
+    bar('F#4/2 D4/.75 D4/.25'),
+    bar('E4~ E4/t D#4/t E4/t E4/t D#4/t E4/t'),
+    bar('F#4 D4 D4/.75 D4/.25'),
+    bar('E4~ E4/t D#4/t E4/t E4/t G4/t F#4/t'),
+    bar('D4/2 F#4/.75 F#4/.25'),
+    bar('A4/1.5 G4/.5 G4/2t G4/t'),
+    bar('F#4 D4 F#4/.75 G4/.25'),
+    bar('F#4/1.5 D4/.5 C#4/.75 D4/.25'),
+    bar('E4/2 D4/.75 F#4/.25'),
+    bar('A4/1.5 G4/.5 G4/2t G4/t'),
+    bar('F#4 D4 F#4/.75 G4/.25'),
+    bar('F#4/1.5 D4/.5 D4/.75 C#4/.25'),
+    bar('D4/2'),
+]
+TENOR = [
+    bar('A3/.75 A3/.25'),
+    bar('A3/1.5 F#3/.5 B3/.75 A3/.25'),
+    bar('A3 F#3 F#3/t G3/t A3/t'),
+    bar('B3/1.5 D4/.5 C#4/.75 B3/.25'),
+    bar('A3/2 F#3/.75 F#3/.25'),
+    bar('G3~ G3/t F#3/t G3/t G3/t F#3/t G3/t'),
+    bar('A3 F#3 F#3/.75 F#3/.25'),
+    bar('G3~ G3/t F#3/t G3/t G3/t B3/t A3/t'),
+    bar('F#3/2 A3/.75 A3/.25'),
+    bar('D4/1.5 C#4/.5 B3/2t D4/t'),
+    bar('D4 A3 A3/.75 B3/.25'),
+    bar('D4/1.5 A3/.5 A3/.75 D4/.25'),
+    bar('C#4/2 A3/.75 A3/.25'),
+    bar('D4/1.5 C#4/.5 B3/2t D4/t'),
+    bar('D4 A3 A3/.75 B3/.25'),
+    bar('D4/1.5 F#3/.5 A3/.75 G3/.25'),
+    bar('F#3/2'),
+]
+BASS = [
+    bar('A3/.75 A3/.25'),
+    bar('A3/1.5 F#3/.5 B3/.75 A3/.25'),
+    bar('A3 F#3 F#3/t G3/t A3/t'),
+    bar('B3/1.5 D4/.5 C#4/.75 B3/.25'),
+    bar('A3/2 F#3/.75 F#3/.25'),
+    bar('G3~ G3/t F#3/t G3/t G3/t F#3/t G3/t'),
+    bar('A3 F#3 F#3/.75 F#3/.25'),
+    bar('G3~ G3/t F#3/t G3/t G3/t B3/t A3/t'),
+    bar('F#3/2 D3/.75 D3/.25'),
+    bar('D3/1.5 D3/.5 G3/2t G2/t'),
+    bar('D3/2 D3/.75 D3/.25'),
+    bar('D3/1.5 D3/.5 A2/.75 A2/.25'),
+    bar('A2/2 D3/.75 D3/.25'),
+    bar('D3/1.5 D3/.5 G3/2t G2/t'),
+    bar('D3/2 D3/.75 D3/.25'),
+    bar('D3/1.5 D3/.5 A2/.75 A2/.25'),
+    bar('D3/2'),
+]
