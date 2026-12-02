@@ -552,3 +552,17 @@ E895, E97) and E379, E393 and E992 (another number of bars).
   one kept as well, as a second tune of the hymn, not as a level of one sheet. That waits for the multiple-tunes feature
   (docs/FEATURE_MULTIPLE_TUNES.md). Both stay on hymnal.net's melody-only sheets and are out of SCANS.tsv; the photo is kept in
   the scanner's store (its `scans` record for E501).
+
+## 31. The third photo batch (2026-12-02)
+
+- Nine pages, all right and complete by `pages/check_page.py` (E82 on two photos: CHECK, five whole notes the reader skips).
+  Read by Sonnet helpers (65,000 to 175,000 tokens a page) and built with their tune-mates: E68, E70 (its MIDI voices replaced
+  by the page's), E77 (E896), E80 (E146, E192, E1187), E81 (E609, E736, E942, E1322), E82, E91, E116 (E1126, E1262), E119:
+  19 sheets. E882 has E116's tune but adds an eight-bar chorus that E116's page does not print: left out, and it has its own entry
+  in the scanner now (SCANS.tsv).
+- E68's first two lines are printed in two parts (the tune over a men's line a sixth below); as printed, the alto doubles the tune
+  and tenor and bass share the men's line there; its Original chords are named as root chords in those bars, not from the two notes.
+- E82's page has bass pickups under the tune's rests (F2, C2 and a low B-flat 1 in the page's key) and E91's lower voices rest
+  now and then: a rest is held as the next or the last note (the build has no rests).
+- `pages/build_page.py` compares a bar's length with a tolerance: a triplet bar's length is not a whole number of sixteenths (E68).
+  The voices of a triplet bar stay on the sixteenth grid, as in section 25.

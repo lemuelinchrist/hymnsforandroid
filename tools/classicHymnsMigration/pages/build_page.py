@@ -64,7 +64,7 @@ def build(HYMN, write):
             t = b0
             for name, beats in tab[bi]:
                 d = int(round(beats * 4)); vs[v].append((t, d, n(name))); t += d
-            assert t - b0 == (sum(d for o, d, p in notes) if bi == len(bars) - 1 else blen), (HYMN, bi + 1, v, t - b0, blen)   # the last bar: as long as its melody
+            assert abs(t - b0 - (sum(d for o, d, p in notes) if bi == len(bars) - 1 else blen)) < 1e-6, (HYMN, bi + 1, v, t - b0, blen)   # the last bar: as long as its melody (a triplet bar's length is a float)
     original = A.chords_of(bars, [m for b in bars for m in b[2]], vs, kind, 4)
     ids = [100]; ms = list(re.finditer(r'<measure\b.*?</measure>', x, re.S)); out = []; last = 0
     for bi, mm in enumerate(ms):
