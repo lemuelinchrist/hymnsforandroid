@@ -19,6 +19,7 @@ import com.lemuelinchrist.android.hymns.search.HymnSearch;
 import com.lemuelinchrist.android.hymns.search.IndexViewHolder;
 import com.lemuelinchrist.android.hymns.search.SearchAdapter;
 import com.lemuelinchrist.android.hymns.search.SearchText;
+import com.lemuelinchrist.android.hymns.style.BookIcons;
 
 import java.util.List;
 
@@ -57,7 +58,7 @@ public class SearchResultAdapter extends SearchAdapter {
             if (position == 0) {
                 holder.hymnNo = goTo;
                 holder.list_item.setText(Html.fromHtml(context.getString(R.string.search_go_to, goTo)));
-                setIcon(holder, goTo.replaceAll("[0-9]", ""));
+                setIcon(holder, goTo.replaceFirst("[0-9].*$", ""));
                 return;
             }
             position--;
@@ -83,8 +84,7 @@ public class SearchResultAdapter extends SearchAdapter {
     }
 
     private void setIcon(IndexViewHolder holder, String group) {
-        holder.imageView.setImageResource(context.getResources().getIdentifier(group.toLowerCase(), "drawable",
-                context.getPackageName()));
+        BookIcons.apply(holder.imageView, group);
     }
 
     // the line that shows why the hymn matched, read from the hymn itself

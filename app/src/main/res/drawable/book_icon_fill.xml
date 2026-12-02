@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shared inner rounded-square fill for book icons (tinted dynamically by BookIcons) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="36dp"
+    android:height="36dp"
+    android:viewportWidth="364"
+    android:viewportHeight="364">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M66,12 H298 A54,54 0 0,1 352,66 V298 A54,54 0 0,1 298,352 H66 A54,54 0 0,1 12,298 V66 A54,54 0 0,1 66,12 Z" />
+</vector>

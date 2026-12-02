@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One book in the drawer (HymnDrawer): the book's badge picture (drawable-xhdpi/<code>.png), the book's name in its own language, and under it the name in the app's language and the number of hymns.
+<!-- One book in the drawer (HymnDrawer): the book's vector badge (BookIcons), the book's name in its own language, and under it the name in the app's language and the number of hymns.
      The current book gets a rounded highlight in a tint of its colour. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
              android:layout_width="match_parent"

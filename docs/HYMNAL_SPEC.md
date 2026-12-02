@@ -67,7 +67,7 @@ Everything the app needs at runtime is in the repository. A rebuild does **not**
 |---|---|---|---|---|
 | Hymn database | `app/src/main/assets/hymns.sqlite` (built from `sqlite/hymns.sql`, see §13) | SQLite 3 | 14,127 hymns, 71,090 stanzas, 674 video links; 18 MB | everything textual |
 | Book list, names, colours, order | `app/src/main/java/.../HymnGroup.java` | Java enum  | 31 books | drawer, colours, ID parsing |
-| Book icons | `app/src/main/res/drawable-xhdpi/<code>.png` (lowercase code: `e.png`, `cs.png` …) | PNG, 364×364 | 31 | drawer, search list rows, the Languages (Hymn Books) dialog |
+| Book icons | `app/src/main/res/drawable/book_icon_border.xml`, `book_icon_fill.xml`, and `book_glyph_<code>.xml` (lowercase code: `book_glyph_e.xml`, `book_glyph_cs.xml` …), composed & dynamically tinted by `style/BookIcons` | Android VectorDrawable (`36dp`, viewport 364×364) | 2 frame + 31 glyph XMLs | drawer, search list rows, the Languages (Hymn Books) dialog |
 | Melodies | `app/src/main/res/raw/m<tune>.mid` | Standard MIDI | 1,459 files (one tune is an .mp3); 6.5 MB (was 2,500 files, 14.0 MB, before the NS, BF and CH files were removed on 2026-11-24) | Play button |
 | Sheet music | `app/src/main/assets/sheetMei/<hymnId>.mei` | MEI 5.0 XML | 3,448 (E 1362, NS 1238, CS 293, CH 243, BF 184, C 128); 45 MB | sheet viewer |
 | Translated sheet lyrics | `app/src/main/assets/sheetLyrics/<hymnId>.json` | JSON (§11.6) | 2,449 (Z 757, C 632, ZS 461, FR 239, CS 194, FRY 166): every French and French Youth hymn that has a sheet; about 10 MB | sheet viewer overlay |
@@ -763,6 +763,7 @@ Stored in platform preferences (web: `localStorage`). Keys are the Android keys;
 | `theme` | string | `system` | `system` / `light` / `dark` / `black` (§6.3). Replaced `nightMode` (bool) in v5.8: on the first start after the update, `nightMode` on becomes `dark`, else `system` |
 | `keepDisplayOn` | bool | false | keep the screen awake (web: Screen Wake Lock API) in reader and sheet viewer |
 | `disableLanguages` | set of codes | `{I}` | hidden books: removed from drawer, the other-languages grid, and from search (§9) |
+| `bookColor_<CODE>` | int (ARGB) | *(none = `HymnGroup` default)* | optional user-chosen day colour for a book (e.g. `bookColor_E`); overrides the book's vector icon, toolbar, button pill, drawer highlight, stanza/chorus accent, and paired dark-mode night accent (`BookColors.PRESETS`) |
 | `otherLanguagesFolded` | bool | false | the other-languages grid on the hymn page is folded (§6.1); set by its Hide/Show row, not in the Settings screen |
 | `youtubeSearch` | bool | false | show the YouTube button, which searches YouTube (§7.4). Replaced the string `youtubeButton` (`disabled` / `piano` / `search`) in v5.8.2 |
 | `similarTune` | bool | false | show Similar Tune button (§7.5) |
@@ -780,7 +781,9 @@ whose value opens a short list of choices. On a tablet or an unfolded phone the 
 5. **Language**: one row, **App language**, that opens a dialog: Phone's language (the default), English, 繁體中文,
    简体中文 (§10.1).
 6. **Hymn books**: one row (up to three coloured book chips and a summary such as "Hiding Indonesian") that opens the
-   "Choose the languages to show" dialog (every book with its icon, hymn count and a tick; at least one stays shown).
+   "Choose the languages to show" dialog (every book with its icon, palette button, hymn count and a tick; at least one
+   stays shown). Tapping a book's icon or palette button opens the **Book color** chooser (live preview + 20 curated
+   swatches + Reset) to customise that book's colour across the entire app.
    The drawer's "Languages…" link opens Settings with that dialog already open.
 7. **Your data**: **Favorites** (opens the back up / restore dialog, §8.4) and **Chord edits** (opens the chord edits
    dialog: the edited sheets, Export, Import, §11.5; its summary counts the edited sheets).

@@ -37,6 +37,7 @@ import androidx.webkit.WebViewClientCompat;
 import com.lemuelinchrist.android.hymns.HymnGroup;
 import com.lemuelinchrist.android.hymns.R;
 import com.lemuelinchrist.android.hymns.logbook.ChordEdits;
+import com.lemuelinchrist.android.hymns.style.BookColors;
 import com.lemuelinchrist.android.hymns.style.Theme;
 
 import java.io.IOException;
@@ -185,7 +186,8 @@ public class SheetMusicActivity extends AppCompatActivity {
         String accent = "";
         try {
             HymnGroup group = HymnGroup.getHymnGroupFromID(lyricsHymnId != null ? lyricsHymnId : hymnId);
-            accent = "&accent=" + Uri.encode(hex(group.getDayColor())) + "&accentNight=" + Uri.encode(hex(group.getNightColor()));
+            accent = "&accent=" + Uri.encode(hex(BookColors.dayColor(this, group)))
+                    + "&accentNight=" + Uri.encode(hex(BookColors.nightColor(this, group)));
         } catch (Exception e) {
             // an unknown book: the viewer keeps its own accent
         }

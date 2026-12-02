@@ -7,6 +7,7 @@ import android.text.Html;
 import com.lemuelinchrist.android.hymns.dao.HymnsDao;
 import com.lemuelinchrist.android.hymns.search.HymnCursorAdapter;
 import com.lemuelinchrist.android.hymns.search.IndexViewHolder;
+import com.lemuelinchrist.android.hymns.style.BookIcons;
 
 /**
  * Created by lemuelcantos on 31/10/15.
@@ -30,7 +31,7 @@ public class CategoryAdapter extends HymnCursorAdapter {
         indexViewHolder.list_item.setText(Html.fromHtml(categoryText));
 
         String hymnGroup = cursor.getString(cursor.getColumnIndex(HymnsDao.HymnFields.hymn_group.toString()));
-        indexViewHolder.imageView.setImageResource(context.getResources().getIdentifier(hymnGroup.toLowerCase(), "drawable", context.getPackageName()));
+        BookIcons.apply(indexViewHolder.imageView, hymnGroup);
 
         indexViewHolder.hymnNo = cursor.getString(cursor.getColumnIndex("_id"));
 

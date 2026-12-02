@@ -8,7 +8,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
-import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.preference.PreferenceManager;
 import com.lemuelinchrist.android.hymns.content.ContentArea;
@@ -16,6 +15,7 @@ import com.lemuelinchrist.android.hymns.logbook.HymnRecord;
 import com.lemuelinchrist.android.hymns.logbook.LogBook;
 import com.lemuelinchrist.android.hymns.settings.HymnBooksDialog;
 import com.lemuelinchrist.android.hymns.style.BookColors;
+import com.lemuelinchrist.android.hymns.style.BookIcons;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -144,8 +144,7 @@ public class HymnDrawer extends BaseAdapter {
         HymnGroup group = (HymnGroup) items.get(position);
         boolean isCurrent = group == current;
 
-        ((ImageView) row.findViewById(R.id.hymnGroupImage)).setImageResource(context.getResources()
-                .getIdentifier(group.name().toLowerCase(Locale.ROOT), "drawable", context.getPackageName()));
+        BookIcons.apply(row.findViewById(R.id.hymnGroupImage), group);
 
         TextView name = row.findViewById(R.id.hymnGroupName);
         name.setText(group.getNativeName(context));

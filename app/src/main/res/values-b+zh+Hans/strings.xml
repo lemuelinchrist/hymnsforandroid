@@ -300,8 +300,13 @@
     <string name="settings_about">关于</string>
     <string name="settings_about_summary">版本、意见反馈、源代码</string>
     <string name="hymn_books_title">选择要显示的语言</string>
-    <string name="hymn_books_note">隐藏的语言不会出现在诗歌本列表、搜索和“其他语言”里。</string>
+    <string name="hymn_books_note">点击诗歌本图标可更改颜色。隐藏的语言不会出现在诗歌本列表、搜索和“其他语言”里。</string>
     <string name="hymn_books_keep_one">至少要显示一种语言</string>
+    <string name="book_color_pick_desc">更改诗歌本颜色</string>
+    <string name="book_color_title">诗歌本颜色</string>
+    <string name="book_color_default_status">默认颜色</string>
+    <string name="book_color_custom_status">自定义颜色</string>
+    <string name="book_color_reset">重置</string>
 
     <string name="about_version">版本 %1$s</string>
     <string name="about_feedback">意见反馈</string>
