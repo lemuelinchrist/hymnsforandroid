@@ -18,7 +18,7 @@ It does the parts of LESSONS section 28 that cost the most when done by eye, and
 - checks: the soprano against the melody (a head a step off shows a misread line), every voice note against the notes the MIDI
   sounds at that time (most piano MIDIs still have the right harmony), the voices' ranges and crossings.
 
-usage: python3 pages/read_page.py <hymn> <page.png>... [--out DIR]
+usage: python3 pages/read_page.py <hymn> <page.png>... [--out DIR] [--shift N]   (--shift: semitones from the page's key to ours, when the guess is wrong)
   prints the voices bar by bar in the page's key (the tables of pages/build_E66.py) and SHIFT, then the places to look at; DIR gets
   one picture per system with every head labelled (S A T B and its pitch: look at these first) and a zoom of each place to look at.
 """
@@ -87,10 +87,17 @@ class Page:
                     if best is None or abs(ps[0] - s[0]) < abs(best[-1][1][0] - s[0]): best = st
             if best is not None: best.append((x, s))
             else: staves.append([(x, s)])
-        staves = [st for st in staves if len(st) >= max(4, len(xs) // 4)]
+        staves.sort(key=lambda st: st[0][0]); joined = []
+        for st in staves:   # a staff found in two pieces (a curve, a gap in the lines): join them
+            j = next((o for o in joined if o[-1][0] < st[0][0] and abs(o[-1][1][0] - st[0][1][0]) < 0.8 * (st[0][1][4] - st[0][1][0]) / 4 * 2), None)
+            if j is not None: j.extend(st)
+            else: joined.append(st)
+        staves = [st for st in joined if len(st) >= max(4, len(xs) // 4)]
         staves.sort(key=lambda st: np.mean([s[0] for x, s in st]))
         self.staves = staves; self.sp = float(np.median([(s[4] - s[0]) / 4 for st in staves for x, s in st]))
-        if len(staves) % 2: raise SystemExit('%d staves found: not treble/bass pairs' % len(staves))
+        if len(staves) % 2:   # one staff too many: leave out the one found in the fewest strips
+            staves.remove(min(staves, key=len))
+            sys.stderr.write('note: an odd number of staves; the least certain one left out\n')
 
     def lines_at(self, k, x):
         st = self.staves[k]; X = [p[0] for p in st]
@@ -116,7 +123,7 @@ class Page:
         for hx, hy in self.hollow_centres(filled_heads):
             stf = self.staff_of(hx, hy)
             if stf is None: continue
-            L = self.lines_at(stf, hx); stp = (L[4] - hy) / (sp / 2)
+            L = self.lines_at(stf, hx); stp = (L[4] - hy) / ((L[4] - L[0]) / 8)   # (this staff's own spacing: staves differ in size)
             out.append(dict(x=hx, y=hy, x0=int(hx - 0.65 * sp), x1=int(hx + 0.65 * sp), y0=int(hy - 0.5 * sp), y1=int(hy + 0.5 * sp), staff=stf,
                             step=int(round(stp)), off=abs(stp - round(stp)), kind='hollow', stacked=False, w=int(1.3 * sp)))
         for mask, kind in ((filled, 'filled'),):
@@ -132,7 +139,7 @@ class Page:
                 hh = 1.1 * sp; nh = max(1, 1 + int(round((h - hh) / sp)))
                 for j in range(nh):
                     cy = y0 + hh / 2 + (j * (h - hh) / (nh - 1) if nh > 1 else (h - hh) / 2)
-                    L = self.lines_at(stf, cx); stp = (L[4] - cy) / (sp / 2)
+                    L = self.lines_at(stf, cx); stp = (L[4] - cy) / ((L[4] - L[0]) / 8)
                     out.append(dict(x=cx, y=cy, x0=x0, x1=x1, y0=y0, y1=y1, staff=stf, step=int(round(stp)), off=abs(stp - round(stp)),
                                     kind=kind, stacked=nh > 1, w=w))
         for hd in out: hd['up'], hd['down'] = self.stems(hd)
@@ -328,14 +335,18 @@ def read(h, paths, out_dir):
             if tr: r.append(max(pitch(hd['step'], 'T', alt)[0] for hd in tr))
             else: r.append(None)
         return r
+    m = re.match(r'(\d+)([sf]?)', sig); fs = int(m.group(1)) * (-1 if m.group(2) == 'f' else 1)
+    def keys_for(shift):   # the page's key follows from the shift to our key (a semitone up is seven fifths)
+        n = (fs - 7 * shift + 6) % 12 - 6
+        return [k for k in (n, n + 12, n - 12) if -7 <= k <= 7]
     best = None
-    for n in range(-7, 8):
-        tp = tops(n)
-        for shift in range(-6, 7):
+    for shift in ([FORCE_SHIFT] if FORCE_SHIFT is not None else range(-6, 7)):   # --shift N: when the page's key is known
+        for n in keys_for(shift):
+            tp = tops(n)
             sc, path = align([None if t is None else t + shift for t in tp], [p for o, d, p in mel])
-            key = (sc, -abs(shift))
+            key = (sc, -abs(shift), -abs(n))   # (of two spellings of one key, the one with fewer sharps or flats)
             if best is None or key > best[0]: best = (key, n, shift, path)
-    (sc, _), ksig, shift, path = best
+    (sc, _, _), ksig, shift, path = best
     alt = alters(ksig)
     for ci, mi in path: cols[ci]['t'] = mel[mi][0]; cols[ci]['mel'] = mi
     unmatched_mel = sorted(set(range(len(mel))) - {mi for ci, mi in path})
@@ -511,10 +522,13 @@ def pictures(r, out_dir):
     return files
 
 
+FORCE_SHIFT = int(sys.argv[sys.argv.index('--shift') + 1]) if '--shift' in sys.argv else None
+
 if __name__ == '__main__':
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     out = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else None
     if out in args: args.remove(out)
+    if FORCE_SHIFT is not None: args.remove(str(FORCE_SHIFT))
     h, paths = args[0], args[1:]
     r = read(h, paths, out)
     print('%s: page key %s, SHIFT = %+d (page to sheet), %s; %d melody notes not found' % (
