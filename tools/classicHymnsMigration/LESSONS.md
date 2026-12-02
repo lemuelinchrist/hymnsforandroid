@@ -479,3 +479,16 @@ E895, E97) and E379, E393 and E992 (another number of bars).
 - On review the reader refused E501, E702, E1030, E1278 and E1345 and their tune-mate E1403 (E501's tune): they stay without
   voices and are listed in SCANS.tsv for a printed page. The other 31 sheets were accepted. E886 plays its fermatas
   (`requiredFermata`) at 105 bpm.
+
+## 28. E66 from a photo of the printed page (2026-12-02)
+
+- The first page from the Hymnal Page Scanner (the reader's phone, flattened and in black and white on the phone): E66 and E1220
+  (same tune, same melody; their MIDI is a piano part) get the page's alto, tenor and bass, moved down a half step (the page is in
+  A-flat, our sheets in G). `pages/build_E66.py` holds the page bar by bar; hymnal.net's chords stay as Medium and the Original chords
+  are polished from the four voices (polished.tsv).
+- `pages/find_heads.py` places the filled noteheads of such a photo on their staff lines and names them. It was right for every head
+  that stood alone; two touching heads (a third) and the half notes needed a zoom (one lower head of a pair was a step off).
+- What the page has that the MIDI lacked: the bass climbs to the upper octave in bars 6, 10 and 14 (A-flat 3 on the page), the tenor
+  and bass meet on one note at the end of bars 5 and 6 (G-flat 3: in G an F natural under the G7/F chord), and the second half
+  differs from the first in a few alto and tenor notes (bars 12, 13 and 16): all kept as printed.
+
