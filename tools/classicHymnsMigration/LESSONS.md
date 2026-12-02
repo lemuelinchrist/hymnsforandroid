@@ -584,3 +584,4 @@ E895, E97) and E379, E393 and E992 (another number of bars).
   Cm -> C ...), the others take the chord polish_auto names from the corrected voices at that beat; a chord that now repeats the one
   before it in the bar is dropped. By hand: E1311 bars 2 and 6 D♭7/F (B natural, the MIDI's), E320 bar 8 G7.
 - fix_naturals.py now reads a plain voice note (xml:id v...) as natural.
+- E48 (photo added later; with E463, E646, E710): built from its page as the batch above; no triplets on it.
