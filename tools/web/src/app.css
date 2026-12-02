@@ -301,7 +301,7 @@ body.sheet-only .swap-back, body.editing-chords .swap-back, .hymn[data-tab="shee
   .hymn.two-pane .hymn-layout { grid-template-columns: minmax(0, 1fr) 340px; }
 }
 
-.lyrics { font-family: var(--serif); font-size: calc(clamp(16px, 4.4vw, 19px) * var(--lyric-scale)); line-height: 1.55; padding: 4px 0; }
+.lyrics { font-family: var(--ui); font-size: calc(clamp(16px, 4.4vw, 19px) * var(--lyric-scale)); line-height: 1.55; padding: 4px 0; }
 .lyrics.cjk { line-height: 1.8; letter-spacing: .02em; }
 /* Urdu is read in Nastaliq; phones and computers mostly show it in Naskh, the style of Arabic and Farsi. The font is
    only downloaded where Urdu text is shown */
@@ -476,9 +476,8 @@ body:not(.ready) .topbar .searchbox, body:not(.ready) .hymnal-btn { visibility: 
 .about p { margin: 6px 0; }
 .dialog-hint { margin: 0; padding: 0 20px; }
 
-/* ---- lyrics: the repeated chorus, links; two columns when there is room for them ---- */
+/* ---- links card ---- */
 
-.stanza.again .text { opacity: .82; }
 /* the card for links that open outside the app, under the details */
 .links-card { margin: 0; padding: 12px 16px 14px; font-size: 14px; container-type: inline-size; }
 .links-card h2 { margin: 0 0 4px; font: 700 12px var(--ui); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
