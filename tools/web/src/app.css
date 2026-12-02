@@ -207,8 +207,6 @@
 :root[data-theme="black"] .action-pill .icon-btn { color: var(--ink); }
 :root[data-theme="black"] .action-pill .icon-btn.on { color: #ffd54f; }
 :root[data-theme="black"] .action-pill .icon-btn.play[aria-pressed="true"] { background: var(--g); color: #000; }
-.action-pill .pill-sep { width: 1px; height: 18px; margin: 0 3px; background: rgba(255, 255, 255, .28); flex: none; }
-:root[data-theme="black"] .action-pill .pill-sep { background: var(--line-strong); }
 
 .category {
   display: flex; flex-direction: column; align-items: center; text-align: center;
@@ -366,8 +364,6 @@ body:not(.ready) .topbar .searchbox, body:not(.ready) .hymnal-btn { visibility: 
   .hymn-id .hymnal { display: none; }   /* phones: the hymnal shows in the top bar and the language row */
   .hymn-id .hcode { display: inline; color: var(--g); font: 700 20px var(--ui); letter-spacing: .02em; }   /* but its code stays beside the number: CS258 */
 }
-/* small phones: text size is in Settings, so the row keeps room for the action pill */
-@media (max-width: 420px) { .hymn-nav .icon-btn.size, .action-pill .pill-sep { display: none; } }
 
 /* ---- print: the lyrics, then the sheet on its own page; no controls ---- */
 
