@@ -519,3 +519,30 @@ E895, E97) and E379, E393 and E992 (another number of bars).
   found in two pieces is joined, each staff's own line spacing places its heads (pages with staves of different sizes), `--shift N`.
 - The scanner lists one entry per tune since (one photo serves every hymn of a tune: 209 tunes for 343 hymns).
 
+
+## 30. The second photo batch: a checker first, and the page's own spelling (2026-12-02)
+
+- `pages/check_page.py <hymn> <png>...` runs first on every new photo: it lines the page's top notes up with our melody and says OK,
+  CHECK (a few notes not found: mostly whole notes, which have no stem and which the reader skips), END/START MISSING (a page not
+  photographed) or WRONG HYMN? (also a page with two tunes: E10's page prints two, ours is the first; crop it). Eleven pages, all right
+  and complete; E48 was marked finished with no photo.
+- Reader fixes: an eighth's or sixteenth's flag is not a head (E13's first reading had 72 doubtful places, 15 after); the printed key
+  signature settles between two spellings of one reading (E9's C was named C-flat). It is read roughly: E25's four flats were
+  read as a tie and lost, so the helper passed `--shift 0`. Each note is named by its line or space (F-sharp in G): build_page.py
+  spells from those names, and the reader had named every black key as a flat, so E847's merged sheet showed G-flats and D-flats in
+  D major; it was rebuilt (only the spelling changed). Check a voices file for flat names in a sharp key before building.
+- hymnal.net sheets write a fermata as a longer note or an extra held beat (E8, the Doxology): map the page to our sheet syllable by
+  syllable, the voices holding their chord over the extra beats. E31's last bars likewise.
+- E50: the printed last line gives the tune (C B C) to the tenor and the soprano holds G; our sheet keeps the tune on top, the
+  voices are the page's. E13's tune-mates (E386, E474, E1163) hold one melody note where E13 has two (bar 12): the same voices and
+  chords serve them (apply_polish skips them: polished.tsv gets E13's line for each).
+- Built with their tune-mates: E4 (E490, E733), E8, E9 (E124, E186, E277, E691, E836), E10 (E37, E757, E805), E13, E20 (E43, E977,
+  E1183, E1203, E1263, E1275), E25 (E52), E31 (E410), E33 (E60, E321, E1089), E50 (E270, E354, E1352), E65 (E614): 39 sheets.
+  Helpers: 55,000 to 175,000 tokens a page.
+- E8 afterwards, on the reader's word: the sheet as printed, every note a quarter with fermatas on flow, low, host and Ghost, the
+  page's bar lines (a one-beat pickup, seven bars of four, a last bar of three), and `requiredFermata` so playback holds them (as
+  E886). The hymnal.net chords and the voices were moved with the notes (a hold's extra beats dropped); Original chords polished again.
+- E1022 and E844 (the reader's choice: the hymnal's setting is the official one): built from pages/voices/E1022.py, the four-part
+  reduction of the printed piano setting (alto and tenor from the right hand's chords, the bass the left hand's waltz notes);
+  Original chords by hand (polish_auto heard an alto F as F-sharp: the tenor's F-sharp in the same bar on the other staff).
+- E8's fermatas: `requiredFermata` may be a number, how many times its written length a fermata note lasts (true = 2); E8 is 3.

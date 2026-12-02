@@ -557,15 +557,17 @@ export function scoreOf(doc, choice, {hands = false, loop = false, voices = true
   // a fermata holds the note, and so what sounds with it: the music waits for as long again as the note lasts (at least a
   // quarter, at most a whole note), then goes on. Everything after moves later; what sounds across it is held through.
   // Only a sheet that asks for it does this (<identifier type="requiredFermata">true</identifier>): a hymn that cannot be
-  // listened to without its fermatas; for the other sheets a fermata is only a sign on the page.
-  const requiredFermata = Array.from(doc.getElementsByTagNameNS(MEI_NS, 'identifier')).some((i) => i.getAttribute('type') === 'requiredFermata' && !/^\s*(false|0|no)?\s*$/i.test(i.textContent));
+  // listened to without its fermatas; for the other sheets a fermata is only a sign on the page. A number instead of true is
+  // how many times its written length the held note lasts (3: a quarter under a fermata sounds three beats); true is 2.
+  const fermFlag = Array.from(doc.getElementsByTagNameNS(MEI_NS, 'identifier')).find((i) => i.getAttribute('type') === 'requiredFermata' && !/^\s*(false|0|no)?\s*$/i.test(i.textContent));
+  const requiredFermata = !!fermFlag, fermTimes = fermFlag && parseFloat(fermFlag.textContent) > 1 ? parseFloat(fermFlag.textContent) : 2;
   const fermIds = new Set(requiredFermata ? Array.from(doc.getElementsByTagNameNS(MEI_NS, 'fermata')).map((f) => (f.getAttribute('startid') || '').replace(/^#/, '')).filter(Boolean) : []);
   const waits = [];
   if (fermIds.size) {
     events.forEach((e) => {
       if (e.hand !== 'm' || !e.ids.some((id) => fermIds.has(id))) return;
       const end = e.q + e.d;
-      if (!waits.some((w) => Math.abs(w.end - end) < 1e-6)) waits.push({end, extra: Math.min(4, Math.max(1, e.d))});
+      if (!waits.some((w) => Math.abs(w.end - end) < 1e-6)) waits.push({end, extra: Math.min(4, Math.max(1, e.d * (fermTimes - 1)))});
     });
     waits.sort((x, y) => x.end - y.end);
     const shiftAt = (q) => waits.reduce((t, w) => t + (w.end <= q + 1e-6 ? w.extra : 0), 0);

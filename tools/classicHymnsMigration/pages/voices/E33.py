@@ -1,0 +1,50 @@
+# E33, from the printed page (photo 2026-12-02); the page is in G (one sharp)
+SHIFT = -2
+ALTO = [
+    bar('B3 C4 D4/1.5 D4/.5'),
+    bar('D4 D4/.5 E4/.5 D4 D4'),   # (alto holds D4 through the two eighths of beat 1)
+    bar('D4 C4 E4 E4'),
+    bar('D4 C4 B3/2'),
+    bar('B3 C4 D4/1.5 D4/.5'),
+    bar('D4 D4/.5 E4/.5 D4 D4'),
+    bar('D4 E4 D4 E4'),
+    bar('D4 D4 D4/2'),
+    bar('F#4/1.5 G4/.5 A4 D4'),
+    bar('G4/1.5 A4/.5 B4/.5 A4/.5 G4'),
+    bar('G4/1.5 G4/.5 F#4/.5 G4/.5 D4/.5 G4/.5'),
+    bar('G4/4'),
+    bar('G4/1.5 F#4/.5 G4 E4'),
+    bar('D4 D4 D4/2'),
+]
+TENOR = [
+    bar('G3 G3 G3/1.5 B3/.5'),
+    bar('B3/.5 A3/.5 G3 G3 F#3'),
+    bar('G3 G3 G3 G3'),
+    bar('G3 F#3 G3/2'),
+    bar('G3 G3 G3/1.5 B3/.5'),
+    bar('B3/.5 A3/.5 G3 G3 F#3'),
+    bar('G3 G3 G3 G3/.5 C4/.5'),
+    bar('B3 A3 B3/2'),
+    bar('C4/1.5 B3/.5 A3/.5 G3/.5 F#3/.5 A3/.5'),
+    bar('D4/1.5 C4/.5 B3 D4'),
+    bar('D4/1.5 D4/.5 D4/.5 D4/.5 D4/.5 D4/.5'),
+    bar('D4/4'),
+    bar('D4/1.5 D4/.5 D4/.5 B3/.5 G3/.5 C4/.5'),
+    bar('B3 A3/.5 C4/.5 B3/2'),
+]
+BASS = [
+    bar('G2 C3 B2 A2'),
+    bar('G2/.5 A2/.5 B2/.5 C3/.5 D3 D3'),
+    bar('G3 E3 C3 A2'),
+    bar('D3 D3 G2/2'),
+    bar('G2 C3 B2 A2'),
+    bar('G2/.5 A2/.5 B2/.5 C3/.5 D3 D3'),
+    bar('G3 E3 B2 C3'),
+    bar('D3 D3 G2/2'),
+    bar('D3/1.5 D3/.5 D3/.5 E3/.5 F#3'),
+    bar('G3/1.5 D3/.5 G3/.5 A3/.5 B3'),
+    bar('B3/1.5 B3/.5 A3/.5 G3/.5 F#3/.5 E3/.5'),
+    bar('D3/4'),
+    bar('B3/1.5 A3/.5 G3 C3'),
+    bar('D3 D3 G3/2'),
+]

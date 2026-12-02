@@ -331,7 +331,7 @@ async function ui(page) {
     assert(await page.locator('.piano-panel').isVisible() && await sp.isHidden(), 'back on the piano sheet: Both hands\' panel, not the Strumming one');
     await page.click('.sheet-player .tb.icon:text-is("✕")'); await settle();   // the player row away again
   });
-  await test('a fermata holds the note only in a sheet with the requiredFermata flag: the music waits as long again, and what sounds with it is held', async () => {
+  await test('a fermata holds the note only in a sheet with the requiredFermata flag: the music waits as long again (or longer: a number), and what sounds with it is held', async () => {
     const r = await page.evaluate(async () => {
       const {scoreOf, DEFAULT} = await import('./piano.js'), {fetchGzJson} = await import('./files.js');
       const v = await (await fetch('data/version.json')).json(), pack = await fetchGzJson(v.sheets.BF);
@@ -342,9 +342,12 @@ async function ui(page) {
       const ids = [...text.matchAll(/<fermata startid="#([^"]+)"/g)].map((m) => m[1]);
       const held = withF.events.filter((e) => e.hand === 'm' && e.ids.some((id) => ids.includes(id)));
       const heldNo = without.events.filter((e) => e.hand === 'm' && e.ids.some((id) => ids.includes(id)));
-      return {n, extra: withF.length - without.length, held: held.map((e) => e.d), plain: heldNo.map((e) => e.d), ordered: withF.events.every((e, i, a) => !i || a[i - 1].q <= e.q + 1e-9), unflaggedSame: unflagged.length === without.length};
+      const thrice = scoreOf(doc(text.replace('</pubStmt>', '<identifier type="requiredFermata">3</identifier></pubStmt>')), DEFAULT, {hands: true});
+      const held3 = thrice.events.filter((e) => e.hand === 'm' && e.ids.some((id) => ids.includes(id)));
+      return {n, extra: withF.length - without.length, extra3: thrice.length - without.length, held: held.map((e) => e.d), held3: held3.map((e) => e.d), plain: heldNo.map((e) => e.d), ordered: withF.events.every((e, i, a) => !i || a[i - 1].q <= e.q + 1e-9), unflaggedSame: unflagged.length === without.length};
     });
     assert(r.n > 0 && r.extra >= 1 * r.n * 0.5 && r.held.length > 0 && r.held.every((d, i) => d > r.plain[i] + 0.99) && r.ordered && r.unflaggedSame, 'longer by the waits, the note held: ' + JSON.stringify(r));
+    assert(r.extra3 > r.extra && r.held3.every((d, i) => d >= r.held[i] - 1e-9) && r.held3.some((d, i) => d > r.held[i] + 0.5), 'requiredFermata 3: the held notes last three times as long: ' + JSON.stringify(r));
   });
   await test('played round and round, an upbeat\'s missing beats are a rest before it comes back', async () => {
     const r = await page.evaluate(async () => {
@@ -353,11 +356,11 @@ async function ui(page) {
       const doc = (t) => new DOMParser().parseFromString(t.replace(/<back>[\s\S]*<\/back>/, ''), 'application/xml');
       const lp = scoreOf(doc(pack.BF65), DEFAULT, {hands: true, loop: true}), once = scoreOf(doc(pack.BF65), DEFAULT, {hands: true});
       const inGap = lp.events.filter((e) => e.q >= lp.length - 1e-6);
-      return {bf65: lp.loopGap, gapNotes: inGap.length, gapHands: [...new Set(inGap.map((e) => e.hand))].join(), gapEnd: Math.max(...inGap.map((e) => e.q)) < lp.length + lp.loopGap, once: once.events.filter((e) => e.q >= once.length - 1e-6).length, e8: scoreOf(doc((await fetchGzJson(v.sheets.E)).E8), DEFAULT, {hands: true, loop: true}).loopGap};
+      return {bf65: lp.loopGap, gapNotes: inGap.length, gapHands: [...new Set(inGap.map((e) => e.hand))].join(), gapEnd: Math.max(...inGap.map((e) => e.q)) < lp.length + lp.loopGap, once: once.events.filter((e) => e.q >= once.length - 1e-6).length, e41: scoreOf(doc((await fetchGzJson(v.sheets.E)).E41), DEFAULT, {hands: true, loop: true}).loopGap};
     });
     assert(Math.abs(r.bf65 - 3.5) < 1e-6, 'BF65: an eighth-note upbeat and a whole last bar: 3.5 beats of rest: ' + JSON.stringify(r));
     assert(r.gapNotes > 2 && r.gapHands === 'l' && r.gapEnd && r.once === 0, 'the rest keeps the accompaniment going (and only when looping): ' + JSON.stringify(r));
-    assert(Math.abs(r.e8 - 3) < 1e-6, 'E8: a one-beat upbeat and a whole last bar: 3 beats of rest: ' + JSON.stringify(r));
+    assert(Math.abs(r.e41 - 3) < 1e-6, 'E41: a one-beat upbeat and a whole last bar: 3 beats of rest: ' + JSON.stringify(r));
   });
   await test('played round and round, a first bar with a rest at its start, or an upbeat, is laid over the rest at the end of the last bar when no sounding notes meet', async () => {
     const r = await page.evaluate(async () => {
