@@ -60,8 +60,9 @@ classic project, and their tempos have drifted apart (E50 at 120 bpm, the other 
    - **Truly different music**: it stays a sheet of its own.
 4. Translations that point at a converted hymn's sheet move to the head sheet. Their words files are realigned with
    align.py and checked by the existing test (SheetLyricsFilesTest).
-5. Tempo, playback style and fermatas come from the head sheet. Where the hymns of a tune had different tempos, the
-   list asks for one.
+5. Tempo, playback style and fermatas come from the head sheet: **one tempo per tune** (decided 2026-12-02). Until the
+   conversion, a tempo change on one hymn is made on all its tune-mates too (done on 2026-12-02 for the tunes of E50,
+   E55, E384, E886 and E953; E886's mates also got its fermata playback).
 
 ### 3.3 Note ids must stay put
 Words files point at note `xml:id`s. Any tool that rewrites a tune sheet (build_page.py, the polish tools, the
@@ -94,8 +95,11 @@ A new table:
 |---|---|
 | `hymn_id` | the hymn |
 | `sheet` | the tune sheet (a head hymn's id, as in step 1) |
-| `label` | what the reader sees: "Hymnal", "Commonly sung", "New Tune", "Alternate tune" ... |
-| `ord` | order in the switcher; the first is the default |
+| `kind` | `alternate` (another classic tune) or `new` (a New Tune) |
+| `ord` | order in the switcher and in the numbering below; the hymn's own tune comes first |
+
+**Names in the switcher** (decided 2026-12-02): the hymn's own tune first, then the classic tunes as **Alternate 1,
+Alternate 2** ... and the New Tunes as **New Tune 1, New Tune 2** ..., each numbered in its own kind by `ord`.
 
 A hymn with one tune needs no rows (its `sheet` column is enough). For each extra tune the hymn has a words file
 fitted to that tune's sheet. The tune's sheet may belong to another hymn (a shared tune) or be a sheet of its own made
@@ -109,17 +113,21 @@ only as a tune (an id such as `T501b`, for E501's printed tune, which no other h
 - Playback, the sheet player, the jukebox and the Play button use the chosen tune.
 
 ### 4.3 New Tunes
-New Tunes are hymns of their own today (BF436+, with their own numbers and the " (New Tune)" label). Two ways to
-show them as tunes of their parent:
-- **(a) Links only**: the New Tune hymn stays as it is, and the parent gets a row pointing at its sheet. The reader can
-  switch from E501 to its New Tune inside the viewer, and the BF hymn still opens on its own.
-- **(b) Merge**: the New Tune hymns become tune rows of their parent and their numbers are dropped.
+New Tunes are hymns of their own today (BF436+, with their own numbers and the " (New Tune)" label).
 
-(a) keeps every number and link that exists (search, recordings, YouTube links, other books' parents); I recommend it.
+Decided 2026-12-02:
+- **Every existing BF New Tune keeps its id and number** (readers know them). Each also becomes a `new` row of its
+  parent, pointing at its sheet, so the parent's viewer can switch to it; the BF hymn still opens on its own.
+- **No new BF ids for New Tunes from now on.** A New Tune found later is only a tune of its parent: a tune sheet of its
+  own (an id such as `T<parent>n1`) and a `new` row.
+
+**Not solved yet: recordings per tune.** YouTube and SoundCloud links belong to a hymn today. A recording is sung to
+one tune, so with several tunes on one hymn each link would also need the tune it is sung to (and the BF New Tunes'
+links would have to show under the parent's New Tune). Left open on purpose; until then, links stay per hymn as now.
 
 ### 4.4 E501 as the first case
-E501 and E1403: tune 1 = hymnal.net's (commonly sung), tune 2 = the hymnal's printed tune (from the photo already
-taken). The printed tune gets its own sheet (melody, the hymn's words fitted to it, the page's four voices, chords
+E501 and E1403: two classic tunes, hymnal.net's (the one commonly sung) and the hymnal's printed tune (from the
+photo already taken), the second shown as Alternate 1. Which of the two comes first is the reader's choice. The printed tune gets its own sheet (melody, the hymn's words fitted to it, the page's four voices, chords
 polished as in the classic project).
 
 ## 5. Order of work
@@ -131,8 +139,5 @@ polished as in the classic project).
 
 ## 6. Open questions
 - Head hymn: the lowest English number of the tune, or the hymn the tune is best known by?
-- One tempo per tune: when the hymns of a tune had different tempos, which one wins (or should the words file be
-  allowed to set a tempo)?
-- New Tunes: links (a) or merge (b)?
-- Labels for the tunes ("Hymnal" / "Commonly sung" / "New Tune" / "Alternate tune"): the wording.
+- Recordings (YouTube, SoundCloud) per tune: see 4.3.
 - Other books' own sheets (C, S, ...) that copy an English tune: convert them too, or later?
