@@ -499,3 +499,23 @@ E895, E97) and E379, E393 and E992 (another number of bars).
   them. On E66 it agrees with the hand reading in all 51 voice-bars, after two of the hand reading's notes were found wrong by it (the
   alto's D-flat at bar 4 beat 4, below the line, and its two eighths at bar 8 beat 2): both are now corrected in E66 and E1220.
   The MIDI comparison is only a count for a piano MIDI like E66's (55 notes differ); for a four-part MIDI it points at misreads.
+
+## 29. The first batch of photographed pages (2026-12-02)
+
+- Ten pages came from the Hymnal Page Scanner. `pages/read_page.py` gave a first reading of each; Sonnet helpers (medium effort, the
+  protocol of pages/README-like steps: the reader, its labelled system pictures, small crops, then `pages/build_page.py` without
+  --write to check the bars) settled them and wrote `pages/voices/<hymn>.py`. They cost 60,000 to 280,000 tokens a page: the reader
+  read these printings far worse than E66's (other sizes, slopes, crowded eighths), so the helpers read much by eye.
+- Built with `pages/build_page.py` (the general form of build_E66.py; it keeps the page's spelling: a printed G-sharp moved down a
+  whole step stays F-sharp) and polished as in the batches: E847, E702, E1030, E1278 (the page in C, our sheet in D-flat; its plagal
+  ending chord left out, section 2), E1345 (two pages).
+- Where the page has only three voices or a rest in a lower voice, the alto doubles the soprano or the last note is held (the build
+  has no rests). E1030's page differs from our sheet in two melody notes (bar 6 beat 3.5, bar 13); E1345's in three re-struck notes
+  (bars 2, 19, 26): our sheet's melody was kept, the voices are the page's.
+- Not built: E501 (with E1403): the printed tune is another than our sheet's (hymnal.net's, and the MIDI's): the reader's choice.
+  E1022 (with E844): the page is a piano setting (chords in the right hand, a waltz left hand); pages/voices/E1022.py holds a four-part
+  reduction, waiting for the reader's choice. E1220: its page is E66's setting in F: its voices (from E66's page) stand.
+- Reader fixes found on the way: the page's key follows from the shift to our key (it guessed "7 sharps" for a page in C), a staff
+  found in two pieces is joined, each staff's own line spacing places its heads (pages with staves of different sizes), `--shift N`.
+- The scanner lists one entry per tune since (one photo serves every hymn of a tune: 209 tunes for 343 hymns).
+
