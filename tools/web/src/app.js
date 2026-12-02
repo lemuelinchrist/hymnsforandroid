@@ -114,9 +114,52 @@ function offlineInBackground() {
 const $ = (sel, root = document) => root.querySelector(sel);
 const setKids = (el, ...nodes) => el.replaceChildren(...nodes.filter(Boolean));
 
+// 20 curated (day, night) colour presets matching Android's BookColors.PRESETS (5 x 4 grid)
+const BOOK_COLOR_PRESETS = [
+  {day: '#3D577A', night: '#B0BEC5'}, // Slate Blue
+  {day: '#3F51B5', night: '#9FA8DA'}, // Indigo
+  {day: '#1565C0', night: '#64B5F6'}, // Royal Blue
+  {day: '#0288D1', night: '#4FC3F7'}, // Sky Blue
+  {day: '#00838F', night: '#4DD0E1'}, // Cyan
+  {day: '#00897B', night: '#80CBC4'}, // Teal
+  {day: '#2E7D32', night: '#66BB6A'}, // Forest Green
+  {day: '#33691E', night: '#7CB342'}, // Leaf Green
+  {day: '#669900', night: '#A5D6A7'}, // Olive Green
+  {day: '#8D9124', night: '#E6EE9C'}, // Lime
+  {day: '#E67A00', night: '#FFCC80'}, // Amber
+  {day: '#F4511E', night: '#FFAB91'}, // Deep Orange
+  {day: '#CC0000', night: '#EF9A9A'}, // Crimson
+  {day: '#F44336', night: '#E57373'}, // Coral Red
+  {day: '#E91E63', night: '#F48FB1'}, // Pink
+  {day: '#880E4F', night: '#F06292'}, // Burgundy
+  {day: '#9C27B0', night: '#CE93D8'}, // Purple
+  {day: '#673AB7', night: '#B39DDB'}, // Deep Purple
+  {day: '#795548', night: '#BCAAA4'}, // Brown
+  {day: '#546E7A', night: '#90A4AE'}, // Blue Grey
+];
+
+let bookColors = store.get('bookColors', {});
+if (!bookColors || typeof bookColors !== 'object' || Array.isArray(bookColors)) bookColors = {};
+
+function groupColors(code) {
+  const custom = bookColors[code];
+  return custom && custom.day && custom.night ? custom : BY_CODE[code];
+}
+
 function groupStyle(code) {
-  const g = BY_CODE[code];
+  const g = groupColors(code);
   return `--gd:${g.day};--gn:${g.night}`;
+}
+
+function setBookColor(code, preset) {
+  const def = BY_CODE[code];
+  if (!preset || (def && preset.day.toLowerCase() === def.day.toLowerCase())) {
+    delete bookColors[code];
+  } else {
+    bookColors[code] = {day: preset.day, night: preset.night};
+  }
+  store.set('bookColors', bookColors);
+  if (code === currentGroup) setGroup(currentGroup);
 }
 
 function chip(code, text) {
@@ -1700,6 +1743,64 @@ function setupHymnalPicker() {
   }
 }
 
+function openBookColorDialog(code, onSaved) {
+  const dlg = $('#bookColorDialog');
+  const body = $('#bookColorBody');
+  const g = BY_CODE[code];
+  if (!dlg || !body || !g) return;
+
+  let chosen = bookColors[code] ? {...bookColors[code]} : {day: g.day, night: g.night};
+  const preview = h('div', {class: 'color-preview'});
+  const badge = h('span', {class: 'chip'}, g.code);
+  const status = h('span', {class: 'muted small'});
+  preview.append(badge, h('div', {class: 'color-preview-meta'},
+    h('span', {class: 'color-preview-name', dir: 'auto'}, g.name), status));
+
+  const grid = h('div', {class: 'color-grid', role: 'group', 'aria-label': tr('Book color')});
+  const swatches = BOOK_COLOR_PRESETS.map((preset) => {
+    const btn = h('button', {
+      type: 'button',
+      class: 'color-swatch',
+      style: `background:${preset.day}`,
+      'aria-label': preset.day,
+      'aria-pressed': 'false',
+      onclick: () => { chosen = {...preset}; refresh(); },
+    }, icon('check'));
+    grid.appendChild(btn);
+    return {preset, btn};
+  });
+
+  const okBtn = h('button', {type: 'button', class: 'btn primary', onclick: () => {
+    setBookColor(code, chosen);
+    dlg.close();
+    if (onSaved) onSaved();
+  }}, tr('OK'));
+
+  const resetBtn = h('button', {type: 'button', class: 'btn', onclick: () => {
+    setBookColor(code, null);
+    dlg.close();
+    if (onSaved) onSaved();
+  }}, tr('Reset'));
+
+  const cancelBtn = h('button', {type: 'button', class: 'btn', onclick: () => dlg.close()}, tr('Cancel'));
+
+  const actions = h('div', {class: 'color-actions'}, resetBtn, h('span', {class: 'grow'}), cancelBtn, okBtn);
+
+  function refresh() {
+    const style = `--gd:${chosen.day};--gn:${chosen.night}`;
+    body.setAttribute('style', style);
+    const isDefault = chosen.day.toLowerCase() === g.day.toLowerCase();
+    status.textContent = isDefault ? tr('Default color') : tr('Custom color');
+    for (const {preset, btn} of swatches) {
+      btn.setAttribute('aria-pressed', String(preset.day.toLowerCase() === chosen.day.toLowerCase()));
+    }
+  }
+
+  setKids(body, preview, grid, actions);
+  refresh();
+  dlg.showModal();
+}
+
 // ---- favorites ----
 
 // the same text as the Android app's Back up: a short note, then one "E1 – first line" per hymn
@@ -1953,15 +2054,28 @@ function settingsScreen(view, seq) {
   box.appendChild(h('section', {class: 'card settings-card'},
     h('h2', null, tr('Languages (Hymn Books)')),
     booksSummary,
-    h('div', {class: 'hymnal-toggles'}, GROUPS.filter((g) => counts[g.code]).map((g) =>
-      h('label', {class: 'hymnal-toggle', style: groupStyle(g.code)},
-        h('input', {type: 'checkbox', checked: isShown(g.code) || null, onchange: (e) => {
-          if (!e.target.checked && shownGroups().length <= 1) { e.target.checked = true; return; }
-          setHidden(g.code, !e.target.checked);
-          if (!e.target.checked && currentGroup === g.code) setGroup(shownGroups()[0].code);
-          updateBooksSummary();
-        }}),
-        h('span', {class: 'chip'}, g.code), h('span', {dir: 'auto'}, g.name))))));
+    h('p', {class: 'muted small'}, tr("Tap a book's color icon to customize its color.")),
+    h('div', {class: 'hymnal-toggles'}, GROUPS.filter((g) => counts[g.code]).map((g) => {
+      const row = h('div', {class: 'hymnal-toggle', style: groupStyle(g.code)});
+      const openColor = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openBookColorDialog(g.code, () => row.setAttribute('style', groupStyle(g.code)));
+      };
+      const codeChip = h('span', {class: 'chip', onclick: openColor, title: tr('Change book color')}, g.code);
+      row.append(
+        h('label', {class: 'hymnal-toggle-main'},
+          h('input', {type: 'checkbox', checked: isShown(g.code) || null, onchange: (e) => {
+            if (!e.target.checked && shownGroups().length <= 1) { e.target.checked = true; return; }
+            setHidden(g.code, !e.target.checked);
+            if (!e.target.checked && currentGroup === g.code) setGroup(shownGroups()[0].code);
+            updateBooksSummary();
+          }}),
+          codeChip, h('span', {dir: 'auto'}, g.name)),
+        h('button', {type: 'button', class: 'icon-btn color-btn', 'aria-label': tr('Change book color'),
+          title: tr('Change book color'), onclick: openColor}, icon('palette')));
+      return row;
+    }))));
 
   // chord edits
   const editsCard = h('section', {class: 'card settings-card'}, h('h2', null, tr('Chord edits')));

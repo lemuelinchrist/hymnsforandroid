@@ -467,12 +467,33 @@ body:not(.ready) .topbar .searchbox, body:not(.ready) .hymnal-btn { visibility: 
   width: 100%; margin: 8px 0 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line-strong);
   background: var(--paper); color: var(--ink); font: 15px var(--ui); resize: vertical;
 }
-.hymnal-toggles { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 4px 12px; padding-bottom: 6px; }
-.hymnal-toggle { display: flex; align-items: center; gap: 10px; padding: 7px 4px; cursor: pointer; border-radius: 8px; }
+.hymnal-toggles { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 12px; padding-bottom: 6px; }
+.hymnal-toggle { display: flex; align-items: center; gap: 4px; padding: 3px 4px; border-radius: 8px; }
 .hymnal-toggle:hover { background: var(--hover); }
+.hymnal-toggle-main { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; padding: 4px 0; cursor: pointer; }
+.hymnal-toggle-main span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hymnal-toggle input { width: 18px; height: 18px; accent-color: var(--g); margin: 0; flex: none; }
 .hymnal-toggle .chip { min-width: 2.8em; }
-.hymnal-toggle input:not(:checked) ~ * { opacity: .45; }
+.hymnal-toggle-main input:not(:checked) ~ * { opacity: .45; }
+.hymnal-toggle .color-btn { width: 34px; height: 34px; color: var(--muted); }
+.hymnal-toggle .color-btn:hover { color: var(--g); }
+.color-dialog { width: min(380px, calc(100vw - 24px)); }
+.color-dialog-body { padding: 8px 20px 20px; display: grid; gap: 18px; }
+.color-preview { display: flex; align-items: center; gap: 14px; }
+.color-preview .chip { min-width: 48px; height: 48px; border-radius: 12px; font-size: 16px; font-weight: 700; padding: 0 10px; }
+.color-preview-meta { display: grid; gap: 2px; min-width: 0; }
+.color-preview-name { font-weight: 600; font-size: 16px; }
+.color-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; justify-items: center; }
+.color-swatch {
+  width: 40px; height: 40px; border-radius: 50%; border: 2px solid rgba(0, 0, 0, .14); cursor: pointer;
+  display: grid; place-items: center; padding: 0; color: #fff; transition: transform .12s;
+}
+:root[data-theme="dark"] .color-swatch, :root[data-theme="black"] .color-swatch { border-color: rgba(255, 255, 255, .18); }
+.color-swatch:hover { transform: scale(1.1); }
+.color-swatch .icon { opacity: 0; }
+.color-swatch[aria-pressed="true"] .icon { opacity: 1; }
+.color-actions { display: flex; align-items: center; gap: 8px; padding-top: 2px; }
+.color-actions .grow { flex: 1; }
 .about p { margin: 6px 0; }
 .dialog-hint { margin: 0; padding: 0 20px; }
 
