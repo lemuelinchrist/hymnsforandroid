@@ -492,3 +492,10 @@ E895, E97) and E379, E393 and E992 (another number of bars).
   and bass meet on one note at the end of bars 5 and 6 (G-flat 3: in G an F natural under the G7/F chord), and the second half
   differs from the first in a few alto and tenor notes (bars 12, 13 and 16): all kept as printed.
 
+- `pages/read_page.py` (2026-12-02) reads a whole page and checks itself: it finds the staves, the filled and the half noteheads
+  (a half note by its walled-in inside, also when a staff line cuts it in two or its rim is heavy), stems, dots and accidentals (by
+  their shape), matches the top treble heads with our melody (which gives the page's key, the shift to ours and a time for every
+  column of heads) and gives the voices bar by bar in build_E66.py's form, with a short list of places to look at and pictures of
+  them. On E66 it agrees with the hand reading in all 51 voice-bars, after two of the hand reading's notes were found wrong by it (the
+  alto's D-flat at bar 4 beat 4, below the line, and its two eighths at bar 8 beat 2): both are now corrected in E66 and E1220.
+  The MIDI comparison is only a count for a piano MIDI like E66's (55 notes differ); for a four-part MIDI it points at misreads.
