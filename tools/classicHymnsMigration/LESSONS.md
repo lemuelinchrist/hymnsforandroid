@@ -539,3 +539,6 @@ E895, E97) and E379, E393 and E992 (another number of bars).
 - Built with their tune-mates: E4 (E490, E733), E8, E9 (E124, E186, E277, E691, E836), E10 (E37, E757, E805), E13, E20 (E43, E977,
   E1183, E1203, E1263, E1275), E25 (E52), E31 (E410), E33 (E60, E321, E1089), E50 (E270, E354, E1352), E65 (E614): 39 sheets.
   Helpers: 55,000 to 175,000 tokens a page.
+- E8 afterwards, on the reader's word: the sheet as printed, every note a quarter with fermatas on flow, low, host and Ghost, the
+  page's bar lines (a one-beat pickup, seven bars of four, a last bar of three), and `requiredFermata` so playback holds them (as
+  E886). The hymnal.net chords and the voices were moved with the notes (a hold's extra beats dropped); Original chords polished again.
