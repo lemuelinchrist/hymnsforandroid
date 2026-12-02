@@ -337,7 +337,7 @@
 <verse n="1"><syl wordpos="t">ty—</syl></verse></note>
 </layer>
 <layer n="2"><note xml:id="v278" dur="8" pname="f" oct="4"/><note xml:id="v279" dur="8" pname="f" oct="4"/><note xml:id="v280" dur="2" pname="f" oct="4"/></layer></staff>
-<staff n="2"><layer n="1"><note xml:id="v281" dur="8" pname="b" oct="3" accid="n"/><note accid="f" xml:id="v282" dur="8" pname="b" oct="3"/><note xml:id="v283" dur="2" pname="b" oct="3"/></layer><layer n="2"><note xml:id="v284" dur="8" pname="g" oct="2"/><note xml:id="v285" dur="8" pname="g" oct="2"/><note xml:id="v286" dur="2" pname="g" oct="2"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v281" dur="8" pname="b" oct="3" accid="n"/><note accid.ges="n" xml:id="v282" dur="8" pname="b" oct="3"/><note xml:id="v283" dur="2" pname="b" oct="3"/></layer><layer n="2"><note xml:id="v284" dur="8" pname="g" oct="2"/><note xml:id="v285" dur="8" pname="g" oct="2"/><note xml:id="v286" dur="2" pname="g" oct="2"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">Dm</harm>
 <harm staff="1" tstamp="1" place="above">G7</harm>
 </measure>

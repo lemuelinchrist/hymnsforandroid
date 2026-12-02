@@ -32,7 +32,10 @@ def fix(x):
                     if 'pname' not in a: return t.group(0)
                     key = (a['pname'], a['oct'])
                     if 'accid' in a: state[key] = lstate[key] = ACC[a['accid']]; return t.group(0)
-                    want = ACC[a['accid.ges']] if 'accid.ges' in a else alt[a['pname']]
+                    # a plain note of the voices (xml:id v..., written by add_voices.layer_xml) sounds natural: layer_xml writes accid.ges
+                    # for every sharp or flat it does not write (2026-12-02: this tool had made 373 such naturals flat or sharp again)
+                    voice = a.get('xml:id', '').startswith('v')
+                    want = ACC[a['accid.ges']] if 'accid.ges' in a else 0 if voice else alt[a['pname']]
                     if 'accid.ges' not in a and key in state and state[key] != want:
                         written = key in lstate
                         found.append((a.get('xml:id'), a['pname'] + a['oct'], NAME[want], 'written' if written else 'sounding only'))

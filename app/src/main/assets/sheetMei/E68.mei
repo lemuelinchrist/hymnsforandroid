@@ -4,7 +4,7 @@
 <title type="subordinate">Praise of the Lord—His Name</title>
 </titleStmt><pubStmt><identifier type="hymn">E68</identifier><identifier type="number">68</identifier><identifier type="hands">dynamic/chorale/half rh=1:beat</identifier><identifier type="parts">SATB</identifier></pubStmt></fileDesc></meiHead>
 <music><body><mdiv><score>
-<scoreDef key.sig="2f" meter.count="3" meter.unit="4" midi.bpm="140"><staffGrp symbol="brace" bar.thru="true"><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/><staffDef n="2" lines="5" clef.shape="F" clef.line="4"/></staffGrp></scoreDef>
+<scoreDef key.sig="2f" meter.count="3" meter.unit="4" midi.bpm="105"><staffGrp symbol="brace" bar.thru="true"><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/><staffDef n="2" lines="5" clef.shape="F" clef.line="4"/></staffGrp></scoreDef>
 <section>
 <measure n="1" metcon="false"><staff n="1"><layer n="1">
 <beam>
@@ -52,8 +52,8 @@
 </beam>
 </tuplet>
 </layer>
-<layer n="2"><note xml:id="v119" dur="4" pname="d" oct="4"/><note xml:id="v120" dur="4" pname="b" oct="3" accid.ges="f"/><note xml:id="v121" dur="16" pname="b" oct="3" accid.ges="f"/><note xml:id="v122" dur="8" pname="c" oct="4"/><note xml:id="v123" dur="16" pname="d" oct="4"/></layer></staff>
-<staff n="2"><layer n="1"><note xml:id="v124" dur="4" pname="f" oct="3"/><note xml:id="v125" dur="4" pname="d" oct="3"/><note xml:id="v126" dur="16" pname="d" oct="3"/><note xml:id="v127" dur="8" pname="e" oct="3" accid.ges="f"/><note xml:id="v128" dur="16" pname="f" oct="3"/></layer><layer n="2"><note xml:id="v129" dur="4" pname="f" oct="3"/><note xml:id="v130" dur="4" pname="d" oct="3"/><note xml:id="v131" dur="16" pname="d" oct="3"/><note xml:id="v132" dur="8" pname="e" oct="3" accid.ges="f"/><note xml:id="v133" dur="16" pname="f" oct="3"/></layer></staff>
+<layer n="2"><note xml:id="v119" dur="4" pname="d" oct="4"/><note xml:id="v120" dur="4" pname="b" oct="3" accid.ges="f"/><tuplet num="3" numbase="2" num.visible="false" bracket.visible="false"><note xml:id="v121" dur="8" pname="b" oct="3" accid.ges="f"/><note xml:id="v122" dur="8" pname="c" oct="4"/><note xml:id="v123" dur="8" pname="d" oct="4"/></tuplet></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v124" dur="4" pname="f" oct="3"/><note xml:id="v125" dur="4" pname="d" oct="3"/><tuplet num="3" numbase="2" num.visible="true" bracket.visible="false"><note xml:id="v126" dur="8" pname="d" oct="3"/><note xml:id="v127" dur="8" pname="e" oct="3" accid.ges="f"/><note xml:id="v128" dur="8" pname="f" oct="3"/></tuplet></layer><layer n="2"><note xml:id="v129" dur="4" pname="f" oct="3"/><note xml:id="v130" dur="4" pname="d" oct="3"/><tuplet num="3" numbase="2" num.visible="false" bracket.visible="false"><note xml:id="v131" dur="8" pname="d" oct="3"/><note xml:id="v132" dur="8" pname="e" oct="3" accid.ges="f"/><note xml:id="v133" dur="8" pname="f" oct="3"/></tuplet></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">B♭</harm>
 <harm staff="1" tstamp="1" place="above">B♭</harm>
 </measure>
@@ -96,22 +96,26 @@
 <measure n="6"><staff n="1"><layer n="1">
 <note xml:id="n19" pname="c" oct="4" dur="4">
 <verse n="1"><syl>brought</syl></verse></note>
+<tuplet num="3" numbase="2" num.visible="true" bracket.visible="true">
 <beam>
-<note xml:id="n20" pname="c" oct="4" dur="8" dots="1"/>
-<note xml:id="n21" pname="b" oct="3" dur="16" accid="n" accid.ges="n"/>
-</beam>
-<beam>
-<note xml:id="n22" pname="c" oct="4" dur="16">
+<note xml:id="n20" pname="c" oct="4" dur="8"/>
+<note xml:id="n21" pname="b" oct="3" dur="8" accid="n" accid.ges="n"/>
+<note xml:id="n22" pname="c" oct="4" dur="8">
 <verse n="1"><syl>forth</syl></verse></note>
-<note xml:id="n23" pname="c" oct="4" dur="16">
+</beam>
+</tuplet>
+<tuplet num="3" numbase="2" num.visible="true" bracket.visible="true">
+<beam>
+<note xml:id="n23" pname="c" oct="4" dur="8">
 <verse n="1"><syl>of</syl></verse></note>
-<note xml:id="n24" pname="b" oct="3" dur="16" accid.ges="n"/>
-<note xml:id="n25" pname="c" oct="4" dur="16">
+<note xml:id="n24" pname="b" oct="3" dur="8" accid.ges="n"/>
+<note xml:id="n25" pname="c" oct="4" dur="8">
 <verse n="1"><syl>the</syl></verse></note>
 </beam>
+</tuplet>
 </layer>
-<layer n="2"><note xml:id="v155" dur="4" pname="c" oct="4"/><note xml:id="v156" dur="8" dots="1" pname="c" oct="4"/><note xml:id="v157" dur="16" pname="b" oct="3" accid="n"/><note xml:id="v158" dur="16" pname="c" oct="4"/><note xml:id="v159" dur="16" pname="c" oct="4"/><note accid="f" xml:id="v160" dur="16" pname="b" oct="3"/><note xml:id="v161" dur="16" pname="c" oct="4"/></layer></staff>
-<staff n="2"><layer n="1"><note xml:id="v162" dur="4" pname="e" oct="3" accid.ges="f"/><note xml:id="v163" dur="8" dots="1" pname="e" oct="3" accid.ges="f"/><note xml:id="v164" dur="16" pname="d" oct="3"/><note xml:id="v165" dur="16" pname="e" oct="3" accid.ges="f"/><note xml:id="v166" dur="16" pname="e" oct="3" accid.ges="f"/><note xml:id="v167" dur="16" pname="d" oct="3"/><note xml:id="v168" dur="16" pname="e" oct="3" accid.ges="f"/></layer><layer n="2"><note xml:id="v169" dur="4" pname="e" oct="3" accid.ges="f"/><note xml:id="v170" dur="8" dots="1" pname="e" oct="3" accid.ges="f"/><note xml:id="v171" dur="16" pname="d" oct="3"/><note xml:id="v172" dur="16" pname="e" oct="3" accid.ges="f"/><note xml:id="v173" dur="16" pname="e" oct="3" accid.ges="f"/><note xml:id="v174" dur="16" pname="d" oct="3"/><note xml:id="v175" dur="16" pname="e" oct="3" accid.ges="f"/></layer></staff>
+<layer n="2"><note xml:id="v155" dur="4" pname="c" oct="4" tie="i"/><tuplet num="3" numbase="2" num.visible="false" bracket.visible="false"><note xml:id="v156" dur="8" pname="c" oct="4" tie="t"/><note xml:id="v157" dur="8" pname="b" oct="3" accid="n"/><note xml:id="v158" dur="8" pname="c" oct="4"/></tuplet><tuplet num="3" numbase="2" num.visible="false" bracket.visible="false"><note xml:id="v159" dur="8" pname="c" oct="4"/><note accid.ges="n" xml:id="v160" dur="8" pname="b" oct="3"/><note xml:id="v161" dur="8" pname="c" oct="4"/></tuplet></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v162" dur="4" pname="e" oct="3" accid.ges="f" tie="i"/><tuplet num="3" numbase="2" num.visible="true" bracket.visible="false"><note xml:id="v163" dur="8" pname="e" oct="3" accid.ges="f" tie="t"/><note xml:id="v164" dur="8" pname="d" oct="3"/><note xml:id="v165" dur="8" pname="e" oct="3" accid.ges="f"/></tuplet><tuplet num="3" numbase="2" num.visible="true" bracket.visible="false"><note xml:id="v166" dur="8" pname="e" oct="3" accid.ges="f"/><note xml:id="v167" dur="8" pname="d" oct="3"/><note xml:id="v168" dur="8" pname="e" oct="3" accid.ges="f"/></tuplet></layer><layer n="2"><note xml:id="v169" dur="4" pname="e" oct="3" accid.ges="f" tie="i"/><tuplet num="3" numbase="2" num.visible="false" bracket.visible="false"><note xml:id="v170" dur="8" pname="e" oct="3" accid.ges="f" tie="t"/><note xml:id="v171" dur="8" pname="d" oct="3"/><note xml:id="v172" dur="8" pname="e" oct="3" accid.ges="f"/></tuplet><tuplet num="3" numbase="2" num.visible="false" bracket.visible="false"><note xml:id="v173" dur="8" pname="e" oct="3" accid.ges="f"/><note xml:id="v174" dur="8" pname="d" oct="3"/><note xml:id="v175" dur="8" pname="e" oct="3" accid.ges="f"/></tuplet></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">Cm/E♭</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">F</harm>
 <tie startid="#n19" endid="#n20"/>
@@ -140,29 +144,33 @@
 <measure n="8"><staff n="1"><layer n="1">
 <note xml:id="n30" pname="c" oct="4" dur="4">
 <verse n="1"><syl>Son</syl></verse></note>
+<tuplet num="3" numbase="2" num.visible="true" bracket.visible="true">
 <beam>
-<note xml:id="n31" pname="c" oct="4" dur="8" dots="1"/>
-<note xml:id="n32" pname="b" oct="3" dur="16" accid="n" accid.ges="n"/>
-</beam>
-<beam>
-<note xml:id="n33" pname="c" oct="4" dur="16">
+<note xml:id="n31" pname="c" oct="4" dur="8"/>
+<note xml:id="n32" pname="b" oct="3" dur="8" accid="n" accid.ges="n"/>
+<note xml:id="n33" pname="c" oct="4" dur="8">
 <verse n="1"><syl>of</syl></verse></note>
-<note xml:id="n34" pname="c" oct="4" dur="16">
+</beam>
+</tuplet>
+<tuplet num="3" numbase="2" num.visible="true" bracket.visible="true">
+<beam>
+<note xml:id="n34" pname="c" oct="4" dur="8">
 <verse n="1"><syl>man</syl></verse></note>
-<note xml:id="n35" pname="e" oct="4" dur="16"/>
-<note xml:id="n36" pname="d" oct="4" dur="16">
+<note xml:id="n35" pname="e" oct="4" dur="8"/>
+<note xml:id="n36" pname="d" oct="4" dur="8">
 <verse n="1"><syl wordpos="i" con="d">be</syl></verse></note>
 </beam>
+</tuplet>
 </layer>
-<layer n="2"><note xml:id="v188" dur="4" pname="c" oct="4"/><note xml:id="v189" dur="8" dots="1" pname="c" oct="4"/><note xml:id="v190" dur="16" pname="b" oct="3" accid="n"/><note xml:id="v191" dur="16" pname="c" oct="4"/><note xml:id="v192" dur="16" pname="c" oct="4"/><note xml:id="v193" dur="16" pname="e" oct="4" accid.ges="f"/><note xml:id="v194" dur="16" pname="d" oct="4"/></layer></staff>
-<staff n="2"><layer n="1"><note xml:id="v195" dur="4" pname="e" oct="3" accid.ges="f"/><note xml:id="v196" dur="8" dots="1" pname="e" oct="3" accid.ges="f"/><note xml:id="v197" dur="16" pname="d" oct="3"/><note xml:id="v198" dur="16" pname="e" oct="3" accid.ges="f"/><note xml:id="v199" dur="16" pname="e" oct="3" accid.ges="f"/><note xml:id="v200" dur="16" pname="g" oct="3"/><note xml:id="v201" dur="16" pname="f" oct="3"/></layer><layer n="2"><note xml:id="v202" dur="4" pname="e" oct="3" accid.ges="f"/><note xml:id="v203" dur="8" dots="1" pname="e" oct="3" accid.ges="f"/><note xml:id="v204" dur="16" pname="d" oct="3"/><note xml:id="v205" dur="16" pname="e" oct="3" accid.ges="f"/><note xml:id="v206" dur="16" pname="e" oct="3" accid.ges="f"/><note xml:id="v207" dur="16" pname="g" oct="3"/><note xml:id="v208" dur="16" pname="f" oct="3"/></layer></staff>
+<layer n="2"><note xml:id="v188" dur="4" pname="c" oct="4" tie="i"/><tuplet num="3" numbase="2" num.visible="false" bracket.visible="false"><note xml:id="v189" dur="8" pname="c" oct="4" tie="t"/><note xml:id="v190" dur="8" pname="b" oct="3" accid="n"/><note xml:id="v191" dur="8" pname="c" oct="4"/></tuplet><tuplet num="3" numbase="2" num.visible="false" bracket.visible="false"><note xml:id="v192" dur="8" pname="c" oct="4"/><note xml:id="v193" dur="8" pname="e" oct="4" accid.ges="f"/><note xml:id="v194" dur="8" pname="d" oct="4"/></tuplet></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v195" dur="4" pname="e" oct="3" accid.ges="f" tie="i"/><tuplet num="3" numbase="2" num.visible="true" bracket.visible="false"><note xml:id="v196" dur="8" pname="e" oct="3" accid.ges="f" tie="t"/><note xml:id="v197" dur="8" pname="d" oct="3"/><note xml:id="v198" dur="8" pname="e" oct="3" accid.ges="f"/></tuplet><tuplet num="3" numbase="2" num.visible="true" bracket.visible="false"><note xml:id="v199" dur="8" pname="e" oct="3" accid.ges="f"/><note xml:id="v200" dur="8" pname="g" oct="3"/><note xml:id="v201" dur="8" pname="f" oct="3"/></tuplet></layer><layer n="2"><note xml:id="v202" dur="4" pname="e" oct="3" accid.ges="f" tie="i"/><tuplet num="3" numbase="2" num.visible="false" bracket.visible="false"><note xml:id="v203" dur="8" pname="e" oct="3" accid.ges="f" tie="t"/><note xml:id="v204" dur="8" pname="d" oct="3"/><note xml:id="v205" dur="8" pname="e" oct="3" accid.ges="f"/></tuplet><tuplet num="3" numbase="2" num.visible="false" bracket.visible="false"><note xml:id="v206" dur="8" pname="e" oct="3" accid.ges="f"/><note xml:id="v207" dur="8" pname="g" oct="3"/><note xml:id="v208" dur="8" pname="f" oct="3"/></tuplet></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">Cm/E♭</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">F</harm>
 <tie startid="#n30" endid="#n31"/>
 <slur startid="#n30" endid="#n32"/>
 <slur startid="#n34" endid="#n35"/>
 <harm staff="1" tstamp="1" place="above">Cm</harm>
-<harm staff="1" tstamp="3.5" place="above">F7</harm>
+<harm staff="1" tstamp="3" place="above">F7</harm>
 </measure>
 <measure n="9"><staff n="1"><layer n="1">
 <note xml:id="n37" pname="b" oct="3" dur="2">
@@ -196,8 +204,8 @@
 </beam>
 </tuplet>
 </layer>
-<layer n="2"><note xml:id="v218" dur="4" dots="1" pname="f" oct="4"/><note xml:id="v219" dur="8" pname="e" oct="4" accid.ges="f"/><note xml:id="v220" dur="8" dots="1" pname="e" oct="4" accid.ges="f"/><note xml:id="v221" dur="16" pname="e" oct="4" accid.ges="f"/></layer></staff>
-<staff n="2"><layer n="1"><note xml:id="v222" dur="4" dots="1" pname="b" oct="3" accid.ges="f"/><note xml:id="v223" dur="8" pname="a" oct="3"/><note xml:id="v224" dur="8" dots="1" pname="g" oct="3"/><note xml:id="v225" dur="16" pname="b" oct="3" accid.ges="f"/></layer><layer n="2"><note xml:id="v226" dur="4" dots="1" pname="b" oct="2" accid.ges="f"/><note xml:id="v227" dur="8" pname="b" oct="2" accid.ges="f"/><note xml:id="v228" dur="8" dots="1" pname="e" oct="3" accid.ges="f"/><note xml:id="v229" dur="16" pname="e" oct="2" accid.ges="f"/></layer></staff>
+<layer n="2"><note xml:id="v218" dur="4" dots="1" pname="f" oct="4"/><note xml:id="v219" dur="8" pname="e" oct="4" accid.ges="f"/><tuplet num="3" numbase="2" num.visible="false" bracket.visible="false"><note xml:id="v220" dur="4" pname="e" oct="4" accid.ges="f"/><note xml:id="v221" dur="8" pname="e" oct="4" accid.ges="f"/></tuplet></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v222" dur="4" dots="1" pname="b" oct="3" accid.ges="f"/><note xml:id="v223" dur="8" pname="a" oct="3"/><tuplet num="3" numbase="2" num.visible="true" bracket.visible="false"><note xml:id="v224" dur="4" pname="g" oct="3"/><note xml:id="v225" dur="8" pname="b" oct="3" accid.ges="f"/></tuplet></layer><layer n="2"><note xml:id="v226" dur="4" dots="1" pname="b" oct="2" accid.ges="f"/><note xml:id="v227" dur="8" pname="b" oct="2" accid.ges="f"/><tuplet num="3" numbase="2" num.visible="false" bracket.visible="false"><note xml:id="v228" dur="4" pname="e" oct="3" accid.ges="f"/><note xml:id="v229" dur="8" pname="e" oct="2" accid.ges="f"/></tuplet></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">B♭</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">E♭/B♭</harm>
 <slur startid="#n42" endid="#n43"/>
@@ -272,8 +280,8 @@
 </beam>
 </tuplet>
 </layer>
-<layer n="2"><note xml:id="v262" dur="4" dots="1" pname="f" oct="4"/><note xml:id="v263" dur="8" pname="e" oct="4" accid.ges="f"/><note xml:id="v264" dur="8" dots="1" pname="e" oct="4" accid.ges="f"/><note xml:id="v265" dur="16" pname="e" oct="4" accid.ges="f"/></layer></staff>
-<staff n="2"><layer n="1"><note xml:id="v266" dur="4" dots="1" pname="b" oct="3" accid.ges="f"/><note xml:id="v267" dur="8" pname="a" oct="3"/><note xml:id="v268" dur="8" dots="1" pname="g" oct="3"/><note xml:id="v269" dur="16" pname="b" oct="3" accid.ges="f"/></layer><layer n="2"><note xml:id="v270" dur="4" dots="1" pname="b" oct="2" accid.ges="f"/><note xml:id="v271" dur="8" pname="b" oct="2" accid.ges="f"/><note xml:id="v272" dur="8" dots="1" pname="e" oct="3" accid.ges="f"/><note xml:id="v273" dur="16" pname="e" oct="2" accid.ges="f"/></layer></staff>
+<layer n="2"><note xml:id="v262" dur="4" dots="1" pname="f" oct="4"/><note xml:id="v263" dur="8" pname="e" oct="4" accid.ges="f"/><tuplet num="3" numbase="2" num.visible="false" bracket.visible="false"><note xml:id="v264" dur="4" pname="e" oct="4" accid.ges="f"/><note xml:id="v265" dur="8" pname="e" oct="4" accid.ges="f"/></tuplet></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v266" dur="4" dots="1" pname="b" oct="3" accid.ges="f"/><note xml:id="v267" dur="8" pname="a" oct="3"/><tuplet num="3" numbase="2" num.visible="true" bracket.visible="false"><note xml:id="v268" dur="4" pname="g" oct="3"/><note xml:id="v269" dur="8" pname="b" oct="3" accid.ges="f"/></tuplet></layer><layer n="2"><note xml:id="v270" dur="4" dots="1" pname="b" oct="2" accid.ges="f"/><note xml:id="v271" dur="8" pname="b" oct="2" accid.ges="f"/><tuplet num="3" numbase="2" num.visible="false" bracket.visible="false"><note xml:id="v272" dur="4" pname="e" oct="3" accid.ges="f"/><note xml:id="v273" dur="8" pname="e" oct="2" accid.ges="f"/></tuplet></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">B♭</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">E♭</harm>
 <slur startid="#n58" endid="#n59"/>
