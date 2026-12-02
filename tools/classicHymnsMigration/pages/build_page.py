@@ -16,7 +16,8 @@ import add_voices as A, midi_to_sheet as M
 
 def bar(*notes):
     """'Eb4 Eb4 Eb4 Eb4/.5 C4/.5' -> [(pitch name, beats, triplet units, tied)]; 'G3/t' is a triplet eighth (a third of a beat), 'G3/2t' a
-    triplet quarter (two thirds), three units of them make one beat; a '~' at the end ties the note to the next one ('G3~ G3/t')"""
+    triplet quarter (two thirds), three units of them make one beat; a '~' at the end ties the note to the next one ('G3~ G3/t');
+    'r' is a rest ('r/2' a half rest), written as printed"""
     out = []
     for t in ' '.join(notes).split():
         tie = t.endswith('~'); t = t.rstrip('~')
@@ -27,7 +28,8 @@ def bar(*notes):
     return out
 
 
-TICKS = {(1, 1, 1): [1, 2, 1], (2, 1): [3, 1], (1, 2): [1, 3]}   # a one-beat triplet on the sixteenth grid (the build's), written as a triplet after
+TICKS = {(1, 1, 1): [1, 2, 1], (2, 1): [3, 1], (1, 2): [1, 3], (2, 2, 2): [3, 2, 3]}   # a triplet on the sixteenth grid (the build's),
+# written as a triplet after: one beat of triplet eighths, or (E152) two beats of triplet quarters
 
 
 def triplets(notes):
@@ -37,8 +39,8 @@ def triplets(notes):
         name, beats, u, tie = notes[i]
         if not u: out.append((name, int(round(beats * 4)), 0, tie, None)); i += 1; continue
         j = i; us = []
-        while j < len(notes) and notes[j][2] and sum(us) < 3: us.append(notes[j][2]); j += 1
-        assert tuple(us) in TICKS, ('a triplet must fill one beat', us)
+        while j < len(notes) and notes[j][2] and not (us and sum(us) % 3 == 0): us.append(notes[j][2]); j += 1
+        assert tuple(us) in TICKS, ('a triplet must fill one beat (or two beats of triplet quarters)', us)
         for k, tk in zip(range(i, j), TICKS[tuple(us)]): out.append((notes[k][0], tk, notes[k][2], notes[k][3], g))
         g += 1; i = j
     return out
@@ -46,6 +48,7 @@ def triplets(notes):
 
 def retime(xml, plan, show=False):
     """write the triplet notes of a voice's bar as a triplet (<tuplet>, eighths and quarters) and add the ties"""
+    plan = [q for q in plan if q[0] != 'r']   # (rests are not retimed: no rest inside a triplet)
     parts = re.split(r'(<note\b[^>]*/>)', xml)
     notes = [k for k in range(1, len(parts), 2)]
     if len(notes) != len(plan): return xml   # (a note split in pieces: leave it on the grid)
@@ -107,7 +110,8 @@ def build(HYMN, write):
         for v, tab in (('A', ALTO), ('T', TENOR), ('B', BASS)):
             t = b0
             for name, d, u, tie, g in triplets(tab[bi]):
-                vs[v].append((t, d, n(name))); t += d
+                if name != 'r': vs[v].append((t, d, n(name)))   # (a rest: a gap, which layer_xml writes as a rest)
+                t += d
             assert abs(t - b0 - (sum(d for o, d, p in notes) if bi == len(bars) - 1 else blen)) < 1e-6, (HYMN, bi + 1, v, t - b0, blen)   # the last bar: as long as its melody (a triplet bar's length is a float)
     original = A.chords_of(bars, [m for b in bars for m in b[2]], vs, kind, 4)
     ids = [100]; ms = list(re.finditer(r'<measure\b.*?</measure>', x, re.S)); out = []; last = 0
