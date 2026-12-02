@@ -6,10 +6,11 @@ It does the parts of LESSONS section 28 that cost the most when done by eye, and
   the staves pair into systems (treble, bass);
 - noteheads: filled heads by opening the dark pixels (lines, stems, beams and slurs go), half notes by closing them first and
   keeping the blobs with a white hole inside; two or three heads that touch (thirds) are split by their height; a dot right of a
-  head and the stems (up, down) are read too;
+  head and the stems (up, down) are read too; an eighth's or sixteenth's flag (at the free end of another note's stem) is not a head;
 - time: the top heads of the treble staff are matched with the melody of our sheet (which is the page's soprano), and that gives
   the page's key and its shift to our key, and a time for every column of heads; the columns without a melody note (a lower voice
-  moving alone) get their time from their place between the matched ones;
+  moving alone) get their time from their place between the matched ones; when two spellings fit equally (C with -2, C-flat with
+  -1) the key signature printed at the staves' start chooses (one upright stroke a flat, two a sharp);
 - voices: in the treble the top head is the soprano and the next the alto, in the bass the tenor and the bass; one head with stems
   both ways is two voices in unison; one head with one stem belongs to that stem's voice, and the other voice holds its note if it
   still lasts (a half note, a dot) or sings this note too;
@@ -144,8 +145,72 @@ class Page:
                                     kind=kind, stacked=nh > 1, w=w))
         for hd in out: hd['up'], hd['down'] = self.stems(hd)
         out = [hd for hd in out if hd['kind'] == 'filled' or hd['up'] or hd['down']]   # a half note has a stem (a flat's bowl, a gap under a slur have none)
+        out = [hd for hd in out if not self.is_flag(hd, out)]
         for hd in out: hd['dot'] = self.dot(hd); hd['acc'] = self.accidental(hd, out)
         return out
+
+    def key_signature(self, k, heads):
+        """the key signature printed on staff k (a treble staff): +n sharps or -n flats, or None. Signs between the clef (the
+        tallest sign, at the staff's start) and the first note; a staff line is taken out only where nothing crosses it, so the
+        clef and each sharp or flat stay whole. A flat has one upright stroke, a sharp two."""
+        sp = self.sp; xs0 = int(self.staves[k][0][0]); y = int(round(self.lines_at(k, xs0)[0]))
+        while xs0 > 0:   # follow the top line left to the staff's start (it may slope)
+            col = self.line[max(0, y - 3):y + 4, xs0 - 1]
+            if not col.any(): break
+            y = max(0, y - 3) + int(np.argmax(col)); xs0 -= 1
+        firsts = sorted(h['x'] for h in heads if h['staff'] == k and h['x'] > xs0 + 3.5 * sp and (h['up'] or h['down'] or h['kind'] == 'hollow'))
+        if not firsts: return None
+        L = self.lines_at(k, xs0 + 4 * sp); y0, y1 = max(0, int(L[0] - 2.5 * sp)), int(L[4] + 2.5 * sp)
+        x1 = int(firsts[0] - 0.8 * sp)
+        d = self.d[y0:y1, xs0:x1]; ln = self.line[y0:y1, xs0:x1]
+        above = np.zeros_like(d); above[2:] = d[:-2]; below = np.zeros_like(d); below[:-2] = d[2:]
+        win = d & ~(ln & ~(above & below))
+        cs = comps(win)
+        clef = max(cs, key=lambda c: c[3] - c[1], default=None)
+        if clef is None or clef[3] - clef[1] < 4.5 * sp: return None
+        signs = []
+        for a, b, c, e, n in cs:
+            w, h = c - a + 1, e - b + 1
+            if a <= clef[2] or h > 4.2 * sp or h < 1.5 * sp or w > 2 * sp or w < 0.4 * sp or n < 0.3 * sp * sp: continue
+            part = win[b:e + 1, a:c + 1]; strokes = 0; prev = False
+            for j in range(part.shape[1]):   # upright strokes: a flat has one, a sharp two
+                col = part[:, j]; best = r = 0
+                for v in col:
+                    r = r + 1 if v else 0; best = max(best, r)
+                tall = best >= 0.7 * h
+                if tall and not prev: strokes += 1
+                prev = tall
+            signs.append('flat' if strokes == 1 else 'sharp')
+        f = signs.count('flat'); sh = signs.count('sharp')
+        return -f if f > sh else sh
+
+    def page_key(self):
+        """the key signature of the page: what most treble staves show"""
+        votes = [self.key_signature(k, self.hs) for k in range(0, len(self.staves), 2)]
+        votes = [v for v in votes if v is not None]
+        return max(set(votes), key=votes.count) if votes else None
+
+    def is_flag(self, hd, heads):
+        """an eighth's or sixteenth's flag, not a head: it sits at the free end of another note's stem, the stem on its left edge
+        (above an up-stem head, or below a down-stem head), and the stem stops there (a second head on a shared stem has the stem
+        running on past it). The curl of a flag can enclose white and read as a half note: those go too."""
+        sp = self.sp; d = self.d; line = self.line
+        xs = range(int(hd['x0']) - 3, int(hd['x0']) + 7)
+        def dark(x, y): return 0 <= y < self.H and 0 <= x < self.W and (d[y, x] or line[y, x])
+        for o in heads:
+            if o is hd or o['staff'] != hd['staff']: continue
+            dy = o['y'] - hd['y']
+            if 1.8 * sp <= dy <= 4.8 * sp and abs(o['x1'] - hd['x0']) <= 0.5 * sp: step = -1   # o below: an up stem, the flag at its top
+            elif 1.8 * sp <= -dy <= 4.8 * sp and abs(o['x0'] - hd['x0']) <= 0.5 * sp and not hd['down']: step = 1   # o above: a down stem, the flag at its bottom
+            else: continue
+            runs = []
+            for x in xs:
+                if not all(dark(x, y) for y in range(int(min(o['y'], hd['y'])), int(max(o['y'], hd['y'])))): continue
+                y = int(hd['y']); r = 0
+                while dark(x, y + step * (r + 1)) and r < 3 * sp: r += 1
+                runs.append(r)
+            if runs and max(runs) < 2.4 * sp: return True   # the stem ends at it (or at a second flag just past it)
+        return False
 
     def hollow_centres(self, filled):
         """half notes: white places walled in close on all four sides (a notehead's inside), merged when a staff line cuts one in two"""
@@ -339,14 +404,15 @@ def read(h, paths, out_dir):
     def keys_for(shift):   # the page's key follows from the shift to our key (a semitone up is seven fifths)
         n = (fs - 7 * shift + 6) % 12 - 6
         return [k for k in (n, n + 12, n - 12) if -7 <= k <= 7]
+    printed = pages[0].page_key()   # the key signature as printed (read roughly: it only settles ties)
     best = None
     for shift in ([FORCE_SHIFT] if FORCE_SHIFT is not None else range(-6, 7)):   # --shift N: when the page's key is known
         for n in keys_for(shift):
             tp = tops(n)
             sc, path = align([None if t is None else t + shift for t in tp], [p for o, d, p in mel])
-            key = (sc, -abs(shift), -abs(n))   # (of two spellings of one key, the one with fewer sharps or flats)
+            key = (sc, -abs(n - printed) if printed is not None else 0, -abs(n), -abs(shift))   # of two spellings of one reading (C with -2 or C-flat with -1): the printed key signature's, else fewer sharps or flats
             if best is None or key > best[0]: best = (key, n, shift, path)
-    (sc, _, _), ksig, shift, path = best
+    (sc, *_), ksig, shift, path = best
     alt = alters(ksig)
     for ci, mi in path: cols[ci]['t'] = mel[mi][0]; cols[ci]['mel'] = mi
     unmatched_mel = sorted(set(range(len(mel))) - {mi for ci, mi in path})
