@@ -542,3 +542,7 @@ E895, E97) and E379, E393 and E992 (another number of bars).
 - E8 afterwards, on the reader's word: the sheet as printed, every note a quarter with fermatas on flow, low, host and Ghost, the
   page's bar lines (a one-beat pickup, seven bars of four, a last bar of three), and `requiredFermata` so playback holds them (as
   E886). The hymnal.net chords and the voices were moved with the notes (a hold's extra beats dropped); Original chords polished again.
+- E1022 and E844 (the reader's choice: the hymnal's setting is the official one): built from pages/voices/E1022.py, the four-part
+  reduction of the printed piano setting (alto and tenor from the right hand's chords, the bass the left hand's waltz notes);
+  Original chords by hand (polish_auto heard an alto F as F-sharp: the tenor's F-sharp in the same bar on the other staff).
+- E8's fermatas: `requiredFermata` may be a number, how many times its written length a fermata note lasts (true = 2); E8 is 3.
