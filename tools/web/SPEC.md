@@ -99,13 +99,12 @@ sheet side by side.
 └───────────────────────────────────┴──────────────────────────────────────────┘
 ```
 
-- **Phone**: one column with a `Lyrics | Sheet` switch under the header. The sheet toolbar sticks to the
-  top while scrolling.
-- Lyrics: large serif text, stanza numbers in the margin, chorus indented and in italics. A font-size control
-  in the header.
-- "In other languages" lists every related hymn by language name, so a translation is one tap away.
-  Switching keeps the current tab (lyrics or sheet).
-- Footer: author, composer, meter, key, time, then (shown above the lyrics, only after Play is pressed on the lyrics tab of a narrow screen; its X closes it and stops it; not on the sheet tab, which has its own playback panel) a "Jukebox" card (as the Android app's, HYMNAL_SPEC §6.1: Play, centred category pills, a sub-style drop-down with a dice (a style picked at random, no default), the bar it is at, the tempo, Loop; `jukebox.js`), then a "Listen and links" card (the Listen and links card folds into its title row, `foldTitle`, kept for every hymn) (the Android app's: sections Recordings, Instrumental, Piano videos, New tunes and Search; rows of icon, publisher and album, with a music-note icon and book-tinted Instrumental pill for universal tune-keyed instrumental tracks; cards in a grid where the card is 520 px wide or more; 3 links and "Show N more" per section).
+- **Android Native UI & Theme Tokens**: Book-tinted top bar, cool-slate dark theme (`#121316` / `#1d1f23`, matching Android's `themes.xml`), elevated cards (`10px` radius) for every hymn section, a book-colored action pill (`A−`, `A+`, `Play`, `Share`, `Favorite`—with `A−`/`A+` hidden on `≤ 420 px` phones) in the header card, and book-colored italic chorus text (upright for CJK/RTL). Each hymnal card on Home and in the hymnal picker keeps its own book color. On phones (`≤ 720 px`), the unfocused search input uses the short `"Search"` placeholder and expands to `"Number or words"` on focus.
+- **Phone (`< 840 px`)**: One column with a pill-segmented `Lyrics | Sheet music` switch below the header card; the header card includes the foldable Android-style `OTHER LANGUAGES` badge grid (`otherLanguagesFolded`).
+- **Big screens (`≥ 840 px`)**: Two-pane layout with a sticky right **Companion Rail** (`Details`, single inline player slot—showing `Jukebox` in `Lyrics` mode or the sheet's Unified Dock inline in `Sheet` / `Split` modes, `Other languages`, `Also sung to this tune`) and a main pane with a `Lyrics | Sheet` (plus `Split` at `≥ 1200 px`) view switcher in the header card, Lyrics and/or Sheet Music, and `Listen and links`.
+- Lyrics: serif text with bold stanza numbers in the margin and book-colored chorus (`Tiny` to `Extra Large` in Settings / `A−` `A+` in the header).
+- "Other languages" lists every related hymn in a foldable code + number grid (`otherLanguagesFolded`), so a translation is one tap away. Switching keeps the current tab (lyrics or sheet).
+- Companion / Footer: `Details` card (author, composer, meter, key, time, tune, scripture, parent), `Jukebox` / Sheet Dock (floating bottom dock on phones and full-screen sheet view; single inline card in the right Companion Rail on `≥ 840 px`; `jukebox.js` / `pianopanel.js`), `Also sung to this tune` card, and `Listen and links` card (`foldTitle`; sections Recordings, Instrumental, Piano videos, New tunes and Search; 3 links and "Show N more" per section; 2-column tile grid when `≥ 520 px` wide).
 - A chords-only sheet (MEI marked kind `chords`, no melody yet; `tools/chord-sheet`) is always shown as chords over the words: the Staff button and Edit chords (in ⋯) are hidden.
 - If there is no sheet (no MEI for the hymn or its parent), the Sheet tab is hidden and the footer says
   there is no sheet music.

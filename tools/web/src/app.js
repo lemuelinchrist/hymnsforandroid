@@ -112,6 +112,7 @@ function offlineInBackground() {
 // ---- small helpers ----
 
 const $ = (sel, root = document) => root.querySelector(sel);
+const setKids = (el, ...nodes) => el.replaceChildren(...nodes.filter(Boolean));
 
 function groupStyle(code) {
   const g = BY_CODE[code];
@@ -122,12 +123,15 @@ function chip(code, text) {
   return h('span', {class: 'chip', style: groupStyle(code)}, text || code);
 }
 
-const wide = window.matchMedia('(min-width: 1080px)');
-
 // ---- settings ----
 
 // What this device saved under the old codes of three hymnals (MY, R, FY; 2026-11) gets the new codes, once
 function migrateStoredCodes() {
+  if (!store.get('lyricSizeShifted2026_12', false)) {
+    const rawSize = store.get('lyricSize', null);
+    if (typeof rawSize === 'number') store.set('lyricSize', Math.min(5, Math.max(0, rawSize + 1)));
+    store.set('lyricSizeShifted2026_12', true);
+  }
   if (store.get('codesMigrated2026_11', false)) return;
   const group = store.get('group', null);
   if (group && currentCode(group) && currentCode(group) !== group) store.set('group', currentCode(group));
@@ -145,15 +149,29 @@ migrateStoredCodes();
 let currentGroup = store.get('group', null);
 if (!BY_CODE[currentGroup]) currentGroup = firstGroup();
 
+function updateSearchPlaceholder() {
+  const q = $('#q');
+  if (!q || !BY_CODE[currentGroup]) return;
+  if (window.innerWidth <= 720) {
+    q.placeholder = document.activeElement === q ? tr('Number or words') : tr('Search');
+  } else if (window.innerWidth < 1080) {
+    q.placeholder = tr('Number or words');
+  } else {
+    q.placeholder = tr('Search {0} by number, or any hymnal by words', BY_CODE[currentGroup].name);
+  }
+}
+
 function setGroup(code) {
   currentGroup = code;
   store.set('group', code);
+  const style = groupStyle(code);
+  const top = $('.topbar');
+  if (top) top.setAttribute('style', style);
   const btn = $('#hymnalBtn');
-  btn.setAttribute('style', groupStyle(code));
+  btn.setAttribute('style', style);
   $('#hymnalName').textContent = BY_CODE[code].name;
   $('#hymnalBtn .dot').dataset.code = code;
-  $('#q').placeholder = window.innerWidth < 420 && /^(fr|es)/.test(lang) || window.innerWidth < 360 ? tr('No. or words') : window.innerWidth < 720 ? tr('Number or words')
-    : tr('Search {0} by number, or any hymnal by words', BY_CODE[code].name);
+  updateSearchPlaceholder();
 }
 
 function applyTheme() {
@@ -170,9 +188,9 @@ function setTheme(t) {
   themeListeners.forEach((f) => f());
 }
 
-// 0 is Extra Small (the web app only), 1-5 are the Android app's Small ... XXL; 6 is bigger still (the A buttons on a hymn)
-const LYRIC_SIZES = [0.8, 1, 1.12, 1.25, 1.4, 1.6, 1.85];
-let lyricSize = store.get('lyricSize', 2);
+// 0 is Tiny, 1 is Extra Small (web app); 2-5 are Small, Medium, Large, Extra Large
+const LYRIC_SIZES = [0.7, 0.8, 1, 1.12, 1.25, 1.4];
+let lyricSize = store.get('lyricSize', 3);
 
 function setLyricSize(i) {
   lyricSize = Math.max(0, Math.min(LYRIC_SIZES.length - 1, i));
@@ -197,8 +215,6 @@ let repeatChorus = store.get('repeatChorus', true);
 
 // keep the screen on while the app is open (Screen Wake Lock; iOS 18.4+ for a home-screen app)
 let keepAwake = store.get('keepAwake', false);
-// the other languages row: one row that scrolls (phones), or all of them below each other; one choice for every hymn
-let familyOpen = store.get('familyOpen', false);
 // the button on the lower right after a switch to another language: {back: the hymn just left, at: the hymn shown now}.
 // It goes as soon as any other hymn is shown (the Android app's back-to-hymn button).
 let swapBack = null;
@@ -426,7 +442,7 @@ function homeScreen(view, seq) {
     const recent = store.get('recent', []).filter((id) => DB.exists(id)).slice(0, 8);
     const favs = favorites().filter((id) => DB.exists(id)).slice(0, 8);
     if (hero) hero.hidden = !!(recent.length || favs.length);
-    listsBox.replaceChildren(
+    setKids(listsBox,
       // Favorites always shows (also empty): on phones it is the way to the Favorites page and its import
       h('section', {class: 'card'}, h('h2', null, icon('star'), tr('Favorites'),
         h('a', {class: 'link small', href: '#/favorites'}, favs.length ? tr('All') : tr('Import'))),
@@ -551,14 +567,14 @@ async function searchScreen(view, q, seq) {
     const box = h('div', {class: 'search'});
     view.replaceChildren(box);
     box.appendChild(h('h1', {class: 'results-title'}, main ? tr('Go to {0}', main.id) : tr('No hymn {0}', pq.id)));
-    if (main) box.appendChild(h('ul', {class: 'hymn-list big'}, hymnRow(main, h('span', {class: 'enter'}, 'Enter ↵'))));
+    if (main) box.appendChild(h('section', {class: 'card list-card'}, h('ul', {class: 'hymn-list big'}, hymnRow(main, h('span', {class: 'enter'}, 'Enter ↵')))));
     if (pq.number) {
       if (DB.isFull()) {
         const no = pq.id.replace(/^\D+/, '');
         const others = shownGroups().filter((g) => g.code !== currentGroup).map((g) => DB.hymn(g.code + no)).filter(Boolean);
         if (others.length) {
           box.appendChild(h('h2', {class: 'results-sub'}, tr('Number {0} in other hymnals', no)));
-          box.appendChild(h('ul', {class: 'hymn-list'}, others.map((o) => hymnRow(o))));
+          box.appendChild(h('section', {class: 'card list-card'}, h('ul', {class: 'hymn-list'}, others.map((o) => hymnRow(o)))));
         }
       } else {
         DB.whenFull().then(() => { if (seq === renderSeq) searchScreen(view, q, seq); }, () => {});
@@ -596,7 +612,7 @@ async function searchScreen(view, q, seq) {
     return;
   }
   const ul = h('ul', {class: 'hymn-list results'});
-  box.appendChild(ul);
+  box.appendChild(h('section', {class: 'card list-card'}, ul));
   let shown = 0;
   const more = h('button', {class: 'more', onclick: () => page()}, tr('Show more'));
   function page() {
@@ -778,7 +794,8 @@ function metaNode(hymn) {
     [tr('Scripture'), scriptureNode(hymn.verse)],
     [tr('From'), hymn.parentId && hymn.parentId !== hymn.id ? h('a', {href: '#/h/' + hymn.parentId}, hymn.parentId) : null],
   ].filter(([, v]) => v);
-  return h('footer', {class: 'meta'},
+  return h('footer', {class: 'card meta'},
+    h('h2', {class: 'card-label'}, tr('Details')),
     hymn.sheetId ? null : h('p', {class: 'no-sheet'}, tr('No sheet music for this hymn.')),
     items.length ? h('dl', null, items.map(([k, v]) => [h('dt', null, k), h('dd', null, v)])) : null);
 }
@@ -817,12 +834,14 @@ function jukeboxCard(hymn, stopOthers, onChange) {
   const prefs = Object.assign({loop: true}, store.get('jukebox', {}), {speed: 1});   // the tempo is not kept: every hymn starts at its own
   const keep = () => store.set('jukebox', {loop: !!prefs.loop});
   let J = null, info = null, juke = null, playing = false, disposed = false, expanded = true, startIt = null, stopIt = null, ro = null;
+  let inlineMode = false, readyOk = false, closeBtnRef = null, setExpandedRef = null;
   const setHeight = () => {
-    if (!el.hidden) document.body.style.setProperty('--editor-h', (el.offsetHeight + 14) + 'px');
+    if (!inlineMode && !el.hidden) document.body.style.setProperty('--editor-h', (el.offsetHeight + 14) + 'px');
   };
   const syncBody = () => {
-    document.body.classList.toggle('jukebox-open', !el.hidden);
-    if (el.hidden) document.body.style.removeProperty('--editor-h');
+    const floatingOpen = !inlineMode && !el.hidden;
+    document.body.classList.toggle('jukebox-open', floatingOpen);
+    if (!floatingOpen) document.body.style.removeProperty('--editor-h');
     else setHeight();
   };
   const changed = () => { if (onChange) onChange(); };
@@ -831,7 +850,14 @@ function jukeboxCard(hymn, stopOthers, onChange) {
       const [mod, xml] = await Promise.all([import('./jukebox.js'), host.mei(hymn.sheetId)]);
       J = mod; info = J.sheetInfo(xml);
       if (disposed || !info.playable) return false;
+      readyOk = true;
       build();
+      if (inlineMode && !disposed) {
+        el.hidden = false;
+        if (closeBtnRef) closeBtnRef.hidden = true;
+        if (setExpandedRef) setExpandedRef(window.matchMedia('(min-width: 1080px)').matches);
+        syncBody();
+      }
       return true;
     } catch (e) { return false; /* no sheet to read: no jukebox */ }
   })();
@@ -846,7 +872,21 @@ function jukeboxCard(hymn, stopOthers, onChange) {
     changed();
     return true;
   }
-  function close() { if (playing) stopIt(); el.hidden = true; syncBody(); changed(); }
+  function close() { if (playing) stopIt(); if (!inlineMode) el.hidden = true; syncBody(); changed(); }
+  function setInline(on) {
+    inlineMode = !!on;
+    el.classList.toggle('jukebox-inline', inlineMode);
+    if (closeBtnRef) closeBtnRef.hidden = inlineMode;
+    if (inlineMode) {
+      if (readyOk && !disposed) {
+        el.hidden = false;
+        if (setExpandedRef) setExpandedRef(window.matchMedia('(min-width: 1080px)').matches);
+      }
+    } else if (!playing) {
+      el.hidden = true;
+    }
+    syncBody();
+  }
 
   function build() {
     prefs.speed = Math.max(J.MIN_SPEED, Math.min(J.MAX_SPEED, +prefs.speed || 1));
@@ -873,6 +913,8 @@ function jukeboxCard(hymn, stopOthers, onChange) {
     const expandBtn = h('button', {class: 'ud-icbtn ud-expand', type: 'button', 'aria-expanded': 'true', title: tr('Style & tempo'), 'aria-label': tr('Style & tempo')});
     const closeBtn = h('button', {class: 'ud-icbtn ud-close', type: 'button', title: tr('Close the jukebox'), 'aria-label': tr('Close the jukebox'), onclick: close});
     closeBtn.innerHTML = JB_IC.close;
+    closeBtn.hidden = inlineMode;
+    closeBtnRef = closeBtn;
     const bar = h('div', {class: 'ud-bar'}, playBtn, metaBtn, loopBtn, expandBtn, closeBtn);
 
     const tabsEl = h('div', {class: 'ud-tabs', role: 'group', 'aria-label': tr('Category')});
@@ -898,6 +940,7 @@ function jukeboxCard(hymn, stopOthers, onChange) {
       expandBtn.innerHTML = expanded ? JB_IC.chevDown : JB_IC.chevUp;
       setHeight();
     };
+    setExpandedRef = setExpanded;
     metaBtn.addEventListener('click', () => setExpanded(!expanded));
     expandBtn.addEventListener('click', () => setExpanded(!expanded));
     setExpanded(true);
@@ -1016,7 +1059,7 @@ function jukeboxCard(hymn, stopOthers, onChange) {
     showTempo();
     show();
   }
-  return {el, ready, toggle, close, get playing() { return playing; }, stopPlay() { if (playing) stopIt(); },
+  return {el, ready, toggle, close, setInline, get playing() { return playing; }, stopPlay() { if (playing) stopIt(); },
     stop() { disposed = true; if (ro) ro.disconnect(); if (juke) juke.stop(); document.body.classList.remove('jukebox-open'); }};
 }
 
@@ -1088,37 +1131,31 @@ function linksNode(hymn) {
 }
 
 function familyNode(hymn) {
-  const fam = DB.family(hymn.id).filter((f) => f.id === hymn.id || isShown(f.group));
-  if (fam.length < 2) return null;
+  const fam = DB.family(hymn.id).filter((f) => f.id !== hymn.id && isShown(f.group));
+  if (!fam.length) return null;
+  let folded = !!store.get('otherLanguagesFolded', false);
+  const act = h('span', {class: 'lang-fold-act'});
+  const headBtn = h('button', {type: 'button', class: 'lang-fold-head'},
+    h('span', {class: 'lang-fold-lbl'}, tr('Other languages')),
+    h('span', {class: 'lang-badge'}, String(fam.length)),
+    act);
   const nav = h('nav', {class: 'family', 'aria-label': tr('Other languages')},
-    fam.map((f) => {
-      const g = BY_CODE[f.group];
-      const cur = f.id === hymn.id;
-      return h('a', {href: href('/h/' + f.id, keepSheetParams()), class: 'fam' + (cur ? ' current' : ''),
-        style: groupStyle(f.group), 'aria-current': cur ? 'page' : null, title: bookName(f.group) + ' ' + f.no,
-        onclick: cur ? null : () => { swapBack = {back: hymn.id, at: f.id}; }},
-      h('span', {class: 'fam-name'}, g.name), h('span', {class: 'fam-no'}, f.no));
-    }));
-  // too many for one row (phones): a button opens them all below each other
-  const more = h('button', {type: 'button', class: 'fam-more', hidden: true, 'aria-expanded': String(familyOpen)});
-  const wrap = h('div', {class: 'family-wrap' + (familyOpen ? ' open' : '')}, nav, more);
-  const showMore = () => {
-    more.innerHTML = '';
-    more.append(icon(familyOpen ? 'up' : 'down'), h('span', null, familyOpen ? tr('Fewer') : tr('All {0}', fam.length)));
-    more.setAttribute('aria-expanded', String(familyOpen));
-    more.setAttribute('aria-label', familyOpen ? tr('Show one row of languages') : tr('Show all {0} languages', fam.length));
-    wrap.classList.toggle('open', familyOpen);
+    fam.map((f) => h('a', {href: href('/h/' + f.id, keepSheetParams()), class: 'fam',
+      title: bookName(f.group) + ' ' + f.no, 'aria-label': bookName(f.group) + ' ' + f.no,
+      onclick: () => { swapBack = {back: hymn.id, at: f.id}; }},
+    h('span', {class: 'fam-code'}, f.group), h('span', {class: 'fam-no'}, f.no))));
+  const wrap = h('div', {class: 'family-wrap'}, headBtn, nav);
+  const show = (on) => {
+    folded = !!on;
+    wrap.classList.toggle('folded', folded);
+    headBtn.setAttribute('aria-expanded', String(!folded));
+    act.textContent = folded ? tr('Show') + ' ▾' : tr('Hide') + ' ▴';
   };
-  more.addEventListener('click', () => { familyOpen = !familyOpen; store.set('familyOpen', familyOpen); showMore(); });
-  showMore();
-  const fits = () => {   // the button only where the row is cut off (or after it was opened)
-    const cut = nav.scrollWidth > nav.clientWidth + 2 && getComputedStyle(nav).flexWrap === 'nowrap';
-    more.hidden = !(cut || (familyOpen && matchMedia('(max-width: 720px)').matches));
-  };
-  requestAnimationFrame(() => { fits(); });
-  window.addEventListener('resize', fits, {passive: true});
-  const mo = new MutationObserver(() => { if (!wrap.isConnected) { window.removeEventListener('resize', fits); mo.disconnect(); } });
-  mo.observe(document.getElementById('view'), {childList: true});
+  headBtn.addEventListener('click', () => {
+    store.set('otherLanguagesFolded', !folded);
+    show(!folded);
+  });
+  show(folded);
   return wrap;
 }
 
@@ -1131,13 +1168,14 @@ function swapBackButton(hymn) {
     onclick: () => { swapBack = {back: hymn.id, at: back}; }}, back);
 }
 
-// other hymns sung to this tune (the Android app's "similar tune" button), at the end of the lyrics
+// other hymns sung to this tune (the Android app's "similar tune" button), as a foldable card
 function sameTuneNode(hymn) {
   const list = DB.sameTune(hymn.id, isShown);
   if (!list.length) return null;
-  return h('section', {class: 'same-tune'},
-    h('h2', null, tr('Also sung to this tune')),
-    h('ul', {class: 'hymn-list'}, list.map((x) => hymnRow(x))));
+  const card = h('section', {class: 'card same-tune'});
+  append(card, [foldTitle(card, tr('Also sung to this tune'), 'sameTuneFolded'),
+    h('ul', {class: 'hymn-list'}, list.map((x) => hymnRow(x)))]);
+  return card;
 }
 
 // the sheet and tab part of the URL, kept when moving to another hymn
@@ -1152,7 +1190,18 @@ function hymnScreen(view, hymn) {
   const g = BY_CODE[hymn.group];
   const nb = DB.neighbours(hymn.id);
   const hasSheet = !!hymn.sheetId;
+  const companionMq = window.matchMedia('(min-width: 840px)');
+  const splitMq = window.matchMedia('(min-width: 1200px)');
   let tab = route.params.get('tab') === 'sheet' && hasSheet ? 'sheet' : 'lyrics';
+  let wideMode = store.get('wideMode', 'split');
+  if (!['lyrics', 'sheet', 'split'].includes(wideMode)) wideMode = 'split';
+  let userPickedMode = false;
+  const urlWantsSheet = hasSheet && ['tab', 'v', 'staff', 't', 'z'].some((k) => route.params.has(k) && (k !== 'tab' || route.params.get('tab') === 'sheet'));
+  const effectiveWideMode = () => {
+    if (!hasSheet) return 'lyrics';
+    if (splitMq.matches) return !userPickedMode && urlWantsSheet && wideMode === 'lyrics' ? 'split' : wideMode;
+    return (!userPickedMode && urlWantsSheet) || wideMode === 'sheet' ? 'sheet' : 'lyrics';
+  };
   let disposed = false;
   const fav = favorites().includes(hymn.id);
 
@@ -1160,7 +1209,7 @@ function hymnScreen(view, hymn) {
   // (sheetplayer.js); else the tune, looped, as in the Android app. It stops when another hymn is opened.
   const tune = DB.tuneFile(hymn);
   const playBtn = h('button', {class: 'icon-btn play', 'aria-pressed': 'false', onclick: () => togglePlay()});
-  const sheetShown = () => !!(sheet && sheet.playable && (tab === 'sheet' || wide.matches));
+  const sheetShown = () => !!(sheet && sheet.playable && (companionMq.matches ? effectiveWideMode() !== 'lyrics' : tab === 'sheet'));
   let tunePlaying = false, hiddenToken = null;   // hiddenToken: the lyrics' Play is playing the sheet unseen (playSheetHidden)
   const showPlay = (on) => { tunePlaying = on; if (!on) hiddenToken = null; refreshPlay(); };
   function refreshPlay() {
@@ -1175,7 +1224,8 @@ function hymnScreen(view, hymn) {
   // Play on the lyrics of a hymn with no tune file: open the sheet, wait until it is drawn, play it
   async function playSheetFromLyrics() {
     Player.unlock();
-    showTab('sheet');
+    if (companionMq.matches) setWideMode('sheet');
+    else showTab('sheet');
     for (let i = 0; i < 100 && !disposed && !(sheet && (sheet.playable || sheet.chordsOnly || sheet.failed)); i++) {
       await new Promise((r) => setTimeout(r, 100));
     }
@@ -1215,9 +1265,9 @@ function hymnScreen(view, hymn) {
       playSheetFromLyrics();
     }
   }
-  // Play on the lyrics (a narrow screen: the sheet music is another tab, with a playback panel of its own): the jukebox card
-  // shows above the lyrics and plays in it. Where there is no melody to play in it, the tune plays as before.
-  const jukeboxHere = () => !!jukebox && tab === 'lyrics' && !wide.matches;
+  // Play on the lyrics: the jukebox card plays in its dock (or inline Companion Rail). Where there is no melody to play
+  // in it, the tune plays as before.
+  const jukeboxHere = () => !!jukebox && (companionMq.matches ? effectiveWideMode() === 'lyrics' : tab === 'lyrics');
   function togglePlay() {
     if (jukebox && jukebox.playing) { jukebox.stopPlay(); return; }
     if (jukeboxHere() && !hiddenToken && Player.playing() !== hymn.id) {
@@ -1241,7 +1291,18 @@ function hymnScreen(view, hymn) {
     onclick: () => { const on = toggleFavorite(hymn.id); favBtn.classList.toggle('on', on); favBtn.setAttribute('aria-pressed', String(on)); }},
   icon('star'));
 
-  const head = h('header', {class: 'hymn-head'},
+  const viewModeBtns = hasSheet ? [
+    ['lyrics', tr('Lyrics'), ''],
+    ['sheet', tr('Sheet'), ''],
+    ['split', tr('Split'), 'split-btn'],
+  ].map(([mode, label, extraCls]) => h('button', {type: 'button', class: extraCls || null, 'data-mode': mode, 'aria-pressed': 'false',
+    onclick: () => setWideMode(mode)}, label)) : [];
+  const viewMode = hasSheet ? h('div', {class: 'view-mode seg', role: 'group', 'aria-label': tr('View mode')}, viewModeBtns) : null;
+
+  const otherLangs = familyNode(hymn);
+  const headLangs = h('div', {class: 'head-langs', hidden: true});
+
+  const head = h('header', {class: 'card hymn-head'},
     h('div', {class: 'hymn-nav'},
       h('a', {class: 'icon-btn' + (nb.prev ? '' : ' disabled'), href: nb.prev ? href('/h/' + nb.prev, keepSheetParams()) : null,
         title: nb.prev ? tr('Previous: {0} (←)', nb.prev) : null, 'aria-label': tr('Previous hymn')}, icon('prev')),
@@ -1250,35 +1311,104 @@ function hymnScreen(view, hymn) {
       h('a', {class: 'icon-btn' + (nb.next ? '' : ' disabled'), href: nb.next ? href('/h/' + nb.next, keepSheetParams()) : null,
         title: nb.next ? tr('Next: {0} (→)', nb.next) : null, 'aria-label': tr('Next hymn')}, icon('next')),
       h('span', {class: 'grow'}),
-      h('button', {class: 'icon-btn size', title: tr('Smaller text'), onclick: () => setLyricSize(lyricSize - 1)}, icon('textSmaller')),
-      h('button', {class: 'icon-btn size', title: tr('Bigger text'), onclick: () => setLyricSize(lyricSize + 1)}, icon('textBigger')),
-      playBtn,
-      h('button', {class: 'icon-btn share', title: tr('Share (C copies the lyrics)'), 'aria-label': tr('Share'), 'aria-haspopup': 'menu', 'aria-expanded': 'false',
-        onclick: (e) => shareMenu(hymn, e.currentTarget)}, icon('share')),
-      favBtn),
-    hymn.category || hymn.newTune ? h('p', {class: 'category', dir: g.rtl ? 'rtl' : null, lang: langOf(hymn.group)},
-      hymn.category ? h('span', {class: 'cat-main'}, hymn.category) : null,
-      hymn.subcategory ? h('span', {class: 'cat-sub'}, hymn.subcategory) : null,
-      hymn.newTune ? h('span', {class: 'cat-newtune'}, '(New Tune)') : null) : null,   // as the Android header: a last line
-    familyNode(hymn));
+      h('div', {class: 'action-pill'},
+        h('button', {class: 'icon-btn size', title: tr('Smaller text'), onclick: () => setLyricSize(lyricSize - 1)}, icon('textSmaller')),
+        h('button', {class: 'icon-btn size', title: tr('Bigger text'), onclick: () => setLyricSize(lyricSize + 1)}, icon('textBigger')),
+        h('span', {class: 'pill-sep', 'aria-hidden': 'true'}),
+        playBtn,
+        h('button', {class: 'icon-btn share', title: tr('Share (C copies the lyrics)'), 'aria-label': tr('Share'), 'aria-haspopup': 'menu', 'aria-expanded': 'false',
+          onclick: (e) => shareMenu(hymn, e.currentTarget)}, icon('share')),
+        favBtn)),
+    (hymn.category || hymn.newTune || viewMode) ? h('div', {class: 'hymn-head-sub'},
+      hymn.category || hymn.newTune ? h('p', {class: 'category', dir: g.rtl ? 'rtl' : null, lang: langOf(hymn.group)},
+        hymn.category ? h('span', {class: 'cat-main'}, hymn.category) : null,
+        hymn.subcategory ? h('span', {class: 'cat-sub'}, hymn.subcategory) : null,
+        hymn.newTune ? h('span', {class: 'cat-newtune'}, '(New Tune)') : null) : null,
+      viewMode) : null,
+    headLangs);
 
   const tabs = hasSheet ? h('div', {class: 'tabs', role: 'tablist'},
     h('button', {role: 'tab', 'data-tab': 'lyrics', onclick: () => showTab('lyrics')}, tr('Lyrics')),
     h('button', {role: 'tab', 'data-tab': 'sheet', onclick: () => showTab('sheet')}, tr('Sheet music'))) : null;
 
-  const jukebox = hasSheet ? jukeboxCard(hymn, () => { Player.stop(); showPlay(false); }, () => refreshPlay()) : null;
-  const lyricsPane = h('section', {class: 'pane lyrics-pane'}, jukebox && jukebox.el, h('div', {class: 'lyrics-box'}, lyricsNode(hymn)), sameTuneNode(hymn), metaNode(hymn),
-    linksNode(hymn));
+  const jukebox = hasSheet ? jukeboxCard(hymn, () => { Player.stop(); if (sheet && sheet.playing) sheet.togglePlay(); showPlay(false); }, () => refreshPlay()) : null;
+  const railPlayerSlot = hasSheet ? h('div', {class: 'rail-player-slot'}) : null;
+  const lyricsCard = h('section', {class: 'card lyrics-card'}, h('div', {class: 'lyrics-box'}, lyricsNode(hymn)));
+  const sameTuneCard = sameTuneNode(hymn);
+  const detailsCard = metaNode(hymn);
+  const linksCard = linksNode(hymn);
+  const familyCard = otherLangs ? h('section', {class: 'card family-card'}) : null;
+  const lyricsPane = h('section', {class: 'pane lyrics-pane'});
   const sheetPane = hasSheet ? h('section', {class: 'pane sheet-pane'}) : null;
-  const panes = h('div', {class: 'panes' + (hasSheet ? ' two' : '')}, lyricsPane, sheetPane);
-  const page = h('article', {class: 'hymn', style: groupStyle(hymn.group)}, head, tabs, panes, swapBackButton(hymn));
+  const panes = h('div', {class: 'panes' + (hasSheet ? ' two' : '')});
+  const mainCol = h('div', {class: 'hymn-main'});
+  const railCol = h('aside', {class: 'companion-rail', hidden: true});
+  const layout = h('div', {class: 'hymn-layout'}, mainCol, railCol);
+  const page = h('article', {class: 'hymn', style: groupStyle(hymn.group)}, layout, swapBackButton(hymn));
   installHintFor(page);   // above the hymn number, right under the search bar
   view.appendChild(page);
 
   let sheet = null;
   function ensureSheet() {
     if (sheet || !hasSheet) return;
-    sheet = sheetPanel(sheetPane, hymn, {full: false, stopTune: () => { Player.stop(); showPlay(false); }, onplay: () => refreshPlay()});
+    sheet = sheetPanel(sheetPane, hymn, {
+      full: false,
+      stopTune: () => { Player.stop(); if (jukebox && jukebox.playing) jukebox.stopPlay(); showPlay(false); },
+      onplay: () => refreshPlay(),
+      dockHost: companionMq.matches && effectiveWideMode() !== 'lyrics' ? railPlayerSlot : null,
+      dockActive: companionMq.matches ? effectiveWideMode() !== 'lyrics' : tab === 'sheet',
+    });
+  }
+  function setWideMode(mode) {
+    if (!hasSheet) return;
+    wideMode = mode;
+    userPickedMode = true;
+    store.set('wideMode', mode);
+    tab = mode === 'lyrics' ? 'lyrics' : 'sheet';
+    page.dataset.tab = tab;
+    if (tabs) for (const b of tabs.children) b.setAttribute('aria-selected', String(b.dataset.tab === tab));
+    if (mode !== 'lyrics' && jukebox) jukebox.stopPlay();
+    if (mode === 'lyrics' && sheet && sheet.playing) sheet.togglePlay();
+    layoutPanes();
+    const params = Object.fromEntries(route.params);
+    if (mode === 'lyrics') delete params.tab; else params.tab = 'sheet';
+    quietly(href('/h/' + hymn.id, params));
+    refreshPlay();
+  }
+  function layoutPanes() {
+    const twoPane = companionMq.matches;
+    page.classList.toggle('two-pane', twoPane);
+    if (twoPane) {
+      const mode = effectiveWideMode();
+      page.dataset.wideMode = mode;
+      for (const b of viewModeBtns) b.setAttribute('aria-pressed', String(b.dataset.mode === mode));
+      if (otherLangs && familyCard) familyCard.replaceChildren(otherLangs);
+      headLangs.hidden = true;
+      setKids(panes, lyricsCard, sheetPane);
+      setKids(mainCol, head, tabs, panes, linksCard);
+      setKids(railCol, detailsCard, railPlayerSlot, familyCard, sameTuneCard);
+      railCol.hidden = false;
+      if (mode === 'lyrics') {
+        if (sheet) sheet.setDock({host: null, active: false});
+        if (jukebox && railPlayerSlot) { setKids(railPlayerSlot, jukebox.el); jukebox.setInline(true); }
+      } else {
+        if (jukebox) { jukebox.stopPlay(); jukebox.setInline(false); jukebox.el.hidden = true; }
+        if (railPlayerSlot && jukebox && jukebox.el.parentNode === railPlayerSlot) railPlayerSlot.replaceChildren();
+        ensureSheet();
+        if (sheet) sheet.setDock({host: railPlayerSlot, active: true});
+      }
+    } else {
+      delete page.dataset.wideMode;
+      if (sheet) sheet.setDock({host: null, active: tab === 'sheet'});
+      if (otherLangs) headLangs.replaceChildren(otherLangs);
+      headLangs.hidden = !otherLangs;
+      setKids(lyricsPane, jukebox && jukebox.el, lyricsCard, sameTuneCard, detailsCard, linksCard);
+      setKids(panes, lyricsPane, sheetPane);
+      setKids(mainCol, head, tabs, panes);
+      railCol.replaceChildren();
+      railCol.hidden = true;
+      if (jukebox) jukebox.setInline(false);
+    }
   }
   function showTab(t) {
     tab = t;
@@ -1286,16 +1416,19 @@ function hymnScreen(view, hymn) {
     document.body.classList.remove('bars-away', 'tabs-away');
     page.dataset.tab = t;
     if (tabs) for (const b of tabs.children) b.setAttribute('aria-selected', String(b.dataset.tab === t));
-    if (t === 'sheet' || wide.matches) ensureSheet();
+    if (t === 'sheet' || (companionMq.matches && effectiveWideMode() !== 'lyrics')) ensureSheet();
+    if (!companionMq.matches && sheet) sheet.setDock({host: null, active: t === 'sheet'});
     const params = Object.fromEntries(route.params);
     if (t === 'sheet') params.tab = 'sheet'; else delete params.tab;
     quietly(href('/h/' + hymn.id, params));
     refreshPlay();
   }
+  layoutPanes();
   showTab(tab);
   showPlay(Player.playing() === hymn.id);
-  const onWide = () => { if (wide.matches) ensureSheet(); refreshPlay(); };
-  wide.addEventListener('change', onWide);
+  const onWide = () => { layoutPanes(); refreshPlay(); };
+  companionMq.addEventListener('change', onWide);
+  splitMq.addEventListener('change', onWide);
 
   // swipe left or right on the lyrics for the next or previous hymn (phones)
   let touch = null;
@@ -1312,21 +1445,25 @@ function hymnScreen(view, hymn) {
   lyricsPane.addEventListener('touchstart', onStart, {passive: true});
   lyricsPane.addEventListener('touchend', onEnd, {passive: true});
 
-  const body = document.body;
-
   keys = {
     ArrowLeft: () => nb.prev && go(href('/h/' + nb.prev, keepSheetParams())),
     ArrowRight: () => nb.next && go(href('/h/' + nb.next, keepSheetParams())),
-    l: () => hasSheet && showTab('lyrics'),
-    s: () => hasSheet && showTab('sheet'),
+    l: () => hasSheet && (companionMq.matches ? setWideMode('lyrics') : showTab('lyrics')),
+    s: () => hasSheet && (companionMq.matches ? setWideMode('sheet') : showTab('sheet')),
     f: () => favBtn.click(),
     c: () => copyLyrics(hymn),
     ' ': () => togglePlay(),
-    ...sheetKeys(() => { ensureSheet(); if (!wide.matches && tab !== 'sheet') showTab('sheet'); return sheet; }),
+    ...sheetKeys(() => {
+      ensureSheet();
+      if (companionMq.matches) { if (effectiveWideMode() === 'lyrics') setWideMode('sheet'); }
+      else if (tab !== 'sheet') showTab('sheet');
+      return sheet;
+    }),
   };
   cleanup = () => {
     disposed = true;
-    wide.removeEventListener('change', onWide);
+    companionMq.removeEventListener('change', onWide);
+    splitMq.removeEventListener('change', onWide);
     if (sheet) sheet.destroy();
     if (jukebox) jukebox.stop();
     Player.stop();
@@ -1384,12 +1521,13 @@ function sheetKeys(getSheet) {
   };
 }
 
-function sheetPanel(pane, hymn, {full, stopTune, onplay} = {}) {
+function sheetPanel(pane, hymn, {full, stopTune, onplay, dockHost = null, dockActive = true} = {}) {
   const note = hymn.sheetId !== hymn.id
     ? h('p', {class: 'sheet-from'}, trh('Music of {0} ({1})', h('a', {href: '#/h/' + hymn.sheetId}, hymn.sheetId), BY_CODE[splitId(hymn.sheetId).group].name),
       hymn.lyricsId ? tr(', with the words of {0}', hymn.id) : '')
     : null;
   let inner = null, dead = false, failed = false;
+  const curDock = {host: dockHost, active: dockActive};
   const opts = {
     sheetId: hymn.sheetId, lyricsId: hymn.lyricsId, id: hymn.id,
     params: route.params,
@@ -1406,6 +1544,8 @@ function sheetPanel(pane, hymn, {full, stopTune, onplay} = {}) {
   };
   loadSheetPanel().then(({createSheetPanel}) => {
     if (dead || !pane.isConnected) return;
+    opts.dockHost = curDock.host;
+    opts.dockActive = curDock.active;
     inner = createSheetPanel(pane, opts);
     if (onplay) onplay();
   }).catch((e) => {
@@ -1420,6 +1560,7 @@ function sheetPanel(pane, hymn, {full, stopTune, onplay} = {}) {
     get failed() { return failed || (inner ? inner.failed : false); },
     set: (patch) => inner && inner.set(patch),
     setEdit: (on) => inner && inner.setEdit(on),
+    setDock: (cfg = {}) => { Object.assign(curDock, cfg); if (inner) inner.setDock(curDock); },
     togglePlay: () => inner && inner.togglePlay(),
     destroy: () => { dead = true; if (inner) inner.destroy(); },
   };
@@ -1447,6 +1588,9 @@ function setupSearch() {
   const q = $('#q');
   let timer = null;
   setupKeyboardToggle(q);
+  q.addEventListener('focus', updateSearchPlaceholder);
+  q.addEventListener('blur', updateSearchPlaceholder);
+  window.addEventListener('resize', updateSearchPlaceholder, {passive: true});
   q.addEventListener('input', () => {
     clearTimeout(timer);
     timer = setTimeout(() => {
@@ -1748,12 +1892,12 @@ function settingsScreen(view, seq) {
   }
 
   // display
-  // text size: Extra Small (the web app's own) and the five Android steps (Small ... XXL) on steps 0-5 of the page's seven (6 only with the A buttons on a hymn)
-  const SIZE_NAMES = ['Extra Small', 'Small', 'Medium', 'Large', 'Extra Large', 'XXL'];
+  // text size: Tiny, Extra Small, Small, Medium, Large, Extra Large
+  const SIZE_NAMES = ['Tiny', 'Extra Small', 'Small', 'Medium', 'Large', 'Extra Large'];
   const step = () => Math.max(0, Math.min(5, lyricSize));
   const sizeValue = h('span', null, tr(SIZE_NAMES[step()]));
   const sizeSteps = h('div', {class: 'card size-steps', role: 'group', 'aria-label': tr('Text size')}, SIZE_NAMES.map((name, i) =>
-    h('button', {type: 'button', 'aria-label': tr(name), 'aria-pressed': String(i === step()), style: 'font-size:' + Math.round(10 + 3.6 * i) + 'px',
+    h('button', {type: 'button', 'aria-label': tr(name), 'aria-pressed': String(i === step()), style: 'font-size:' + Math.round(9.5 + 3.1 * i) + 'px',
       onclick: () => {
         setLyricSize(i);
         sizeValue.textContent = tr(name);

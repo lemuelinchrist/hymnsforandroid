@@ -63,7 +63,7 @@ function sameChoice(a, b) {
   return !!a && !!b && JSON.stringify(a) === JSON.stringify(b);
 }
 
-export function createSheetDock({player, getPiano, setPiano, getBaseHands, getStrum, setStrum, isGuitar, hasStaff, hasHands, setHands, time}) {
+export function createSheetDock({player, getPiano, setPiano, getBaseHands, getStrum, setStrum, isGuitar, hasStaff, hasHands, setHands, time, host = null}) {
   const root = el('section', 'ud-dock sheet-dock', null, {role: 'region', 'aria-label': tr('Play the sheet')});
   const progBar = el('div', 'ud-prog', null, {'aria-hidden': 'true'});
   const progFill = el('i');
@@ -116,9 +116,23 @@ export function createSheetDock({player, getPiano, setPiano, getBaseHands, getSt
 
   let mode = 'hidden';   // 'hidden' | 'peek' | 'open'
   let ownPicked = false; // distinguishes "Hymn's own" tab from the Piano tab when baseHands matches a Piano preset (e.g. Chorale)
-  const setHeight = () => { if (!root.hidden) document.body.style.setProperty('--editor-h', (root.offsetHeight + 14) + 'px'); };
+  let dockHost = host || null;
+  const isInline = () => !!dockHost;
+  const mount = () => {
+    root.classList.toggle('jukebox-inline', isInline());
+    if (isInline()) {
+      if (root.parentNode !== dockHost) dockHost.replaceChildren(root);
+    } else if (root.parentNode !== document.body) {
+      document.body.appendChild(root);
+    }
+  };
+  const setHeight = () => {
+    if (isInline() || root.hidden) document.body.style.removeProperty('--editor-h');
+    else document.body.style.setProperty('--editor-h', (root.offsetHeight + 14) + 'px');
+  };
   function show(m) {
-    if (m === mode) { if (m !== 'hidden') refresh(); return; }
+    const inline = isInline();
+    if (m === mode && root.hidden === (m === 'hidden')) { if (m !== 'hidden') refresh(); return; }
     mode = m;
     root.hidden = m === 'hidden';
     drawer.hidden = m !== 'open';
@@ -126,10 +140,10 @@ export function createSheetDock({player, getPiano, setPiano, getBaseHands, getSt
     meta.setAttribute('aria-expanded', String(m === 'open'));
     bExpand.setAttribute('aria-expanded', String(m === 'open'));
     bExpand.innerHTML = m === 'open' ? IC.chevDown : IC.chevUp;
-    document.body.classList.toggle('piano-open', m === 'open');
-    document.body.classList.toggle('piano-peek', m === 'peek');
-    if (m === 'hidden') document.body.style.removeProperty('--editor-h');
-    else { refresh(); setHeight(); }
+    document.body.classList.toggle('piano-open', !inline && m === 'open');
+    document.body.classList.toggle('piano-peek', !inline && m === 'peek');
+    if (inline || m === 'hidden') document.body.style.removeProperty('--editor-h');
+    if (m !== 'hidden') { refresh(); setHeight(); }
   }
   const toggleOpen = () => show(mode === 'open' ? 'peek' : 'open');
   meta.addEventListener('click', toggleOpen);
@@ -137,7 +151,7 @@ export function createSheetDock({player, getPiano, setPiano, getBaseHands, getSt
 
   let dragY = null;
   bar.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('button:not(.ud-meta)')) return;
+    if (isInline() || e.target.closest('button:not(.ud-meta)')) return;
     dragY = e.clientY;
   });
   const onMove = (e) => {
@@ -150,7 +164,7 @@ export function createSheetDock({player, getPiano, setPiano, getBaseHands, getSt
   window.addEventListener('pointermove', onMove);
   window.addEventListener('pointerup', onUp);
 
-  document.body.appendChild(root);
+  mount();
   root.hidden = true;
   const ro = new ResizeObserver(setHeight);
   ro.observe(root);
@@ -199,7 +213,7 @@ export function createSheetDock({player, getPiano, setPiano, getBaseHands, getSt
     bLoop.setAttribute('aria-pressed', String(player.loop));
     bLoop.classList.toggle('on', player.loop);
     bExpand.classList.toggle('on', mode === 'open');
-    bClose.hidden = !playerOpen;
+    bClose.hidden = isInline() || !playerOpen;
 
     updateTempo();
     setProgress(player.bar, player.bars);
@@ -373,6 +387,16 @@ export function createSheetDock({player, getPiano, setPiano, getBaseHands, getSt
     setHeight();
   }
 
+  function setHost(nextHost) {
+    dockHost = nextHost || null;
+    mount();
+    const inline = isInline();
+    document.body.classList.toggle('piano-open', !inline && mode === 'open');
+    document.body.classList.toggle('piano-peek', !inline && mode === 'peek');
+    setHeight();
+    if (mode !== 'hidden') refresh();
+  }
+
   return {
     el: root,
     get mode() { return mode; },
@@ -381,6 +405,7 @@ export function createSheetDock({player, getPiano, setPiano, getBaseHands, getSt
     open() { show('open'); },
     refresh,
     setProgress,
+    setHost,
     destroy() {
       ro.disconnect(); window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp);
       show('hidden'); root.remove();

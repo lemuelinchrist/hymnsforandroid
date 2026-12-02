@@ -1,58 +1,93 @@
 /* Hymns (web app): its pages. The tokens are in base.css, the sheet music in sheet.css. */
-/* ---- top bar ---- */
+/* ---- top bar (book-tinted like Android's Toolbar) ---- */
+
+.topbar[style*="--gd"], .hymn[style*="--gd"] {
+  --bar-bg: var(--gd, #3D577A);
+  --pill-bg: var(--gd, #3D577A);
+  --pill-border: transparent;
+}
+:root[data-theme="dark"] .topbar[style*="--gd"], :root[data-theme="dark"] .hymn[style*="--gd"] {
+  --bar-bg: color-mix(in srgb, var(--gd, #3D577A) 55%, #1d1f23);
+  --pill-bg: color-mix(in srgb, var(--gd, #3D577A) 70%, #1d1f23);
+}
+:root[data-theme="black"] .topbar[style*="--gd"], :root[data-theme="black"] .hymn[style*="--gd"] {
+  --bar-bg: #000000;
+  --pill-bg: #16181c;
+  --pill-border: #2b2e35;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="black"]) .topbar[style*="--gd"],
+  :root:not([data-theme="light"]):not([data-theme="black"]) .hymn[style*="--gd"] {
+    --bar-bg: color-mix(in srgb, var(--gd, #3D577A) 55%, #1d1f23);
+    --pill-bg: color-mix(in srgb, var(--gd, #3D577A) 70%, #1d1f23);
+  }
+}
 
 .topbar {
   position: sticky; top: 0; z-index: 20; height: var(--top);
   display: flex; align-items: center; gap: 12px; padding: 0 max(16px, env(safe-area-inset-left));
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
-  backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px);
-  border-bottom: 1px solid var(--line);
+  background: var(--bar-bg, var(--gd, #3D577A));
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, .10);
 }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 650; font-size: 18px; flex: none; }
-.brand em { font-style: normal; font-weight: 400; color: var(--muted); }
+:root[data-theme="black"] .topbar { border-bottom-color: var(--line); }
+.topbar .icon-btn { color: rgba(255, 255, 255, .92); }
+.topbar .icon-btn:hover { background: rgba(255, 255, 255, .16); color: #fff; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 18px; flex: none; color: #fff; }
+.brand em { font-style: normal; font-weight: 400; opacity: .8; }
 .brand img { border-radius: 7px; }
 .searchbox {
   flex: 1; max-width: 560px; margin: 0 auto; position: relative; display: flex; align-items: center;
 }
 .searchbox input {
-  width: 100%; height: 42px; padding: 0 44px 0 40px; border-radius: 21px; border: 1px solid var(--line-strong);
-  background: var(--surface); color: var(--ink); font: 16px var(--ui); outline: none;
-  transition: border-color .15s, box-shadow .15s;
+  width: 100%; height: 40px; padding: 0 44px 0 38px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, .24);
+  background: rgba(255, 255, 255, .17); color: #fff; font: 15.5px var(--ui); outline: none;
+  transition: border-color .15s, box-shadow .15s, background .15s;
 }
-.searchbox input:focus { border-color: var(--g); box-shadow: 0 0 0 3px var(--g-soft); }
+.searchbox input:focus { border-color: rgba(255, 255, 255, .75); background: rgba(255, 255, 255, .22); box-shadow: 0 0 0 3px rgba(255, 255, 255, .16); }
 .searchbox input::-webkit-search-cancel-button { display: none; }
-.searchbox input::placeholder { text-overflow: ellipsis; }   /* a hint that does not fit ends in ..., not mid-word */
-.search-icon { position: absolute; left: 14px; color: var(--muted); pointer-events: none; }
-.searchbox kbd { position: absolute; right: 14px; pointer-events: none; }
+.searchbox input::placeholder { color: rgba(255, 255, 255, .76); text-overflow: ellipsis; }
+.search-icon { position: absolute; left: 13px; color: rgba(255, 255, 255, .82); pointer-events: none; }
+.searchbox kbd { position: absolute; right: 13px; pointer-events: none; background: rgba(0, 0, 0, .2); border-color: rgba(255, 255, 255, .28); color: rgba(255, 255, 255, .88); }
 .searchbox input:focus ~ kbd, .searchbox input:not(:placeholder-shown) ~ kbd { display: none; }
 .kb-toggle {
-  position: absolute; right: 5px; height: 32px; min-width: 44px; padding: 0 8px; border-radius: 16px; cursor: pointer;
-  border: 1px solid var(--line-strong); background: var(--bg); color: var(--muted); font: 600 12px var(--ui); letter-spacing: .03em;
+  position: absolute; right: 4px; height: 32px; min-width: 44px; padding: 0 8px; border-radius: 16px; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, .28); background: rgba(0, 0, 0, .2); color: rgba(255, 255, 255, .92); font: 700 11.5px var(--ui); letter-spacing: .03em;
 }
-.searchbox:has(.kb-toggle:not([hidden])) input { padding-right: 56px; }
-.searchbox:has(.kb-toggle:not([hidden])) kbd { display: none; }   /* the / hint would sit under the ABC key */
+.searchbox:has(.kb-toggle:not([hidden])) input { padding-right: 54px; }
+.searchbox:has(.kb-toggle:not([hidden])) kbd { display: none; }
 .hymnal-btn {
   display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; flex: none; cursor: pointer;
-  border: 1px solid var(--line-strong); border-radius: 20px; background: var(--surface); white-space: nowrap; max-width: 14em;
+  border: 1px solid rgba(255, 255, 255, .24); border-radius: 20px; background: rgba(255, 255, 255, .16); color: #fff; white-space: nowrap; max-width: 14em;
 }
 .hymnal-btn span:last-child { overflow: hidden; text-overflow: ellipsis; }
-.hymnal-btn:hover { border-color: var(--g); }
-.hymnal-btn .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--g); flex: none; }
+.hymnal-btn:hover { border-color: rgba(255, 255, 255, .6); background: rgba(255, 255, 255, .22); }
+.hymnal-btn .dot { width: 10px; height: 10px; border-radius: 50%; background: #fff; flex: none; }
+:root[data-theme="dark"] .topbar .searchbox input { background: rgba(255, 255, 255, .11); border-color: rgba(255, 255, 255, .18); }
+:root[data-theme="black"] .topbar .searchbox input,
+:root[data-theme="black"] .topbar .hymnal-btn { background: #14161a; border-color: #2c3038; }
+:root[data-theme="black"] .topbar .hymnal-btn .dot { background: var(--gn, var(--g)); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="black"]) .topbar .searchbox input { background: rgba(255, 255, 255, .11); border-color: rgba(255, 255, 255, .18); }
+}
 
 @media (max-width: 720px) {
   .topbar { gap: 6px; padding: 0 10px; }
   .brand span { display: none; }
   .searchbox kbd { display: none; }
+  .searchbox input { height: 40px; padding: 0 48px 0 34px; font-size: 15px; }
+  .search-icon { left: 11px; }
   .hymnal-btn { padding: 0 12px; min-width: 44px; justify-content: center; }
   .brand { padding: 6px; margin: -6px; }   /* the 28px logo gets a 40px touch area without moving anything */
-  .kb-toggle { height: 36px; min-width: 48px; }
+  .kb-toggle { height: 36px; min-width: 44px; right: 2px; border-radius: 18px; }
   .hymnal-btn #hymnalName { display: none; }
-  .hymnal-btn .dot { width: auto; height: auto; background: none; color: var(--g); font-weight: 700; }
+  .hymnal-btn .dot { width: auto; height: auto; background: none; color: #fff; font-weight: 700; }
+  :root[data-theme="black"] .topbar .hymnal-btn .dot { background: none; color: var(--gn, var(--g)); }
   .hymnal-btn .dot::before { content: attr(data-code); }
 }
 
-#view { --gutter: max(20px, env(safe-area-inset-left)); max-width: 1440px; margin: 0 auto; padding: 24px var(--gutter) 64px; }
-@media (max-width: 720px) { #view { --gutter: 16px; padding: 16px var(--gutter) 48px; } }
+#view { --gutter: max(20px, env(safe-area-inset-left)); max-width: 1360px; margin: 0 auto; padding: 18px var(--gutter) 64px; }
+@media (max-width: 720px) { #view { --gutter: 12px; padding: 12px var(--gutter) 48px; } }
 
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 .chip {
@@ -60,8 +95,8 @@
   border-radius: 6px; font: 600 13px/1.4 var(--ui); color: #fff; background: var(--gd, var(--g));
   font-variant-numeric: tabular-nums; flex: none; white-space: nowrap;
 }
-:root[data-theme="dark"] .chip, :root[data-theme="black"] .chip { color: #161412; background: var(--gn, var(--g)); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chip { color: #161412; background: var(--gn, var(--g)); } }
+:root[data-theme="dark"] .chip, :root[data-theme="black"] .chip { color: #121316; background: var(--gn, var(--g)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chip { color: #121316; background: var(--gn, var(--g)); } }
 
 
 .empty { text-align: center; padding: 64px 16px; color: var(--muted); }
@@ -143,24 +178,47 @@
 .cats summary .n { margin-inline-start: auto; color: var(--muted); font-weight: 400; font-size: 13px; }
 .cats h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 12px 12px 4px; }
 
-/* ---- a hymn ---- */
+/* ---- a hymn (Proposal A: Android Native cards + Big-screen Companion Rail) ---- */
 
-.hymn-head { margin-bottom: 16px; }
-.hymn-nav { display: flex; align-items: center; gap: 4px; margin: -4px 0 6px -8px; }
-.hymn-id { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; min-width: 0; text-decoration: none; padding: 2px 6px; border-radius: 8px; }
+.hymn-layout { display: block; }
+.hymn-main { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.hymn-head { padding: 12px 14px; }
+.hymn-nav { display: flex; align-items: center; gap: 4px; margin: 0 0 0 -4px; }
+.hymn-id { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; min-width: 0; text-decoration: none; padding: 2px 6px; border-radius: 8px; }
 .hymn-id:hover { background: var(--hover); }
-.hymn-id .hymnal { color: var(--g); font-weight: 650; font-size: 15px; text-transform: uppercase; letter-spacing: .05em; }
-.hymn-id .num { font: 600 28px var(--serif); font-variant-numeric: tabular-nums; }
-.hymn-id .num { flex: none; }
+.hymn-id .hymnal { color: var(--g); font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: .05em; }
+.hymn-id .num { font: 600 28px var(--serif); font-variant-numeric: tabular-nums; flex: none; line-height: 1.1; }
 .hymn-id .hymnal { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .hymn-id .hcode { display: none; }
+.action-pill {
+  display: inline-flex; align-items: center; gap: 2px; flex: none;
+  background: var(--pill-bg, var(--g)); border: 1px solid var(--pill-border, transparent);
+  border-radius: 999px; padding: 3px 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .18);
+}
+.action-pill .icon-btn { width: 34px; height: 34px; color: rgba(255, 255, 255, .94); }
+.action-pill .icon-btn:hover { background: rgba(255, 255, 255, .16); color: #fff; }
+.action-pill .icon-btn.on { color: #ffd54f; }
+.action-pill .icon-btn.play { color: #fff; }
+.action-pill .icon-btn.play[aria-pressed="true"] { background: rgba(255, 255, 255, .24); color: #fff; }
+.action-pill .icon-btn.play:disabled { opacity: .35; cursor: default; }
+.action-pill .icon-btn.play svg { fill: currentColor; }
+.action-pill .icon-btn.play[aria-pressed="true"] svg { fill: none; stroke-width: 2.6; }
+:root[data-theme="black"] .action-pill .icon-btn { color: var(--ink); }
+:root[data-theme="black"] .action-pill .icon-btn.on { color: #ffd54f; }
+:root[data-theme="black"] .action-pill .icon-btn.play[aria-pressed="true"] { background: var(--g); color: #000; }
+.action-pill .pill-sep { width: 1px; height: 18px; margin: 0 3px; background: rgba(255, 255, 255, .28); flex: none; }
+:root[data-theme="black"] .action-pill .pill-sep { background: var(--line-strong); }
+
 .category {
   display: flex; flex-direction: column; align-items: center; text-align: center;
-  gap: 2px; margin: 4px 0 12px; color: var(--muted); text-wrap: balance;
+  gap: 2px; margin: 8px 0 4px; color: var(--muted); text-wrap: balance;
 }
 .cat-main { font-size: clamp(15.5px, 4vw, 17px); font-weight: 650; line-height: 1.3; color: var(--ink); }
 .cat-sub { font-size: clamp(13.5px, 3.5vw, 14.5px); font-weight: 450; line-height: 1.35; color: var(--muted); max-width: 52ch; }
 .cat-newtune { font-size: 13.5px; line-height: 1.3; color: var(--muted); }
+.view-mode { display: none; flex: none; }
+
 /* the toast moves up while the back-to-hymn button is on the page */
 body:has(.swap-back) #toast { bottom: calc(92px + env(safe-area-inset-bottom)); }
 /* the back-to-hymn button (after a switch to another language) */
@@ -170,49 +228,79 @@ body:has(.swap-back) #toast { bottom: calc(92px + env(safe-area-inset-bottom)); 
   font: 700 15px var(--ui); box-shadow: 0 3px 10px rgba(0, 0, 0, .3); -webkit-tap-highlight-color: transparent;
 }
 body.sheet-only .swap-back, body.editing-chords .swap-back, .hymn[data-tab="sheet"] .swap-back { display: none; }   /* not over the music */
-:root[data-theme="dark"] .swap-back, :root[data-theme="black"] .swap-back { color: #161412; background: var(--gn, var(--g)); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .swap-back { color: #161412; background: var(--gn, var(--g)); } }
+:root[data-theme="dark"] .swap-back, :root[data-theme="black"] .swap-back { color: #121316; background: var(--gn, var(--g)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .swap-back { color: #121316; background: var(--gn, var(--g)); } }
 @media print { .swap-back { display: none; } }
-.family { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-.fam {
-  display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 10px; border-radius: 16px; text-decoration: none;
-  border: 1px solid var(--line-strong); background: var(--surface); font-size: 14px; line-height: 1.3;
-}
-/* phones: one row that scrolls, with a button to show all of them (also remembered, for every hymn) */
-.family-wrap { position: relative; }
-.fam-more { display: none; }
-@media (max-width: 720px) {
-  .fam-more:not([hidden]) {
-    display: inline-flex; align-items: center; gap: 2px; position: absolute; right: -16px; top: 0; height: 100%; max-height: 32px;
-    padding: 0 14px 0 30px; border: 0; cursor: pointer; font: 600 13px var(--ui); color: var(--g);
-    background: linear-gradient(to right, transparent, var(--paper) 22px);
-  }
-  .family-wrap.open .family { flex-wrap: wrap; justify-content: center; overflow: visible; margin: 0; padding: 0 0 4px; }
-  .family-wrap.open .fam-more { position: static; max-height: none; height: 32px; padding: 0; margin: 2px auto 0; display: flex; background: none; }
-}
-.fam:hover { border-color: var(--g); }
-.fam .fam-no { background: var(--g-soft); color: var(--g); padding: 0 7px; border-radius: 10px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.fam.current { background: var(--g); border-color: var(--g); color: var(--surface); }
-.fam.current .fam-no { background: rgba(255, 255, 255, .22); color: inherit; }
 
-.tabs { display: none; }
+/* Android-style foldable OTHER LANGUAGES grid */
+.head-langs { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 8px; }
+.family-card { padding: 10px 16px 12px; }
+.lang-fold-head {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 36px; border: 0; background: none;
+  padding: 2px 0; cursor: pointer; text-align: left;
+}
+.lang-fold-lbl { font: 700 11.5px var(--ui); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.lang-badge {
+  font: 600 11.5px var(--ui); color: var(--muted); background: var(--badge-bg);
+  padding: 1px 8px; border-radius: 999px; font-variant-numeric: tabular-nums;
+}
+.lang-fold-act { margin-left: auto; font: 600 13px var(--ui); color: var(--g); white-space: nowrap; }
+.family {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 6px; padding-top: 6px;
+}
+.family-wrap.folded .family { display: none; }
+.fam {
+  display: flex; align-items: center; justify-content: center; gap: 4px; padding: 6px 4px; border-radius: 7px;
+  text-decoration: none; border: 0; background: var(--badge-bg); font-size: 13px; line-height: 1.3; min-width: 0; white-space: nowrap;
+}
+.fam:hover { background: var(--hover); outline: 1px solid var(--g); }
+.fam-code { color: var(--muted); font-weight: 600; font-size: 11.5px; }
+.fam-no { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.tabs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin: 0;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow);
+}
+.tabs button {
+  padding: 9px 10px; border: 0; background: none; cursor: pointer; color: var(--muted);
+  border-radius: 9px; font-weight: 650; font-size: 14.5px; transition: background .14s, color .14s;
+}
+.tabs button[aria-selected="true"] { background: var(--g); color: var(--on-g); }
 .panes { display: block; }
 .pane { min-width: 0; }
+.lyrics-pane { display: flex; flex-direction: column; gap: 12px; }
+.lyrics-card { padding: 18px 16px 8px; }
+.hymn:not(.two-pane)[data-tab="lyrics"] .sheet-pane, .hymn:not(.two-pane)[data-tab="sheet"] .lyrics-pane { display: none; }
 
-@media (min-width: 1080px) {
-  .panes.two { display: grid; grid-template-columns: minmax(340px, 40%) 1fr; gap: 28px; align-items: start; }
+@media (min-width: 840px) {
+  .hymn.two-pane .tabs { display: none; }
+  .hymn.two-pane .hymn-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; align-items: start; }
+  .hymn.two-pane .companion-rail {
+    position: sticky; top: calc(var(--top) + 14px); max-height: calc(100vh - var(--top) - 24px);
+    overflow-y: auto; display: flex; flex-direction: column; gap: 12px; scrollbar-width: thin; padding-bottom: 12px;
+  }
+  .hymn.two-pane .hymn-head-sub {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line);
+  }
+  .hymn.two-pane .category { align-items: flex-start; text-align: start; margin: 0; }
+  .hymn.two-pane .view-mode { display: inline-flex; }
+  .hymn.two-pane .view-mode .split-btn { display: none; }
+  .hymn.two-pane .lyrics-card { padding: 20px 24px 10px; }
+  .hymn.two-pane[data-wide-mode="lyrics"] .sheet-pane { display: none; }
+  .hymn.two-pane[data-wide-mode="sheet"] .lyrics-card { display: none; }
 }
-@media (max-width: 1079px) {
-  .tabs {
-    display: flex; background: var(--paper); margin: 0 -20px 12px;
-    padding: 0 20px; border-bottom: 1px solid var(--line);
+@media (min-width: 1080px) {
+  .hymn.two-pane .hymn-layout { grid-template-columns: minmax(0, 1fr) 330px; gap: 16px; }
+}
+@media (min-width: 1200px) {
+  .hymn.two-pane .view-mode .split-btn { display: inline-flex; }
+  .hymn.two-pane[data-wide-mode="split"] .panes.two {
+    display: grid; grid-template-columns: minmax(290px, 0.85fr) minmax(0, 1.15fr); gap: 14px; align-items: start;
   }
-  .tabs button {
-    flex: 1; padding: 12px 8px; border: 0; background: none; cursor: pointer; color: var(--muted);
-    border-bottom: 3px solid transparent; font-weight: 600; font-size: 15px;
-  }
-  .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--g); }
-  .hymn[data-tab="lyrics"] .sheet-pane, .hymn[data-tab="sheet"] .lyrics-pane { display: none; }
+}
+@media (min-width: 1320px) {
+  .hymn.two-pane .hymn-layout { grid-template-columns: minmax(0, 1fr) 340px; }
 }
 
 .lyrics { font-family: var(--serif); font-size: calc(clamp(16px, 4.4vw, 19px) * var(--lyric-scale)); line-height: 1.55; padding: 4px 0; }
@@ -224,17 +312,17 @@ body.sheet-only .swap-back, body.editing-chords .swap-back, .hymn[data-tab="shee
 .lyrics:lang(ur) { line-height: 2.3; }
 .hymn-row .first:lang(ur) { line-height: 1.9; }
 .stanza { display: grid; grid-template-columns: 2em 1fr; margin: 0 0 1.1em; }
-.stanza .no { color: var(--g); font: 600 .8em/1.95 var(--ui); font-variant-numeric: tabular-nums; }
+.stanza .no { color: var(--g); font: 700 .8em/1.95 var(--ui); font-variant-numeric: tabular-nums; }
 .lyrics.cjk .stanza .no { line-height: 2.25; }
 .stanza .line { padding-inline-start: 1.2em; text-indent: -1.2em; }
-.stanza.chorus .text { padding-inline-start: 1.2em; border-inline-start: 3px solid var(--g-soft); font-style: italic; }
-.lyrics.cjk .stanza .line { padding-inline-start: 1.2em; text-indent: -1.2em; }
-.stanza.chorus .text { font-style: normal; }
+.stanza.chorus .text { color: var(--g); font-style: italic; }
+.lyrics.cjk .stanza.chorus .text, .lyrics[dir="rtl"] .stanza.chorus .text { font-style: normal; }
 .stanza.note .text { font-size: .8em; color: var(--muted); font-style: italic; }
 .stanza-note { font: italic .75em var(--ui); color: var(--muted); }
-.meta { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.meta.card { margin: 0; padding: 12px 16px 14px; color: var(--muted); font-size: 14px; }
+.card-label { margin: 0 0 8px; font: 700 12px var(--ui); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 /* the label column is capped (a long label such as "Grabaciones de melodías nuevas" wraps instead of squeezing the value) */
-.meta dl { display: grid; grid-template-columns: fit-content(10em) minmax(0, 1fr); gap: 4px 16px; margin: 0 0 12px; }
+.meta dl { display: grid; grid-template-columns: fit-content(10em) minmax(0, 1fr); gap: 5px 14px; margin: 0; }
 .meta dt { font-weight: 600; }
 .meta dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
 
@@ -271,29 +359,26 @@ body:not(.ready) .topbar .searchbox, body:not(.ready) .hymnal-btn { visibility: 
   .hymnal-card .name { font-size: 15px; white-space: normal; overflow: visible; line-height: 1.25; }   /* long names wrap, not cut */
   .hymn-id .hymnal { font-size: 13px; }
   .hymn-id .num { font-size: 24px; }
-  .family { flex-wrap: nowrap; justify-content: safe center; overflow-x: auto; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; }
-  .family::-webkit-scrollbar { display: none; }
-  .fam { flex: none; }
   .sheet { font-size: 14px; }
   .hero { padding-top: 12px; }
   .hymn-nav .print { display: none; }
-  .tabs { margin: 0 -16px 12px; padding: 0 16px; }
-  .hymn-id { overflow: hidden; }
+  .hymn-id { overflow: hidden; gap: 3px; }
   .hymn-id .hymnal { display: none; }   /* phones: the hymnal shows in the top bar and the language row */
-  .hymn-id { gap: 3px; }
   .hymn-id .hcode { display: inline; color: var(--g); font: 700 20px var(--ui); letter-spacing: .02em; }   /* but its code stays beside the number: CS258 */
 }
+/* small phones: text size is in Settings, so the row keeps room for the action pill */
+@media (max-width: 420px) { .hymn-nav .icon-btn.size, .action-pill .pill-sep { display: none; } }
 
 /* ---- print: the lyrics, then the sheet on its own page; no controls ---- */
 
 @media print {
   :root { --paper: #fff; --surface: #fff; --ink: #000; --muted: #444; --line: #bbb; }
-  .topbar, .hymn-nav > :not(.hymn-id), .family-wrap, .tabs, .sheet-bar, .meta a, #toast, .sheet-from { display: none !important; }
+  .topbar, .hymn-nav > :not(.hymn-id), .head-langs, .view-mode, .companion-rail, .tabs, .sheet-bar, .meta a, #toast, .sheet-from { display: none !important; }
   #view { padding: 0; max-width: none; }
-  .hymn[data-tab] .lyrics-pane, .hymn[data-tab] .sheet-pane { display: block !important; }
+  .hymn-layout { display: block !important; }
+  .hymn .lyrics-pane, .hymn .lyrics-card, .hymn .sheet-pane { display: block !important; border: 0; box-shadow: none; padding: 0; }
   .panes.two { display: block !important; }
-  .panes.two .lyrics-pane { position: static !important; max-height: none !important; overflow: visible !important; }
-  .sheet-pane { border: 0; box-shadow: none; break-before: page; }
+  .sheet-pane { break-before: page; }
   .sheet.dark { --s-ink: #000; --s-staff: #000; --s-rule: #000; }
   .sheet.light-paper { padding: 0; }
   .stanza { break-inside: avoid; }
@@ -303,9 +388,8 @@ body:not(.ready) .topbar .searchbox, body:not(.ready) .hymnal-btn { visibility: 
 /* ---- app shell: back button, install hint ---- */
 
 .topbar { padding-top: env(safe-area-inset-top); height: calc(var(--top) + env(safe-area-inset-top)); }
-.back-btn { margin-right: -6px; color: var(--ink); }
-.settings-top { color: var(--muted); }
-.settings-top.current { color: var(--g); }
+.back-btn { margin-right: -6px; }
+.settings-top.current { color: #fff; background: rgba(255, 255, 255, .20); }
 @media (max-width: 720px) {
   #favoritesTop { display: none; }   /* phones: Favorites is on the home page; the gear stays */
   .settings-top { margin-left: -4px; }
@@ -382,7 +466,7 @@ body:not(.ready) .topbar .searchbox, body:not(.ready) .hymnal-btn { visibility: 
 }
 .btn:hover:not(:disabled) { border-color: var(--g); }
 .btn:disabled { opacity: .4; cursor: default; }
-.btn.primary { background: var(--g); border-color: var(--g); color: var(--surface); font-weight: 600; }
+.btn.primary { background: var(--g); border-color: var(--g); color: var(--on-g); font-weight: 600; }
 .paste {
   width: 100%; margin: 8px 0 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line-strong);
   background: var(--paper); color: var(--ink); font: 15px var(--ui); resize: vertical;
@@ -400,7 +484,7 @@ body:not(.ready) .topbar .searchbox, body:not(.ready) .hymnal-btn { visibility: 
 
 .stanza.again .text { opacity: .82; }
 /* the card for links that open outside the app, under the details */
-.links-card { margin: 14px 0 8px; padding: 12px 18px 14px; font-size: 14px; container-type: inline-size; }
+.links-card { margin: 0; padding: 12px 16px 14px; font-size: 14px; container-type: inline-size; }
 .links-card h2 { margin: 0 0 4px; font: 700 12px var(--ui); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 /* sections of links: Recordings, Piano videos, New tunes, Search. A link is a row (icon, who made it, the album, an arrow);
    in a wide card (a tablet, an unfolded phone, a desktop) the links are cards in a grid. */
@@ -438,23 +522,10 @@ body:not(.ready) .topbar .searchbox, body:not(.ready) .hymnal-btn { visibility: 
 .card.folded > :not(h2) { display: none !important; }
 .card.folded > h2 { margin-bottom: 0; }
 .stanza { break-inside: avoid; }
-@media (min-width: 760px) and (max-width: 1079px), (min-width: 640px) and (orientation: landscape) and (max-height: 600px) {
-  .lyrics { column-width: 21em; column-gap: 2.5em; }
-}
-@media (min-width: 1080px) { .panes:not(.two) .lyrics { column-width: 21em; column-gap: 3em; } }
 
-/* ---- the Play button ---- */
-.hymn-nav .icon-btn.play { color: var(--g); }
-.hymn-nav .icon-btn.play[aria-pressed="true"] { background: var(--g); color: var(--surface); }
-.hymn-nav .icon-btn.play:disabled { opacity: .3; cursor: default; }
-.hymn-nav .icon-btn.play svg { fill: currentColor; }
-.hymn-nav .icon-btn.play[aria-pressed="true"] svg { fill: none; stroke-width: 2.6; }
-/* small phones: text size is in Settings, so the row keeps room for Play */
-@media (max-width: 420px) { .hymn-nav .icon-btn.size { display: none; } }
-
-/* ---- other hymns on the same tune ---- */
-.same-tune { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--line); }
-.same-tune h2 { font: 600 13px var(--ui); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 6px; }
+/* ---- other hymns on the same tune (foldable card) ---- */
+.same-tune.card { margin: 0; padding: 12px 16px 14px; }
+.same-tune h2 { margin: 0 0 6px; font: 700 12px var(--ui); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .same-tune .hymn-row { padding: 7px 8px; }
 .same-tune .hymn-row .first { font-size: 16px; }
 @media print { .same-tune { display: none; } }
@@ -472,16 +543,14 @@ body.bars-away .topbar { transform: translateY(-100%); }
   .sheet-bar .tb { height: 32px; }
   .sheet-bar .seg .tb { height: 28px; }
 }
-/* phones and tablets (any touch screen): the sheet runs from edge to edge (no card, no side margins);
-   only the words keep a small inset. Beside the lyrics (wide screens) it keeps the gap on the lyrics' side. */
-@media (max-width: 720px), (orientation: landscape) and (max-height: 500px), (pointer: coarse) {
+/* phones: the sheet runs from edge to edge (no card, no side margins); only the words keep a small inset. */
+@media (max-width: 720px), (orientation: landscape) and (max-height: 500px) {
   body.sheet-only #view { max-width: none; padding-top: 0; }
   .sheet-pane { margin-inline: calc(-1 * var(--gutter)); border-radius: 0; border-inline: 0; box-shadow: none; }
   .sheet-pane.full { border-radius: 0; }
   .sheet-host { padding: 10px env(safe-area-inset-right) 20px env(safe-area-inset-left); }
   .sheet > :not(.sheet-music), .sheet-music > :not(svg) { padding-inline: 8px; }
 }
-@media (pointer: coarse) and (min-width: 1080px) { .panes.two .sheet-pane { margin-inline-start: 0; } }
 
 /* Settings: share the app */
 .share-seg { display: flex; justify-content: center; margin: 4px 0 12px; }
@@ -496,10 +565,15 @@ body.bars-away .topbar { transform: translateY(-100%); }
    (44.5em of the lyrics' own text size, so it follows the Text size setting) they fill the width and flow into columns */
 .lyrics-box { container-type: inline-size; font-size: calc(clamp(16px, 4.4vw, 19px) * var(--lyric-scale)); }
 .lyrics { width: fit-content; max-width: 100%; margin-inline: auto; }
-@container (min-width: 44.5em) { .lyrics { width: auto; max-width: none; margin-inline: 0; } }
+@container (min-width: 38em) { .lyrics { column-width: 17.5em; column-gap: 2.5em; width: auto; max-width: none; margin-inline: 0; } }
 
-/* the Both hands bar belongs to the sheet: not over the lyrics on a phone */
-@media (max-width: 1079px) {
-  body:has(.hymn[data-tab="lyrics"]) .ud-dock.sheet-dock { display: none !important; }
+.rail-player-slot:empty { display: none; }
+
+/* the Both hands bar belongs to the sheet: not over the lyrics; in two-pane Sheet/Split only the inline sheet dock shows */
+.hymn:not(.two-pane)[data-tab="lyrics"] ~ .ud-dock.sheet-dock,
+body:has(.hymn:not(.two-pane)[data-tab="lyrics"]) .ud-dock.sheet-dock,
+body:has(.hymn.two-pane[data-wide-mode="lyrics"]) .ud-dock.sheet-dock,
+body:has(.hymn.two-pane:not([data-wide-mode="lyrics"])) .ud-dock.jukebox-dock { display: none !important; }
+@media (max-width: 839px) {
   body:has(.hymn[data-tab="sheet"]) .ud-dock.jukebox-dock { display: none !important; }
 }

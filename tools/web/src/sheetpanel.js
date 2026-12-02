@@ -208,14 +208,15 @@ export function createSheetPanel(pane, o) {
   }
   view.strum = strumPick().choice;
 
-  // Unified Bottom Dock: replaces the old top playback bar and bottom Style/Strumming panels with one floating dock.
-  // Shown while the player is open (Play pressed until Close) OR while Both hands is on (piano sheet with staff).
-  let dock = null;
+  // Unified Bottom Dock: replaces the old top playback bar and bottom Style/Strumming panels with one dock.
+  // Shown while the player is open (Play pressed until Close), while Both hands is on (piano sheet with staff),
+  // or when hosted inline in the desktop Companion Rail (`dockHost`).
+  let dock = null, dockHost = o.dockHost || null, dockActive = o.dockActive !== false;
   function syncPanel(openIt = false) {
     const ready = !view.chordsOnly && !view.editing && view.renders > 0;
     const playerOpen = !!(sp && sp.open);
     const wantHands = !state.guitar && state.staff && state.hands;
-    const want = ready && (playerOpen || wantHands);
+    const want = dockActive && ready && (!!dockHost || playerOpen || wantHands);
     if (!want) { if (dock) dock.show('hidden'); return; }
     if (!dock && sp) {
       dock = createSheetDock({
@@ -228,13 +229,20 @@ export function createSheetPanel(pane, o) {
         hasHands: () => !state.melody,   // a style is playing (not the melody alone)
         setHands: (on) => set({melody: !on}),
         time: () => view.time,
+        host: dockHost,
       });
       bookColour(dock.el);
     }
     if (!dock) return;
     if (openIt) dock.show('open');
-    else if (dock.mode === 'hidden') dock.show('peek');
+    else if (dock.mode === 'hidden') dock.show(dockHost && window.matchMedia('(min-width: 1080px)').matches ? 'open' : 'peek');
     else dock.refresh();
+  }
+  function setDock(cfg = {}) {
+    if ('host' in cfg) dockHost = cfg.host || null;
+    if ('active' in cfg) dockActive = !!cfg.active;
+    if (dock) dock.setHost(dockHost);
+    syncPanel();
   }
 
   // chord editing: only on the piano sheet with the staff shown and the edits in place
@@ -335,6 +343,7 @@ export function createSheetPanel(pane, o) {
   return {
     set, state,
     setEdit,
+    setDock,
     get editing() { return !!view.editing; },
     togglePlay: () => sp.toggle(),
     get playing() { return !!(sp && sp.playing); },

@@ -549,13 +549,58 @@ async function search(page, text) {
       await page.focus('.theme-tile[aria-label="System default"]');
       await page.keyboard.press('Enter');
     });
-    await test('Settings: Text size has the five Android steps; the chosen one is marked and the hymn follows', async () => {
+    await test('Settings: Text size has six steps (Tiny to Extra Large); the chosen one is marked and the hymn follows', async () => {
       await open(page, '#/settings');
-      await page.click('.size-steps button[aria-label="XXL"]');
-      assert(await page.locator('.set-head:has-text("Text size") span').textContent() === 'XXL', 'value beside the title');
-      assert(await page.locator('.size-steps button[aria-pressed="true"]').getAttribute('aria-label') === 'XXL', 'XXL not marked');
-      assert(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--lyric-scale').trim()) === '1.6', 'lyrics not bigger');
+      await page.click('.size-steps button[aria-label="Tiny"]');
+      assert(await page.locator('.set-head:has-text("Text size") span').textContent() === 'Tiny', 'Tiny beside the title');
+      assert(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--lyric-scale').trim()) === '0.7', 'Tiny scale');
+      assert(await page.locator('.size-steps button[aria-label="XXL"]').count() === 0, 'XXL removed');
+      await page.click('.size-steps button[aria-label="Extra Large"]');
+      assert(await page.locator('.set-head:has-text("Text size") span').textContent() === 'Extra Large', 'value beside the title');
+      assert(await page.locator('.size-steps button[aria-pressed="true"]').getAttribute('aria-label') === 'Extra Large', 'Extra Large not marked');
+      assert(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--lyric-scale').trim()) === '1.4', 'lyrics not bigger');
       await page.click('.size-steps button[aria-label="Medium"]');   // back to the default
+    });
+    await test('Home: each hymnal card retains its own book color', async () => {
+      await open(page, '');
+      const colors = await page.locator('.hymnals .hymnal-card').evaluateAll((cards) => {
+        const pick = (code) => cards.find((c) => c.querySelector('.code')?.textContent === code);
+        return ['E', 'C', 'NS'].map((code) => getComputedStyle(pick(code).querySelector('.code')).color);
+      });
+      assert(new Set(colors).size === 3, 'hymnal cards lost distinct colors: ' + JSON.stringify(colors));
+    });
+    await test('Big screen (1400px): Companion Rail shows Details, single inline player, Other languages, no null text nodes, and Lyrics | Sheet | Split', async () => {
+      const visibleDocks = () => page.evaluate(() => {
+        const docs = [...document.querySelectorAll('.ud-dock')].filter((d) => !d.hidden && getComputedStyle(d).display !== 'none');
+        return docs.map((d) => ({cls: d.className, inRail: !!d.closest('.companion-rail')}));
+      });
+      await open(page, '#/h/E8');
+      await page.waitForSelector('.hymn.two-pane .companion-rail');
+      assert(await page.locator('.companion-rail .meta').isVisible(), 'Details card in rail');
+      assert(await page.locator('.companion-rail .family-card .family').isVisible(), 'Other languages in rail');
+      await page.click('.view-mode button[data-mode="lyrics"]');
+      await page.waitForSelector('.companion-rail .ud-dock.jukebox-dock.jukebox-inline:not([hidden])', {timeout: 15000});
+      let docks = await visibleDocks();
+      assert(docks.length === 1 && docks[0].inRail, 'Lyrics mode: 1 inline jukebox in rail, got ' + JSON.stringify(docks));
+      assert(await page.locator('.sheet-pane').isHidden() && await page.locator('.lyrics-card').isVisible(), 'Lyrics mode hides sheet');
+      await page.click('.view-mode button[data-mode="sheet"]');
+      await page.waitForSelector('.sheet-music svg', {timeout: 60000});
+      await page.waitForSelector('.companion-rail .ud-dock.sheet-dock.jukebox-inline:not([hidden])', {timeout: 15000});
+      await page.click('.sheet-bar .tb.hands');
+      docks = await visibleDocks();
+      assert(docks.length === 1 && docks[0].inRail, 'Sheet mode + Both hands: 1 inline dock in rail, got ' + JSON.stringify(docks));
+      assert(await page.locator('.sheet-pane').isVisible() && await page.locator('.lyrics-card').isHidden(), 'Sheet mode hides lyrics');
+      await page.click('.view-mode button[data-mode="split"]');
+      docks = await visibleDocks();
+      assert(docks.length === 1 && docks[0].inRail, 'Split mode: 1 inline dock in rail, got ' + JSON.stringify(docks));
+      assert(await page.locator('.sheet-pane').isVisible() && await page.locator('.lyrics-card').isVisible(), 'Split mode shows both');
+      await page.click('.sheet-bar .tb.hands');   // restore Both hands off
+      await open(page, '#/h/BF542?tab=sheet');
+      await page.waitForSelector('.companion-rail .ud-dock.sheet-dock.jukebox-inline:not([hidden])', {timeout: 15000});
+      const strayNull = await page.locator('.companion-rail').evaluate((r) => [...r.childNodes].some((n) => n.nodeType === 3 && /null/.test(n.textContent)));
+      assert(!strayNull, 'stray "null" text node in Companion Rail on BF542');
+      docks = await visibleDocks();
+      assert(docks.length === 1 && docks[0].inRail, 'BF542 sheet: 1 inline dock in rail, got ' + JSON.stringify(docks));
     });
     await test('Settings: Share the app shows a QR code for the web app, and for Google Play when switched', async () => {
       await open(page, '#/settings');
@@ -1127,30 +1172,29 @@ async function search(page, text) {
         assert(over <= 0, 'page is ' + over + 'px too wide');
       });
     }
-    await test('other languages: a long row has an All button that shows every language below each other; remembered', async () => {
+    await test('other languages: Android-style foldable grid remembers its state across hymns', async () => {
       await open(phone.page, '#/h/BF78');
-      await phone.page.waitForSelector('.fam-more:not([hidden])');
-      const row = () => phone.page.evaluate(() => { const n = document.querySelector('.family'); return [n.scrollWidth > n.clientWidth + 2, n.offsetHeight]; });
-      const [scrolls, oneRow] = await row();
-      assert(scrolls, 'the row should scroll while closed');
-      await phone.page.tap('.fam-more');
-      const [scrolls2, tall] = await row();
-      assert(!scrolls2 && tall > oneRow * 3, 'all languages should show below each other: ' + oneRow + ' -> ' + tall);
+      await phone.page.waitForSelector('.lang-fold-head');
+      assert(await phone.page.locator('.family').isVisible(), 'grid open by default');
+      assert((await phone.page.locator('.lang-fold-act').textContent()).includes('Hide'), 'Hide label');
+      await phone.page.tap('.lang-fold-head');
+      assert(await phone.page.locator('.family').isHidden(), 'grid folded');
+      assert((await phone.page.locator('.lang-fold-act').textContent()).includes('Show'), 'Show label');
       await open(phone.page, '#/h/BF79');
-      assert(await phone.page.locator('.family-wrap.open').count() === 1, 'the choice is kept for the next hymn');
-      await phone.page.tap('.fam-more');   // closed again for the other tests
-      assert(await phone.page.locator('.family-wrap.open').count() === 0, 'closed again');
+      assert(await phone.page.locator('.family-wrap.folded').count() === 1, 'the choice is kept for the next hymn');
+      await phone.page.tap('.lang-fold-head');   // open again for the other tests
+      assert(await phone.page.locator('.family-wrap.folded').count() === 0, 'open again');
     });
     await test('a button on the lower right goes back after switching language, and goes at any other hymn (BF78 -> E600 -> back)', async () => {
       await open(phone.page, '#/h/BF78');
       assert(await phone.page.locator('.swap-back').count() === 0, 'no button before a switch');
-      await phone.page.tap('.fam:has-text("English")');
+      await phone.page.tap('.family a[href$="/h/E600"]');
       await onHymn(phone.page, 'E600');
       assert(await phone.page.textContent('.swap-back') === 'BF78', 'button should name the hymn just left');
       await phone.page.tap('.swap-back');
       await onHymn(phone.page, 'BF78');
       assert(await phone.page.textContent('.swap-back') === 'E600', 'now it names E600 (back and forth)');
-      await phone.page.tap('.fam:has-text("English")');
+      await phone.page.tap('.family a[href$="/h/E600"]');
       await onHymn(phone.page, 'E600');
       await phone.page.tap('.hymn-nav a[aria-label="Next hymn"]');
       await onHymn(phone.page, 'E601');
@@ -1170,11 +1214,11 @@ async function search(page, text) {
     });
     await test('the back-to-hymn button is dark-on-pastel in the dark theme and hidden on the Sheet music tab', async () => {
       await open(phone.page, '#/h/BF78');
-      await phone.page.tap('.fam:has-text("English")');
+      await phone.page.tap('.family a[href$="/h/E600"]');
       await onHymn(phone.page, 'E600');
       assert(await phone.page.evaluate(() => getComputedStyle(document.querySelector('.swap-back')).color) === 'rgb(255, 255, 255)', 'light theme: white text');
       await phone.page.evaluate(() => { document.documentElement.dataset.theme = 'dark'; });
-      assert(await phone.page.evaluate(() => getComputedStyle(document.querySelector('.swap-back')).color) === 'rgb(22, 20, 18)', 'dark theme: dark text');
+      assert(await phone.page.evaluate(() => getComputedStyle(document.querySelector('.swap-back')).color) === 'rgb(18, 19, 22)', 'dark theme: dark text');
       await phone.page.evaluate(() => { delete document.documentElement.dataset.theme; });
       await phone.page.click('.tabs button[data-tab="sheet"]');
       assert(await phone.page.isHidden('.swap-back'), 'button over the music');
@@ -1182,7 +1226,7 @@ async function search(page, text) {
     });
     await test('a detour ends the back-to-hymn button (Settings, then browser Back); the toast rides above it', async () => {
       await open(phone.page, '#/h/BF78');
-      await phone.page.tap('.fam:has-text("English")');
+      await phone.page.tap('.family a[href$="/h/E600"]');
       await onHymn(phone.page, 'E600');
       await phone.page.waitForTimeout(400);   // the toast animates its position
       const toastBottom = (() => phone.page.evaluate(() => getComputedStyle(document.querySelector('#toast')).bottom));
@@ -1211,13 +1255,15 @@ async function search(page, text) {
       const r = await phone.page.evaluate(() => { const b = document.querySelector('.lyrics').getBoundingClientRect(); return [b.left, innerWidth - b.right]; });
       assert(Math.abs(r[0] - r[1]) < 3, 'margins ' + r.map(Math.round).join(' / '));
     });
-    await test('lyrics: one column in the middle of the page, two columns once there is room (not beside the sheet)', async () => {
-      const probe = async (w) => {
+    await test('lyrics: one column in the middle of the card, two columns once there is room (Lyrics mode)', async () => {
+      const probe = async (w, clickLyrics = false) => {
         const q = await newPage(browser, {viewport: {width: w, height: 1000}});
         await open(q.page, '#/h/E56');
+        if (clickLyrics) await q.page.click('.view-mode button[data-mode="lyrics"]');
         const r = await q.page.evaluate(() => {
+          const box = document.querySelector('.lyrics-box').getBoundingClientRect();
           const b = document.querySelector('.lyrics').getBoundingClientRect();
-          return [b.left, innerWidth - b.right, new Set([...document.querySelectorAll('.stanza')].map((x) => Math.round(x.getBoundingClientRect().left))).size];
+          return [b.left - box.left, box.right - b.right, new Set([...document.querySelectorAll('.stanza')].map((x) => Math.round(x.getBoundingClientRect().left))).size];
         });
         await q.ctx.close();
         return r;
@@ -1226,14 +1272,20 @@ async function search(page, text) {
         const r = await probe(w);
         assert(Math.abs(r[0] - r[1]) < 3 && r[2] === 1, w + ' px: margins ' + r.map(Math.round).join(' / '));
       }
-      const wide = await probe(1050);
-      assert(wide[2] === 2, '1050 px: ' + wide[2] + ' column(s)');
+      const wide = await probe(1360, true);
+      assert(wide[2] === 2, '1360 px: ' + wide[2] + ' column(s)');
+      const reset = await newPage(browser, {viewport: {width: 1360, height: 1000}});
+      await open(reset.page, '#/h/E56');
+      await reset.page.click('.view-mode button[data-mode="split"]');
+      await reset.ctx.close();
     });
-    await test('the search box takes the whole top bar but Back while it is in use', async () => {
+    await test('the search box shows "Search" on phones and expands to "Number or words" while focused', async () => {
       await open(phone.page, '#/h/E8');
       await open(phone.page, '#/h/E9');
+      assert(await phone.page.getAttribute('#q', 'placeholder') === 'Search', 'unfocused placeholder');
       const w0 = await phone.page.evaluate(() => document.querySelector('.searchbox').offsetWidth);
       await phone.page.tap('#q');
+      assert(await phone.page.getAttribute('#q', 'placeholder') === 'Number or words', 'focused placeholder');
       assert(await phone.page.isHidden('.brand') && await phone.page.isHidden('#hymnalBtn') && await phone.page.isHidden('#settingsTop'), 'others still shown');
       assert(await phone.page.isVisible('#backBtn'), 'Back hidden');
       const w1 = await phone.page.evaluate(() => document.querySelector('.searchbox').offsetWidth);
@@ -1241,6 +1293,7 @@ async function search(page, text) {
       await phone.page.tap('#kbToggle');
       assert(await phone.page.isHidden('#hymnalBtn'), 'ABC collapsed the box');
       await phone.page.evaluate(() => document.activeElement.blur());
+      assert(await phone.page.getAttribute('#q', 'placeholder') === 'Search', 'restored placeholder after blur');
       assert(await phone.page.isVisible('#hymnalBtn') && await phone.page.isVisible('.brand'), 'not back after leaving the box');
       await phone.page.evaluate(() => localStorage.removeItem('hfw.keyboard'));   // the next test starts on numbers
     });
