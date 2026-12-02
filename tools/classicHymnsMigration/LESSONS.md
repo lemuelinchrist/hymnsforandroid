@@ -537,5 +537,5 @@ E895, E97) and E379, E393 and E992 (another number of bars).
   voices are the page's. E13's tune-mates (E386, E474, E1163) hold one melody note where E13 has two (bar 12): the same voices and
   chords serve them (apply_polish skips them: polished.tsv gets E13's line for each).
 - Built with their tune-mates: E4 (E490, E733), E8, E9 (E124, E186, E277, E691, E836), E10 (E37, E757, E805), E13, E20 (E43, E977,
-  E1183, E1203, E1263, E1275), E25 (E52), E31 (E410), E33 (E60, E321, E1089), E50 (E270, E354, E1352), E65 (E614): 38 sheets.
+  E1183, E1203, E1263, E1275), E25 (E52), E31 (E410), E33 (E60, E321, E1089), E50 (E270, E354, E1352), E65 (E614): 39 sheets.
   Helpers: 55,000 to 175,000 tokens a page.
