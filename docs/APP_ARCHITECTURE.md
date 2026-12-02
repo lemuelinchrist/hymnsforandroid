@@ -22,7 +22,7 @@ The overall flow is as follows:
 
 ## Key Class Descriptions
 
-Before any screen opens, `HymnsApplication` sets the night mode from the Theme setting (`style/Theme.apply`). The colours themselves are in XML, not code: `values/attrs.xml` names the hymn page's colour roles, `values/themes.xml` and `values-night/themes.xml` set them for Light and Dark, `ThemeOverlay.Hymns.Black` (applied by `HymnsActivity`) makes Black, and the layouts use them as `?attr/...`; the other screens use `values/colors.xml` and `values-night/colors.xml`. The book colours stay in `HymnGroup`; `style/BookColors` combines them with the theme (toolbar, button pill, stanza numbers, chorus, "Hide").
+Before any screen opens, `HymnsApplication` sets the night mode from the Theme setting (`style/Theme.apply`). The colours themselves are in XML, not code: `values/attrs.xml` names the hymn page's colour roles, `values/themes.xml` and `values-night/themes.xml` set them for Light and Dark, `ThemeOverlay.Hymns.Black` (applied by `HymnsActivity`) makes Black, and the layouts use them as `?attr/...`; the other screens use `values/colors.xml` and `values-night/colors.xml`. The book colours stay in `HymnGroup`; `style/BookColors` combines them with the theme (toolbar, button pill, stanza numbers, chorus, "Hide"), and `style/BookIcons` composes each book's dynamically tinted three-layer `VectorDrawable` badge (`book_icon_border`, `book_icon_fill`, `book_glyph_<code>`) for the drawer, search lists, and Hymn Books dialog.
 
 ### 1. `HymnsActivity.java`
 -   **Role:** Main Controller / Entry Point.

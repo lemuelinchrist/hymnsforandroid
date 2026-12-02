@@ -17,12 +17,22 @@ public final class BookColors {
     private BookColors() {
     }
 
+    /** The book's day colour: toolbar, light-theme accent, and icon border. Single hook for custom book colours. */
+    public static int dayColor(Context context, HymnGroup group) {
+        return group.getDayColor();
+    }
+
+    /** The book's night colour: dark/black-theme accent. Single hook for custom book colours. */
+    public static int nightColor(Context context, HymnGroup group) {
+        return group.getNightColor();
+    }
+
     /** Stanza numbers, the chorus and "Hide": the day colour, or the lighter night colour at night. */
     public static int accent(Context context, HymnGroup group) {
         TypedArray a = context.obtainStyledAttributes(new int[]{R.attr.hymnAccentNight});
         boolean night = a.getBoolean(0, false);
         a.recycle();
-        return night ? group.getNightColor() : group.getDayColor();
+        return night ? nightColor(context, group) : dayColor(context, group);
     }
 
     public static int toolbar(Context context, HymnGroup group) {
@@ -61,7 +71,8 @@ public final class BookColors {
         int override = color(context, R.attr.hymnBarColor);
         if (Color.alpha(override) != 0) return override;
         float dim = number(context, dimAttr);
-        return dim == 0 ? group.getDayColor() : mix(group.getDayColor(), color(context, R.attr.hymnCardBackground), 1 - dim);
+        int day = dayColor(context, group);
+        return dim == 0 ? day : mix(day, color(context, R.attr.hymnCardBackground), 1 - dim);
     }
 
     private static float number(Context context, int attr) {

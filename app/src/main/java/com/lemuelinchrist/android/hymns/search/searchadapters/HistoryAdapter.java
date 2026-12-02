@@ -6,6 +6,7 @@ import com.lemuelinchrist.android.hymns.logbook.HymnRecord;
 import com.lemuelinchrist.android.hymns.logbook.LogBook;
 import com.lemuelinchrist.android.hymns.search.IndexViewHolder;
 import com.lemuelinchrist.android.hymns.search.SearchAdapter;
+import com.lemuelinchrist.android.hymns.style.BookIcons;
 
 /**
  * Created by lemuelcantos on 27/1/15.
@@ -24,7 +25,7 @@ public class HistoryAdapter extends SearchAdapter {
     public void provisionHolder(final IndexViewHolder holder, int position) {
         HymnRecord record = historyLogBookList[position];
         holder.list_item.setText(record.getHymnId() + " - " + record.getFirstLine());
-        holder.imageView.setImageResource(context.getResources().getIdentifier(record.getHymnGroup().toLowerCase(), "drawable", context.getPackageName()));
+        BookIcons.apply(holder.imageView, record.getHymnGroup());
         holder.hymnNo = record.getHymnId();
     }
 

@@ -8,7 +8,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.CheckBox;
-import android.widget.ImageView;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -16,6 +15,7 @@ import androidx.appcompat.app.AlertDialog;
 import com.lemuelinchrist.android.hymns.HymnGroup;
 import com.lemuelinchrist.android.hymns.R;
 import com.lemuelinchrist.android.hymns.dao.HymnsSqliteHelper;
+import com.lemuelinchrist.android.hymns.style.BookIcons;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -101,8 +101,7 @@ public final class HymnBooksDialog {
             }
             HymnGroup group = getItem(position);
             Context context = getContext();
-            ((ImageView) row.findViewById(R.id.hymnBookIcon)).setImageResource(context.getResources()
-                    .getIdentifier(group.name().toLowerCase(), "drawable", context.getPackageName()));
+            BookIcons.apply(row.findViewById(R.id.hymnBookIcon), group);
             ((TextView) row.findViewById(R.id.hymnBookName)).setText(group.getNativeName(context));
             TextView count = row.findViewById(R.id.hymnBookCount);
             Integer hymns = counts.get(group.name());

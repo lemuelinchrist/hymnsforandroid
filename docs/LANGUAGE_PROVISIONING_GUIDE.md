@@ -94,28 +94,16 @@ Add the new group code to `app/src/main/java/com/lemuelinchrist/android/hymns/Hy
 - Pick a color pair not used by another group, **except for a youth book**, which uses the exact same day and night colors as its language's main book (`FR`/`FRY`, `S`/`SY`, `G`/`GY`, `POR`/`POY`).
 - Ensure the night color has at least a 4.5:1 contrast ratio on the dark card background (`#1D1F23`).
 
-### Step 4: Generate the Group Icon (`<code>.png`)
-Book icons live at `app/src/main/res/drawable-xhdpi/<lowercase-code>.png`. Each icon is a 364×364 8-bit RGBA PNG: a rounded square with the darker color as the border, the lighter color as the fill, and off-white (`rgb(242,242,242)`) serif letters in the `C059-Roman` font (Century Schoolbook clone):
+### Step 4: Generate the Group Vector Glyph (`book_glyph_<code>.xml`)
+Book icons are composed at runtime by `style/BookIcons` from three native Android `VectorDrawable` layers in `app/src/main/res/drawable/`: the shared `book_icon_border.xml` and `book_icon_fill.xml` (dynamically tinted from the book's `dayColor` or a user-chosen colour) plus the per-book white serif glyph `book_glyph_<lowercase-code>.xml` (`C059-Roman`, optically centered in a 364×364 viewport).
+
+After adding the new `HymnGroup` constant in Step 3, regenerate the glyph XMLs with:
 
 ```bash
-convert -size 364x364 xc:none \
-  -fill "rgb(0,131,143)"  -draw "roundrectangle 0,0 363,363 64,64" \
-  -fill "rgb(77,208,225)" -draw "roundrectangle 12,12 351,351 54,54" \
-  -font /usr/share/fonts/opentype/urw-base35/C059-Roman.otf -pointsize 170 \
-  -fill "rgb(242,242,242)" -gravity center -annotate -4+22 "SW" -depth 8 \
-  app/src/main/res/drawable-xhdpi/sw.png
+python3 tools/book-icons/generate_glyphs.py
 ```
 
-- **Centering:** ImageMagick's `-gravity center` centers the font's full line box (including descender space), which places all-caps letters slightly too high. Measure the visible letter pixels and adjust `-annotate +x+y` until the bounding box center is at `(182, 182)` (use a smaller `-pointsize` for 3-letter codes):
-  ```python
-  from PIL import Image
-  im = Image.open('app/src/main/res/drawable-xhdpi/sw.png').convert('RGB')
-  px = im.load(); w, h = im.size
-  pts = [(x, y) for y in range(h) for x in range(w) if min(px[x, y]) > 225]
-  xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
-  print((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2)
-  ```
-- Always include `-depth 8` so ImageMagick writes 8-bit rather than 16-bit channels.
+Requires `fonttools` (`pip install fonttools`) and `C059-Roman.otf` (`fonts-urw-base35`). `BookIconsTest` verifies that every `HymnGroup` has a matching `book_glyph_<code>.xml`.
 
 ### Step 5: Update Documentation
 Update the group tables in [`docs/database_spec.md`](./database_spec.md) and [`docs/HYMNAL_SPEC.md`](./HYMNAL_SPEC.md) (§3.2).
@@ -126,7 +114,7 @@ Update the group tables in [`docs/database_spec.md`](./database_spec.md) and [`d
 
 ### Splitting a Combined Collection into its Own `HymnGroup`
 When a supplement or youth collection that previously lived at a high number offset inside another group (such as `S2000`+ → `SY` or `G2001`+ → `GY`) is split into its own `HymnGroup`:
-1. Add the new `HymnGroup` enum constant and its `drawable-xhdpi/<lowercase-code>.png` icon.
+1. Add the new `HymnGroup` enum constant and run `python3 tools/book-icons/generate_glyphs.py` to create its `drawable/book_glyph_<lowercase-code>.xml`.
 2. Update the owning `Provision*.groovy` script to use the new group code and renumber from 1.
 3. Update the script's delete step (`removeXxxHymns()`) to permanently delete **both** the new ID range and the old high-offset ID range so orphaned rows never remain.
 4. Grep all resource `.txt` files for `Related:` references to the old ID range and remap them to the new prefix.

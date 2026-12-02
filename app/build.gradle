@@ -94,6 +94,7 @@ dependencies {
 android {
     testOptions {
         unitTests.returnDefaultValues = true
+        unitTests.includeAndroidResources = true
     }
     lint {
         abortOnError = false
