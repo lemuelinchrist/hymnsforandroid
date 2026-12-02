@@ -344,6 +344,15 @@ def name(p, prefer_flat=True):
     return names[p % 12] + str(p // 12 - 1)
 
 
+def spelled(p, hd):
+    """a note's name from the line or space its head is on (F-sharp in G, not G-flat); a sound name when that is not known"""
+    l = hd.get('l') if hd else None
+    if l is None: return name(p)
+    acc = (p - NAT[l] + 6) % 12 - 6
+    if abs(acc) > 1: return name(p)
+    return l + {-1: 'b', 0: '', 1: '#'}[acc] + str((p - acc - NAT[l]) // 12 - 1)
+
+
 def alters(n):
     """a key signature as a number: -4 = four flats"""
     alt = {l: 0 for l in LET}
@@ -547,7 +556,7 @@ def to_bars(seq, bars, end, v, flags, beat):
             e = seq[k + 1][0] if k + 1 < len(seq) else end
             a, b = max(t, b0), min(e, b1)
             if a < b:
-                row.append((name(p), (b - a) / beat))
+                row.append((spelled(p, hd), (b - a) / beat))
                 if t < b0: flags.append(dict(col=None, why='%s %s held over the bar line into bar %d (a tie on the page?)' % (v, name(p), bi + 1), hd=hd, light=True))
         out.append(row)
     return out
