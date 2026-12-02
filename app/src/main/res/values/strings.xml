@@ -380,8 +380,13 @@
     <string name="settings_about">About</string>
     <string name="settings_about_summary">Version, send feedback, source code</string>
     <string name="hymn_books_title">Choose the languages to show</string>
-    <string name="hymn_books_note">Hidden languages don\'t appear in the book list, in search or under \"Other languages\".</string>
+    <string name="hymn_books_note">Tap a book\'s icon to change its color. Hidden languages don\'t appear in the book list, in search or under \"Other languages\".</string>
     <string name="hymn_books_keep_one">At least one language has to stay shown</string>
+    <string name="book_color_pick_desc">Change book color</string>
+    <string name="book_color_title">Book color</string>
+    <string name="book_color_default_status">Default color</string>
+    <string name="book_color_custom_status">Custom color</string>
+    <string name="book_color_reset">Reset</string>
 
     <!-- About -->
     <string name="about_version">Version %1$s</string>

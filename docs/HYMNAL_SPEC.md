@@ -763,6 +763,7 @@ Stored in platform preferences (web: `localStorage`). Keys are the Android keys;
 | `theme` | string | `system` | `system` / `light` / `dark` / `black` (§6.3). Replaced `nightMode` (bool) in v5.8: on the first start after the update, `nightMode` on becomes `dark`, else `system` |
 | `keepDisplayOn` | bool | false | keep the screen awake (web: Screen Wake Lock API) in reader and sheet viewer |
 | `disableLanguages` | set of codes | `{I}` | hidden books: removed from drawer, the other-languages grid, and from search (§9) |
+| `bookColor_<CODE>` | int (ARGB) | *(none = `HymnGroup` default)* | optional user-chosen day colour for a book (e.g. `bookColor_E`); overrides the book's vector icon, toolbar, button pill, drawer highlight, stanza/chorus accent, and paired dark-mode night accent (`BookColors.PRESETS`) |
 | `otherLanguagesFolded` | bool | false | the other-languages grid on the hymn page is folded (§6.1); set by its Hide/Show row, not in the Settings screen |
 | `youtubeSearch` | bool | false | show the YouTube button, which searches YouTube (§7.4). Replaced the string `youtubeButton` (`disabled` / `piano` / `search`) in v5.8.2 |
 | `similarTune` | bool | false | show Similar Tune button (§7.5) |
@@ -780,7 +781,9 @@ whose value opens a short list of choices. On a tablet or an unfolded phone the 
 5. **Language**: one row, **App language**, that opens a dialog: Phone's language (the default), English, 繁體中文,
    简体中文 (§10.1).
 6. **Hymn books**: one row (up to three coloured book chips and a summary such as "Hiding Indonesian") that opens the
-   "Choose the languages to show" dialog (every book with its icon, hymn count and a tick; at least one stays shown).
+   "Choose the languages to show" dialog (every book with its icon, palette button, hymn count and a tick; at least one
+   stays shown). Tapping a book's icon or palette button opens the **Book color** chooser (live preview + 20 curated
+   swatches + Reset) to customise that book's colour across the entire app.
    The drawer's "Languages…" link opens Settings with that dialog already open.
 7. **Your data**: **Favorites** (opens the back up / restore dialog, §8.4) and **Chord edits** (opens the chord edits
    dialog: the edited sheets, Export, Import, §11.5; its summary counts the edited sheets).

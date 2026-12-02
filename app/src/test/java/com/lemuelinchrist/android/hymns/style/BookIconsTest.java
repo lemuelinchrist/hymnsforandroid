@@ -14,6 +14,9 @@ import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
 
+import java.util.EnumMap;
+import java.util.Map;
+
 import static org.junit.Assert.*;
 
 @RunWith(RobolectricTestRunner.class)
@@ -75,6 +78,8 @@ public class BookIconsTest {
     public void fillColorIsOpaqueBrighterAndCappedForWhiteText() {
         int[] samples = {
                 0xFF3D577A, // English slate blue
+                0xFF669900, // Chinese olive green (high saturation)
+                0xFF009688, // Tagalog teal (high saturation)
                 0xFF2E7D32, // Burmese green
                 0xFF9C27B0, // Slovak purple
                 0xFF595959, // Neutral grey
@@ -90,14 +95,45 @@ public class BookIconsTest {
             assertEquals("Fill must be fully opaque", 0xFF, Color.alpha(fill));
             ColorUtils.colorToHSL(border, borderHsl);
             ColorUtils.colorToHSL(fill, fillHsl);
-            assertTrue("Fill lightness must be at least 0.39 for " + Integer.toHexString(border),
-                    fillHsl[2] >= 0.39f);
-            assertTrue("Fill lightness must stay <= 0.63 so white text stays readable for " + Integer.toHexString(border),
-                    fillHsl[2] <= 0.63f);
+            assertTrue("Fill lightness must be at least 0.41 for " + Integer.toHexString(border),
+                    fillHsl[2] >= 0.41f);
+            assertTrue("Fill lightness must stay <= 0.61 so white text stays readable for " + Integer.toHexString(border),
+                    fillHsl[2] <= 0.61f);
+            assertTrue("Fill saturation must stay <= 0.67 to avoid neon glare for " + Integer.toHexString(border),
+                    fillHsl[1] <= 0.67f);
             if (borderHsl[2] < 0.45f) {
                 assertTrue("Dark border should get a lighter fill for " + Integer.toHexString(border),
                         fillHsl[2] > borderHsl[2]);
             }
         }
+    }
+
+    @Test
+    public void customBookColorsPersistAndResetCleanly() {
+        assertNull(BookColors.customDayColor(context, HymnGroup.E));
+        assertEquals(HymnGroup.E.getDayColor(), BookColors.dayColor(context, HymnGroup.E));
+        assertEquals(HymnGroup.E.getNightColor(), BookColors.nightColor(context, HymnGroup.E));
+
+        Map<HymnGroup, Integer> overrides = new EnumMap<>(HymnGroup.class);
+        overrides.put(HymnGroup.E, 0xFF9C27B0);   // English -> Purple
+        overrides.put(HymnGroup.GK, 0xFF2E7D32);  // Greek -> Forest Green
+        BookColors.saveCustomColors(context, overrides);
+
+        assertEquals(Integer.valueOf(0xFF9C27B0), BookColors.customDayColor(context, HymnGroup.E));
+        assertEquals(0xFF9C27B0, BookColors.dayColor(context, HymnGroup.E));
+        assertEquals(0xFFCE93D8, BookColors.nightColor(context, HymnGroup.E));
+
+        assertEquals(0xFF2E7D32, BookColors.dayColor(context, HymnGroup.GK));
+        assertEquals(0xFF66BB6A, BookColors.nightColor(context, HymnGroup.GK));
+
+        // Reset English to null and Greek to its built-in default
+        overrides.put(HymnGroup.E, null);
+        overrides.put(HymnGroup.GK, HymnGroup.GK.getDayColor());
+        BookColors.saveCustomColors(context, overrides);
+
+        assertNull(BookColors.customDayColor(context, HymnGroup.E));
+        assertNull(BookColors.customDayColor(context, HymnGroup.GK));
+        assertEquals(HymnGroup.E.getDayColor(), BookColors.dayColor(context, HymnGroup.E));
+        assertEquals(HymnGroup.GK.getDayColor(), BookColors.dayColor(context, HymnGroup.GK));
     }
 }

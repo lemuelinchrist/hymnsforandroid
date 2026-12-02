@@ -105,12 +105,12 @@ Before any screen opens, `HymnsApplication` sets the night mode from the Theme s
 -   **Role:** The Settings screen: one scrolling page of cards (`layout/settings_activity.xml`), no `PreferenceFragment`.
 -   **Responsibilities:**
     -   Each control reads and writes the default shared preferences under the keys the rest of the app reads
-        (`FontSize`, `theme`, `keepDisplayOn`, `youtubeSearch`, `similarTune`, `sheetMusicType`, `disableLanguages`).
+        (`FontSize`, `theme`, `keepDisplayOn`, `youtubeSearch`, `similarTune`, `sheetMusicType`, `disableLanguages`, `bookColor_<CODE>`).
         `xml/root_preferences.xml` is no longer shown: it only holds the default values, which `HymnsActivity` loads at start.
     -   `MaxWidthLinearLayout` keeps the page a centred column at most 640 dp wide on tablets.
     -   The Text size and Theme rows (each opens a popup: a slider with a sample stanza (`layout/dialog_text_size.xml`) for the size, four small theme pictures from `layout/settings_theme_tile.xml` for the theme) and the Piano | Guitar switch are built here;
         the switch rows and the other rows are `SettingsRow` views (`rowIcon`, `rowTitle`, `rowSummary`, `rowTrailing`).
-    -   The Hymn books row opens `HymnBooksDialog` (the books list; also counts the hymns per book for the drawer).
+    -   The Hymn books row opens `HymnBooksDialog` (the books list with per-book colour chooser backed by `BookColors.PRESETS` and `bookColor_<CODE>`; also counts the hymns per book for the drawer).
     -   "Favorites" opens `logbook/FavoritesBackup`'s dialog (also used by the Favorites tab's Back up / Restore bar,
         and by `logbook/RestoreFavoritesActivity`, which opens a backup file tapped in another app).
     -   "Chord edits" opens `logbook/ChordEditsBackup`'s dialog: the sheets whose chords were changed on this device, Export
