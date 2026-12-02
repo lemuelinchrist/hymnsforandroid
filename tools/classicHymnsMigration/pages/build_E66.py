@@ -35,11 +35,11 @@ ALTO = [
     bar('C4'),
     bar('Eb4 Eb4 Eb4 Eb4/.5 C4/.5'),
     bar('Db4 Db4 Bb3 Ab3'),
-    bar('Bb3 C4 Db4 Eb4'),
+    bar('Bb3 C4 Db4 Db4'),   # (beat 4: D-flat, below the line, as in bar 12; first read as E-flat, put right by pages/read_page.py)
     bar('Eb4/3 Eb4'),
     bar('Eb4 G4 Eb4 Ab4'),
     bar('F4 F4 F4 F4'),
-    bar('F4 Db4 Db4 Db4'),
+    bar('F4 Db4/.5 Db4/.5 Db4 Db4'),   # (two eighths under 'a-way', as printed)
     bar('C4/3 C4'),
     bar('Eb4 Eb4 Eb4 Eb4/.5 C4/.5'),
     bar('Db4/1.5 Eb4/.5 Db4/.5 C4/.5 Ab3'),
