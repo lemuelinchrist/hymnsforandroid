@@ -546,3 +546,9 @@ E895, E97) and E379, E393 and E992 (another number of bars).
   reduction of the printed piano setting (alto and tenor from the right hand's chords, the bass the left hand's waltz notes);
   Original chords by hand (polish_auto heard an alto F as F-sharp: the tenor's F-sharp in the same bar on the other staff).
 - E8's fermatas: `requiredFermata` may be a number, how many times its written length a fermata note lasts (true = 2); E8 is 3.
+- E50 plays at 120 bpm (was 110), on the reader's word; its tune-mates (E270, E354, E1352) keep 70. The batch was accepted and
+  merged to master on 2026-12-02 (41 new sheets, E847 respelled).
+- E501 (with E1403) is set aside: the hymnal prints another tune than the one sung (hymnal.net's), and the reader wants the printed
+  one kept as well, as a second tune of the hymn, not as a level of one sheet. That waits for the multiple-tunes feature
+  (docs/FEATURE_MULTIPLE_TUNES.md). Both stay on hymnal.net's melody-only sheets and are out of SCANS.tsv; the photo is kept in
+  the scanner's store (its `scans` record for E501).
