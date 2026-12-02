@@ -585,3 +585,17 @@ E895, E97) and E379, E393 and E992 (another number of bars).
   before it in the bar is dropped. By hand: E1311 bars 2 and 6 D♭7/F (B natural, the MIDI's), E320 bar 8 G7.
 - fix_naturals.py now reads a plain voice note (xml:id v...) as natural.
 - E48 (photo added later; with E463, E646, E710): built from its page as the batch above; no triplets on it.
+
+## 33. The fourth photo batch (2026-12-02)
+
+- Twelve pages, all right and complete by check_page.py: E123 (its MIDI voices replaced), E130, E139 (its MIDI voices replaced),
+  E152, E167 (with E242), E172, E173, E174, E175 (with E1314), E176 (with E377), E178 (with E428, E624), E180 (two photos): 17 sheets.
+  Helpers 65,000 to 170,000 tokens a page; a usage limit stopped ten of them halfway and they went on where they stopped.
+- `pages/build_page.py` writes rests as printed ('r', 'r/.5', 'r/2' ...: a gap the voice leaves, which layer_xml writes as a rest)
+  and a triplet of three quarters over two beats ('/2t' three times, E152). Before, rests were held notes (E82, E91, E702 still are).
+- E242 sings E167's tune a whole step lower with even eighths where E167's page has dotted ones: pages/voices/E242.py is E167's
+  with SHIFT -4 and the dotted pairs as eighths. E1314 holds one note where E175 has two (bar 3): E175's voices fit it.
+- E172's bass starts on a high D in unison with the tenor and walks down chromatically (measured against the staff lines; the
+  helper's reading). E178 prints the alto below the tenor in bars 8, 19 and 20: kept as printed.
+- Original chords: a chord is named from the voices that sound; where the tenor and bass rest (E123, E139, E173 choruses) the
+  lowest singing voice is not written as a slash bass.

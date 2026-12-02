@@ -1,0 +1,62 @@
+# E130, from the printed page (photo 2026-12-02); the page is in G major (one sharp)
+SHIFT = -2
+ALTO = [
+    bar('B3 B3 D4 D4'),
+    bar('C4 C4 B3 B3'),
+    bar('E4 D#4 E4 F#4'),
+    bar('G4 G4 F#4/2'),
+    bar('E4/1.5 E4/.5 D4 D4'),
+    bar('D4 D4 D4 D4'),
+    bar('D4 D4 E4 D4'),
+    bar('D4 C#4 D4/2'),
+    bar('D4/1.5 D4/.5 D4 D4'),
+    bar('D4/1.5 D4/.5 D4 G4'),
+    bar('D4 D4 D4 D4'),
+    bar('D4 C#4 D4/2'),
+    bar('B3 B3 D4 D4'),
+    bar('C4 C4 B3 B3'),
+    bar('D#4/1.5 D#4/.5 E4/2'),
+    bar('F#4/1.5 F#4/.5 G4/2'),
+    bar('G4 G4 F#4 G4'),   # beat 4: the alto holds G4 under the soprano's triplet
+    bar('D4 D4 D4/2'),
+]
+TENOR = [
+    bar('G3 G3 G3 G3'),
+    bar('A3 A3 G3 G3'),
+    bar('G3 B3 B3 D4'),   # beat 4: D natural (cancels the D-sharp)
+    bar('D4 D4 D4/2'),
+    bar('A3/1.5 A3/.5 F#3 A3'),
+    bar('F#3 G3 A3 B3'),
+    bar('A3 G3 G3 F#3'),
+    bar('F#3 G3 F#3/2'),
+    bar('A3/1.5 B3/.5 A3 F#3'),
+    bar('B3/1.5 C4/.5 B3 B3'),
+    bar('G3 F#3 G3 A3'),
+    bar('B3 A3 A3/2'),
+    bar('G3 G3 G3 G3'),
+    bar('A3 A3 G3 G3'),
+    bar('F#3/1.5 F#3/.5 G3/2'),
+    bar('A3/1.5 A3/.5 B3/2'),
+    bar('C4 D4 D4 D4'),
+    bar('A3 A3 B3/2'),
+]
+BASS = [
+    bar('G2 G2 B2 B2'),
+    bar('D3 D3 G2 G2'),
+    bar('C3 B2 E3 D3'),
+    bar('G3 B2 D3/2'),
+    bar('C#3/1.5 C#3/.5 D3 F#2'),
+    bar('B2 B2 A2 G3'),
+    bar('F#3 E3 A2 B2'),
+    bar('A2 A2 D3/2'),
+    bar('F#3/1.5 G3/.5 F#3 D3'),
+    bar('G3/1.5 A3/.5 G3 G3'),
+    bar('B2 D3 G3 F#3'),
+    bar('E3 A2 D3/2'),
+    bar('G2 G2 B2 B2'),
+    bar('D3 D3 G2 G2'),
+    bar('B2/1.5 B2/.5 E3/2'),
+    bar('D3/1.5 D3/.5 G3/2'),
+    bar('C4 B3 A3 G3/.5 B2/.5'),   # beat 4: two straight eighths under the soprano's triplet
+    bar('D3 D3 G3/2'),
+]
