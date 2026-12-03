@@ -623,7 +623,7 @@ INSERT INTO hymns VALUES('E594','Witness Lee (1905-1997)','From Franz Joseph Hay
 INSERT INTO hymns VALUES('E595','Margaret E. Barber, adapted (1869-1930)','Robert Lowry (1826-1899)',NULL,'There is always something over,','E','G Major','Experience of Christ','8.7.8.7.D. with repeat.','595','His Overflowing Satisfaction','6/4','333321511327123',NULL,NULL,'CS434,T589,ZS434,POL256,G250,RUS429,S461,F595,T595,CB595,POR595,',NULL,NULL);
 INSERT INTO hymns VALUES('E596','Sister Eva of Friedenshort, adapted','George Coles Stebbins (1846-1945)',NULL,'Mine is the earth, the worlds in all their fulness;','E','Bb Major','Experience of Christ','11.10.11.10.','596','General','4/4','53465712715',NULL,NULL,'POR596,',NULL,NULL);
 INSERT INTO hymns VALUES('E597','Charles Wesley (1707-1788)','Arranged from George Frederick Handel (1685-1759)',NULL,'I know that my Redeemer lives','E','C Major','Experience of Christ','8.6.8.6.','597','General','3/4','5132164343',NULL,NULL,',FR120,POR597,S491,',NULL,NULL);
-INSERT INTO hymns VALUES('E598','Christian Friedrich Richter (1676-1711)','Edward John Hopkins, adapted (1818-1901)',NULL,'All fair within those children of the light,','E','F Major','Experience of Christ','10.10.10.10.8.8.8.8.','598','General','4/4','5565117123',NULL,NULL,'C440,POR598,J440,T598,I440,K440,Z440,',NULL,NULL);
+INSERT INTO hymns VALUES('E598','Christian Friedrich Richter (1676-1711)','Edward John Hopkins, adapted (1818-1901)',NULL,'All fair within those children of the light,','E','F Major','Experience of Christ','10.10.10.10.8.8.8.8.','598','General','4/4','05565117123112133',NULL,NULL,'C440,POR598,J440,T598,I440,K440,Z440,',NULL,NULL);
 INSERT INTO hymns VALUES('E599','William Tidd Matson (1833-1899)','W. Moore',NULL,'Lord, I was blind; I could not see','E','F Major','Experience of Christ','8.8.8.8.','599','General','4/2','3321362171',NULL,NULL,'BF106,POR599,RUS435,POL258,S492,',NULL,NULL);
 INSERT INTO hymns VALUES('E600','Isaac Watts (1674-1748)','Thomas Hastings (1784-1872)',NULL,'My God, my Portion, and my Love,','E','G Major','Experience of God','8.6.8.6. with repeat.','600','As the Everlasting Portion','6/8','51122321566165',NULL,'Psalms 16,Psalms 90,','POR600,K441,T600,J441,RUS436,FR234,I441,POL259,UR600,BUR359,FRY13,C441,TA600,CB600,BF78,S493,Z441,',NULL,NULL);
 INSERT INTO hymns VALUES('E601','Anna Laetitia Waring (1823-1910)','Swiss melody','OH, PEACE OF GOD THAT PASSETH THOUGHT,','My heart is resting, O my God,','E','A Major','Experience of God','8.6.8.6.D.','601','As the Everlasting Portion','3/4','55655655153335432',NULL,NULL,'POR601,',NULL,NULL);
@@ -1812,7 +1812,7 @@ INSERT INTO hymns VALUES('C436','','','隨從那靈而行，','基督是我生�
 INSERT INTO hymns VALUES('C437','','','哦，祂豐滿我不能言！','寧捨世界而要基督，','C','降D大調3/4','經歷基督','8787副','437','因祂滿足',NULL,' 5451176554346523','E1025',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('C438','','','耶穌，耶穌，','我已揀選主耶穌，','C','降B大調6/8','經歷基督','特副','438','因祂滿足',NULL,' 5566116355663',NULL,NULL,'I438,Z438,UR8438,',NULL,'耶穌耶穌我揀選主');
 INSERT INTO hymns VALUES('C439','','','都因著祢！','今日我心因歡樂而歌唱，','C','C大調4/4','經歷基督','10 10 10 10副','439','一般',NULL,' 1765545635',NULL,NULL,'I439,Z439,',NULL,'都因著你');
-INSERT INTO hymns VALUES('C440','','',NULL,'外面雖被曠野太陽曬黑，','C','降A大調4/4','經歷基督','10 10 10 10 8 8 8 8','440','一般',NULL,' 5565117123','E598',NULL,NULL,NULL,NULL);
+INSERT INTO hymns VALUES('C440','','',NULL,'外面雖被曠野太陽曬黑，','C','降A大調4/4','經歷基督','10 10 10 10 8 8 8 8','440','一般',NULL,'05565117123112133','E598',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('C441','','',NULL,'我神、我愛、我的永分，','C','降A大調6/4','經歷神','8686重','441','作永遠的分',NULL,' 51122321566165','E600',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('C442','','','神的宏恩將我重生，','當我已為撒但所擄，','C','降B大調6/4','經歷神','8888副','442','作生命',NULL,' 34453321535772665',NULL,NULL,'I442,Z442,',NULL,NULL);
 INSERT INTO hymns VALUES('C443','','',NULL,'何等榮耀！何等神聖！','C','C大調4/4','經歷神','878787','443','作生命',NULL,' 1231345517653221','E602',NULL,NULL,NULL,NULL);
@@ -8190,7 +8190,7 @@ INSERT INTO hymns VALUES('Z436','','','随从那灵而行，','基督是我生�
 INSERT INTO hymns VALUES('Z437','','','哦，祂丰满我不能言！','宁舍世界而要基督，','Z','降D大调3/4','经历基督','8787副','437','因祂满足','','5451176554346523','E1025','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z438','','','耶稣，耶稣，','我已拣选主耶稣，','Z','降B大调6/8','经历基督','特副','438','因祂满足','','5566116355663','C438','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z439','','','都因著祢！','今日我心因欢乐而歌唱，','Z','C大调4/4','经历基督','10 10 10 10副','439','一般','','1765545635','C439','',NULL,NULL,NULL);
-INSERT INTO hymns VALUES('Z440','','','','外面虽被旷野太阳晒黑，','Z','降A大调4/4','经历基督','10 10 10 10 8 8 8 8','440','一般','','5565117123','E598','',NULL,NULL,NULL);
+INSERT INTO hymns VALUES('Z440','','','','外面虽被旷野太阳晒黑，','Z','降A大调4/4','经历基督','10 10 10 10 8 8 8 8','440','一般','','05565117123112133','E598','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z441','','','','我神、我爱、我的永分，','Z','降A大调6/4','经历神','8686重','441','作永远的分','','51122321566165','E600','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z442','','','神的宏恩将我重生，','当我已为撒但所掳，','Z','降B大调6/4','经历神','8888副','442','作生命','','34453321535772665','C442','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z443','','','','何等荣耀！何等神圣！','Z','C大调4/4','经历神','878787','443','作生命','','1231345517653221','E602','',NULL,NULL,NULL);
