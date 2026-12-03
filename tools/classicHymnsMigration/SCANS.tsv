@@ -1,17 +1,7 @@
 hymn	tune	voices	why a scan of the printed page is wanted
 E199	332134535234323	no	no four-part MIDI (other): nothing to take the voices from
 E200	532177615	no	no four-part MIDI (other): nothing to take the voices from
-E219	5565117123	no	MIDI refused: the MIDI is not a four-part setting: 3.2 lower notes per melody note, 23% sixteenths
-E223	324332116165132	no	no four-part MIDI (piano): nothing to take the voices from
-E224	33531233353123	no	no four-part MIDI (one-line): nothing to take the voices from
-E225	3123543321	no	MIDI refused: the MIDI is not a four-part setting: 3.0 lower notes per melody note, 22% sixteenths
-E226	33335432222432	no	MIDI refused: the MIDI is not a four-part setting: 3.7 lower notes per melody note, 28% sixteenths
-E228	123343323211253	no	no four-part MIDI (piano): nothing to take the voices from
 E235	351323217651	no	no four-part MIDI (other): nothing to take the voices from
-E240	1231345364534231	no	MIDI refused: the MIDI is not a four-part setting: 3.4 lower notes per melody note, 33% sixteenths
-E245	556535112161	no	no four-part MIDI (other): nothing to take the voices from
-E258	5565117123	no	MIDI refused: the MIDI is not a four-part setting: 3.2 lower notes per melody note, 23% sixteenths
-E266	3556121332354671	no	MIDI refused: the MIDI is not a four-part setting: 2.3 lower notes per melody note, 29% sixteenths
 E267	332156123456532	no	no four-part MIDI (other): nothing to take the voices from
 E287	536353671675	no	MIDI refused: the MIDI is not a four-part setting: 1.3 lower notes per melody note, 0% sixteenths
 E292	1151313543532121	no	no four-part MIDI (piano): nothing to take the voices from
@@ -48,7 +38,6 @@ E541	11765353212	no	MIDI refused: the MIDI is not a four-part setting: 3.5 lower
 E551	34555553211765	no	no four-part MIDI (piano): nothing to take the voices from
 E554	553217655523476765	yes	voiced from a mostly four-part MIDI with piano-like bars (lower voices in unison or octaves); voices kept for now
 E566	554332117671	no	MIDI refused: the MIDI is not a four-part setting: 3.2 lower notes per melody note, 29% sixteenths
-E569	324332116165132	no	no four-part MIDI (piano): nothing to take the voices from
 E577	3532253213176	no	MIDI refused: 22 melody notes are not the top voice of the MIDI
 E579	556567715565712	no	MIDI refused: 25 melody notes are not the top voice of the MIDI
 E580	5556543451166671176655	no	no four-part MIDI (piano): nothing to take the voices from
@@ -61,12 +50,10 @@ E639	3315344123	no	no four-part MIDI (one-line): nothing to take the voices from
 E644	3332164321752343121765	no	MIDI refused: 18 melody notes are not the top voice of the MIDI
 E663	33221555662443326	no	no four-part MIDI (piano): nothing to take the voices from
 E670	513212156176165	yes	voiced from a mostly four-part MIDI with piano-like bars (lower voices in unison or octaves); voices kept for now
-E671	3123543321	no	MIDI refused: the MIDI is not a four-part setting: 3.0 lower notes per melody note, 22% sixteenths
 E678	556543	yes	voiced from a mostly four-part MIDI with piano-like bars (lower voices in unison or octaves); voices kept for now
 E708	555176534446543	no	MIDI refused: the MIDI is not a four-part setting: 2.8 lower notes per melody note, 0% sixteenths
 E715	53213517	no	MIDI refused: the MIDI is not a four-part setting: 2.8 lower notes per melody note, 16% sixteenths
 E720	512333212571244323	no	no four-part MIDI (other): nothing to take the voices from
-E739	5565117123	no	MIDI refused: the MIDI is not a four-part setting: 3.2 lower notes per melody note, 23% sixteenths
 E751	11765353212	no	MIDI refused: the MIDI is not a four-part setting: 3.5 lower notes per melody note, 31% sixteenths
 E754	56175123	no	no four-part MIDI (one-line): nothing to take the voices from
 E758	135555331355553	no	no four-part MIDI (piano): nothing to take the voices from
@@ -75,7 +62,6 @@ E775	513212156176165	yes	voiced from a mostly four-part MIDI with piano-like bar
 E817	13516543325665	no	MIDI refused: the MIDI is not a four-part setting: 3.5 lower notes per melody note, 39% sixteenths
 E841	33321643217	no	no four-part MIDI (piano): nothing to take the voices from
 E853	511321234543432	no	no four-part MIDI (piano): nothing to take the voices from
-E868	3123543321	no	MIDI refused: the MIDI is not a four-part setting: 3.0 lower notes per melody note, 22% sixteenths
 E870	5333333331714	no	no four-part MIDI (piano): nothing to take the voices from
 E871	555556522123	no	no four-part MIDI (one-line): nothing to take the voices from
 E877	5333333331714	no	no four-part MIDI (piano): nothing to take the voices from
@@ -131,7 +117,6 @@ E1096	176121756771	no	MIDI refused: the MIDI is not a four-part setting: 3.9 low
 E1097	513331355553222123	no	no four-part MIDI (piano): nothing to take the voices from
 E1100	551513225551321	yes	voiced; the MIDI has some broken-chord figures in the lower voices (score 0.09, just under the 0.10 of section 8): listen
 E1101	555554351233321	no	no four-part MIDI (piano): nothing to take the voices from
-E1111	324332116165132	no	no four-part MIDI (piano): nothing to take the voices from
 E1118	5111565556555	no	no four-part MIDI (piano): nothing to take the voices from
 E1125	332117615	no	MIDI refused: the MIDI is not a four-part setting: 3.0 lower notes per melody note, 41% sixteenths
 E1132	11327113455565	no	MIDI refused: 28 melody notes are not the top voice of the MIDI
