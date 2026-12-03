@@ -618,3 +618,12 @@ E895, E97) and E379, E393 and E992 (another number of bars).
 - E245 (2026-12-03): the printed page is right where hymnal.net's melody differs (bars 7 and 22 took the lower note of a chord:
   D4 for F4): the sheet's melody follows the page; voices from the page. E598 (31 bars) only shares the first 14 bars with
   E219's tune: it has its own scanner entry (v8) and needs its own tune code.
+
+## 36. Seventh photo batch (2026-12-03)
+
+- E199 (second page now there), E235 (verse page + chorus page: the reader wants the verse page first), E267, E287, E292, E303,
+  E306, E307, E310, E325, E337, E340, E341, E345 and tune-mates, plus E598 (built the day before): 22 sheets.
+- Curved pages (E303, E307, E337, E340, E341, E345): the reader loses the staff lines toward the right edge and its pitches
+  drift 1-2 steps; helpers re-tracked the lines (a wrapper of the reader, not in the repo) and measured heads by hand. The
+  reader also guesses the key signature wrong on some pages (E306: it assumed sharps, the page has flats; E345): check it first.
+- Helpers: three at a time, the quota ran out twice with more.
