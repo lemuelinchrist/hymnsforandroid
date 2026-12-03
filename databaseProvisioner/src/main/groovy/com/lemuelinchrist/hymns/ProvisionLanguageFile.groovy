@@ -50,6 +50,8 @@ class ProvisionLanguageFile {
     Integer stanzaCounter = 0;
     Integer stanzaOrderCounter = 0;
     String line
+    String videoLink = null
+    String soundcloudLink = null
     Iterator<String> iterator
     HymnsEntity hymn = null;
     StanzaEntity stanza = null;
@@ -67,6 +69,7 @@ class ProvisionLanguageFile {
             def provisioner = new ProvisionLanguageFile(group)
             provisioner.removeHymns()
             provisioner.provision()
+            if (group in ["POR", "POY", "POL"]) EditorLinks.write(group)
             println "${group} import finished!!!!!"
         }
     }
@@ -146,6 +149,8 @@ class ProvisionLanguageFile {
 
         println hymn
         dao.save(hymn)
+        if (videoLink != null) { EditorLinks.record(group, hymn.getId(), "youtube", videoLink); videoLink = null }
+        if (soundcloudLink != null) { EditorLinks.record(group, hymn.getId(), "soundcloud", soundcloudLink); soundcloudLink = null }
         // dao.save() links the hymn back from its parent only; another Related: needs the reverse link too
         (hymn.related - [hymn.parentHymn]).findAll { it?.trim() && dao.find(it) != null }.each { dao.addRelatedHymn(it, hymn.id) }
         hymn = null
@@ -207,6 +212,13 @@ class ProvisionLanguageFile {
                     hymn.setRelatedString(related)
                     hymn.parentHymn = parentOf(hymn.related)
                 }
+            } else if (line.toLowerCase().startsWith("video:") || line.toLowerCase().startsWith("soundcloud:") || line.toLowerCase().startsWith("music soundcloud:")) {
+                // links of the editor's recordings: see EditorLinks and docs/EDITOR_LINKS.md (only the books that have a sync)
+                if (!(group in ["POR", "POY", "POL"])) {
+                    throw new RuntimeException("${hymn.id}: links in the file are not supported for the ${group} book yet: " + line)
+                }
+                String url = line.substring(line.indexOf(":") + 1).trim()
+                if (line.toLowerCase().startsWith("video:")) videoLink = url else soundcloudLink = url
             } else if (line.startsWith("Verses:")) {
                 hymn.verse = line.substring(line.indexOf(":") + 1).trim()
             } else if (line.startsWith("Hymn code")) {

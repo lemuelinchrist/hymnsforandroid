@@ -40,6 +40,13 @@ with all the hymns. A row whose database `url` is empty is keyed `(no url)/<hymn
 The scripts that read this file ignore the soundcloud rows because they look up YouTube video ids, channels and album ids
 (`link_meta.py`, `check_all_channels.py`, `update_descriptions.py`, `download_albums.py` on the media host: keep it that way).
 
+## Links the book's editor writes in the book's text file
+
+`Video:` / `Soundcloud:` lines under a hymn in `Spanish2026.txt`, the Spanish Youth, German Youth, Portuguese and Polish files are not saved by
+the Provision scripts any more: `sync_editor_links.py <book>` merges them into this file (column `editor file`, priority 1, the file wins
+over the hymns of a row) and the import writes them. Spanish, German, Portuguese and Polish LSM / NYCYPCD recordings are priority 2.
+Run `python3 -I tools/youtube-monitor/sync_editor_links.py spanish --dry-run` to see what a file would change. Details: `docs/EDITOR_LINKS.md`.
+
 ## Updating HymnsForAndroid descriptions and titles
 
 `update_descriptions.py` updates the title (`<title> - <ID>`) and description (web app link, sheet music note when `app/src/main/assets/sheetMei/<ID>.mei` exists, and lyrics from `hymns.sqlite`) of `HymnsForAndroid` videos in `recordings.tsv` via the YouTube Data API v3. See the `match-youtube-songs` skill for credentials, venv setup, and usage (`--video <ID> --show`, `--apply`).

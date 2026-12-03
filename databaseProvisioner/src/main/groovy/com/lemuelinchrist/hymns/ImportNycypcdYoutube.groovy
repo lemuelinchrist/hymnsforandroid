@@ -9,6 +9,8 @@ import com.lemuelinchrist.hymns.lib.beans.LinkEntity
  * platform youtube and status linked, one entry per hymn of the `hymns` column. When {@link #PREFER_SOUNDCLOUD} is true (the default),
  * rows that have a `soundcloud url` twin are imported as kind `soundcloud` with that URL, and rows without one fall back to kind `youtube`.
  * Flip {@link #PREFER_SOUNDCLOUD} to false (or pass `--youtube`) to import all rows as YouTube links instead.
+ * A row with a value in the `editor file` column (a link the book's editor wrote in the book's text file, merged by
+ * tools/youtube-monitor/sync_editor_links.py; docs/EDITOR_LINKS.md) is imported too, on either platform, even without publisher and album.
  * `link label` is the publisher (who made the recording), `album / playlist`
  * the album without a trailing "(by ...)", `instrumental` = 1, `priority` and `link order` decide the order. Label and album may be empty, never the
  * YouTube channel; a row with neither is skipped (it is a link added by hand in the database, which the import never deletes). Sung recordings are
@@ -90,7 +92,7 @@ class ImportNycypcdYoutube {
 
         def entries = []
         int idx = 0
-        def addEntry = { String hymnId, String vid, String scUrl, String label, String album, boolean inst, int prio ->
+        def addEntry = { String hymnId, String vid, String scUrl, String label, String album, boolean inst, int prio, boolean scOnly ->
             String targetKey
             if (inst) {
                 targetKey = resolveTune(dao, hymnId, lazyTunes)
@@ -98,29 +100,33 @@ class ImportNycypcdYoutube {
                 if (dao.find(hymnId) == null) throw new Exception("Hymn $hymnId does not exist")
                 targetKey = hymnId
             }
-            entries << [targetKey: targetKey, vid: vid, scUrl: scUrl, parts: [hymnId, vid, label, album, inst ? "instrumental" : ""] as String[], prio: prio, inst: inst ? 1 : 0, idx: idx++]
+            entries << [targetKey: targetKey, vid: vid, scUrl: scUrl, scOnly: scOnly, parts: [hymnId, vid, label, album, inst ? "instrumental" : ""] as String[], prio: prio, inst: inst ? 1 : 0, idx: idx++]
         }
         if (recFile == null) throw new Exception("recordings.tsv not found")
         def lines = recFile.readLines("UTF-8")
         def header = lines[0].split("\t", -1).toList()
         def col = { String n -> int i = header.indexOf(n); if (i < 0) throw new Exception("recordings.tsv has no column $n"); i }
         int cVid = col("video id"), cStatus = col("status"), cHymns = col("hymns"), cLabel = col("link label"), cAlbum = col("album / playlist"),
-            cPlat = col("platform"), cInst = col("instrumental"), cSc = header.indexOf("soundcloud url"), cOrd = header.indexOf("link order")
+            cPlat = col("platform"), cInst = col("instrumental"), cSc = header.indexOf("soundcloud url"), cOrd = header.indexOf("link order"),
+            cUrl = header.indexOf("url"), cEd = header.indexOf("editor file")
         int skipped = 0
         lines.drop(1).each { l ->
             if (!l.trim()) return
             def c = l.split("\t", -1)
-            if (c[cPlat] != "youtube" || c[cStatus] != "linked") return
+            // a row the book's editor lists (column `editor file`) is imported on either platform, with or without publisher and album
+            boolean editor = cEd >= 0 && c.length > cEd && c[cEd].trim()
+            if (c[cStatus] != "linked" || !(c[cPlat] == "youtube" || (editor && c[cPlat] == "soundcloud"))) return
             String label = c[cLabel].trim()
             String album = c[cAlbum].replaceAll('\\s*\\(by [^)]*\\)\\s*$', "").trim()
             if (album == "videos") album = ""     // the channel's "all videos" list is not an album
-            if (!label && !album) { skipped++; println "Skipped ${c[cVid]} (no label and no album: a link added by hand)"; return }
+            if (!label && !album && !editor) { skipped++; println "Skipped ${c[cVid]} (no label and no album: a link added by hand)"; return }
             String vid = c[cVid].trim()
             String scUrl = cSc >= 0 && c.length > cSc ? c[cSc].trim() : ""
+            if (c[cPlat] == "soundcloud") scUrl = c[cUrl].trim()      // an editor's SoundCloud row: its own url
             boolean inst = c[cInst].trim() == "1"
             String ord = cOrd >= 0 && c.length > cOrd ? c[cOrd].trim() : ""
             int before = idx
-            c[cHymns].trim().split('\\s+').each { h -> addEntry(h, vid, scUrl, label, album, inst, priorities.containsKey(vid) ? priorities[vid] : 3) }
+            c[cHymns].trim().split('\\s+').each { h -> addEntry(h, vid, scUrl, label, album, inst, priorities.containsKey(vid) ? priorities[vid] : 3, c[cPlat] == "soundcloud") }
             // rows with a link order sort by it; the others come after them, in file order
             entries.eachWithIndex { e, i -> if (i >= entries.size() - (idx - before)) e.idx = (ord.isInteger() ? ord.toInteger() : 1000000 + before) * 100 + (i - (entries.size() - (idx - before))) }
         }
@@ -137,11 +143,11 @@ class ImportNycypcdYoutube {
             def parts = e.parts
             int n = (order[e.targetKey] ?: 0) + 1
             order[e.targetKey] = n
-            boolean useSoundCloud = preferSoundCloud && e.scUrl
+            boolean useSoundCloud = e.scOnly || (preferSoundCloud && e.scUrl)
             LinkEntity link = new LinkEntity()
             link.setHymnId(e.targetKey)
             link.setKind(useSoundCloud ? "soundcloud" : "youtube")
-            link.setLabel(parts.length > 2 ? parts[2].trim() : "NYCYPCD")
+            link.setLabel(parts.length > 2 && parts[2].trim() ? parts[2].trim() : null)
             link.setAlbum(parts.length > 3 && parts[3].trim() ? parts[3].trim() : null)
             link.setInstrumental(e.inst == 1 ? 1 : null)
             link.setUrl(useSoundCloud ? e.scUrl : "https://www.youtube.com/watch?v=" + e.vid)

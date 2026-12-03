@@ -207,3 +207,17 @@ task runSyncNewTunes(type: JavaExec) {
     args = [(project.findProperty('keys') ?: '').toString(), (project.findProperty('new') ?: 'false').toString(),
             (project.findProperty('limit') ?: '').toString(), (project.findProperty('refresh') ?: 'false').toString()]
 }
+
+// The recording links a book's editor writes in the book's text file (docs/EDITOR_LINKS.md): after a book is provisioned its links
+// (build/editor-links/<book>.tsv) are merged into recordings.tsv, and then every link of the database is written from recordings.tsv,
+// so a re-provision never loses a recording. Run the books you change in one Gradle call (each task starts with :sqlite:importSql).
+def editorLinkBooks = [runSpanish2026: 'spanish', runSpanishSupplement: 'spanish-youth', runGermanYouth: 'german-youth',
+                       runPortuguese: 'POR', runPortugueseYouth: 'POY', runPolish: 'POL']
+editorLinkBooks.each { taskName, book ->
+    def syncTask = tasks.register("syncEditorLinks${book.capitalize().replace('-', '')}", Exec) {
+        commandLine 'python3', '-I', '../tools/youtube-monitor/sync_editor_links.py', book
+        mustRunAfter taskName
+    }
+    tasks.named(taskName) { finalizedBy syncTask, 'runImportNycypcdYoutube' }
+    tasks.named('runImportNycypcdYoutube') { mustRunAfter syncTask, taskName }
+}

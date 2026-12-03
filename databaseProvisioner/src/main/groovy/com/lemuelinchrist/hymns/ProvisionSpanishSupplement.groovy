@@ -31,6 +31,7 @@ class ProvisionSpanishSupplement {
         spanish.removeSpanishHymns()
         spanish.provision();
 
+        EditorLinks.write("spanish-youth")
         println "end!!!!!"
     }
 
@@ -113,13 +114,13 @@ class ProvisionSpanishSupplement {
 
         println hymn
         dao.save(hymn)
-        // the links of the hymn go to the link table (kinds youtube and soundcloud), not among its stanzas
+        // the links of the hymn are not saved here: they go to recordings.tsv through sync_editor_links.py (EditorLinks, docs/EDITOR_LINKS.md)
         if(videoLink!=null) {
-            dao.saveLink(hymn.getId(), "youtube", videoLink, 1)
+            EditorLinks.record("spanish-youth", hymn.getId(), "youtube", videoLink)
             videoLink=null
         }
         if(soundcloudLink!=null) {
-            dao.saveLink(hymn.getId(), "soundcloud", soundcloudLink, 1)
+            EditorLinks.record("spanish-youth", hymn.getId(), "soundcloud", soundcloudLink)
             soundcloudLink=null
         }
     }

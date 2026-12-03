@@ -30,6 +30,7 @@ class ProvisionGermanYouth {
         def german = new ProvisionGermanYouth();
         german.removeGermanHymns()
         german.provision();
+        EditorLinks.write("german-youth")
         println "end!!!!!"
     }
 
@@ -107,9 +108,9 @@ class ProvisionGermanYouth {
 
         println hymn
         dao.save(hymn)
-        // the links of the hymn go to the link table (kind soundcloud), not among its stanzas
+        // the links of the hymn are not saved here: they go to recordings.tsv through sync_editor_links.py (EditorLinks, docs/EDITOR_LINKS.md)
         if(soundcloudLink!=null) {
-            dao.saveLink(hymn.getId(), "soundcloud", soundcloudLink, 1)
+            EditorLinks.record("german-youth", hymn.getId(), "soundcloud", soundcloudLink)
             soundcloudLink=null
         }
     }

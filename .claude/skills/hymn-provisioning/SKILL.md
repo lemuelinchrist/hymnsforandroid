@@ -150,7 +150,12 @@ For each changed hymn, decide which side is right. Fix the source `.txt` for any
 
 ## Gotcha: each script parses a different, hand-rolled set of field keywords
 
-**Links in the source files** (`Video:` / `Soundcloud:` lines of the Spanish and German youth files) become `link` rows of kind `youtube` / `soundcloud` (saved after the hymn with `Dao.saveLink`, deleted with the hymn by `Dao.delete`), not stanzas. A re-run of the Spanish Supplement drops the `related` entries other books added to its hymns (POY ones), so run `runPortugueseYouth` after it in the same Gradle call.
+**Links in the source files** (`Video:` / `Soundcloud:` lines of the Spanish, Spanish Youth, German Youth, Portuguese and Polish files): the
+Provision scripts do **not** save them. They write `databaseProvisioner/build/editor-links/<book>.tsv` (`EditorLinks.groovy`),
+`tools/youtube-monitor/sync_editor_links.py <book>` merges it into `recordings.tsv` (column `editor file`: his file wins, priority 1; the LSM /
+NYCYPCD recordings of these languages are priority 2), and `ImportNycypcdYoutube` writes every link of the database from `recordings.tsv`. The
+Gradle tasks of those books are finalized by the sync and the import, so a re-provision never loses a recording; run the books you change in **one**
+Gradle call, then `:sqlite:exportSql` and `python3 -I tools/youtube-monitor/build_recordings.py`. See `docs/EDITOR_LINKS.md`.
 
 `createNewHymn()` in each `Provision*.groovy` is a small state machine keyed on literal line prefixes like `Subject:`, `Related:`, `Meter:`, `Verses:`, `Soundcloud:`. **These keyword sets are not shared across scripts** — one script recognizing a field doesn't mean another does.
 

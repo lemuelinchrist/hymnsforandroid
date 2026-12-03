@@ -131,14 +131,18 @@ public class Dao {
 
     /**
      * Deletes the recordings that ImportNycypcdYoutube wrote: the youtube or soundcloud rows with a publisher or an album,
-     * excluding hand-added "SoundCloud N" rows. Rows with neither publisher nor album are the links a book's editor gave
-     * (the youth books) and stay.
+     * excluding hand-added "SoundCloud N" rows; and, for the books whose files have a sync (S, SY, GY, POR, POY, POL), the
+     * rows with neither publisher nor album: the links a book's editor wrote in the file, which the import writes again from
+     * recordings.tsv. Such rows on other books are links added by hand and stay.
      */
     public void deleteImportedRecordings() {
         em.getTransaction().begin();
         em.createNativeQuery("delete from link where kind in ('youtube', 'soundcloud')"
-                + " and (coalesce(label, '') <> '' or coalesce(album, '') <> '')"
-                + " and coalesce(label, '') not like 'SoundCloud %'")
+                + " and ((coalesce(label, '') <> '' or coalesce(album, '') <> '')"
+                + " and coalesce(label, '') not like 'SoundCloud %'"
+                // the links of a book's editor (no publisher, no album) of the books whose files have a sync: imported from recordings.tsv too
+                + " or (coalesce(label, '') = '' and coalesce(album, '') = ''"
+                + " and hymn_id in (select _id from hymns where hymn_group in ('S', 'SY', 'GY', 'POR', 'POY', 'POL'))))")
                 .executeUpdate();
         em.getTransaction().commit();
     }
