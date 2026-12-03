@@ -3,7 +3,7 @@ BEGIN TRANSACTION;
 CREATE TABLE SEQUENCE (SEQ_NAME VARCHAR(50) NOT NULL, SEQ_COUNT NUMBER(19), PRIMARY KEY (SEQ_NAME));
 INSERT INTO SEQUENCE VALUES('SEQ_GEN',X'3530');
 INSERT INTO SEQUENCE VALUES('stanza',433897);
-INSERT INTO SEQUENCE VALUES('link',184974);
+INSERT INTO SEQUENCE VALUES('link',184975);
 INSERT INTO SEQUENCE VALUES('related',X'36323439');
 CREATE TABLE IF NOT EXISTS "hymns" (
 	 "_id" VARCHAR NOT NULL,
@@ -17025,7 +17025,7 @@ INSERT INTO hymns VALUES('BF592','Melody of Lilies','Melody of Lilies',NULL,'Inh
 INSERT INTO hymns VALUES('BF593',NULL,NULL,'O Lord Jesus,','Inside of you and me the Lord is flowing.','BF','C Major','Experience of Christ',NULL,'593',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'Inside of you and me');
 INSERT INTO hymns VALUES('BF594',NULL,NULL,NULL,'Jesus answered and said to him,','BF','C Major','Scriptures for Singing',NULL,'594',NULL,NULL,NULL,NULL,'John 14:23,',NULL,NULL,'Jesus answered and said to him, (John 14:23)');
 INSERT INTO hymns VALUES('BF595','Melody of Lilies','Melody of Lilies','So draw me to You.','Lord, I don’t want','BF','Db Major','Consecration',NULL,'595',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'Lord, I don’t want to love the world');
-INSERT INTO hymns VALUES('BF596','Melody of Lilies','Melody of Lilies','This world is full of darkness,','Lord, I turn my heart.','BF','E Major','Consecration',NULL,'596',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);
+INSERT INTO hymns VALUES('BF596','Melody of Lilies','Melody of Lilies','This world is full of darkness,','Lord, I turn my heart.','BF','E Major','Consecration',NULL,'596',NULL,'4/4','6565375151334315',NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF597','Melody of Lilies','Melody of Lilies','I want to see You','Lord, I want to know You','BF','G Major','Longings',NULL,'597',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF598',NULL,NULL,NULL,'Oh we will praise!','BF','A Major','Praise of the Lord',NULL,'598',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF599','Living Stream Ministry','Melody of Lilies',NULL,'As partners of Christ fighting for God’s interest','BF','C Major','Ministry Outlines and Excerpts',NULL,'599',NULL,'4/4','1333211123433322',NULL,NULL,NULL,NULL,'Partners of Christ');
@@ -119160,6 +119160,7 @@ INSERT INTO link VALUES(184971,'BF99','youtube',NULL,'https://www.youtube.com/wa
 INSERT INTO link VALUES(184972,'E1238','youtube',NULL,'https://www.youtube.com/watch?v=GxkpC4OkKzU',1,'God''s Hidden Secret',NULL);
 INSERT INTO link VALUES(184973,'E309','youtube',NULL,'https://www.youtube.com/watch?v=n8dkbAvMnPA',3,'God''s Hidden Secret',NULL);
 INSERT INTO link VALUES(184974,'BF542','youtube',NULL,'https://www.youtube.com/watch?v=a0JoRkYZl9Y',1,'God''s Hidden Secret',NULL);
+INSERT INTO link VALUES(184975,'BF596','youtube','Melody of Lilies','https://www.youtube.com/watch?v=rqZ8Ty8XJq8',1,'Treasure Within',NULL);
 CREATE VIEW "hymns_stanza" AS select * from hymns inner join stanza on hymns._id=stanza.parent_hymn;
 CREATE INDEX stanza_parent_hymn on stanza (parent_hymn,n_order);
 CREATE INDEX hymns_first_lines on hymns (first_stanza_line,first_chorus_line);
