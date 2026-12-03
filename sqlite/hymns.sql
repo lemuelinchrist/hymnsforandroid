@@ -117188,6 +117188,8 @@ INSERT INTO link VALUES(180424,'POR1293','youtube','NYCYPCD','https://www.youtub
 INSERT INTO link VALUES(180425,'POY137','youtube','NYCYPCD','https://www.youtube.com/watch?v=Vynu9-Bx1Z4',1,'Canais Somente',NULL);
 INSERT INTO link VALUES(180426,'POR1263','youtube','NYCYPCD','https://www.youtube.com/watch?v=JPR7KN8XrZA',1,'Canais Somente',NULL);
 INSERT INTO link VALUES(180427,'POR1319','youtube','NYCYPCD','https://www.youtube.com/watch?v=rBmRf_6KQBQ',1,'Canais Somente',NULL);
+INSERT INTO link VALUES(180428,'S332','youtube','NYCYPCD','https://www.youtube.com/watch?v=WQMQkU2jiUQ',1,'Hoy Canto De Su Amor',NULL);
+INSERT INTO link VALUES(180429,'S28','youtube','NYCYPCD','https://www.youtube.com/watch?v=xoGDEkzkNZQ',1,'Hoy Canto De Su Amor',NULL);
 INSERT INTO link VALUES(180430,'POR403','youtube','NYCYPCD','https://www.youtube.com/watch?v=LINFUnXmklA',1,'Este É O Ano Do Jubileu!',NULL);
 INSERT INTO link VALUES(180431,'POY91','youtube','NYCYPCD','https://www.youtube.com/watch?v=QeB-5dQKAjY',1,'Este É O Ano Do Jubileu!',NULL);
 INSERT INTO link VALUES(180432,'POR341','youtube','NYCYPCD','https://www.youtube.com/watch?v=87mzVv9qNKA',1,'Este É O Ano Do Jubileu!',NULL);
@@ -117210,6 +117212,8 @@ INSERT INTO link VALUES(180448,'POY22','youtube','NYCYPCD','https://www.youtube.
 INSERT INTO link VALUES(180449,'POY69','youtube','NYCYPCD','https://www.youtube.com/watch?v=_DoqXI0aHk4',1,'Terra Superior',NULL);
 INSERT INTO link VALUES(180450,'POY26','youtube','NYCYPCD','https://www.youtube.com/watch?v=t7AK16Sv1cQ',1,'Terra Superior',NULL);
 INSERT INTO link VALUES(180451,'POY66','youtube','NYCYPCD','https://www.youtube.com/watch?v=vSdgR53KD7w',1,'Terra Superior',NULL);
+INSERT INTO link VALUES(180452,'S509','youtube','NYCYPCD','https://www.youtube.com/watch?v=s223mRZteZg',1,'En Lo Mas Alto',NULL);
+INSERT INTO link VALUES(180453,'S431','youtube','NYCYPCD','https://www.youtube.com/watch?v=zPwEiZ9IqQ8',1,'En Lo Mas Alto',NULL);
 INSERT INTO link VALUES(180454,'POY17','youtube','NYCYPCD','https://www.youtube.com/watch?v=LLnj4RSEvu0',1,'Sou Do Senhor',NULL);
 INSERT INTO link VALUES(180455,'POR1238','youtube','NYCYPCD','https://www.youtube.com/watch?v=PaLafHDl_2w',1,'Sou Do Senhor',NULL);
 INSERT INTO link VALUES(180456,'POY18','youtube','NYCYPCD','https://www.youtube.com/watch?v=pJXsiH4sdgk',1,'Sou Do Senhor',NULL);
@@ -117220,6 +117224,14 @@ INSERT INTO link VALUES(180460,'POR1325','youtube','NYCYPCD','https://www.youtub
 INSERT INTO link VALUES(180461,'POR578','youtube','NYCYPCD','https://www.youtube.com/watch?v=H9C7hcX2hCQ',1,'O Dia Vem!',NULL);
 INSERT INTO link VALUES(180462,'POR960','youtube','NYCYPCD','https://www.youtube.com/watch?v=dcROyYVQiRA',1,'O Dia Vem!',NULL);
 INSERT INTO link VALUES(180463,'POY16','youtube','NYCYPCD','https://www.youtube.com/watch?v=8cemgSHr3Uw',1,'O Dia Vem!',NULL);
+INSERT INTO link VALUES(180464,'S402','youtube','NYCYPCD','https://www.youtube.com/watch?v=HS4_M3_uB5o',1,'Gozo Inefable',NULL);
+INSERT INTO link VALUES(180465,'S212','youtube','NYCYPCD','https://www.youtube.com/watch?v=uU8xWb2ROig',1,'Gozo Inefable',NULL);
+INSERT INTO link VALUES(180466,'S164','youtube','NYCYPCD','https://www.youtube.com/watch?v=BkXmyOF1QdE',1,'Gozo Inefable',NULL);
+INSERT INTO link VALUES(180467,'S376','youtube','NYCYPCD','https://www.youtube.com/watch?v=VVyntO6Y_H0',1,'Gozo Inefable',NULL);
+INSERT INTO link VALUES(180468,'S240','youtube','NYCYPCD','https://www.youtube.com/watch?v=dcumaM1rmxo',1,'Gozo Inefable',NULL);
+INSERT INTO link VALUES(180469,'S15','youtube','NYCYPCD','https://www.youtube.com/watch?v=5hu8-BKu0oA',1,'Gozo Inefable',NULL);
+INSERT INTO link VALUES(180470,'S450','youtube','NYCYPCD','https://www.youtube.com/watch?v=YjHwvfiXrkA',1,'Se Acerca El Día',NULL);
+INSERT INTO link VALUES(180471,'S809','youtube','NYCYPCD','https://www.youtube.com/watch?v=WA1yPgRfoB4',1,'Se Acerca El Día',NULL);
 INSERT INTO link VALUES(180472,'POY19','youtube','NYCYPCD','https://www.youtube.com/watch?v=DGg_lFiQOt4',1,'Esplêndida Vida da Igreja',NULL);
 INSERT INTO link VALUES(180473,'POY35','youtube','NYCYPCD','https://www.youtube.com/watch?v=hWTjq7mxtMY',1,'Esplêndida Vida da Igreja',NULL);
 INSERT INTO link VALUES(180474,'POY37','youtube','NYCYPCD','https://www.youtube.com/watch?v=5ceIVSBmH2o',1,'Esplêndida Vida da Igreja',NULL);
@@ -117228,6 +117240,8 @@ INSERT INTO link VALUES(180476,'POY44','youtube','NYCYPCD','https://www.youtube.
 INSERT INTO link VALUES(180477,'POR426','youtube','NYCYPCD','https://www.youtube.com/watch?v=n2N6UZtYPks',1,'Esplêndida Vida da Igreja',NULL);
 INSERT INTO link VALUES(180478,'POY121','youtube','NYCYPCD','https://www.youtube.com/watch?v=2ldeow2pWEo',1,'Esplêndida Vida da Igreja',NULL);
 INSERT INTO link VALUES(180479,'POY41','youtube','NYCYPCD','https://www.youtube.com/watch?v=nhli3sBVJNA',1,'Esplêndida Vida da Igreja',NULL);
+INSERT INTO link VALUES(180480,'S693','youtube','NYCYPCD','https://www.youtube.com/watch?v=n9MFoSLE2FI',1,'Soy Del Señor',NULL);
+INSERT INTO link VALUES(180481,'S343','youtube','NYCYPCD','https://www.youtube.com/watch?v=88joxjVTnaY',1,'Soy Del Señor',NULL);
 INSERT INTO link VALUES(180482,'E1306','youtube','Living Stream Ministry','https://www.youtube.com/watch?v=FSCuSPUGhdU',2,'Oh, Hope of Glory, Our Christ Will Return',NULL);
 INSERT INTO link VALUES(180483,'E967','youtube','Living Stream Ministry','https://www.youtube.com/watch?v=AKJ5OMLPXLM',1,'Oh, Hope of Glory, Our Christ Will Return',NULL);
 INSERT INTO link VALUES(180484,'E147','youtube','Living Stream Ministry','https://www.youtube.com/watch?v=Ft63uy9b7no',1,'Oh, Hope of Glory, Our Christ Will Return',NULL);
