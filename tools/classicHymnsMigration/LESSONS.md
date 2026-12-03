@@ -633,3 +633,8 @@ E895, E97) and E379, E393 and E992 (another number of bars).
 - E346, E362, E370, E384, E391, E396, E406, E431, E439, E452 and tune-mates E1300, E764, E1202, E644 (14 sheets). E398's page
   stops before the end (needs a second page). E653 has E384's tune with another melody (needs its own page).
 - Still waiting in the scanner store (uploaded, not read yet): E468, E479, E484, E487, E506, E518, and E398 (incomplete).
+
+## 38. Batch 9 (E468, E479, E484, E487, E506, E518 and E994)
+- read_page/rp2 can take the clef and key-signature marks of system 1 as heads and lose the pickup; drop heads left of page x about 260 and read curved pages with a local staff fit.
+- E456's chorus is a piano texture (the top line an octave above our melody); it does not map onto four voices and is left out.
+- E506 bar 3: our sheet holds one note for 4 beats where the page has 2+1+1; the lower voices hold their chord.
