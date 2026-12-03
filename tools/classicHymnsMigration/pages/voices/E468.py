@@ -1,0 +1,62 @@
+# E468, from the printed page (photo 2026-12-02); the page is in D major (2 sharps)
+SHIFT = -2
+_a2 = 'D4 D4 D4/.75 D4/.25 D4/.75 G4/.25'
+_t2 = 'A3 A3 B3/.75 A3/.25 B3/.75 D4/.25'
+_b2 = 'D3 D3 D3/.75 D3/.25 D3/.75 D3/.25'
+ALTO = [
+    bar('D4'),
+    bar(_a2),
+    bar('F#4/3 D4'),
+    bar('F#4 F#4 E4 D4'),
+    bar('C#4/3 E4'),
+    bar(_a2),
+    bar('F#4/3 D4'),
+    bar('D4 D4 C#4/1.5 D4/.5'),
+    bar('D4/3 r'),
+    bar('r E4/.75 E4/.25 E4/.5 r/.5 r'),
+    bar('r/.5 F#4/.5 F#4/.75 F#4/.25 F#4 F#4'),
+    bar('E4 F#4 E4 D4'),
+    bar('C#4/3 E4'),
+    bar(_a2),
+    bar('F#4/3 D4'),
+    bar('D4 D4 C#4/1.5 D4/.5'),
+    bar('D4/3'),
+]
+TENOR = [
+    bar('F#3'),
+    bar(_t2),
+    bar('D4/3 A3'),
+    bar('D4 A3 A3 G#3'),
+    bar('A3/3 A3'),
+    bar(_t2),
+    bar('D4/3 F#3'),
+    bar('A3 B3 G3/1.5 F#3/.5'),
+    bar('F#3/3 r'),
+    bar('r A3/.75 A3/.25 A3/.5 r/.5 r'),
+    bar('r/.5 A3/.5 A3/.75 A3/.25 A3 A3'),
+    bar('A3 A3 A3 G#3'),
+    bar('A3/3 A3'),
+    bar(_t2),
+    bar('D4/3 F#3'),
+    bar('A3 B3 G3/1.5 F#3/.5'),
+    bar('F#3/3'),
+]
+BASS = [
+    bar('D3'),
+    bar(_b2),
+    bar('D3/3 D3'),
+    bar('D3 D3 E3 E3'),
+    bar('A2/3 A2'),
+    bar(_b2),
+    bar('D3/3 D3'),
+    bar('D3 G2 A2/1.5 D3/.5'),
+    bar('D3/3 r'),
+    bar('r/4'),
+    bar('r/.5 D3/.5 D3/.75 D3/.25 D3 A3'),
+    bar('C#3 D3 E3 E3'),
+    bar('A2/3 C#3'),
+    bar(_b2),
+    bar('D3/3 D3'),
+    bar('D3 G2 A2/1.5 D3/.5'),
+    bar('D3/3'),
+]

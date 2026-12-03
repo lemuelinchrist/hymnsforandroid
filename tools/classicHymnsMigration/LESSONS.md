@@ -618,3 +618,23 @@ E895, E97) and E379, E393 and E992 (another number of bars).
 - E245 (2026-12-03): the printed page is right where hymnal.net's melody differs (bars 7 and 22 took the lower note of a chord:
   D4 for F4): the sheet's melody follows the page; voices from the page. E598 (31 bars) only shares the first 14 bars with
   E219's tune: it has its own scanner entry (v8) and needs its own tune code.
+
+## 36. Seventh photo batch (2026-12-03)
+
+- E199 (second page now there), E235 (verse page + chorus page: the reader wants the verse page first), E267, E287, E292, E303,
+  E306, E307, E310, E325, E337, E340, E341, E345 and tune-mates, plus E598 (built the day before): 22 sheets.
+- Curved pages (E303, E307, E337, E340, E341, E345): the reader loses the staff lines toward the right edge and its pitches
+  drift 1-2 steps; helpers re-tracked the lines (a wrapper of the reader, not in the repo) and measured heads by hand. The
+  reader also guesses the key signature wrong on some pages (E306: it assumed sharps, the page has flats; E345): check it first.
+- Helpers: three at a time, the quota ran out twice with more.
+
+## 37. Eighth photo batch (2026-12-03)
+
+- E346, E362, E370, E384, E391, E396, E406, E431, E439, E452 and tune-mates E1300, E764, E1202, E644 (14 sheets). E398's page
+  stops before the end (needs a second page). E653 has E384's tune with another melody (needs its own page).
+- Still waiting in the scanner store (uploaded, not read yet): E468, E479, E484, E487, E506, E518, and E398 (incomplete).
+
+## 38. Batch 9 (E468, E479, E484, E487, E506, E518 and E994)
+- read_page/rp2 can take the clef and key-signature marks of system 1 as heads and lose the pickup; drop heads left of page x about 260 and read curved pages with a local staff fit.
+- E456's chorus is a piano texture (the top line an octave above our melody); it does not map onto four voices and is left out.
+- E506 bar 3: our sheet holds one note for 4 beats where the page has 2+1+1; the lower voices hold their chord.
