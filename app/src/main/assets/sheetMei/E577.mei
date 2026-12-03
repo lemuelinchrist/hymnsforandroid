@@ -2,7 +2,7 @@
 <mei xmlns="http://www.music-encoding.org/ns/mei" meiversion="5.0">
 <meiHead><fileDesc><titleStmt><title type="main">When I fear my faith will fail</title>
 <title type="subordinate">Experience of Christ—Trusting Him</title>
-</titleStmt><pubStmt><identifier type="hymn">E577</identifier><identifier type="number">577</identifier><identifier type="hands">dynamic/chorale/half rh=1:beat</identifier><identifier type="parts">SATB</identifier></pubStmt></fileDesc></meiHead>
+</titleStmt><pubStmt><identifier type="hymn">E577</identifier><identifier type="number">577</identifier><identifier type="hands">dynamic/chorale/half rh=1:beat</identifier><identifier type="parts">SATB</identifier><identifier type="source">Hymns For Android</identifier></pubStmt></fileDesc></meiHead>
 <music><body><mdiv><score>
 <scoreDef key.sig="1f" meter.count="4" meter.unit="4" meter.sym="common" midi.bpm="120"><staffGrp symbol="brace" bar.thru="true"><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/><staffDef n="2" lines="5" clef.shape="F" clef.line="4"/></staffGrp></scoreDef>
 <section>
@@ -53,7 +53,7 @@
 <harm type="medium" staff="1" tstamp="1" place="above">Dm</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">Am</harm>
 <harm staff="1" tstamp="1" place="above">F/C</harm>
-<harm staff="1" tstamp="4" place="above">A7/D♭</harm>
+<harm staff="1" tstamp="4" place="above">A7/C♯</harm>
 </measure>
 <measure n="4"><staff n="1"><layer n="1">
 <note xml:id="n13" pname="d" oct="4" dur="2" dots="1">
@@ -113,8 +113,8 @@
 <harm type="medium" staff="1" tstamp="1" place="above">C</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">G</harm>
 <harm staff="1" tstamp="1" place="above">C</harm>
-<harm staff="1" tstamp="3" place="above">G/D</harm>
-<harm staff="1" tstamp="4" place="above">Fsus2</harm>
+<harm staff="1" tstamp="3" place="above">G7/D</harm>
+<harm staff="1" tstamp="4" place="above">F</harm>
 </measure>
 <measure n="8"><staff n="1"><layer n="1">
 <note xml:id="n27" pname="c" oct="4" dur="2">
@@ -173,7 +173,7 @@
 <staff n="2"><layer n="1"><note xml:id="v187" dur="4" pname="a" oct="3"/><note xml:id="v188" dur="4" pname="f" oct="3"/><note xml:id="v189" dur="4" pname="c" oct="4" accid="s"/><note xml:id="v190" dur="4" pname="g" oct="3"/></layer><layer n="2"><note xml:id="v191" dur="4" pname="d" oct="3"/><note xml:id="v192" dur="4" pname="d" oct="3"/><note xml:id="v193" dur="4" pname="a" oct="2"/><note xml:id="v194" dur="4" pname="a" oct="2"/></layer></staff>
 <harm type="medium" staff="1" tstamp="3" place="above">Am</harm>
 <harm staff="1" tstamp="1" place="above">Dm</harm>
-<harm staff="1" tstamp="3" place="above">Aaug</harm>
+<harm staff="1" tstamp="3" place="above">A+</harm>
 <harm staff="1" tstamp="4" place="above">A7</harm>
 </measure>
 <measure n="12"><staff n="1"><layer n="1">
@@ -217,7 +217,7 @@
 <harm type="medium" staff="1" tstamp="3" place="above">F/A</harm>
 <slur startid="#n47" endid="#n48"/>
 <fermata startid="#n48" place="above"/>
-<harm staff="1" tstamp="1" place="above">C/G</harm>
+<harm staff="1" tstamp="1" place="above">C7/G</harm>
 <harm staff="1" tstamp="3" place="above">F/A</harm>
 <harm staff="1" tstamp="4" place="above">F</harm>
 </measure>

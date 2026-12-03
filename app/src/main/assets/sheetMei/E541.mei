@@ -2,7 +2,7 @@
 <mei xmlns="http://www.music-encoding.org/ns/mei" meiversion="5.0">
 <meiHead><fileDesc><titleStmt><title type="main">Not the law of letters</title>
 <title type="subordinate">Experience of Christ—Versus All Things</title>
-</titleStmt><pubStmt><identifier type="hymn">E541</identifier><identifier type="number">541</identifier><identifier type="hands">dynamic/chorale/half rh=1:beat</identifier><identifier type="parts">SATB</identifier></pubStmt></fileDesc></meiHead>
+</titleStmt><pubStmt><identifier type="hymn">E541</identifier><identifier type="number">541</identifier><identifier type="hands">dynamic/chorale/half rh=1:beat</identifier><identifier type="parts">SATB</identifier><identifier type="source">Hymns For Android</identifier></pubStmt></fileDesc></meiHead>
 <music><body><mdiv><score>
 <scoreDef key.sig="3s" meter.count="4" meter.unit="4" meter.sym="common" midi.bpm="120"><staffGrp symbol="brace" bar.thru="true"><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/><staffDef n="2" lines="5" clef.shape="F" clef.line="4"/></staffGrp></scoreDef>
 <section>
@@ -21,7 +21,6 @@
 <harm type="medium" staff="1" tstamp="1" place="above">A</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">D/A</harm>
 <harm staff="1" tstamp="1" place="above">A</harm>
-<harm staff="1" tstamp="3" place="above">AMaj7</harm>
 <harm staff="1" tstamp="4" place="above">D/A</harm>
 </measure>
 <measure n="2"><staff n="1"><layer n="1">
@@ -50,7 +49,7 @@
 <harm type="medium" staff="1" tstamp="1" place="above">A/C♯</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">B7</harm>
 <harm staff="1" tstamp="3" place="above">Bm/D</harm>
-<harm staff="1" tstamp="4" place="above">B/F♯</harm>
+<harm staff="1" tstamp="4" place="above">B7/F♯</harm>
 </measure>
 <measure n="4"><staff n="1"><layer n="1">
 <note xml:id="n11" pname="b" oct="4" dur="1">
@@ -77,7 +76,6 @@
 <harm type="medium" staff="1" tstamp="1" place="above">A/C♯</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">D</harm>
 <harm staff="1" tstamp="1" place="above">A</harm>
-<harm staff="1" tstamp="3" place="above">AMaj7</harm>
 <harm staff="1" tstamp="4" place="above">D/A</harm>
 </measure>
 <measure n="6"><staff n="1"><layer n="1">
@@ -136,7 +134,7 @@
 <harm type="medium" staff="1" tstamp="3" place="above">F♯/C♯</harm>
 <harm staff="1" tstamp="1" place="above">E</harm>
 <harm staff="1" tstamp="3" place="above">Bm/D</harm>
-<harm staff="1" tstamp="4" place="above">F♯/C♯</harm>
+<harm staff="1" tstamp="4" place="above">F♯7/C♯</harm>
 </measure>
 <measure n="10"><staff n="1"><layer n="1">
 <note xml:id="n27" pname="d" oct="5" dur="2">
@@ -167,9 +165,7 @@
 <harm type="medium" staff="1" tstamp="3" place="above">B7</harm>
 <harm staff="1" tstamp="1" place="above">A</harm>
 <harm staff="1" tstamp="2" place="above">F♯m7</harm>
-<harm staff="1" tstamp="3" place="above">Bsus4</harm>
-<harm staff="1" tstamp="4" place="above">B</harm>
-<harm staff="1" tstamp="4.5" place="above">B7</harm>
+<harm staff="1" tstamp="3" place="above">B</harm>
 </measure>
 <measure n="12"><staff n="1"><layer n="1">
 <note xml:id="n33" pname="e" oct="4" dur="1">
@@ -197,7 +193,6 @@
 <harm type="medium" staff="1" tstamp="1" place="above">A/C♯</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">D</harm>
 <harm staff="1" tstamp="1" place="above">A</harm>
-<harm staff="1" tstamp="3" place="above">AMaj7</harm>
 <harm staff="1" tstamp="4" place="above">D/A</harm>
 </measure>
 <measure n="14"><staff n="1"><layer n="1">
