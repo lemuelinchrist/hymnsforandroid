@@ -608,3 +608,10 @@ E895, E97) and E379, E393 and E992 (another number of bars).
 - Every sheet with four voices of ours names "Hymns For Android" as its source (`tools/mark_source.py`): the viewer shows
   www.hymnal.net when a sheet names none. Run it on every new batch.
 - Helpers: no more than three at a time (the host is shared and the quota goes fast).
+
+## 35. Sixth photo batch (2026-12-03)
+
+- E219, E223, E224, E225, E226, E228, E240, E266 and tune-mates (14 sheets). E598 (E219's tune) has another bar count and keeps
+  its MIDI voices until it has its own page.
+- E235's photo is the chorus only (the verse page is missing). E245: the page's melody differs from the sheet's in bars 7 and 22
+  (page G4 on the half note, sheet E4): waits for a decision. E199 still lacks its second page.
