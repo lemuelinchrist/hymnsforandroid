@@ -627,3 +627,9 @@ E895, E97) and E379, E393 and E992 (another number of bars).
   drift 1-2 steps; helpers re-tracked the lines (a wrapper of the reader, not in the repo) and measured heads by hand. The
   reader also guesses the key signature wrong on some pages (E306: it assumed sharps, the page has flats; E345): check it first.
 - Helpers: three at a time, the quota ran out twice with more.
+
+## 37. Eighth photo batch (2026-12-03)
+
+- E346, E362, E370, E384, E391, E396, E406, E431, E439, E452 and tune-mates E1300, E764, E1202, E644 (14 sheets). E398's page
+  stops before the end (needs a second page). E653 has E384's tune with another melody (needs its own page).
+- Still waiting in the scanner store (uploaded, not read yet): E468, E479, E484, E487, E506, E518, and E398 (incomplete).
