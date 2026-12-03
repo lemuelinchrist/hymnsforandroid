@@ -599,3 +599,12 @@ E895, E97) and E379, E393 and E992 (another number of bars).
   helper's reading). E178 prints the alto below the tenor in bars 8, 19 and 20: kept as printed.
 - Original chords: a chord is named from the voices that sound; where the tenor and bass rest (E123, E139, E173 choruses) the
   lowest singing voice is not written as a slash bass.
+
+## 34. Fifth photo batch (2026-12-03)
+
+- 19 pages, 34 sheets (E181-E214 and tune-mates). E199's page stops inside the chorus (needs a second photo); E200 has the tune of
+  E197 with another rhythm in bars 8-9 and 16 bars: it needs its own page and keeps the MIDI voices for now.
+- E187: the page has one more beat in bar 5 than our sheet (a melisma on "mea"); the sheet's rhythm was kept.
+- Every sheet with four voices of ours names "Hymns For Android" as its source (`tools/mark_source.py`): the viewer shows
+  www.hymnal.net when a sheet names none. Run it on every new batch.
+- Helpers: no more than three at a time (the host is shared and the quota goes fast).
