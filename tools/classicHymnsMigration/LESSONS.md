@@ -615,3 +615,6 @@ E895, E97) and E379, E393 and E992 (another number of bars).
   its MIDI voices until it has its own page.
 - E235's photo is the chorus only (the verse page is missing). E245: the page's melody differs from the sheet's in bars 7 and 22
   (page G4 on the half note, sheet E4): waits for a decision. E199 still lacks its second page.
+- E245 (2026-12-03): the printed page is right where hymnal.net's melody differs (bars 7 and 22 took the lower note of a chord:
+  D4 for F4): the sheet's melody follows the page; voices from the page. E598 (31 bars) only shares the first 14 bars with
+  E219's tune: it has its own scanner entry (v8) and needs its own tune code.
