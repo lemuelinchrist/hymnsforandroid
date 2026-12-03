@@ -352,13 +352,13 @@ export function videos(hymnObj) {
   return [];
 }
 
-// Sung YouTube and SoundCloud recordings of a hymn itself (YouTube first, then SoundCloud, in order):
+// Sung YouTube and SoundCloud recordings of a hymn itself (in n_order, SoundCloud before YouTube on ties):
 // [{kind, label, album, instrumental, url}]. label is the publisher (empty when unknown), album the album or playlist;
 // a link with neither is one a book's editor chose (the youth books), which the card always shows (HymnsDao.getRecordings)
 export function recordings(hymnObj) {
   if (!db) return (hymnObj && hymnObj._recordings) || [];
   return rows("select kind, label, album, instrumental, url from link where hymn_id = ? and kind in ('youtube', 'soundcloud')"
-    + " and ifnull(instrumental, 0) = 0 order by kind desc, n_order", [hymnObj.id])
+    + " and ifnull(instrumental, 0) = 0 order by n_order, kind", [hymnObj.id])
     .map((x) => ({kind: x.kind, label: (x.label || '').trim(), album: (x.album || '').trim(), instrumental: x.instrumental === 1,
       url: (x.url || '').trim()})).filter((x) => x.url);
 }
@@ -369,7 +369,7 @@ export function instrumentals(hymnObj) {
   const tune = (hymnObj && hymnObj.tune || '').trim();
   if (!tune || tune === '0') return [];
   return rows("select kind, label, album, instrumental, url from link where hymn_id = ? and kind in ('youtube', 'soundcloud')"
-    + " and instrumental = 1 order by kind desc, n_order", [tune])
+    + " and instrumental = 1 order by n_order, kind", [tune])
     .map((x) => ({kind: x.kind, label: (x.label || '').trim(), album: (x.album || '').trim(), instrumental: x.instrumental === 1,
       url: (x.url || '').trim()})).filter((x) => x.url);
 }

@@ -130,12 +130,15 @@ public class Dao {
     }
 
     /**
-     * Deletes the recordings that ImportNycypcdYoutube wrote: the youtube rows with a publisher or an album. The youtube rows
-     * with neither are the links a book's editor gave (the youth books) and stay.
+     * Deletes the recordings that ImportNycypcdYoutube wrote: the youtube or soundcloud rows with a publisher or an album,
+     * excluding hand-added "SoundCloud N" rows. Rows with neither publisher nor album are the links a book's editor gave
+     * (the youth books) and stay.
      */
     public void deleteImportedRecordings() {
         em.getTransaction().begin();
-        em.createNativeQuery("delete from link where kind = 'youtube' and (coalesce(label, '') <> '' or coalesce(album, '') <> '')")
+        em.createNativeQuery("delete from link where kind in ('youtube', 'soundcloud')"
+                + " and (coalesce(label, '') <> '' or coalesce(album, '') <> '')"
+                + " and coalesce(label, '') not like 'SoundCloud %'")
                 .executeUpdate();
         em.getTransaction().commit();
     }

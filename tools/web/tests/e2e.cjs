@@ -324,7 +324,7 @@ async function search(page, text) {
     await test('links card: piano videos in order, recordings by publisher and album, the sections E1, E12, E37, C1 have', async () => {
       await open(page, '#/h/E1');
       assert((await rowsOf('Piano videos')).join() === '1st tune | Piano video · YouTube https://www.youtube.com/watch?v=xVAb23XLD0s', 'E1: ' + await rowsOf('Piano videos'));
-      assert((await rowsOf('Recordings'))[0].startsWith('Living Stream Ministry | The Triune God Has Now Become Our All https://www.youtube.com/watch?v='), 'E1 recording: ' + await rowsOf('Recordings'));
+      assert((await rowsOf('Recordings'))[0].startsWith('Living Stream Ministry | The Triune God Has Now Become Our All https://soundcloud.com/'), 'E1 recording: ' + await rowsOf('Recordings'));
       await open(page, '#/h/E12');
       const e12 = await rowsOf('Piano videos');
       assert(e12.length === 2 && e12[0].startsWith('1st tune') && e12[1].startsWith('2nd tune') && e12.every((x) => x.includes('https://www.youtube.com/watch?v=')), 'E12: ' + e12);

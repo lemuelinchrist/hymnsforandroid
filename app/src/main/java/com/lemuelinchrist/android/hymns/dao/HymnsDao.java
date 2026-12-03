@@ -214,13 +214,13 @@ public class HymnsDao {
     }
 
     /**
-     * Sung YouTube and SoundCloud recordings of a hymn itself (not its parent's), YouTube first, in order.
+     * Sung YouTube and SoundCloud recordings of a hymn itself (not its parent's), in {@code n_order} (SoundCloud before YouTube on ties).
      * The link table has the publisher in {@code label}, the album in {@code album} and {@code instrumental} (NULL/0 for sung).
      */
     public ArrayList<Recording> getRecordings(String hymnId) {
         ArrayList<Recording> recordings = new ArrayList<>();
         try (Cursor cursor = database.rawQuery("select kind, label, album, instrumental, url from link where hymn_id = ?"
-                + " and kind in ('youtube', 'soundcloud') and ifnull(instrumental, 0) = 0 order by kind desc, n_order", new String[]{hymnId})) {
+                + " and kind in ('youtube', 'soundcloud') and ifnull(instrumental, 0) = 0 order by n_order, kind", new String[]{hymnId})) {
             while (cursor.moveToNext()) {
                 recordings.add(new Recording(cursor.getString(0), cursor.getString(1), cursor.getString(2),
                         cursor.getInt(3) == 1, cursor.getString(4)));
@@ -232,7 +232,7 @@ public class HymnsDao {
     }
 
     /**
-     * Universal instrumental recordings for a tune code (YouTube first, then SoundCloud, in {@code n_order}).
+     * Universal instrumental recordings for a tune code (in {@code n_order}, SoundCloud before YouTube on ties).
      * Instrumental links are keyed by trimmed tune code in {@code link.hymn_id}, shared across all languages.
      */
     public ArrayList<Recording> getInstrumentals(String tune) {
@@ -241,7 +241,7 @@ public class HymnsDao {
         String t = tune.trim();
         if (t.isEmpty() || "0".equals(t)) return instrumentals;
         try (Cursor cursor = database.rawQuery("select kind, label, album, instrumental, url from link where hymn_id = ?"
-                + " and kind in ('youtube', 'soundcloud') and instrumental = 1 order by kind desc, n_order", new String[]{t})) {
+                + " and kind in ('youtube', 'soundcloud') and instrumental = 1 order by n_order, kind", new String[]{t})) {
             while (cursor.moveToNext()) {
                 instrumentals.add(new Recording(cursor.getString(0), cursor.getString(1), cursor.getString(2),
                         cursor.getInt(3) == 1, cursor.getString(4)));
