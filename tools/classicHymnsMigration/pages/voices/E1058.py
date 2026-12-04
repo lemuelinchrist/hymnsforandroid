@@ -1,0 +1,47 @@
+# E1058, from the printed page (photo 2026-12-02); the page is in B-flat major (two flats), 3/4
+SHIFT = 0
+ALTO = [
+    bar('D4/.75 Eb4/.25'),
+    bar('D4 Bb3 D4/.75 Eb4/.25'),
+    bar('D4/2 F4/.75 G4/.25'),
+    bar('F4/1.5 Eb4/.5 D4/.5 C4/.5'),
+    bar('D4/2 C4/.75 D4/.25'),
+    bar('Eb4/1.5 Eb4/.5 Eb4/.5 Eb4/.5'),
+    bar('D4/2 C4/.75 D4/.25'),
+    bar('Eb4/1.5 Eb4/.5 Eb4/.5 Eb4/.5'),
+    bar('D4/2 D4/.75 Eb4/.25'),
+    bar('D4 Bb3 D4/.75 Eb4/.25'),
+    bar('D4/2 F4/.75 G4/.25'),
+    bar('F4/1.5 Eb4/.5 D4/.5 C4/.5'),
+    bar('D4/2'),
+]
+TENOR = [
+    bar('Bb3/.75 Bb3/.25'),
+    bar('Bb3 F3 F3/.75 Bb3/.25'),
+    bar('Bb3/2 Bb3/.75 Bb3/.25'),
+    bar('Bb3/1.5 F3/.5 F3/.5 F3/.5'),
+    bar('F3/2 F3/.75 Bb3/.25'),
+    bar('A3/1.5 A3/.5 C4/.5 A3/.5'),
+    bar('Bb3/2 F3/.75 Bb3/.25'),
+    bar('A3/1.5 A3/.5 C4/.5 A3/.5'),
+    bar('Bb3/2 Bb3/.75 Bb3/.25'),
+    bar('Bb3 F3 F3/.75 Bb3/.25'),
+    bar('Bb3/2 Bb3/.75 Bb3/.25'),
+    bar('Bb3/1.5 F3/.5 F3/.5 F3/.5'),
+    bar('F3/2'),
+]
+BASS = [
+    bar('Bb2/.75 Bb2/.25'),
+    bar('Bb2 Bb2 Bb2/.75 Bb2/.25'),
+    bar('Bb2/2 D3/.75 Eb3/.25'),
+    bar('F3/1.5 F3/.5 F2/.5 F2/.5'),
+    bar('Bb2/2 F3/.75 F3/.25'),
+    bar('F3/1.5 F3/.5 F3/.5 F3/.5'),
+    bar('Bb2/2 F3/.75 F3/.25'),
+    bar('F3/1.5 F3/.5 F3/.5 F3/.5'),
+    bar('Bb2/2 Bb2/.75 Bb2/.25'),
+    bar('Bb2 Bb2 Bb2/.75 Bb2/.25'),
+    bar('Bb2/2 D3/.75 Eb3/.25'),
+    bar('F3/1.5 F3/.5 F2/.5 F2/.5'),
+    bar('Bb2/2'),
+]

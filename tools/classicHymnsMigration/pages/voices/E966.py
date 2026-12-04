@@ -1,0 +1,56 @@
+# E966, from the printed page (photo 2026-12-02, two pages); the page is in A-flat (3/4: one sheet bar = two printed bars)
+SHIFT = 0
+ALTO = [
+    bar('C4 C4 C4 C4 C4 Bb3'),
+    bar('Ab3 C4 C4 Eb4/3'),
+    bar('Eb4 Db4 Db4 Eb4 Db4 Db4'),
+    bar('Db4 C4 Db4 C4/3'),
+    bar('Bb3 Bb3 Bb3 D4 Eb4 F4'),   # (beats 2 and 4: D-natural, marked on the page)
+    bar('Eb4 Eb4 F4 G4/3'),
+    bar('G4 Bb4 Ab4 G4 F4 Eb4'),
+    bar('D4 D4 D4 Eb4 C4 Db4'),   # (D-natural from beat 1; the last three beats: the alto moves while the melody holds Eb4)
+    bar('Eb4/3~ Eb4 Ab4 F4'),
+    bar('Eb4/3 Eb4 G4 F4'),
+    bar('Eb4/3 Eb4 G4 F4'),
+    bar('Eb4/3 Eb4 Ab4 F4'),
+    bar('Eb4/3~ Eb4 Db4 Eb4'),
+    bar('F4 Db4 F4 E4/3'),
+    bar('Db4 Db4 Db4 Eb4 Eb4 F4'),
+    bar('Eb4 C4 Db4 C4/3'),
+]
+TENOR = [
+    bar('Ab3 Ab3 Ab3 Ab3 Ab3 Eb3'),
+    bar('Eb3 Ab3 Eb3 Ab3/3'),
+    bar('Ab3 G3 G3 G3 G3 Bb3'),
+    bar('Ab3 Ab3 Ab3 Ab3/3'),
+    bar('G3 F3 G3 Bb3 Bb3 Bb3'),
+    bar('Bb3 Bb3 Bb3 Bb3/3'),
+    bar('Bb3 Bb3 Bb3 Bb3 Bb3 Bb3'),
+    bar('C4 Bb3 Ab3 G3 Ab3 Bb3'),
+    bar('Ab3 Ab3 Ab3 Ab3/3'),
+    bar('Ab3 Db4 C4 Bb3/2 Ab3'),
+    bar('G3 G3 G3 G3 Bb3 Ab3'),
+    bar('G3 G3 G3 Ab3/3'),
+    bar('C4 Ab3 Db4 C4 Ab3 Ab3'),
+    bar('Ab3 Ab3 F3 G3/3'),
+    bar('F3 F3 Ab3 Ab3 Ab3 Ab3'),
+    bar('Ab3 Ab3 G3 Ab3/3'),
+]
+BASS = [
+    bar('Ab2 Ab2 Ab2 Ab2 Ab2 Ab2'),
+    bar('Ab2 Ab2 Ab2 Ab2/3'),
+    bar('Eb3 Eb3 Eb3 Eb3 Eb3 Eb3'),
+    bar('Ab2 Ab2 Ab2 Ab2/3'),
+    bar('Bb2 Bb2 Bb2 Bb2 Bb2 Bb2'),
+    bar('Eb3 Eb3 Eb3 Eb3/3'),
+    bar('Bb2 Bb2 Bb2 Bb2 Bb2 Bb2'),
+    bar('Bb2 Bb2 Bb2 Eb3/3'),
+    bar('Ab2 C3 Eb3 Ab3/3'),
+    bar('Ab3 G3 Ab3 Eb3/3'),
+    bar('Eb3 Eb3 Eb3 Eb3/3'),
+    bar('Eb3 Eb3 Eb3 Ab3/3'),
+    bar('Ab3 Ab3 Ab3 Ab3 Ab3 Ab3'),
+    bar('Db3 Db3 Db3 C3/3'),
+    bar('Db3 Db3 Db3 C3 C3 Db3'),
+    bar('Eb3 Eb3 Eb3 Ab2/3'),
+]
