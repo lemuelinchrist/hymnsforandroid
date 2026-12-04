@@ -6,18 +6,16 @@
 <music><body><mdiv><score>
 <scoreDef key.sig="1f" meter.count="4" meter.unit="2" midi.bpm="200"><staffGrp symbol="brace" bar.thru="true"><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/><staffDef n="2" lines="5" clef.shape="F" clef.line="4"/></staffGrp></scoreDef>
 <section>
-<measure n="1"><staff n="1"><layer n="1">
-<rest xml:id="r1" dur="1" dots="1"/>
+<measure n="1" metcon="false"><staff n="1"><layer n="1">
 <note xml:id="n2" pname="c" oct="4" dur="4"/>
 <note xml:id="n3" pname="f" oct="4" dur="4">
 <verse n="1"><label>1.</label><syl>There</syl></verse></note>
 </layer>
-<layer n="2"><rest xml:id="v101" dur="1" dots="1"/><note xml:id="v102" dur="2" pname="c" oct="4"/></layer></staff>
-<staff n="2"><layer n="1"><rest xml:id="v103" dur="1" dots="1"/><note xml:id="v104" dur="2" pname="a" oct="3"/></layer><layer n="2"><rest xml:id="v105" dur="1" dots="1"/><note xml:id="v106" dur="2" pname="f" oct="3"/></layer></staff>
-<harm type="medium" staff="1" tstamp="1" place="above">F</harm>
-<harm type="medium" staff="1" tstamp="4" place="above">C</harm>
+<layer n="2"><note xml:id="v102" dur="2" pname="c" oct="4"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v104" dur="2" pname="a" oct="3"/></layer><layer n="2"><note xml:id="v106" dur="2" pname="f" oct="3"/></layer></staff>
+<harm type="medium" staff="1" tstamp="1" place="above">C</harm>
 <slur startid="#n2" endid="#n3"/>
-<harm staff="1" tstamp="4" place="above">F</harm>
+<harm staff="1" tstamp="1" place="above">F</harm>
 </measure>
 <measure n="2"><staff n="1"><layer n="1">
 <note xml:id="n4" pname="a" oct="4" dur="2">
