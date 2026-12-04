@@ -46,7 +46,7 @@
 <verse n="1"><syl>The</syl></verse></note>
 </layer>
 <layer n="2"><note xml:id="v21" dur="1" pname="b" oct="3" tie="i"/><note xml:id="v22" dur="4" pname="b" oct="3" tie="t"/><note xml:id="v23" dur="4" pname="g" oct="3"/></layer></staff>
-<staff n="2"><layer n="1"><note xml:id="v24" dur="2" dots="1" pname="d" oct="3"/><note xml:id="v25" dur="2" pname="d" oct="3"/><note xml:id="v26" dur="4" pname="b" oct="2"/></layer><layer n="2"><note xml:id="v27" dur="2" dots="1" pname="g" oct="2"/><note xml:id="v28" dur="2" pname="g" oct="2"/><note xml:id="v29" dur="4" pname="b" oct="2"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v24" dur="2" dots="1" pname="d" oct="3" tie="i"/><note xml:id="v25" dur="2" pname="d" oct="3" tie="t"/><note xml:id="v26" dur="4" pname="b" oct="2"/></layer><layer n="2"><note xml:id="v27" dur="2" dots="1" pname="g" oct="2" tie="i"/><note xml:id="v28" dur="2" pname="g" oct="2" tie="t"/><note xml:id="v29" dur="4" pname="b" oct="2"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">G</harm>
 <harm type="medium" staff="1" tstamp="4" place="above">G/B</harm>
 <tie startid="#n7" endid="#n8"/>
@@ -86,7 +86,7 @@
 <verse n="1"><syl wordpos="i" con="d">Gen</syl></verse></note>
 </layer>
 <layer n="2"><note xml:id="v46" dur="1" pname="d" oct="4" tie="i"/><note xml:id="v47" dur="4" pname="d" oct="4" tie="t"/><space xml:id="v48" dur="4"/></layer></staff>
-<staff n="2"><layer n="1"><note xml:id="v49" dur="2" dots="1" pname="f" oct="3" accid.ges="s"/><note xml:id="v50" dur="2" pname="f" oct="3" accid.ges="s"/><note xml:id="v51" dur="4" pname="f" oct="3" accid.ges="s"/></layer><layer n="2"><note xml:id="v52" dur="2" dots="1" pname="d" oct="3"/><note xml:id="v53" dur="2" pname="d" oct="3"/><note xml:id="v54" dur="4" pname="c" oct="3"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v49" dur="2" dots="1" pname="f" oct="3" accid.ges="s" tie="i"/><note xml:id="v50" dur="2" pname="f" oct="3" accid.ges="s" tie="t"/><note xml:id="v51" dur="4" pname="f" oct="3" accid.ges="s"/></layer><layer n="2"><note xml:id="v52" dur="2" dots="1" pname="d" oct="3" tie="i"/><note xml:id="v53" dur="2" pname="d" oct="3" tie="t"/><note xml:id="v54" dur="4" pname="c" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">D</harm>
 <harm type="medium" staff="1" tstamp="4" place="above">D/F♯</harm>
 <tie startid="#n15" endid="#n16"/>

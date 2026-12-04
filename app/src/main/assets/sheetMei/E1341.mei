@@ -329,7 +329,7 @@
 <verse n="1"><syl wordpos="t">tain</syl></verse></note>
 </layer>
 <layer n="2"><note xml:id="v225" dur="1" pname="g" oct="4" tie="i"/></layer></staff>
-<staff n="2"><layer n="1"><note xml:id="v226" dur="1" pname="b" oct="3" accid.ges="f"/></layer><layer n="2"><note xml:id="v227" dur="1" pname="e" oct="3" accid.ges="f"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v226" dur="1" pname="b" oct="3" accid.ges="f" tie="i"/></layer><layer n="2"><note xml:id="v227" dur="1" pname="e" oct="3" accid.ges="f" tie="i"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">E♭</harm>
 <harm type="medium" staff="1" tstamp="2" place="above">E♭/B♭</harm>
 <tie startid="#n77" endid="#n78"/>
@@ -345,7 +345,7 @@
 <verse n="1"><syl>and</syl></verse></note>
 </layer>
 <layer n="2"><note xml:id="v228" dur="4" pname="g" oct="4" tie="t"/><note xml:id="v229" dur="4" pname="g" oct="4"/><note xml:id="v230" dur="4" pname="f" oct="4"/><note xml:id="v231" dur="4" pname="e" oct="4" accid.ges="f"/></layer></staff>
-<staff n="2"><layer n="1"><note xml:id="v232" dur="4" pname="b" oct="3" accid.ges="f"/><note xml:id="v233" dur="4" pname="b" oct="3" accid.ges="f"/><note xml:id="v234" dur="4" pname="b" oct="3" accid.ges="f"/><note xml:id="v235" dur="4" pname="b" oct="3" accid.ges="f"/></layer><layer n="2"><note xml:id="v236" dur="4" pname="e" oct="3" accid.ges="f"/><note xml:id="v237" dur="4" pname="e" oct="3" accid.ges="f"/><note xml:id="v238" dur="4" pname="e" oct="3" accid.ges="f"/><note xml:id="v239" dur="4" pname="e" oct="3" accid.ges="f"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v232" dur="4" pname="b" oct="3" accid.ges="f" tie="t"/><note xml:id="v233" dur="4" pname="b" oct="3" accid.ges="f"/><note xml:id="v234" dur="4" pname="b" oct="3" accid.ges="f"/><note xml:id="v235" dur="4" pname="b" oct="3" accid.ges="f"/></layer><layer n="2"><note xml:id="v236" dur="4" pname="e" oct="3" accid.ges="f" tie="t"/><note xml:id="v237" dur="4" pname="e" oct="3" accid.ges="f"/><note xml:id="v238" dur="4" pname="e" oct="3" accid.ges="f"/><note xml:id="v239" dur="4" pname="e" oct="3" accid.ges="f"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">E♭</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">E♭/G</harm>
 <harm type="medium" staff="1" tstamp="4" place="above">F/A</harm>

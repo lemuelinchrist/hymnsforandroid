@@ -232,7 +232,7 @@
 <verse n="1"><syl eol="1">home.</syl></verse></note>
 </layer>
 <layer n="2"><space xml:id="v124" dur="2" dots="1"/></layer></staff>
-<staff n="2"><layer n="1"><note xml:id="v125" dur="2" dots="1" pname="e" oct="3"/></layer><layer n="2"><note xml:id="v126" dur="2" dots="1" pname="c" oct="3"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v125" dur="2" dots="1" pname="e" oct="3" tie="i"/></layer><layer n="2"><note xml:id="v126" dur="2" dots="1" pname="c" oct="3" tie="i"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">C</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">F/C</harm>
 <tie startid="#n42" endid="#n43"/>
@@ -243,7 +243,7 @@
 <rest xml:id="r44" dur="4"/>
 </layer>
 <layer n="2"><space xml:id="v127" dur="2"/><rest xml:id="v128" dur="4"/></layer></staff>
-<staff n="2"><layer n="1"><note xml:id="v129" dur="2" pname="e" oct="3"/><rest xml:id="v130" dur="4"/></layer><layer n="2"><note xml:id="v131" dur="2" pname="c" oct="3"/><rest xml:id="v132" dur="4"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v129" dur="2" pname="e" oct="3" tie="t"/><rest xml:id="v130" dur="4"/></layer><layer n="2"><note xml:id="v131" dur="2" pname="c" oct="3" tie="t"/><rest xml:id="v132" dur="4"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">C</harm>
 </measure>
 </section></score></mdiv></body>

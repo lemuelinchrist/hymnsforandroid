@@ -47,7 +47,7 @@
 <verse n="1"><syl eol="1">forth:</syl></verse></note>
 </layer>
 <layer n="2"><note xml:id="v17" dur="2" dots="1" pname="a" oct="3" tie="i"/></layer></staff>
-<staff n="2"><layer n="1"><note xml:id="v18" dur="2" dots="1" pname="c" oct="3"/></layer><layer n="2"><note xml:id="v19" dur="2" dots="1" pname="f" oct="2"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v18" dur="2" dots="1" pname="c" oct="3" tie="i"/></layer><layer n="2"><note xml:id="v19" dur="2" dots="1" pname="f" oct="2" tie="i"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">F</harm>
 <tie startid="#n9" endid="#n10"/>
 <harm staff="1" tstamp="1" place="above">F</harm>
@@ -56,7 +56,7 @@
 <note xml:id="n10" pname="c" oct="4" dur="2" dots="1"/>
 </layer>
 <layer n="2"><note xml:id="v20" dur="2" dots="1" pname="a" oct="3" tie="t"/></layer></staff>
-<staff n="2"><layer n="1"><note xml:id="v21" dur="2" dots="1" pname="c" oct="3"/></layer><layer n="2"><note xml:id="v22" dur="2" dots="1" pname="f" oct="2"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v21" dur="2" dots="1" pname="c" oct="3" tie="t"/></layer><layer n="2"><note xml:id="v22" dur="2" dots="1" pname="f" oct="2" tie="t"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">F/C</harm>
 </measure>
 <sb/>

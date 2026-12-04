@@ -166,7 +166,7 @@
 <verse n="1"><syl wordpos="t">ty,</syl></verse></note>
 </layer>
 <layer n="2"><note xml:id="v87" dur="2" pname="b" oct="3" tie="i"/></layer></staff>
-<staff n="2"><layer n="1"><note xml:id="v88" dur="2" pname="f" oct="3"/></layer><layer n="2"><note xml:id="v89" dur="2" pname="d" oct="3"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v88" dur="2" pname="f" oct="3" tie="i"/></layer><layer n="2"><note xml:id="v89" dur="2" pname="d" oct="3" tie="i"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">G7</harm>
 <tie startid="#n28" endid="#n29"/>
 </measure>
@@ -174,7 +174,7 @@
 <note xml:id="n29" pname="f" oct="4" dur="2"/>
 </layer>
 <layer n="2"><note xml:id="v90" dur="2" pname="b" oct="3" tie="t"/></layer></staff>
-<staff n="2"><layer n="1"><note xml:id="v91" dur="2" pname="f" oct="3"/></layer><layer n="2"><note xml:id="v92" dur="2" pname="d" oct="3"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v91" dur="2" pname="f" oct="3" tie="t"/></layer><layer n="2"><note xml:id="v92" dur="2" pname="d" oct="3" tie="t"/></layer></staff>
 </measure>
 <sb/>
 <measure n="17"><staff n="1"><layer n="1">
@@ -298,7 +298,7 @@
 <verse n="1"><syl wordpos="t">gin,</syl></verse></note>
 </layer>
 <layer n="2"><note xml:id="v157" dur="2" pname="f" oct="4" tie="i"/></layer></staff>
-<staff n="2"><layer n="1"><note xml:id="v158" dur="4" pname="c" oct="3"/><note xml:id="v159" dur="4" pname="d" oct="3"/></layer><layer n="2"><note xml:id="v160" dur="2" pname="f" oct="2"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v158" dur="4" pname="c" oct="3"/><note xml:id="v159" dur="4" pname="d" oct="3"/></layer><layer n="2"><note xml:id="v160" dur="2" pname="f" oct="2" tie="i"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">F</harm>
 <tie startid="#n51" endid="#n52"/>
 </measure>
@@ -306,7 +306,7 @@
 <note xml:id="n52" pname="a" oct="4" dur="2"/>
 </layer>
 <layer n="2"><note xml:id="v161" dur="2" pname="f" oct="4" tie="t"/></layer></staff>
-<staff n="2"><layer n="1"><note xml:id="v162" dur="4" pname="e" oct="3"/><note xml:id="v163" dur="4" pname="f" oct="3"/></layer><layer n="2"><note xml:id="v164" dur="2" pname="f" oct="2"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v162" dur="4" pname="e" oct="3"/><note xml:id="v163" dur="4" pname="f" oct="3"/></layer><layer n="2"><note xml:id="v164" dur="2" pname="f" oct="2" tie="t"/></layer></staff>
 </measure>
 <measure n="29"><staff n="1"><layer n="1">
 <note xml:id="n53" pname="a" oct="4" dur="4" dots="1">
@@ -342,7 +342,7 @@
 <verse n="1"><syl wordpos="t">in,</syl></verse></note>
 </layer>
 <layer n="2"><note xml:id="v184" dur="2" pname="g" oct="4" tie="i"/></layer></staff>
-<staff n="2"><layer n="1"><note xml:id="v185" dur="4" pname="d" oct="3"/><note xml:id="v186" dur="4" pname="e" oct="3"/></layer><layer n="2"><note xml:id="v187" dur="2" pname="g" oct="2"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v185" dur="4" pname="d" oct="3"/><note xml:id="v186" dur="4" pname="e" oct="3"/></layer><layer n="2"><note xml:id="v187" dur="2" pname="g" oct="2" tie="i"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">G</harm>
 <tie startid="#n59" endid="#n60"/>
 <harm staff="1" tstamp="1" place="above">G</harm>
@@ -351,7 +351,7 @@
 <note xml:id="n60" pname="b" oct="4" dur="2"/>
 </layer>
 <layer n="2"><note xml:id="v188" dur="2" pname="g" oct="4" tie="t"/></layer></staff>
-<staff n="2"><layer n="1"><note xml:id="v189" dur="4" pname="f" oct="3" accid="s"/><note xml:id="v190" dur="4" pname="g" oct="3"/></layer><layer n="2"><note xml:id="v191" dur="2" pname="g" oct="2"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v189" dur="4" pname="f" oct="3" accid="s"/><note xml:id="v190" dur="4" pname="g" oct="3"/></layer><layer n="2"><note xml:id="v191" dur="2" pname="g" oct="2" tie="t"/></layer></staff>
 </measure>
 <sb/>
 <measure n="33"><staff n="1"><layer n="1">
@@ -530,7 +530,7 @@
 <verse n="1"><syl wordpos="t">ty,</syl></verse></note>
 </layer>
 <layer n="2"><note xml:id="v293" dur="2" pname="b" oct="3" tie="i"/></layer></staff>
-<staff n="2"><layer n="1"><note xml:id="v294" dur="2" pname="f" oct="3"/></layer><layer n="2"><note xml:id="v295" dur="2" pname="d" oct="3"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v294" dur="2" pname="f" oct="3" tie="i"/></layer><layer n="2"><note xml:id="v295" dur="2" pname="d" oct="3" tie="i"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">G7</harm>
 <tie startid="#n93" endid="#n94"/>
 </measure>
@@ -538,7 +538,7 @@
 <note xml:id="n94" pname="f" oct="4" dur="2"/>
 </layer>
 <layer n="2"><note xml:id="v296" dur="2" pname="b" oct="3" tie="t"/></layer></staff>
-<staff n="2"><layer n="1"><note xml:id="v297" dur="2" pname="f" oct="3"/></layer><layer n="2"><note xml:id="v298" dur="2" pname="d" oct="3"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v297" dur="2" pname="f" oct="3" tie="t"/></layer><layer n="2"><note xml:id="v298" dur="2" pname="d" oct="3" tie="t"/></layer></staff>
 </measure>
 <sb/>
 <measure n="49"><staff n="1"><layer n="1">
@@ -662,7 +662,7 @@
 <verse n="1"><syl wordpos="t">gin,</syl></verse></note>
 </layer>
 <layer n="2"><note xml:id="v363" dur="2" pname="f" oct="4" tie="i"/></layer></staff>
-<staff n="2"><layer n="1"><note xml:id="v364" dur="4" pname="c" oct="3"/><note xml:id="v365" dur="4" pname="d" oct="3"/></layer><layer n="2"><note xml:id="v366" dur="2" pname="f" oct="2"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v364" dur="4" pname="c" oct="3"/><note xml:id="v365" dur="4" pname="d" oct="3"/></layer><layer n="2"><note xml:id="v366" dur="2" pname="f" oct="2" tie="i"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">F</harm>
 <tie startid="#n116" endid="#n117"/>
 </measure>
@@ -670,7 +670,7 @@
 <note xml:id="n117" pname="a" oct="4" dur="2"/>
 </layer>
 <layer n="2"><note xml:id="v367" dur="2" pname="f" oct="4" tie="t"/></layer></staff>
-<staff n="2"><layer n="1"><note xml:id="v368" dur="4" pname="e" oct="3"/><note xml:id="v369" dur="4" pname="f" oct="3"/></layer><layer n="2"><note xml:id="v370" dur="2" pname="f" oct="2"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v368" dur="4" pname="e" oct="3"/><note xml:id="v369" dur="4" pname="f" oct="3"/></layer><layer n="2"><note xml:id="v370" dur="2" pname="f" oct="2" tie="t"/></layer></staff>
 </measure>
 <measure n="61"><staff n="1"><layer n="1">
 <note xml:id="n118" pname="a" oct="4" dur="4" dots="1">
@@ -706,7 +706,7 @@
 <verse n="1"><syl wordpos="t">in,</syl></verse></note>
 </layer>
 <layer n="2"><note xml:id="v390" dur="2" pname="g" oct="4" tie="i"/></layer></staff>
-<staff n="2"><layer n="1"><note xml:id="v391" dur="4" pname="d" oct="3"/><note xml:id="v392" dur="4" pname="e" oct="3"/></layer><layer n="2"><note xml:id="v393" dur="2" pname="g" oct="2"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v391" dur="4" pname="d" oct="3"/><note xml:id="v392" dur="4" pname="e" oct="3"/></layer><layer n="2"><note xml:id="v393" dur="2" pname="g" oct="2" tie="i"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">G</harm>
 <tie startid="#n124" endid="#n125"/>
 <harm staff="1" tstamp="1" place="above">G</harm>
@@ -715,7 +715,7 @@
 <note xml:id="n125" pname="b" oct="4" dur="2"/>
 </layer>
 <layer n="2"><note xml:id="v394" dur="2" pname="g" oct="4" tie="t"/></layer></staff>
-<staff n="2"><layer n="1"><note xml:id="v395" dur="4" pname="f" oct="3" accid="s"/><note xml:id="v396" dur="4" pname="g" oct="3"/></layer><layer n="2"><note xml:id="v397" dur="2" pname="g" oct="2"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v395" dur="4" pname="f" oct="3" accid="s"/><note xml:id="v396" dur="4" pname="g" oct="3"/></layer><layer n="2"><note xml:id="v397" dur="2" pname="g" oct="2" tie="t"/></layer></staff>
 </measure>
 <sb/>
 <measure n="65"><staff n="1"><layer n="1">
@@ -812,7 +812,7 @@
 <verse n="1"><syl>Him!</syl></verse></note>
 </layer>
 <layer n="2"><note xml:id="v440" dur="2" pname="e" oct="4" tie="i"/></layer></staff>
-<staff n="2"><layer n="1"><note xml:id="v441" dur="2" pname="c" oct="4"/></layer><layer n="2"><note xml:id="v442" dur="2" pname="c" oct="3"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v441" dur="2" pname="c" oct="4" tie="i"/></layer><layer n="2"><note xml:id="v442" dur="2" pname="c" oct="3" tie="i"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">C</harm>
 <tie startid="#n140" endid="#n141"/>
 <harm staff="1" tstamp="1" place="above">C</harm>
@@ -821,7 +821,7 @@
 <note xml:id="n141" pname="c" oct="5" dur="2"/>
 </layer>
 <layer n="2"><note xml:id="v443" dur="2" pname="e" oct="4" tie="t"/></layer></staff>
-<staff n="2"><layer n="1"><note xml:id="v444" dur="2" pname="c" oct="4"/></layer><layer n="2"><note xml:id="v445" dur="2" pname="c" oct="3"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v444" dur="2" pname="c" oct="4" tie="t"/></layer><layer n="2"><note xml:id="v445" dur="2" pname="c" oct="3" tie="t"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">F/C</harm>
 <tie startid="#n141" endid="#n142"/>
 </measure>
