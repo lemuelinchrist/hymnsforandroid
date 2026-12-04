@@ -21,7 +21,9 @@ import com.lemuelinchrist.android.hymns.search.SearchAdapter;
 import com.lemuelinchrist.android.hymns.search.SearchText;
 import com.lemuelinchrist.android.hymns.style.BookIcons;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The Search tab's results: "E123 - first line" with the matched words in bold, and, when the first line isn't what
@@ -37,14 +39,21 @@ public class SearchResultAdapter extends SearchAdapter {
     private final List<String> terms;
     private final String goTo;
     private final HymnsDao dao;
+    private final Map<String, String> whyCache;
 
     public SearchResultAdapter(Context context, int layout, String goTo, List<HymnSearch.Result> results,
                                List<String> terms, HymnsDao dao) {
+        this(context, layout, goTo, results, terms, dao, null);
+    }
+
+    public SearchResultAdapter(Context context, int layout, String goTo, List<HymnSearch.Result> results,
+                               List<String> terms, HymnsDao dao, Map<String, String> precomputedWhy) {
         super(context, layout);
         this.goTo = goTo;
         this.results = results;
         this.terms = terms;
         this.dao = dao;
+        this.whyCache = precomputedWhy != null ? precomputedWhy : new HashMap<>();
     }
 
     @Override
@@ -87,8 +96,16 @@ public class SearchResultAdapter extends SearchAdapter {
         BookIcons.apply(holder.imageView, group);
     }
 
-    // the line that shows why the hymn matched, read from the hymn itself
+    // the line that shows why the hymn matched, cached so scrolling never re-queries the database
     private String whyLine(HymnSearch.Result r) {
+        if (whyCache.containsKey(r.id)) return whyCache.get(r.id);
+        String line = computeWhyLine(context, dao, r, terms);
+        whyCache.put(r.id, line);
+        return line;
+    }
+
+    public static String computeWhyLine(Context context, HymnsDao dao, HymnSearch.Result r, List<String> terms) {
+        if (r.where == HymnSearch.Where.FIRST || dao == null) return null;
         Hymn hymn = dao.get(r.id);
         if (hymn == null) return null;
         switch (r.where) {
@@ -99,17 +116,19 @@ public class SearchResultAdapter extends SearchAdapter {
             case SUBJECT:
                 return context.getString(R.string.search_why_subject, join(" – ", hymn.getMainCategory(), hymn.getSubCategory()));
             case PEOPLE:
-                return join(" · ", label(R.string.search_why_author, hymn.getAuthor()), label(R.string.search_why_composer, hymn.getComposer()));
+                return join(" · ", label(context, R.string.search_why_author, hymn.getAuthor()),
+                        label(context, R.string.search_why_composer, hymn.getComposer()));
             case MUSIC:
-                return join(" · ", label(R.string.search_why_key, hymn.getKey()), label(R.string.search_why_tune, hymn.getTune()));
+                return join(" · ", label(context, R.string.search_why_key, hymn.getKey()),
+                        label(context, R.string.search_why_tune, hymn.getTune()));
             default:
-                return bestLine(hymn, r.line);
+                return bestLine(hymn, r.line, terms);
         }
     }
 
     // the stanza line with the most of the words (the first one if several have all of them), other than the first
     // line, which the row already shows
-    private String bestLine(Hymn hymn, String shown) {
+    private static String bestLine(Hymn hymn, String shown, List<String> terms) {
         String best = null;
         int bestHits = 0;
         if (hymn.getStanzas() == null) return null;
@@ -153,7 +172,7 @@ public class SearchResultAdapter extends SearchAdapter {
                 && (end == text.length() || !Character.isLetterOrDigit(text.charAt(end)));
     }
 
-    private String label(int label, String value) {
+    private static String label(Context context, int label, String value) {
         return value == null || value.trim().isEmpty() ? null : context.getString(label, value.trim());
     }
 

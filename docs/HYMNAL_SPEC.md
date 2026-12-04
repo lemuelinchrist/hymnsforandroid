@@ -680,7 +680,7 @@ own, so without this their Authors list would be empty.
 
 ### 9.3 Search tab, typing: one list of hymns
 
-Live as you type, about 150 ms after the last key, run off the main thread.
+Live as you type, about 80 ms after the last key (100 ms on web), run off the main thread with in-flight query cancellation so newer keystrokes never wait behind stale scans.
 
 - **What is searched:** a `search` table, one row per hymn, every column in **search form** (§9.5): `first` (first
   stanza line), `title` (the title, own or inherited), `chorus` (first chorus line), `subject` (main + sub category), `people` (author + composer), `music`
@@ -709,9 +709,7 @@ Live as you type, about 150 ms after the last key, run off the main thread.
   | 20 | otherwise (terms as parts of words, or spread over several columns) |
 
   Ties: the current book first, then the drawer's book order (§3.2), then the number.
-- **Books:** two choices above the list, `<current book> · n` and `All books · n` (a dot, not brackets: names like "Chinese (Traditional)" have their own). It starts on the current book, or on
-  All books when the current book has no result; the user's choice is kept while typing and reset when the box is
-  emptied. This is how to search only one book (for example only New Songs): search from a hymn of that book.
+- **Books:** two choices above the list, `All books · n` and `<current book> · n` (a dot, not brackets: names like "Chinese (Traditional)" have their own). It starts on **All books** (with the current book ranked first on equal-score ties); tapping `<current book>` narrows to that book, and the user's choice is kept while typing and reset when the box is emptied. (On the web app, `all=0` selects only the current hymnal; omitting `all` or passing `all=1` shows all hymnals.)
 - **Row:** `**<ID>** - <line>`, the matched terms in bold. When the hymn did not match on its first line, a second,
   smaller grey line shows why: the title, the first chorus line, `Subject: <main> – <sub>`, `Author: … · Composer: …`,
   `Key: … · Tune: …`, or the stanza line with the most of the terms (the first one with all of them) other than the
@@ -1231,7 +1229,7 @@ Concrete checks against the shipped data. A rebuild that passes these behaves li
 | 12 | Search tab, empty box, in English | First Lines: English first stanza and chorus lines A→Z, quotes ignored for sorting |
 | 13 | Search `glory be to god the father` in English | `E1` first, no second line; every hymn at most once |
 | 13a | Search `"ancient of days"` | Only hymns with the three words together (E3, E14, E946 in English), the stanza line shown under each |
-| 13b | Search `watchman nee` from a New Songs hymn | Starts on `New Songs (n)`; rows show `Author: …`; `All books` adds the English hymns |
+| 13b | Search `watchman nee` from a New Songs hymn | Starts on `All books · n` (including English hymns); rows show `Author: …`; `New Songs · n` narrows to New Songs |
 | 13c | Search `ns 151`, Enter | Only the row `Go to NS151`; Enter opens `NS151` |
 | 13d | Search `бог` (lower case) | Finds the Russian hymns with `Бог` |
 | 14 | Play on `E1` | Loops `m5553216153222.mid`; stops when swiping to `E2` |

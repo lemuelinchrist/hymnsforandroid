@@ -560,9 +560,7 @@ function score(words, phrase, r) {
   if (all(r.subject)) return [50, 'subject'];
   if (all(r.people)) return [40, 'people'];
   if (all(r.music)) return [30, 'music'];
-  const body = ' ' + r.body.replace(/ \| /g, ' ') + ' ';
-  if (phrase && body.includes(' ' + phrase + ' ')) return [26, 'body'];
-  return [words.every((w) => body.includes(' ' + w + ' ')) ? 23 : 20, 'body'];
+  return [r.bodyRank, 'body'];
 }
 
 // Hymns that have every word somewhere (first line, chorus line, subject, author or composer, key or tune, stanzas),
@@ -572,16 +570,39 @@ export function search(words, phrase = words.join(' '), current = null, limit = 
   if (!words.length) return [];
   // only: look in this one column ('music', 'people'), as a link in a hymn's details does; null: everywhere
   const cols = only && COLUMNS.includes(only) ? [only] : COLUMNS;
-  const where = words.map(() => '(' + cols.map((c) => 's.' + c + ' like ?').join(' or ') + ')').join(' and ');
-  const params = words.flatMap((w) => cols.map(() => '%' + w.replace(/[%_]/g, '') + '%'));
-  const found_ = rows(`select s.id, s.grp, s.first, s.title, s.chorus, s.subject, s.people, s.music, s.body, h.no,
+  const params = [];
+  const wholeExpr = (col, term) => {
+    params.push(' ' + term + ' ');
+    return term.includes(' ')
+      ? `instr(' ' || replace(${col}, ' | ', ' ') || ' ', ?) > 0`
+      : `instr(' ' || ${col} || ' ', ?) > 0`;
+  };
+  // Compute lyrics rank (26 = phrase whole-word, 23 = all terms whole-word, 20 = other) in SQLite so the large
+  // s.body text never crosses the WASM -> JS string boundary.
+  let bodyRank = 'case ';
+  if (phrase) bodyRank += `when ${wholeExpr('s.body', phrase)} then 26 `;
+  if (!(words.length === 1 && words[0] === phrase)) {
+    bodyRank += `when ${words.map((w) => wholeExpr('s.body', w)).join(' and ')} then 23 `;
+  }
+  bodyRank += 'else 20 end';
+
+  const where = words.map((w) => {
+    const short = isShortWord(w);
+    const needle = short ? ' ' + w + ' ' : w;
+    return '(' + cols.map((c) => {
+      params.push(needle);
+      return short ? `instr(' ' || s.${c} || ' ', ?) > 0` : `instr(s.${c}, ?) > 0`;
+    }).join(' or ') + ')';
+  }).join(' and ');
+
+  const found_ = rows(`select s.id, s.grp, s.first, s.title, s.chorus, s.subject, s.people, s.music, ${bodyRank} as bodyRank, h.no,
                        case when h.new_tune = 1 and coalesce(coalesce(nullif(h.first_stanza_line, ''), h.first_chorus_line), '') != '' then coalesce(nullif(h.first_stanza_line, ''), h.first_chorus_line) || ' (New Tune)' else coalesce(nullif(h.first_stanza_line, ''), h.first_chorus_line) end as line
-                       from search s join hymns h on h._id = s.id where ${where}`, params)
-    .filter((r) => words.every((w) => !isShortWord(w) || cols.some((c) => found(r[c], w))));
+                       from search s join hymns h on h._id = s.id where ${where}`, params);
   for (const r of found_) {
     [r.score, r.where] = score(words, phrase, r);
     r.group = r.grp;
     for (const c of COLUMNS) delete r[c];
+    delete r.bodyRank;
   }
   found_.sort((a, b) => b.score - a.score || (b.group === current) - (a.group === current)
     || BY_CODE[a.group].order - BY_CODE[b.group].order || a.no - b.no);

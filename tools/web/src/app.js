@@ -1,7 +1,7 @@
 // Hymns (the web app / PWA): routing, screens and settings.
 // Screens (hash URLs, so the server only serves files):
 //   #/                 home: hymnals, recent, favorites
-//   #/search?q=…       search results (&all=1 for every hymnal)
+//   #/search?q=…       search results (&all=0 for the current hymnal only)
 //   #/browse/E         a hymnal by number (&tab=cat for categories); #/browse is the current hymnal
 //   #/h/E8             a hymn: lyrics and sheet (&tab=sheet on a phone; &v=guitar&t=2&staff=0&z=50 for the sheet)
 //   #/sheet/E8         the sheet only, for a music stand
@@ -598,7 +598,7 @@ function whyLine(r, words) {
 }
 
 async function searchScreen(view, q, seq) {
-  const all = route.params.get('all') === '1';
+  const singleBook = route.params.get('all') === '0';
   const only = ['music', 'people'].includes(route.params.get('in')) ? route.params.get('in') : null;
   // keep what is being typed (a space at the end); the URL has the text trimmed
   if ($('#q').value.trim() !== q) $('#q').value = q;
@@ -638,16 +638,16 @@ async function searchScreen(view, q, seq) {
   const t0 = performance.now();
   const found = DB.search(pq.words, pq.phrase, currentGroup, 3000, only).filter((r) => isShown(r.group) || r.group === currentGroup);
   const inGroup = found.filter((r) => r.group === currentGroup);
-  const showAll = all || !inGroup.length;
+  const showAll = !singleBook || !inGroup.length;
   const results = showAll ? found : inGroup;
   const ms = Math.round(performance.now() - t0);
 
   box.appendChild(h('div', {class: 'results-head'},
     h('div', {class: 'seg', role: 'group'},
-      h('a', {href: href('/search', {q, in: only}), class: !showAll ? 'on' : '', 'aria-disabled': inGroup.length ? null : 'true'},
-        BY_CODE[currentGroup].name, h('span', {class: 'n'}, inGroup.length)),
-      h('a', {href: href('/search', {q, all: 1, in: only}), class: showAll ? 'on' : ''}, tr('All hymnals'),
-        h('span', {class: 'n'}, found.length))),
+      h('a', {href: href('/search', {q, in: only}), class: showAll ? 'on' : ''}, tr('All hymnals'),
+        h('span', {class: 'n'}, found.length)),
+      h('a', {href: href('/search', {q, all: 0, in: only}), class: !showAll ? 'on' : '', 'aria-disabled': inGroup.length ? null : 'true'},
+        BY_CODE[currentGroup].name, h('span', {class: 'n'}, inGroup.length))),
     h('span', {class: 'muted small', title: ms + ' ms'}, found.length >= 3000 ? tr('showing the first {0}', num(3000)) : '')));
 
   if (!results.length) {
@@ -1637,9 +1637,10 @@ function setupSearch() {
       const text = q.value.trim();
       const onSearch = route && route.parts[0] === 'search';
       if (!text) { if (onSearch) go('#/'); return; }
-      const url = href('/search', {q: text, all: onSearch && route.params.get('all') === '1' ? 1 : null});
+      if (onSearch && route.params.get('q') === text) return;
+      const url = href('/search', {q: text, all: onSearch && route.params.get('all') === '0' ? 0 : null});
       if (onSearch) { quietly(url); rerenderSearch(); } else { go(url); $('#q').focus(); }
-    }, 140);
+    }, 100);
   });
   q.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {

@@ -2,6 +2,7 @@ package com.lemuelinchrist.android.hymns.search;
 
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
+import android.os.CancellationSignal;
 
 import com.lemuelinchrist.android.hymns.HymnGroup;
 
@@ -130,33 +131,74 @@ public final class HymnSearch {
     /** The same, finding the words only in one column ("music", "people", ...) of the search table; null: anywhere. */
     public static List<Result> search(SQLiteDatabase db, Query query, HymnGroup current, Collection<String> hidden,
                                       String column) {
+        return search(db, query, current, hidden, column, null);
+    }
+
+    /** The same, cancelling early if {@code cancel} is triggered while scanning or scoring. */
+    public static List<Result> search(SQLiteDatabase db, Query query, HymnGroup current, Collection<String> hidden,
+                                      String column, CancellationSignal cancel) {
         List<Result> results = new ArrayList<>();
         if (query.isEmpty()) return results;
+        if (cancel != null && cancel.isCanceled()) return results;
 
-        StringBuilder where = new StringBuilder();
         List<String> args = new ArrayList<>();
+
+        // Compute the lyrics rank (26 = phrase whole-word, 23 = all terms whole-word, 20 = substring/split) in SQLite
+        // so the large body column never crosses the CursorWindow boundary.
+        StringBuilder bodyRank = new StringBuilder("CASE ");
+        if (!query.phrase.isEmpty()) {
+            bodyRank.append("WHEN ");
+            appendWholeWord(bodyRank, "body", query.phrase, args);
+            bodyRank.append(" THEN 26 ");
+        }
+        boolean sameAsPhrase = query.terms.size() == 1 && query.terms.get(0).equals(query.phrase);
+        if (!sameAsPhrase) {
+            bodyRank.append("WHEN ");
+            for (int i = 0; i < query.terms.size(); i++) {
+                if (i > 0) bodyRank.append(" AND ");
+                appendWholeWord(bodyRank, "body", query.terms.get(i), args);
+            }
+            bodyRank.append(" THEN 23 ");
+        }
+        bodyRank.append("ELSE 20 END");
+
+        // Skip hidden books first so SQLite never scans their lyrics, then use instr() on the already-normalized
+        // lowercase columns (and exact space-bounded whole-word checks for 1-2 char terms).
+        StringBuilder where = new StringBuilder();
+        if (hidden != null && !hidden.isEmpty()) {
+            where.append("grp NOT IN (");
+            boolean first = true;
+            for (String group : hidden) {
+                if (!first) where.append(", ");
+                where.append("?");
+                args.add(group);
+                first = false;
+            }
+            where.append(")");
+        }
         for (String term : query.terms) {
             if (where.length() > 0) where.append(" AND ");
+            boolean shortWord = isShortWord(term);
+            String needle = shortWord ? " " + term + " " : term;
             if (column != null) {
                 if (!COLUMNS.contains(column)) throw new IllegalArgumentException(column);
-                where.append(column).append(" LIKE ?");
-                args.add("%" + term + "%");
+                appendMatch(where, column, shortWord, needle, args);
                 continue;
             }
-            where.append("(first LIKE ? OR title LIKE ? OR chorus LIKE ? OR subject LIKE ? OR people LIKE ? OR music LIKE ?"
-                    + " OR body LIKE ?)");
-            for (int i = 0; i < 7; i++) args.add("%" + term + "%");
-        }
-        for (String group : hidden) {
-            where.append(" AND grp != ?");
-            args.add(group);
+            where.append("(");
+            for (int i = 0; i < COLUMNS.size(); i++) {
+                if (i > 0) where.append(" OR ");
+                appendMatch(where, COLUMNS.get(i), shortWord, needle, args);
+            }
+            where.append(")");
         }
 
-        Cursor c = db.rawQuery("SELECT id, grp, no, line, first, chorus, subject, people, music, body, title FROM search"
-                + " WHERE " + where, args.toArray(new String[0]));
+        String sql = "SELECT id, grp, no, line, first, chorus, subject, people, music, title, " + bodyRank
+                + " FROM search WHERE " + where;
+        Cursor c = db.rawQuery(sql, args.toArray(new String[0]), cancel);
         try {
             while (c.moveToNext()) {
-                if (!shortWordsWhole(query.terms, c)) continue;
+                if (cancel != null && cancel.isCanceled()) return Collections.emptyList();
                 HymnGroup group;
                 try {
                     group = HymnGroup.valueOf(c.getString(1));
@@ -164,13 +206,14 @@ public final class HymnSearch {
                     continue;
                 }
                 int[] score = score(query, c.getString(4), c.getString(5), c.getString(6), c.getString(7),
-                        c.getString(8), c.getString(9), c.getString(10));
+                        c.getString(8), c.getString(9), c.getInt(10));
                 results.add(new Result(c.getString(0), group, c.getInt(2), c.getString(3),
                         Where.values()[score[1]], score[0]));
             }
         } finally {
             c.close();
         }
+        if (cancel != null && cancel.isCanceled()) return Collections.emptyList();
 
         Collections.sort(results, (a, b) -> {
             if (a.score != b.score) return b.score - a.score;
@@ -181,13 +224,31 @@ public final class HymnSearch {
         return results;
     }
 
+    private static void appendMatch(StringBuilder sql, String col, boolean shortWord, String needle, List<String> args) {
+        if (shortWord) {
+            sql.append("instr(' ' || ").append(col).append(" || ' ', ?) > 0");
+        } else {
+            sql.append("instr(").append(col).append(", ?) > 0");
+        }
+        args.add(needle);
+    }
+
+    private static void appendWholeWord(StringBuilder sql, String col, String term, List<String> args) {
+        if (term.indexOf(' ') >= 0) {
+            sql.append("instr(' ' || replace(").append(col).append(", ' | ', ' ') || ' ', ?) > 0");
+        } else {
+            sql.append("instr(' ' || ").append(col).append(" || ' ', ?) > 0");
+        }
+        args.add(" " + term + " ");
+    }
+
     /**
      * {score, Where}: the first line starts with the words together; has them together; the title starts with them, has them together; the chorus line has them
      * together; all words in the first line, then in the chorus line; in the subject, then author/composer, then
      * key/tune; in the lyrics, the words together, then as whole words, then as parts of words.
      */
     static int[] score(Query q, String first, String chorus, String subject, String people, String music,
-                       String body, String title) {
+                       String title, int bodyRank) {
         String phrase = q.phrase;
         if (!phrase.isEmpty() && !isShortWord(phrase)) {
             if (first.startsWith(phrase)) return new int[]{100, Where.FIRST.ordinal()};
@@ -202,11 +263,7 @@ public final class HymnSearch {
         if (hasAll(subject, q.terms)) return new int[]{50, Where.SUBJECT.ordinal()};
         if (hasAll(people, q.terms)) return new int[]{40, Where.PEOPLE.ordinal()};
         if (hasAll(music, q.terms)) return new int[]{30, Where.MUSIC.ordinal()};
-        String words = " " + body.replace(" | ", " ") + " ";
-        if (!phrase.isEmpty() && words.contains(" " + phrase + " ")) return new int[]{26, Where.LYRICS.ordinal()};
-        boolean whole = true;
-        for (String t : q.terms) whole &= words.contains(" " + t + " ");
-        return new int[]{whole ? 23 : 20, Where.LYRICS.ordinal()};
+        return new int[]{bodyRank, Where.LYRICS.ordinal()};
     }
 
     private static boolean hasAll(String text, List<String> terms) {
@@ -237,16 +294,5 @@ public final class HymnSearch {
         if (text == null) return false;
         if (!isShortWord(term)) return text.contains(term);
         return (" " + text.replace(" | ", " ") + " ").contains(" " + term + " ");
-    }
-
-    // the SQL found the short words anywhere; keep the hymn only if each is a whole word in one of the columns
-    private static boolean shortWordsWhole(List<String> terms, Cursor c) {
-        for (String t : terms) {
-            if (!isShortWord(t)) continue;
-            boolean whole = false;
-            for (int col = 4; col <= 10 && !whole; col++) whole = found(c.getString(col), t);
-            if (!whole) return false;
-        }
-        return true;
     }
 }

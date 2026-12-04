@@ -1,10 +1,13 @@
 package com.lemuelinchrist.android.hymns.search.fragments;
 
+import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;
 import android.graphics.Typeface;
 import android.os.Bundle;
+import android.os.CancellationSignal;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.OperationCanceledException;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -28,11 +31,14 @@ import com.lemuelinchrist.android.hymns.search.searchadapters.MusicKeyAdapter;
 import com.lemuelinchrist.android.hymns.search.searchadapters.SearchResultAdapter;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * One Search tab for words: with an empty box it lists the current book (First Lines, Subjects, Authors, Tunes); while
@@ -53,19 +59,22 @@ public class SearchTabFragment extends TabFragment {
         }
     }
 
-    private static final long DELAY_MS = 150;
+    private static final long DELAY_MS = 80;
+    private static final int PRECOMPUTE_WHY_LIMIT = 25;
 
     private final ExecutorService searcher = Executors.newSingleThreadExecutor();
     private final Handler main = new Handler(Looper.getMainLooper());
+    private final AtomicInteger searchCount = new AtomicInteger(0);
+    private CancellationSignal activeCancel;
     private LinearLayout choices;
     private TextView status;
     private Browse browse = Browse.FIRST_LINES;
     private String filter = "";
-    private Boolean allBooks;     // null until the user picks; then kept while typing
+    private Boolean allBooks;     // null until the user picks (defaults to All books); then kept while typing
     private String onlyIn;       // a column of the search table to look in, while the words are those of the link
     private String onlyInWords;
-    private int searchCount = 0;
     private List<HymnSearch.Result> results = new ArrayList<>();
+    private Map<String, String> whyCache = new HashMap<>();
     private HymnSearch.Query query;
     private String goTo;
 
@@ -87,16 +96,32 @@ public class SearchTabFragment extends TabFragment {
 
     @Override
     public void setSearchFilter(String filter) {
-        this.filter = filter == null ? "" : filter;
+        String next = filter == null ? "" : filter;
+        if (next.equals(this.filter) && !next.trim().isEmpty()) return;
+        this.filter = next;
         if (onlyIn != null && !this.filter.equals(onlyInWords)) onlyIn = null;
         main.removeCallbacksAndMessages(null);
+        searchCount.incrementAndGet();
+        cancelActiveSearch();
         if (this.filter.trim().isEmpty()) {
             allBooks = null;
-            searchCount++;
             showBrowse();
         } else {
             main.postDelayed(this::search, DELAY_MS);
         }
+    }
+
+    private synchronized void cancelActiveSearch() {
+        if (activeCancel != null) {
+            activeCancel.cancel();
+            activeCancel = null;
+        }
+    }
+
+    private synchronized CancellationSignal startCancelSignal() {
+        if (activeCancel != null) activeCancel.cancel();
+        activeCancel = new CancellationSignal();
+        return activeCancel;
     }
 
     /** List the hymns of all books, not just the current one, whatever the words find. */
@@ -163,40 +188,59 @@ public class SearchTabFragment extends TabFragment {
             });
             return;
         }
-        int count = ++searchCount;
-        Set<String> hidden = PreferenceManager.getDefaultSharedPreferences(requireContext())
+        int count = searchCount.incrementAndGet();
+        CancellationSignal cancel = startCancelSignal();
+        Context ctx = requireContext();
+        Set<String> hidden = PreferenceManager.getDefaultSharedPreferences(ctx)
                 .getStringSet("disableLanguages", new HashSet<>());
         HymnGroup current = selectedHymnGroup;
         String column = onlyIn;
         searcher.execute(() -> {
-            HymnSearch.Query q = HymnSearch.parse(typed);
-            String id = HymnSearch.hymnIdOf(typed, current);
-            String target = id != null && HymnSearch.exists(db, id) ? id : null;
-            // a hymn number or ID only goes to that hymn: "ns 151" as words would find "opens" and "sins"
-            List<HymnSearch.Result> found = target != null ? new ArrayList<>()
-                    : HymnSearch.search(db, q, current, hidden, column);
-            main.post(() -> {
-                if (count != searchCount || !isAdded()) return;
-                query = q;
-                results = found;
-                goTo = target;
-                showResults();
-            });
+            if (count != searchCount.get() || cancel.isCanceled()) return;
+            try {
+                HymnSearch.Query q = HymnSearch.parse(typed);
+                String id = HymnSearch.hymnIdOf(typed, current);
+                String target = id != null && HymnSearch.exists(db, id) ? id : null;
+                // a hymn number or ID only goes to that hymn: "ns 151" as words would find "opens" and "sins"
+                List<HymnSearch.Result> found = target != null ? new ArrayList<>()
+                        : HymnSearch.search(db, q, current, hidden, column, cancel);
+                if (count != searchCount.get() || cancel.isCanceled()) return;
+                // Pre-compute the "why it matched" second line for the first screenful off the main thread.
+                Map<String, String> precomputed = new HashMap<>();
+                int limit = Math.min(found.size(), PRECOMPUTE_WHY_LIMIT);
+                for (int i = 0; i < limit; i++) {
+                    if (count != searchCount.get() || cancel.isCanceled()) return;
+                    HymnSearch.Result r = found.get(i);
+                    if (r.where != HymnSearch.Where.FIRST) {
+                        precomputed.put(r.id, SearchResultAdapter.computeWhyLine(ctx, dao, r, q.terms));
+                    }
+                }
+                main.post(() -> {
+                    if (count != searchCount.get() || !isAdded()) return;
+                    query = q;
+                    results = found;
+                    whyCache = precomputed;
+                    goTo = target;
+                    showResults();
+                });
+            } catch (OperationCanceledException ignored) {
+                // superseded by a newer keystroke
+            }
         });
     }
 
     private void showResults() {
         List<HymnSearch.Result> inBook = new ArrayList<>();
         for (HymnSearch.Result r : results) if (r.group == selectedHymnGroup) inBook.add(r);
-        boolean all = allBooks != null ? allBooks : inBook.isEmpty() && !results.isEmpty();
+        boolean all = allBooks == null || allBooks;
 
         choices.removeAllViews();
-        addChoice(getString(R.string.search_in_book, selectedHymnGroup.getNativeName(requireContext()), inBook.size()), !all, v -> {
-            allBooks = false;
-            showResults();
-        });
         addChoice(getString(R.string.search_all_books, results.size()), all, v -> {
             allBooks = true;
+            showResults();
+        });
+        addChoice(getString(R.string.search_in_book, selectedHymnGroup.getNativeName(requireContext()), inBook.size()), !all, v -> {
+            allBooks = false;
             showResults();
         });
 
@@ -205,7 +249,7 @@ public class SearchTabFragment extends TabFragment {
         if (shown.isEmpty() && goTo == null) showStatus(getString(R.string.search_no_hymns));
         else status.setVisibility(View.GONE);
         setAdapter(new SearchResultAdapter(container.getContext(), R.layout.recyclerview_hymn_list,
-                goTo, shown, query.terms, dao));
+                goTo, shown, query.terms, dao, whyCache));
     }
 
     private void showStatus(String text) {
@@ -225,6 +269,7 @@ public class SearchTabFragment extends TabFragment {
 
     @Override
     public void onDestroy() {
+        cancelActiveSearch();
         searcher.shutdownNow();
         main.removeCallbacksAndMessages(null);
         super.onDestroy();
