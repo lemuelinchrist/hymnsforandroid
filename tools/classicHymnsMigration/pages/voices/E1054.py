@@ -31,7 +31,7 @@ TENOR = [
     bar('Db4/2 Ab3/2'),
     bar('Ab3 Ab3 Ab3 Ab3'),
     bar('G3/3 r'),
-    bar('Ab3/1.5 Ab3/.5 Ab3/.75 Ab3/.25 C4/.75 Ab3/.25'),
+    bar('Ab3/1.5 Ab3/.5 Ab3/.75 Ab3/.25 Db4/.75 Ab3/.25'),
     bar('Ab3/2 C4/2'),
     bar('Db4/1.5 C4/.5 Ab3 G3'),
     bar('Ab3/3'),
