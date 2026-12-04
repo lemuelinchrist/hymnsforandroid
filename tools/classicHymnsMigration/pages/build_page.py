@@ -104,6 +104,7 @@ def build(HYMN, write):
     sig = re.search(r'key\.sig="([^"]*)"', x).group(1)
     alt, kind = M.key_alters(sig)
     bars = A.sheet_bars(x, alt)
+    balts = A.bar_alts(x, alt)
     assert len(bars) == len(ALTO) == len(TENOR) == len(BASS), (len(bars), len(ALTO))
     vs = {'A': [], 'T': [], 'B': []}
     for bi, (b0, blen, notes) in enumerate(bars):
@@ -117,9 +118,9 @@ def build(HYMN, write):
     ids = [100]; ms = list(re.finditer(r'<measure\b.*?</measure>', x, re.S)); out = []; last = 0
     for bi, mm in enumerate(ms):
         m = mm.group(0); b = bars[bi]; acc1, acc2 = {}, {}
-        alto = retime(A.layer_xml(b, vs['A'], alt, kind, ids, acc1), triplets(ALTO[bi]))
-        ten = retime(A.layer_xml(b, vs['T'], alt, kind, ids, acc2), triplets(TENOR[bi]), True)   # the 3 once, over the lower staff
-        bas = retime(A.layer_xml(b, vs['B'], alt, kind, ids, dict()), triplets(BASS[bi]))
+        alto = retime(A.layer_xml(b, vs['A'], balts[bi], kind, ids, acc1), triplets(ALTO[bi]))
+        ten = retime(A.layer_xml(b, vs['T'], balts[bi], kind, ids, acc2), triplets(TENOR[bi]), True)   # the 3 once, over the lower staff
+        bas = retime(A.layer_xml(b, vs['B'], balts[bi], kind, ids, dict()), triplets(BASS[bi]))
         m = re.sub(r'(<staff n="1">.*?</layer>)', lambda g: g.group(1) + '\n<layer n="2">' + alto + '</layer>', m, count=1, flags=re.S)
         m = m.replace('</staff>', '</staff>\n<staff n="2"><layer n="1">' + ten + '</layer><layer n="2">' + bas + '</layer></staff>', 1)
         m = re.sub(r'<harm\b(?![^>]*type=)', '<harm type="medium"', m)   # hymnal.net's chords: the Medium level
