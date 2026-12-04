@@ -638,3 +638,6 @@ E895, E97) and E379, E393 and E992 (another number of bars).
 - read_page/rp2 can take the clef and key-signature marks of system 1 as heads and lose the pickup; drop heads left of page x about 260 and read curved pages with a local staff fit.
 - E456's chorus is a piano texture (the top line an octave above our melody); it does not map onto four voices and is left out.
 - E506 bar 3: our sheet holds one note for 4 beats where the page has 2+1+1; the lower voices hold their chord.
+- E1170: the printed hymnal sets another melody than hymnal.net's (same words, key and meter; the tune and the chorus rhythm differ from the
+  first bar on). On the reader's word hymnal.net's tune stays on the sheet (the more commonly sung one) and the printed tune is set aside as
+  a second tune of the hymn for the multiple-tunes feature, as E501 (with E1403). The photos stay in the scanner store; E1170 is out of SCANS.tsv.
