@@ -30,10 +30,21 @@ def tune_of(h):
     return None
 
 
+def bar_alts(x, alt):
+    """the key signature's accidentals ({pname: alter}) in force in each measure (a key change between measures counts)"""
+    out = []
+    for m in re.findall(r'<scoreDef\b[^>]*key\.sig="[^"]*"[^>]*/?>|<measure\b', x):
+        if m.startswith('<scoreDef'): alt = M.key_alters(re.search(r'key\.sig="([^"]*)"', m).group(1))[0]
+        else: out.append(alt)
+    return out
+
+
 def sheet_bars(x, alt):
     """[(start16, len16, [(onset16, len16, midi pitch)])] of the melody, from the sheet's start"""
     bars = []; t = 0
-    for m in re.findall(r'<measure\b.*?</measure>', x, re.S):
+    for m in re.findall(r'<scoreDef\b[^>]*key\.sig="[^"]*"[^>]*/?>|<measure\b.*?</measure>', x, re.S):
+        if m.startswith('<scoreDef'):   # 2026-12-04: a key change between measures (E924's chorus in F after a verse in A-flat)
+            alt = M.key_alters(re.search(r'key\.sig="([^"]*)"', m).group(1))[0]; continue
         pos = 0; notes = []
         layer1 = re.search(r'<layer\b[^>]*n="1"[^>]*>(.*?)</layer>', m, re.S)
         scale = 1   # 2026-12-01: inside <tuplet num="3" numbase="2"> a note lasts numbase/num of its written value (a triplet eighth: 4/3 sixteenths)
