@@ -1,0 +1,62 @@
+# E1067, from the printed page (photo 2026-12-02); the page is in F (one flat), our sheet in E-flat
+# The page's verse (bars 1-9) is piano style (melody on top, a second line below it in the bass staff, tied/slurred pedal notes), reduced to four
+# voices: alto = the second line, bass = the pedal (a rest where the page has a rest), tenor = a chord tone added (the page has none there).
+# The chorus (bars 9 beat 4 to 17) is four-part as printed.
+SHIFT = -2
+ALTO = [
+    bar('C4/.75 C4/.25'),
+    bar('C4 A3/.75 Bb3/.25 C4/.5 C4 Eb4/.5'),
+    bar('D4 D4/.75 Db4/.25 C4 C4/.75 C4/.25'),
+    bar('C4 Bb3/.75 A3/.25 G3 A3/.75 Bb3/.25'),
+    bar('A3/3 C4/.75 C4/.25'),
+    bar('C4 A3/.75 Bb3/.25 C4 F4/.75 E4/.25'),
+    bar('D4 D4/.75 Db4/.25 C4 C4/.75 C4/.25'),
+    bar('C4 Bb3/.75 A3/.25 G3 C4/.75 Bb3/.25'),
+    bar('A3/3 A4/.75 A4/.25'),
+    bar('A4 G#4/.75 Bb4/.25 A4 F4/.75 F4/.25'),
+    bar('F4 F4/.75 F4/.25 F4 F4/.75 F4/.25'),
+    bar('F4 F4/.75 F4/.25 F4/.5 F4 F4/.5'),
+    bar('E4/3 Bb4/.75 Bb4/.25'),
+    bar('A4 C5/.75 Bb4/.25 A4 F4/.75 F4/.25'),
+    bar('F4 F4/.75 E4/.25 F4 F4/.75 Eb4/.25'),
+    bar('D4 D4/.75 Db4/.25 C4 C4/.75 C4/.25'),
+    bar('C4/3'),
+]
+TENOR = [
+    bar('F3'),
+    bar('F3/3.5 C4/.5'),
+    bar('F3/4'),
+    bar('F3 E3/3'),
+    bar('C3/3 F3'),
+    bar('F3/3 A3'),
+    bar('F3/4'),
+    bar('F3 E3/3'),
+    bar('C3/3 C4/.75 C4/.25'),
+    bar('C4 D4/.75 E4/.25 F4 C4/.75 C4/.25'),
+    bar('C4 B3/.75 D4/.25 C4 C4/.75 C4/.25'),
+    bar('B3 B3/.75 B3/.25 B3/.5 C4 D4/.5'),
+    bar('C4/3 C4/.75 C4/.25'),
+    bar('C4 D4/.75 E4/.25 F4 C4/.75 C4/.25'),
+    bar('Bb3 C4/.75 C4/.25 C4 C4/.75 C4/.25'),
+    bar('C4 Bb3/.75 Bb3/.25 A3 G3/.75 Bb3/.25'),
+    bar('A3/3'),
+]
+BASS = [
+    bar('r'),
+    bar('F2/2~ F2/2'),
+    bar('Bb2/2 F2/2'),
+    bar('C3/2~ C3/2'),
+    bar('F2/3 r'),
+    bar('F2/2~ F2/2'),
+    bar('Bb2/2 F2/2'),
+    bar('C3/2~ C3/2'),
+    bar('F2/3 F3/.75 F3/.25'),
+    bar('F3 F3/.75 F3/.25 F3 F3/.75 F3/.25'),
+    bar('F3 F3/.75 F3/.25 F3 F3/.75 F3/.25'),
+    bar('G3 G3/.75 G3/.25 G3/.5 G3 G3/.5'),
+    bar('C3/3 C3/.75 C3/.25'),
+    bar('F3 F3/.75 F3/.25 F3 A3/.75 A3/.25'),
+    bar('Bb3 A3/.75 G3/.25 F3 F3/.75 F3/.25'),
+    bar('Bb2 Bb2/.75 Bb2/.25 C3 C3/.75 C3/.25'),
+    bar('F2/3'),
+]
