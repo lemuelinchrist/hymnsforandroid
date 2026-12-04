@@ -323,7 +323,7 @@
 <verse n="1"><syl>now.</syl></verse></note>
 </layer>
 <layer n="2"><note xml:id="v193" dur="4" pname="e" oct="4"/><note xml:id="v194" dur="4" pname="e" oct="4"/><note xml:id="v195" dur="4" pname="f" oct="4"/></layer></staff>
-<staff n="2"><layer n="1"><note xml:id="v196" dur="4" pname="c" oct="4"/><note xml:id="v197" dur="4" pname="g" oct="3"/><note xml:id="v198" dur="4" pname="a" oct="3"/></layer><layer n="2"><note xml:id="v199" dur="2" dots="1" pname="c" oct="3"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v196" dur="4" pname="c" oct="4"/><note xml:id="v197" dur="4" pname="g" oct="3"/><note xml:id="v198" dur="4" pname="a" oct="3"/></layer><layer n="2"><note xml:id="v199" dur="2" dots="1" pname="c" oct="3" tie="i"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">C</harm>
 <tie startid="#n60" endid="#n61"/>
 <harm staff="1" tstamp="1" place="above">C</harm>
@@ -333,7 +333,7 @@
 <note xml:id="n61" pname="c" oct="5" dur="2" dots="1"/>
 </layer>
 <layer n="2"><note xml:id="v200" dur="2" dots="1" pname="g" oct="4"/></layer></staff>
-<staff n="2"><layer n="1"><note xml:id="v201" dur="2" dots="1" pname="b" oct="3" accid.ges="f"/></layer><layer n="2"><note xml:id="v202" dur="2" dots="1" pname="c" oct="3"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v201" dur="2" dots="1" pname="b" oct="3" accid.ges="f"/></layer><layer n="2"><note xml:id="v202" dur="2" dots="1" pname="c" oct="3" tie="t"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">C7</harm>
 <harm staff="1" tstamp="1" place="above">C7</harm>
 </measure>
