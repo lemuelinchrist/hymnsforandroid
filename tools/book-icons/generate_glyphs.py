@@ -64,7 +64,7 @@ def format_num(v):
     return s[:-2] if s.endswith(".0") else s
 
 
-def text_to_path_data(text, glyph_set, cmap, hmtx):
+def text_to_path_data(text, glyph_set, cmap, hmtx, cap_height=None):
     """Extract an optically centered SVG path string for `text` inside a 364x364 viewport."""
     glyphs = [cmap[ord(ch)] for ch in text]
     tracking = -20.0 if len(text) == 3 else (0.0 if len(text) == 1 else -5.0)
@@ -89,13 +89,18 @@ def text_to_path_data(text, glyph_set, cmap, hmtx):
     raw_h = max_y - min_y
 
     if len(text) == 1:
-        max_w, max_h = 215.0, 196.0
+        # Scale single letters against the font's cap height (preserving curved overshoot on
+        # C/S/G/J) so flat-barred letters like E don't render larger than round letters.
+        max_w, max_h = 215.0, 174.0
+        ref_h = cap_height if cap_height else raw_h
     elif len(text) == 2:
         max_w, max_h = 262.0, 162.0
+        ref_h = raw_h
     else:
         max_w, max_h = 282.0, 122.0
+        ref_h = raw_h
 
-    scale = min(max_w / raw_w, max_h / raw_h)
+    scale = min(max_w / raw_w, max_h / ref_h)
     scaled_w = raw_w * scale
     scaled_h = raw_h * scale
 
@@ -144,6 +149,7 @@ def main():
     glyph_set = font.getGlyphSet()
     cmap = font.getBestCmap()
     hmtx = font["hmtx"]
+    cap_height = float(getattr(font["OS/2"], "sCapHeight", 0) or 0) or None
 
     write_vector_xml(
         os.path.join(DRAWABLE_DIR, "book_icon_border.xml"),
@@ -158,7 +164,7 @@ def main():
 
     codes = read_book_codes()
     for code in codes:
-        path_data = text_to_path_data(code, glyph_set, cmap, hmtx)
+        path_data = text_to_path_data(code, glyph_set, cmap, hmtx, cap_height=cap_height)
         out = os.path.join(DRAWABLE_DIR, f"book_glyph_{code.lower()}.xml")
         write_vector_xml(
             out,
