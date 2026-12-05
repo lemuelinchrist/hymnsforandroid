@@ -143,3 +143,5 @@ polished as in the classic project).
 
 ## 6. Open questions
 - Recordings (YouTube, SoundCloud) per tune: see 4.3.
+
+> Set-aside printed tunes (E501/E1403, E1170, E1197) and how the scanning project ended: tools/classicHymnsMigration/LESSONS.md section 39.

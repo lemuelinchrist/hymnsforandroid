@@ -674,7 +674,7 @@ Direct edits to the .mei survive a rebuild with build_page (it only adds voice l
 - Different printed tune: E501 (with E1403), E1170, E1197. hymnal.net's tune is the commonly sung one and stays on the sheet; the printed
   tune is **set aside for the multiple-tunes feature** (docs/FEATURE_MULTIPLE_TUNES.md, step 2: the tune switcher). The photos stay in the
   scanner store (collection `scans`, docs E501, E1170, E1197). E1170's bar-by-bar difference table was only in a session scratch.
-- E1350 (chorus only, same tune as E324): the chorus of E324's voices was copied and E350's words placed in; tempo 125 vs E324's 140 (not changed).
+- E1350 (chorus only, same tune as E324): the chorus of E324's voices was copied and E1350's words placed in; tempo 125 vs E324's 140 (not changed).
 - Tempos set by the user in this stretch: E362 110, E398 90, E479 130, E639 130, E720 130, E871 120, E991 110, E1050 110, E1059 75,
   E1067 100, E1068 90, E1118 115, E1331 100 (bpm counts quarters; with multiple tunes one tempo per tune).
 - Not done / for later: E653 has E384's tune with another melody and needs its own page (never scanned); E82, E91, E702 rests could be
