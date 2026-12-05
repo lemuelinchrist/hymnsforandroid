@@ -23,7 +23,7 @@ ALTO = [
     bar('Eb4 F4 Eb4/2'),
     bar('Eb4/.75 Eb4/.25 Eb4/.75 Eb4/.25 Eb4 C#4'),
     bar('D4/2 D4/2'),
-    bar('E4/.75 E4/.25 E4/.75 E4/.25 Eb4 E4'),
+    bar('E4/.75 E4/.25 E4/.75 E4/.25 Eb4 Eb4'),
     bar('D4/4'),
 ]
 TENOR = [

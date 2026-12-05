@@ -641,3 +641,4 @@ E895, E97) and E379, E393 and E992 (another number of bars).
 - E1170: the printed hymnal sets another melody than hymnal.net's (same words, key and meter; the tune and the chorus rhythm differ from the
   first bar on). On the reader's word hymnal.net's tune stays on the sheet (the more commonly sung one) and the printed tune is set aside as
   a second tune of the hymn for the multiple-tunes feature, as E501 (with E1403). The photos stay in the scanner store; E1170 is out of SCANS.tsv.
+- E1197: the printed hymnal sets another melody than hymnal.net's (F major, quarter notes; ours is E-flat with eighth-note runs). Decided 2026-12-05: hymnal.net's sheet stays; the printed tune is set aside as a second tune of the hymn for the multiple-tunes feature (like E501, E1170). E1197 is out of SCANS.tsv; the photos stay in the scanner store.

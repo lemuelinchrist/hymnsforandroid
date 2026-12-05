@@ -83,7 +83,7 @@ BASS = [
     bar('C3/1.5 C3/.5 F3/.5 Eb3/.5 D3/.5 C3/.5'),
     bar('Bb2 Bb2/.5 Bb2/.5 Bb2/.5 Bb2/.5 D3/.5 D3/.5'),
     bar('Eb3/1.5 D3/.5 C3 D3/.5 Eb3/.5'),
-    bar('D3 D3/.5 D3/.5 Cb3 Cb3'),
+    bar('Db3 Db3/.5 Db3/.5 Cb3 Cb3'),
     bar('Bb2/2~ Bb2/.5 Bb2/.5 C3/.5 D3/.5'),
     bar('Eb3 Eb3/.5 Eb3/.5 Eb3/.5 Eb3/.5 Eb3/.5 Eb3/.5'),
     bar('Eb3/1.5 Eb3/.5 Eb3 F3/.5 Eb3/.5'),
