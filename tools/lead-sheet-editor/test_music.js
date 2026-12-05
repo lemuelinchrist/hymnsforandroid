@@ -507,5 +507,69 @@ const verovio = require(vfile);
     assert.strictEqual(M.splitNote(sl, sl.left, 0, 'l'), true);
     assert.deepStrictEqual(sl.left, [{p: [48, 55], d: 16}, {p: [48, 55], d: 12, tie: true}]);
   });
+  test('Pure Expressive SATB Chorale: all meters, voice-led alto, tied passing notes, expressive voiced SATB', () => {
+    for (const time of [[4, 4], [3, 4], [6, 8], [2, 4], [3, 2]]) {
+      const ch = M.styles({time}).find(f => f.id === 'dynamic').kinds.find(k => k.id === 'chorale');
+      const r = ch.rhythms.find(x => x.id === 'half');
+      assert.ok(r && r.rate > 0 && r.chorale && r.chordPedal && !r.moods, 'Chorale half rhythm active in ' + time.join('/'));
+    }
+    // Voice-led alto moves smoothly instead of jumping in parallel
+    const s = song(); s.rh = {add: 1, on: 'beat', voiceLead: true};
+    const alto = (M.rightHand(s) || []).map(f => f ? nm(f[0]) : '-').join(' ');
+    assert.strictEqual(alto, '- B3 D4 G4 G4 F#4 G4 E4', 'voice-led alto keeps common tone G4');
+    // Stationary tenor is marked `tied` during a bass passing note
+    const sp = song(); sp.notes = [{p: 62, d: 2}, {p: 71, d: 16, ch: 'G'}, {p: 72, d: 16, ch: 'Em'}];
+    sp.acc = {pat: '1+t', rate: 0, low: 40, passing: true, chorale: true};
+    const evs = M.accompany(sp).events.filter(e => e.p);
+    assert.ok(evs[1].passWalk && evs[1].tied && evs[1].tied.includes(evs[0].p[1]), 'stationary tenor marked tied across bass passing note');
+    // expressChorale on 4-part voiced SATB: repeated inner notes soften, moving independent inner voices lift, More walking adds bass passing notes
+    const bars = [0, 16, 32, 48].map(g => ({g, len: 16, nominal: 16, beat: 4, fifths: 0}));
+    const per = [
+      [{g: 0, dg: 16, note: 67, vel: 103, hand: 'm', layer: 1, ids: []},
+       {g: 0, dg: 8, note: 64, vel: 60, hand: 'l', layer: 2, ids: []}, {g: 8, dg: 8, note: 64, vel: 60, hand: 'l', layer: 2, ids: []},
+       {g: 0, dg: 8, note: 60, vel: 60, hand: 'l', layer: 11, ids: []}, {g: 8, dg: 8, note: 59, vel: 60, hand: 'l', layer: 11, ids: []},
+       {g: 0, dg: 16, note: 48, vel: 72, hand: 'l', layer: 12, ids: []}],
+      [{g: 16, dg: 16, note: 69, vel: 103, hand: 'm', layer: 1, ids: []},
+       {g: 16, dg: 16, note: 64, vel: 60, hand: 'l', layer: 2, ids: []},
+       {g: 16, dg: 16, note: 60, vel: 60, hand: 'l', layer: 11, ids: []},
+       {g: 16, dg: 16, note: 45, vel: 72, hand: 'l', layer: 12, ids: []}],
+      [{g: 32, dg: 16, note: 72, vel: 103, hand: 'm', layer: 1, ids: []},
+       {g: 32, dg: 16, note: 65, vel: 60, hand: 'l', layer: 2, ids: []},
+       {g: 32, dg: 16, note: 60, vel: 60, hand: 'l', layer: 11, ids: []},
+       {g: 32, dg: 16, note: 41, vel: 72, hand: 'l', layer: 12, ids: []}],
+      [{g: 48, dg: 16, note: 71, vel: 103, hand: 'm', layer: 1, ids: []},
+       {g: 48, dg: 16, note: 62, vel: 60, hand: 'l', layer: 2, ids: []},
+       {g: 48, dg: 16, note: 59, vel: 60, hand: 'l', layer: 11, ids: []},
+       {g: 48, dg: 16, note: 43, vel: 72, hand: 'l', layer: 12, ids: []}],
+    ];
+    M.expressChorale(bars, per, {voiced: true, walk: true, loop: false});
+    const repeatedAlto = per[0].find(e => e.g === 8 && e.note === 64);
+    const indepTenor = per[0].find(e => e.g === 8 && e.note === 59);
+    assert.ok(indepTenor.vel > repeatedAlto.vel + 8, 'moving inner tenor under held soprano sings brighter than repeated alto');
+    const finalOffs = per[3].map(e => e.off || 0);
+    assert.ok(Math.max(...finalOffs) > 0.02, 'final chord rolls gently bottom-to-top');
+    // Bar 1 bass C3(48) -> Bar 2 A2(45): with walk=true and no other attack at g=12, diatonic B2(47) passing note is added
+    assert.ok(per[0].some(e => e.g === 12 && e.note === 47), 'More walking adds diatonic bass passing note B2 on voiced SATB');
+  });
+  test('Dynamic Walking: 5 phrase-shuffled moods, deterministic shuffle, stepwise diatonic bass walks, fast-tempo guard', () => {
+    const bars = [], chords = [], mel = [], names = ['F', 'C', 'G', 'C', 'F', 'Dm', 'G', 'C'];
+    for (let b = 0; b < 8; b++) {
+      bars.push({g: b * 16, len: 16, beat: 4, fifths: 0});
+      chords.push({g: b * 16, end: (b + 1) * 16, info: M.chordInfo(names[b])});
+      mel.push([b * 16, (b + 1) * 16, 72]);
+    }
+    const wr = M.styles({time: [4, 4]}).find(f => f.id === 'dynamic').kinds.find(k => k.id === 'walking').rhythms[0];
+    assert.strictEqual(wr.moods.length, 5, 'Walking has 5 phrase-shuffled moods');
+    const run = (seed, bpm = 100) => M.accompanyOn({bars, first: 0, chords, mel, last: 112, base: Object.assign({}, wr, seed ? {seed} : {}), bpm}).events;
+    assert.strictEqual(show(run(0)), show(run(0)), 'same seed produces identical walking line');
+    assert.notStrictEqual(show(run(0)), show(run(1)), 'shuffled seed produces a fresh walking take');
+    // Verify stepwise diatonic bass walk on F2(41) -> C3(48) (smooth mood)
+    const smoothBase = Object.assign({}, wr, {moods: [wr.moods[0]], vary: wr.moods[0].vary});
+    const smoothEvs = M.accompanyOn({bars: bars.slice(0, 2), first: 0, chords: chords.slice(0, 2), mel: mel.slice(0, 2), last: 16, base: smoothBase, bpm: 100}).events;
+    assert.deepStrictEqual(smoothEvs.filter(e => e.g < 16).map(e => nm(e.p[0])), ['F2', 'G2', 'A2', 'B2'], 'F -> C walks stepwise F2 G2 A2 B2');
+    // Fast tempo (>= 170 bpm) relaxes Walking into spacious half-bar steps
+    const fastEvs = run(0, 185).filter(e => e.p && e.g < 112);
+    assert.ok(fastEvs.some(e => e.d >= 8), 'fast tempo relaxes Walking into half-bar spacing');
+  });
   console.log(count + ' tests passed');
 })();

@@ -79,7 +79,7 @@ export function pattern(lh, time) {
   const r = kind.rhythms.find((x) => x.id === lh.rhythm) || kind.rhythms.find((x) => x.id === '8') || kind.rhythms[0];   // an arpeggio starts in eighths
   const out = {pat: r.pat, rate: r.rate, low: r.low + 12 * (lh.oct || 0), pedal: !!lh.pedal && r.rate > 0,
     family: fam.id, kind: kind.id, rhythm: r.id};
-  for (const k of ['shortPat', 'fillPat', 'latePat', 'bassRing', 'chordPedal', 'adaptive', 'roll', 'smooth', 'passing', 'guitar', 'pick', 'settle', 'vary', 'moods', 'feather', 'bouncy']) if (r[k] != null) out[k] = r[k];
+  for (const k of ['shortPat', 'fillPat', 'latePat', 'bassRing', 'chordPedal', 'adaptive', 'roll', 'smooth', 'passing', 'guitar', 'pick', 'settle', 'vary', 'moods', 'feather', 'bouncy', 'chorale', 'walking']) if (r[k] != null) out[k] = r[k];
   if ((out.vary || out.moods) && lh.seed) out.seed = lh.seed;   // the take (Shuffle)
   if (out.passing && lh.walk) out.passing = 2;   // More walking (Chorale)
   if (out.guitar && lh.capo != null) out.capo = lh.capo;
@@ -283,7 +283,8 @@ function analyse(doc, choice, loop = false) {
   if (rh) {
     const v2Notes = notes.filter((n) => (n.layer || 1) > 1);
     const hasV2At = (g, d) => v2Notes.some((v) => v.g < g + d - 0.01 && v.g + v.d > g + 0.01);
-    let k = -1, info = null;
+    const leadAlto = !!(rh.add === 1 && choice.lh && choice.lh.kind === 'chorale');
+    let k = -1, info = null, prevAlto = null;
     notes.filter((n) => (n.layer || 1) === 1).forEach((n) => {
       while (k + 1 < harms.length && harms[k + 1].g <= n.g + 0.01) { k++; info = M.chordInfo(harms[k].ch); }
       if (!info || hasV2At(n.g, n.d)) return;
@@ -293,8 +294,8 @@ function analyse(doc, choice, loop = false) {
       // like E16, would hardly get a note under it otherwise); a short note between the beats is left alone, as a passing note
       const want = rh.on === 'all' ? true : rh.on === 'chord' ? onChord : rh.on === 'long' ? long : onBeat || long || n.d >= Math.min(n.bar.beat, 4) - 0.01;
       if (!want) return;
-      const ps = M.fillUnder(n.p, info, rh.add);
-      if (ps.length) { n.fill = ps; n.info = info; }
+      const ps = M.fillUnder(n.p, info, rh.add, leadAlto ? {prev: prevAlto} : null);
+      if (ps.length) { n.fill = ps; n.info = info; if (ps.length === 1) prevAlto = ps[0]; }
     });
   }
 
@@ -469,7 +470,7 @@ export function scoreOf(doc, choice, {hands = false, loop = false, voices = true
       return;
     }
     const melVel = M.melodyVel(n.g - b.g, n.d, b.beat, ly);
-    const ev = {g: n.g, dg: n.d, note: n.p, vel: melVel, hand: 'm', ids: [xmlId(n.el)].filter(Boolean)};
+    const ev = {g: n.g, dg: n.d, note: n.p, vel: melVel, hand: 'm', layer: ly, ids: [xmlId(n.el)].filter(Boolean)};
     if (guitarMelody) { ev.inst = 'guitar'; ev.tone = melodyTone; ev.vel = Math.min(127, Math.round(melVel * 1.2)); }   // one string against a six-string strum: a little more, so the tune leads
     put(bi, ev);
     if (n.fill) {
@@ -490,7 +491,7 @@ export function scoreOf(doc, choice, {hands = false, loop = false, voices = true
       const prev = prevV[n.layer];
       if (n.tiedTo && prev && prev.note === n.p && Math.abs(prev.g + prev.dg - n.g) < 0.01) { prev.dg += n.d; prev.ids.push(xmlId(n.el)); return; }
       const vel = Math.round(M.melodyVel(n.g - b.g, n.d, b.beat, 2) * (n.layer === 12 ? 0.72 : 0.6));
-      const ev = {g: n.g, dg: n.d, note: n.p, vel, hand: 'l', ids: [xmlId(n.el)].filter(Boolean)};
+      const ev = {g: n.g, dg: n.d, note: n.p, vel, hand: 'l', layer: n.layer, ids: [xmlId(n.el)].filter(Boolean)};
       put(bi, ev); prevV[n.layer] = ev;
     }));
     left = null; gapLeft = null; gapChord = null;
@@ -498,11 +499,18 @@ export function scoreOf(doc, choice, {hands = false, loop = false, voices = true
 
   // the left hand, or the chords softly in its place — metrical weighting, arpeggio contour, gentle chord rolls & clean pedal lifts
   const tone = (choice && choice.lh && choice.lh.tone) || 'warm';
+  const lastLeftByPitch = {};
   const putLeft = (barEvs, b, bi, gap) => {
     const dyn = M.leftDyn(barEvs.map((e) => ({e, pos: e.g - b.g})), {nominal: b.nominal, beat: b.beat});
     barEvs.forEach((e, k) => {
       (dyn[k] || []).forEach((x) => {
-        put(bi, {g: e.g, dg: x.dur, note: x.p, vel: x.vel, off: x.off, hand: 'l', inst: e.inst, mute: e.mute, pluck: e.pluck, tone: e.inst ? tone : undefined, ids: gap ? [] : ['lh' + bi + 'n' + k]});
+        if (e.tied && e.tied.indexOf(x.p) >= 0) {
+          const prev = lastLeftByPitch[x.p];
+          if (prev && Math.abs(prev.g + prev.dg - e.g) < 0.05) { prev.dg += x.dur; return; }
+        }
+        const ev = {g: e.g, dg: x.dur, note: x.p, vel: x.vel, off: x.off, hand: 'l', mood: e.mood, inst: e.inst, mute: e.mute, pluck: e.pluck, tone: e.inst ? tone : undefined, ids: gap ? [] : ['lh' + bi + 'n' + k]};
+        put(bi, ev);
+        lastLeftByPitch[x.p] = ev;
       });
     });
   };
@@ -518,6 +526,20 @@ export function scoreOf(doc, choice, {hands = false, loop = false, voices = true
       });
     });
   }
+
+  // Pure Expressive SATB Chorale shaping (phrase arch, contrapuntal inner voices, micro-voicing/rolls, phrase breath,
+  // and optional More walking diatonic bass passing notes on voiced sheets)
+  if (M.expressChorale && (useParts || (hands && chorale))) {
+    M.expressChorale(bars, per, {
+      voiced: useParts,
+      walk: !!(choice && choice.lh && choice.lh.walk),
+      loop: !!loop,
+    });
+  }
+  const barMoods = per.map((list) => {
+    const found = list.find((e) => e.mood);
+    return found ? found.mood : null;
+  });
 
   // the bars in the order they are played
   const order = playOrder(bars), events = [], idQ = {}, barAt = [];
@@ -593,6 +615,7 @@ export function scoreOf(doc, choice, {hands = false, loop = false, voices = true
   });
   const loopGap = A.gapG / 4;
   const score = {events: kept, length: at / 4, order, bars: bars.length, idQ, barAt, loopGap};
+  if (barMoods.some(Boolean)) score.moods = barMoods;
   if (loop && !waits.length) {
     const merge = loopMerge(A, useParts, order);
     if (merge) applyLoopMerge(score, merge, useParts);

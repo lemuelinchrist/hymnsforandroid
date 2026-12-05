@@ -27,7 +27,7 @@ flowchart LR
 
 ### User-Facing Categories & Styles
 
-Both the Jukebox (`tools/web/src/jukebox.js` & `JukeboxCard.java`) and the Sheet Music Unified Bottom Dock (`tools/web/src/pianopanel.js`) present the same organized catalog:
+Both the Jukebox (`tools/web/src/jukebox.js` & `JukeboxCard.java`) and the Sheet Music Unified Bottom Dock (`tools/web/src/pianopanel.js`) present the same organized catalog. To keep the lyrics Jukebox clean and focused for singing, attached `↻` Shuffle side-buttons appear **only in the Sheet Music Viewer dock** (`pianopanel.js`, shared by Web and Android) for musicians; the Jukebox plays each hymn's curated default take (`seed = 0`).
 
 | Category | Style | Engine Path (`family/kind/rhythm`) | Default RH | Shuffle (`↻`) | Moods |
 |---|---|---|---|---|---|
@@ -36,7 +36,7 @@ Both the Jukebox (`tools/web/src/jukebox.js` & `JukeboxCard.java`) and the Sheet
 | **Piano** | **Chorale** | `dynamic/chorale/half` (+ `More walking` switch) | 2 notes (`beat`) | No | — |
 | **Piano** | **Flowing** *(default)* | `dynamic/adaptive/8` | 2 notes (`chord`, whisper) | **Yes** | 6 calm moods |
 | **Piano** | **Lively** | `dynamic/pulse/8` | 2 notes (`chord`) | **Yes** | 5 upbeat moods |
-| **Piano** | **Walking** | `dynamic/walking/4` | 2 notes (`chord`) | No | — |
+| **Piano** | **Walking** | `dynamic/walking/4` (`8` in 6/8) | 2 notes (`chord`) | **Yes** *(Sheet viewer)* | 5 walking moods |
 | **Guitar** | **Fingerpicking** | `guitar/pick/8` | 1 note | **Yes** | 8 fingerstyle moods |
 | **Guitar** | **Folk strum** *(guitar default)* | `guitar/folk/8` | 1 note | **Yes** | 6 acoustic strum moods |
 | **Guitar** | **Ballad** | `guitar/ballad/8` | 1 note | **Yes** | 5 lyrical ballad moods |
@@ -92,7 +92,7 @@ Patterns are whitespace-separated steps on a grid of `rate` sixteenths (`0` = on
 
 ## 4. Phrase-Shuffled Dynamic Engine (`moods`, `vary`, `seed`)
 
-All five phrase-shuffled styles (**Flowing**, **Lively**, **Fingerpicking**, **Folk strum**, **Ballad**) share one unified phrase-variation engine inside `accompanyOn`:
+All six phrase-shuffled styles (**Flowing**, **Lively**, **Walking**, **Fingerpicking**, **Folk strum**, **Ballad**) share one unified phrase-variation engine inside `accompanyOn`:
 
 ### 4.1 Musical Phrase Scheduling (`moodForBar`)
 Instead of picking a random pattern every bar (which sounds scattered) or looping one pattern forever (which sounds robotic), `moodForBar()` groups the song into **2–4 bar musical phrases**:
@@ -113,7 +113,7 @@ Each mood defines meter-specific pattern arrays for 4/4, 3/4, 6/8 (compound), an
 Inside `varyPick()`, a stretch keeps its previous variant 50% of the time so figures cohere naturally across adjacent bars.
 
 ### 4.3 Loop & Transition Guards
-- **`loopLast`:** On a looping playback's final bar (`acc.end === false && bi >= lastBar`), sparse hold moods (`rolled`, `velvet`, `pluck-calm`, `shimmer`, `breathe`, `harp`) fall back to `acc.moods[0]` so the transition back into bar 1 never feels like a full stop.
+- **`loopLast`:** On a looping playback's final bar (`acc.end === false && bi >= lastBar`), sparse hold moods (`rolled`, `velvet`, `pluck-calm`, `shimmer`, `breathe`, `harp`, `lyrical`) fall back to `acc.moods[0]` so the transition back into bar 1 never feels like a full stop.
 - **`settle`:** Holds the note preceding the last beat of a stretch so the hand has room before leaping to the next chord's bass, while explicitly preserving intentional connecting bass pickups (`w`).
 - **Flowing `w` smooth-step check:** Optional `w` steps in Flowing are kept only when the next chord actually changes bass and `w` lands within 3 semitones of the next bass; otherwise the previous step holds cleanly.
 
@@ -127,6 +127,7 @@ Hymns written in cut-time or brisk notation (e.g. 4/4 at `♩ = 180–200` or 3/
 |---|---|---|
 | **Flowing** (`adaptMoods`) | `< 0.21s` (`ballad`: `< 0.27s`) | Spacious quarter arches (`1 5 c 8`, `1+5+10 - c -`, `1 5 c w`) |
 | **Lively** (`pulseMoods`) | `< 0.175s` | Crisp quarter bounce/drive/gospel (`1 c 5 c`, `1+c c 5+c c`, `1 c 5 w`) |
+| **Walking** (`walkMoods`) | `bpm ≥ 170` | Spacious half-bar walking (`1 - 5 w`, `1 - c w`, `1 - w` in 3/4) |
 | **Fingerpicking** (`guitarPickMoods`) | `< 0.21s` | Relaxed quarter-note thumb/arpeggio/plucked chords (`T+b g A b`, `T g b e`) |
 | **Folk strum** (`guitarFolkMoods`) | `< 0.175s` | Mood-matched quarter strums (`D d U d`, `T d A d`, `D - d U`, `D k d U`, `T g d U`) |
 | **Ballad** (`guitarBalladMoods`) | `< 0.175s` | Spacious quarter/half swells (`D - d U`, `T - A d`, `D - g b`, `D - B -`) |
@@ -141,11 +142,16 @@ Hymns written in cut-time or brisk notation (e.g. 4/4 at `♩ = 180–200` or 3/
 - Pattern: `1+5 | c` twice a bar (root + fifth on chord changes, middle voicing on continuation bars), melody alone in the right hand. Clean, simple, unobtrusive hymn foundation.
 
 #### Chorale (`dynamic/chorale/half`)
-- **4-Part Voiced Sheets (`<identifier type="parts">`):** When the MEI carries all four written SATB parts, Chorale plays the hymnal's actual alto, tenor, and bass voices (`useParts` in `piano.js`) rather than generating from chords.
-- **Lead Sheets:** Plays `1+t` (bass + voice-led tenor) with `rh: {add: 1, on: 'beat'}` to form 4-part hymn texture.
+Pure Expressive 4-Part SATB hymnal playback (no dynamic mood shuffling):
+- **4-Part Voiced Sheets (`<identifier type="parts">`):** Plays the hymnal's exact written soprano, alto, tenor, and bass voices (`useParts` in `piano.js`) shaped by `expressChorale()`:
+  - **Phrase-arch dynamics:** Automatically detects 2–4 bar musical phrases (from cadence holds/rests), swelling gently toward each phrase's melodic apex, tapering into cadences, and lifting slightly on the climax phrase.
+  - **Contrapuntal inner-voice listening:** Moving alto/tenor/bass lines under a held soprano step forward (`+7`), while repeated stationary inner pitches tuck back (`-6`) so chords never thump.
+  - **Piano touch & breath:** Subtle bottom-to-top micro-voicing spread (`2.8 ms` per voice on full chords, `5.5 ms` on sustained cadences, `9.5 ms` on the final chord), finger-legato within phrases, and a natural choir-like breath before new phrases.
+  - **More walking** (`walk: true`): Optionally weaves tasteful diatonic bass passing notes into ≥2-beat written bass leaps of a 3rd/4th (avoiding clashes with soprano, alto, or tenor).
+- **Lead Sheets:** Faithfully mimics a 4-part hymnal across **every meter** (`1+t - 1+t - | 1+t - t -` in 4/4, `1+t - t | 1+t - -` in 3/4 & 3/2, `1+t 1+t | 1+t t` in 6/8/9/8/12/8, `1+t - | 1+t t` in 2/4) with warm per-chord pedal sustain (`chordPedal`), **voice-led Alto** (`fillUnder` tracking `prevAlto` and coordinating with tenor `t` to preserve chord 3rds), and the same `expressChorale()` phrase shaping and repeated-note softening.
 - **Passing Notes (`passingNotes()`):**
-  - Default (`passing: 1`): When bass (or else tenor) leaps a 3rd into the next chord on a ≥2-beat chord, inserts the diatonic passing note on the final beat (avoiding semitone clashes with the melody).
-  - **More walking** (`passing: 2`, toggled via the Chorale switch): Both voices may walk; 4ths walk in two steps (two beats or two eighth halves); long chords (≥4 beats, or ≥2–3 beats under a held melody note) step the bass to another chord tone halfway toward the next bass.
+  - Default (`passing: 1`): When bass (or else tenor) leaps a 3rd into the next chord on a ≥2-beat chord, inserts the diatonic passing note on the final beat while **tying the stationary voice** (`e.tied`) smoothly across the walk instead of re-striking it.
+  - **More walking** (`passing: 2`): Both voices may walk; 4ths walk in two steps; long chords step the bass to another chord tone halfway toward the next bass.
 
 #### Flowing `↻` (`dynamic/adaptive/8`) — *Default Piano Style*
 Flags: `bassRing`, `chordPedal`, `adaptive`, `smooth`, `settle`, `feather`, `roll: 0.020`, `rh: {add: 1, on: 'chord'}` (whisper-soft fill at 55% melody velocity with `12 ms` bloom roll).
@@ -169,8 +175,16 @@ Flags: `smooth`, `adaptive`, `bouncy`, `roll: 0.006`, `rh: {add: 1, on: 'chord'}
   4. **`gospel`**: Joyful walking/gospel pickups (`1 - c - 3 - c w`).
   5. **`sparkle`**: Bouncy rhythmic arpeggios (`1 5 c - 5 c 8 -`).
 
-#### Walking (`dynamic/walking/4`)
-- Pattern: `1 5 8 w` (4/4), `1 5 w` (3/4), `1 w` (2/4), `1 - 5 8 - w` (6/8) with `rh: {add: 1, on: 'chord'}` (Two notes by default) so the bass steps smoothly into every chord change.
+#### Walking `↻` (`dynamic/walking/4`, `8` in 6/8)
+Flags: `smooth`, `adaptive`, `walking`, `roll: 0.010`, `rh: {add: 1, on: 'chord'}` (Two notes by default).
+- **Stepwise Diatonic Walking Lines (`walkLines()` & key-aware `walkPitch()`):** In `walkStep` moods, sculpts 3- and 4-beat single-note walking spans into genuine diatonic walking bass lines leading smoothly into the next chord's root (e.g. `F → G → A → B → (C)`, `C → B → A → G → (F)`, or `G → A → B → D → (C)` enclosures) while avoiding melody clashes.
+- **Walking Dynamics (`e.walking`):** Grounded beat 1 (`74`), singing walking contour on beats 2–3, lifted beat-4 connecting pickup (`w`, `+6`), and cleanly detached mid-chord punctuation (`c`).
+- **5 Phrase-Shuffled Moods (`walkMoods`):**
+  1. **`smooth`** (`walkStep: true`): Classic stepwise diatonic bass walk (`1 3 5 w`, `1 5 3 w`).
+  2. **`stride`**: Bass alternating with crisp voice-led middle chords (`1 c 3 w`, `1 c 5 w`).
+  3. **`gospel`** (`walkStep: true`): Chord-anchored downbeat walking smoothly through 3rd/5th into the next chord (`1+c 3 5 w`, `1+5 3 c w`).
+  4. **`lyrical`** (`pedalMood: true`, `roll: 0.018`): Spacious pedaled walking lines (`1 - 5 w`, `1 5 c w`) giving breathing room between active phrases.
+  5. **`pulse`** (`walkStep: true`): Steady bass-fifth-octave walking pocket (`1 5 8 w`, `1 5 c w`).
 
 ---
 

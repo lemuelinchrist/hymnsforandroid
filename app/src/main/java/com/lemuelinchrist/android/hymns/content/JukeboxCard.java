@@ -36,9 +36,9 @@ import java.util.regex.Pattern;
 /**
  * The inline Jukebox card on the hymn lyrics page, styled in the unified Proposal 1 look shared with the sheet
  * music bottom dock: a 3dp top progress bar, a slim 1-row Play/Style/Loop/Expand/Close bar, and a collapsible
- * drawer with four segmented category tabs (Hymn's own, Piano, Guitar, Melody), horizontal style pills (with
- * attached refresh side-buttons on Flowing, Lively, Fingerpicking, Folk strum, and Ballad), Chorale More walking
- * switch, and a Tempo slider. Plays through the hidden sheet player ({@link SheetPlayer}) using tools/web/src/jukebox.js.
+ * drawer with four segmented category tabs (Hymn's own, Piano, Guitar, Melody), horizontal style pills (shuffle
+ * controls are shown only in the sheet music viewer), Chorale More walking switch, and a Tempo slider.
+ * Plays through the hidden sheet player ({@link SheetPlayer}) using tools/web/src/jukebox.js.
  */
 public class JukeboxCard extends ContentComponent<View> implements SheetPlayer.Listener {
     /** The categories of jukebox.js GROUPS, in its order: group id, label string resource. */
@@ -48,19 +48,19 @@ public class JukeboxCard extends ContentComponent<View> implements SheetPlayer.L
             {"guitar", R.string.jukebox_guitar},
             {"melody", R.string.jukebox_melody},
     };
-    /** The styles of jukebox.js STYLES: style id, group id, label string resource, shuffle flag, walk flag. */
+    /** The styles of jukebox.js STYLES: style id, group id, label string resource, walk flag. */
     private static final Object[][] STYLES = {
-            {"own", "own", R.string.jukebox_style_own, false, false},
-            {"plain", "piano", R.string.jukebox_style_plain, false, false},
-            {"chorale", "piano", R.string.jukebox_style_chorale, false, true},
-            {"flowing", "piano", R.string.jukebox_style_flowing, true, false},
-            {"lively", "piano", R.string.jukebox_style_lively, true, false},
-            {"walking", "piano", R.string.jukebox_style_walking, false, false},
-            {"guitar-pick", "guitar", R.string.jukebox_style_pick, true, false},
-            {"guitar-folk", "guitar", R.string.jukebox_style_folk, true, false},
-            {"guitar-ballad", "guitar", R.string.jukebox_style_ballad, true, false},
-            {"guitar-country", "guitar", R.string.jukebox_style_country, false, false},
-            {"melody", "melody", R.string.jukebox_style_melody, false, false},
+            {"own", "own", R.string.jukebox_style_own, false},
+            {"plain", "piano", R.string.jukebox_style_plain, false},
+            {"chorale", "piano", R.string.jukebox_style_chorale, true},
+            {"flowing", "piano", R.string.jukebox_style_flowing, false},
+            {"lively", "piano", R.string.jukebox_style_lively, false},
+            {"walking", "piano", R.string.jukebox_style_walking, false},
+            {"guitar-pick", "guitar", R.string.jukebox_style_pick, false},
+            {"guitar-folk", "guitar", R.string.jukebox_style_folk, false},
+            {"guitar-ballad", "guitar", R.string.jukebox_style_ballad, false},
+            {"guitar-country", "guitar", R.string.jukebox_style_country, false},
+            {"melody", "melody", R.string.jukebox_style_melody, false},
     };
     // the styles that may be picked at random (as `random: true` in jukebox.js); Plain, Chorale and Melody alone only by hand
     private static final java.util.Set<String> RANDOM_STYLES = new java.util.HashSet<>(java.util.Arrays.asList(
@@ -87,7 +87,6 @@ public class JukeboxCard extends ContentComponent<View> implements SheetPlayer.L
     private int accent, cardBg, badgeBg, textCol, mutedCol, mutedStroke, accentSoft;
     private int bpm = DEFAULT_BPM;
     private int curBar = 0, curBars = 0;
-    private int seed = 0;
     private boolean playing, loopOn = true, expanded = true, moreWalk = false;
     private boolean hasOwn;
     private String style;
@@ -209,7 +208,7 @@ public class JukeboxCard extends ContentComponent<View> implements SheetPlayer.L
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
             tab.setLayoutParams(lp);
             tab.setOnClickListener(v -> {
-                if (!gid.equals(groupOf(style))) chooseStyle(randomStyleOf(gid), 0);
+                if (!gid.equals(groupOf(style))) chooseStyle(randomStyleOf(gid));
             });
             categoryTabs.put(gid, tab);
             categoryRow.addView(tab);
@@ -278,15 +277,10 @@ public class JukeboxCard extends ContentComponent<View> implements SheetPlayer.L
         loopButton.setBackground(loopOn ? circleButton(accentSoft, 0) : null);
     }
 
-    private void chooseStyle(String chosen, int newSeed) {
-        if (chosen == null) return;
-        Object[] row = styleRow(chosen);
-        if (row == null) return;
-        boolean canShuffle = (Boolean) row[3];
-        int nextSeed = canShuffle ? newSeed : 0;
-        if (chosen.equals(style) && nextSeed == seed) return;
+    private void chooseStyle(String chosen) {
+        if (chosen == null || chosen.equals(style)) return;
+        if (styleRow(chosen) == null) return;
         style = chosen;
-        seed = nextSeed;
         renderStyles();
         if (playing) start();
     }
@@ -295,11 +289,8 @@ public class JukeboxCard extends ContentComponent<View> implements SheetPlayer.L
         Object[] cur = styleRow(style);
         if (cur == null) return;
         StringBuilder sb = new StringBuilder(context.getString((Integer) cur[2]));
-        if ((Boolean) cur[4] && moreWalk) {
+        if ((Boolean) cur[3] && moreWalk) {
             sb.append(" · ").append(context.getString(R.string.jukebox_more_walking));
-        }
-        if ((Boolean) cur[3] && seed > 0) {
-            sb.append(" · ").append(context.getString(R.string.jukebox_shuffled));
         }
         currentText.setText(sb.toString());
     }
@@ -336,8 +327,7 @@ public class JukeboxCard extends ContentComponent<View> implements SheetPlayer.L
                 String sid = (String) s[0];
                 String label = context.getString((Integer) s[2]);
                 boolean on = sid.equals(style);
-                boolean canShuffle = (Boolean) s[3];
-                View chip = canShuffle ? makeSplitChip(sid, label, on) : makeChip(sid, label, on);
+                View chip = makeChip(sid, label, on);
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
                 if (i > 0) lp.setMarginStart(dp(6));
@@ -347,7 +337,7 @@ public class JukeboxCard extends ContentComponent<View> implements SheetPlayer.L
             subScroll.setVisibility(View.GONE);
         }
 
-        boolean showWalk = (Boolean) cur[4];
+        boolean showWalk = (Boolean) cur[3];
         walkSwitch.setVisibility(showWalk ? View.VISIBLE : View.GONE);
         if (showWalk) walkSwitch.setChecked(moreWalk);
     }
@@ -363,47 +353,8 @@ public class JukeboxCard extends ContentComponent<View> implements SheetPlayer.L
         tv.setTextColor(selected ? cardBg : textCol);
         tv.setTypeface(Typeface.create(selected ? "sans-serif-medium" : "sans-serif", Typeface.NORMAL));
         tv.setBackground(ripple(roundedRect(selected ? accent : cardBg, dp(999), dp(1), selected ? accent : mutedStroke), dp(999)));
-        tv.setOnClickListener(v -> chooseStyle(sid, 0));
+        tv.setOnClickListener(v -> chooseStyle(sid));
         return tv;
-    }
-
-    private View makeSplitChip(String sid, String label, boolean selected) {
-        LinearLayout wrap = new LinearLayout(context);
-        wrap.setOrientation(LinearLayout.HORIZONTAL);
-        wrap.setGravity(Gravity.CENTER_VERTICAL);
-        wrap.setBackground(roundedRect(selected ? accent : cardBg, dp(999), dp(1), selected ? accent : mutedStroke));
-        wrap.setClipToOutline(true);
-
-        TextView main = new TextView(context);
-        main.setText(label);
-        main.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-        main.setGravity(Gravity.CENTER);
-        main.setSingleLine(true);
-        main.setMinHeight(dp(34));
-        main.setPadding(dp(13), dp(6), dp(9), dp(6));
-        main.setTextColor(selected ? cardBg : textCol);
-        main.setTypeface(Typeface.create(selected ? "sans-serif-medium" : "sans-serif", Typeface.NORMAL));
-        main.setBackground(ripple(null, 0));
-        main.setOnClickListener(v -> chooseStyle(sid, 0));
-
-        View divider = new View(context);
-        divider.setLayoutParams(new LinearLayout.LayoutParams(dp(1), dp(22)));
-        divider.setBackgroundColor(selected ? withAlpha(cardBg, 0x55) : mutedStroke);
-
-        ImageButton side = new ImageButton(context);
-        side.setLayoutParams(new LinearLayout.LayoutParams(dp(34), dp(34)));
-        side.setPadding(dp(9), dp(9), dp(9), dp(9));
-        side.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        side.setImageResource(R.drawable.ic_refresh_24dp);
-        side.setImageTintList(ColorStateList.valueOf(selected ? cardBg : mutedCol));
-        side.setBackground(ripple(null, 0));
-        side.setContentDescription(context.getString(R.string.jukebox_shuffle));
-        side.setOnClickListener(v -> chooseStyle(sid, 1 + random.nextInt(99999)));
-
-        wrap.addView(main);
-        wrap.addView(divider);
-        wrap.addView(side);
-        return wrap;
     }
 
     private GradientDrawable roundedRect(int fill, float radius, int strokeWidth, int strokeColor) {
@@ -472,8 +423,8 @@ public class JukeboxCard extends ContentComponent<View> implements SheetPlayer.L
             PlayButton.stopCurrentlyPlayingButton();
         }
         Object[] cur = styleRow(style);
-        boolean walk = cur != null && (Boolean) cur[4] && moreWalk;
-        SheetPlayer.get(context).play(sheetId, new SheetPlayer.Options(style, loopOn, speed(), seed, walk), this);
+        boolean walk = cur != null && (Boolean) cur[3] && moreWalk;
+        SheetPlayer.get(context).play(sheetId, new SheetPlayer.Options(style, loopOn, speed(), 0, walk), this);
         playing = true;
         playButton.setImageResource(R.drawable.ic_stop_24dp);
         playButton.setContentDescription(context.getString(R.string.jukebox_stop));

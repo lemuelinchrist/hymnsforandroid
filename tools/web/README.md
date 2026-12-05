@@ -88,7 +88,7 @@ On the **guitar sheet**, there is no Both hands switch: the sheet always plays s
 
 Every style choice is stored per hymn (`handsByHymn` / `strumByHymn`; legacy device-wide and Advanced keys are cleared on load by `forgetOldChoices()`), falling back to the sheet's `<identifier type="hands">` if present or the defaults (`Flowing` on piano, `Folk strum · Warm` on guitar).
 
-For the full technical specification of all Piano & Guitar accompaniment styles, pattern tokens, phrase-shuffled mood engines (`Flowing`, `Lively`, `Fingerpicking`, `Folk strum`, `Ballad`), guitar capo/slash-bass voicings, dynamics, tempo-aware pacing, and audio synthesis, see **[`docs/ACCOMPANIMENT_STYLES.md`](../../docs/ACCOMPANIMENT_STYLES.md)**. The rules live in `tools/lead-sheet-editor/music.js` (copied into the web app by `build.py`) and are applied to MEI sheets by `src/piano.js`.
+For the full technical specification of all Piano & Guitar accompaniment styles, pattern tokens, phrase-shuffled mood engines (`Flowing`, `Lively`, `Walking`, `Fingerpicking`, `Folk strum`, `Ballad`), Pure Expressive SATB Chorale, guitar capo/slash-bass voicings, dynamics, tempo-aware pacing, and audio synthesis, see **[`docs/ACCOMPANIMENT_STYLES.md`](../../docs/ACCOMPANIMENT_STYLES.md)**. The rules live in `tools/lead-sheet-editor/music.js` (copied into the web app by `build.py`) and are applied to MEI sheets by `src/piano.js`.
 
 ## Play sheet
 

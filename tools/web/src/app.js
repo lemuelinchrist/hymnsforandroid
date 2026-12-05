@@ -861,8 +861,8 @@ function foldTitle(card, title, key) {
 
 // The jukebox (Proposal 1 Unified Bottom Dock on the lyrics tab): floating frosted bottom mini-player matching the
 // sheet viewer's dock, with a 3px top progress bar, slim 1-row Play/Style/Loop/Expand/Close bar, and an expandable
-// drawer with 4 category tabs (Hymn's own | Piano | Guitar | Melody), Dice randomizer, horizontal style chips with
-// attached refresh shuffle side-buttons (Flowing, Lively, Fingerpicking), Chorale More walking switch, and Tempo slider.
+// drawer with 4 category tabs (Hymn's own | Piano | Guitar | Melody), horizontal style chips (shuffle controls live
+// only in the sheet music viewer), Chorale More walking switch, and Tempo slider.
 function jukeboxCard(hymn, stopOthers, onChange) {
   const JB_IC = {
     play: '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M7.5 5.2v13.6L19 12z"/></svg>',
@@ -871,7 +871,6 @@ function jukeboxCard(hymn, stopOthers, onChange) {
     chevUp: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>',
     chevDown: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
     close: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>',
-    refresh: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>',
   };
   const el = h('section', {class: 'ud-dock jukebox-dock', hidden: true, role: 'region', 'aria-label': tr('Jukebox')});
   const prefs = Object.assign({loop: true}, store.get('jukebox', {}), {speed: 1});   // the tempo is not kept: every hymn starts at its own
@@ -939,7 +938,7 @@ function jukeboxCard(hymn, stopOthers, onChange) {
       if (!pool.length) pool = subsOf(gid).filter((x) => x.id !== not);
       return pool[Math.floor(Math.random() * pool.length)] || null;
     };
-    let curStyle = J.styleFor(null, info.own), curSeed = 0, curWalk = false;
+    let curStyle = J.styleFor(null, info.own), curWalk = false;
     if (subsOf(curStyle.group).length > 1) curStyle = randomIn(curStyle.group);
 
     const fill = h('i');
@@ -994,7 +993,7 @@ function jukeboxCard(hymn, stopOthers, onChange) {
       const b = h('button', {type: 'button', 'aria-pressed': 'false'}, tr(grp.name));
       b.addEventListener('click', () => {
         if (grp.id === curStyle.group) return;
-        choose(subsOf(grp.id).length > 1 ? randomIn(grp.id) : J.STYLES.find((x) => x.group === grp.id), 0);
+        choose(subsOf(grp.id).length > 1 ? randomIn(grp.id) : J.STYLES.find((x) => x.group === grp.id));
       });
       catBtns.set(grp.id, b);
       tabsEl.appendChild(b);
@@ -1004,7 +1003,6 @@ function jukeboxCard(hymn, stopOthers, onChange) {
       const subs = subsOf(curStyle.group);
       const parts = [tr(curStyle.name)];
       if (curStyle.walk && curWalk) parts.push(tr('More walking'));
-      if (curStyle.shuffle && curSeed > 0) parts.push(tr('Shuffled'));
       nameEl.textContent = parts.join(' · ');
       extraBadge.textContent = prefs.loop ? ' · ' + tr('Loop') : '';
       for (const [gid, b] of catBtns) b.setAttribute('aria-pressed', String(gid === curStyle.group));
@@ -1014,20 +1012,9 @@ function jukeboxCard(hymn, stopOthers, onChange) {
         chipRail.hidden = false;
         for (const st of subs) {
           const on = st.id === curStyle.id;
-          if (st.shuffle) {
-            const wrap = h('span', {class: 'ud-split' + (on ? ' active' : '')});
-            const main = h('button', {class: 'ud-chip ud-split-main', type: 'button', 'aria-pressed': String(on)}, tr(st.name));
-            main.addEventListener('click', () => choose(st, 0));
-            const side = h('button', {class: 'ud-chip ud-split-side', type: 'button', title: tr('Shuffle this style\'s phrasing'), 'aria-label': tr('Shuffle Style')});
-            side.innerHTML = JB_IC.refresh;
-            side.addEventListener('click', () => choose(st, 1 + Math.floor(Math.random() * 99999)));
-            wrap.append(main, side);
-            chipRail.appendChild(wrap);
-          } else {
-            const b = h('button', {class: 'ud-chip', type: 'button', 'aria-pressed': String(on)}, tr(st.name));
-            b.addEventListener('click', () => choose(st, 0));
-            chipRail.appendChild(b);
-          }
+          const b = h('button', {class: 'ud-chip', type: 'button', 'aria-pressed': String(on)}, tr(st.name));
+          b.addEventListener('click', () => choose(st));
+          chipRail.appendChild(b);
         }
       } else {
         chipRail.hidden = true;
@@ -1043,11 +1030,9 @@ function jukeboxCard(hymn, stopOthers, onChange) {
       setHeight();
     }
 
-    function choose(st, seed = 0) {
-      if (!st) return;
-      if (st.id === curStyle.id && seed === curSeed) return;
+    function choose(st) {
+      if (!st || st.id === curStyle.id) return;
       curStyle = st;
-      curSeed = st.shuffle ? seed : 0;
       renderStyles();
       again();
     }
@@ -1073,7 +1058,7 @@ function jukeboxCard(hymn, stopOthers, onChange) {
       fill.style.width = (100 * barNo / Math.max(1, bars)) + '%';
       barBadge.textContent = ' · ' + tr('Bar {0} of {1}', barNo, bars);
     };
-    const options = () => ({style: curStyle.id, loop: !!prefs.loop, speed: prefs.speed, seed: curSeed, walk: !!(curStyle.walk && curWalk)});
+    const options = () => ({style: curStyle.id, loop: !!prefs.loop, speed: prefs.speed, seed: 0, walk: !!(curStyle.walk && curWalk)});
     function start() {
       if (!playing) {
         stopOthers();

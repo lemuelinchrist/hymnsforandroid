@@ -295,6 +295,7 @@
       for (var j = 0; j < v2.length; j++) if (!isRest(v2[j]) && v2on[j] < t + d && v2on[j] + len(v2[j]) > t) return true;
       return false;
     }
+    var prevAlto = null, leadAlto = !!(rh && rh.add === 1 && (rh.voiceLead || (sheet.acc && sheet.acc.chorale)));
     var out = notes.map(function (n, i) {
       if (n.ch) chord = chordInfo(n.ch);
       if (isRest(n)) return null;
@@ -303,17 +304,37 @@
       else if (rh && rh.add > 0 && chord) {
         var d = len(n), g = on[i] + off; for (var q = i + 1; tied(notes, q); q++) d += len(notes[q]);
         var want = rh.on === 'all' ? true : rh.on === 'chord' ? !!n.ch : rh.on === 'long' ? d >= 2 * beat : g % beat === 0 || d >= 2 * beat || d >= Math.min(beat, 4);
-        if (want && !hasV2At(on[i], d)) ps = fillUnder(n.p, chord, rh.add);
+        if (want && !hasV2At(on[i], d)) {
+          ps = fillUnder(n.p, chord, rh.add, leadAlto ? {prev: prevAlto} : null);
+          if (ps && ps.length === 1) prevAlto = ps[0];
+        }
       }
       if (!ps || !ps.length) return null;
       any = true; return ps.slice().sort(function (a, b) { return a - b; });
     });
     return any ? out : null;
   }
-  // the notes added under one melody note: the nearest `add` notes of the chord from a third below it down
-  function fillUnder(p, chord, add) {
+  // the notes added under one melody note: the nearest `add` notes of the chord from a third below it down.
+  // With `opt.prev` (Chorale voice-led alto, add === 1), picks a chord tone in [max(53, p-10)..p-3] that minimizes
+  // leap from the previous alto pitch while favoring the chord's 3rd and avoiding hollow octave doublings.
+  function fillUnder(p, chord, add, opt) {
     var pcs = chord.tones.map(function (t) { return mod12(chord.root + t[0]); }), ps = [];
-    for (var q = p - 3; q > p - 12 && q >= 53 && ps.length < add; q--) if (pcs.indexOf(mod12(q)) >= 0) ps.push(q);
+    if (opt && add === 1) {
+      var thirdPc = chord.tones[1] ? mod12(chord.root + chord.tones[1][0]) : -1;
+      var best = null, bestCost = Infinity, prev = opt.prev;
+      for (var q = p - 3; q > p - 12 && q >= 53; q--) {
+        var pc = mod12(q);
+        if (pcs.indexOf(pc) < 0) continue;
+        var span = p - q;
+        var cost = (prev != null ? Math.abs(q - prev) : span * 0.5)
+          + (pc === mod12(p) ? 4 : 0)
+          + (span > 9 ? 1.5 : 0)
+          - (pc === thirdPc && mod12(p) !== thirdPc ? 2.5 : 0);
+        if (cost < bestCost) { bestCost = cost; best = q; }
+      }
+      if (best != null) return [best];
+    }
+    for (var q2 = p - 3; q2 > p - 12 && q2 >= 53 && ps.length < add; q2--) if (pcs.indexOf(mod12(q2)) >= 0) ps.push(q2);
     return ps.sort(function (a, b) { return a - b; });
   }
   // Chords at any place in their bars, moved onto the beat as chordSpans does: chords [{g, ch}] in order, bars
@@ -365,7 +386,8 @@
     return parts.map(function (p) { return p.map(function (s) { return s.hold ? '-' : s.rest ? '.' : s.toks.join('+'); }).join(' '); }).join(' | ');
   }
   // Smooth walking/connecting bass pitch leading from chord `c` (at `bass`) into `next` chord's bass.
-  function walkPitch(c, next, bass, lad, low) {
+  // Uses the key signature (`fifths`) when known so approach steps stay cleanly diatonic.
+  function walkPitch(c, next, bass, lad, low, fifths) {
     var fallback = lad[2] || (bass + 7);
     if (!next || !next.info) return fallback;
     var nBase = low + mod12(next.info.bass - low), target = nBase;
@@ -392,6 +414,19 @@
       if (score < bestScore) { bestScore = score; best = cand; }
     }
     if (best != null) return best;
+    // 3. Diatonic scale neighbor 1 or 2 semitones from the next bass when key signature is known (e.g. F->G via A or E)
+    if (fifths != null) {
+      var tonic = mod12(fifths * 7), scale = [0, 2, 4, 5, 7, 9, 11].map(function (x) { return (tonic + x) % 12; });
+      for (var dStep = -2; dStep <= 2; dStep++) {
+        if (!dStep) continue;
+        var dc = target + dStep;
+        if (dc < 36 || dc > 62 || mod12(dc) === mod12(bass) || scale.indexOf(mod12(dc)) < 0) continue;
+        var dBetween = (diff > 0 && dc > bass && dc < target) || (diff < 0 && dc < bass && dc > target);
+        var dScore = (dBetween ? 0 : 5) + Math.abs(dStep) + Math.abs(dc - bass) * 0.25;
+        if (dScore < bestScore) { bestScore = dScore; best = dc; }
+      }
+      if (best != null) return best;
+    }
     return fallback;
   }
   // the pitches of every token for one chord; `low` is the lowest bass note allowed (MIDI, 40 = E2, the default: lower sounds muddy and distorts on a phone; the bass is the first
@@ -421,7 +456,7 @@
     var bass = low + mod12(c.bass - low), degs = Object.keys(used).filter(function (t) { return /\d/.test(t); }).map(Number);
     var lad = ladder(bass), out = {};
     degs.forEach(function (d) { out[d] = [at(lad, d)]; });
-    if (used.w) out.w = [walkPitch(c, opt.next, bass, lad, low)];
+    if (used.w) out.w = [walkPitch(c, opt.next, bass, lad, low, opt.fifths)];
     function middle(ivs) {
       if (!opt.smooth) return ivs.map(function (iv) { return 52 + mod12(c.root + iv - 52); }).sort(function (a, b) { return a - b; });   // E3..D#4
       // Smooth voice-leading: pick the compact inversion closest to prevMid (default A3 = 57), staying in [50..65]
@@ -454,9 +489,11 @@
     return out;
     function tenor() {
       var prev = opt.prevTen != null ? opt.prevTen : 55, top = Math.min(64, (opt.under != null ? opt.under : 99) - 1), best = null, bestCost = Infinity;
+      var thirdPc = c.tones[1] ? mod12(c.root + c.tones[1][0]) : -1;
+      var needThird = thirdPc >= 0 && mod12(bass) !== thirdPc && opt.mel !== thirdPc;
       for (var q = Math.max(48, bass + 3); q <= top; q++) {
         var pc = mod12(q); if (pcs.indexOf(pc) < 0) continue;
-        var cost = Math.abs(q - prev) + (pc === mod12(bass) ? 5 : 0) + (pc === opt.mel ? 3 : 0);
+        var cost = Math.abs(q - prev) + (pc === mod12(bass) ? 5 : 0) + (pc === opt.mel ? 3 : 0) - (needThird && pc === thirdPc ? 3 : 0);
         if (cost < bestCost) { bestCost = cost; best = q; }
       }
       return best != null ? best : lad[1] < 48 ? lad[1] + 12 : lad[1];
@@ -595,11 +632,42 @@
         : n === 2 ? {short: ['1 -'], calm: ['1 - 5 8', '1 - c -'], cont: ['1 - 5 8'], fill: ['1 - 10 -', '1 - 9 -'], late: ['9 -']}
         : {short: ['1 - 5 8', '1 - c -'], calm: ['1 - 5 8 10 - 8 5', '1 - 5 9 10 - 8 -', '1 - 5 8 c - 8 -'], cont: ['1 - 5 8 9 - 8 -', '1 - 5 c - - 8 5'], fill: ['1 - 5 - 9 - 10 -', '1 - 5 - 10 - - -', '1 - 5 - c - 9 -'], late: ['9 - - -', 'c - 8 -', '10 - - -']}}];
     var adaptVary = adaptMoods[0].vary;
-    var walkQ = m.compound ? '1 5 w' : n === 3 ? '1 5 w' : n === 2 ? '1 w' : '1 5 8 w';
+    // Dynamic phrase-shuffled Walking (`dynamic/walking`): weaves five musical walking-bass piano moods across 2–4 bar
+    // phrases (classic stepwise bass walk, bass + mid-chord stride walk, warm gospel walk, pedaled lyrical walk, and
+    // steady walking pulse), with diatonic stepwise bass sculpting (`walkLines`) and fast-tempo relaxation.
+    var walkMoods = [
+      {id: 'smooth', roll: 0.010, walkStep: true, vary: m.compound
+        ? {short: ['1 - w', '1 - -'], calm: ['1 - 3 5 - w', '1 - 5 c - w'], cont: ['1 - c 5 - w', '1 - 3 5 - w'], fill: ['1 - 5 8 - w', '1 - 3 5 - w'], late: ['5 - w', 'c - w']}
+        : n === 3 ? {short: ['1'], calm: ['1 3 w', '1 5 w'], cont: ['1 c w', '1 3 w'], fill: ['1 5 w', '1 3 w'], late: ['w']}
+        : n === 2 ? {short: ['1'], calm: ['1 w', '1 5'], cont: ['1 w'], fill: ['1 w'], late: ['w']}
+        : {short: ['1 w', '1 5'], calm: ['1 3 5 w', '1 5 3 w', '1 3 c w'], cont: ['1 3 5 w', '1 c 5 w'], fill: ['1 3 5 w', '1 5 8 w'], late: ['5 w', 'c w']}},
+      {id: 'stride', roll: 0.008, vary: m.compound
+        ? {short: ['1 - c', '1 - w'], calm: ['1 - c 5 - w', '1 c c 5 - w'], cont: ['1 - c 3 - w', '1 - c 5 - w'], fill: ['1 - c 5 c w', '1 - c 5 - w'], late: ['c - w', '5 - w']}
+        : n === 3 ? {short: ['1'], calm: ['1 c w', '1+c 5 w'], cont: ['1 c w', '1 c 5'], fill: ['1 c w'], late: ['w']}
+        : n === 2 ? {short: ['1'], calm: ['1+c w', '1 c'], cont: ['1 w'], fill: ['1+c w'], late: ['w']}
+        : {short: ['1 c', '1 w'], calm: ['1 c 3 w', '1 c 5 w', '1+c 3 c w'], cont: ['1 c 5 w', '1 c 3 w'], fill: ['1 c 5 w', '1 c 8 w'], late: ['c w', '5 w']}},
+      {id: 'gospel', roll: 0.010, walkStep: true, vary: m.compound
+        ? {short: ['1+c - w'], calm: ['1+c - 3 5 - w', '1+5 - c 5 - w'], cont: ['1+c - 5 c - w', '1 - c 5 - w'], fill: ['1+c - 5 8 - w', '1+5 - c 5 - w'], late: ['5 - w', 'c - w']}
+        : n === 3 ? {short: ['1+c'], calm: ['1+c 3 w', '1+5 c w'], cont: ['1+c 5 w', '1 c w'], fill: ['1+c 5 w'], late: ['w']}
+        : n === 2 ? {short: ['1+c'], calm: ['1+c w', '1+5 w'], cont: ['1+c w'], fill: ['1+c w'], late: ['w']}
+        : {short: ['1+c w', '1 w'], calm: ['1+c 3 5 w', '1+5 3 c w', '1 c 3 w'], cont: ['1+c 5 3 w', '1 c 5 w'], fill: ['1+c 3 5 w', '1+5 8 5 w'], late: ['3 w', '5 w']}},
+      {id: 'lyrical', roll: 0.018, pedalMood: true, vary: m.compound
+        ? {short: ['1 - -'], calm: ['1 - 5 c - w', '1 - - 5 - w'], cont: ['1 - - c - w', '1 - 5 c - w'], fill: ['1 - 5 9 - w', '1 - 5 c - w'], late: ['c - w', '9 - w']}
+        : n === 3 ? {short: ['1'], calm: ['1 - w', '1 5 w'], cont: ['1 - w', '1 c w'], fill: ['1 5 w', '1 9 w'], late: ['w']}
+        : n === 2 ? {short: ['1'], calm: ['1 w', '1 -'], cont: ['1 w'], fill: ['1 w'], late: ['w']}
+        : {short: ['1 -', '1 w'], calm: ['1 - 5 w', '1 5 c w', '1 - c w'], cont: ['1 - c w', '1 - 5 w'], fill: ['1 5 9 w', '1 5 c w'], late: ['c w', '5 w']}},
+      {id: 'pulse', roll: 0.008, walkStep: true, vary: m.compound
+        ? {short: ['1 - w'], calm: ['1 - 5 8 - w', '1 5 c 8 - w'], cont: ['1 - 5 c - w', '1 - 3 5 - w'], fill: ['1 5 8 10 - w', '1 - 5 8 - w'], late: ['8 - w', '5 - w']}
+        : n === 3 ? {short: ['1'], calm: ['1 5 w', '1 c w'], cont: ['1 5 w', '1 3 w'], fill: ['1 5 w'], late: ['w']}
+        : n === 2 ? {short: ['1'], calm: ['1 w', '1 5'], cont: ['1 w'], fill: ['1 w'], late: ['w']}
+        : {short: ['1 w', '1 c'], calm: ['1 5 8 w', '1 5 c w', '1 3 5 w'], cont: ['1 5 c w', '1 3 c w'], fill: ['1 5 8 w', '1 5 10 w'], late: ['8 w', 'c w']}}];
     var walkE = m.compound ? '1 - 5 8 - w' : n === 3 ? '1 - 5 - w -' : n === 2 ? '1 5 8 w' : '1 - 5 - 8 - w -';
+    var walkDynExtra = {low: 40, smooth: true, adaptive: true, walking: true, roll: 0.010,
+      fillPat: walkMoods[0].vary.fill[0], latePat: walkMoods[0].vary.late[0], shortPat: walkMoods[0].vary.short[0],
+      vary: walkMoods[0].vary, moods: walkMoods};
     var walkRhythms = m.compound
-      ? [{id: '8', name: 'Eighths', pat: walkE, rate: 2, low: 40, bassRing: true, shortPat: '1 - w'}]
-      : [{id: '4', name: beat === 4 ? 'Quarters' : 'On the beat', pat: walkQ, rate: beat, low: 40, shortPat: '1 w'},
+      ? [Object.assign({id: '8', name: 'Eighths', pat: walkMoods[0].vary.calm[0], rate: 2, bassRing: true}, walkDynExtra)]
+      : [Object.assign({id: '4', name: beat === 4 ? 'Quarters' : 'On the beat', pat: walkMoods[0].vary.calm[0], rate: beat}, walkDynExtra),
          {id: '8', name: beat === 4 ? 'Eighths' : 'Twice a beat', pat: walkE, rate: eighth, low: 40, bassRing: true, shortPat: '1 - w -'}];
     var rolledRhythms = [{id: 'held', name: 'Held', pat: '1+5+8+10', rate: 0, low: 40, roll: 0.032}];
     if (half) rolledRhythms.push({id: 'half', name: 'Twice a bar', pat: '1+5+8+10', rate: half, low: 40, roll: 0.028});
@@ -732,8 +800,19 @@
       ['ballad', 'Ballad', 'phrase-shuffled acoustic ballad strumming: open swell, bass & brush, arpeggio shimmer, tender sway and rolled chords', guitarBalladMoods[0].vary.calm[0], guitarBalladMoods[0].vary.short[0], balladExtra],
       ['country', 'Country', 'bass, strum, the other bass, strum', 'T - D U A - D U', 'T - D U'],
       ['pick', 'Fingerpicking', 'phrase-shuffled fingerpicking, ballad arches, harp and plucked chords', 'T+b - g - A - e b | T+e - g b A - b -', 'T+b - g -', pickExtra]];
-    var choraleRhythms = [{id: 'held', name: 'Held', pat: '1+t', rate: 0, low: 40, passing: true}];
-    if (half) choraleRhythms.push({id: 'half', name: 'Twice a bar', pat: '1+t', rate: half, low: 40, passing: true});
+    // Pure 4-part hymnal Chorale (`dynamic/chorale/half`): consistent, reverent bass + voice-led tenor across all meters
+    // (4/4, 3/4, 3/2, 6/8, 9/8, 12/8, 2/4), warm per-chord sustain pedal, smooth diatonic passing notes, and expressive
+    // SATB phrase shaping — faithful to a 4-part hymnal without dynamic mood shuffling.
+    var choraleRate = m.compound ? 6 : beat;
+    var choralePat = m.compound ? '1+t 1+t | 1+t t'
+      : n === 3 ? '1+t - t | 1+t - -'
+      : n === 2 ? '1+t - | 1+t t'
+      : '1+t - 1+t - | 1+t - t -';
+    var choraleShort = m.compound ? '1+t' : n <= 3 ? '1+t' : '1+t -';
+    var choraleRhythms = [
+      {id: 'held', name: 'Held', pat: '1+t', rate: 0, low: 40, passing: true, chorale: true},
+      {id: 'half', name: 'Twice a bar', pat: choralePat, shortPat: choraleShort, rate: choraleRate, low: 40,
+        passing: true, chordPedal: true, chorale: true, roll: 0.008}];
     return [
       {id: 'strike', name: 'Strike', hint: 'the chord in one stroke', kinds: [
         strikes('1+5', 41, 'two', 'Two notes', 'root and fifth'),
@@ -762,7 +841,7 @@
         {id: 'rolled', name: 'Rolled', hint: 'soft upward harp-like chords', rhythms: rolledRhythms},
         {id: 'pulse', name: 'Pulse', hint: 'phrase-shuffled lively piano: joyful 3-3-2 pop pulse, cheerful bounce, driving chords, gospel walk and sparkling arpeggios', rhythms: [
           {id: '8', name: '', pat: pulseMoods[0].vary.calm[0], fillPat: pulseMoods[0].vary.fill[0], latePat: pulseMoods[0].vary.late[0], shortPat: pulseShort, rate: eighth, low: 40, smooth: true, adaptive: true, bouncy: true, roll: 0.006, vary: pulseMoods[0].vary, moods: pulseMoods}]},
-        {id: 'walking', name: 'Walking', hint: 'bass steps smoothly into each chord', rhythms: walkRhythms},
+        {id: 'walking', name: 'Walking', hint: 'phrase-shuffled walking bass piano: smooth stepwise walks, bass-and-chord stride, warm gospel walk and lyrical pedaled lines', rhythms: walkRhythms},
         {id: 'chorale', name: 'Chorale', hint: 'bass and tenor, as in a hymnal', rhythms: choraleRhythms}]}];
   }
   // which style a pattern is: {family, kind, rhythm} (indices into styles()), by its "style" hint or by its pattern
@@ -826,6 +905,11 @@
       if (src && src.walk) e.walk = true;
       if (src && src.feather) e.feather = true;
       if (src && src.bouncy) e.bouncy = true;
+      if (src && src.chorale) e.chorale = true;
+      if (src && src.walking) e.walking = true;
+      if (src && src.passWalk) e.passWalk = true;
+      if (src && src.tied) e.tied = src.tied;
+      if (src && src.mood) e.mood = src.mood;
       if (src && src.roll != null) e.roll = src.roll;
       if (src && src.inst) {
         e.inst = src.inst;
@@ -945,15 +1029,16 @@
       // When looping (acc.end === false), the last bar should keep flowing into the next stanza instead of
       // landing on a sparse chord-hold mood (rolled/velvet/pluck-calm/shimmer) that feels like a closing strike.
       var loopLast = acc.end === false && lastBar >= 0 && bi >= lastBar;
-      if (loopLast && curMood && /^(rolled|velvet|pluck-calm|shimmer|breathe|harp)$/.test(curMood.id)) curMood = acc.moods[0];
+      if (loopLast && curMood && /^(rolled|velvet|pluck-calm|shimmer|breathe|harp|lyrical)$/.test(curMood.id)) curMood = acc.moods[0];
       var activeVary = curMood ? curMood.vary : acc.vary;
       var strumDyn = !!(acc.guitar && !acc.pick && (acc.moods || acc.vary));
-      // Fast-notated sheets (e.g. cut-time 4/4 at ♩=200 or fast 3/4 at ♩=180): relax guitar picking, dynamic folk/ballad strums, and flowing piano
-      // into spacious quarter-note pacing so they never sound frantic.
+      // Fast-notated sheets (e.g. cut-time 4/4 at ♩=200 or fast 3/4 at ♩=180): relax guitar picking, dynamic folk/ballad strums, flowing piano,
+      // and brisk quarter-note walking into spacious half-bar pacing so they never sound frantic.
       var isCompoundBar = bars[bi].beat === 6;
       var halfTimed = !!(acc.pick && rate && tl.bpm > 0 && !isCompoundBar && (rate / 4) * (60 / tl.bpm) < 0.21);
       var strumHalfTimed = !!(strumDyn && rate && tl.bpm > 0 && !isCompoundBar && (rate / 4) * (60 / tl.bpm) < 0.175);
-      var pianoHalfTimed = !!(curMood && !acc.guitar && rate && tl.bpm > 0 && !isCompoundBar && (rate / 4) * (60 / tl.bpm) < (curMood.halfTimeMs || 0.21));
+      var pianoHalfTimed = !!(curMood && !acc.guitar && !acc.chorale && !acc.walking && rate && tl.bpm > 0 && !isCompoundBar && (rate / 4) * (60 / tl.bpm) < (curMood.halfTimeMs || 0.21));
+      var walkFast = !!(acc.walking && curMood && !isCompoundBar && tl.bpm >= 170 && rate);
       if (halfTimed) {
         rate *= 2;
         var mid = curMood ? curMood.id : '';
@@ -996,6 +1081,9 @@
           if (curMood.id === 'walk' && (z - a) > barL / 2) pfStr = barL === 12 ? '1 c w' : '1 5 c w';
         }
         var pfParts = parsePattern(pfStr); if (pfParts.length) useParts = [pfParts[0], pfParts[0]];
+      } else if (walkFast) {
+        var wfStr = (z - a) <= barL / 2 ? '1 -' : barL === 12 ? (curMood.id === 'stride' ? '1 c w' : '1 - w') : (curMood.id === 'stride' ? '1 - c w' : '1 - 5 w');
+        var wfParts = parsePattern(wfStr); if (wfParts.length) useParts = [wfParts[0], wfParts[0]];
       } else if (rate && acc.shortPat && (z - a) <= barL / 2) {
         // Short-chord adaptation (e.g. 2-beat chord in 4/4), and Adaptive: calm while the melody moves, a fill from where it
         // holds a note or rests (the whole stretch when it holds from the start, else the late fill from that beat)
@@ -1004,7 +1092,7 @@
         if (bloom === a) { var fpParts = parsePattern(acc.fillPat); if (fpParts.length) useParts = fpParts; }
         else { var lp = parsePattern(acc.latePat || acc.fillPat); lateSteps = lp.length ? lp[0] : null; }
       }
-      if (activeVary && rate && !pianoHalfTimed && !halfTimed && !strumHalfTimed) {
+      if (activeVary && rate && !pianoHalfTimed && !halfTimed && !strumHalfTimed && !walkFast) {
         var kind = acc.shortPat && (z - a) <= barL / 2 ? 'short' : bloom === a ? 'fill' : bloom > a ? 'late' : fresh ? 'calm' : 'cont';
         var baseKind = kind === 'late' ? (fresh ? 'calm' : 'cont') : kind;
         var vl = activeVary[baseKind];
@@ -1024,7 +1112,7 @@
       // what is played when in this stretch: [{toks | null, g, d}]
       var plan = [], isEnding = acc.end !== false && rate && sp === spans[spans.length - 1] && bi >= lastBar && lastBar >= 0;
       if (isEnding) {
-        var all = acc.guitar ? ['D'] : curMood ? ['1', '5', '8', '10'] : ['1', '5'];
+        var all = acc.guitar ? ['D'] : acc.chorale ? ['1', '5', 't'] : acc.walking ? ['1', '5', '8', 'c'] : curMood ? ['1', '5', '8', '10'] : ['1', '5'];
         if (!acc.guitar && !curMood) steps.forEach(function (s) { (s.toks || []).forEach(function (t) { if (/^[378t]$/.test(t) && all.indexOf(t) < 0) all.push(t); }); });   // one hand can hold it
         plan.push({toks: all, g: a, d: z - a, ending: true});
       } else if (!rate) plan.push({toks: steps[0].toks || null, g: a, d: z - a});
@@ -1059,9 +1147,10 @@
       var spIdx = spans.indexOf(sp), nextSp = spIdx >= 0 && spIdx + 1 < spans.length ? spans[spIdx + 1] : null;
       var under = melLow(a, z - a);
       var v = voicing(sp.info, acc.low, [[{toks: ['1', '3', '5', '7', '8', '9', '10', '12', 'c', 'C', 't', 'w', 'D', 'd', 'B', 'U', 'K', 'k', 'T', 'A', 'g', 'b', 'e']}]],
-        {next: nextSp, prevMid: prevMid, smooth: !!acc.smooth, prevTen: prevTen, under: under === Infinity ? null : under, mel: melPc(a), melPcs: melPcsIn(a, z - a), capo: acc.capo});
+        {next: nextSp, prevMid: prevMid, smooth: !!acc.smooth, prevTen: prevTen, under: under === Infinity ? null : under, mel: melPc(a), melPcs: melPcsIn(a, z - a), capo: acc.capo, fifths: bars[bi].fifths});
       // For Flowing's optional connecting bass `w`: only keep it when it genuinely steps smoothly into a moving next bass
-      if (curMood && !isEnding && plan.length > 1) {
+      // (Walking always keeps its connecting step unless the next chord stays on the same bass — then it steps to the 5th)
+      if (curMood && !acc.walking && !isEnding && plan.length > 1) {
         var lastSt = plan[plan.length - 1];
         if (lastSt.toks && lastSt.toks.indexOf('w') >= 0) {
           var nb = nextSp && nextSp.info ? (acc.low != null ? acc.low : 40) + mod12(nextSp.info.bass - (acc.low != null ? acc.low : 40)) : -1;
@@ -1092,7 +1181,8 @@
           prevMid = midNotes.reduce(function (s, p) { return s + (p - 12 * shift.mid); }, 0) / midNotes.length;
         }
       }
-      var walkSt = acc.chordPedal ? plan.find(function (st) { return st.toks && st.toks.indexOf('w') >= 0; }) : null;
+      var usePedal = !!(acc.chordPedal || (curMood && curMood.pedalMood));
+      var walkSt = usePedal ? plan.find(function (st) { return st.toks && st.toks.indexOf('w') >= 0; }) : null;
       var pedalLimit = walkSt ? walkSt.g : z;
       plan.forEach(function (st, pi) {
         var o = [];
@@ -1101,13 +1191,13 @@
         var e = {g: st.g, d: st.d, p: o.length ? o.sort(function (x, y) { return x - y; }) : null};
         if (e.p) {
           if (acc.pedal && rate && z - st.g > st.d) e.ring = z - st.g;
-          else if (acc.chordPedal && rate && !isWalk) {
+          else if (usePedal && rate && !isWalk) {
             var stopAt = st.g < pedalLimit ? pedalLimit : z;
             var ringLen = Math.min(stopAt - st.g, 14);   // warm per-chord damper pedal, lifting cleanly before `w` or chord change
             if (ringLen > st.d) e.ring = ringLen;
           }
           else if (acc.bassRing && rate && pi === 0 && (st.toks || []).indexOf('1') >= 0 && z - st.g > st.d) e.ring = z - st.g;
-          if (st.ending) e.roll = acc.bouncy ? 0.022 : curMood && !acc.guitar ? 0.036 : 0.032;
+          if (st.ending) e.roll = acc.bouncy ? 0.022 : acc.chorale ? 0.032 : curMood && !acc.guitar ? 0.036 : 0.032;
           else if (curMood && !acc.guitar && e.p.length > 1) e.roll = curMood.roll || 0.018;
           else if (acc.roll && e.p.length > 1) e.roll = acc.roll;
           if (acc.guitar) {   // strummed: down from the bass, up (U alone) from the top string; picked: warm fingers, strings let ring
@@ -1149,6 +1239,20 @@
             }
           }
           if (pi === 0 && fresh) e.fresh = true;
+          if (curMood) e.mood = curMood.id;
+          if (acc.chorale) {
+            e.chorale = true;
+            if (!fresh) e.cont = true;
+            if (st.isPause) e.pause = true;
+            if (isWalk) e.walk = true;
+          }
+          if (acc.walking) {
+            e.walking = true;
+            if (!fresh) e.cont = true;
+            if (st.isPause) e.pause = true;
+            if (isWalk) e.walk = true;
+            if (curMood && curMood.walkStep && !st.ending) { e._wSpan = sp; e._wNext = nextSp; }
+          }
           if (acc.feather) {
             e.feather = true;
             if (!fresh) e.cont = true;
@@ -1156,7 +1260,7 @@
             if (isWalk) e.walk = true;
           }
           if (acc.bouncy && !st.ending) e.bouncy = true;
-          if (acc.passing && e.p.length === 2 || st.ending) { e.span = sp; e.pass = acc.passing === 2 ? 2 : acc.passing ? 1 : 0; }
+          if (acc.passing && (e.p.length === 2 || (acc.chorale && e.p.length >= 2)) || st.ending) { e.span = sp; e.pass = acc.passing === 2 ? 2 : acc.passing ? 1 : 0; }
         }
         events.push(e);
       });
@@ -1177,7 +1281,74 @@
       delete e.spanEnd;
     });
     passingNotes(events, bars, barAt, mel);
+    walkLines(events, bars, barAt, mel);
     return {events: events, marks: marks};
+  }
+  // Smooth stepwise walking-bass sculpting for Walking (`walkStep` moods): turns a 3- or 4-beat single-note chord span
+  // (e.g. `1 3 5 w`) into a genuine diatonic walking line stepping smoothly into the next chord's root (e.g. F->G->A->B->C,
+  // C->B->A->G->F, G->A->B->D->C) while staying cleanly below the melody and avoiding semitone clashes.
+  function walkLines(events, bars, barAt, mel) {
+    function melLowIn(t, d) { var lo = Infinity; for (var k = 0; k < mel.length && mel[k][0] < t + d; k++) if (mel[k][1] > t) lo = Math.min(lo, mel[k][2]); return lo; }
+    function clashes(x, t, d) { for (var k = 0; k < mel.length && mel[k][0] < t + d; k++) if (mel[k][1] > t && [1, 11].indexOf(mod12(mel[k][2] - x)) >= 0) return true; return false; }
+    for (var i = 0; i < events.length; i++) {
+      var e = events[i];
+      if (!e._wSpan || !e.p || !e._wNext || !e._wNext.info) continue;
+      var sp = e._wSpan, bar = bars[barAt(e.g)], bt = bar.beat || 4;
+      if (bar.fifths == null || bar.beat === 6) continue;
+      // Collect contiguous beat-length walking events belonging to this chord span inside this bar
+      var run = [e], j = i + 1;
+      while (j < events.length && events[j]._wSpan === sp && barAt(events[j].g) === barAt(e.g) && Math.abs(events[j].g - (run[run.length - 1].g + run[run.length - 1].d)) < 0.01) {
+        run.push(events[j]); j++;
+      }
+      i = j - 1;
+      if ((run.length !== 3 && run.length !== 4) || !run.every(function (x) { return x.p && x.d === bt; })) continue;
+      // Only sculpt when beats 2..N are single bass notes (beat 1 may be 1 or 1+c / 1+5)
+      if (!run.slice(1).every(function (x) { return x.p.length === 1; })) continue;
+      // Ensure this run leads right into the next chord
+      if (Math.abs(run[run.length - 1].g + run[run.length - 1].d - sp.end) > 0.01) continue;
+      var tonic = mod12(bar.fifths * 7), scalePcs = [0, 2, 4, 5, 7, 9, 11].map(function (x) { return (tonic + x) % 12; });
+      var scale = [];
+      for (var p = 36; p <= 64; p++) if (scalePcs.indexOf(mod12(p)) >= 0) scale.push(p);
+      var startP = run[0].p[0], i0 = scale.indexOf(startP);
+      if (i0 < 0) continue;
+      var nextPc = mod12(e._wNext.info.bass);
+      var iT = -1, bestDist = Infinity;
+      for (var s = 0; s < scale.length; s++) {
+        if (mod12(scale[s]) === nextPc && scale[s] >= 38 && scale[s] <= 55) {
+          var dist = Math.abs(s - i0);
+          if (dist > 0 && dist < bestDist) { bestDist = dist; iT = s; }
+        }
+      }
+      if (iT < 0) continue;
+      var steps = iT - i0, path = null;
+      if (run.length === 4) {
+        if (steps === 4) path = [i0, i0 + 1, i0 + 2, i0 + 3];
+        else if (steps === -4) path = [i0, i0 - 1, i0 - 2, i0 - 3];
+        else if (steps === 3) path = [i0, i0 + 1, i0 + 2, i0 + 4];       // classic walking enclosure: G->A->B->D->(C)
+        else if (steps === -3) path = [i0, i0 - 1, i0 - 2, i0 - 4];      // C->B->A->F->(G)
+        else if (steps === 2) path = [i0, i0 - 1, i0, i0 + 1];           // F->E->F->G->(A)
+        else if (steps === -2) path = [i0, i0 + 1, i0, i0 - 1];          // A->B->A->G->(F)
+        else if (steps === 1) path = [i0, i0 + 2, i0 + 4, i0 + 2];       // F->A->C->A->(G)
+        else if (steps === -1) path = [i0, i0 + 2, i0 + 1, i0];          // G->B->A->G->(F)
+      } else if (run.length === 3) {
+        if (steps === 3) path = [i0, i0 + 1, i0 + 2];
+        else if (steps === -3) path = [i0, i0 - 1, i0 - 2];
+        else if (steps === 2) path = [i0, i0 + 3, i0 + 1];
+        else if (steps === -2) path = [i0, i0 + 1, i0 - 1];
+        else if (steps === 1) path = [i0, i0 + 4, i0 + 2];
+        else if (steps === -1) path = [i0, i0 + 2, i0];
+      }
+      if (!path || path.some(function (idx) { return idx < 0 || idx >= scale.length; })) continue;
+      var notes = path.map(function (idx) { return scale[idx]; });
+      var ok = true;
+      for (var k = 1; k < run.length; k++) {
+        var nk = notes[k], rk = run[k];
+        if (nk < 38 || nk >= melLowIn(rk.g, rk.d) || (k < run.length - 1 && clashes(nk, rk.g, rk.d))) { ok = false; break; }
+      }
+      if (!ok) continue;
+      for (var k2 = 1; k2 < run.length; k2++) run[k2].p = [notes[k2]];
+    }
+    events.forEach(function (e) { delete e._wSpan; delete e._wNext; });
   }
   // Passing notes, as a hymnal's lower voices walk (Chorale, `passing`): where the bass, or else the tenor, leaps a third
   // into the next chord, the last beat of the chord before takes the note of the key between (C B A, G A B). Not where
@@ -1197,6 +1368,9 @@
     function split(i, at) {   // events[i] in two at `at`, the same notes
       var e = events[i]; if (at <= e.g || at >= e.g + e.d) return;
       var f = {g: at, d: e.g + e.d - at, p: e.p.slice(), span: e.span, pass: e.pass};
+      if (e.chorale) f.chorale = true;
+      if (e.mood) f.mood = e.mood;
+      if (e.roll != null) f.roll = e.roll;
       e.d = at - e.g; delete e.ring; events.splice(i + 1, 0, f);
     }
     // the bass halfway through a long chord (More walking)
@@ -1218,7 +1392,12 @@
       }
       if (best == null) continue;
       for (var k2 = i; k2 <= last; k2++) if (events[k2].g < mid && events[k2].g + events[k2].d > mid) { split(k2, mid); last++; break; }
-      for (var k3 = i; k3 <= last; k3++) if (events[k3].g >= mid && events[k3].p) { events[k3].p[0] = best; delete events[k3].ring; }
+      for (var k3 = i; k3 <= last; k3++) if (events[k3].g >= mid && events[k3].p) {
+        var held = events[k3].p.slice(1);
+        events[k3].p[0] = best; delete events[k3].ring;
+        events[k3].passWalk = true;
+        if (events[k3].g === mid && held.length) events[k3].tied = held;
+      }
       i = last;
     }
     // the passing notes into the next chord
@@ -1231,7 +1410,7 @@
       var end = a.g + a.d, walks = [];
       for (var v = 0; v < 2; v++) {
         if (walks.length && !more) break;
-        if (v === 1 && b.p.length !== 2) break;
+        if (v === 1 && (a.p.length !== 2 || b.p.length !== 2)) break;
         var from = a.p[v], to = b.p[v], diff = to - from, dir = diff > 0 ? 1 : -1, size = Math.abs(diff);
         var steps = [1, 2, 3, 4].map(function (k) { return from + dir * k; }).filter(function (x) { return dir * (to - x) > 0 && scale.indexOf(mod12(x)) >= 0; });
         var notes = null;
@@ -1252,7 +1431,16 @@
         var t0 = cuts[c], p = a.p.slice();
         walks.forEach(function (w) { w.notes.forEach(function (n) { if (n.t <= t0 && t0 < n.t + n.d) p[w.v] = n.x; }); });
         if (p[0] >= p[1]) { segs = null; break; }
-        segs.push({g: t0, d: cuts[c + 1] - t0, p: p});
+        var seg = {g: t0, d: cuts[c + 1] - t0, p: p};
+        if (a.chorale) seg.chorale = true;
+        if (a.mood) seg.mood = a.mood;
+        if (c > 0) {
+          var prevP = segs[c - 1].p;
+          var tiedP = p.filter(function (pitch, idx) { return prevP[idx] === pitch; });
+          if (tiedP.length) seg.tied = tiedP;
+          seg.passWalk = true;
+        }
+        segs.push(seg);
       }
       if (!segs) continue;
       a.d = segs[0].d; delete a.ring;
@@ -1433,12 +1621,24 @@
       var pos = it.pos, onDownbeat = pos < 0.01, onHalf = bar.nominal >= 12 && Math.abs(pos - bar.nominal / 2) < 0.01, onBeat = Math.abs(pos % bar.beat) < 0.01;
       var baseVel = e.feather
         ? (onDownbeat ? 68 : onHalf ? 58 : onBeat ? 52 : 45)
-        : (onDownbeat ? 72 : onHalf ? 62 : onBeat ? 54 : 47);
+        : e.walking
+          ? (onDownbeat ? 74 : onHalf ? 64 : onBeat ? 60 : 52)
+          : e.chorale
+            ? (onDownbeat ? 72 : onHalf ? 64 : onBeat ? 56 : 48)
+            : (onDownbeat ? 72 : onHalf ? 62 : onBeat ? 54 : 47);
       if (e.fresh) baseVel += 4;
       if (e.feather) {
         if (e.cont) baseVel -= 4;     // continuation bars breathe noticeably softer
         if (e.pause) baseVel -= 5;    // pause notes taper softly instead of intruding
         if (e.walk) baseVel += 2;     // gentle warmth on connecting bass pickup
+      } else if (e.walking) {
+        if (e.cont) baseVel -= 3;
+        if (e.pause) baseVel -= 4;
+        if (e.walk) baseVel += 6;     // purposeful beat-4 leading bass pickup into the next downbeat
+      } else if (e.chorale) {
+        if (e.cont) baseVel -= 4;     // continuation bars stay calm under the melody
+        if (e.pause) baseVel -= 5;    // pause fills breathe gently instead of thumping
+        if (e.walk || e.passWalk) baseVel += 4;   // walking/passing bass steps sing clearly
       }
       var single = e.p.length === 1, microOff = 0;
       if (single && !onDownbeat) {
@@ -1479,7 +1679,8 @@
       var isChordPop = !!(e.bouncy && !onDownbeat && e.p.length >= 2 && e.p[0] >= 48);
       var isSyncPush = !!(e.bouncy && !onBeat && e.p.length >= 2);
       var isBassStep = !!(e.bouncy && e.p.length === 1 && e.p[0] < 54);
-      var dur = e.ring ? Math.max(e.d, e.ring - 0.35) : e.d;   // a pedal lift just before the next chord keeps the harmonies clear
+      var isWalkMid = !!(e.walking && !onDownbeat && e.p.length >= 2 && e.p[0] >= 48 && !e.ring);
+      var dur = e.ring ? Math.max(e.d, e.ring - 0.35) : isWalkMid ? Math.max(0.75, Math.min(e.d * 0.72, e.d - 0.3)) : e.d;   // a pedal lift just before the next chord keeps the harmonies clear
       return e.p.map(function (p, pi) {
         var voiceAdj;
         if (e.strumDyn && !e.pluck) {
@@ -1494,6 +1695,7 @@
           voiceAdj = e.pluck ? (e.p.length > 1 ? (pi === 0 && e.thumb ? 3 : -3) : (e.thumb ? 3 : -3))
             : e.inst ? 0
             : e.feather && e.p.length > 1 ? (pi === 0 ? 4 : -4 - Math.min(6, pi * 2))
+            : e.chorale && e.p.length > 1 ? (pi === 0 ? 4 : -4 - Math.min(5, pi * 2))
             : e.p.length > 1 ? (pi === 0 ? 4 : -4 - Math.min(4, pi)) : 0;
         }
         var d0 = e.rings && e.rings[pi] != null ? e.rings[pi] : dur;
@@ -1512,6 +1714,238 @@
         return {p: p, vel: vel, off: off, dur: d0};
       });
     });
+  }
+
+  // Pure Expressive SATB Chorale performance engine (shared by 4-part voiced SATB sheets and lead-sheet Chorale).
+  // Keeps every written note 100% faithful while shaping musical phrases (gentle swell toward melodic apex, warm cadence
+  // taper, subtle climax lift), contrapuntal inner-voice listening (moving inner voices sing forward under a held melody;
+  // repeated inner pitches tuck softly), organic piano micro-voicing & cadence rolls, finger-legato vs. phrase-end breath,
+  // and optional diatonic bass passing notes on 4-part voiced sheets when `More walking` (`opt.walk`) is enabled.
+  function expressChorale(bars, per, opt) {
+    opt = opt || {};
+    var voiced = !!opt.voiced, walk = !!opt.walk, loop = !!opt.loop;
+    if (!bars || !bars.length) return {phrases: []};
+    function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, Math.round(v))); }
+    function barAtG(g) { var k = 0; while (k < bars.length - 1 && bars[k + 1].g <= g + 1e-6) k++; return k; }
+
+    // 1. Collect all melody notes & detect 2–4 bar musical phrases from cadence holds / rests
+    var allEvs = [], melEvs = [];
+    per.forEach(function (list, bi) {
+      list.forEach(function (e) {
+        e._bi = bi;
+        allEvs.push(e);
+        if (e.hand === 'm' && (e.layer || 1) === 1) melEvs.push(e);
+      });
+    });
+    melEvs.sort(function (a, b) { return a.g - b.g; });
+    var isUpbeat = bars.length > 1 && bars[0].len < bars[0].nominal - 1e-6;
+    var phrases = [], curStart = 0, fullCount = 0;
+    function isCadenceBar(bi) {
+      var b = bars[bi], bt = b.beat || 4;
+      var inBar = melEvs.filter(function (e) { return e.g >= b.g - 1e-6 && e.g < b.g + b.len - 1e-6; });
+      if (!inBar.length) return b.len >= bt * 2;
+      var last = inBar[inBar.length - 1];
+      var longHold = last.dg >= Math.max(2 * bt, b.len * 0.5) - 0.01;
+      var endsRest = (b.g + b.len) - (last.g + last.dg) >= bt * 0.5 - 0.01;
+      return longHold || endsRest;
+    }
+    for (var bi = 0; bi < bars.length; bi++) {
+      var b = bars[bi], full = !(bi === 0 && isUpbeat) && b.len >= (b.beat || 4) * 1.5;
+      if (full) fullCount++;
+      var isLast = bi === bars.length - 1;
+      if (isLast || (fullCount >= 2 && isCadenceBar(bi)) || fullCount >= 4) {
+        phrases.push({start: curStart, end: bi});
+        curStart = bi + 1;
+        fullCount = 0;
+      }
+    }
+    if (curStart < bars.length) phrases.push({start: curStart, end: bars.length - 1});
+
+    // Compute per-phrase melodic peak & climax phrase (highest average top pitch)
+    var barToPhrase = [];
+    var climaxIdx = -1, bestAvg = -Infinity;
+    phrases.forEach(function (ph, pi) {
+      var g0 = bars[ph.start].g, g1 = bars[ph.end].g + bars[ph.end].len;
+      ph.g0 = g0; ph.g1 = g1;
+      var pMel = melEvs.filter(function (e) { return e.g >= g0 - 1e-6 && e.g < g1 - 1e-6; });
+      var hi = 0, hiG = g0 + (g1 - g0) * 0.6, sum = 0;
+      pMel.forEach(function (e) { sum += e.note; if (e.note > hi) { hi = e.note; hiG = e.g; } });
+      ph.peakG = pMel.length ? hiG : g0 + (g1 - g0) * 0.6;
+      ph.avgPitch = pMel.length ? sum / pMel.length : 60;
+      ph.lastMelG = pMel.length ? pMel[pMel.length - 1].g : g1;
+      if (phrases.length >= 3 && pi > 0 && ph.avgPitch > bestAvg) { bestAvg = ph.avgPitch; climaxIdx = pi; }
+      for (var k = ph.start; k <= ph.end; k++) barToPhrase[k] = pi;
+    });
+
+    function phraseDelta(bi, g) {
+      var pi = barToPhrase[bi] != null ? barToPhrase[bi] : 0;
+      var ph = phrases[pi];
+      if (!ph || ph.g1 <= ph.g0) return 0;
+      var span = ph.g1 - ph.g0;
+      var dist = Math.abs(g - ph.peakG) / Math.max(1, span);
+      var arch = 4 - dist * 7.5;
+      var isFinalPhrase = pi === phrases.length - 1;
+      if (g >= ph.lastMelG - 0.01 && !isFinalPhrase) arch -= 2.5;
+      if (pi === climaxIdx) arch += 2.5;
+      if (pi === 0 && phrases.length >= 3) arch -= 1.0;
+      return arch;
+    }
+
+    var melAttackAt = {};
+    melEvs.forEach(function (e) { melAttackAt[Math.round(e.g * 100)] = e; });
+    var lastBarIdx = bars.length - 1;
+    var finalAttackG = melEvs.length ? melEvs[melEvs.length - 1].g : -1;
+
+    // 2. Optional diatonic bass passing notes on 4-part voiced sheets when `More walking` is enabled
+    if (voiced && walk) {
+      var bassEvs = allEvs.filter(function (e) { return e.layer === 12; }).sort(function (a, b) { return a.g - b.g; });
+      var otherAttacks = allEvs.filter(function (e) { return e.layer !== 12; });
+      var clashesOther = function (x, t, d) {
+        for (var k = 0; k < otherAttacks.length; k++) {
+          var o = otherAttacks[k];
+          if (o.g < t + d - 0.01 && o.g + o.dg > t + 0.01 && [1, 11].indexOf(mod12(o.note - x)) >= 0) return true;
+        }
+        return false;
+      };
+      var hasMoveIn = function (t, d) {
+        for (var k = 0; k < otherAttacks.length; k++) {
+          var o = otherAttacks[k];
+          if (o.g >= t - 0.01 && o.g < t + d - 0.01) return true;
+        }
+        return false;
+      };
+      for (var bi2 = 0; bi2 + 1 < bassEvs.length; bi2++) {
+        var a = bassEvs[bi2], b2 = bassEvs[bi2 + 1];
+        if (Math.abs(a.g + a.dg - b2.g) > 0.05) continue;
+        var bar = bars[a._bi], bt = bar.beat || 4;
+        if (bar.fifths == null || a.dg < 2 * bt - 0.01) continue;
+        var diff = b2.note - a.note, dir = diff > 0 ? 1 : -1, size = Math.abs(diff);
+        if (size !== 3 && size !== 4 && size !== 5) continue;
+        var tonic = mod12(bar.fifths * 7), scale = [0, 2, 4, 5, 7, 9, 11].map(function (x) { return (tonic + x) % 12; });
+        var steps = [1, 2, 3, 4].map(function (k) { return a.note + dir * k; }).filter(function (x) { return dir * (b2.note - x) > 0 && scale.indexOf(mod12(x)) >= 0; });
+        var pNotes = null, endA = a.g + a.dg;
+        if ((size === 3 || size === 4) && steps.length === 1) pNotes = [{g: endA - bt, dg: bt, note: steps[0]}];
+        else if (size === 5 && steps.length === 2 && a.dg >= 3 * bt - 0.01) pNotes = [{g: endA - 2 * bt, dg: bt, note: steps[0]}, {g: endA - bt, dg: bt, note: steps[1]}];
+        if (!pNotes) continue;
+        if (pNotes.some(function (pn) { return pn.note < 36 || clashesOther(pn.note, pn.g, pn.dg) || hasMoveIn(pn.g, pn.dg); })) continue;
+        a.dg = pNotes[0].g - a.g;
+        pNotes.forEach(function (pn) {
+          var tBi = barAtG(pn.g);
+          var ne = {g: pn.g, dg: pn.dg, note: pn.note, vel: clamp(a.vel + 3, 48, 84), hand: 'l', layer: 12, ids: [], _bi: tBi, _pass: true};
+          per[tBi].push(ne);
+          allEvs.push(ne);
+        });
+      }
+    }
+
+    // 3. Shape Soprano melodic contour + Phrase Arch + finger-legato / phrase-end breath
+    var prevMel = null;
+    melEvs.forEach(function (e, idx) {
+      var bi3 = e._bi, bar = bars[bi3], bt = bar.beat || 4;
+      var pd = phraseDelta(bi3, e.g);
+      var contour = 0;
+      if (prevMel != null) {
+        if (e.note - prevMel >= 3) contour += 3;        // ascending melodic leap blooms warmly
+        else if (e.note === prevMel && Math.abs((e.g - bar.g) % bt) > 0.01) contour -= 3;
+      }
+      if (e.dg >= 2 * bt - 0.01) contour += 2;          // singing held notes project warmly
+      else if (e.dg < bt - 0.01 && Math.abs((e.g - bar.g) % bt) > 0.01) contour -= 4;   // quick passing note
+      e.vel = clamp(e.vel + pd + contour, 74, 114);
+      prevMel = e.note;
+      var pi = barToPhrase[bi3] != null ? barToPhrase[bi3] : 0, ph = phrases[pi];
+      var nextM = idx + 1 < melEvs.length ? melEvs[idx + 1] : null;
+      var atPhraseEnd = ph && pi < phrases.length - 1 && nextM && Math.abs(e.g + e.dg - nextM.g) < 0.05 && nextM.g >= ph.g1 - (bt + 0.05) && e.g >= ph.lastMelG - 0.01;
+      if (atPhraseEnd && e.dg >= bt - 0.01) {
+        e._breath = Math.min(0.65, e.dg * 0.16);
+        e.dg = Math.max(bt * 0.72, e.dg - e._breath);
+      } else if (nextM && nextM.note !== e.note && Math.abs(e.g + e.dg - nextM.g) < 0.05) {
+        e.dg += 0.12;   // subtle finger-legato overlap (player.js multiplies by 0.97)
+      }
+    });
+
+    if (!voiced) {
+      // Lead-sheet Chorale: shape right-hand alto fills & left-hand bass+tenor like a real 4-part SATB choir
+      var prevAlto = null, prevLeftNotes = {};
+      allEvs.sort(function (a, b) { return a.g - b.g || a.note - b.note; });
+      allEvs.forEach(function (e) {
+        if (e.hand === 'm') return;
+        var pd = phraseDelta(e._bi, e.g) * 0.8;
+        var mAt = melAttackAt[Math.round(e.g * 100)];
+        if (e.hand === 'f') {
+          var repeated = prevAlto != null && e.note === prevAlto;
+          e.vel = clamp(e.vel + pd + (repeated ? -5 : 0), 38, 76);
+          prevAlto = e.note;
+          if (mAt && mAt._breath) e.dg = Math.max(1, e.dg - mAt._breath);
+        } else if (e.hand === 'l') {
+          // Tuck repeated mid-bar strikes on the same pitch so held-chord re-attacks breathe gently
+          var prevSame = prevLeftNotes[e.note];
+          var repeatedL = prevSame && Math.abs((prevSame.g + prevSame.dg) - e.g) < 0.6;
+          e.vel = clamp(e.vel + pd + (repeatedL ? -5 : 0), 34, 86);
+          prevLeftNotes[e.note] = e;
+        }
+      });
+      // Subtle unified SATB micro-voicing across simultaneous S-A-T-B attacks
+      var lGroups = {};
+      allEvs.forEach(function (e) { var k = Math.round(e.g * 100); (lGroups[k] = lGroups[k] || []).push(e); });
+      Object.keys(lGroups).forEach(function (k) {
+        var gList = lGroups[k].sort(function (a, b) { return a.note - b.note; });
+        if (gList.length < 3) return;
+        var e0 = gList[0], bi5 = e0._bi, bar = bars[bi5], bt = bar.beat || 4;
+        var maxD = gList.reduce(function (m, x) { return Math.max(m, x.dg); }, 0);
+        var isFinal = !loop && bi5 === lastBarIdx && Math.abs(e0.g - finalAttackG) < 0.05;
+        var stepRoll = isFinal ? 0.0095 : maxD >= 2 * bt - 0.01 ? 0.005 : 0.0028;
+        gList.forEach(function (ev, idx) { ev.off = idx * stepRoll; });
+      });
+      allEvs.forEach(function (e) { delete e._bi; delete e._breath; delete e.layer; });
+      return {phrases: phrases};
+    }
+
+    // 4. 4-Part Voiced SATB: contrapuntal inner-voice listening & organic micro-voicing
+    var byLayer = {2: [], 11: [], 12: []};
+    allEvs.forEach(function (e) { if (e.hand === 'l' && byLayer[e.layer]) byLayer[e.layer].push(e); });
+    Object.keys(byLayer).forEach(function (ly) {
+      var list = byLayer[ly].sort(function (a, b) { return a.g - b.g; });
+      var prevP = null;
+      list.forEach(function (e, idx) {
+        var bi4 = e._bi, bar = bars[bi4], bt = bar.beat || 4;
+        var mAt = melAttackAt[Math.round(e.g * 100)];
+        var pd = phraseDelta(bi4, e.g) * 0.85;
+        var moved = prevP == null || e.note !== prevP;
+        var indep = moved && !mAt;                      // inner voice moves while soprano holds!
+        var baseMult = Number(ly) === 12 ? 0.76 : Number(ly) === 11 ? 0.61 : 0.57;
+        var ref = melodyVel(e.g - bar.g, e.dg, bt, 2);
+        var v = ref * baseMult + pd;
+        if (indep || e._pass) v += 7;                   // let moving counterpoint sing clearly
+        else if (!moved) v -= 6;                        // tuck repeated stationary inner notes so chords don't thump
+        e.vel = clamp(v, 36, Number(ly) === 12 ? 88 : 78);
+        prevP = e.note;
+        var nextV = idx + 1 < list.length ? list[idx + 1] : null;
+        if (mAt && mAt._breath && Math.abs((e.g + e.dg) - (mAt.g + mAt.dg + mAt._breath)) < 0.15) {
+          e.dg = Math.max(bt * 0.72, e.dg - mAt._breath);
+        } else if (nextV && nextV.note !== e.note && Math.abs(e.g + e.dg - nextV.g) < 0.05) {
+          e.dg += 0.12;
+        }
+      });
+    });
+
+    // Group simultaneous attacks across all 4 voices for organic micro-voicing & cadence rolls
+    var groups = {};
+    allEvs.forEach(function (e) {
+      var k = Math.round(e.g * 100);
+      (groups[k] = groups[k] || []).push(e);
+    });
+    Object.keys(groups).forEach(function (k) {
+      var gList = groups[k].sort(function (a, b) { return a.note - b.note; });
+      if (gList.length < 2) return;
+      var e0 = gList[0], bi5 = e0._bi, bar = bars[bi5], bt = bar.beat || 4;
+      var maxD = gList.reduce(function (m, x) { return Math.max(m, x.dg); }, 0);
+      var isFinal = !loop && bi5 === lastBarIdx && Math.abs(e0.g - finalAttackG) < 0.05;
+      var stepRoll = isFinal ? 0.0095 : (maxD >= 2 * bt - 0.01 && gList.length >= 3) ? 0.0055 : gList.length >= 3 ? 0.0028 : 0;
+      if (stepRoll > 0) gList.forEach(function (ev, idx) { ev.off = (ev.off || 0) + idx * stepRoll; });
+    });
+
+    allEvs.forEach(function (e) { delete e._bi; delete e._breath; delete e._pass; delete e.layer; });
+    return {phrases: phrases};
   }
 
   // "1 & 2 &" under a note that starts at `pos` in its bar and is `v` long
@@ -1567,7 +2001,7 @@
       lh.events.forEach(function (e, i) {
         if (isRest(e) || tied(lh.events, i)) return;
         var d = len(e); for (var q = i + 1; tied(lh.events, q); q++) d += len(lh.events[q]);
-        left.push({t: lo[i], d: e.ring || d, g: d, ring: e.ring, rings: e.rings, ps: pitchesOf(e), i: i, inst: e.inst, mute: e.mute, up: e.up, roll: e.roll, pluck: e.pluck, thumb: e.thumb, fresh: e.fresh, cont: e.cont, pause: e.pause, walk: e.walk, feather: e.feather, bouncy: e.bouncy, strumDyn: e.strumDyn, stroke: e.stroke, softMute: e.softMute, softStrum: e.softStrum});
+        left.push({t: lo[i], d: e.ring || d, g: d, ring: e.ring, rings: e.rings, ps: pitchesOf(e), i: i, inst: e.inst, mute: e.mute, up: e.up, roll: e.roll, pluck: e.pluck, thumb: e.thumb, fresh: e.fresh, cont: e.cont, pause: e.pause, walk: e.walk, feather: e.feather, bouncy: e.bouncy, chorale: e.chorale, walking: e.walking, passWalk: e.passWalk, strumDyn: e.strumDyn, stroke: e.stroke, softMute: e.softMute, softStrum: e.softStrum});
       });
     }
     var off = gridOff(sheet);
@@ -1594,7 +2028,7 @@
     var byBar = {};
     left.forEach(function (l) { (byBar[barOf(l.t)] = byBar[barOf(l.t)] || []).push(l); });
     Object.keys(byBar).forEach(function (bi) {
-      var items = byBar[bi], dyn = leftDyn(items.map(function (l) { return {e: {p: l.ps, d: l.g, ring: l.ring, rings: l.rings, inst: l.inst, up: l.up, roll: l.roll, pluck: l.pluck, thumb: l.thumb, fresh: l.fresh, cont: l.cont, pause: l.pause, walk: l.walk, feather: l.feather, bouncy: l.bouncy, strumDyn: l.strumDyn, stroke: l.stroke, softMute: l.softMute, softStrum: l.softStrum}, pos: posOf(l.t)}; }), {nominal: bar, beat: beat});
+      var items = byBar[bi], dyn = leftDyn(items.map(function (l) { return {e: {p: l.ps, d: l.g, ring: l.ring, rings: l.rings, inst: l.inst, up: l.up, roll: l.roll, pluck: l.pluck, thumb: l.thumb, fresh: l.fresh, cont: l.cont, pause: l.pause, walk: l.walk, feather: l.feather, bouncy: l.bouncy, chorale: l.chorale, walking: l.walking, passWalk: l.passWalk, strumDyn: l.strumDyn, stroke: l.stroke, softMute: l.softMute, softStrum: l.softStrum}, pos: posOf(l.t)}; }), {nominal: bar, beat: beat});
       items.forEach(function (l, k) { l.notes = dyn[k] || []; });
     });
     var acc = sheet.acc, guitar = !!(acc && (acc.guitar || /^guitar\//.test(acc.style || '')));
@@ -1609,5 +2043,5 @@
     chordSpans: chordSpans, chordFit: chordFit, parsePattern: parsePattern, patternText: patternText, voicing: voicing, styles: styles,
     findStyle: findStyle, styleName: styleName, rightHand: rightHand, fillUnder: fillUnder, chordsOnBeat: chordsOnBeat,
     accompany: accompany, accompanyOn: accompanyOn, barMei: barMei, leftHand: leftHand, sliceEvents: sliceEvents, replaceRange: replaceRange,
-    toMei: toMei, countLabel: countLabel, playList: playList, melodyVel: melodyVel, fillVel: fillVel, leftDyn: leftDyn, fixTriplets: fixTriplets, triplets: triplets, tripSplit: tripSplit, TRIP: TRIP, timing: timing};
+    toMei: toMei, countLabel: countLabel, playList: playList, melodyVel: melodyVel, fillVel: fillVel, leftDyn: leftDyn, expressChorale: expressChorale, fixTriplets: fixTriplets, triplets: triplets, tripSplit: tripSplit, TRIP: TRIP, timing: timing};
 });
