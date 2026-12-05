@@ -32,6 +32,7 @@ REVIEW_DIR = os.path.join(HERE, 'review')
 sys.path.insert(0, HERE)
 from french import word_readings  # noqa: E402
 import chinese  # noqa: E402
+import english  # noqa: E402
 
 NS = {'m': 'http://www.music-encoding.org/ns/mei'}
 XMLID = '{http://www.w3.org/XML/1998/namespace}id'
@@ -39,7 +40,11 @@ VOWEL_LETTERS = r'aeiouyàâäéèêëîïôöùûüœæ'
 MAX_ADJUST = 3          # most syllables held or merged in one phrase
 HOLD_COST, MERGE_COST = 3, 5
 JOIN = '‿'         # a tie under one note: two syllables sung on it
-WEAK = {'e', 'es', 'le', 'la', 'de', 'je', 'me', 'te', 'se', 'ne', 'ce', 'que', 'ent', 'les', 'des', 'tes', 'mes', 'ses', 'et', 'est', 'ou'}
+WEAK = {
+    'e', 'es', 'le', 'la', 'de', 'je', 'me', 'te', 'se', 'ne', 'ce', 'que', 'ent', 'les', 'des', 'tes', 'mes', 'ses', 'et', 'est', 'ou',
+    'a', 'an', 'the', 'to', 'of', 'in', 'on', 'for', 'and', 'or', 'is', 'are', 'be', 'my', 'thy', 'his', 'her', 'our', 'your',
+    'we', 'he', 'us', 'it', 'as', 'at', 'by', 'so', 'that', 'this', 'with', 'from', 'but', 'not',
+}
 
 
 # ------------------------------------------------------------------ reading the data
@@ -127,7 +132,7 @@ def punctuation_groups(slots):
     groups, cnt = [], 0
     for w in english_words(slots):
         cnt += len(w)
-        if re.search(r'[,;.!?:—–)”’\']\s*$', ''.join(s['text'] for s in w)):
+        if re.search(r'[,;.!?:—–)”’\'，。；！？：、]\s*$', ''.join(s['text'] for s in w)):
             groups.append(cnt)
             cnt = 0
     if cnt:
@@ -270,7 +275,11 @@ LANG = {'name': 'fr'}
 
 def word_options(lines):
     """The words of the lines with their possible sung readings, for the language being processed."""
-    return chinese.options(lines) if LANG['name'] == 'zh' else french_options(lines)
+    if LANG['name'] == 'zh':
+        return chinese.options(lines)
+    if LANG['name'] == 'en':
+        return english.options(lines)
+    return french_options(lines)
 
 
 # ------------------------------------------------------------------ fitting
@@ -703,6 +712,8 @@ def build(c, hid):
         fr_lines = list(fr.get(key, []))
         if used_chorus:
             fr_lines += fr.get('chorus', [])
+        if LANG['name'] == 'en':
+            fr_lines = [ln for ln in fr_lines if not re.match(r'^(Brothers|Sisters|Brothers and Sisters|All):\s*$', ln)]
         placed = []
         repeated = repeated_lines(seg['slots'], en, fr, key) if seg['label'] not in ov else None
         if repeated:
@@ -726,7 +737,7 @@ def build(c, hid):
             if not ok:
                 continue
             quality = 'hand'                     # fitted by hand in overrides/: a French speaker checks it
-            write_notes(placed, syl_out, LANG['name'] == 'fr')
+            write_notes(placed, syl_out, LANG['name'] in ('fr', 'en'))
             continue
         if not fr_lines:
             problems.append('%s: the French hymn has no stanza %s' % (seg['label'], key))
@@ -747,7 +758,7 @@ def build(c, hid):
                     placed.append((tok, [seg['slots'][pos]]))
                     pos += 1
                 quality = 'check' if quality == 'exact' else quality
-                write_notes(placed, syl_out, LANG['name'] == 'fr')
+                write_notes(placed, syl_out, LANG['name'] in ('fr', 'en'))
                 continue
             problems.append('%s: %s (French: %s)' % (seg['label'], why, ' / '.join(fr_lines)[:160]))
             review[seg['label']] = (groups, fr_lines, seg, en.get(key, []))
@@ -768,7 +779,7 @@ def build(c, hid):
             review.setdefault(seg['label'], review_seg)
             if tier == 'adapted' and (adjust['hold'] or adjust['merge']):
                 quality = 'adapted'
-            write_notes(placed, syl_out, LANG['name'] == 'fr')
+            write_notes(placed, syl_out, LANG['name'] in ('fr', 'en'))
             continue
     total_notes = sum(len(s['slots']) for s in segs)
     if adjust['hold'] + adjust['merge'] > max(3, 0.15 * total_notes):
@@ -781,12 +792,17 @@ def build(c, hid):
     verses = [{'label': no + '.', 'lines': lines} for no, lines in fr.items() if no.isdigit() and no not in under]
     # '== +2.' blocks of an override: lines of a French stanza that hold more than the notes take, shown below the staff
     verses = [{'label': lbl[1:], 'lines': lines} for lbl, lines in ov.items() if lbl.startswith('+')] + verses
-    title = (row[1] or '').replace('\xa0', ' ').strip().rstrip(' ,;:.!?»\u3001\u3002\uff0c\uff1b\uff1a\uff01\uff1f')
+    title_col = c.execute("select title from hymns where _id=?", (hid,)).fetchone()
+    raw_title = (title_col[0] if (LANG['name'] == 'en' and title_col and title_col[0]) else row[1]) or ''
+    title = raw_title.replace('\xa0', ' ').strip().rstrip(' ,;:.!?»\u3001\u3002\uff0c\uff1b\uff1a\uff01\uff1f')
     subtitle = ''
     if LANG['name'] == 'zh':                       # the Chinese categories are fine to show (the French ones are not accented)
         cats = c.execute("select main_category,sub_category from hymns where _id=?", (hid,)).fetchone()
         subtitle = '\uff0d'.join(x for x in cats if x)
-    if LANG['name'] == 'fr':                       # a syllable with no vowel is a sign of a bad split
+    elif LANG['name'] == 'en':
+        cats = c.execute("select main_category,sub_category from hymns where _id=?", (hid,)).fetchone()
+        subtitle = ' \u2014 '.join(x for x in cats if x)
+    if LANG['name'] in ('fr', 'en'):               # a syllable with no vowel is a sign of a bad split
         for v in syl_out.values():
             if v and not re.search('[%s]' % VOWEL_LETTERS, etext(v).lower()):
                 return None, ['suspicious syllable "%s"' % etext(v)], review
@@ -927,7 +943,7 @@ def write_index(rows):
     open(os.path.join(REVIEW_DIR, 'INDEX.md'), 'w', encoding='utf8').write('\n'.join(out))
 
 
-LANGUAGES = {'fr': ['FR', 'FRY'], 'zh': ['C', 'Z', 'CS', 'ZS']}
+LANGUAGES = {'fr': ['FR', 'FRY'], 'zh': ['C', 'Z', 'CS', 'ZS'], 'en': ['E']}
 
 
 def main():
