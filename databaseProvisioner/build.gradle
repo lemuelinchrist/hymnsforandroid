@@ -208,6 +208,15 @@ task runSyncNewTunes(type: JavaExec) {
             (project.findProperty('limit') ?: '').toString(), (project.findProperty('refresh') ?: 'false').toString()]
 }
 
+// English translations of Chinese hymns on hymnal.net (h/5001, h/6xxx, h/7002, h/8xxx, h/9xxx) that have no
+// English version in our DB yet: lyrics + metadata only, pointing parent_hymn to the Chinese counterpart (C/CS).
+// Resumable (skips IDs already in DB), 30s pause per song. Optional: -Pkeys=6017,8015 -Plimit=10
+task runExtractEnglishChineseTranslations(type: JavaExec) {
+    mainClass = 'com.lemuelinchrist.hymns.ExtractEnglishChineseTranslations'
+    classpath = sourceSets.main.runtimeClasspath
+    args = [(project.findProperty('keys') ?: '').toString(), (project.findProperty('limit') ?: '').toString()]
+}
+
 // The recording links a book's editor writes in the book's text file (docs/EDITOR_LINKS.md): after a book is provisioned its links
 // (build/editor-links/<book>.tsv) are merged into recordings.tsv, and then every link of the database is written from recordings.tsv,
 // so a re-provision never loses a recording. Run the books you change in one Gradle call (each task starts with :sqlite:importSql).

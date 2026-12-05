@@ -106,12 +106,24 @@ public class HymnalNetExtractor {
 
     }
 
+    public static Document fetchDocument(String url) throws Exception {
+        enableSSLSocket();
+        return Jsoup.connect(url).timeout(30000).get();
+    }
+
     public static HymnsEntity convertWebPageToHymn(String hymnalAddress, String urlNo, String group, String idNo) throws Exception {
+        return convertWebPageToHymn(hymnalAddress, urlNo, group, idNo, true);
+    }
+
+    public static HymnsEntity convertWebPageToHymn(String hymnalAddress, String urlNo, String group, String idNo, boolean downloadResources) throws Exception {
         System.out.println("processing Hymn #" + group + urlNo);
         String url = hymnalAddress + urlNo;
         System.out.println("URL: " + url);
-        enableSSLSocket();
-        Document doc = Jsoup.connect(url).get();
+        Document doc = fetchDocument(url);
+        return convertDocumentToHymn(doc, hymnalAddress, urlNo, group, idNo, downloadResources);
+    }
+
+    public static HymnsEntity convertDocumentToHymn(Document doc, String hymnalAddress, String urlNo, String group, String idNo, boolean downloadResources) throws Exception {
         Elements details = doc.select(".common-panel");
 
         HymnsEntity hymn = new HymnsEntity();
@@ -272,7 +284,8 @@ public class HymnalNetExtractor {
                 if (textContainer != null) {
                     text = formatBreaks(textContainer.html())
                             .replace("&nbsp;", "")
-                            .replace("\n","");
+                            .replace("\n","")
+                            .replaceAll("[\\u200B-\\u200F\\u2060\\uFEFF]", "");
                     stanzaEntity.setText(text);
 
                     // Set first lines for hymn
@@ -316,17 +329,19 @@ public class HymnalNetExtractor {
 
         hymn.setStanzas(stanzaEntities);
 
-        // get sheet music link
-        Elements sheetMusicElements = doc.select(".leadsheet span.svg");
-        try {
-            hymn.setSheetMusicLink(sheetMusicElements.get(0).text());
-        }catch (Exception e) {
-            System.out.println("warning no sheet Music link");
+        if (downloadResources) {
+            // get sheet music link
+            Elements sheetMusicElements = doc.select(".leadsheet span.svg");
+            try {
+                hymn.setSheetMusicLink(sheetMusicElements.get(0).text());
+            }catch (Exception e) {
+                System.out.println("warning no sheet Music link");
+            }
+            // the sheet as page data (what the site has instead of an SVG file since 2026-11)
+            String leadsheetData = readLeadsheetData(doc);
+            if (leadsheetData != null) saveLeadsheetData(hymn.getId(), leadsheetData);
+            else System.out.println("warning no sheet data in the page");
         }
-        // the sheet as page data (what the site has instead of an SVG file since 2026-11)
-        String leadsheetData = readLeadsheetData(doc);
-        if (leadsheetData != null) saveLeadsheetData(hymn.getId(), leadsheetData);
-        else System.out.println("warning no sheet data in the page");
 
         // **** Important! hymn will not work if first_stanza_line is null
         if(hymn.getFirstStanzaLine()==null) {
@@ -337,7 +352,9 @@ public class HymnalNetExtractor {
         // ***********************************************
         // DOWNLOADING RESOURCES
         // ***********************************************
-        downloadSheetMusicAndMidi(hymnalAddress, hymn);
+        if (downloadResources) {
+            downloadSheetMusicAndMidi(hymnalAddress, hymn);
+        }
 
 
         System.out.println("Hymn info and resources extracted successfully...");

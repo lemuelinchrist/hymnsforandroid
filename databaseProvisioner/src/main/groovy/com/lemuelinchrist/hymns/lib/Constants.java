@@ -21,6 +21,7 @@ public class Constants {
     public static String NEW_SONGS_SHEET_LINK =HYMNAL_NET + "en/hymn/ns/";
     public static String NEW_TUNES_SHEET_LINK =HYMNAL_NET + "en/hymn/nt/";
     public static String HYMNAL_NET_URL = HYMNAL_NET + "en/hymn.php/h/";
+    public static String HYMNAL_NET_HYMNS = HYMNAL_NET + "en/hymn/h/";
     public static String HYMNAL_NET_CEBUANO = HYMNAL_NET + "en/hymn/cb/";
     public static String HYMNAL_NET_CHINESE = HYMNAL_NET + "en/hymn/ch/";
     public static String HYMNAL_NET_CHILDREN = HYMNAL_NET + "en/hymn/c/";
