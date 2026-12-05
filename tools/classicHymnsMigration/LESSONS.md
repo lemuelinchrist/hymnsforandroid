@@ -642,3 +642,43 @@ E895, E97) and E379, E393 and E992 (another number of bars).
   first bar on). On the reader's word hymnal.net's tune stays on the sheet (the more commonly sung one) and the printed tune is set aside as
   a second tune of the hymn for the multiple-tunes feature, as E501 (with E1403). The photos stay in the scanner store; E1170 is out of SCANS.tsv.
 - E1197: the printed hymnal sets another melody than hymnal.net's (F major, quarter notes; ours is E-flat with eighth-note runs). Decided 2026-12-05: hymnal.net's sheet stays; the printed tune is set aside as a second tune of the hymn for the multiple-tunes feature (like E501, E1170). E1197 is out of SCANS.tsv; the photos stay in the scanner store.
+
+## 39. Summary of the printed-page scans project and its end (2026-12-02 to 2026-12-05)
+
+**What it was.** The user photographed the printed hymnal's pages (phone page "Hymnal Page Scanner", an artifact; collection `scans`,
+photos fetched by asset id). From each photo the four voices (alto, tenor, bass, and the soprano check) were read and put on our sheet,
+so Original (untyped `<harm>`) and Medium (`type="medium"`) have the printed hymnal's voices; Easy is derived. 207 voices files live in
+`pages/voices/<hymn>.py`; the hymns still listed in SCANS.tsv (39 on 2026-12-05) have no printed page and stay hymnal.net's sheet.
+**The scanning is finished** (the last hymns are not in the printed hymnal any more).
+
+**Pipeline (per hymn; run from tools/classicHymnsMigration, `nice`):**
+1. `pages/check_page.py <h> <png...> --out <dir>`: does the page fit our sheet (OK / CHECK / WRONG HYMN?). Most flags are reader
+   misses (whole and open notes, short notes beside stems, curved pages), not a different hymn: find out why before building.
+2. A helper (Sonnet, up to three at a time) follows the protocol and writes `pages/voices/<h>.py` (`SHIFT`, `ALTO/TENOR/BASS` as `bar('...')`).
+3. `pages/build_page.py pages/voices/<h>.py <h> [--write]` for the hymn and each tune-mate (same bar count or it asserts);
+   `tools/polish_auto.py --take <h> ""`, copy the `polished.tsv` row to the mates; `tools/apply_polish.py --write`; `tools/fix_naturals.py --write`;
+   `tools/written_accidentals.py --write`; `tools/low_alto.py`; `tools/mark_source.py --write`; remove the hymn from SCANS.tsv;
+   `python3 tools/tie_voices.py --write` (repo root).
+4. Web build into scratch, `tools/web/tests/levels.cjs` (passes on "all ok page errors: 0"), the review server
+   (`tools/review_server.py`, old vs new side by side, the user listens), then merge.
+Direct edits to the .mei survive a rebuild with build_page (it only adds voice layers); polish rows are later-wins in polished.tsv.
+
+**Decisions made along the way**
+- The scanned page is the authority: where it differs from hymnal.net's sheet (a rhythm, a note, a bar), the sheet follows the page.
+  Batch 17 (2026-12-05) built six hymns that differ much: E1330 (two notes), E1335 (bars 5, 10, 15, 19), E1336 (bar 12; the ending is one bar
+  shorter), E1337 (the page writes the verse once with two endings; our sheet keeps its 37 bars with the page's rhythms; the MIDI in
+  res/raw still has the old rhythm), E1340 (the page's 37 bars: the refrain a second time with a first-time "thee." bar was added to
+  our 33), E1346 (the page is in five parts: alto = treble staff's second head, tenor = its third, bass = the lowest bass-staff voice,
+  the bass staff's upper moving line is left out; the tenor rests where the page has two treble heads). The user accepted all of them
+  as recognisable to the singers and merged them ("we can accept all the scanned pages").
+- Different printed tune: E501 (with E1403), E1170, E1197. hymnal.net's tune is the commonly sung one and stays on the sheet; the printed
+  tune is **set aside for the multiple-tunes feature** (docs/FEATURE_MULTIPLE_TUNES.md, step 2: the tune switcher). The photos stay in the
+  scanner store (collection `scans`, docs E501, E1170, E1197). E1170's bar-by-bar difference table was only in a session scratch.
+- E1350 (chorus only, same tune as E324): the chorus of E324's voices was copied and E350's words placed in; tempo 125 vs E324's 140 (not changed).
+- Tempos set by the user in this stretch: E362 110, E398 90, E479 130, E639 130, E720 130, E871 120, E991 110, E1050 110, E1059 75,
+  E1067 100, E1068 90, E1118 115, E1331 100 (bpm counts quarters; with multiple tunes one tempo per tune).
+- Not done / for later: E653 has E384's tune with another melody and needs its own page (never scanned); E82, E91, E702 rests could be
+  redone from the page; E1243's bar 7 holds a verse end and the chorus pickup in one bar (could be split).
+
+**State.** All of it is merged on master (last merge ede385ef3, 2026-12-05). The web app and the Android assets show the new sheets only
+after the deploy workflow, which runs from a separate session.
