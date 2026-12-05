@@ -145,3 +145,5 @@ polished as in the classic project).
 - Recordings (YouTube, SoundCloud) per tune: see 4.3.
 
 > Set-aside printed tunes (E501/E1403, E1170, E1197) and how the scanning project ended: tools/classicHymnsMigration/LESSONS.md section 39.
+
+> The printed hymnal's index of tunes (which hymns have two printed tunes, tune names): tools/classicHymnsMigration/printed_tunes/README.md.
