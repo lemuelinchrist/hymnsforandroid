@@ -99,8 +99,8 @@ public class BookIconsTest {
                     fillHsl[2] >= 0.41f);
             assertTrue("Fill lightness must stay <= 0.61 so white text stays readable for " + Integer.toHexString(border),
                     fillHsl[2] <= 0.61f);
-            assertTrue("Fill saturation must stay <= 0.67 to avoid neon glare for " + Integer.toHexString(border),
-                    fillHsl[1] <= 0.67f);
+            assertTrue("Fill saturation must stay <= 0.82 to avoid neon glare for " + Integer.toHexString(border),
+                    fillHsl[1] <= 0.82f);
             if (borderHsl[2] < 0.45f) {
                 assertTrue("Dark border should get a lighter fill for " + Integer.toHexString(border),
                         fillHsl[2] > borderHsl[2]);

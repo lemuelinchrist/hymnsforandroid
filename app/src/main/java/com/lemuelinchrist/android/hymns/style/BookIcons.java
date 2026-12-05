@@ -73,7 +73,7 @@ public final class BookIcons {
 
     /**
      * Derives a calm, moderately desaturated lighter inner-fill colour from a single border colour, capping
-     * lightness at 60% and saturation at 65% so uniform white letters stay crisp without neon glare.
+     * lightness at 60% and saturation at 80% so uniform white letters stay crisp without neon glare.
      */
     @ColorInt
     public static int fillColorFor(@ColorInt int borderColor) {
@@ -101,7 +101,7 @@ public final class BookIcons {
         }
 
         float fillL = Math.min(0.60f, Math.max(l + 0.13f, 0.42f));
-        float fillS = s < 0.08f ? s : Math.min(0.65f, s * 0.72f);
+        float fillS = s < 0.08f ? s : Math.min(0.80f, s * 0.72f);
 
         int fr, fg, fb;
         if (fillS == 0f) {
