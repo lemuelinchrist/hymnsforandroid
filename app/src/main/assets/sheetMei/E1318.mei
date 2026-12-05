@@ -2,7 +2,7 @@
 <mei xmlns="http://www.music-encoding.org/ns/mei" meiversion="5.0">
 <meiHead><fileDesc><titleStmt><title type="main">Camel Train</title>
 <title type="subordinate">Hope of Glory—The Wedding Day</title>
-</titleStmt><pubStmt><identifier type="hymn">E1318</identifier><identifier type="number">1318</identifier><identifier type="hands">dynamic/chorale/half rh=1:beat</identifier><identifier type="parts">SATB</identifier><identifier type="source">Hymns For Android</identifier></pubStmt></fileDesc></meiHead>
+</titleStmt><pubStmt><identifier type="hymn">E1318</identifier><identifier type="number">1318</identifier><identifier type="hands">dynamic/chorale/half rh=1:beat</identifier><identifier type="source">Hymns For Android</identifier><identifier type="parts">SATB</identifier></pubStmt></fileDesc></meiHead>
 <music><body><mdiv><score>
 <scoreDef key.sig="1s" meter.count="4" meter.unit="4" meter.sym="common" midi.bpm="120"><staffGrp symbol="brace" bar.thru="true"><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/><staffDef n="2" lines="5" clef.shape="F" clef.line="4"/></staffGrp></scoreDef>
 <section>
@@ -233,12 +233,12 @@
 <verse n="1"><syl wordpos="t">dy!</syl></verse></note>
 </layer>
 <layer n="2"><note xml:id="v265" dur="4" dots="1" pname="d" oct="4"/><note xml:id="v266" dur="8" pname="d" oct="4"/><note xml:id="v267" dur="8" pname="d" oct="4"/><note xml:id="v268" dur="8" pname="c" oct="4"/><note xml:id="v269" dur="4" pname="b" oct="3"/></layer></staff>
-<staff n="2"><layer n="1"><note xml:id="v270" dur="4" dots="1" pname="g" oct="3"/><note xml:id="v271" dur="8" pname="g" oct="3"/><note xml:id="v272" dur="4" pname="g" oct="3"/><note xml:id="v273" dur="4" pname="a" oct="3"/></layer><layer n="2"><note xml:id="v274" dur="4" dots="1" pname="g" oct="2"/><note xml:id="v275" dur="8" pname="b" oct="2"/><note xml:id="v276" dur="4" pname="d" oct="3"/><note xml:id="v277" dur="4" pname="a" oct="2"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v270" dur="4" dots="1" pname="g" oct="3"/><note xml:id="v271" dur="8" pname="g" oct="3"/><note xml:id="v272" dur="4" pname="g" oct="3"/><note xml:id="v273" dur="4" pname="g" oct="3"/></layer><layer n="2"><note xml:id="v274" dur="4" dots="1" pname="g" oct="2"/><note xml:id="v275" dur="8" pname="b" oct="2"/><note xml:id="v276" dur="4" pname="d" oct="3"/><note xml:id="v277" dur="4" pname="g" oct="2"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">G</harm>
 <dir startid="#n54" place="above" staff="1"><rend rend="box" fontweight="bold">Chorus</rend></dir>
 <slur startid="#n56" endid="#n57"/>
 <harm staff="1" tstamp="3" place="above">G/D</harm>
-<harm staff="1" tstamp="4" place="above">A</harm>
+<harm staff="1" tstamp="4" place="above">G</harm>
 </measure>
 <measure n="11"><staff n="1"><layer n="1">
 <beam>
