@@ -285,7 +285,8 @@ public class HymnalNetExtractor {
                     text = formatBreaks(textContainer.html())
                             .replace("&nbsp;", "")
                             .replace("\n","")
-                            .replaceAll("[\\u200B-\\u200F\\u2060\\uFEFF]", "");
+                            .replaceAll("[\\u200B-\\u200F\\u2060\\uFEFF]", "")
+                            .replaceAll("(?i)</?span\\b[^>]*>", "");
                     stanzaEntity.setText(text);
 
                     // Set first lines for hymn
