@@ -344,7 +344,9 @@ public class HymnsEntity {
             return;
         }
 
-        for(String r: new java.util.TreeSet<>(related)) {
+        java.util.TreeSet<String> sorted = new java.util.TreeSet<>();
+        for (String r : related) if (r != null) sorted.add(r);   // sorted, and a null in a caller's set is dropped
+        for(String r: sorted) {
             relatedBuilder.append(r+",");
         }
 
