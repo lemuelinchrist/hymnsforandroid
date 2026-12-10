@@ -24,7 +24,7 @@ public class Dao {
     public Dao() {
         EntityManagerFactory factory = Persistence.createEntityManagerFactory(Constants.HYMNS_UNIT);
         em = factory.createEntityManager();
-
+        loadFreedLinkIds();
     }
 
     public HymnsEntity find(String HymnId) {
@@ -102,7 +102,69 @@ public class Dao {
     }
 
 
+    /**
+     * The link rows a delete removed, as hymn|kind|url|order -> id. The same link saved again keeps its id, so a run that
+     * changes nothing writes the same rows to hymns.sql (new ids from the SEQUENCE made every link differ in git).
+     * The links are deleted by one Gradle task (a Provision script: Dao.delete) and written again by another JVM (the
+     * ImportNycypcdYoutube that finalizes it), so the ids are also kept in a file, build/freed-link-ids.tsv, which the
+     * importSql task deletes (a fresh database has none to give back) and the importer deletes when it is done.
+     * An id is only given back if no row has it now.
+     */
+    private final java.util.Map<String, Integer> freedLinkIds = new java.util.HashMap<>();
+    private static final java.io.File FREED_LINK_IDS_FILE = new java.io.File("build/freed-link-ids.tsv");
+
+    private static String linkKey(String hymnId, String kind, String url, int order) {
+        return hymnId + "|" + kind + "|" + url + "|" + order;
+    }
+
+    private void loadFreedLinkIds() {
+        if (!FREED_LINK_IDS_FILE.isFile()) return;
+        try {
+            for (String line : java.nio.file.Files.readAllLines(FREED_LINK_IDS_FILE.toPath(), java.nio.charset.StandardCharsets.UTF_8)) {
+                int tab = line.lastIndexOf('\t');
+                if (tab > 0) freedLinkIds.putIfAbsent(line.substring(0, tab), Integer.parseInt(line.substring(tab + 1).trim()));
+            }
+        } catch (java.io.IOException | NumberFormatException e) {
+            System.out.println("freed link ids not read: " + e);
+        }
+    }
+
+    /** Forget the freed link ids (the importer calls this when it has written every link again). */
+    public void clearFreedLinkIds() {
+        freedLinkIds.clear();
+        FREED_LINK_IDS_FILE.delete();
+    }
+
+    /** Remembers the ids of the link rows that "delete from link where <where>" is about to delete. */
+    private void rememberLinkIds(String where, Object... params) {
+        Query q = em.createNativeQuery("select id, hymn_id, kind, url, n_order from link where " + where);
+        for (int i = 0; i < params.length; i++) q.setParameter(i + 1, params[i]);
+        StringBuilder lines = new StringBuilder();
+        for (Object o : q.getResultList()) {
+            Object[] r = (Object[]) o;
+            String key = linkKey((String) r[1], (String) r[2], (String) r[3], r[4] == null ? 0 : ((Number) r[4]).intValue());
+            int id = ((Number) r[0]).intValue();
+            if (freedLinkIds.putIfAbsent(key, id) == null) lines.append(key).append('\t').append(id).append('\n');
+        }
+        if (lines.length() > 0 && FREED_LINK_IDS_FILE.getParentFile() != null && FREED_LINK_IDS_FILE.getParentFile().isDirectory()) {
+            try {
+                java.nio.file.Files.write(FREED_LINK_IDS_FILE.toPath(), lines.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8),
+                        java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.APPEND);
+            } catch (java.io.IOException e) {
+                System.out.println("freed link ids not saved: " + e);
+            }
+        }
+    }
+
     public void save(LinkEntity link) {
+        if (link.getId() == 0) {
+            Integer freed = freedLinkIds.get(linkKey(link.getHymnId(), link.getKind(), link.getUrl(), link.getOrder()));
+            if (freed != null && ((Number) em.createNativeQuery("select count(*) from link where id = ?1")
+                    .setParameter(1, freed).getSingleResult()).intValue() == 0) {
+                freedLinkIds.remove(linkKey(link.getHymnId(), link.getKind(), link.getUrl(), link.getOrder()));
+                link.setId(freed);
+            }
+        }
         em.getTransaction().begin();
         em.persist(link);
         em.getTransaction().commit();
@@ -139,6 +201,7 @@ public class Dao {
     /** Deletes the links of a kind with a label (a run of an importer starts by removing its own rows, so it can be repeated). */
     public void deleteLinks(String kind, String label) {
         em.getTransaction().begin();
+        rememberLinkIds("kind = ?1 and label = ?2", kind, label);
         em.createNativeQuery("delete from link where kind = ?1 and label = ?2")
                 .setParameter(1, kind).setParameter(2, label).executeUpdate();
         em.getTransaction().commit();
@@ -152,13 +215,14 @@ public class Dao {
      */
     public void deleteImportedRecordings() {
         em.getTransaction().begin();
-        em.createNativeQuery("delete from link where kind in ('youtube', 'soundcloud')"
+        String where = "kind in ('youtube', 'soundcloud')"
                 + " and ((coalesce(label, '') <> '' or coalesce(album, '') <> '')"
                 + " and coalesce(label, '') not like 'SoundCloud %'"
                 // the links of a book's editor (no publisher, no album) of the books whose files have a sync: imported from recordings.tsv too
                 + " or (coalesce(label, '') = '' and coalesce(album, '') = ''"
-                + " and hymn_id in (select _id from hymns where hymn_group in ('S', 'SY', 'GY', 'POR', 'POY', 'POL'))))")
-                .executeUpdate();
+                + " and hymn_id in (select _id from hymns where hymn_group in ('S', 'SY', 'GY', 'POR', 'POY', 'POL'))))";
+        rememberLinkIds(where);
+        em.createNativeQuery("delete from link where " + where).executeUpdate();
         em.getTransaction().commit();
     }
 
@@ -237,6 +301,7 @@ public class Dao {
 
             em.getTransaction().begin();
             // its YouTube and SoundCloud links go with it (its piano links belong to the hymn's tune, they stay)
+            rememberLinkIds("hymn_id = ?1 and kind in ('youtube', 'soundcloud')", hymnId);
             em.createNativeQuery("delete from link where hymn_id = ?1 and kind in ('youtube', 'soundcloud')")
                     .setParameter(1, hymnId).executeUpdate();
             if (hymn.getStanzas() != null && !hymn.getStanzas().isEmpty()) {

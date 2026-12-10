@@ -157,5 +157,6 @@ class ImportNycypcdYoutube {
             if (useSoundCloud) scSaved++ else ytSaved++
         }
         println "Recordings saved: $saved ($scSaved SoundCloud, $ytSaved YouTube) for ${order.size()} targets"
+        dao.clearFreedLinkIds()   // every link is written again; the ids of the deleted ones are not needed any more
     }
 }

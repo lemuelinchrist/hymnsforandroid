@@ -5,6 +5,8 @@ tasks.register('importSql', Exec) {
         args "-c", "cat hymns.sql | sqlite3 hymns.sqlite"
 
         doFirst {
+                // ids the provisioner remembered for links it deleted belong to the database being replaced
+                delete "${rootProject.projectDir}/databaseProvisioner/build/freed-link-ids.tsv"
                 def dbFile = file("${projectDir}/hymns.sqlite")
                 if (dbFile.exists()) {
                         delete dbFile
