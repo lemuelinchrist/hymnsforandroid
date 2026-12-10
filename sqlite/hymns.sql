@@ -2,7 +2,7 @@ PRAGMA foreign_keys=OFF;
 BEGIN TRANSACTION;
 CREATE TABLE SEQUENCE (SEQ_NAME VARCHAR(50) NOT NULL, SEQ_COUNT NUMBER(19), PRIMARY KEY (SEQ_NAME));
 INSERT INTO SEQUENCE VALUES('SEQ_GEN',X'3530');
-INSERT INTO SEQUENCE VALUES('stanza',434693);
+INSERT INTO SEQUENCE VALUES('stanza',434713);
 INSERT INTO SEQUENCE VALUES('link',184975);
 INSERT INTO SEQUENCE VALUES('related',X'36323439');
 CREATE TABLE IF NOT EXISTS "hymns" (
@@ -534,7 +534,7 @@ INSERT INTO hymns VALUES('E505','Mary E. McDonough','John Wade''s Cantus Diversi
 INSERT INTO hymns VALUES('E506','Christian Furchtegott Gellert (1715-1769); Translated by Elizabeth Cox, and others','Anonymous',NULL,'Jesus lives! Thy terrors now','E','B Major','Experience of Christ','7.8.7.8.4.','506','As Life','3/2','551565665432132',NULL,NULL,'POR506,',NULL,NULL);
 INSERT INTO hymns VALUES('E507','Daniel Webster Whittle (1840-1901)','James McGranahan (1840-1907)','CHRIST LIVETH IN ME,','Once far from God and dead in sin,','E','F Major','Experience of Christ','8.6.8.6. with chorus.','507','As Life','6/4','532111765561465',NULL,NULL,'BUR295,CS120,F507,FR90,G204,GK23,GY102,I1120,K801,KI74,POL200,POR507,RUS356,S391,SK507,SW110,T507,TA507,UR507,ZS120,',NULL,'Christ liveth in me');
 INSERT INTO hymns VALUES('E508','From the Overcomer Magazine','James William Elliott (1833-1915)',NULL,'Made free! Made free! O captive!','E','Eb Major','Experience of Christ','7.6.7.6.D.','508','As Life','4/4','135654532123462',NULL,NULL,'BUR296,RUS357,POL201,POR508,S392,',NULL,NULL);
-INSERT INTO hymns VALUES('E509','Witness Lee (1905-1997)','Charles Hutchinson Gabriel (1856-1932)','GOD IS IN CHRIST TO BE MY SUPPLY,','A flowing river and a tree,','E','Ab Major','Experience of Christ','8.8.8.6. with chorus.','509','As Food','9/8','3445565132112165',NULL,NULL,'BUR297,FR92,K384,GK14,RUS359,J384,I384,POL203,POR509,T509,TA509,CB509,G205,SK509,UR509,C384,BF503,F509,Z384,S394,',NULL,NULL);
+INSERT INTO hymns VALUES('E509','Witness Lee (1905-1997)','Charles Hutchinson Gabriel (1856-1932)','GOD IS IN CHRIST TO BE MY SUPPLY,','A flowing river and a tree,','E','Ab Major','Experience of Christ','8.8.8.6. with chorus.','509','As Food','9/8','3445565132112165',NULL,NULL,'BF503,BUR297,C384,CB509,F509,FR92,G205,GK14,I384,J384,K384,POL203,POR509,RUS359,S394,SK509,SW49,T509,TA509,UR509,Z384,',NULL,NULL);
 INSERT INTO hymns VALUES('E510','Witness Lee (1905-1997); Adapted from J. Mason','May Chenevix-Trench',NULL,'I''ve found the One of peerless worth.','E','D Major','Experience of Christ','8.6.8.6.','510','As Everything','3/4','1233321222',NULL,NULL,'BUR298,C388,CB510,FR93,G212,GK38,I388,J388,K388,KI14,POL211,POR510,RUS368,S403,SK510,SW14,T510,TA510,UR510,Z388,',NULL,NULL);
 INSERT INTO hymns VALUES('E511','Albert Benjamin Simpson (1843-1919)','James H. Burke','JESUS ONLY, JESUS EVER,','Jesus only is our message,','E','G Major','Experience of Christ','8.7.8.7.D.','511','As Everything','9/8','5451117126',NULL,NULL,'POR511,S406,K395,T511,J395,I395,RUS369,SK511,UR511,G213,C395,CB511,Z395,',NULL,NULL);
 INSERT INTO hymns VALUES('E512','Horatius Bonar (1808-1889)','E. Moss',NULL,'Jesus, Sun and Shield art Thou,','E','C Major','Experience of Christ','7.6.7.6.7.7.','512','As Everything','4/4','3321176533452',NULL,NULL,'BUR299,POR512,BF426,S407,',NULL,NULL);
@@ -562,7 +562,7 @@ INSERT INTO hymns VALUES('E533','Anonymous','C. Fishwick',NULL,'For every sin ho
 INSERT INTO hymns VALUES('E534','Oswald Jeffrey Smith (1889-1986)','Anonymous','THE SAVIOR CAN SOLVE EVERY PROBLEM,','The Savior can lift every burden,','E','Eb Major','Experience of Christ','9.8.9.8. with chorus.','534','As the All-Sufficient One','4/4','55365123353333334',NULL,NULL,'POR534,T534,BUR309,',NULL,NULL);
 INSERT INTO hymns VALUES('E535','Charles Wesley (1707-1788)','Henri Frederick Hemy (1818-1888); Adapted by James George Walton (1821-1905)',NULL,'All things are possible to him','E','G Major','Experience of Christ','8.8.8.8.8.8.','535','As the All-Sufficient One','3/4','3211712671',NULL,NULL,'G219,BF510,ZS431,CS431,T535,BUR598,CB535,S421,POR535,SK535,POL219,RUS381,',NULL,NULL);
 INSERT INTO hymns VALUES('E536','Witness Lee (1905-1997)','I. E. Rummery',NULL,'Objective and subjective Christ is to us,','E','G Major','Experience of Christ','11.11.11.11.','536','As the Subjective One','3/4','51123321271',NULL,NULL,'BUR310,C398,Z398,T536,K398,POR536,CB536,S422,I398,G220,J398,RUS382,',NULL,NULL);
-INSERT INTO hymns VALUES('E537','Witness Lee (1905-1997)','Albert Benjamin Simpson (1843-1919)','SO SUBJECTIVE IS MY CHRIST TO ME!','Christ to me is so subjective,','E','F Major','Experience of Christ','8.7.8.7. with chorus.','537','As the Subjective One','6/8','55324712316515312',NULL,NULL,'T537,POL220,K397,S423,J397,POR537,BUR311,I397,G221,UR537,C397,CB537,Z397,RUS383,',NULL,NULL);
+INSERT INTO hymns VALUES('E537','Witness Lee (1905-1997)','Albert Benjamin Simpson (1843-1919)','SO SUBJECTIVE IS MY CHRIST TO ME!','Christ to me is so subjective,','E','F Major','Experience of Christ','8.7.8.7. with chorus.','537','As the Subjective One','6/8','55324712316515312',NULL,NULL,'BUR311,C397,CB537,G221,I397,J397,K397,POL220,POR537,RUS383,S423,SW50,T537,UR537,Z397,',NULL,NULL);
 INSERT INTO hymns VALUES('E538','Witness Lee (1905-1997)','Robert Lowry (1826-1899)','IT IS GOD''S INTENT AND PLEASURE','It is God''s intent and pleasure','E','G Major','Experience of Christ','8.7.8.7.D.','538','As the Indwelling One','3/4','123123211651712',NULL,NULL,'BUR312,C399,CB538,F538,FR96,G222,GK45,I399,J399,K399,KI48,POL221,POR538,RUS384,S424,SK538,T538,TA538,UR538,Z399,',NULL,NULL);
 INSERT INTO hymns VALUES('E539','Witness Lee (1905-1997)','George Frederick Root (1820-1895)','O LORD, THOU ART THE SPIRIT!','O Lord, Thou art in me as life','E','C Major','Experience of Christ','8.6.8.6.D.','539','As the Available One','3/4','5555554565323543',NULL,NULL,'T539,RUS385,S425,BUR313,POL222,J400,I400,K400,FR97,POR539,G223,UR539,C400,GK2,TA539,CB539,Z400,GY114,F539,SK539,',NULL,NULL);
 INSERT INTO hymns VALUES('E540','Witness Lee (1905-1997)','Philip Paul Bliss (1838-1876)','CHRIST HAS MADE ME MORE THAN CONQU''ROR,','What release the Savior gave me!','E','Ab Major','Experience of Christ','8.7.8.7.D.','540','As the Emancipator','3/2','565321766621712',NULL,NULL,'RUS386,GK86,S426,BUR314,POL223,UR540,K401,J401,F540,G224,C401,I401,SK540,Z401,TA540,T540,CB540,POR540,',NULL,NULL);
@@ -929,7 +929,7 @@ INSERT INTO hymns VALUES('E900','Georgiana M. Taylor','R. George Halls','OH, TO 
 INSERT INTO hymns VALUES('E901','Anonymous','John Sebastian Bach Hodges (1830-1915)',NULL,'Lord, how can man e''er preach Thy Word?','E','Eb Major','Service','9.8.9.8.8.','901','By being Wrought upon by the Lord','3/4','55435432345',NULL,NULL,'POR901,',NULL,NULL);
 INSERT INTO hymns VALUES('E902','John Ellerton, in Hymns Ancient and Modern, 1889 (1826-1893)','Ancient Spanish melody',NULL,'Shine Thou upon us, Lord,','E','G Major','Service','6.6.6.6.D.','902','By being Wrought upon by the Lord','2/4','1716153142171',NULL,NULL,'POR902,',NULL,NULL);
 INSERT INTO hymns VALUES('E903','Frances Ridley Havergal (1836-1879)','Arranged from Robert A. Schumann',NULL,'Lord, speak to me, that I may speak','E','G Major','Service','8.8.8.8.','903','By being Wrought upon by the Lord','4/4','533343212356712765',NULL,NULL,'ZS851,CS851,POR903,BUR482,',NULL,NULL);
-INSERT INTO hymns VALUES('E904','Albert Benjamin Simpson (1843-1919)','Lewis Edson (1748-1820)',NULL,'We have a most glorious King;','E','F Major','Service','8.8.8.8.D.(A)','904','By Dwelling with the Lord','6/8','1151313543532121',NULL,'1 Chronicles 4:23,',',SK904,G1017,BUR483,S745,POR904,RUS649,POL339,',NULL,NULL);
+INSERT INTO hymns VALUES('E904','Albert Benjamin Simpson (1843-1919)','Lewis Edson (1748-1820)',NULL,'We have a most glorious King;','E','F Major','Service','8.8.8.8.D.(A)','904','By Dwelling with the Lord','6/8','1151313543532121',NULL,'1 Chronicles 4:23,',',BUR483,G1017,POL339,POR904,RUS649,S745,SK904,SW93,',NULL,NULL);
 INSERT INTO hymns VALUES('E905','Washington Gladden (1836-1918)','Henry Percy Smith (1825-1898)',NULL,'O Master, let me walk with Thee','E','Eb Major','Service','8.8.8.8.','905','By a Closer Walk with the Lord','3/4','33343222554311765',NULL,NULL,'BUR484,POR905,',NULL,NULL);
 INSERT INTO hymns VALUES('E906','Albert Benjamin Simpson (1843-1919)','Anonymous',NULL,'How much can we do for our Savior?','E','F Major','Service','9.8.9.9.8.','906','By the Lord Within','6/8','534326721',NULL,NULL,'POR906,',NULL,NULL);
 INSERT INTO hymns VALUES('E907','Margaret E. Barber (1869-1930)','Anonymous',NULL,'Not where we elect to go,','E','C Major','Service','7.7.7.7.','907','By the Lord''s Leading','4/4','511765623243215',NULL,NULL,'RUS650,S746,K650,J650,BUR632,G383,I650,T907,TA907,CB907,POR907,UR907,C650,F907,SK907,Z650,',NULL,NULL);
@@ -18641,7 +18641,7 @@ INSERT INTO hymns VALUES('SW2',NULL,NULL,'JIANDAE VIZURI JIONI','Jioni siku ya j
 INSERT INTO hymns VALUES('SW3',NULL,NULL,NULL,'Nimetekwa na urembo Wako','SW',NULL,'NIMETEKWA NA UREMBO WAKO',NULL,'3',NULL,NULL,'3211112332','E1159',NULL,'E1159',NULL,NULL);
 INSERT INTO hymns VALUES('SW4',NULL,NULL,NULL,'Mungu katoa Mwanawe','SW',NULL,'MUNGU NI CHAKULA',NULL,'4',NULL,NULL,'1333432135556523','E1145',NULL,'E1145',NULL,NULL);
 INSERT INTO hymns VALUES('SW5',NULL,NULL,'LETA MAVUNO, LETA MAVUNO','Panda asubuhi mbegu ya fadhili','SW',NULL,'PANDA ASUBUHI',NULL,'5',NULL,NULL,'555653111216','E1349',NULL,'E1349',NULL,NULL);
-INSERT INTO hymns VALUES('SW6',NULL,NULL,'TUONYESHE BWANA','Twakutanika na Bwana','SW',NULL,'TWAKUTANIKA NA BWANA',NULL,'6',NULL,NULL,'1333432135556523','E864',NULL,'E864',NULL,NULL);
+INSERT INTO hymns VALUES('SW6',NULL,NULL,'TUONYESHE BWANA,','Twakutanika na Bwana,','SW',NULL,'TWAKUTANIKA NA BWANA',NULL,'6',NULL,NULL,'1333432135556523','E864',NULL,'E864',NULL,NULL);
 INSERT INTO hymns VALUES('SW7',NULL,NULL,NULL,'Ndani, ndani msalaba wa Yesu','SW',NULL,'NDANI, NDANI MSALABA WA YESU',NULL,'7',NULL,NULL,'531533321651712','E1240',NULL,'E1240',NULL,NULL);
 INSERT INTO hymns VALUES('SW8',NULL,NULL,'UNIVUTIE BWANA WA UPENDO','Mimi wa Bwana nasikia sauti','SW',NULL,'UNIVUTE',NULL,'8',NULL,NULL,'343222321117666165','E387',NULL,'E387',NULL,NULL);
 INSERT INTO hymns VALUES('SW9',NULL,NULL,NULL,'Nyinyi mko Misiri','SW',NULL,'NYINYI MKO MISIRI',NULL,'9',NULL,NULL,NULL,NULL,NULL,'KI96,',NULL,NULL);
@@ -18684,6 +18684,8 @@ INSERT INTO hymns VALUES('SW45',NULL,NULL,NULL,'Lengo letu ni mji wa Bwana','SW'
 INSERT INTO hymns VALUES('SW46',NULL,NULL,NULL,'Sifu Bwana ana mpango,','SW',NULL,'SIFU BWANA',NULL,'46',NULL,NULL,'17654321566771','E1231',NULL,'E1231',NULL,NULL);
 INSERT INTO hymns VALUES('SW47',NULL,NULL,'TUMESHINDA BWANA TUMESHINDA','Tazameni kule Golgotha','SW',NULL,'TUMESHINDA',NULL,'47',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('SW48',NULL,NULL,NULL,'Watakuja wakiimba juu ya mlima wa Zayuni,','SW',NULL,'WATAKUJA WAKIIMBA',NULL,'48',NULL,NULL,'513543112432175','E1342',NULL,'E1342',NULL,NULL);
+INSERT INTO hymns VALUES('SW49',NULL,NULL,'MUNGU NDANI YA KRISTO ANATUPEA,','Mto watiririka na mti,','SW',NULL,'MTO NA MTI EDENI',NULL,'49',NULL,NULL,'3445565132112165','E509',NULL,'E509',NULL,NULL);
+INSERT INTO hymns VALUES('SW50',NULL,NULL,'NI MTAZAMO KRISTO KWANGU!','Kristo kwangu ni Mtazamo,','SW',NULL,'KRISTO KWANGU NI MTAZAMO',NULL,'50',NULL,NULL,'55324712316515312','E537',NULL,'E537',NULL,NULL);
 INSERT INTO hymns VALUES('SW51',NULL,NULL,NULL,'Nafsi yangu furahia na usifu Bwana,','SW',NULL,'NAFSI YANGU FURAHIA',NULL,'51',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('SW52',NULL,NULL,NULL,'Naja nilivyo utupu','SW',NULL,'NAJA NILIVYO UTUPU',NULL,'52',NULL,NULL,'12335432343','E1048',NULL,'E1048',NULL,NULL);
 INSERT INTO hymns VALUES('SW53',NULL,NULL,NULL,'Siri ajabu Bwana','SW',NULL,'SIRI AJABU BWANA',NULL,'53',NULL,NULL,'551122311432132','E782',NULL,'E782',NULL,NULL);
@@ -18714,7 +18716,7 @@ INSERT INTO hymns VALUES('SW77',NULL,NULL,NULL,'Lo ajabu kupata uzima,','SW',NUL
 INSERT INTO hymns VALUES('SW78',NULL,NULL,'HABARI NJEMA, RAHA YANGU','Ndiyo dhamana Yesu wangu','SW',NULL,'NDIYO DHAMANA YESU WANGU',NULL,'78',NULL,NULL,'321554565','E308',NULL,'E308',NULL,NULL);
 INSERT INTO hymns VALUES('SW79',NULL,NULL,'WATIMIZA HAJA ZETU','Bwana twakutafakari','SW',NULL,'BWANA TWAKUTAFAKARI',NULL,'79',NULL,NULL,'5517126217121231','E190',NULL,'E190',NULL,NULL);
 INSERT INTO hymns VALUES('SW80',NULL,NULL,'YESU NDIYE MWAMBA (NCHI YA SHIDA X3)','Yesu mwamba akanificha','SW',NULL,'YESU MWAMBA WETU',NULL,'80',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);
-INSERT INTO hymns VALUES('SW81',NULL,NULL,NULL,'Wee ndiwe Mungu mtakatifu','SW',NULL,'BWANA NAKUMBUKA',NULL,'81',NULL,NULL,'5345111765','E86',NULL,'E86',NULL,NULL);
+INSERT INTO hymns VALUES('SW81',NULL,NULL,NULL,'Wee ndiwe Mungu Mtakatifu','SW',NULL,'BWANA NAKUMBUKA',NULL,'81',NULL,NULL,'5345111765','E86',NULL,'E86',NULL,NULL);
 INSERT INTO hymns VALUES('SW82',NULL,NULL,'SIFA ZA MALAIKA','Tabibu Mkuu Yuko hapa','SW',NULL,'TABIBU MKUU',NULL,'82',NULL,NULL,'553123455513121','E990',NULL,'E990',NULL,NULL);
 INSERT INTO hymns VALUES('SW83',NULL,NULL,'TWENDE MLIMANI TUTUBU DHAMBI','Nafurahi sana kujua kweli','SW',NULL,'TWENDE MLIMANI',NULL,'83',NULL,NULL,NULL,NULL,NULL,'KI62,',NULL,NULL);
 INSERT INTO hymns VALUES('SW84',NULL,NULL,'FUNGUA ROHO RAFIKI','Sikiza nikwambie','SW',NULL,'WATOTO WA MUNGU (YOHANA 1:12-13)',NULL,'84',NULL,NULL,NULL,NULL,NULL,'KI95,',NULL,NULL);
@@ -18726,6 +18728,7 @@ INSERT INTO hymns VALUES('SW89',NULL,NULL,'NAFURAHA TUTAIONA,','Twende kwa Yesu 
 INSERT INTO hymns VALUES('SW90',NULL,NULL,NULL,'Tumeamua kufuata Roho x3','SW',NULL,'TUMEAMUA',NULL,'90',NULL,NULL,NULL,NULL,NULL,'T10118',NULL,NULL);
 INSERT INTO hymns VALUES('SW91',NULL,NULL,'SIKU NJEMA YA FURAHA','Siku njema niliamua,','SW',NULL,'SIKU NJEMA',NULL,'91',NULL,NULL,'5123512334321321','E347',NULL,'E347',NULL,NULL);
 INSERT INTO hymns VALUES('SW92',NULL,NULL,NULL,'Jina Lake tamu ni Mafuta','SW',NULL,'JINA TAMU',NULL,'92',NULL,NULL,'3445653453','E556',NULL,'E556',NULL,NULL);
+INSERT INTO hymns VALUES('SW93',NULL,NULL,NULL,'Tunaye Mtukufu Mfalme,','SW',NULL,'TUNAYE MTUKUFU MFALME',NULL,'93',NULL,NULL,'1151313543532121','E904',NULL,'E904',NULL,NULL);
 INSERT INTO hymns VALUES('SW94',NULL,NULL,'KWAKE YESU NASIMAMA,','Chakutumaini sina','SW',NULL,'CHAKUTUMAINI SINA',NULL,'94',NULL,NULL,'5135332234442171','E298',NULL,'E298',NULL,NULL);
 INSERT INTO hymns VALUES('SW95',NULL,NULL,'USO WA YESU UKABADILIKA','Yohana, Yakobo na Petro','SW',NULL,'YOHANA, YAKOBO NA PETRO',NULL,'95',NULL,NULL,NULL,NULL,NULL,'KI17,',NULL,NULL);
 INSERT INTO hymns VALUES('SW96',NULL,NULL,'NJOO ROHO NA BI-ARUSI WANASEMA','Unywe mto kutoka kwa kiti cha enzi','SW',NULL,'NJOO ROHO NA BI-ARUSI',NULL,'96',NULL,NULL,'5556111233321','E1151',NULL,'E1151',NULL,NULL);
@@ -18742,7 +18745,7 @@ INSERT INTO hymns VALUES('SW106',NULL,NULL,'NAISHI UKISIMAMA IMARA,','Nashukuru 
 INSERT INTO hymns VALUES('SW107',NULL,NULL,'BARAKA NYINGI,','Kutakuwa na baraka','SW',NULL,'KUTAKUWA NA BARAKA',NULL,'107',NULL,NULL,'555567157777121','E260',NULL,'E260',NULL,NULL);
 INSERT INTO hymns VALUES('SW108',NULL,NULL,NULL,'Chukua maisha yangu','SW',NULL,'CHUKUA MAISHA YANGU',NULL,'108',NULL,NULL,'111513543','E445',NULL,'E445',NULL,NULL);
 INSERT INTO hymns VALUES('SW109',NULL,NULL,NULL,'Kaa naami ni usiku sana,','SW',NULL,'KAA NAMI',NULL,'109',NULL,NULL,'3214323127','E563',NULL,'E563',NULL,NULL);
-INSERT INTO hymns VALUES('SW110',NULL,NULL,'YESU NDANI YANGU,','Nilikuwa mbali na Mungu,','SW',NULL,'YESU NDANI YANGU',NULL,'110',NULL,NULL,'532111765561465','E507',NULL,'E507',NULL,NULL);
+INSERT INTO hymns VALUES('SW110',NULL,NULL,'KRISTO NDANI YANGU,','Nilikuwa mbali na Mungu,','SW',NULL,'KRISTO NDANI YANGU',NULL,'110',NULL,NULL,'532111765561465','E507',NULL,'E507',NULL,NULL);
 INSERT INTO hymns VALUES('KI1',NULL,NULL,'NJIHURIA, NJIHURIA','Njihuria na Roho wa utugi','KI',NULL,'NJIHURIA NA ROHO WA UTUGI',NULL,'1',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('KI2',NULL,NULL,NULL,'Ngai mwene niaheaga maundu mothe,','KI',NULL,'UTONGA WA NGAI',NULL,'2',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('KI3',NULL,NULL,'GITHIMA KIA GORO','Ngatherio mehia niki,','KI',NULL,'NGATHERIO MEHIA NIKI',NULL,'3',NULL,NULL,'111235311123321','E1008',NULL,'E1008',NULL,NULL);
@@ -106517,13 +106520,13 @@ INSERT INTO stanza VALUES('SW5','1','Panda asubuhi mbegu ya fadhili<br/>Panda ad
 INSERT INTO stanza VALUES('SW5','chorus','Leta mavuno, leta mavuno<br/>Tutafurahi kuleta mavuno<br/>Leta mavuno, leta mavuno<br/>Tutafurahi kuleta mavuno<br/>',NULL,419322,2);
 INSERT INTO stanza VALUES('SW5','2','Napanda mwangani, tena kivulini,<br/>Usiwe na hofu kwa baridi kuu<br/>Na mwisho wa kazi kuvuna mavuno,<br/>Tutafurahi kuleta mavuno<br/>',NULL,419323,3);
 INSERT INTO stanza VALUES('SW5','3','Mlilieni Bwana kwa machozi mengi<br/>Ijapo twaona taabu nyingi<br/>Mwisho wa kilio tutakaribishwa<br/>Tutafurahi kuleta mavuno<br/>',NULL,419324,4);
-INSERT INTO stanza VALUES('SW6','1','Twakutanika na Bwana<br/>Utajiri Wake mwingi<br/>Sadaka yetu kwa Mungu<br/>Tuonyeshe Bwana<br/>',NULL,419325,1);
-INSERT INTO stanza VALUES('SW6','chorus','Tuonyeshe Bwana<br/>Tuonyeshe Bwana<br/>Utajiri wa Kanisa<br/>Tuonyeshe Bwana<br/>',NULL,419326,2);
-INSERT INTO stanza VALUES('SW6','2','Kuishi kwetu ni Bwana<br/>Na kazi yetu ni Bwana<br/>Tajiri wa mikutano<br/>Tuonyeshe Bwana<br/>',NULL,419327,3);
-INSERT INTO stanza VALUES('SW6','3','Matendo uzima wetu<br/>Kristo ukweli wa yote<br/>Kila tukutanikapo<br/>Tuonyeshe Bwana<br/>',NULL,419328,4);
-INSERT INTO stanza VALUES('SW6','4','Twapeana Mungu Kristo<br/>Pia tunamshiriki<br/>Twamfurahia wote<br/>Tuonyeshe Bwana<br/>',NULL,419329,5);
-INSERT INTO stanza VALUES('SW6','5','Twaleta Kristo kwa Mungu<br/>Dhabihu Yake ya kupaa<br/>Naye Mungu atujibu<br/>Tuonyeshe Bwana<br/>',NULL,419330,6);
-INSERT INTO stanza VALUES('SW6','6','Kati kati ya ukweli<br/>Hali na pia huduma<br/>Mikutano yetu yote<br/>Tuonyeshe Bwana<br/>',NULL,419331,7);
+INSERT INTO stanza VALUES('SW6','1','Twakutanika na Bwana,<br/>Utajiri Wake mwingi,<br/>Sadaka yetu kwa Mungu,<br/>Tuonyeshe Bwana.<br/>',NULL,419325,1);
+INSERT INTO stanza VALUES('SW6','chorus','Tuonyeshe Bwana,<br/>Tuonyeshe Bwana,<br/>Utajiri wa kanisa,<br/>Tuonyeshe Bwana.<br/>',NULL,419326,2);
+INSERT INTO stanza VALUES('SW6','2','Kuishi kwetu ni Bwana,<br/>Na kazi yetu ni Bwana,<br/>Tajiri wa mikutano,<br/>Tuonyeshe Bwana.<br/>',NULL,419327,3);
+INSERT INTO stanza VALUES('SW6','3','Matendo Uzima wetu,<br/>Kristo ukweli wa yote,<br/>Kila tukutanikapo,<br/>Tuonyeshe Bwana.<br/>',NULL,419328,4);
+INSERT INTO stanza VALUES('SW6','4','Twapeana Mungu Kristo,<br/>Pia tunaMshiriki,<br/>Twamfurahia wote,<br/>Tuonyeshe Bwana.<br/>',NULL,419329,5);
+INSERT INTO stanza VALUES('SW6','5','Twaleta Kristo kwa Mungu,<br/>Dhabihu Yake ya kupaa,<br/>Naye Mungu atujibu,<br/>Tuonyeshe Bwana.<br/>',NULL,419330,6);
+INSERT INTO stanza VALUES('SW6','6','Kati kati ya Ukweli,<br/>Hali na pia huduma,<br/>Mikutano yetu yote,<br/>Tuonyeshe Bwana.<br/>',NULL,419331,7);
 INSERT INTO stanza VALUES('SW7','1','Ndani, ndani msalaba wa Yesu<br/>Tuzame ndani<br/>Kifo uzima zaenda pamoja<br/>Tuingie ndani<br/>Ndani tunaomba<br/>Tufanyie kazi<br/>Ndani twende ndani<br/>Tuwe wapya kabisa<br/>',NULL,419332,1);
 INSERT INTO stanza VALUES('SW7','2','Juu, juu uzima wa Yesu<br/>Bwana tu chini<br/>Kwa uzima Wako tunapaa juu<br/>Tuinue Bwana<br/>Twaomba twende juu<br/>Utubadilishe<br/>Tajiri wa uzima<br/>Uzima Wako pekee<br/>',NULL,419333,2);
 INSERT INTO stanza VALUES('SW7','3','Kua, kua, ndani yetu<br/>Kila siku zaidi<br/>Maishani mwetu<br/>Anatiririka<br/>Ndiyo njia Yake<br/>Twaomba kukua<br/>Ujae ndani yetu<br/>Haitoshi kujua<br/>Tukue kwa uzima<br/>',NULL,419334,3);
@@ -106922,14 +106925,14 @@ INSERT INTO stanza VALUES('SW80','chorus','Yesu ndiye Mwamba (nchi ya shida x3)<
 INSERT INTO stanza VALUES('SW80','2','Kivuli maficho yangu<br/>Ni maficho kwa hatari<br/>Siogopi adui wote<br/>Ni maficho kwa hatari<br/>',NULL,419727,3);
 INSERT INTO stanza VALUES('SW80','3','Nazungukwa na mawimbi<br/>Ni maficho kwa hatari<br/>Simwachi anificha<br/>Ni maficho kwa hatari<br/>',NULL,419728,4);
 INSERT INTO stanza VALUES('SW80','4','Mwamba, Kiungu, Maficho<br/>Ni Maficho kwa hatari<br/>Ye'' ni msaada kila siku<br/>Ni maficho kwa hatari.<br/>',NULL,419729,5);
-INSERT INTO stanza VALUES('SW81','1','Wee ndiwe Mungu mtakatifu<br/>Wote wakuinamie<br/>Ukaja kwetu na mwili<br/>Ukawa mtu wa chini<br/>Bwana nakumbuka<br/>',NULL,419730,1);
+INSERT INTO stanza VALUES('SW81','1','Wee ndiwe Mungu Mtakatifu<br/>Ukaja kwetu na mwili<br/>Ukawa Mtu wa chini<br/>Bwana nakumbuka<br/>',NULL,419730,1);
 INSERT INTO stanza VALUES('SW81','2','Kaondolewa utukufu<br/>Kawekwa chini ya mwili<br/>Hana uzuri wa nje<br/>Bwana nakumbuka<br/>',NULL,419731,2);
-INSERT INTO stanza VALUES('SW81','3','We mzizi wa jangwani<br/>Mtu wa huzuni nyingi<br/>Watu wakakudharau<br/>Bwana nakumbuka<br/>',NULL,419732,3);
+INSERT INTO stanza VALUES('SW81','3','We Mzizi wa jangwani<br/>Mtu wa huzuni nyingi<br/>Watu wakakudharau<br/>Bwana nakumbuka<br/>',NULL,419732,3);
 INSERT INTO stanza VALUES('SW81','4','Wewe ni mnyenyekevu<br/>Unakubali mateso<br/>Bila manung''uniko yoyote<br/>Bwana nakumbuka<br/>',NULL,419733,4);
-INSERT INTO stanza VALUES('SW81','5','We mtamu na mwepesi<br/>Pia u mkamilifu<br/>We ni sadaka kwa Baba<br/>Bwana nakumbuka<br/>',NULL,419734,5);
-INSERT INTO stanza VALUES('SW81','6','Hufanya pendo la Baba<br/>Ukamkataa shetani<br/>We wa pekee mwaminifu<br/>Bwana nakumbuka<br/>',NULL,419735,6);
+INSERT INTO stanza VALUES('SW81','5','We Mtamu na mwepesi<br/>Pia u Mkamilifu<br/>We ni sadaka kwa Baba<br/>Bwana nakumbuka<br/>',NULL,419734,5);
+INSERT INTO stanza VALUES('SW81','6','Hufanya pendo la Baba<br/>Ukamkataa shetani<br/>We wa Pekee Mwaminifu<br/>Bwana nakumbuka<br/>',NULL,419735,6);
 INSERT INTO stanza VALUES('SW81','7','U mtiifu kwa Baba<br/>Kateseka hadi kifo<br/>Wokovu kwa msalaba<br/>Bwana nakumbuka<br/>',NULL,419736,7);
-INSERT INTO stanza VALUES('SW81','8','Mungu Amekutukuza<br/>Kakupa utawala wa utukufu<br/>Wote wa Kuinamie<br/>Bwana nakuabudu.<br/>',NULL,419737,8);
+INSERT INTO stanza VALUES('SW81','8','Mungu Amekutukuza<br/>Kakupa Utawala wa Utukufu<br/>Wote wa Kuinamie<br/>Bwana nakuabudu.<br/>',NULL,419737,8);
 INSERT INTO stanza VALUES('SW82','1','Tabibu Mkuu Yuko hapa<br/>Yesu Mwenye huruma<br/>Afariji moyo wangu<br/>Sauti Yake tamu<br/>',NULL,419738,1);
 INSERT INTO stanza VALUES('SW82','chorus','Sifa za malaika<br/>Jina la Yesu tamu<br/>Sifa wimbo wa pekee<br/>Bwana abarikiwe<br/>',NULL,419739,2);
 INSERT INTO stanza VALUES('SW82','2','Dhambi zote Asamehe<br/>Umsikize sana<br/>Pazia imeondolewa<br/>Tumepata ukombozi<br/>',NULL,419740,3);
@@ -107086,11 +107089,11 @@ INSERT INTO stanza VALUES('SW109','2','Siku zetu hazikawii kwisha,<br/>Sioni la 
 INSERT INTO stanza VALUES('SW109','3','Nina haja Nawe kila saa,<br/>Sina mwingine wa kunifaa,<br/>Mimi nitaongozwa na nani?<br/>Ila wewe Bwana, kaa nami.<br/>',NULL,419891,3);
 INSERT INTO stanza VALUES('SW109','4','Siachi Neno uwapo karibu,<br/>Nipatapo lote, si taabu,<br/>Kifo na kaburi haviumi,<br/>Nitashinda Kwako, kaa nami.<br/>',NULL,419892,4);
 INSERT INTO stanza VALUES('SW109','5','Nilalapo nikuone Wewe,<br/>Hata gizani nimlikiwe,<br/>Nuru za mbinguni hazikomi,<br/>Siku zangu zote kaa naami.<br/>',NULL,419893,5);
-INSERT INTO stanza VALUES('SW110','1','Nilikuwa mbali na Mungu,<br/>Sikuona Mwangaza,<br/>Kwa Neno nikaangaziwa,<br/>Yesu ndani yangu.<br/>',NULL,419894,1);
-INSERT INTO stanza VALUES('SW110','chorus','Yesu ndani yangu,<br/>Yesu ndani yangu,<br/>Ni wokovu wa ajabu,<br/>Yesu ndani yangu!<br/>',NULL,419895,2);
-INSERT INTO stanza VALUES('SW110','2','Mwangaza kama wa jua,<br/>Wacha raha ya dunia,<br/>Nina mwangaza moyoni,<br/>Yesu ndani yangu.<br/>',NULL,419896,3);
-INSERT INTO stanza VALUES('SW110','3','Uzima ndani ya mbegu,<br/>Ukazaa Mti,<br/>Tumsifu kwa ukweli,<br/>Roho ndani yangu.<br/>',NULL,419897,4);
-INSERT INTO stanza VALUES('SW110','4','Natamani kujazwa roho,<br/>Nifuanani Nawe,<br/>Nina wazo la dhamana,<br/>Yesu ndani yangu.<br/>',NULL,419898,5);
+INSERT INTO stanza VALUES('SW110','1','Nilikuwa mbali na Mungu,<br/>Nimekufa dhambini,<br/>Neno la Mungu limenipa nuru,<br/>Kristo ndani yangu.<br/>',NULL,419894,1);
+INSERT INTO stanza VALUES('SW110','chorus','Kristo ndani yangu,<br/>Kristo ndani yangu,<br/>Oh! Wokovu ulioje,<br/>Kristo ndani yangu.<br/>',NULL,419895,2);
+INSERT INTO stanza VALUES('SW110','2','Kama miale ya jua,<br/>Maua hufunguliwa,<br/>Uhai, nuru, upendo hutoka,<br/>Kwa Kristo ndani yangu.<br/>',NULL,419896,3);
+INSERT INTO stanza VALUES('SW110','3','Kama ua ndani ya mbegu,<br/>Mti ndani ya koni,<br/>Tumsifu Kristo wa neema,<br/>Roho Wake ndani yangu.<br/>',NULL,419897,4);
+INSERT INTO stanza VALUES('SW110','4','Moyo wangu una shauku,<br/>Niwe kama Yeye,<br/>Nawaza wazo la ajabu,<br/>Kristo ndani yangu.<br/>',NULL,419898,5);
 INSERT INTO stanza VALUES('KI1','1','Njihuria na Roho wa utugi<br/>Ndoka thi-ini wa Roho<br/>Njihuria na wega Waku<br/>Uka na unjihurie<br/>',NULL,419899,1);
 INSERT INTO stanza VALUES('KI1','chorus','Njihuria, njihuria<br/>Roho Waku njihuria<br/>Unjohore maundu-ini<br/>Unjihurie na Roho<br/>',NULL,419900,2);
 INSERT INTO stanza VALUES('KI1','2','Riu njihuria na Roho<br/>Gukira umenyo wakwa<br/>Riu Niwe ngwenda muno<br/>Uka na unjihurie<br/>',NULL,419901,3);
@@ -116827,6 +116830,26 @@ INSERT INTO stanza VALUES('E9007','1','Sometimes there''s clear blue sky, but cl
 INSERT INTO stanza VALUES('E9007','2','Sometimes a thorn must pierce, Thy pow’r to manifest;<br/>At times I have wandered, near death and loss, no food, no home, no rest.<br/>Sometimes I need to lose all that I have, to fully be set free;<br/>When penniless, I don''t beg, having faith, not anxiety.<br/>Sometimes there''s fighting too, between the brothers dear,<br/>Each wants to score the most powerful blow, rage everywhere;<br/>Refusing visitors, sing I to Thee, whose heart’s most pained by these;<br/>My loss with Thine can’t compare, but I’d learn to share Thy sufferings.<br/>',NULL,434691,2);
 INSERT INTO stanza VALUES('E9007','3','I''ve reached the end of life, my fleeting years passed by;<br/>Here in Thy presence, I hear time “tick” by, I feel the dusk draw nigh;<br/>The winter moon is beginning to wane; my life, too, ebbs away,<br/>Ahead, not many dark clouds yet remain, most lie behind;<br/>My future draws a line, which from my past divides,<br/>With each day''s passing, the conflicts of life are all untied;<br/>As light from “visible” fadeth from sight, “invisible” is seen;<br/>My hope is set on that hope in the heav''ns, with it my heart shall be.<br/>',NULL,434692,3);
 INSERT INTO stanza VALUES('E9007','4','My days have turned to months, my months have turned to years,<br/>Years into a lifetime that waxes and wanes, and soon the end appears;<br/>In retrospect, which of these is most sweet? Sunrise, or set of sun?<br/>’Tis set of sun, for it’s nearer to Thee, to Thy dear home!<br/>Awaiting Thy return, my heart is weary, spent,<br/>My eyes are dimming, and soon I’ll depart from this life''s tent;<br/>The mountains smile as they call me to rest, my burdens to unload;<br/>Now ev''ry weight has been melted away. I go, I quickly go!<br/>',NULL,434693,4);
+INSERT INTO stanza VALUES('SW6','7','Ushuhuda na maombi,<br/>Ushirika twashiriki,<br/>Utumishi wa vipawa,<br/>Tuonyeshe Bwana.<br/>',NULL,434694,8);
+INSERT INTO stanza VALUES('SW6','8','Baba tunaMtukuza,<br/>Twamuinua Kristo Mwana,<br/>Kusudi la mikutano,<br/>Tuonyeshe Bwana.<br/>',NULL,434695,9);
+INSERT INTO stanza VALUES('SW49','1','Mto watiririka na mti,<br/>Sifa kuu za Edeni,<br/>Chakula na maji kwa mtu,<br/>Aishi milele.<br/>',NULL,434696,1);
+INSERT INTO stanza VALUES('SW49','chorus','Mungu ndani ya Kristo anatupea,<br/>Ndiye lishe yangu kweli,<br/>Roho Mungu anilisha,<br/>Nijazwe uhai Wake.<br/>',NULL,434697,2);
+INSERT INTO stanza VALUES('SW49','2','Mti ni Kristo Mtukufu,<br/>Chakula hai kwa mtu,<br/>Utajiri wa Mungu afurahie,<br/>Aridhike sana.<br/>',NULL,434698,3);
+INSERT INTO stanza VALUES('SW49','3','Mto ni Roho wa Mungu Aonekana,<br/>Anajaza roho wa mtu,<br/>Tujazwe na utajiri wa Mungu,<br/>Tuwe watakatifu.<br/>',NULL,434699,4);
+INSERT INTO stanza VALUES('SW49','4','Kristo utukufu uhai wangu,<br/>Kama Roho anaishi kwangu,<br/>Ndo niungamane na Mungu,<br/>Ning''ae mfano Wake.<br/>',NULL,434700,5);
+INSERT INTO stanza VALUES('SW49','5','Nimtukuze Kristo huyu,<br/>Nimtii Roho daima,<br/>Utukufu Wake ujulikane,<br/>Neema Yake Anijaze.<br/>',NULL,434701,6);
+INSERT INTO stanza VALUES('SW50','1','Kristo kwangu ni Mtazamo,<br/>Yangu roho Anaishi;<br/>Kristo kwangu ni wa yote,<br/>Kama Roho moja nami.<br/>',NULL,434702,1);
+INSERT INTO stanza VALUES('SW50','chorus','Ni Mtazamo Kristo kwangu!<br/>Kweli ndani, mtamu, tajiri!<br/>Amejumuika Kristo kwangu!<br/>Mahitaji yote atimiza.<br/>',NULL,434703,2);
+INSERT INTO stanza VALUES('SW50','2','Kristo kwangu ni Mtazamo,<br/>Uzima ajaza kabisa;<br/>Kama Roho anihuisha,<br/>Siku zote aniburudisha.<br/>',NULL,434704,3);
+INSERT INTO stanza VALUES('SW50','3','Kristo kwangu ni Mtazamo,<br/>Utu wangu abadilisha;<br/>Kwa mawazo ,nia, afanya upya<br/>Mfano Wake ananifananisha.<br/>',NULL,434705,4);
+INSERT INTO stanza VALUES('SW50','4','Kristo kwangu ni Mtazamo,<br/>Nguvu ya kuweka huru ni Yeye,<br/>Sheria ya uzima na nguvu<br/>Kama Roho ananiweka huru.<br/>',NULL,434706,5);
+INSERT INTO stanza VALUES('SW50','5','Kristo kwangu ni Mtazamo,<br/>Anasimamia siku yote;<br/>Anionya ,anitawala na kuongoza,<br/>Kurekebisha kila njia.<br/>',NULL,434707,6);
+INSERT INTO stanza VALUES('SW50','6','Kristo kwangu ni Mtazamo,<br/>Kiu yangu yote atosheleza;<br/>Kwa utajiri Wake anipa,<br/>Utimilifu wa Mungu ninashuhudia.<br/>',NULL,434708,7);
+INSERT INTO stanza VALUES('SW93','1','Tunaye Mtukufu Mfalme,<br/>Mbingu ndiyo kiti Chake;<br/>Wote ulimwengu ni Wake,<br/>Falme zote zitamtii.<br/>Anakaa na watu Wake,<br/>Katika majaribu yao;<br/>Tunakaa na Mfalme kazi,<br/>Twauchukua mzigo Wake.<br/>',NULL,434709,1);
+INSERT INTO stanza VALUES('SW93','2','Ninakaa na Yesu Mfalme;<br/>Anakaa na walio Wake;<br/>mlango wa moyo wazi,<br/>Hekalu Lake kaufanya,<br/>Nakaa miguuni kama Maria<br/>Kama Yohana kifuani Mwake;<br/>Wake uwepo ni furaha,<br/>Kifuani Mwake tele raha.<br/>',NULL,434710,2);
+INSERT INTO stanza VALUES('SW93','3','Ninakaa na Mfalme kwa kazi,<br/>Nina sehemu mpango Wake,<br/>Kuleta Duniani Ufalme,<br/>Na kuutangaza wokovu Wake.<br/>Dunia, kazi; thawabu;<br/>Upuzi na hasara hesabu;<br/>Kazi yangu ni kazi Yake,<br/>Msaalaba ni ujumbe wangu.<br/>',NULL,434711,3);
+INSERT INTO stanza VALUES('SW93','4','Ninakaa na Mfalme; kazi,<br/>Kazi ni Yake, si yangu;<br/>Anapanga, kuniandaa,<br/>Nguvu za kiungu ''nijaza<br/>Wajibu kawa furaha,<br/>Maombi ni sifa napoimba;<br/>Ninakaa na Mfalme wangu,<br/>Na kufanya kazi kwa nguvu za Mfalme.<br/>',NULL,434712,4);
+INSERT INTO stanza VALUES('SW93','5','Kwa kazi tutakaa na Mfalme,<br/>Mwaka kazi fanya kila siku,<br/>Labda kabla haujaisha,<br/>Utukufu Mfalme Taonekana<br/>Oh, basi ananikumbatia<br/>Oh, basi kazi bora zaidi<br/>Tutakaa na Mfalme kwa kazi,<br/>Katika furaha isiyo na mwisho!<br/>',NULL,434713,5);
 CREATE TABLE IF NOT EXISTS "link"
 (
 	"id" INTEGER NOT NULL,
