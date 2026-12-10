@@ -53,7 +53,22 @@ public class Dao {
 
     }
 
+    /**
+     * The stanza ids of each hymn that delete() removed, in stanza order. save() gives them back to the same hymn's
+     * stanzas, so re-provisioning a hymn that did not change writes the same rows to hymns.sql (new ids from the
+     * SEQUENCE made every stanza of the range differ in git, and the counter with it).
+     */
+    private final java.util.Map<String, List<Integer>> freedStanzaIds = new java.util.HashMap<>();
+
     public void save(HymnsEntity hymn) {
+        List<Integer> reuse = freedStanzaIds.remove(hymn.getId());
+        if (reuse != null && hymn.getStanzas() != null) {
+            int i = 0;
+            for (StanzaEntity stanza : hymn.getStanzas()) {
+                if (i >= reuse.size()) break;
+                stanza.setId(reuse.get(i++));
+            }
+        }
         em.getTransaction().begin();
         em.persist(hymn);
         if(hymn.getParentHymn()!=null && !hymn.getParentHymn().isEmpty()) {
@@ -224,6 +239,13 @@ public class Dao {
             // its YouTube and SoundCloud links go with it (its piano links belong to the hymn's tune, they stay)
             em.createNativeQuery("delete from link where hymn_id = ?1 and kind in ('youtube', 'soundcloud')")
                     .setParameter(1, hymnId).executeUpdate();
+            if (hymn.getStanzas() != null && !hymn.getStanzas().isEmpty()) {
+                List<StanzaEntity> ordered = new ArrayList<>(hymn.getStanzas());
+                ordered.sort(java.util.Comparator.comparingInt(StanzaEntity::getOrder).thenComparingInt(StanzaEntity::getId));
+                List<Integer> ids = new ArrayList<>();
+                for (StanzaEntity st : ordered) ids.add(st.getId());
+                freedStanzaIds.put(hymnId, ids);
+            }
             em.remove(hymn);
             if(hymn.getParentHymn()!=null && !hymn.getParentHymn().isEmpty()) {
                 HymnsEntity parentHymn = em.find(HymnsEntity.class, hymn.getParentHymn());

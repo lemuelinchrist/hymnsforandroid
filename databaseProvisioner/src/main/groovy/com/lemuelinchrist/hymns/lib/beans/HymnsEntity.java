@@ -325,9 +325,8 @@ public class HymnsEntity {
     public Set<String> getRelated() {
         if (related==null) return new HashSet<>();
         String [] relatedArray = related.split(",");
-        HashSet<String> relatedSet = new HashSet<String>(Arrays.asList(relatedArray));
-
-        return relatedSet;
+        // sorted: a HashSet's order changes from run to run and made hymns.sql differ for no reason
+        return new java.util.TreeSet<String>(Arrays.asList(relatedArray));
     }
 
     public int getNumberOfChorus() {
@@ -345,7 +344,7 @@ public class HymnsEntity {
             return;
         }
 
-        for(String r: related) {
+        for(String r: new java.util.TreeSet<>(related)) {
             relatedBuilder.append(r+",");
         }
 
