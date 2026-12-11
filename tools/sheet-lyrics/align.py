@@ -961,6 +961,7 @@ def main():
     ap.add_argument('--lang', choices=sorted(LANGUAGES), default='fr')
     ap.add_argument('--report')
     ap.add_argument('--alt', action='store_true', help="the hymns whose alternate tune (hymn_tunes) is another hymn's sheet: their own words under it (use with --lang en)")
+    ap.add_argument('--own', action='store_true', help="hymns whose own sheet has another language's words (E1403, E1404: the Chinese words are the sheet's): their own words under it (use with --lang en)")
     a = ap.parse_args()
     LANG['name'] = a.lang
     if a.lang != 'fr':
@@ -968,7 +969,10 @@ def main():
     report = a.report or os.path.join(HERE, 'build', 'report_%s.csv' % a.lang)
     c = sqlite3.connect(DB)
     donors = {}
-    if a.alt:
+    if a.own:
+        donors = {i: i for i in a.ids}
+        ids = a.ids
+    elif a.alt:
         donors = {r[0]: r[1] for r in c.execute("select hymn_id, sheet from hymn_tunes where kind = 'alternate' and sheet not like '%\\_a%' escape '\\'")}
         ids = a.ids or sorted(donors)
     elif a.ids:
