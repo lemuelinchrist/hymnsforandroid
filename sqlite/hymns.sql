@@ -2397,7 +2397,7 @@ INSERT INTO hymns VALUES('CS722',NULL,NULL,NULL,'何等的享受，','CS','G大�
 INSERT INTO hymns VALUES('CS723','Adapted','Herbert Buffum (1879-1939)','又新又活的聚集，','我們今日的聚會','CS','降E大調4/4','又新又活的聚集','特','723',NULL,'4/4','5533321135535',NULL,NULL,'I1723,ZS723,',NULL,'又新又活的聚集');
 INSERT INTO hymns VALUES('CS724','Adapted','Swedish',NULL,'我們是一群有雄心的人，','CS','降E大調3/4','我們是一群有雄心的人','10.9.10.9.D.','724',NULL,'3/4','5565351217',NULL,NULL,'I1724,ZS724,',NULL,NULL);
 INSERT INTO hymns VALUES('CS725',NULL,NULL,NULL,'聽主吹笛，就歡欣鼓舞，','CS','C大調4/4','小孩子與小牛犢','特','725',NULL,'4/4','176532323176543434',NULL,NULL,'I1725,ZS725,',NULL,'小孩子與小牛犢');
-INSERT INTO hymns VALUES('CS726','Adapted','George Job Elvey (1816-1893)',NULL,'我們同聲阿們，','CS','E大調4/4','召會實際是靈','6.6.8.6.D.','726',NULL,'4/4','111336651432',NULL,NULL,'I1726,ZS726,',NULL,'召會實際是靈');
+INSERT INTO hymns VALUES('CS726','Adapted','George Job Elvey (1816-1893)',NULL,'我們同聲阿們，','CS','E大調4/4','召會實際是靈','6.6.8.6.D.','726',NULL,'4/4','111336651432','E142',NULL,'I1726,ZS726,',NULL,'召會實際是靈');
 INSERT INTO hymns VALUES('CS727',NULL,NULL,'阿利路亞！榮耀釋放！','基督已經將我釋放，','CS','G大調3/4','我要釋放基督','8.8.8.8. with chorus.','727',NULL,'3/4','5511176666776711',NULL,NULL,'I1727,ZS727,',NULL,'我要釋放基督');
 INSERT INTO hymns VALUES('CS728','Adapted','George Frederick Handel (1685-1759)',NULL,'阿利路亞！何等奧祕，','CS','D大調2/4','讓靈自由','8.6.8.6. with repeat.','728',NULL,'2/4','17654321566771',NULL,NULL,'I1728,ZS728,',NULL,'讓靈自由');
 INSERT INTO hymns VALUES('CS729',NULL,NULL,NULL,'阿利路亞，自由！','CS','G大調3/4','阿利路亞，自由','特','729',NULL,'3/4','556561556561',NULL,NULL,'I1729,ZS729,',NULL,NULL);
