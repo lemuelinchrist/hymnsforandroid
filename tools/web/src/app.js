@@ -1677,7 +1677,7 @@ function sheetPanel(pane, hymn, {full, stopTune, onplay, dockHost = null, dockAc
     const base = baseOf(sheetId);
     note.hidden = base === hymn.id;
     if (note.hidden) return;
-    note.replaceChildren(trh('Music of {0} ({1})', h('a', {href: '#/h/' + base}, sheetId), BY_CODE[splitId(base).group].name), words ? tr(', with the words of {0}', hymn.id) : '');
+    note.replaceChildren(...trh('Music of {0} ({1})', h('a', {href: '#/h/' + base}, sheetId), BY_CODE[splitId(base).group].name), words ? tr(', with the words of {0}', hymn.id) : '');
   };
   setNote(hymn.sheetId, !!hymn.lyricsId);
   let inner = null, dead = false, failed = false, pendingTune = null;
