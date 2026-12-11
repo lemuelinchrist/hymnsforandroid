@@ -118,6 +118,10 @@ function applyLyrics(xml, o) {
   // a Chinese sheet's chorus box (副) says "Chorus" under words that are not Chinese
   if (o.syl && !Object.values(o.syl).some((s) => CJK.test(Array.isArray(s) ? s[0] : String(s)))) {
     for (const r of Array.from(doc.getElementsByTagNameNS(MEI_NS, 'rend'))) if (r.textContent.trim() === '副') r.textContent = 'Chorus';
+  } else {
+    // an English sheet's chorus marks ("Chorus" box, "(C)" before the first word) become the Chinese 副
+    for (const r of Array.from(doc.getElementsByTagNameNS(MEI_NS, 'rend'))) if (r.textContent.trim().toLowerCase() === 'chorus') r.textContent = '副';
+    for (const l of Array.from(doc.getElementsByTagNameNS(MEI_NS, 'label'))) if (l.textContent.trim() === '(C)') l.parentNode.removeChild(l);
   }
   for (const t of Array.from(doc.getElementsByTagNameNS(MEI_NS, 'title'))) {
     if (t.getAttribute('type') === 'main' && o.title) t.textContent = o.title;
