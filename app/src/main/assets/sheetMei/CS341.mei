@@ -1,0 +1,633 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mei xmlns="http://www.music-encoding.org/ns/mei" meiversion="5.0">
+<meiHead><fileDesc><titleStmt><title type="main">願一生愛你</title>
+<title type="subordinate">愛慕耶穌</title>
+</titleStmt><pubStmt><identifier type="hymn">CS341</identifier><identifier type="number">CS341</identifier><identifier type="hands">dynamic/chorale/half rh=1:beat</identifier></pubStmt></fileDesc></meiHead>
+<music><body><mdiv><score>
+<scoreDef key.sig="3f" meter.count="4" meter.unit="4" meter.sym="common" midi.bpm="90"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
+<section>
+<measure n="1"><staff n="1"><layer n="1">
+<rest xml:id="r1" dur="4"/>
+<beam>
+<note xml:id="n2" pname="b" oct="3" dur="8">
+<verse n="1"><label>1.</label><syl>從</syl></verse></note>
+<note xml:id="n3" pname="e" oct="4" dur="8">
+<verse n="1"><syl>前</syl></verse></note>
+</beam>
+<note xml:id="n4" pname="g" oct="4" dur="4">
+<verse n="1"><syl>沉</syl></verse></note>
+<note xml:id="n5" pname="b" oct="4" dur="4">
+<verse n="1"><syl>溺</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="2" place="above">E♭</harm>
+</measure>
+<measure n="2"><staff n="1"><layer n="1">
+<rest xml:id="r6" dur="4"/>
+<beam>
+<note xml:id="n7" pname="f" oct="4" dur="8">
+<verse n="1"><syl>罪</syl></verse></note>
+<note xml:id="n8" pname="e" oct="4" dur="8">
+<verse n="1"><syl>惡</syl></verse></note>
+</beam>
+<note xml:id="n9" pname="c" oct="4" dur="2">
+<verse n="1"><syl>地，</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="2" place="above">A♭</harm>
+</measure>
+<measure n="3"><staff n="1"><layer n="1">
+<rest xml:id="r10" dur="4"/>
+<beam>
+<note xml:id="n11" pname="b" oct="3" dur="8">
+<verse n="1"><syl>良</syl></verse></note>
+<note xml:id="n12" pname="e" oct="4" dur="8">
+<verse n="1"><syl>心</syl></verse></note>
+</beam>
+<note xml:id="n13" pname="g" oct="4" dur="4">
+<verse n="1"><syl>終</syl></verse></note>
+<note xml:id="n14" pname="b" oct="4" dur="4">
+<verse n="1"><syl>日</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="2" place="above">E♭</harm>
+</measure>
+<measure n="4"><staff n="1"><layer n="1">
+<rest xml:id="r15" dur="4"/>
+<beam>
+<note xml:id="n16" pname="f" oct="4" dur="8">
+<verse n="1"><syl>無</syl></verse></note>
+<note xml:id="n17" pname="e" oct="4" dur="8">
+<verse n="1"><syl>安</syl></verse></note>
+</beam>
+<note xml:id="n18" pname="c" oct="4" dur="2">
+<verse n="1"><syl>息，</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="2" place="above">A♭</harm>
+</measure>
+<sb/>
+<measure n="5"><staff n="1"><layer n="1">
+<rest xml:id="r19" dur="4"/>
+<beam>
+<note xml:id="n20" pname="b" oct="3" dur="8">
+<verse n="1"><syl>深</syl></verse></note>
+<note xml:id="n21" pname="e" oct="4" dur="8">
+<verse n="1"><syl>感</syl></verse></note>
+</beam>
+<note xml:id="n22" pname="g" oct="4" dur="4">
+<verse n="1"><syl>痛</syl></verse></note>
+<note xml:id="n23" pname="b" oct="4" dur="4">
+<verse n="1"><syl>苦、</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="2" place="above">E♭</harm>
+</measure>
+<measure n="6"><staff n="1"><layer n="1">
+<rest xml:id="r24" dur="4"/>
+<beam>
+<note xml:id="n25" pname="f" oct="4" dur="8">
+<verse n="1"><syl>無</syl></verse></note>
+<note xml:id="n26" pname="e" oct="4" dur="8">
+<verse n="1"><syl>能</syl></verse></note>
+</beam>
+<note xml:id="n27" pname="c" oct="4" dur="4">
+<verse n="1"><syl>力</syl></verse></note>
+<beam>
+<note xml:id="n28" pname="e" oct="4" dur="8">
+<verse n="1"><syl>我</syl></verse></note>
+<note xml:id="n29" pname="e" oct="4" dur="8">
+<verse n="1"><syl>知</syl></verse></note>
+</beam>
+</layer></staff>
+<harm staff="1" tstamp="2" place="above">A♭</harm>
+</measure>
+<measure n="7"><staff n="1"><layer n="1">
+<note xml:id="n30" pname="g" oct="4" dur="2" dots="1">
+<verse n="1"><syl>罪，</syl></verse></note>
+<beam>
+<note xml:id="n31" pname="a" oct="4" dur="8">
+<verse n="1"><syl>我</syl></verse></note>
+<note xml:id="n32" pname="g" oct="4" dur="8">
+<verse n="1"><syl>自</syl></verse></note>
+</beam>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">E♭/B♭</harm>
+</measure>
+<measure n="8"><staff n="1"><layer n="1">
+<note xml:id="n33" pname="f" oct="4" dur="2" dots="1">
+<verse n="1"><syl>責，</syl></verse></note>
+<beam>
+<note xml:id="n34" pname="g" oct="4" dur="8">
+<verse n="1"><syl>因</syl></verse></note>
+<note xml:id="n35" pname="f" oct="4" dur="8">
+<verse n="1"><syl>罪</syl></verse></note>
+</beam>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">B♭</harm>
+</measure>
+<measure n="9"><staff n="1"><layer n="1">
+<note xml:id="n36" pname="e" oct="4" dur="2" dots="1">
+<verse n="1"><syl>污</syl></verse></note>
+<note xml:id="n37" pname="f" oct="4" dur="4">
+<verse n="1"><syl>不</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">A♭/C</harm>
+</measure>
+<measure n="10"><staff n="1"><layer n="1">
+<note xml:id="n38" pname="f" oct="4" dur="1">
+<verse n="1"><syl>義。</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">B♭/D</harm>
+</measure>
+<sb/>
+<measure n="11"><staff n="1"><layer n="1">
+<rest xml:id="r39" dur="4"/>
+<beam>
+<note xml:id="n40" pname="b" oct="3" dur="8">
+<verse n="1"><label>2.</label><syl>悲</syl></verse></note>
+<note xml:id="n41" pname="e" oct="4" dur="8">
+<verse n="1"><syl>慘</syl></verse></note>
+</beam>
+<note xml:id="n42" pname="g" oct="4" dur="4">
+<verse n="1"><syl>人</syl></verse></note>
+<note xml:id="n43" pname="b" oct="4" dur="4">
+<verse n="1"><syl>生</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="2" place="above">E♭</harm>
+</measure>
+<measure n="12"><staff n="1"><layer n="1">
+<rest xml:id="r44" dur="4"/>
+<beam>
+<note xml:id="n45" pname="f" oct="4" dur="8">
+<verse n="1"><syl>無</syl></verse></note>
+<note xml:id="n46" pname="e" oct="4" dur="8">
+<verse n="1"><syl>所</syl></verse></note>
+</beam>
+<note xml:id="n47" pname="c" oct="4" dur="2">
+<verse n="1"><syl>期，</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="2" place="above">A♭</harm>
+</measure>
+<measure n="13"><staff n="1"><layer n="1">
+<rest xml:id="r48" dur="4"/>
+<beam>
+<note xml:id="n49" pname="b" oct="3" dur="8">
+<verse n="1"><syl>虛</syl></verse></note>
+<note xml:id="n50" pname="e" oct="4" dur="8">
+<verse n="1"><syl>空</syl></verse></note>
+</beam>
+<note xml:id="n51" pname="g" oct="4" dur="4">
+<verse n="1"><syl>世</syl></verse></note>
+<note xml:id="n52" pname="b" oct="4" dur="4">
+<verse n="1"><syl>界</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="2" place="above">E♭</harm>
+</measure>
+<measure n="14"><staff n="1"><layer n="1">
+<rest xml:id="r53" dur="4"/>
+<beam>
+<note xml:id="n54" pname="f" oct="4" dur="8">
+<verse n="1"><syl>無</syl></verse></note>
+<note xml:id="n55" pname="e" oct="4" dur="8">
+<verse n="1"><syl>意</syl></verse></note>
+</beam>
+<note xml:id="n56" pname="c" oct="4" dur="2">
+<verse n="1"><syl>義，</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="2" place="above">A♭</harm>
+</measure>
+<measure n="15"><staff n="1"><layer n="1">
+<rest xml:id="r57" dur="4"/>
+<beam>
+<note xml:id="n58" pname="b" oct="3" dur="8">
+<verse n="1"><syl>追</syl></verse></note>
+<note xml:id="n59" pname="e" oct="4" dur="8">
+<verse n="1"><syl>求</syl></verse></note>
+</beam>
+<note xml:id="n60" pname="g" oct="4" dur="4">
+<verse n="1"><syl>快</syl></verse></note>
+<note xml:id="n61" pname="b" oct="4" dur="4">
+<verse n="1"><syl>樂</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="2" place="above">E♭</harm>
+</measure>
+<sb/>
+<measure n="16"><staff n="1"><layer n="1">
+<rest xml:id="r62" dur="4"/>
+<beam>
+<note xml:id="n63" pname="f" oct="4" dur="8">
+<verse n="1"><syl>和</syl></verse></note>
+<note xml:id="n64" pname="e" oct="4" dur="8">
+<verse n="1"><syl>刺</syl></verse></note>
+</beam>
+<note xml:id="n65" pname="c" oct="4" dur="4">
+<verse n="1"><syl>激</syl></verse></note>
+<beam>
+<note xml:id="n66" pname="e" oct="4" dur="8">
+<verse n="1"><syl>如</syl></verse></note>
+<note xml:id="n67" pname="e" oct="4" dur="8">
+<verse n="1"><syl>捕</syl></verse></note>
+</beam>
+</layer></staff>
+<harm staff="1" tstamp="2" place="above">A♭</harm>
+</measure>
+<measure n="17"><staff n="1"><layer n="1">
+<note xml:id="n68" pname="g" oct="4" dur="2" dots="1">
+<verse n="1"><syl>風，</syl></verse></note>
+<beam>
+<note xml:id="n69" pname="a" oct="4" dur="8">
+<verse n="1"><syl>如</syl></verse></note>
+<note xml:id="n70" pname="g" oct="4" dur="8">
+<verse n="1"><syl>捉</syl></verse></note>
+</beam>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">E♭/B♭</harm>
+</measure>
+<measure n="18"><staff n="1"><layer n="1">
+<note xml:id="n71" pname="f" oct="4" dur="2" dots="1">
+<verse n="1"><syl>影，</syl></verse></note>
+<beam>
+<note xml:id="n72" pname="g" oct="4" dur="8">
+<verse n="1"><syl>既</syl></verse></note>
+<note xml:id="n73" pname="f" oct="4" dur="8">
+<verse n="1"><syl>虛</syl></verse></note>
+</beam>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">B♭</harm>
+</measure>
+<measure n="19"><staff n="1"><layer n="1">
+<note xml:id="n74" pname="e" oct="4" dur="2" dots="1">
+<verse n="1"><syl>空</syl></verse></note>
+<note xml:id="n75" pname="f" oct="4" dur="4">
+<verse n="1"><syl>又</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">A♭/C</harm>
+</measure>
+<measure n="20"><staff n="1"><layer n="1">
+<note xml:id="n76" pname="f" oct="4" dur="1">
+<verse n="1"><syl>無</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">B♭/D</harm>
+</measure>
+<measure n="21"><staff n="1"><layer n="1">
+<note xml:id="n77" pname="e" oct="4" dur="1">
+<verse n="1"><syl>益。</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">E♭</harm>
+<tie startid="#n77" endid="#n78"/>
+</measure>
+<sb/>
+<measure n="22"><staff n="1"><layer n="1">
+<note xml:id="n78" pname="e" oct="4" dur="4"/>
+<note xml:id="n79" pname="g" oct="4" dur="4">
+<verse n="1"><label>3.</label><syl>神！</syl></verse></note>
+<note xml:id="n80" pname="a" oct="4" dur="4">
+<verse n="1"><syl>我</syl></verse></note>
+<note xml:id="n81" pname="b" oct="4" dur="4">
+<verse n="1"><syl>曾</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">E♭</harm>
+</measure>
+<measure n="23"><staff n="1"><layer n="1">
+<note xml:id="n82" pname="a" oct="4" dur="2">
+<verse n="1"><syl>遠</syl></verse></note>
+<note xml:id="n83" pname="g" oct="4" dur="2">
+<verse n="1"><syl>離</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">Fm</harm>
+</measure>
+<measure n="24"><staff n="1"><layer n="1">
+<note xml:id="n84" pname="f" oct="4" dur="1">
+<verse n="1"><syl>祢，</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">B♭</harm>
+</measure>
+<measure n="25"><staff n="1"><layer n="1">
+<note xml:id="n85" pname="f" oct="4" dur="1">
+<verse n="1"><syl>祢</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">Fm</harm>
+<tie startid="#n85" endid="#n86"/>
+</measure>
+<measure n="26"><staff n="1"><layer n="1">
+<note xml:id="n86" pname="f" oct="4" dur="4"/>
+<note xml:id="n87" pname="f" oct="4" dur="4">
+<verse n="1"><syl>至</syl></verse></note>
+<note xml:id="n88" pname="g" oct="4" dur="4">
+<verse n="1"><syl>高、</syl></verse></note>
+<note xml:id="n89" pname="a" oct="4" dur="4">
+<verse n="1"><syl>至</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">B♭</harm>
+</measure>
+<measure n="27"><staff n="1"><layer n="1">
+<note xml:id="n90" pname="g" oct="4" dur="2">
+<verse n="1"><syl>大、</syl></verse></note>
+<note xml:id="n91" pname="f" oct="4" dur="2">
+<verse n="1"><syl>獨</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">E♭</harm>
+<harm staff="1" tstamp="3" place="above">B♭/D</harm>
+</measure>
+<measure n="28"><staff n="1"><layer n="1">
+<note xml:id="n92" pname="e" oct="4" dur="1">
+<verse n="1"><syl>一；</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">Cm</harm>
+</measure>
+<sb/>
+<measure n="29"><staff n="1"><layer n="1">
+<note xml:id="n93" pname="c" oct="5" dur="1">
+<verse n="1"><syl>哦！</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">Cm</harm>
+<tie startid="#n93" endid="#n94"/>
+</measure>
+<measure n="30"><staff n="1"><layer n="1">
+<note xml:id="n94" pname="c" oct="5" dur="4"/>
+<note xml:id="n95" pname="c" oct="5" dur="4">
+<verse n="1"><syl>祢</syl></verse></note>
+<note xml:id="n96" pname="d" oct="5" dur="4">
+<verse n="1"><syl>竟</syl></verse></note>
+<note xml:id="n97" pname="e" oct="5" dur="4">
+<verse n="1"><syl>然</syl></verse></note>
+</layer></staff>
+</measure>
+<measure n="31"><staff n="1"><layer n="1">
+<note xml:id="n98" pname="d" oct="5" dur="2">
+<verse n="1"><syl>成</syl></verse></note>
+<note xml:id="n99" pname="b" oct="4" dur="4">
+<verse n="1"><syl>為</syl></verse></note>
+<note xml:id="n100" pname="g" oct="4" dur="4">
+<verse n="1"><syl>肉</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">Gm</harm>
+</measure>
+<measure n="32"><staff n="1"><layer n="1">
+<note xml:id="n101" pname="c" oct="5" dur="1">
+<verse n="1"><syl>體，</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">A♭</harm>
+<tie startid="#n101" endid="#n102"/>
+</measure>
+<measure n="33"><staff n="1"><layer n="1">
+<note xml:id="n102" pname="c" oct="5" dur="4"/>
+<note xml:id="n103" pname="c" oct="5" dur="4">
+<verse n="1"><syl>親</syl></verse></note>
+<note xml:id="n104" pname="b" oct="4" dur="4">
+<verse n="1"><syl>來</syl></verse></note>
+<note xml:id="n105" pname="a" oct="4" dur="4">
+<verse n="1"><syl>尋</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">Fm</harm>
+<harm staff="1" tstamp="3" place="above">B♭7</harm>
+</measure>
+<measure n="34"><staff n="1"><layer n="1">
+<note xml:id="n106" pname="b" oct="4" dur="1">
+<verse n="1"><syl>覓，</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">E♭</harm>
+<tie startid="#n106" endid="#n107"/>
+</measure>
+<sb/>
+<measure n="35"><staff n="1"><layer n="1">
+<note xml:id="n107" pname="b" oct="4" dur="4"/>
+<note xml:id="n108" pname="b" oct="4" dur="4">
+<verse n="1"><syl>血</syl></verse></note>
+<note xml:id="n109" pname="a" oct="4" dur="4">
+<verse n="1"><syl>將</syl></verse></note>
+<note xml:id="n110" pname="g" oct="4" dur="4">
+<verse n="1"><syl>我</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">Cm</harm>
+</measure>
+<measure n="36"><staff n="1"><layer n="1">
+<note xml:id="n111" pname="a" oct="4" dur="1">
+<verse n="1"><syl>洗，</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">Fm</harm>
+<tie startid="#n111" endid="#n112"/>
+</measure>
+<measure n="37"><staff n="1"><layer n="1">
+<note xml:id="n112" pname="a" oct="4" dur="4"/>
+<note xml:id="n113" pname="a" oct="4" dur="4">
+<verse n="1"><syl>釘</syl></verse></note>
+<note xml:id="n114" pname="g" oct="4" dur="4">
+<verse n="1"><syl>死</syl></verse></note>
+<note xml:id="n115" pname="f" oct="4" dur="4">
+<verse n="1"><syl>作</syl></verse></note>
+</layer></staff>
+</measure>
+<measure n="38"><staff n="1"><layer n="1">
+<note xml:id="n116" pname="b" oct="3" dur="2">
+<verse n="1"><syl>我</syl></verse></note>
+<note xml:id="n117" pname="d" oct="4" dur="2">
+<verse n="1"><syl>代</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">B♭</harm>
+<harm staff="1" tstamp="3" place="above">B♭7</harm>
+</measure>
+<measure n="39"><staff n="1"><layer n="1">
+<note xml:id="n118" pname="e" oct="4" dur="1">
+<verse n="1"><syl>替。</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">E♭</harm>
+</measure>
+<sb/>
+<measure n="40"><staff n="1"><layer n="1">
+<rest xml:id="r119" dur="4"/>
+<note xml:id="n120" pname="g" oct="4" dur="4">
+<verse n="1"><syl>願</syl></verse></note>
+<note xml:id="n121" pname="a" oct="4" dur="4">
+<verse n="1"><syl>一</syl></verse></note>
+<note xml:id="n122" pname="b" oct="4" dur="4">
+<verse n="1"><syl>生</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="2" place="above">E♭7</harm>
+<dir startid="#n120" place="above" staff="1"><rend rend="box" fontweight="bold">副</rend></dir>
+</measure>
+<measure n="41"><staff n="1"><layer n="1">
+<note xml:id="n123" pname="c" oct="5" dur="1">
+<verse n="1"><syl>愛</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">A♭</harm>
+</measure>
+<measure n="42"><staff n="1"><layer n="1">
+<note xml:id="n124" pname="f" oct="4" dur="2">
+<verse n="1"><syl>祢，</syl></verse></note>
+<tuplet num="3" numbase="2" num.visible="true" bracket.visible="true">
+<note xml:id="n125" pname="f" oct="4" dur="4">
+<verse n="1"><syl>願</syl></verse></note>
+<note xml:id="n126" pname="g" oct="4" dur="4">
+<verse n="1"><syl>與</syl></verse></note>
+<note xml:id="n127" pname="a" oct="4" dur="4">
+<verse n="1"><syl>祢</syl></verse></note>
+</tuplet>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">B♭</harm>
+<harm staff="1" tstamp="3" place="above">B♭7/A♭</harm>
+</measure>
+<measure n="43"><staff n="1"><layer n="1">
+<note xml:id="n128" pname="b" oct="4" dur="2" dots="1">
+<verse n="1"><syl>更</syl></verse></note>
+<note xml:id="n129" pname="c" oct="5" dur="4">
+<verse n="1"><syl>親</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">Gm</harm>
+</measure>
+<measure n="44"><staff n="1"><layer n="1">
+<note xml:id="n130" pname="e" oct="4" dur="2">
+<verse n="1"><syl>密，</syl></verse></note>
+<tuplet num="3" numbase="2" num.visible="true" bracket.visible="true">
+<note xml:id="n131" pname="e" oct="4" dur="4">
+<verse n="1"><syl>願</syl></verse></note>
+<note xml:id="n132" pname="f" oct="4" dur="4">
+<verse n="1"><syl>將</syl></verse></note>
+<note xml:id="n133" pname="g" oct="4" dur="4">
+<verse n="1"><syl>生</syl></verse></note>
+</tuplet>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">Cm</harm>
+<harm staff="1" tstamp="3" place="above">E♭/B♭</harm>
+</measure>
+<measure n="45"><staff n="1"><layer n="1">
+<note xml:id="n134" pname="a" oct="4" dur="4" dots="1">
+<verse n="1"><syl>命</syl></verse></note>
+<note xml:id="n135" pname="a" oct="4" dur="8">
+<verse n="1"><syl>和</syl></verse></note>
+<note xml:id="n136" pname="a" oct="4" dur="4" dots="1">
+<verse n="1"><syl>一</syl></verse></note>
+<note xml:id="n137" pname="g" oct="4" dur="8">
+<verse n="1"><syl>切</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">A♭</harm>
+<harm staff="1" tstamp="3" place="above">Fm</harm>
+</measure>
+<sb/>
+<measure n="46"><staff n="1"><layer n="1">
+<note xml:id="n138" pname="g" oct="4" dur="8">
+<verse n="1"><syl>全</syl></verse></note>
+<note xml:id="n139" pname="f" oct="4" dur="4" dots="1">
+<verse n="1"><syl>獻</syl></verse></note>
+<note xml:id="n140" pname="f" oct="4" dur="4"/>
+<note xml:id="n141" pname="e" oct="4" dur="4">
+<verse n="1"><syl>給</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">B♭</harm>
+<harm staff="1" tstamp="3" place="above">B♭7</harm>
+<tie startid="#n139" endid="#n140"/>
+</measure>
+<measure n="47"><staff n="1"><layer n="1">
+<beam>
+<note xml:id="n142" pname="g" oct="4" dur="8">
+<verse n="1"><syl>祢。</syl></verse></note>
+<note xml:id="n143" pname="b" oct="4" dur="8"/>
+</beam>
+<note xml:id="n144" pname="b" oct="4" dur="2" dots="1"/>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">E♭</harm>
+<tie startid="#n143" endid="#n144"/>
+<slur startid="#n142" endid="#n143"/>
+</measure>
+<measure n="48"><staff n="1"><layer n="1">
+<rest xml:id="r145" dur="4"/>
+<note xml:id="n146" pname="g" oct="4" dur="4">
+<verse n="1"><syl>願</syl></verse></note>
+<note xml:id="n147" pname="a" oct="4" dur="4">
+<verse n="1"><syl>一</syl></verse></note>
+<note xml:id="n148" pname="b" oct="4" dur="4">
+<verse n="1"><syl>生</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="2" place="above">E♭7</harm>
+</measure>
+<measure n="49"><staff n="1"><layer n="1">
+<note xml:id="n149" pname="c" oct="5" dur="1">
+<verse n="1"><syl>愛</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">A♭</harm>
+</measure>
+<measure n="50"><staff n="1"><layer n="1">
+<note xml:id="n150" pname="f" oct="4" dur="2">
+<verse n="1"><syl>祢，</syl></verse></note>
+<tuplet num="3" numbase="2" num.visible="true" bracket.visible="true">
+<note xml:id="n151" pname="f" oct="4" dur="4">
+<verse n="1"><syl>願</syl></verse></note>
+<note xml:id="n152" pname="g" oct="4" dur="4">
+<verse n="1"><syl>與</syl></verse></note>
+<note xml:id="n153" pname="a" oct="4" dur="4">
+<verse n="1"><syl>祢</syl></verse></note>
+</tuplet>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">B♭</harm>
+<harm staff="1" tstamp="3" place="above">B♭7/A♭</harm>
+</measure>
+<measure n="51"><staff n="1"><layer n="1">
+<note xml:id="n154" pname="b" oct="4" dur="2" dots="1">
+<verse n="1"><syl>更</syl></verse></note>
+<note xml:id="n155" pname="c" oct="5" dur="4">
+<verse n="1"><syl>親</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">Gm</harm>
+</measure>
+<sb/>
+<measure n="52"><staff n="1"><layer n="1">
+<note xml:id="n156" pname="e" oct="4" dur="2">
+<verse n="1"><syl>密，</syl></verse></note>
+<tuplet num="3" numbase="2" num.visible="true" bracket.visible="true">
+<note xml:id="n157" pname="e" oct="4" dur="4">
+<verse n="1"><syl>願</syl></verse></note>
+<note xml:id="n158" pname="f" oct="4" dur="4">
+<verse n="1"><syl>將</syl></verse></note>
+<note xml:id="n159" pname="g" oct="4" dur="4">
+<verse n="1"><syl>生</syl></verse></note>
+</tuplet>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">Cm</harm>
+<harm staff="1" tstamp="3" place="above">E♭/B♭</harm>
+</measure>
+<measure n="53"><staff n="1"><layer n="1">
+<note xml:id="n160" pname="a" oct="4" dur="4" dots="1">
+<verse n="1"><syl>命</syl></verse></note>
+<note xml:id="n161" pname="a" oct="4" dur="8">
+<verse n="1"><syl>和</syl></verse></note>
+<note xml:id="n162" pname="a" oct="4" dur="4" dots="1">
+<verse n="1"><syl>一</syl></verse></note>
+<note xml:id="n163" pname="g" oct="4" dur="8">
+<verse n="1"><syl>切</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">A♭</harm>
+<harm staff="1" tstamp="3" place="above">Fm</harm>
+</measure>
+<measure n="54"><staff n="1"><layer n="1">
+<note xml:id="n164" pname="g" oct="4" dur="8">
+<verse n="1"><syl>全</syl></verse></note>
+<note xml:id="n165" pname="f" oct="4" dur="4" dots="1">
+<verse n="1"><syl>獻</syl></verse></note>
+<note xml:id="n166" pname="f" oct="4" dur="4"/>
+<beam>
+<note xml:id="n167" pname="e" oct="4" dur="8">
+<verse n="1"><syl>給</syl></verse></note>
+<note xml:id="n168" pname="d" oct="4" dur="8"/>
+</beam>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">B♭</harm>
+<harm staff="1" tstamp="3" place="above">B♭7</harm>
+<tie startid="#n165" endid="#n166"/>
+<slur startid="#n167" endid="#n168"/>
+</measure>
+<measure n="55"><staff n="1"><layer n="1">
+<note xml:id="n169" pname="e" oct="4" dur="1">
+<verse n="1"><syl>祢。</syl></verse></note>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">A♭/E♭</harm>
+<tie startid="#n169" endid="#n170"/>
+</measure>
+<measure n="56" right="end"><staff n="1"><layer n="1">
+<note xml:id="n170" pname="e" oct="4" dur="2" dots="1"/>
+<rest xml:id="r171" dur="4"/>
+</layer></staff>
+<harm staff="1" tstamp="1" place="above">E♭</harm>
+</measure>
+<sb/>
+</section></score></mdiv></body>
+<back><div type="verses">
+<lg label="2."><l>悲慘人生無所期,</l><l>虛空世界無意義,</l><l>追求快樂和刺激如補風,</l><l>如捉影,既虛空又無益。</l></lg>
+<lg label="3."><l>神!我曾遠離祢,</l><l>祢至高、至大、獨一;</l><l>哦!祢竟然成為肉體,</l><l>親來尋覓,血將我洗,</l><l>釘死作我代替。</l></lg>
+</div></back>
+</music></mei>

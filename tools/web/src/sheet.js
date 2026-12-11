@@ -115,6 +115,18 @@ function applyLyrics(xml, o) {
       else syl.removeAttribute('con');
     }
   }
+  // words of a second (and further) verse row under the notes: o.syl2 = {noteId: text} for verse n=2
+  if (o.syl2) {
+    for (const note of Array.from(doc.getElementsByTagNameNS(MEI_NS, 'note'))) {
+      const t = o.syl2[note.getAttributeNS(XML_NS, 'id')];
+      if (t === undefined) continue;
+      for (const v of Array.from(note.getElementsByTagNameNS(MEI_NS, 'verse'))) {
+        if (v.getAttribute('n') !== '2') continue;
+        const syl = v.getElementsByTagNameNS(MEI_NS, 'syl')[0];
+        if (syl) syl.textContent = t;
+      }
+    }
+  }
   // a Chinese sheet's chorus box (副) says "Chorus" under words that are not Chinese
   if (o.syl && !Object.values(o.syl).some((s) => CJK.test(Array.isArray(s) ? s[0] : String(s)))) {
     for (const r of Array.from(doc.getElementsByTagNameNS(MEI_NS, 'rend'))) if (r.textContent.trim() === '副') r.textContent = 'Chorus';

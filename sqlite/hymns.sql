@@ -8917,9 +8917,9 @@ INSERT INTO hymns VALUES('ZS337','Chinese; Adapted by E. C.','','','已过二十
 INSERT INTO hymns VALUES('ZS338','','','','主耶稣，我是真爱祢，愿意单纯，','ZS','A大调','爱慕耶稣','','338','','4/4','1234346511645','NS211','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS339','Howard Higashi (1937-1998)','Howard Higashi (1937-1998)','袮爱困迫，我愿奉献我所有，','主，袮保守我心永真诚，','ZS','降E大调','爱慕耶稣','','339','','4/4','123321235','NS10052','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS340','Howard Higashi (1937-1998)','Howard Higashi (1937-1998)','主,我真爱祢,日益深挚。','主,我爱祢逐日益深挚,','ZS','F大调','爱慕耶稣','','340','','4/4','533221236','NS10065','',NULL,NULL,NULL);
-INSERT INTO hymns VALUES('ZS341','Howard Higashi (1937-1998)','Howard Higashi (1937-1998)','愿一生爱祢,','从前沉溺罪恶地,','ZS','降E大调','爱慕耶稣','','341','','4/4','51352165135216','NS10076','',NULL,NULL,NULL);
+INSERT INTO hymns VALUES('ZS341','Howard Higashi (1937-1998)','Howard Higashi (1937-1998)','愿一生爱祢,','从前沉溺罪恶地,','ZS','降E大调','爱慕耶稣','','341','','4/4','51352165135216','CS341','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS342','','','主阿,在祢与我爱的交通里,','愿祢用口与我亲嘴,','ZS','E大调','爱慕耶稣','特','342','','6/8','53455321233','CS342','',NULL,NULL,NULL);
-INSERT INTO hymns VALUES('ZS343','H. T.; Translated by M. C.','H. T.','良人阿！我只属于祢。','祢的爱和祢美丽自己，','ZS','C大调','爱慕耶稣','','343','','4/4','123234345','NS290','',NULL,NULL,NULL);
+INSERT INTO hymns VALUES('ZS343','H. T.; Translated by M. C.','H. T.','良人阿！我只属于祢。','祢的爱和祢美丽自己，','ZS','C大调','爱慕耶稣','','343','','4/4','123234345','CS343','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS344','','','','祂寻我如同寻找迷羊，','ZS','降B大调','爱慕耶稣','','344','','4/4','3455176542342543','NS359','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS345','Translated from Chinese','FTTJ','世间有谁像祢如此美丽？','主耶稣，祢是我至爱，','ZS','C大调','爱慕耶稣','','345','','4/4','3231116565644325','NS351','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS346','','','','用我的诗歌,向我所爱的主,','ZS','C大调','爱慕耶稣','特','346','','4/4','555656132237635','CS346','',NULL,NULL,NULL);
