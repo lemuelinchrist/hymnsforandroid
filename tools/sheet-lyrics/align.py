@@ -567,7 +567,7 @@ def override_lines(hid):
     """overrides/FR1.txt: '== 1.' starts a block; one line per phrase: words separated by spaces, syllables by '-'
     ('|' = a hyphen inside the text), a syllable ending in '_' is held over two notes, two syllables under one note are
     joined with the tie sign. Lines starting with # are comments. '@sung 2 3' names other French stanzas the override
-    put under the notes, so they are not printed again below the staff. '@join' (or '@join 1 chorus 2'): the sheet has one block for stanza 1, the chorus and so on in that order, while the database keeps them apart. '@split all' (or '@split n6 n12') lets the second note of a slur, which the sheet gives no syllable, take one: for a language that does not slur where the sheet does. A block '== +2.' is plain text shown below the staff
+    put under the notes, so they are not printed again below the staff. '@key 4 bridge': the sheet's block '4.' takes the database stanza 'bridge'. '@join' (or '@join 1 chorus 2', '@join 1 1:5-7 chorus': lines 5-7 of stanza 1 again): the sheet has one block for stanza 1, the chorus and so on in that order, while the database keeps them apart. '@split all' (or '@split n6 n12') lets the second note of a slur, which the sheet gives no syllable, take one: for a language that does not slur where the sheet does. A block '== +2.' is plain text shown below the staff
     as verse 2 (the rest of a French stanza that holds two verses)."""
     path = os.path.join(OVERRIDES, hid + '.txt')
     if not os.path.exists(path):
@@ -580,6 +580,10 @@ def override_lines(hid):
         if raw.startswith('@split'):               # '@split all' or '@split n6 n12': slurred second notes take a syllable too
             args = raw.split()[1:]
             blocks['@split'] = 'all' if args == ['all'] else set(args)
+            continue
+        if raw.startswith('@key'):                 # '@key 4 bridge': the sheet's block '4.' takes the words of the database's 'bridge'
+            a = raw.split()[1:]
+            blocks.setdefault('@key', {})[a[0]] = a[1]
             continue
         if raw.startswith('@join'):                # the sheet's one block holds stanza 1 and then the chorus
             blocks['@join'] = raw.split()[1:] or ['1', 'chorus']
@@ -709,18 +713,25 @@ def build(c, hid, donor=None):
         fr['1'] = fr['1'] + fr['chorus']
         del fr['chorus']
     if ov.get('@join'):                             # the sheet writes these stanzas out one after the other, as one block
-        fr = dict(fr)
-        keys = [k for k in ov['@join'] if fr.get(k)]
-        fr['1'] = [ln for k in keys for ln in fr[k]]
-        for k in keys:
-            if k != '1':
-                del fr[k]
+        fr = dict(fr)                               # '1:5-7' = lines 5 to 7 of stanza 1, sung again here
+        seq = []
+        for k in ov['@join']:
+            name, _, rng = k.partition(':')
+            lines = fr.get(name, [])
+            if rng:
+                a, _, b = rng.partition('-')
+                lines = lines[int(a) - 1:int(b or a)]
+            seq += lines
+        for k in {k.partition(':')[0] for k in ov['@join']} - {'1'}:
+            fr.pop(k, None)
+        fr['1'] = seq
     syl_out, problems, review = {}, [], {}
     adjust = {'hold': 0, 'merge': 0}
     quality = 'exact'
     seen = {}
     for seg in segs:
         key = label_to_stanza(seg['label'])
+        key = ov.get('@key', {}).get(key, key)
         seen[seg['label']] = seen.get(seg['label'], 0) + 1
         nth = '%s#%d' % (seg['label'], seen[seg['label']])    # '(C)#2': the second chorus of the sheet, when they differ
         if nth in ov:
@@ -728,7 +739,7 @@ def build(c, hid, donor=None):
         groups, used_chorus, err = english_groups(seg['slots'], en, key)
         if err:
             groups, used_chorus = punctuation_groups(seg['slots']), False
-        fr_lines = list(fr.get(key, []))
+        fr_lines = [ln for ln in fr.get(key, []) if not ln.startswith('[')]
         if used_chorus:
             fr_lines += fr.get('chorus', [])
         if LANG['name'] == 'en':
@@ -739,9 +750,12 @@ def build(c, hid, donor=None):
             groups, fr_lines = repeated
         if seg['label'] in ov:                                   # a hand-made block
             lines = ov[seg['label']]
-            if len(lines) != len(groups):
-                problems.append('%s: override has %d lines, the music %d phrases' % (seg['label'], len(lines), len(groups)))
-                continue
+            if len(lines) != len(groups):                # the lines need not follow the music's phrases: all the notes must be used
+                total = sum(parse_override_line(l)[1] for l in lines)
+                if total != len(seg['slots']):
+                    problems.append('%s: override uses %d notes, the music has %d' % (seg['label'], total, len(seg['slots'])))
+                    continue
+                groups = [parse_override_line(l)[1] for l in lines]
             pos, ok = 0, True
             for line, g in zip(lines, groups):
                 toks, notes = parse_override_line(line)
