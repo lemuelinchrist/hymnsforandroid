@@ -7780,7 +7780,7 @@ INSERT INTO hymns VALUES('Z23','','','','父，祢怜悯','Z','降A大调3/2','�
 INSERT INTO hymns VALUES('Z24','','','哦，神的爱，何其丰富、','神的大爱真是远超','Z','降E大调3/4','敬拜父','特副','24','祂的爱','','11235655355324323','E28','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z25','','','','父阿，祢赐何等慈爱，','Z','降B大调4/4','敬拜父','8686','25','祂的爱','','53451177123432','E30','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z26','','','','祢爱所给虽然甚多，','Z','G大调3/4','敬拜父','8686','26','祂的爱','','33543212671','E38','',NULL,NULL,NULL);
-INSERT INTO hymns VALUES('Z27','','','','神阿，祢为何故','Z','降B大调6/8','敬拜父','666688','27','祂的爱','','513234316714332','E29','',NULL,NULL,NULL);
+INSERT INTO hymns VALUES('Z27','','','','神阿，祢为何故','Z','降B大调6/8','敬拜父','666688','27','祂的爱','','513234316714332','C27','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z28','','','','神哪，祢在圣所之内，','Z','C大调4/4','敬拜父','887887887','28','祂的爱','','135555655151232125','C28','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z29','','','','我们从前所有，','Z','降E大调3/4','敬拜父','8686','29','祂的爱','','15117654332365545','E31','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z30','','','','父阿，我们向祢下拜，','Z','降B大调3/4','敬拜父','8888','30','祂的心意','','1176512171','E32','',NULL,NULL,NULL);
@@ -7943,7 +7943,7 @@ INSERT INTO hymns VALUES('Z186','','','','神圣、爱的珍馐，','Z','G大调
 INSERT INTO hymns VALUES('Z187','','','','为着这饼和这杯，','Z','G大调4/4','赞美主','7776','187','对祂的记念','','33335432222432','E226','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z188','','','','荣耀基督，太初就有，','Z','F大调2/4','赞美主','8787双','188','一般','','332112231','C188','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z189','','','大声赞美，口唱连心和，','美哉、善哉，','Z','降B大调4/4','赞美主','98968887副','189','一般','','53453451332222111','C189','',NULL,NULL,NULL);
-INSERT INTO hymns VALUES('Z190','','','赞美！赞美！','赞美！赞美！赞美耶稣，','Z','降A大调6/8','赞美主','特副','190','一般','','351323217651','E235','',NULL,NULL,NULL);
+INSERT INTO hymns VALUES('Z190','','','赞美！赞美！','赞美！赞美！赞美耶稣，','Z','降A大调6/8','赞美主','特副','190','一般','','351323217651','C190','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z191','','','','那爱我们，怜悯我们，','Z','A大调4/4','赞美主','878787','191','一般','','12321765511','C191','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z192','','','','主，惟有祢，','Z','降B大调4/4','赞美主','810810','192','一般','','53513165561216522','C192','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z193','','','','但愿尊贵、荣耀、丰富，','Z','G大调4/4','赞美主','88887','193','一般','','1231345364534231','E240','',NULL,NULL,NULL);
@@ -8055,7 +8055,7 @@ INSERT INTO hymns VALUES('Z298','','','愿祢逐日维持的力，','哦主，�
 INSERT INTO hymns VALUES('Z299','','','','天程旅客的粮食，','Z','G大调4/4','羡慕','7676双','299','从主得喂养','','5565117711432','E380','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z300','','','','变成主的形状！','Z','D大调4/4','羡慕','6565','300','像主','','11265333445','E399','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z301','','','哦，我要像祢！','哦，我要像祢，','Z','D大调3/4','羡慕','10 9 10 9副','301','像主','','1355567153','E398','',NULL,NULL,NULL);
-INSERT INTO hymns VALUES('Z302','','','','主阿，何等奥秘，','Z','G大调4/4','羡慕','6565','302','灵强','','551122311432132','E782','',NULL,NULL,NULL);
+INSERT INTO hymns VALUES('Z302','','','','主阿，何等奥秘，','Z','G大调4/4','羡慕','6565','302','灵强','','551122311432132','C302','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z303','','','','祂的脸面，','Z','D大调6/8','羡慕','11 8 11 8双重','303','为主受苦','','55433216665','E1137','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z304','','','','从我活出祢的自己，','Z','F大调3/2','羡慕','8787双','304','彰显主','','345565533352123','E403','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z305','','','','父，我知道我的一生，','Z','F大调6/4','羡慕','868686','305','为主舍己','','5333234275111712','NS12','',NULL,NULL,NULL);
@@ -8084,7 +8084,7 @@ INSERT INTO hymns VALUES('Z327','','','','求主洁净我的灵，','Z','降B大
 INSERT INTO hymns VALUES('Z328','','','','主，祢荣面是我所羡，','Z','降A大调6/8','羡慕','88888884','328','一般','','1765665527657655','E807','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z329','','','主，是我否？','有人已离主，别行他途，','Z','降E大调6/4','羡慕','9998副','329','一般','','333212333444323444','C329','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z330','','','','主爱长阔高深，','Z','降A大调4/4','奉献','6686','330','主爱激励','','51612165561612321','NS154','',NULL,NULL,NULL);
-INSERT INTO hymns VALUES('Z331','','','','『为祢，我流宝血，','Z','C大调6/8','奉献','666686重','331','主爱激励','','55535617655453','E436','',NULL,NULL,NULL);
+INSERT INTO hymns VALUES('Z331','','','','『为祢，我流宝血，','Z','C大调6/8','奉献','666686重','331','主爱激励','','55535617655453','C331','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z332','','','','哦，那不肯放我之爱，','Z','降A大调4/4','奉献','88886','332','主爱激励','','555567117777712354','E432','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z333','','','祢是千万人中之第一人！','祢的灵岂非已见祂过？','Z','降B大调6/4','奉献','99109副','333','主的荣美吸引','','551117126667777651','E437','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z334','','','绝对分别出来，','绝对分别出来，','Z','G大调4/4','奉献','6565双副','334','分别归主','','3332164321752343121765','E439','',NULL,NULL,NULL);
@@ -8355,7 +8355,7 @@ INSERT INTO hymns VALUES('Z600','','','','圣徒实际活在一起，','Z','F大
 INSERT INTO hymns VALUES('Z601','','','','神子基督和','Z','F大调4/4','召会','11 11 11 11','601','合一','','33234332123','E832','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z602','','','','主阿，祢是房角首石，','Z','降B大调4/4','召会','8787双','602','根基','','11335432254343221','E834','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z603','','','','神，我赞美祢的计画，','Z','F大调2/2','召会','8888','603','建造','','1123234323','E837','',NULL,NULL,NULL);
-INSERT INTO hymns VALUES('Z604','','','','主，祢不仅是陶人，','Z','降E大调6/4','召会','7777双重','604','建造','','12334433455432','E839','',NULL,NULL,NULL);
+INSERT INTO hymns VALUES('Z604','','','','主，祢不仅是陶人，','Z','降E大调6/4','召会','7777双重','604','建造','','12334433455432','C604','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z605','','','','求主向我吹气，','Z','G大调3/4','召会','6686','605','建造','','323432212321','E842','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z606','','','','救我脱离自己、天然，','Z','F大调3/2','召会','8787双','606','建造','','345565533352123','E840','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z607','','','','主阿，发言！','Z','降E大调3/4','召会','8887','607','建造','','1543154356176545','E844','',NULL,NULL,NULL);
@@ -8373,7 +8373,7 @@ INSERT INTO hymns VALUES('Z618','','','','圣徒在基督里，','Z','F大调4/4
 INSERT INTO hymns VALUES('Z619','','','随著活物的行踪，','出于神性的活物，','Z','C大调4/4','召会','777777副','619','配搭','','55153455566665','C619','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z620','','','','圣灵的大云，','Z','G大调6/4','召会','108108','620','配搭(以西结第一章)','','533343222322111176','C620','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z621','','','','福哉以爱联系，','Z','F大调3/4','召会','6686','621','交通','','3313272111611517','E860','',NULL,NULL,NULL);
-INSERT INTO hymns VALUES('Z622','','','','弟兄和睦同居，','Z','降E大调2/2','召会','6464双','622','交通','','55655655153335432','E855','',NULL,NULL,NULL);
+INSERT INTO hymns VALUES('Z622','','','','弟兄和睦同居，','Z','降E大调2/2','召会','6464双','622','交通','','55655655153335432','C622','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z623','','','','我们呼吸天上空气，','Z','G大调3/4','召会','8686','623','交通','','513132165','C623','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z624','','','前来展览基督，','每逢聚集带来基督，','Z','E大调6/8','聚会','8886副','624','展览基督','','1333432135556523','E864','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z625','','','','主阿，我们聚集祢前，','Z','降E大调3/4','聚会','888888','625','在主同在中','','5535511765','C625','',NULL,NULL,NULL);
@@ -8392,7 +8392,7 @@ INSERT INTO hymns VALUES('Z637','','','争战要在身体里面，','争战要�
 INSERT INTO hymns VALUES('Z638','','','','我神是我大能堡垒，','Z','C大调4/4','属灵的争战','特','638','以神为堡垒','','1115671765','E886','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z639','','','','如果争战凶猛，','Z','F大调2/2','属灵的争战','6464','639','赞美','','5533125645','E876','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z640','','','','我对撒但总是说：','Z','降E大调4/4','属灵的争战','8787双','640','顺服','','33323451532346543','E880','',NULL,NULL,NULL);
-INSERT INTO hymns VALUES('Z641','','','','今日战争凶猛，','Z','降E大调2/2','属灵的争战','6464双','641','因主的再来','','111336651432','E893','',NULL,NULL,NULL);
+INSERT INTO hymns VALUES('Z641','','','','今日战争凶猛，','Z','降E大调2/2','属灵的争战','6464双','641','因主的再来','','111336651432','C641','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z642','','','','当奉耶稣这名站住，','Z','F大调4/4','属灵的争战','8686双','642','穿上神的军装','','513331355553222123','E887','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z643','','','','得胜、得胜，阿利路亚！','Z','C大调4/4','属灵的争战','8886','643','借主的得胜','','555554351233321','E1017','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z644','','','阿利路亚，耶稣得胜！','阿利路亚，耶稣得胜！','Z','D大调2/4','属灵的争战','8585副','644','借主的得胜','','5653121656532','E890','',NULL,NULL,NULL);
@@ -8705,7 +8705,7 @@ INSERT INTO hymns VALUES('ZS501','Adapted','Ira David Sankey (1840-1908)','','�
 INSERT INTO hymns VALUES('ZS502','Adapted','','','当神将那被掳的带回锡安，','ZS','F大调4/4','神将被掳的带回锡安','特','502','','2/4','51355654355','CS502','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS503','Adapted','Anthony Johnson Showalter (1858-1924)','','落到巴比伦，','ZS','A大调4/4','回耶路撒冷','10.9.10.9. with chorus.','503','','4/4','3332122216','E1252','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS504','Adapted','','','我已拣选了锡安，','ZS','G大调6/4','我已拣选了锡安','特','504','','6/4','555321651232','E1338','',NULL,NULL,NULL);
-INSERT INTO hymns VALUES('ZS505','Adapted','R. L.','','耶和华所救赎的民','ZS','降A大调4/4','歌唱到来锡安','特','505','','4/4','55635635635','E1341','',NULL,NULL,NULL);
+INSERT INTO hymns VALUES('ZS505','Adapted','R. L.','','耶和华所救赎的民','ZS','降A大调4/4','歌唱到来锡安','特','505','','4/4','55635635635','CS505','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS506','Adapted','','','当周游，当周游锡安，','ZS','D大调6/8','当周游锡安','9.7.9.7. with repeat.','506','','6/8','566617665','E1223','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS507','Adapted','Charles Price Jones (1865-1949)','阿利路亚！阿利路亚！','聚集在耶路撒冷，','ZS','C大调4/4','聚集在耶路撒冷','特','507','','4/4','34555553211765','E1251','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS508','Adapted','James Milton Black (1856-1938)','','哦，基督有一荣耀召会，','ZS','降A大调4/4','哦，基督有一荣耀召会','15.11.15.11. with chorus.','508','','4/4','123333321121165','E1226','',NULL,NULL,NULL);
@@ -8809,7 +8809,7 @@ INSERT INTO hymns VALUES('ZS802','Adapted','Lewis Edson (1748-1820)','','我们�
 INSERT INTO hymns VALUES('ZS803','','','','我从来不后悔','ZS','G大调4/4','我从来不后悔','6.5.6.5.D.','803','','4/4','53231511767','CS803','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS804','Adapted','','爱，作得最快，','早上有人作工，','ZS','降B大调4/4','赶工','特','804','','4/4','555653111216','CS804','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS805','Adapted','Henry Thomas Smart (1813-1879)','','基督我王正驱前，','ZS','D大调4/4','基督我王正驱前','7.6.7.6.D.','805','','4/4','5534653114562','CS805','',NULL,NULL,NULL);
-INSERT INTO hymns VALUES('ZS806','Adapted','','','向前进，向前进，','ZS','C大调2/4','向前进','特','806','','2/2','5355355356535','E1282','',NULL,NULL,NULL);
+INSERT INTO hymns VALUES('ZS806','Adapted','','','向前进，向前进，','ZS','C大调2/4','向前进','特','806','','2/2','5355355356535','CS806','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS807','','','','新局面出现，','ZS','F大调4/4','新局面出现','特','807','','4/4','53333344444','CS807','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS808','Adapted','','','从台北市地方召会，','ZS','降E大调4/4','到各城市去开展','特','808','','2/4','1355555153455421','CS808','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS809','','','','在主里刚强！','ZS','降E大调4/4','在主里刚强','特','809','','4/4','5532133217655','CS809','',NULL,NULL,NULL);
@@ -8818,7 +8818,7 @@ INSERT INTO hymns VALUES('ZS811','Adapted','Adam Geibel (1855-1933)','得胜，�
 INSERT INTO hymns VALUES('ZS812','Adapted','Lelia Naylor Morris; Frances M. Lunk (1904)','（女声）','已经得胜！','ZS','C大调4/4','已经得胜','12.10.12.10. with chorus.','812','','4/4','5111565556555','E1289','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS813','','','','赞美主，我们都在基督里','ZS','D大调4/4','得胜有余','特','813','','4/4','511171233323455515','CS813','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS814','','','','我们现在就是','ZS','e小调3/4','夸胜','特','814','','4/4','333321176613','CS814','',NULL,NULL,NULL);
-INSERT INTO hymns VALUES('ZS815','Adapted','','','瞧！我是人，','ZS','A大调4/4','瞧！我是人','特','815','','2/2','5671651165161','E1293','',NULL,NULL,NULL);
+INSERT INTO hymns VALUES('ZS815','Adapted','','','瞧！我是人，','ZS','A大调4/4','瞧！我是人','特','815','','2/2','5671651165161','CS815','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS816','Adapted','','','你知道你为何被造？','ZS','F大调4/4','你为何被造','','816','','4/4','3453231533216332','CS816','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS817','Adapted','','','你知道你为何得救，','ZS','F大调4/4','你为何得救？','','817','','4/4','3453231533216332','CS817','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS818','Adapted','','','人生意义是何在？','ZS','C大调2/4','人生意义','7.7.7.7.D.','818','','2/4','51643123167121','E1326','',NULL,NULL,NULL);
@@ -8896,7 +8896,7 @@ INSERT INTO hymns VALUES('ZS147','','','主阿！祢话离我并不远,','我神
 INSERT INTO hymns VALUES('ZS148','Howard Higashi (1937-1998)','Howard Higashi (1937-1998)','子同著父,','子同著父并凭著灵而来,','ZS','C大调','灵与生命','','148','','3/4','51111235556522543','NS10060','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS149','','','何其甜美而亲密,','在创世之前,神就豫定了我们,','ZS','C大调','灵与生命','特','149','','6/4','53212353111765','CS149','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS150','','','','灵里贫穷的人有福了,','ZS','D大调','灵与生命','特','150','','4/4','3334534565433345432','CS150','',NULL,NULL,NULL);
-INSERT INTO hymns VALUES('ZS248','Charles Wesley (1707-1788)','Traditional American melody Daniel Brink Towner','','兴起！我魂,兴起！','ZS','G大调','享受基督','6.6.6.6.8.8.','248','','3/4','51712323443','E300','',NULL,NULL,NULL);
+INSERT INTO hymns VALUES('ZS248','Charles Wesley (1707-1788)','Traditional American melody Daniel Brink Towner','','兴起！我魂,兴起！','ZS','G大调','享受基督','6.6.6.6.8.8.','248','','3/4','51712323443','CS248','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS249','Albert Benjamin Simpson (1843-1919)','George Coles Stebbins (1846-1945)','耶稣是首先,','一切变迁中有一位,','ZS','Ab大调','享受基督','特','249','','4/4','34555565112165','E514','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS250','Albert Benjamin Simpson (1843-1919)','Albert Benjamin Simpson (1843-1919)','请来畅饮于活水泉源,','我已寻得一生命泉源,','ZS','C大调','享受基督','9.8.9.8.D.','250','','6/4','12343232156551345','E523','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS251','Adapted','Anthony Johnson Showalter (1858-1924)','形像,形像─','在圣经开始,神已经启示,','ZS','G大调','享受基督','10.9.10.9. with chorus.','251','','4/4','3332122216','E1144','',NULL,NULL,NULL);
@@ -8913,7 +8913,7 @@ INSERT INTO hymns VALUES('ZS333','Madame Jeanne-Marie Bouvier de la Motte-Guyon 
 INSERT INTO hymns VALUES('ZS334','','','','哦,主耶稣愿祢吸引我,','ZS','降E大调','爱慕耶稣','特','334','','4/4','51321231655132132','CS334','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS335','Gerhard Tersteegen (1697-1769); Translated by Emma Frances Shuttleworth Bevan (1827-1909)','John Stainer (1840-1901)','','人的心哪,祢爱甚么?','ZS','F大调','爱慕耶稣','8.7.8.7.','335','','4/4','31555117136714332','E547','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS336','Howard Higashi (1937-1998)','Howard Higashi (1937-1998)','何处寻祂─主耶稣?','请告诉我,祂被移到何处?','ZS','降E大调','爱慕耶稣','','336','','4/4','5124321233','NS10051','',NULL,NULL,NULL);
-INSERT INTO hymns VALUES('ZS337','Chinese; Adapted by E. C.','','','已过二十世纪以来，','ZS','D大调','爱慕耶稣','','337','','4/4','5111235321223432122','NS309','',NULL,NULL,NULL);
+INSERT INTO hymns VALUES('ZS337','Chinese; Adapted by E. C.','','','已过二十世纪以来，','ZS','D大调','爱慕耶稣','','337','','4/4','5111235321223432122','CS337','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS338','','','','主耶稣，我是真爱祢，愿意单纯，','ZS','A大调','爱慕耶稣','','338','','4/4','1234346511645','NS211','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS339','Howard Higashi (1937-1998)','Howard Higashi (1937-1998)','袮爱困迫，我愿奉献我所有，','主，袮保守我心永真诚，','ZS','降E大调','爱慕耶稣','','339','','4/4','123321235','NS10052','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS340','Howard Higashi (1937-1998)','Howard Higashi (1937-1998)','主,我真爱祢,日益深挚。','主,我爱祢逐日益深挚,','ZS','F大调','爱慕耶稣','','340','','4/4','533221236','NS10065','',NULL,NULL,NULL);
@@ -9005,7 +9005,7 @@ INSERT INTO hymns VALUES('ZS853','Fanny Jane Crosby (1820-1915)','William Howard
 INSERT INTO hymns VALUES('ZS854','Phoebe Worrell Palmer (1807-1874)','Phoebe Palmer Knapp (1839-1908)','我见血泉流自加略','洗罪之泉何其深广,','ZS','降E大调','事奉与福音','8.6.8.6. with chorus.','854','','3/2','13531611665532','E1010','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS855','Adapted','Anonymous','','岂能不高声颂扬?','ZS','F大调','事奉与福音','7.7.7.7.','855','','4/4','32143212176543','E1124','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS856','F. S.','','耶稣流宝血,成就平息;','前困深牢中,全然无望;','ZS','G大调','事奉与福音','特','856','','4/4','111116666771271165','E1131','',NULL,NULL,NULL);
-INSERT INTO hymns VALUES('ZS857','Adapted','','','应当宣扬,宣扬主话使国度来临;','ZS','Ab大调','事奉与福音','特','857','','2/2','5671651165161','E1294','',NULL,NULL,NULL);
+INSERT INTO hymns VALUES('ZS857','Adapted','','','应当宣扬,宣扬主话使国度来临;','ZS','Ab大调','事奉与福音','特','857','','2/2','5671651165161','CS857','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS858','Adapted','Lewis Edson (1748-1820)','','高品福音,无上福祉,','ZS','F大调','事奉与福音','8.8.8.8.D.(A)','858','','6/8','1151313543532121','E1292','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS859','','','','福音的交通,我们同有分,','ZS','Ab大调','事奉与福音','10.6.10.6.D.','859','','4/4','5345133231611215','E1295','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS860','','','福音号角在吹响，真理旌旗在飘扬。','去！使万民作主的门徒，教导神圣的真理，','ZS','E大调','事奉与福音','','860','','4/4','51113455556654565','CS860','',NULL,NULL,NULL);
