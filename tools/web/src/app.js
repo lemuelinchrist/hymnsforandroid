@@ -1670,10 +1670,16 @@ function sheetKeys(getSheet) {
 }
 
 function sheetPanel(pane, hymn, {full, stopTune, onplay, dockHost = null, dockActive = true} = {}) {
-  const note = hymn.sheetId !== hymn.id
-    ? h('p', {class: 'sheet-from'}, trh('Music of {0} ({1})', h('a', {href: '#/h/' + hymn.sheetId.replace(/_[an]\d+$/, '')}, hymn.sheetId), BY_CODE[splitId(hymn.sheetId.replace(/_[an]\d+$/, '')).group].name),
-      hymn.lyricsId ? tr(', with the words of {0}', hymn.id) : '')
-    : null;
+  // "Music of E1358 (English), with the words of C664": under the sheet of another hymn; it follows the tune that is shown
+  const baseOf = (id) => id.replace(/_[an]\d+$/, '');   // the sheet of a second tune (E501_a1) belongs to its hymn
+  const note = h('p', {class: 'sheet-from'});
+  const setNote = (sheetId, words) => {
+    const base = baseOf(sheetId);
+    note.hidden = base === hymn.id;
+    if (note.hidden) return;
+    note.replaceChildren(trh('Music of {0} ({1})', h('a', {href: '#/h/' + base}, sheetId), BY_CODE[splitId(base).group].name), words ? tr(', with the words of {0}', hymn.id) : '');
+  };
+  setNote(hymn.sheetId, !!hymn.lyricsId);
   let inner = null, dead = false, failed = false, pendingTune = null;
   const curDock = {host: dockHost, active: dockActive};
   const opts = {
@@ -1685,7 +1691,7 @@ function sheetPanel(pane, hymn, {full, stopTune, onplay, dockHost = null, dockAc
       const params = Object.assign(Object.fromEntries([...route.params].filter(([k]) => !['v', 'staff', 't', 'z'].includes(k))), sheet);
       quietly(href('/' + route.parts[0] + '/' + hymn.id, params));
     },
-    full, tune: DB.tuneFile(hymn), note,
+    full, tune: DB.tuneFile(hymn), note, onTune: setNote,
     pinch: matchMedia('(pointer: coarse)').matches,   // a phone or tablet: two fingers on the sheet change its size, not the page's zoom
     exit: full ? {icon: 'close', title: tr('Back to the lyrics (Esc)'), href: href('/h/' + hymn.id)} : null,
     sheetOnly: full ? null : (params) => go(href('/sheet/' + hymn.id, params)),

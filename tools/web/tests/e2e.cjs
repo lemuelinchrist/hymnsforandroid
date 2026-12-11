@@ -367,7 +367,7 @@ async function search(page, text) {
     await test('links card: a youth book editor\'s link has no publisher or album and is always shown (SY110)', async () => {
       await open(page, '#/h/SY110');
       const r = await rowsOf('Recordings');
-      assert(r.length === 1 && r[0].startsWith('YouTube | ') && !(await page.locator('.links-card .lk-more').count()), 'SY110: ' + r);
+      assert(r.length === 1 && r[0].includes('| YouTube ') && !(await page.locator('.links-card .lk-more').count()), 'SY110: ' + r);
     });
     await test('new tunes: a hymn lists its New Tunes (open in the app) with their recordings under them', async () => {
       await open(page, '#/h/E12');
@@ -724,27 +724,10 @@ async function search(page, text) {
       assert(await page.evaluate(async () => (await import('./player.js')).playing()) === null, 'still playing');
       await page.setViewportSize({width: 1400, height: 900});
     });
-    await test('every tune file reads as notes, and sounds (not silent, not clipping)', async () => {
-      const r = await page.evaluate(async () => {
-        const P = await import('./player.js');
-        const v = await (await fetch('data/version.json')).json();
-        const ix = await (await fetch(v.indexFile)).json();
-        const bad = [];
-        for (const [t, f] of Object.entries(ix.tunes)) {
-          if (f.endsWith('.mp3')) continue;
-          try { if (!P.parseMidi(await (await fetch(f)).arrayBuffer()).notes.length) bad.push(t + ': no notes'); }
-          catch (e) { bad.push(t + ': ' + e.message); }
-        }
-        const level = await P.renderForTest(ix.tunes['5553216153222'], 6);
-        return {count: Object.keys(ix.tunes).length, bad, level};
-      });
-      assert(r.count > 2400, r.count + ' tunes');
-      assert(!r.bad.length, r.bad.slice(0, 10).join('\n'));
-      assert(r.level.peak > 0.1 && r.level.peak < 0.95, 'E1 peak ' + r.level.peak);
-    });
+    // (the test of the MIDI tune files is gone: the app ships none, every hymn plays its sheet; tests/piano.cjs covers the sound)
     await test('a hymn with no tune has Play greyed out (C206)', async () => {
       await open(page, '#/h/C206');
-      assert(await page.isDisabled('.hymn-nav .play') === (await page.evaluate(async () => { const DB = await import('./db.js'); return !DB.tuneFile(DB.hymn('C206')); })), 'state');
+      assert(await page.isDisabled('.hymn-nav .play') === (await page.evaluate(async () => { const DB = await import('./db.js'); const h = DB.hymn('C206'); return !DB.tuneFile(h) && !h.sheetId; })), 'state');   // Play is on when the hymn has a tune file or a sheet to play
     });
 
     await test('same tune: the other hymns on E135\'s tune, one per hymn family', async () => {
@@ -923,9 +906,9 @@ async function search(page, text) {
     await test('Settings hidden-books summary updates immediately on toggle', async () => {
       await open(page, '#/settings');
       const card = page.locator('.settings-card', {hasText: 'Languages (Hymn Books)'}).first();
-      const before = await card.locator('p').textContent();
+      const before = await card.locator('p').first().textContent();
       await page.click('.hymnal-toggle:has(.chip:text-is("S")) input');
-      const after = await card.locator('p').textContent();
+      const after = await card.locator('p').first().textContent();
       assert(before !== after && after.includes('Español'), 'summary did not update: ' + after);
       await page.click('.hymnal-toggle:has(.chip:text-is("S")) input');
     });

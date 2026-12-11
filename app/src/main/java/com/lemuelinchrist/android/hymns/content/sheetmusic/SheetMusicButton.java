@@ -62,7 +62,7 @@ public class SheetMusicButton extends ContentComponent<ImageButton> {
         }
     }
 
-    private static String serializeTunes(List<HymnTune> tunes) {
+    public static String serializeTunes(List<HymnTune> tunes) {
         JSONArray arr = new JSONArray();
         for (HymnTune t : tunes) {
             try {

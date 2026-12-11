@@ -89,7 +89,9 @@ public class ChordEditsBackup {
         try {
             for (ChordEdits.Sheet sheet : edited) {
                 View row = LayoutInflater.from(activity).inflate(R.layout.chord_edits_row, rows, false);
-                Hymn hymn = hymnsDao.get(sheet.id);
+                // the sheet of a second tune (E1340_a1) belongs to its hymn: that gives the title and the tune menu
+                String hymnId = sheet.id.replaceFirst("_[an]\\d+$", "");
+                Hymn hymn = hymnsDao.get(hymnId);
                 String firstLine = hymn == null || hymn.getFirstStanzaLine() == null ? "" : " – " + hymn.getFirstStanzaLine().trim().replaceAll("[,;:]+$", "");
                 ((TextView) row.findViewById(R.id.chordEditsHymn)).setText(sheet.id + firstLine);
                 ((TextView) row.findViewById(R.id.chordEditsDetail)).setText(
@@ -99,6 +101,11 @@ public class ChordEditsBackup {
                     dialog.dismiss();
                     Intent intent = new Intent(activity, SheetMusicActivity.class);
                     intent.putExtra("selectedHymnId", sheet.id);
+                    if (hymn != null && !hymnId.equals(sheet.id)) {
+                        intent.putExtra("lyricsHymnId", hymnId);
+                        java.util.List<com.lemuelinchrist.android.hymns.entities.HymnTune> tunes = hymn.getAllTunes();
+                        if (tunes.size() > 1) intent.putExtra("tunesJson", com.lemuelinchrist.android.hymns.content.sheetmusic.SheetMusicButton.serializeTunes(tunes));
+                    }
                     activity.startActivity(intent);
                 });
                 rows.addView(row);

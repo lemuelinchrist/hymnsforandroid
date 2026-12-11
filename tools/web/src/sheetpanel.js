@@ -232,7 +232,8 @@ export function createSheetPanel(pane, o) {
     updateTuneBtn();
     view.piano = pianoChoice().choice;
     view.strum = strumPick().choice;
-    view.show(activeSheetId, state, o.lyricsId, activeSheetId === mainSheetId);
+    const shown = view.show(activeSheetId, state, o.lyricsId, activeSheetId === mainSheetId);
+    if (o.onTune) shown.then(() => { if (activeSheetId === nextSheetId) o.onTune(nextSheetId, !!view.lyricsShown); });
     if (o.onParams) o.onParams(sheetParams());
     if (dock) dock.refresh();
   }
