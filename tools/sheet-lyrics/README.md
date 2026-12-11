@@ -50,3 +50,15 @@ ends with `_`, two syllables sung on one note are joined with `‿`, and a word 
 Every phrase line must use exactly as many notes as the English phrase above it has. When the override puts lines of other French stanzas under the notes (the French book splits the song differently), a line `@sung 2 3` names them, so they are not printed again below the staff. When one French stanza holds more verses than the notes take, the rest goes in a block `== +2.` (plain lines), shown below the staff as verse 2. When a sheet has the same label twice with different music (two choruses), `== (C)#2` is the second one.
 
 `check` in the report means the French fits the notes but its lines do not end where the English phrases end. `hand` means the hymn was fitted in `overrides/` (`review/INDEX.md` lists them). For `FRY` (`Cantique des jeunes`), `fit_fry_chords.py` uses the chord placements in the contributor chord PDF (in the git-ignored `originals/` folder) as transposition-invariant anchors against each parent MEI sheet's `<harm>` chords, fits French syllables between chord anchors via `align.py`'s French readings, and writes the resulting `overrides/FRY<n>.txt` files so subsequent `align.py` runs keep the chord alignment without needing the PDF.
+
+## Chinese words on an English four-part sheet (`fit_melody.py`)
+
+A Chinese hymn whose tune is the same as an English hymn's can show its Chinese words under that hymn's four-part sheet
+instead of keeping a one-staff lead sheet of its own. The tune is the same when the melodies agree note for note, even if
+the key, the time or the rhythm of the two differ, so `align.py` (which counts syllables) cannot tell: the Chinese may sing
+a phrase twice, or put a syllable on the first of two slurred notes where the English puts it on the second.
+`fit_melody.py --lead <lead sheet of the Chinese hymn> --hymn C27 --twin Z27 --write` compares the steps from note to note
+and puts each Chinese syllable on the English note at the same place (a hold where the English has a syllable and the
+Chinese none). It refuses when a syllable cannot be placed (a repeated phrase, other notes): that hymn keeps its lead
+sheet (`sheetMei/<id>.mei`, with the simplified twin as its child). Run `python3 tools/tune-sheets/verify.py` afterwards.
+The viewer swaps the English sheet's chorus marks (the Chorus box, `(C)`) for 副 under Chinese words.

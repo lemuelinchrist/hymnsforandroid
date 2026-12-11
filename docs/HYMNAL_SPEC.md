@@ -1048,6 +1048,7 @@ Applied before rendering (`applyLyrics` in `tools/web/src/sheet.js`), for **vers
   `[text, wordpos, 'u']` = held over the next note (extender, `con="u"`);
   `0` = this note has no syllable (the previous one is held): remove its verse-1 element.
   Note IDs not in `syl` keep the original syllable.
+- Chinese words (any syllable with Chinese characters) under an English sheet also turn the sheet's chorus marks into 副: the `Chorus` box and the `(C)` label before the first word (`(C)` is removed). A Chinese hymn with the same tune as an English one (`tools/sheet-lyrics/fit_melody.py`) uses the English sheet this way; one whose melody differs keeps a one-staff sheet of its own, and its simplified twin (`Z`/`ZS`) is a child of it.
 - CJK text: remove the `‿` tie sign (two characters simply sit on one note).
 - Replace main title with `title`, subtitle with `subtitle` (or empty).
 - Replace `<back>` with a new `div[@type='verses']` built from `verses`.
