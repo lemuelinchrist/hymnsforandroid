@@ -104,6 +104,10 @@ function applyLyrics(xml, o) {
       else syl.removeAttribute('con');
     }
   }
+  // a Chinese sheet's chorus box (副) says "Chorus" under words that are not Chinese
+  if (o.syl && !Object.values(o.syl).some((s) => CJK.test(Array.isArray(s) ? s[0] : String(s)))) {
+    for (const r of Array.from(doc.getElementsByTagNameNS(MEI_NS, 'rend'))) if (r.textContent.trim() === '副') r.textContent = 'Chorus';
+  }
   for (const t of Array.from(doc.getElementsByTagNameNS(MEI_NS, 'title'))) {
     if (t.getAttribute('type') === 'main' && o.title) t.textContent = o.title;
     if (t.getAttribute('type') === 'subordinate') t.textContent = o.subtitle || '';
