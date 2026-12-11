@@ -8699,7 +8699,7 @@ INSERT INTO hymns VALUES('ZS424','Adapted','William Augustine Ogden (1841-1897)'
 INSERT INTO hymns VALUES('ZS425','','','','曙光初现，心清灵明，','ZS','E大调4/4','与主相见在清晨','特','425','','4/4','511123666332121217','CS425','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS426','','','','我们是一粒粒『麦子』，','ZS','e小调4/4','我们是一粒粒『麦子』','特','426','','4/4','312321177127121776','CS426','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS427','Adapted','','愿神这永远经纶异象，','主呼召我们在这里，','ZS','D大调4/4','为神永远的经纶','','427','','4/4','5555543144424275','NS28','',NULL,NULL,NULL);
-INSERT INTO hymns VALUES('ZS428','','','','让我爱而不受感戴，','ZS','e小调4/4','让我爱','','428','','4/4','336617665671132117','NS474','','NS474,',NULL,NULL);
+INSERT INTO hymns VALUES('ZS428','','','','让我爱而不受感戴，','ZS','e小调4/4','让我爱','','428','','4/4','336617665671132117','CS428','','NS474,',NULL,NULL);
 INSERT INTO hymns VALUES('ZS429','','','','主阿，在那清晨， 祢去海边等待彼得；','ZS','降E大调','追求与长进','特','429','','4/4','53345752123453','CS429','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS501','Adapted','Ira David Sankey (1840-1908)','','今从律法转向基督，','ZS','E大调6/8','基督乃是殿，城，与地','8.8.8.6. with chorus.','501','','6/8','1333432135556523','E1224','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS502','Adapted','','','当神将那被掳的带回锡安，','ZS','F大调4/4','神将被掳的带回锡安','特','502','','2/4','51355654355','CS502','',NULL,NULL,NULL);

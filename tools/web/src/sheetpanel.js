@@ -37,7 +37,9 @@ export function createSheetPanel(pane, o) {
   const {full = false, stopTune = () => Player.stop(), onplay = () => {}} = o;
   const tunes = Array.isArray(o.tunes) && o.tunes.length > 1 ? o.tunes : [];
   let activeSheetId = o.sheetId;
-  const mainSheetId = o.sheetId;   // the hymn's own sheet: its translation words fit only there
+  // the hymn's own sheet (its translation words fit only there), which is not the sheet the viewer opened on when a
+  // tune's Sheet button opened it
+  const mainSheetId = (tunes.find((t) => t.kind === 'main') || {}).sheet || o.sheetId;
   const tuneLabel = (t) => !t ? '' : t.kind === 'alternate' ? (t.name ? tr('Alternate - {0}', tr(t.name)) : tr('Alternate {0}', t.ord)) : t.kind === 'new' ? tr('New Tune - {0}', t.sheet) : t.name ? tr(t.name) : tr('Main tune');
   const currentTune = () => tunes.find((t) => t.sheet === activeSheetId) || tunes[0] || null;
   const p = o.params || new URLSearchParams();
@@ -53,8 +55,9 @@ export function createSheetPanel(pane, o) {
   };
   // Original (the four voices) is a choice for the hymn at hand: it is not kept, the next hymn opens at the level that was kept before
   let keptLevel = state.simplify;
+  let levelForced = false;   // Edit chords put a four-voice sheet at Medium: that is not the reader's own choice, so it is not kept
   const keep = () => {
-    if (state.simplify !== 'original') keptLevel = state.simplify;
+    if (state.simplify !== 'original' && !levelForced) keptLevel = state.simplify;
     store.set('sheet', {guitar: state.guitar, staff: state.staff, scale: state.scale, hands: state.hands, melody: state.melody, simplify: keptLevel});
   };
 
@@ -298,6 +301,7 @@ export function createSheetPanel(pane, o) {
     if (on) {
       // a sheet with its four voices is edited at its Medium level: those are the chords that are changed (Original is named from the voices)
       const level = view.voiced && levelOf(state) !== 'medium' ? {simplify: 'medium'} : {};
+      if (level.simplify) levelForced = true;
       Object.assign(state, {guitar: false, staff: true, original: false}, level);
       if (!editor) {
         editor = createEditor(view, {onclose: () => setEdit(false)});
@@ -317,6 +321,7 @@ export function createSheetPanel(pane, o) {
   function set(changes) {
     if (view.editing && (changes.guitar || changes.staff === false || changes.original || ('simplify' in changes && view.voiced && levelOf(changes) !== 'medium'))) setEdit(false);
     const handsOn = changes.hands === true && !state.hands;
+    if ('simplify' in changes) levelForced = false;   // the reader chose a level
     Object.assign(state, changes);
     state.shift = Math.max(-MAX_SHIFT, Math.min(MAX_SHIFT, state.shift));
     state.scale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, state.scale));
@@ -380,7 +385,8 @@ export function createSheetPanel(pane, o) {
   view.onchange = (st, info) => updateBar(info);
   view.onedited = () => { updateBar(); if (editor) editor.refresh(); };
   updateBar();
-  view.show(activeSheetId, state, o.lyricsId, activeSheetId === mainSheetId);
+  const opened = view.show(activeSheetId, state, o.lyricsId, activeSheetId === mainSheetId);
+  if (o.onTune && tunes.length && activeSheetId !== mainSheetId) opened.then(() => o.onTune(activeSheetId, !!view.lyricsShown));
 
   const onTheme = paperLook;
   themeListeners.add(onTheme);

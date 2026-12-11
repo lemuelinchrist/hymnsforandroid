@@ -118,6 +118,40 @@ def main():
                         parent = json.load(f).get('parent')
                     if parent != sheet_map[hid]:
                         errors.append(f'{hid}.json parent={parent} != DB hymns.sheet={sheet_map[hid]}')
+        # a words file must fit the sheet its hymn really shows: a hymn without a sheet of its own shows its parent's
+        # (the first one up the parent chain). A words file fitted to another sheet puts words on notes it does not have.
+        parent_of = dict(con.execute("select _id, parent_hymn from hymns"))
+        info = {r[0]: ((r[1] or '').strip(), r[2]) for r in con.execute("select _id, tune, new_tune from hymns")}
+
+        def own_tune(hid):
+            # a child with another tune (or a New Tune of an old hymn) does not show its parent's sheet; the app finds one
+            par = parent_of.get(hid)
+            if par not in info:
+                return False
+            (a, an), (b, bn) = info[hid], info[par]
+            if an == 1 and bn != 1:
+                return True
+            return bool(a and b and a != '0' and b != '0' and a != b and not a.startswith(b) and not b.startswith(a))
+        mei_ids = {}
+        for path in sorted(glob.glob(os.path.join(LYRICS_DIR, '*.json'))):
+            hid = os.path.basename(path)[:-5]
+            with open(path, encoding='utf-8') as f:
+                data = json.load(f)
+            if data.get('alt') or hid in meis or hid not in parent_of or own_tune(hid):
+                continue
+            shown, seen = parent_of.get(hid), set()
+            while shown and shown not in meis and shown not in seen:
+                seen.add(shown)
+                shown = parent_of.get(shown)
+            if not shown or shown not in meis or shown == data.get('parent'):
+                continue
+            loaded = load_mei_ids(shown, mei_ids)
+            ids = loaded[0] if loaded else None
+            fields = list(data.get('syl', {})) + list(data.get('syl2', {}))
+            missing = [i for i in fields if ids is not None and i not in ids]
+            if missing:
+                errors.append(f'{hid}.json is fitted to {data.get("parent")} but the hymn shows {shown}.mei: '
+                              f'{len(missing)} note id(s) missing there, e.g. {missing[:2]}')
         if 'hymn_tunes' in tables:
             hymn_ids = {r[0] for r in con.execute('select _id from hymns')}
             ht_count = 0

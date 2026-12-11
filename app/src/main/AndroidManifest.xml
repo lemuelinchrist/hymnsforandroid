@@ -52,7 +52,7 @@
         </activity>
         <activity
             android:name=".search.SearchActivity"
-            android:configChanges="orientation|screenSize"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
             android:theme="@style/SearchTheme"
             android:windowSoftInputMode="stateVisible|adjustResize"
             android:exported="true">
@@ -64,7 +64,7 @@
         </activity>
         <activity
             android:name=".content.sheetmusic.SheetMusicActivity"
-            android:configChanges="orientation|screenSize"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
             android:theme="@style/NoActionBar"
             android:exported="true">
             <intent-filter>

@@ -167,6 +167,20 @@ const BF500 = 'id=BF500&variant=piano&accent=%230099cc&accentNight=%2333b5e5&tun
   });
   await p.ctx.close();
 
+  // CS25 has E1340 as its sheet and E1340_a1 as a second tune: its Chinese words belong under the main tune only, wherever the viewer opens
+  const tunesQ = encodeURIComponent(JSON.stringify([{sheet: 'E1340', kind: 'main', ord: 0}, {sheet: 'E1340_a1', kind: 'alternate', ord: 1, name: null}]));
+  p = await phone('id=E1340_a1&lyrics=CS25&tunes=' + tunesQ + '&theme=light&lang=en');
+  page = p.page;
+  const han = () => page.$$eval('.sheet-music svg text', (t) => t.map((x) => x.textContent).join('').match(/[\u4e00-\u9fff]/g)?.length || 0);
+  await test('opened on a second tune, a translation\'s words stay off it and come back on the main tune', async () => {
+    assert(await han() === 0, 'Chinese words on the second tune: ' + await han());
+    await page.click('.sheet-tune-btn');
+    await page.locator('.sheet-menu button').first().click();
+    for (let i = 0; i < 30 && await han() < 50; i++) await page.waitForTimeout(500);
+    assert(await han() > 50, 'Chinese words on the main tune: ' + await han());
+  });
+  await p.ctx.close();
+
   await test('no errors on the page', async () => { assert(!errors.length, errors.join(' | ')); });
   await browser.close();
   server.kill();
