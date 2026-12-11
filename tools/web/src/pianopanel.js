@@ -423,7 +423,7 @@ export function createSheetDock({player, getPiano, setPiano, getBaseHands, getSt
 
     if (tInfo) {
       const curTune = tInfo.tunes.find((t) => t.sheet === tInfo.active) || tInfo.tunes[0];
-      nameEl.replaceChildren(document.createTextNode(tInfo.label(curTune) + ' '), el('span', 'ud-caret', '▾', {'aria-hidden': 'true'}));
+      nameEl.replaceChildren(el('span', 'ud-lbl', tInfo.label(curTune)), el('span', 'ud-caret', '▾', {'aria-hidden': 'true'}));
     } else {
       nameEl.textContent = summary;
     }
