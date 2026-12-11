@@ -1008,6 +1008,12 @@ feature, file format and rules as the web app (`tools/web/README.md`, "Chord edi
   so the editor can warn "The sheet has changed since you edited bar N" when a new release changes that bar. Chords
   are stored in the original key (a chord typed while transposed is moved back), so transposing, the guitar sheet
   and the chords-over-lyrics view all use them. A bar edited back to its original chords is dropped.
+- **Four-part sheets** (the sheets with `<identifier type="parts">`: nearly every English hymn) have two sets of chords, the
+  Original ones named from the voices as they sound and the hand-made Medium ones (`<harm type="medium">`). Edits change the
+  **Medium** set only: Edit chords switches the sheet to Medium (Original and Easy are not edited), the bar the editor shows
+  and the `was` it records are the Medium chords, and an edited chord is written `type="medium-edit"` (shown as an edit,
+  kept by Easy like any edited bar). The Original level keeps showing the voices' own chords, unedited. Playback uses the
+  Medium set, so an edit changes what plays. (Chord editing was off on these sheets from 2026-11-28 until this change.)
 - **Applied** before anything else: the edited bars' `<harm>`s are replaced in the parsed MEI; new ones get
   `type="edit"` (drawn red). An edit the sheet itself now has (sent in and put into the sheets; `dim`/`°` and
   `aug`/`+` count as the same) is forgotten on the device.

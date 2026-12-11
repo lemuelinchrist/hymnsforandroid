@@ -100,7 +100,7 @@ export function createSheetPanel(pane, o) {
       if (state.scale > MIN_SCALE) items.push({icon: 'zoomOut', label: tr('Smaller'), run: () => set({scale: state.scale - 5})});
       if (state.scale < MAX_SCALE) items.push({icon: 'zoomIn', label: tr('Bigger'), run: () => set({scale: state.scale + 5})});
     }
-    if (!view.chordsOnly && !view.voiced) items.push({icon: 'edit', label: view.editing ? tr('Stop editing chords') : tr('Edit chords'), run: () => setEdit(!view.editing)});
+    if (!view.chordsOnly) items.push({icon: 'edit', label: view.editing ? tr('Stop editing chords') : tr('Edit chords'), run: () => setEdit(!view.editing)});
     if (view.chorale && !view.chordsOnly && !view.editing && (state.guitar || fit >= 5)) items.push({icon: 'edit', label: tr('Simplify chords'), checked: levelOf(state) !== 'original', run: () => simplifyMenu(bMore)});
     if (view.hasEdits()) items.push({icon: 'original', label: tr('Original chords'), checked: !!state.original, run: () => set({original: !state.original})});
     if (state.shift || state.scale !== DEFAULT_SCALE) items.push({icon: 'reset', label: tr('Original key and size'), run: () => set({shift: 0, scale: DEFAULT_SCALE})});
@@ -296,12 +296,14 @@ export function createSheetPanel(pane, o) {
     document.body.classList.remove('bars-away');
     if (on && dock) dock.show('hidden');
     if (on) {
-      Object.assign(state, {guitar: false, staff: true, original: false});
+      // a sheet with its four voices is edited at its Medium level: those are the chords that are changed (Original is named from the voices)
+      const level = view.voiced && levelOf(state) !== 'medium' ? {simplify: 'medium'} : {};
+      Object.assign(state, {guitar: false, staff: true, original: false}, level);
       if (!editor) {
         editor = createEditor(view, {onclose: () => setEdit(false)});
         bookColour(editor.el);
       }
-      view.setEditing(true, {guitar: false, staff: true, original: false});
+      view.setEditing(true, {guitar: false, staff: true, original: false, ...level});
       editor.open();
     } else {
       if (editor) editor.close();
@@ -313,7 +315,7 @@ export function createSheetPanel(pane, o) {
   }
 
   function set(changes) {
-    if (view.editing && (changes.guitar || changes.staff === false || changes.original)) setEdit(false);
+    if (view.editing && (changes.guitar || changes.staff === false || changes.original || ('simplify' in changes && view.voiced && levelOf(changes) !== 'medium'))) setEdit(false);
     const handsOn = changes.hands === true && !state.hands;
     Object.assign(state, changes);
     state.shift = Math.max(-MAX_SHIFT, Math.min(MAX_SHIFT, state.shift));

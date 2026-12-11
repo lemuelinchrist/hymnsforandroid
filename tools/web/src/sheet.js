@@ -234,8 +234,16 @@ function el(tag, cls, text) {
 // A bar is a <measure>, counted from 1 in file order. Beats are the MEI tstamps: 1 is the first beat, in units of the
 // meter's unit (quarters in 4/4, eighths in 6/8).
 
+// a voiced sheet's chords that edits change: its Medium set (<harm type="medium">, "medium-auto", or "medium-edit" once edited); the
+// Original set is named from the voices as they sound and is never edited. Any other sheet (or one with its types already stripped
+// by chordLevel) has one set: all its harms.
+const MEDIUM = /^medium/;
+const editsMedium = (doc) => isVoiced(doc) && Array.from(mei(doc, 'harm')).some((h) => MEDIUM.test(h.getAttribute('type') || ''));
+const isEditable = (h, only) => h.localName === 'harm' && (!only || MEDIUM.test(h.getAttribute('type') || ''));
+
 function scanBars(doc) {
   const bars = [];
+  const only = editsMedium(doc);
   let unit = 4, count = 4;
   // each note's pitch class too (by its own accidental, else the key's: enough for the editor's hint of which chords fit)
   const fifths = keyFifths(doc), sharp = 'FCGDAEB'.slice(0, Math.max(0, fifths)), flat = 'BEADGCF'.slice(0, Math.max(0, -fifths));
@@ -268,7 +276,7 @@ function scanBars(doc) {
       return onset;
     };
     walk(m, 1, 1);
-    bar.chords = kids(m).filter((c) => c.localName === 'harm')
+    bar.chords = kids(m).filter((c) => isEditable(c, only))
       .map((c) => [Math.round(parseFloat(c.getAttribute('tstamp') || '1') * 1000) / 1000, c.textContent])
       .sort((a, b) => a[0] - b[0]);
     return bar;
@@ -322,18 +330,20 @@ function applyPlan(doc, plan) {
 
 // replace the chords of the edited bars; the harms that are not in the original get type="edit"
 function applyEdits(doc, bars, edits) {
+  const only = editsMedium(doc);
   for (const [key, e] of Object.entries(edits)) {
     const bar = bars[parseInt(key, 10) - 1];
     if (!bar) continue;
     const staff = (mei(bar.el, 'staff')[0] || {getAttribute: () => '1'}).getAttribute('n') || '1';
-    kids(bar.el).forEach((c) => { if (c.localName === 'harm') bar.el.removeChild(c); });
+    kids(bar.el).forEach((c) => { if (isEditable(c, only)) bar.el.removeChild(c); });
     const had = new Set(bar.chords.map((c) => c[0] + ' ' + c[1]));
     e.chords.forEach(([t, text]) => {
       const h = doc.createElementNS(MEI_NS, 'harm');
       h.setAttribute('staff', staff);
       h.setAttribute('tstamp', String(t));
       h.setAttribute('place', 'above');
-      if (!had.has(t + ' ' + text)) h.setAttribute('type', 'edit');
+      if (only) h.setAttribute('type', had.has(t + ' ' + text) ? 'medium' : 'medium-edit');
+      else if (!had.has(t + ' ' + text)) h.setAttribute('type', 'edit');
       h.textContent = text;
       bar.el.appendChild(h);
     });
@@ -361,7 +371,7 @@ export function chordLevel(doc, level) {
   for (const h of Array.from(mei(doc, 'harm'))) {
     const medium = /^medium/.test(h.getAttribute('type') || '');
     if (original === medium) h.parentNode.removeChild(h);
-    else if (medium) h.removeAttribute('type');
+    else if (medium) { if (h.getAttribute('type') === 'medium-edit') h.setAttribute('type', 'edit'); else h.removeAttribute('type'); }
   }
   return doc;
 }

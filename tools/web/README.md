@@ -125,7 +125,10 @@ small Web Audio piano (`player.js`, `playScore`); starting the sheet stops the t
 On a piano sheet, **Edit chords** (in ⋯, or `E`): tap a bar, pick a beat (half beats too), then take a chord of the key
 (the buttons numbered 1 to 7, or those keys; a green line under one says it holds the melody from that beat to the
 bar's next chord), build one from the buttons, or type it. With Both hands on, the left hand follows as the chords change.
-Changed chords are red; **Original chords** (in ⋯, or `O`) hides them. Edits are stored in the original key, so transposing,
+Changed chords are red; **Original chords** (in ⋯, or `O`) hides them. A sheet with its four voices has two sets of chords
+(Original, named from the voices, and the hand-made Medium ones): Edit chords opens it at Medium and changes the Medium
+chords only (`type="medium-edit"`), so the Original level still shows the voices' own chords. The `chord_edits.py import`
+below works on the LilyPond sources and has not been made to write a four-part sheet's Medium chords, so edits of those sheets stay on the device (and in exports) for now. Edits are stored in the original key, so transposing,
 the guitar sheet and the chords-over-lyrics view use them.
 
 They are kept **on the device** (IndexedDB), per sheet. Settings → Chord edits exports them as a file

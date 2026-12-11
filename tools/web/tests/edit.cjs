@@ -181,6 +181,38 @@ const chordsOf = (page) => page.$$eval('.sheet-music g.harm', (gs) => gs.map((g)
       await other.close();
     });
 
+    await test('a sheet with its four voices: Edit chords goes to Medium, edits show at Medium and Easy, Original keeps the voices\' chords', async () => {
+      const other = await browser.newContext({viewport: {width: 1280, height: 900}});
+      const p2 = await other.newPage();
+      await open(p2, '#/sheet/E8?v=piano');
+      const level = async (label) => {
+        await p2.click('[title="Simpler chords on the sheet"]'); await p2.waitForTimeout(250);
+        await p2.locator('.sheet-menu button', {hasText: new RegExp('^\\s*' + label + '\\s*$')}).click(); await p2.waitForTimeout(900);
+      };
+      const staves = () => p2.$eval('g.measure', (m) => m.querySelectorAll(':scope > g.staff').length);
+      await level('Original');
+      assert(await staves() >= 2, 'Original does not show the four parts');
+      const orig = await chordsOf(p2);
+      await p2.click('.sheet-bar .tb.sheet-more'); await p2.click('.share-menu button:has-text("Edit chords")');
+      await p2.waitForSelector('.chord-editor:not([hidden])');
+      await p2.waitForFunction(() => document.querySelector('g.measure').querySelectorAll(':scope > g.staff').length === 1);
+      await clickBar(p2, 2);
+      await p2.click('.ce-beat:has(.bt:text-is("2½"))');
+      await p2.click('.ce-row .note:text-is("A")');
+      await p2.click('.ce-btn:text-is("7")');
+      await p2.waitForFunction(() => document.querySelectorAll('.sheet-music g.harm.edit').length === 1);
+      await p2.waitForFunction(() => /Saved/.test(document.querySelector('.ce-status').textContent), null, {timeout: 5000});
+      await p2.click('.ce-btn:text-is("Done")').catch(() => {});
+      await p2.waitForTimeout(300);
+      assert((await chordsOf(p2)).includes('A7'), 'A7 not shown at Medium');
+      await level('Easy');
+      assert((await chordsOf(p2)).includes('A7'), 'the edited bar was simplified away at Easy');
+      await level('Original');
+      assert(await staves() >= 2, 'Original does not show the four parts again');
+      assert((await chordsOf(p2)).join(' ') === orig.join(' '), 'Original chords changed: ' + (await chordsOf(p2)).join(' ') + ' vs ' + orig.join(' '));
+      await other.close();
+    });
+
     await test('no console errors', async () => { assert(!errors.length, errors.join('\n')); });
     await page.screenshot({path: path.join(DATA, 'editor.png')});
   } finally {
