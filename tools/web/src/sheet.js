@@ -86,7 +86,18 @@ function applyLyrics(xml, o) {
     const id = note.getAttributeNS(XML_NS, 'id');
     let s = o.syl && o.syl[id];
     if (s === undefined) continue;
-    const verses = Array.from(note.getElementsByTagNameNS(MEI_NS, 'verse'));
+    let verses = Array.from(note.getElementsByTagNameNS(MEI_NS, 'verse'));
+    if (s !== 0 && !verses.some((x) => x.getAttribute('n') === '1')) {
+      // a note the sheet slurs from the one before (no syllable of its own) takes one: the slur is dropped
+      const vv = doc.createElementNS(MEI_NS, 'verse');
+      vv.setAttribute('n', '1');
+      vv.appendChild(doc.createElementNS(MEI_NS, 'syl'));
+      note.appendChild(vv);
+      for (const sl of Array.from(doc.getElementsByTagNameNS(MEI_NS, 'slur'))) {
+        if ((sl.getAttribute('endid') || '') === '#' + id) sl.parentNode.removeChild(sl);
+      }
+      verses = [vv];
+    }
     for (let v = verses.length - 1; v >= 0; v--) {
       if (verses[v].getAttribute('n') !== '1') continue;
       if (s === 0) {                                  // the syllable before is held over this note: none of its own

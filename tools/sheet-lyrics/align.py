@@ -62,25 +62,29 @@ def db_stanzas(c, hid):
     return out
 
 
-def mei_slots(path):
-    """Notes that carry a syllable of verse 1, in order: [{id, label, text, wordpos, dur}]."""
+def mei_slots(path, split=None):
+    """Notes that carry a syllable of verse 1, in order: [{id, label, text, wordpos, dur}].
+    split: 'all' or a set of note ids: notes at the end of a slur that have no syllable of their own (the second note of a
+    syllable sung on two notes) also become slots, for a language that puts a syllable on each (the slur is dropped by the viewer)."""
     root = ET.parse(path).getroot()
+    slur_ends = {(sl.get('endid') or '').lstrip('#') for sl in root.iter('{%s}slur' % NS['m'])} if split else set()
     slots = []
     for note in root.iter('{%s}note' % NS['m']):
         v = None
         for verse in note.findall('m:verse', NS):
             if verse.get('n') == '1':
                 v = verse
-        if v is None:
-            continue
-        syl = v.find('m:syl', NS)
-        if syl is None:
-            continue
-        label = v.find('m:label', NS)
         try:
             dur = int(note.get('dur') or 4)
         except ValueError:
             dur = 4
+        syl = v.find('m:syl', NS) if v is not None else None
+        if syl is None:
+            nid = note.get(XMLID)
+            if split and nid in slur_ends and (split == 'all' or nid in split):
+                slots.append({'id': nid, 'label': None, 'text': '', 'wordpos': None, 'dur': dur, 'split': True})
+            continue
+        label = v.find('m:label', NS)
         slots.append({'id': note.get(XMLID), 'label': label.text if label is not None else None,
                       'text': (syl.text or ''), 'wordpos': syl.get('wordpos'), 'dur': dur})
     return slots
@@ -563,7 +567,7 @@ def override_lines(hid):
     """overrides/FR1.txt: '== 1.' starts a block; one line per phrase: words separated by spaces, syllables by '-'
     ('|' = a hyphen inside the text), a syllable ending in '_' is held over two notes, two syllables under one note are
     joined with the tie sign. Lines starting with # are comments. '@sung 2 3' names other French stanzas the override
-    put under the notes, so they are not printed again below the staff. A block '== +2.' is plain text shown below the staff
+    put under the notes, so they are not printed again below the staff. '@join': the sheet has one block for stanza 1 and the chorus after it, while the database keeps them apart. '@split all' (or '@split n6 n12') lets the second note of a slur, which the sheet gives no syllable, take one: for a language that does not slur where the sheet does. A block '== +2.' is plain text shown below the staff
     as verse 2 (the rest of a French stanza that holds two verses)."""
     path = os.path.join(OVERRIDES, hid + '.txt')
     if not os.path.exists(path):
@@ -572,6 +576,13 @@ def override_lines(hid):
     for raw in open(path, encoding='utf8'):
         raw = raw.rstrip('\n')
         if raw.startswith('#'):
+            continue
+        if raw.startswith('@split'):               # '@split all' or '@split n6 n12': slurred second notes take a syllable too
+            args = raw.split()[1:]
+            blocks['@split'] = 'all' if args == ['all'] else set(args)
+            continue
+        if raw.startswith('@join'):                # the sheet's one block holds stanza 1 and then the chorus
+            blocks['@join'] = True
             continue
         if raw.startswith('@sung'):                # '@sung 2 3': these French stanzas are under the notes too
             blocks['@sung'] = raw.split()[1:]
@@ -676,7 +687,8 @@ def build(c, hid, donor=None):
     if not parent:
         return None, err, None
     path = os.path.join(MEI, parent + '.mei')
-    segs = segments(mei_slots(path))
+    ov = override_lines(hid)
+    segs = segments(mei_slots(path, ov.get('@split')))
     en = db_stanzas(c, parent)
     fr = db_stanzas(c, hid)
     if not en.get('chorus'):                        # an unlabeled repeat: part of the previous block
@@ -696,7 +708,10 @@ def build(c, hid, donor=None):
         fr = dict(fr)                               # the English print the chorus inside stanza 1, the target apart from it
         fr['1'] = fr['1'] + fr['chorus']
         del fr['chorus']
-    ov = override_lines(hid)
+    if ov.get('@join') and fr.get('chorus') and fr.get('1'):
+        fr = dict(fr)
+        fr['1'] = fr['1'] + fr['chorus']
+        del fr['chorus']
     syl_out, problems, review = {}, [], {}
     adjust = {'hold': 0, 'merge': 0}
     quality = 'exact'
