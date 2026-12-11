@@ -176,13 +176,17 @@ def build_db(assets):
     db = sqlite3.connect(tmp)
     db.execute('attach ? as src', (src,))
     # the tables, and only the index the web app uses (the stanzas of a hymn); fewer bytes to download
-    for (sql,) in db.execute("select sql from src.sqlite_master where type = 'table' and name in ('hymns', 'stanza', 'link')"
+    for (sql,) in db.execute("select sql from src.sqlite_master where type = 'table' and name in ('hymns', 'stanza', 'link', 'hymn_tunes')"
                              ).fetchall():
         db.execute(sql)
     db.execute('create index stanza_hymn on stanza (parent_hymn, n_order)')
     db.execute('insert into hymns select * from src.hymns')
     db.execute('insert into stanza select * from src.stanza')
     db.execute('insert into link select * from src.link')
+    if db.execute("select 1 from src.sqlite_master where type='table' and name='hymn_tunes'").fetchone():
+        db.execute('insert into hymn_tunes select * from src.hymn_tunes')
+        db.execute('create index if not exists hymn_tunes_hymn on hymn_tunes (hymn_id, ord)')
+        db.execute('create index if not exists hymn_tunes_tune on hymn_tunes (tune)')
     # the old name and shape of the piano videos (table `tune`), for pages still running the previous build while the new
     # data downloads; they reload into the new build within seconds. Safe to remove in a later version.
     db.execute("create view tune as select hymn_id as _id, label as comment,"
@@ -275,6 +279,17 @@ def build_hymn_shards(assets, groups, sheet_ids, lyric_ids, tunes):
     links = {}
     for r in con.execute('select hymn_id, kind, label, album, instrumental, url from link order by hymn_id, n_order, kind'):
         links.setdefault(r['hymn_id'], []).append(dict(r))
+    hymn_tunes_by_hymn = {}
+    hymn_tunes_by_code = {}
+    if con.execute("select 1 from sqlite_master where type='table' and name='hymn_tunes'").fetchone():
+        for r in con.execute("select hymn_id, sheet, kind, ord, tune, name from hymn_tunes order by hymn_id, case kind when 'alternate' then 1 else 2 end, ord"):
+            if r['sheet'] not in sheet_ids:
+                continue
+            item = {'sheet': r['sheet'], 'kind': r['kind'], 'ord': r['ord'],
+                    'tune': (r['tune'] or '').strip() or None, 'name': (r['name'] or '').strip() or None}
+            hymn_tunes_by_hymn.setdefault(r['hymn_id'], []).append(item)
+            if item['tune'] and item['tune'] != '0':
+                hymn_tunes_by_code.setdefault(item['tune'], []).append((r['hymn_id'], item))
     con.close()
 
     def related_ids(s):
@@ -300,14 +315,15 @@ def build_hymn_shards(assets, groups, sheet_ids, lyric_ids, tunes):
     def find_sheet_by_tune(h):
         t = (h.get('tune') or '').strip()
         cands = sheets_by_tune.get(t) if (t and t != '0') else None
-        if not cands:
+        extra_cands = hymn_tunes_by_code.get(t) if (t and t != '0') else None
+        if not cands and not extra_cands:
             return None
         grp = h['group']
         twin_id = ('C' + str(h['no'])) if grp == 'Z' else (('CS' + str(h['no'])) if grp == 'ZS' else None)
         is_zh = grp in ('C', 'CS', 'Z', 'ZS')
         pid = h['parentId']
         best, best_key = None, None
-        for cid in cands:
+        for cid in (cands or ()):
             if cid == h['id']:
                 continue
             crow = raw[cid]
@@ -328,6 +344,14 @@ def build_hymn_shards(assets, groups, sheet_ids, lyric_ids, tunes):
             if best_key is None or key < best_key:
                 best_key = key
                 best = cid
+        for ehid, item in (extra_cands or ()):
+            if ehid == h['id']:
+                continue
+            rank = 8                       # after every hymn that has this tune as its own (see db.js)
+            key = (rank, item['ord'])
+            if best_key is None or key < best_key:
+                best_key = key
+                best = item['sheet']
         return best
 
     def resolve(hid, seen):
@@ -382,7 +406,12 @@ def build_hymn_shards(assets, groups, sheet_ids, lyric_ids, tunes):
             h['sheetId'] = None
         if not h['sheetId']:
             h['sheetId'] = find_sheet_by_tune(h)   # none of its own or its parent's (or no parent): a same-tune sheet
-        h['lyricsId'] = hid if (h['sheetId'] and h['sheetId'] != hid and hid in lyric_ids) else None
+        h['lyricsId'] = hid if (h['sheetId'] and hid in lyric_ids) else None
+        own_extras = [t for t in hymn_tunes_by_hymn.get(hid, ()) if t['sheet'] != h['sheetId']]
+        if own_extras:
+            h['extraTunes'] = own_extras
+        elif parent and not h['ownTune'] and parent.get('extraTunes'):
+            h['extraTunes'] = [t for t in parent['extraTunes'] if t['sheet'] != h['sheetId']]
         resolved[hid] = h
         return h
 
@@ -401,6 +430,10 @@ def build_hymn_shards(assets, groups, sheet_ids, lyric_ids, tunes):
         t = (raw[hid].get('tune') or '').strip()
         if t:
             by_raw_tune.setdefault(t, []).append((hid, pid))
+    for tcode, entries in hymn_tunes_by_code.items():
+        for ehid, _ in entries:
+            if ehid in raw:
+                by_raw_tune.setdefault(tcode, []).append((ehid, raw[ehid].get('parent_hymn')))
 
     counts = {g: len(ids) for g, ids in sorted(by_group.items())}
     prev_next = {}
@@ -510,22 +543,32 @@ def build_hymn_shards(assets, groups, sheet_ids, lyric_ids, tunes):
         recs = get_recordings(hid)
         tune_code = (h['tune'] or '').strip()
         mine = h['parentId'] or hid
-        roots, seen_roots = [], set()
-        if tune_code and tune_code != '0':
-            for r_id, r_parent in by_raw_tune.get(tune_code, ()):
-                root = r_parent or r_id
-                if root != mine and root in resolved and root not in seen_roots:
-                    seen_roots.add(root)
-                    roots.append(root)
-        same_tune = []
-        for root in roots:
-            rsp = split_id(root, group_order)
-            pick = root if (rsp and rsp[0] == grp) else related_in(root, grp)
-            if pick:
-                if pick != hid:
-                    same_tune.append({'d': summary(pick)})
-            else:
-                same_tune.append({'r': root, 'f': [summary(fid) for fid in get_family(root)]})
+        def build_same_tune(tcode):
+            roots, seen_roots = [], set()
+            if tcode and tcode != '0':
+                for r_id, r_parent in by_raw_tune.get(tcode, ()):
+                    root = r_parent or r_id
+                    if root != mine and root in resolved and root not in seen_roots:
+                        seen_roots.add(root)
+                        roots.append(root)
+            out = []
+            for root in roots:
+                rsp = split_id(root, group_order)
+                pick = root if (rsp and rsp[0] == grp) else related_in(root, grp)
+                if pick:
+                    if pick != hid:
+                        out.append({'d': summary(pick)})
+                else:
+                    out.append({'r': root, 'f': [summary(fid) for fid in get_family(root)]})
+            return out
+
+        same_tune = build_same_tune(tune_code)
+        same_tune_by_code = {}
+        if h.get('extraTunes'):
+            for et in h['extraTunes']:
+                ec = et.get('tune')
+                if ec and ec != tune_code and ec not in same_tune_by_code:
+                    same_tune_by_code[ec] = build_same_tune(ec)
 
         pv, nx = prev_next[hid]
         rec = dict(h)
@@ -541,6 +584,8 @@ def build_hymn_shards(assets, groups, sheet_ids, lyric_ids, tunes):
         rec['_inheritedLinks'] = get_inherited_links(hid, h, recs)
         rec['_newTunes'] = get_new_tunes(hid)
         rec['_sameTune'] = same_tune
+        if same_tune_by_code:
+            rec['_sameTuneByCode'] = same_tune_by_code
         shards.setdefault((grp, no_int // 100), {})[hid] = rec
 
     if skipped:

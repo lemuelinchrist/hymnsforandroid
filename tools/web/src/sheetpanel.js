@@ -35,6 +35,11 @@ function sheetPrefs() {
 //   stopTune(), onplay()    the hymn's own Play button: stop its tune; the sheet started or stopped playing
 export function createSheetPanel(pane, o) {
   const {full = false, stopTune = () => Player.stop(), onplay = () => {}} = o;
+  const tunes = Array.isArray(o.tunes) && o.tunes.length > 1 ? o.tunes : [];
+  let activeSheetId = o.sheetId;
+  const mainSheetId = o.sheetId;   // the hymn's own sheet: its translation words fit only there
+  const tuneLabel = (t) => !t ? '' : t.kind === 'alternate' ? (t.name ? tr('Alternate - {0}', tr(t.name)) : tr('Alternate {0}', t.ord)) : t.kind === 'new' ? tr('New Tune - {0}', t.sheet) : t.name ? tr(t.name) : tr('Main tune');
+  const currentTune = () => tunes.find((t) => t.sheet === activeSheetId) || tunes[0] || null;
   const p = o.params || new URLSearchParams();
   const prefs = sheetPrefs();
   const state = {
@@ -178,14 +183,14 @@ export function createSheetPanel(pane, o) {
   // how the hands play: this hymn's own (a change in the panel), else the one the sheet starts with (a sheet of ours
   // that names its piano part), else the default (Flowing)
   function pianoChoice() {
-    const own = store.get(SAVED.handsOf, {})[o.sheetId];
+    const own = store.get(SAVED.handsOf, {})[activeSheetId];
     return {choice: own || view.baseHands || PIANO_DEFAULT};
   }
   function keepOwn(choice) {
     if (state.melody) set({melody: false});   // a style chosen while the melody alone was playing: it plays now (Both hands is left as it is)
     const all = store.get(SAVED.handsOf, {});
-    if (JSON.stringify(choice) === JSON.stringify(view.baseHands || PIANO_DEFAULT)) delete all[o.sheetId];
-    else all[o.sheetId] = choice;
+    if (JSON.stringify(choice) === JSON.stringify(view.baseHands || PIANO_DEFAULT)) delete all[activeSheetId];
+    else all[activeSheetId] = choice;
     store.set(SAVED.handsOf, all);
     view.piano = choice;
     view.set({});
@@ -195,18 +200,55 @@ export function createSheetPanel(pane, o) {
 
   // how the guitar strums on the guitar sheet ({kind, tone}): this hymn's own, else the default
   function strumPick() {
-    const own = store.get(SAVED.strumOf, {})[o.sheetId];
+    const own = store.get(SAVED.strumOf, {})[activeSheetId];
     return {choice: own || STRUM_DEFAULT};
   }
   function keepStrum(choice) {
     const all = store.get(SAVED.strumOf, {});
-    if (JSON.stringify(choice) === JSON.stringify(STRUM_DEFAULT)) delete all[o.sheetId];
-    else all[o.sheetId] = choice;
+    if (JSON.stringify(choice) === JSON.stringify(STRUM_DEFAULT)) delete all[activeSheetId];
+    else all[activeSheetId] = choice;
     store.set(SAVED.strumOf, all);
     view.strum = choice;
     if (sp) sp.refresh();   // nothing on the sheet changes: only what is heard
   }
   view.strum = strumPick().choice;
+
+  // Upper-left tune dropdown in the sheet header (shown only when the hymn has >1 tune; hidden when printing)
+  let bTune = null;
+  function updateTuneBtn() {
+    if (!bTune) return;
+    const t = currentTune();
+    const lbl = tuneLabel(t);
+    bTune.replaceChildren(h('span', {class: 'lbl'}, lbl), h('span', {class: 'caret', 'aria-hidden': 'true'}, '▾'));
+    bTune.title = lbl;
+  }
+  function setTune(nextSheetId) {
+    if (!nextSheetId || nextSheetId === activeSheetId) return;
+    if (tunes.length && !tunes.some((t) => t.sheet === nextSheetId)) return;
+    if (view.editing) setEdit(false);
+    activeSheetId = nextSheetId;
+    if (sp) sp.newSheet();   // stops what is playing: the tune on the sheet is another one now
+    state.shift = 0;   // tunes may be in different keys
+    updateTuneBtn();
+    view.piano = pianoChoice().choice;
+    view.strum = strumPick().choice;
+    view.show(activeSheetId, state, o.lyricsId, activeSheetId === mainSheetId);
+    if (o.onParams) o.onParams(sheetParams());
+    if (dock) dock.refresh();
+  }
+  if (tunes.length > 1) {
+    bTune = h('button', {type: 'button', class: 'sheet-tune-btn', 'aria-haspopup': 'menu', 'aria-expanded': 'false'});
+    bTune.addEventListener('click', () => {
+      bookColour(popupMenu(bTune, tunes.map((t) => ({
+        icon: 'note',
+        label: tuneLabel(t),
+        checked: t.sheet === activeSheetId,
+        run: () => setTune(t.sheet),
+      })), 'sheet-menu'));
+    });
+    updateTuneBtn();
+    view.setTuneControl(bTune);
+  }
 
   // Unified Bottom Dock: replaces the old top playback bar and bottom Style/Strumming panels with one dock.
   // Shown while the player is open (Play pressed until Close), while Both hands is on (piano sheet with staff),
@@ -224,6 +266,7 @@ export function createSheetPanel(pane, o) {
         getPiano: pianoChoice, setPiano: keepOwn,
         getBaseHands: () => view.baseHands,
         getStrum: strumPick, setStrum: keepStrum,
+        getTunes: tunes.length > 1 ? () => ({tunes, active: activeSheetId, label: tuneLabel, select: setTune}) : null,
         isGuitar: () => !!state.guitar,
         hasStaff: () => !!state.staff,
         hasHands: () => !state.melody,   // a style is playing (not the melody alone)
@@ -334,7 +377,7 @@ export function createSheetPanel(pane, o) {
   view.onchange = (st, info) => updateBar(info);
   view.onedited = () => { updateBar(); if (editor) editor.refresh(); };
   updateBar();
-  view.show(o.sheetId, state, o.lyricsId);
+  view.show(activeSheetId, state, o.lyricsId, activeSheetId === mainSheetId);
 
   const onTheme = paperLook;
   themeListeners.add(onTheme);
@@ -344,6 +387,8 @@ export function createSheetPanel(pane, o) {
     set, state,
     setEdit,
     setDock,
+    setTune,
+    get activeSheetId() { return activeSheetId; },
     get editing() { return !!view.editing; },
     togglePlay: () => sp.toggle(),
     get playing() { return !!(sp && sp.playing); },

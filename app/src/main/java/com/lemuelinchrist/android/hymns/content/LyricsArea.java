@@ -79,6 +79,10 @@ public class LyricsArea extends ContentComponent<ViewGroup> {
 
     }
 
+    public void setTuneActions(SameTuneSection.TuneActions tuneActions) {
+        if (sameTune != null) sameTune.setTuneActions(tuneActions);
+    }
+
     private int getRid(String lyricHeader) {
         return context.getResources().getIdentifier(lyricHeader, "id", context
                 .getPackageName());

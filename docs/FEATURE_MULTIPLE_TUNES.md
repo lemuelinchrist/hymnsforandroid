@@ -1,149 +1,156 @@
-# Design: one sheet per tune, and hymns with more than one tune
+# Design: Hymns with More Than One Tune
 
-Status: **draft** (2026-12-02), for review. Work starts after the classic hymns project (tools/classicHymnsMigration).
+Status: **implemented on `multiple-tunes`** (2026-12-06); alternate-tune content population in progress.
 
-## 1. Goals
+## 1. Goals & Core Architecture
 
-1. **One sheet per tune.** A tune's music (melody, four voices, chords at every level, tempo, fermatas) is kept once.
-   Every hymn sung to that tune shows that sheet with its own words. A fix to the music (a voice, a chord, the tempo)
-   reaches every hymn of the tune at once.
-2. **More than one tune per hymn.** A hymn may be sung to several tunes: the tune printed in the hymnal, the one most
-   churches sing (E501: hymnal.net's, not the printed one), a New Tune, an alternate tune. The reader can switch between
-   them in the sheet viewer, and playback follows the tune chosen.
+A hymn may be sung to several tunes: the main tune already in the app (e.g. `E501`'s tune already in the app, which most churches sing), one or more **Alternate** tunes (e.g. `E501`'s 4-voice tune from the printed hymnal, or the second printed tune of the 66 hymns in `tools/classicHymnsMigration/printed_tunes/README.md`), and one or more **New Tunes** (existing `BF436+` New Tunes and future ones).
 
-Step 1 comes first; step 2 builds on it.
+**Key architectural decision (2026-12-05): Keep one primary sheet per parent hymn.**
+- Earlier drafts proposed deduplicating all shared-tune English `.mei` sheets into a single head `.mei` + JSON lyric overlays ("Step 1"). We decided **against** runtime deduplication of parent sheets because:
+  1. **Child hymns in ~20 languages without `sheetLyrics`** (Spanish, German, Portuguese, Korean, Tagalog, Tamil, Russian, etc.) point at their parent hymn's `.mei` so readers see that exact hymn's English words under the notes; removing a parent's `.mei` would require a second layer of `lyricsId` inheritance.
+  2. **Lead sheet editor & classic pipeline simplicity:** each `.mei` stays self-contained with stable note IDs, and the 22 English tunes with minor note/rhythm/key/bar differences work naturally without special cases.
+  3. **Multiple tunes does not depend on deduplication:** each extra tune is simply its own `.mei` file (or an existing `BF` New Tune `.mei`).
+- To keep shared-tune sheets from drifting in tempo/chords when edited later, we can optionally keep a small **dev-time sync/drift-check script** instead of runtime deduplication.
+- Note-ID safety for existing translation overlays (`FR`, `FRY`, `C`, `CS`, `Z`, `ZS`, `E5xxx+`) is enforced by `SheetLyricsFilesTest.everyLyricsFileMatchesItsSheetNotes()` and `tools/tune-sheets/verify.py`.
 
-## 2. What exists today
+---
 
-- **Sheets**: one MEI file per hymn, `app/src/main/assets/sheetMei/<hymnId>.mei` (3,523 files). An English sheet holds
-  the notes, the voices, the chords (`<harm>` = Original, `<harm type="medium">` = Medium; Easy is derived), the tempo
-  (`midi.bpm`), the playback style and the words: verse 1 under the notes (`<verse n="1"><syl>`) and the other stanzas
-  below the staff (`<lg>`).
-- **Words over a borrowed sheet**: a translation without a sheet of its own borrows its parent's (or, failing that, a
-  sheet with the same tune code) and can lay its own words over it: `app/src/main/assets/sheetLyrics/<hymnId>.json`
-  (2,447 files: C, CS, Z, ZS, FR, FRY). The file maps each note's `xml:id` to a syllable (`syl`), and gives the title,
-  subtitle and stanzas (`verses`). Made by `tools/sheet-lyrics/align.py`. The web viewer applies it (`applyLyrics` in
-  tools/web/src/sheet.js); the Android viewer runs the same code (`lyrics=` parameter in tools/web/android/android.js).
-- **Which sheet a hymn shows**: its own, else its parent's or an ancestor's (unless it has its own tune), else a sheet
-  with the same tune code (`loadHymn`/`findSheetByTune` in tools/web/src/db.js; `Hymn.getRootSheetId()` on Android).
-- **Tune codes**: `hymns.tune` holds scale-degree digits of the tune's opening. New Tunes are separate hymns
-  (`new_tune` = 1, mostly BF436+) linked to the hymn by `parent_hymn`; the apps add " (New Tune)" to their first line.
-- **Chord edits** are kept on the device per sheet id (tools/web/src/edits.js) and can be exported and baked into the
-  sheets.
+## 2. Data Model
 
-So for translations the inheritance already works. What's missing is that English hymns sharing a tune each carry a
-full copy of the music. On 2026-12-02, 271 English tune codes have more than one English sheet (759 sheets). In 248 of
-them (697 sheets) every copy has the same melody notes. In the other 23 the copies differ (another key, a held note
-where another hymn has two, a written-out repeat). Every hymn on such a tune had to be rebuilt separately in the
-classic project, and their tempos have drifted apart (E50 at 120 bpm, the other three hymns of its tune at 70).
+### 2.1 Sheet files (`app/src/main/assets/sheetMei/`)
+- **Main (default) tune**: unchanged — `sheetMei/<hymnId>.mei` (e.g. `E501.mei`). Nothing changes for hymns with only one tune.
+- **Additional tunes for the same hymn**: standalone `.mei` files in `sheetMei/` named after the parent hymn so they sit beside it, pack into the parent's web sheet pack (`E`), and never collide with book codes (note: `T` is Tagalog):
+  - Classic alternate tunes: `<hymnId>_a<n>.mei` (e.g. `E501_a1.mei`, `E1403_a1.mei`).
+  - Future New Tunes without a `BF` number: `<hymnId>_n<n>.mei` (e.g. `E12_n2.mei`).
+  - Existing `BF` New Tunes (`BF436+`): keep their existing `BF<n>.mei` files and hymn numbers so readers who know them can still open them directly.
+- Sheet ID validation regexes (`ChordEdits.java`, `edits.js`, `build.py`) are widened from `[A-Z]{1,3}[0-9]+` to `[A-Z]{1,3}[0-9]+(?:_[a-z][0-9]+)?`.
 
-## 3. Step 1: one sheet per tune
+### 2.2 New database table: `hymn_tunes`
+A hymn with only one tune needs **no rows** in this table. Only extra tunes are listed; the hymn's primary sheet (`<hymnId>.mei`) always comes first.
 
-### 3.1 Data
-- **Tune sheet**: kept as `sheetMei/<hymnId>.mei` under the id of the tune's **head hymn**, the English hymn of the tune
-  with the lowest number (decided 2026-12-02). Keeping hymn ids as file names means the existing loading code, the review tools and the bar-numbered
-  chord edits all keep working. The head hymn's words stay in its sheet.
-- **Every other hymn of the tune**: no `.mei` of its own; a `sheetLyrics/<hymnId>.json` with its words for the head
-  hymn's sheet, in the format translations already use.
-- **The link**: the hymn's sheet comes from the same lookup as today, but made exact. Add a column `hymns.sheet`
-  (the id of the tune sheet the hymn shows), filled by a script and checked by a test, instead of guessing from the
-  tune code at run time. An empty `sheet` means the current lookup (no change for books that are not converted).
+| Column | Type | Meaning |
+|---|---|---|
+| `hymn_id` | TEXT | The parent hymn ID (e.g. `E501`, `E12`). |
+| `sheet` | TEXT | The MEI file stem in `sheetMei/` (e.g. `E501_a1`, `BF436`, `E12_n2`). |
+| `kind` | TEXT | `'alternate'` (another classic tune) or `'new'` (a New Tune). |
+| `ord` | INTEGER | Display order within the hymn (1, 2, ...); numbers `Alternate 1, 2...` and `New Tune 1, 2...` separately per kind. |
+| `tune` | TEXT | Scale-degree tune code for this tune (same convention as `hymns.tune`, e.g. `553217655523476765` for `E501_a1`, matching `E554`'s *"O Glorious Christ"*). |
+| `name` | TEXT | Optional printed tune name (e.g. `'O Glorious Christ'`), NULL when unnamed. |
 
-### 3.2 Conversion (a script, per tune)
-1. Group the English sheets by tune code and compare their notes (pitches, lengths, bars; the words aside).
-2. **Same notes**: keep the head hymn's sheet. For each other hymn, write its words file from its own sheet (its `<syl>`
-   per note mapped to the head sheet's note ids, which is a one-to-one match because the notes are the same), and
-   delete its `.mei`.
-3. **Different notes**: list them for review (the 23 tunes today), and decide per tune:
-   - **Words can carry the difference**: a held note where another hymn has two notes is a syllable held over two
-     notes (`syl` 0 in the words file).
-   - **Truly different music**: it stays a sheet of its own.
-4. Translations that point at a converted hymn's sheet move to the head sheet. Their words files are realigned with
-   align.py and checked by the existing test (SheetLyricsFilesTest).
-5. Tempo, playback style and fermatas come from the head sheet: **one tempo per tune** (decided 2026-12-02). Until the
-   conversion, a tempo change on one hymn is made on all its tune-mates too (done on 2026-12-02 for the tunes of E50,
-   E55, E384, E886 and E953, and for E142 (110), E334 (75), E472 (75) and E149 (170); E886's mates also got its fermata
-   playback). The bpm counts quarter notes: E149 is written in 3/2 with quarters where its tune-mates (3/4) have eighths, so
-   they play at 85 to sound at E149's speed. The conversion must compare the notes' lengths too, not only the pitches.
+Index: `hymn_tunes_hymn (hymn_id, ord)` and `hymn_tunes_tune (tune)`.
 
-### 3.3 Note ids must stay put
-Words files point at note `xml:id`s. Any tool that rewrites a tune sheet (build_page.py, the polish tools, the
-lead-sheet editor) must keep the ids of the notes it does not remove. A test checks that every id in every words file
-exists in its sheet and that every syllabled note of the sheet has a syllable in each words file.
+### 2.3 Unique / shared scale-degree tune codes (`hymn_tunes.tune`)
+- **Same melody = same tune code**: if an alternate tune is a melody already in `hymns.tune` (like `E501_a1` = `E554`'s *"O Glorious Christ"*), reuse that exact tune code (`553217655523476765`).
+- **New melody = unique tune code**: if an alternate or new tune has a melody not yet in `hymns.tune` (or collides with another melody's prefix), extend its scale-degree digits until unique.
+- **Any new song can adopt an alternate/new tune by tune code**: `findSheetByTune` (in `HymnsDao.java`, `tools/web/src/db.js`, and `tools/web/build.py`) queries **both** `hymns.tune` and `hymn_tunes.tune`. Thus a Spanish, Russian, Kikuyu, or New Songs hymn with no sheet of its own can simply be assigned `E501_a1`'s or `E1170_a1`'s tune code and automatically resolve to its sheet.
+- **Instrumental links** (`link` table, `instrumental = 1`, keyed by tune code) and tune-code search naturally connect to alternate/new tunes as well.
 
-### 3.4 Chord edits
-Edits are kept per sheet, so after the conversion an edit on a tune's sheet applies to every hymn of that tune: this is
-intended (decided 2026-12-02: keep it simple). Edits already saved under a hymn id that is no longer a sheet move to
-its tune sheet on first load (edits.js reads the old key once, writes the new one).
+### 2.4 Child hymns & translations
+- A child hymn (`S501`, `FR501`, `C501`, …) with `ownTune == false` inherits its parent's extra tunes from `hymn_tunes`.
+- A child hymn with `ownTune == true` (e.g. a Chinese hymn sung to a different tune from its English parent) does **not** inherit its parent's extra tunes.
+- **Lyrics overlay safety**: a translation's `sheetLyrics/<hymnId>.json` specifies `"parent": "<sheetId>"`. When the reader switches to another tune whose sheet ID does not match the overlay's `parent`, the viewer skips that overlay (showing the alternate/new tune's own English words) unless a tune-specific overlay exists.
 
-### 3.5 Apps
-- **Web**: load the sheet named by `sheet`, apply the hymn's words file; the jukebox, the sheet player and search work
-  as now.
-- **Android**: the viewer already applies words files. `Hymn.getRootSheetId()` reads the new column, and the
-  database ships with the release.
-- Sharing, printing and the guitar view show the hymn's own title and words (they read the sheet after `applyLyrics`;
-  check each).
+### 2.5 Existing & future New Tunes
+- **Existing `BF` New Tunes (`BF436+`)**: keep their `BF` IDs, numbers, and ` (New Tune)` labels; each one that has a sheet also gets a `'new'` row in `hymn_tunes` under its `parent_hymn` (auto-populated by a script), so the parent hymn can switch to it directly.
+- **Future New Tunes**: no new `BF` IDs needed — add `<parent>_n<k>.mei` + a `'new'` row in `hymn_tunes` with its own `tune` code.
 
-### 3.6 Checks before switching
-For every converted hymn: render it from the tune sheet plus its words file and compare with its old sheet (same
-syllables on the same notes, same title, same stanzas). Any difference is a bug in the conversion.
+---
 
-## 4. Step 2: more than one tune
+## 3. UI & Behaviour
 
-### 4.1 Data
-A new table:
+### 3.1 Labels
+- Label (final format, 2026-12-10; the same in the Jukebox card, the same-tune card, the sheet's tune menu and the dock):
+  - First / default tune: **Main tune**
+  - Alternates: **Alternate - <name>** (the row's `name`, e.g. `Alternate - Trysting Place`); with no name **Alternate**, numbered when there are several.
+  - New Tunes: **New Tune - <sheet>** (e.g. `New Tune - BF530`).
 
-| column | meaning |
-|---|---|
-| `hymn_id` | the hymn |
-| `sheet` | the tune sheet (a head hymn's id, as in step 1) |
-| `kind` | `alternate` (another classic tune) or `new` (a New Tune) |
-| `ord` | order in the switcher and in the numbering below; the hymn's own tune comes first |
+### 3.2 Always start on the main tune (no persistence for now)
+- The app does **not** remember the user's chosen tune across hymn loads/restarts.
+- Opening a hymn always starts on its primary (first) tune; switching tunes applies for the current viewing/listening session on that hymn.
 
-**Names in the switcher** (decided 2026-12-02): the hymn's own tune first, then the classic tunes as **Alternate 1,
-Alternate 2** ... and the New Tunes as **New Tune 1, New Tune 2** ..., each numbered in its own kind by `ord`.
+### 3.3 Unified Jukebox tune picker (both lyrics page & sheet music view)
+- All jukeboxes — the lyrics page Jukebox (`JukeboxCard.java` on Android, `jukeboxCard` in `tools/web/src/app.js` on Web) and the sheet music viewer's Unified Bottom Dock (`pianopanel.js`, shared by Web and Android) — work **identically**:
+  - Single-tune hymns keep the existing style + BPM summary beside Play (zero visual change).
+  - Multi-tune hymns display the **active tune label** (`Main tune ▾` / `Alternate - Printed hymnal ▾` / `New Tune - BF530 ▾`) right beside the Play button; tapping it opens a dropdown menu (`popupMenu` on Web / `PopupMenu` on Android) to switch tunes immediately (rebuilding `Hymn's own` tab availability, updating tempo, and restarting playback if playing).
 
-A hymn with one tune needs no rows (its `sheet` column is enough). For each extra tune the hymn has a words file
-fitted to that tune's sheet. The tune's sheet may belong to another hymn (a shared tune) or be a sheet of its own made
-only as a tune (an id such as `T501b`, for E501's printed tune, which no other hymn uses).
+### 3.4 Sheet music viewer — Upper-left tune dropdown (synced with Bottom Dock)
+- The top toolbar (`sheetpanel.js`) stays untouched.
+- On multi-tune hymns, a clickable tune dropdown pill (`Main tune ▾` / `Printed hymnal ▾`) sits in the **upper-left** of the sheet header (opposite the right-hand hymn ID, hidden when printing), synced 1:1 with the Bottom Dock's tune dropdown beside Play.
+- Switching tunes in the viewer:
+  - Loads the selected `.mei` (skipping any `sheetLyrics/<hymnId>.json` overlay whose `parent` does not match the active `sheetId`).
+  - Keeps Simplify level (`Original` / `Medium` / `Easy`, enabling `Original` automatically on 4-voice sheets like `E1340_a1`) and Both Hands / playback style.
+  - Resets transpose (`shift`) to `0` (since tunes may be in different keys).
+  - Loads/saves chord edits under the active sheet's own ID (e.g. `E1340_a1`); Android's `EditsBridge` permits all sheet IDs passed in `tunesJson`.
 
-### 4.2 Viewer
-- A tune switcher in the sheet toolbar, shown only when the hymn has more than one tune.
-- Switching loads the other sheet with the hymn's words for it; the level (Original / Medium / Easy) and the playback
-  style carry over; transpose resets, because the tunes may be in different keys.
-- The choice is remembered per hymn on the device.
-- Playback, the sheet player, the jukebox and the Play button use the chosen tune.
+### 3.5 Overhaul of the "Also sung to this tune" card (`SameTuneSection` / `sameTuneNode`)
+- **Single-tune hymns**: behaves as before — lists other hymn families sharing `hymn.tune`, hidden if none.
+- **Multi-tune hymns**: displays **"Tunes for this hymn"** with one grouped section per tune:
+  - Each group header shows the tune label + inline **Play** (opens/plays that tune in the Jukebox, omitted for chords-only sheets) and **Sheet** (opens the sheet viewer directly on that tune) buttons, followed by any other hymn families sharing that tune's `tune` code.
 
-### 4.3 New Tunes
-New Tunes are hymns of their own today (BF436+, with their own numbers and the " (New Tune)" label).
+---
 
-Decided 2026-12-02:
-- **Every existing BF New Tune keeps its id and number** (readers know them). Each also becomes a `new` row of its
-  parent, pointing at its sheet, so the parent's viewer can switch to it; the BF hymn still opens on its own.
-- **No new BF ids for New Tunes from now on.** A New Tune found later is only a tune of its parent: a tune sheet of its
-  own (an id such as `T<parent>n1`) and a `new` row.
+## 4. Progress, Discoveries & Decisions (2026-12-06)
 
-**Not solved yet: recordings per tune.** YouTube and SoundCloud links belong to a hymn today. A recording is sung to
-one tune, so with several tunes on one hymn each link would also need the tune it is sung to (and the BF New Tunes'
-links would have to show under the parent's New Tune). Left open on purpose; until then, links stay per hymn as now.
+### Completed on `multiple-tunes`
+- **Database & verification:** Added `hymn_tunes` table to `sqlite/hymns.sql` and `tools/web/build.py`, populated with **135 rows across 120 parent hymns** (`134` existing `BF` New Tunes with `.mei` sheets + `E1340_a1` labeled `Printed hymnal`) via `tools/tune-sheets/populate_hymn_tunes.py` and `tools/tune-sheets/extra_tunes.tsv`; validated by `tools/tune-sheets/verify.py` and `HymnTunesTest.java` / `ChordEditsTest.java`.
+- **Web, shared sheet viewer, & Android UI:** Fully implemented, translated (English + Traditional/Simplified Chinese), documented (`docs/database_spec.md`, `docs/HYMNAL_SPEC.md`, `docs/APP_ARCHITECTURE.md`, `AGENTS.md`), and verified.
+- **Identical-length tune-code cleanup:** Verified the tune-code disagreements in `printed_tunes/report.txt` bar-by-bar against `sheetMei/*.mei`:
+  - **Unified 5 identical-length groups (26 hymn rows):** `Glory Song` (`E966` → `5176543513`), `Missionary Hymn` (`E915`/`E941`/`E1023` → `13556531714332`), `Work` (`E897` → `5345565111123`), `Nain` (`E1026` → `5533125645`), and 24-bar `Foundation (Haydn)` (`E1063` → `E663`'s `33221555662443326`).
+  - **Preserved distinct codes for 4 different-length forms:** `All Saints, New` (9-bar `E11` vs 17-bar `E884`), `Foundation (Haydn)` (16-bar `E594` vs 24-bar `E663`/`E1063`), `Hermas` (16-bar `E841` vs 24-bar `E439`/`E644`), and `Abington (Var.)` (20-bar `E546` vs 12-bar `E627`). Keeping separate codes ensures `findSheetByTune` and tune-keyed instrumental links always match the exact length/form (`SimilarTuneButton` already prefix-matches shorter codes to longer ones).
 
-### 4.4 E501 as the first case
-E501 and E1403: two classic tunes, hymnal.net's (the one commonly sung) and the hymnal's printed tune (from the
-photo already taken), the second shown as Alternate 1. Which of the two comes first is the reader's choice. The printed tune gets its own sheet (melody, the hymn's words fitted to it, the page's four voices, chords
-polished as in the classic project).
+### Decisions & Findings for Next Steps
+1. **Printed hymnal single-tune differences (`E1340`, `E501`/`E1403`, `E1170`, `E1197`):**
+   - Label all four directly as **`Printed hymnal`** (not `Alternate 1`). `E1340_a1.mei` is already live; `E501`/`E1403` (same tune as `E554`, *O Glorious Christ*), `E1170`, and `E1197` have their page photos saved in the scanner store (`tools/classicHymnsMigration/LESSONS.md` §39) ready to be built into `_a1.mei`.
+2. **63 dual-tune printed hymns (`tools/classicHymnsMigration/printed_tunes/`):**
+   - **44 of 63** already have a matching `.mei` sheet on another hymn in `sheetMei/`:
+     - 37 inside `E1–E1080`
+     - 1 reversed (`E888` has its `(2)` tune as the only one listed, so its missing `(1)` tune *Diademata* already exists on `E142`/`E422`/`E893`)
+     - 3 found in `E1081+` / `C` / `NS` (`E181` *Ar Hyd y Nos* → `E1096`/`E1277`; `E300` *Lenox* → `E1109`/`E1209`/`E1244`; `E870` *Webb* → `C239`/`NS1079`)
+     - 3 found by matching tune codes against `hymns.sqlite` (`E326` *Federal Street* → `C315`; `E339` *Foundation* → `E1129`; `E460` *Jesus, I My Cross* → `C174`/`CS750`)
+   - **19 of 63** (**18 unique tunes**, since *Buckland* is shared by `E425` and `E632`) do not yet have a `.mei` sheet in the app. All 22 investigated hymns' exact tune codes, composers, keys, and time signatures are recorded in `tools/classicHymnsMigration/printed_tunes/alt_tunes.tsv` (which also independently confirmed the OCR'd entries in `printed_tunes.tsv`).
+   - **Scanning decision:** the 4-part voice sheets of the missing alternate tunes are scanned directly from the printed pages.
+3. **Traditional tune names (`printed_tunes.tsv`):**
+   - Desirable for display (Details card / tune labels) once OCR'd single-hymn entries are audited, but **keep out of Search** for now.
+4. **Additional alternate-tune source in DB:**
+   - `link` (`kind = 'piano'`, from `pianohymns202112.txt`) also documents 25 `"Alt tune: <hymnNo>"` pairings (e.g. `E10`→`E295`, `E31`→`E177`, `E45`→`E43`, `E53`/`E54`→`E50`) whose donor sheets all exist in `sheetMei/`.
 
-## 5. Order of work
-1. Step 1 tools: the conversion script with its report (same / different per tune), the id-stability and words tests.
-2. Convert the English tunes with the same notes (248 tunes); review the 23 others.
-3. Move the translations' words files to the head sheets.
-3b. Then the Chinese books (decided 2026-12-02): the C and CS sheets that are full copies of an English tune (57 and 62
-    on 2026-12-02) become words files on the English tune sheet where the notes are the same. NS and CH copies after.
-4. Web app, then an Android release with the new column.
-5. Step 2: the table, the switcher, E501 as the first hymn, then the New Tunes (4.3).
+---
 
-## 6. Open questions
-- Recordings (YouTube, SoundCloud) per tune: see 4.3.
+## 5. Open Questions
 
-> Set-aside printed tunes (E501/E1403, E1170, E1197) and how the scanning project ended: tools/classicHymnsMigration/LESSONS.md section 39.
+- **Recordings per tune**: `link` rows (YouTube / SoundCloud) are currently keyed by `hymn_id` (or by `tune` code for instrumentals). Left as-is for now; having `hymn_tunes.tune` gives a clean key if we add per-tune sung recordings later.
+- **Reusing existing donor sheets for the 44 dual-tune hymns**: decide whether to generate lyric-aligned `<hymnId>_a1.mei` copies (so each hymn displays its own English lyrics under the alternate tune's 4-part score) or link directly to the donor sheet ID.
 
-> The printed hymnal's index of tunes (which hymns have two printed tunes, tune names): tools/classicHymnsMigration/printed_tunes/README.md.
+## 6. Printed second tunes: hand-built sheets (2026-12-07)
+
+Tools: `tools/tune-sheets/` (`make_sheet.py` builds an `<hymn>_a1.mei` from a spec in `printed/<hymn>_a1.py`; `print_heads.py` lists the note heads of a page photo; `register_printed.py` adds the `extra_tunes.tsv` and `hymn_tunes` rows). Original = the printed notes with chords named from them; Medium = hand-made, slightly fewer chords; Easy is derived.
+Built (22 sheets): E326, E393, E339, E355, E407, E413, E425, E460, E466, E526, E533, E567, E662, E718, E810, E874, E881, E81, E927, E955, E632 (same music as E425).
+Built since: E501_a1 and E1403_a1 (same music as E554, made with `tools/tune-sheets/copy_sheet.py`), E1170_a1 (hand-built; `make_sheet.py` now supports ties across bars and chorus labels via `LABELS`).
+
+E634_a1 (printed second tune, 24 bars with chorus) was built from a rescan that came out flat; `tools/tune-sheets/staves.py` and `straighten.py` (straightens one staff and draws a pitch ruler) help with skewed photos.
+
+E1197_a1 (printed 'As Light' tune: verse plus the call-and-response chorus) was built from two straight rescans. All 25 requested sheets (22 second printed tunes, E501+E1403, E1170, E1197) now exist.
+Every doubtful spot is listed per sheet in `tools/tune-sheets/printed/DOUBTS.md` (check these by ear). Judgement calls: keys follow the printed page, tempo is my own, only verse 1 words, bass octave pairs use one note, single heads read as unisons.
+
+### 6.1 State at the end of the 2026-12-07 session (where to pick up)
+
+**Review loop.** Lemuel reviews the hand-built sheets one by one in a local reviewer page (`tools/classicHymnsMigration/tools/review_server.py`, one hymn per tune code, `REVIEW_DIR/only.txt` lists the hymns; it needs a web build made from `sqlite/hymns.sql`: `sqlite3 <scratch>/assets/hymns.sqlite < sqlite/hymns.sql`, symlink `sheetMei`, `sheetLyrics`, `fonts`, `viewer` next to it, `python3 tools/web/build.py --assets <that folder>`, serve the dist with `review_server.py --old <dist> --new <dist> --port <free port>`; never read or write `app/src/main/assets/hymns.sqlite`). His fixes so far are in. Tempos he asked for (BPM): E326 100, E339 130, E393 100, E526 120, E634 100, E718 110, E81 140, E881 110, E927 110, E955 100. Notes fixed after his review: E1170 bars 29-31 (and tied inner voices over bar lines), E339 (checked against E1129, same tune code), E466 bar 4, E810 (5 flats, every G is G-flat), E927 bar 9, E1403/E501 fermata (a whole note, `FERM = 8`). Not reviewed yet by him: E1197, E634 (notes), the other sheets he did not mention.
+
+**Sheets that share a tune code** are built from one master so a correction reaches both: E501_a1 (master, copies E554) -> E1403_a1, E425_a1 (master) -> E632_a1. Correct the master's spec, then run `python3 tools/tune-sheets/build_shared.py`. The reviewer lists only one hymn per tune code.
+
+**Ties.** `make_sheet.py` ties an inner voice (alto, tenor, bass) over a bar line where the soprano is tied there and holds the same pitch. A split quarter inside a bar is not a tie.
+
+**Other open points.** The tune-switcher work (section 4-5) and the web/Android build are untouched by this session; `docs` open questions in section 5 still apply. The doubtful spots per sheet are in `tools/tune-sheets/printed/DOUBTS.md`.
+
+### 6.2 Melody check, finished (2026-12-10)
+
+Every second-tune sheet was checked bar by bar. Decided by Lemuel after the check: E874 bar 6 beat 2 is G#4 (fixed, with the E7 chord on beat 2); E881 bar 5 beat 4 is G#4 and the bass of beats 3 and 4 is E#3 (fixed; the chord stays G#°7/E# over both beats) and bar 8: the C4 on beat 3 is the alto's (slurred D4-C4 on 'foe;'), the soprano holds D4 for the whole bar. make_sheet.py got SLURS = [('A', bar, from beat, to beat)] for this. E460: the printed page has a chorus (8 bars, 'I will follow Thee, my Saviour'); the sheet now carries verse + chorus (20 bars, label (C) on bar 11). Chorus line 2 is the music of verse line 2.
+
+### 6.3 The dual-tune hymns that already had a sheet: linked, not copied (2026-12-10)
+
+Decision (Lemuel): no duplicate sheets. 41 more hymns with a printed second tune got an `alternate` row in `hymn_tunes` whose `sheet` is the donor hymn's own sheet (a hymn that has that tune as its main tune; name = the printed tune name; `tune` = the donor's tune code). The switcher shows it as "Alternate - <tune name>" with the donor's words under the notes, like the New Tunes. Method: for each hymn with a (2) in `printed_tunes.tsv`, the printed tune that no tune-mate of our main sheet matches is the missing one; the donor is the lowest-numbered tune-mate that lists the tune as its (1) or unbracketed tune and has a sheet (a mate that has it as its (2) is never a donor, its tune code is another tune). Rows are in `tools/tune-sheets/extra_tunes.tsv` and `sqlite/hymns.sql`. Donors chosen by hand because the index has no mate: E181 (Ar Hyd y Nos) E1096, E300 (Lenox) E1109, E870 (Webb) NS1079 (an English book; C239 has the same tune). Total: 68 alternate rows (27 hand-built sheets + 41 links), 134 New Tunes.
+
+**The hymn's own words under the donor sheet (2026-12-10).** Linking alone showed the donor's words, so the words are fitted: `HYMNS_DB=<db from sqlite/hymns.sql> python3 tools/sheet-lyrics/align.py --lang en --alt` (the English fitter of tools/sheet-lyrics, now also for a hymn's alternate tune that is another hymn's sheet) writes `sheetLyrics/<hymn>.json` with `parent` = the donor sheet: verse 1 / chorus under the notes, the other verses below, the hymn's title. The viewer uses such a file only under the sheet it names as parent (the main tune keeps its own sheet); `db.js` and `build.py` now give a hymn with a sheet of its own its `lyricsId` too, the Android viewer always passes it. 36 of 41 are fitted; 5 are not (E10: a syllable "th'", E300, E536, E621, E785: the text and the notes differ too much or the chorus is missing); they still show the donor's words under the notes until fitted by hand in `tools/sheet-lyrics/overrides/`.
+
+**The last three, from the scans (2026-12-10).** E10 ("th'" is no syllable: th'e-ter-nal) and E785 (donor E1062; no words under the donor's chorus) are fitted. E300: the printed second tune is the melody of E1109 and has 48 syllables for its 48 notes (phrases 6,6,6,6,8,8,8; the last line is sung twice), so it is fitted by hand in `overrides/E300.txt`. E536 (Afton) does not fit its donor E389 (44 notes against 88): hand-built sheet `E536_a1` (A major 3/4, 16 bars + pickup, fermata on 'them'), made from the scan. E621 (Trysting Place) first got its own sheet `E621_a1`, then Lemuel saw it is E58's melody and had it borrow E58 (a key lower on the page, E-flat; the sheet shows D, transposable): compared pitch by pitch the two differ only in bar 3, where E58 splits the half note into a dotted quarter and an eighth, so 'Je-sus' is fitted `Je_-sus` in `overrides/E621.txt` (the verse part '1.' and the chorus part '(C)' of E58's sheet carry lines 1-2 and 3-4); two-eighth pickups are one slot, hence `From‿the`, `And‿the`. E58's tempo was lowered from 160 to 110 bpm. That makes 28 hand-built sheets and 40 donor links (68 alternate rows). E300's New Tune BF439 turned out to be the same melody as the alternate (Lenox = E1109), so BF439's own sheet was dropped (Lemuel, 2026-12-11): BF439 keeps its entry (links, related) and borrows E1109 by its tune code, its words fitted in `overrides/BF439.txt`; its `hymn_tunes` row under E300 is gone, so E300 lists Main tune and Alternate - Lenox. Not yet checked by Lemuel; the database lists E621 in D-flat while the page prints E-flat.

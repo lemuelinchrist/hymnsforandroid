@@ -42,7 +42,12 @@ import com.lemuelinchrist.android.hymns.style.Theme;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.HashSet;
 import java.util.Locale;
+import java.util.Set;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 /**
  * Created by lemuel on 30/4/2017.
@@ -103,6 +108,7 @@ public class SheetMusicActivity extends AppCompatActivity {
         String selectedHymnId = extras == null ? null : extras.getString("selectedHymnId");
         String lyricsHymnId = extras == null ? null : extras.getString("lyricsHymnId");
         String tune = extras == null ? null : extras.getString("tune");
+        String tunesJson = extras == null ? null : extras.getString("tunesJson");
 
         webview = findViewById(R.id.sheet_music_image);
         sharedPreferences = PreferenceManager.getDefaultSharedPreferences(this);
@@ -115,7 +121,7 @@ public class SheetMusicActivity extends AppCompatActivity {
             finish();
             return;
         }
-        loadNewViewer(selectedHymnId, lyricsHymnId, tune);
+        loadNewViewer(selectedHymnId, lyricsHymnId, tune, tunesJson);
 
         if(sharedPreferences.getBoolean("keepDisplayOn",false)) {
             getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -142,7 +148,7 @@ public class SheetMusicActivity extends AppCompatActivity {
      * width. Assets are served over https by WebViewAssetLoader, since the page fetches the MEI file, and res/raw for
      * the tune, whose tempo the sheet is played at.
      */
-    private void loadNewViewer(String hymnId, String lyricsHymnId, String tune) {
+    private void loadNewViewer(String hymnId, String lyricsHymnId, String tune, String tunesJson) {
         final WebViewAssetLoader assetLoader = new WebViewAssetLoader.Builder()
                 .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
                 .addPathHandler("/res/", new WebViewAssetLoader.ResourcesPathHandler(this))
@@ -178,7 +184,20 @@ public class SheetMusicActivity extends AppCompatActivity {
         webview.getSettings().setDomStorageEnabled(true);
         // the sheet is played when the reader presses Play
         webview.getSettings().setMediaPlaybackRequiresUserGesture(true);
-        webview.addJavascriptInterface(new EditsBridge(hymnId), "HymnsEdits");
+        Set<String> allowedSheets = new HashSet<>();
+        allowedSheets.add(hymnId);
+        if (tunesJson != null && !tunesJson.isEmpty()) {
+            try {
+                JSONArray arr = new JSONArray(tunesJson);
+                for (int i = 0; i < arr.length(); i++) {
+                    JSONObject o = arr.optJSONObject(i);
+                    String s = o == null ? null : o.optString("sheet", "");
+                    if (s != null && !s.isEmpty()) allowedSheets.add(s);
+                }
+            } catch (JSONException ignored) {
+            }
+        }
+        webview.addJavascriptInterface(new EditsBridge(allowedSheets), "HymnsEdits");
         String variant = "guitarSvg".equals(sharedPreferences.getString("sheetMusicType", "pianoSvg")) ? "guitar" : "piano";
         boolean dark = Theme.isNight(this);
         String theme = !dark ? "light" : Theme.isBlack(this) ? "black" : "dark";
@@ -197,6 +216,7 @@ public class SheetMusicActivity extends AppCompatActivity {
                 + accent
                 + (lyricsHymnId != null ? "&lyrics=" + Uri.encode(lyricsHymnId) : "")
                 + (tune != null ? "&tune=" + Uri.encode(tune) : "")
+                + (tunesJson != null && !tunesJson.isEmpty() ? "&tunes=" + Uri.encode(tunesJson) : "")
                 + "&lang=" + getString(R.string.ui_language));
     }
 
@@ -213,20 +233,20 @@ public class SheetMusicActivity extends AppCompatActivity {
      * whether the editor is open. The page calls it on its own thread.
      */
     private class EditsBridge {
-        private final String sheetId;
+        private final Set<String> allowedSheets;
 
-        EditsBridge(String sheetId) {
-            this.sheetId = sheetId;
+        EditsBridge(Set<String> allowedSheets) {
+            this.allowedSheets = allowedSheets;
         }
 
         @JavascriptInterface
         public String get(String id) {
-            return sheetId.equals(id) ? chordEdits.getBars(id) : "{}";
+            return id != null && allowedSheets.contains(id) ? chordEdits.getBars(id) : "{}";
         }
 
         @JavascriptInterface
         public boolean put(String id, String bars) {
-            return sheetId.equals(id) && chordEdits.putBars(id, bars);
+            return id != null && allowedSheets.contains(id) && chordEdits.putBars(id, bars);
         }
 
         /** The bar's paper button (dark theme only): the sheet on light paper, kept for the next sheet. */

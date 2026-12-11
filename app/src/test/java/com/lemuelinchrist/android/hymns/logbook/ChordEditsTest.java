@@ -108,6 +108,20 @@ public class ChordEditsTest {
     }
 
     @Test
+    public void keepsAlternateAndNewTuneSheetIds() throws Exception {
+        assertTrue(edits.putBars("E1340_a1", E8_BARS));
+        assertTrue(edits.putBars("E501_n2", E8_BARS));
+        assertFalse(edits.putBars("E1340_a", E8_BARS));
+        assertFalse(edits.putBars("E1340_A1", E8_BARS));
+        assertFalse(edits.putBars("E1340_", E8_BARS));
+        assertTrue(new JSONObject(edits.getBars("E1340_a1")).has("2"));
+        assertTrue(new JSONObject(edits.getBars("E501_n2")).has("2"));
+        JSONObject reRead = ChordEdits.readFile(edits.exportJson());
+        assertTrue(reRead.has("E1340_a1"));
+        assertTrue(reRead.has("E501_n2"));
+    }
+
+    @Test
     public void listsTheLatestEditedFirst() {
         edits.importSheets(ChordEdits.readFile(file("{" +
                 "\"E1\":{\"updated\":1000,\"bars\":{\"1\":{\"chords\":[[1,\"C\"]]}}}," +

@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mei xmlns="http://www.music-encoding.org/ns/mei" meiversion="5.0">
+<meiHead><fileDesc><titleStmt><title type="main">Never further than Thy Cross</title>
+<title type="subordinate">The Way of the Cross—The Way of Deliverance</title>
+</titleStmt><pubStmt><identifier type="hymn">E632</identifier><identifier type="number">632</identifier><identifier type="hands">dynamic/chorale/half rh=1:beat</identifier><identifier type="parts">SATB</identifier><identifier type="source">Hymns For Android</identifier></pubStmt></fileDesc></meiHead>
+<music><body><mdiv><score>
+<scoreDef key.sig="2s" meter.count="4" meter.unit="4" midi.bpm="90"><staffGrp symbol="brace" bar.thru="true"><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/><staffDef n="2" lines="5" clef.shape="F" clef.line="4"/></staffGrp></scoreDef>
+<section>
+<measure n="1"><staff n="1"><layer n="1">
+<note xml:id="n1" pname="a" oct="4" dur="4">
+<verse n="1"><label>1.</label><syl wordpos="i" con="d">Nev</syl></verse></note>
+<note xml:id="n2" pname="f" oct="4" dur="4" accid.ges="s">
+<verse n="1"><syl wordpos="t">er</syl></verse></note>
+<note xml:id="n3" pname="e" oct="4" dur="4">
+<verse n="1"><syl wordpos="i" con="d">fur</syl></verse></note>
+<note xml:id="n4" pname="d" oct="4" dur="4">
+<verse n="1"><syl wordpos="t">ther</syl></verse></note>
+</layer>
+<layer n="2"><note xml:id="v101" dur="4" pname="f" oct="4" accid.ges="s"/><note xml:id="v102" dur="4" pname="d" oct="4"/><note xml:id="v103" dur="4" pname="c" oct="4" accid.ges="s"/><note xml:id="v104" dur="4" pname="d" oct="4"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v105" dur="4" pname="a" oct="3"/><note xml:id="v106" dur="4" pname="a" oct="3"/><note xml:id="v107" dur="4" pname="a" oct="3"/><note xml:id="v108" dur="4" pname="a" oct="3"/></layer><layer n="2"><note xml:id="v109" dur="4" pname="d" oct="3"/><note xml:id="v110" dur="4" pname="f" oct="3" accid.ges="s"/><note xml:id="v111" dur="4" pname="g" oct="3"/><note xml:id="v112" dur="4" pname="f" oct="3" accid.ges="s"/></layer></staff>
+<harm staff="1" tstamp="1" place="above">D</harm>
+<harm staff="1" tstamp="2" place="above">D/F♯</harm>
+<harm staff="1" tstamp="3" place="above">A7/G</harm>
+<harm staff="1" tstamp="4" place="above">D/F♯</harm>
+<harm type="medium" staff="1" tstamp="1" place="above">D</harm>
+<harm type="medium" staff="1" tstamp="3" place="above">A/G</harm>
+<harm type="medium" staff="1" tstamp="4" place="above">D/F♯</harm>
+</measure>
+<measure n="2"><staff n="1"><layer n="1">
+<note xml:id="n5" pname="e" oct="4" dur="4">
+<verse n="1"><syl>than</syl></verse></note>
+<note xml:id="n6" pname="e" oct="4" dur="4">
+<verse n="1"><syl>Thy</syl></verse></note>
+<note xml:id="n7" pname="f" oct="4" dur="2" accid.ges="s">
+<verse n="1"><syl eol="1">Cross,</syl></verse></note>
+</layer>
+<layer n="2"><note xml:id="v113" dur="4" pname="d" oct="4"/><note xml:id="v114" dur="4" pname="c" oct="4" accid.ges="s"/><note xml:id="v115" dur="2" pname="d" oct="4"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v116" dur="4" pname="g" oct="3"/><note xml:id="v117" dur="4" pname="a" oct="3"/><note xml:id="v118" dur="2" pname="a" oct="3"/></layer><layer n="2"><note xml:id="v119" dur="4" pname="e" oct="3"/><note xml:id="v120" dur="4" pname="a" oct="2"/><note xml:id="v121" dur="2" pname="d" oct="3"/></layer></staff>
+<harm staff="1" tstamp="1" place="above">Em7</harm>
+<harm staff="1" tstamp="2" place="above">A</harm>
+<harm staff="1" tstamp="3" place="above">D</harm>
+<harm type="medium" staff="1" tstamp="1" place="above">Em</harm>
+<harm type="medium" staff="1" tstamp="2" place="above">A</harm>
+<harm type="medium" staff="1" tstamp="3" place="above">D</harm>
+</measure>
+<measure n="3"><staff n="1"><layer n="1">
+<note xml:id="n8" pname="a" oct="4" dur="4">
+<verse n="1"><syl wordpos="i" con="d">Nev</syl></verse></note>
+<note xml:id="n9" pname="d" oct="5" dur="4">
+<verse n="1"><syl wordpos="t">er</syl></verse></note>
+<note xml:id="n10" pname="c" oct="5" dur="4" accid.ges="s">
+<verse n="1"><syl wordpos="i" con="d">high</syl></verse></note>
+<note xml:id="n11" pname="a" oct="4" dur="4">
+<verse n="1"><syl wordpos="t">er</syl></verse></note>
+</layer>
+<layer n="2"><note xml:id="v122" dur="4" pname="f" oct="4" accid.ges="s"/><note xml:id="v123" dur="4" pname="d" oct="4"/><note xml:id="v124" dur="4" pname="e" oct="4"/><note xml:id="v125" dur="4" pname="e" oct="4"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v126" dur="4" pname="a" oct="3"/><note xml:id="v127" dur="4" pname="g" oct="3" accid="s"/><note xml:id="v128" dur="4" pname="a" oct="3"/><note xml:id="v129" dur="4" pname="e" oct="4"/></layer><layer n="2"><note xml:id="v130" dur="4" pname="d" oct="3"/><note xml:id="v131" dur="4" pname="b" oct="2"/><note xml:id="v132" dur="4" pname="a" oct="2"/><note xml:id="v133" dur="4" pname="c" oct="3" accid.ges="s"/></layer></staff>
+<harm staff="1" tstamp="1" place="above">D</harm>
+<harm staff="1" tstamp="2" place="above">G♯°</harm>
+<harm staff="1" tstamp="3" place="above">A</harm>
+<harm staff="1" tstamp="4" place="above">A/C♯</harm>
+<harm type="medium" staff="1" tstamp="1" place="above">D</harm>
+<harm type="medium" staff="1" tstamp="3" place="above">A</harm>
+</measure>
+<measure n="4"><staff n="1"><layer n="1">
+<note xml:id="n12" pname="a" oct="4" dur="4">
+<verse n="1"><syl>than</syl></verse></note>
+<note xml:id="n13" pname="g" oct="4" dur="4" accid="s">
+<verse n="1"><syl>Thy</syl></verse></note>
+<note xml:id="n14" pname="a" oct="4" dur="2">
+<verse n="1"><syl eol="1">feet,</syl></verse></note>
+</layer>
+<layer n="2"><note xml:id="v134" dur="4" pname="f" oct="4" accid.ges="s"/><note xml:id="v135" dur="4" pname="e" oct="4"/><note xml:id="v136" dur="2" pname="e" oct="4"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v137" dur="4" pname="b" oct="3"/><note xml:id="v138" dur="4" pname="b" oct="3"/><note xml:id="v139" dur="2" pname="c" oct="4" accid.ges="s"/></layer><layer n="2"><note xml:id="v140" dur="4" pname="d" oct="3"/><note xml:id="v141" dur="4" pname="e" oct="3"/><note xml:id="v142" dur="2" pname="a" oct="2"/></layer></staff>
+<harm staff="1" tstamp="1" place="above">Bm7/D</harm>
+<harm staff="1" tstamp="2" place="above">E</harm>
+<harm staff="1" tstamp="3" place="above">A</harm>
+<harm type="medium" staff="1" tstamp="1" place="above">Bm/D</harm>
+<harm type="medium" staff="1" tstamp="2" place="above">E</harm>
+<harm type="medium" staff="1" tstamp="3" place="above">A</harm>
+</measure>
+<measure n="5"><staff n="1"><layer n="1">
+<note xml:id="n15" pname="d" oct="5" dur="4">
+<verse n="1"><syl>Here</syl></verse></note>
+<note xml:id="n16" pname="a" oct="4" dur="4">
+<verse n="1"><syl>earth's</syl></verse></note>
+<note xml:id="n17" pname="g" oct="4" dur="4">
+<verse n="1"><syl wordpos="i" con="d">pre</syl></verse></note>
+<note xml:id="n18" pname="f" oct="4" dur="4" accid.ges="s">
+<verse n="1"><syl wordpos="t">cious</syl></verse></note>
+</layer>
+<layer n="2"><note xml:id="v143" dur="4" pname="f" oct="4" accid.ges="s"/><note xml:id="v144" dur="4" pname="d" oct="4"/><note xml:id="v145" dur="4" pname="d" oct="4"/><note xml:id="v146" dur="4" pname="d" oct="4"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v147" dur="4" pname="a" oct="3"/><note xml:id="v148" dur="4" pname="a" oct="3"/><note xml:id="v149" dur="4" pname="b" oct="3"/><note xml:id="v150" dur="4" pname="a" oct="3"/></layer><layer n="2"><note xml:id="v151" dur="4" pname="d" oct="3"/><note xml:id="v152" dur="4" pname="f" oct="3" accid.ges="s"/><note xml:id="v153" dur="4" pname="g" oct="3"/><note xml:id="v154" dur="4" pname="d" oct="3"/></layer></staff>
+<harm staff="1" tstamp="1" place="above">D</harm>
+<harm staff="1" tstamp="2" place="above">D/F♯</harm>
+<harm staff="1" tstamp="3" place="above">G</harm>
+<harm staff="1" tstamp="4" place="above">D</harm>
+<harm type="medium" staff="1" tstamp="1" place="above">D</harm>
+<harm type="medium" staff="1" tstamp="3" place="above">G</harm>
+<harm type="medium" staff="1" tstamp="4" place="above">D</harm>
+</measure>
+<measure n="6"><staff n="1"><layer n="1">
+<note xml:id="n19" pname="e" oct="4" dur="4">
+<verse n="1"><syl>things</syl></verse></note>
+<note xml:id="n20" pname="f" oct="4" dur="4" accid.ges="s">
+<verse n="1"><syl>seem</syl></verse></note>
+<note xml:id="n21" pname="g" oct="4" dur="2">
+<verse n="1"><syl eol="1">dross,</syl></verse></note>
+</layer>
+<layer n="2"><note xml:id="v155" dur="4" pname="b" oct="3"/><note xml:id="v156" dur="4" pname="d" oct="4" accid="s"/><note xml:id="v157" dur="2" pname="e" oct="4"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v158" dur="4" pname="g" oct="3"/><note xml:id="v159" dur="4" pname="b" oct="3"/><note xml:id="v160" dur="2" pname="b" oct="3"/></layer><layer n="2"><note xml:id="v161" dur="4" pname="e" oct="3"/><note xml:id="v162" dur="4" pname="b" oct="2"/><note xml:id="v163" dur="2" pname="e" oct="3"/></layer></staff>
+<harm staff="1" tstamp="1" place="above">Em</harm>
+<harm staff="1" tstamp="2" place="above">B</harm>
+<harm staff="1" tstamp="3" place="above">Em</harm>
+<harm type="medium" staff="1" tstamp="1" place="above">Em</harm>
+<harm type="medium" staff="1" tstamp="2" place="above">B</harm>
+<harm type="medium" staff="1" tstamp="3" place="above">Em</harm>
+</measure>
+<measure n="7"><staff n="1"><layer n="1">
+<note xml:id="n22" pname="g" oct="4" dur="4">
+<verse n="1"><syl>Here</syl></verse></note>
+<note xml:id="n23" pname="a" oct="4" dur="4">
+<verse n="1"><syl>earth's</syl></verse></note>
+<note xml:id="n24" pname="f" oct="4" dur="4" accid.ges="s">
+<verse n="1"><syl wordpos="i" con="d">bit</syl></verse></note>
+<note xml:id="n25" pname="d" oct="4" dur="4">
+<verse n="1"><syl wordpos="t">ter</syl></verse></note>
+</layer>
+<layer n="2"><note xml:id="v164" dur="4" pname="e" oct="4"/><note xml:id="v165" dur="4" pname="e" oct="4"/><note xml:id="v166" dur="4" pname="d" oct="4"/><note xml:id="v167" dur="4" pname="d" oct="4"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v168" dur="4" pname="b" oct="3"/><note xml:id="v169" dur="4" pname="a" oct="3"/><note xml:id="v170" dur="4" pname="a" oct="3"/><note xml:id="v171" dur="4" pname="a" oct="3"/></layer><layer n="2"><note xml:id="v172" dur="4" pname="e" oct="3"/><note xml:id="v173" dur="4" pname="c" oct="3" accid.ges="s"/><note xml:id="v174" dur="4" pname="d" oct="3"/><note xml:id="v175" dur="4" pname="f" oct="2" accid.ges="s"/></layer></staff>
+<harm staff="1" tstamp="2" place="above">A/C♯</harm>
+<harm staff="1" tstamp="3" place="above">D</harm>
+<harm staff="1" tstamp="4" place="above">D/F♯</harm>
+<harm type="medium" staff="1" tstamp="2" place="above">A/C♯</harm>
+<harm type="medium" staff="1" tstamp="3" place="above">D</harm>
+</measure>
+<measure n="8"><staff n="1"><layer n="1">
+<note xml:id="n26" pname="d" oct="4" dur="4">
+<verse n="1"><syl>things</syl></verse></note>
+<note xml:id="n27" pname="c" oct="4" dur="4" accid.ges="s">
+<verse n="1"><syl>grow</syl></verse></note>
+<note xml:id="n28" pname="d" oct="4" dur="2">
+<verse n="1"><syl eol="1">sweet.</syl></verse></note>
+</layer>
+<layer n="2"><note xml:id="v176" dur="4" pname="a" oct="3"/><note xml:id="v177" dur="4" pname="a" oct="3"/><note xml:id="v178" dur="2" pname="a" oct="3"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v179" dur="4" pname="e" oct="3"/><note xml:id="v180" dur="4" pname="e" oct="3"/><note xml:id="v181" dur="2" pname="f" oct="3" accid.ges="s"/></layer><layer n="2"><note xml:id="v182" dur="4" pname="a" oct="2"/><note xml:id="v183" dur="4" pname="a" oct="2"/><note xml:id="v184" dur="2" pname="d" oct="3"/></layer></staff>
+<harm staff="1" tstamp="1" place="above">A</harm>
+<harm staff="1" tstamp="3" place="above">D</harm>
+<harm type="medium" staff="1" tstamp="1" place="above">A</harm>
+<harm type="medium" staff="1" tstamp="3" place="above">D</harm>
+</measure>
+</section></score></mdiv></body>
+<back><div type="verses">
+<lg label="2."><l>Gazing thus our sin we see,</l><l>Learn Thy love while gazing thus;</l><l>Sin which laid the Cross on Thee;</l><l>Love which bore the Cross for us.</l></lg>
+<lg label="3."><l>Here we learn to serve and give,</l><l>And rejoicing, self deny;</l><l>Here we gather love to live;</l><l>Here we gather faith to die.</l></lg>
+<lg label="4."><l>Symbols of our liberty</l><l>And our service here unite;</l><l>Captives, by Thy Cross set free;</l><l>Soldiers of Thy Cross, we fight.</l></lg>
+<lg label="5."><l>Pressing onwards as we can,</l><l>Still to this our hearts must tend;</l><l>Where our earliest hopes began,</l><l>There our last aspirings end.</l></lg>
+<lg label="6."><l>Till amid the hosts of light</l><l>We in Thee redeemed, complete,</l><l>Through Thy Cross made pure and white,</l><l>Cast our crowns before Thy feet.</l></lg>
+</div>
+</back>
+</music></mei>

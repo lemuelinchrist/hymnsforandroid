@@ -24,7 +24,7 @@ from functools import lru_cache
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-DB = os.path.join(ROOT, 'app/src/main/assets/hymns.sqlite')
+DB = os.environ.get('HYMNS_DB') or os.path.join(ROOT, 'app/src/main/assets/hymns.sqlite')   # HYMNS_DB: a database built from sqlite/hymns.sql, instead of the app's asset
 MEI = os.path.join(ROOT, 'app/src/main/assets/sheetMei')
 OUT = os.path.join(ROOT, 'app/src/main/assets/sheetLyrics')
 OVERRIDES = os.path.join(HERE, 'overrides')
@@ -669,9 +669,10 @@ def sheet_source(c, hid):
     return None, 'the parent hymn %s has no sheet' % pid
 
 
-def build(c, hid):
+def build(c, hid, donor=None):
+    """donor: the sheet of an alternate tune that is another hymn's (hymn_tunes), whose notes get this hymn's own words"""
     row = c.execute("select parent_hymn,first_stanza_line from hymns where _id=?", (hid,)).fetchone()
-    parent, err = sheet_source(c, hid)
+    parent, err = (donor, None) if donor else sheet_source(c, hid)
     if not parent:
         return None, err, None
     path = os.path.join(MEI, parent + '.mei')
@@ -738,6 +739,10 @@ def build(c, hid):
                 continue
             quality = 'hand'                     # fitted by hand in overrides/: a French speaker checks it
             write_notes(placed, syl_out, LANG['name'] in ('fr', 'en'))
+            continue
+        if not fr_lines and donor and seg['label'] == '(C)':      # the donor's sheet has a chorus this hymn does not: no words under it
+            for sl in seg['slots']:
+                syl_out[sl['id']] = 0
             continue
         if not fr_lines:
             problems.append('%s: the French hymn has no stanza %s' % (seg['label'], key))
@@ -806,8 +811,11 @@ def build(c, hid):
         for v in syl_out.values():
             if v and not re.search('[%s]' % VOWEL_LETTERS, etext(v).lower()):
                 return None, ['suspicious syllable "%s"' % etext(v)], review
-    return {'parent': parent, 'quality': quality, 'adjust': adjust, 'title': title, 'subtitle': subtitle,
-            'syl': syl_out, 'verses': verses}, [], review
+    out = {'parent': parent, 'quality': quality, 'adjust': adjust, 'title': title, 'subtitle': subtitle,
+           'syl': syl_out, 'verses': verses}
+    if donor:
+        out['alt'] = 1          # fitted to an alternate tune's (donor) sheet: the viewer applies it only on that sheet
+    return out, [], review
 
 
 # ------------------------------------------------------------------ review files
@@ -952,13 +960,18 @@ def main():
     ap.add_argument('ids', nargs='*')
     ap.add_argument('--lang', choices=sorted(LANGUAGES), default='fr')
     ap.add_argument('--report')
+    ap.add_argument('--alt', action='store_true', help="the hymns whose alternate tune (hymn_tunes) is another hymn's sheet: their own words under it (use with --lang en)")
     a = ap.parse_args()
     LANG['name'] = a.lang
     if a.lang != 'fr':
         REVIEW_DIR = os.path.join(HERE, 'review', a.lang)
     report = a.report or os.path.join(HERE, 'build', 'report_%s.csv' % a.lang)
     c = sqlite3.connect(DB)
-    if a.ids:
+    donors = {}
+    if a.alt:
+        donors = {r[0]: r[1] for r in c.execute("select hymn_id, sheet from hymn_tunes where kind = 'alternate' and sheet not like '%\\_a%' escape '\\'")}
+        ids = a.ids or sorted(donors)
+    elif a.ids:
         ids = a.ids
     else:
         marks = ','.join("'%s'" % g for g in LANGUAGES[a.lang])
@@ -969,15 +982,15 @@ def main():
     os.makedirs(REVIEW_DIR, exist_ok=True)
     rows = []
     for hid in ids:
-        result, problems, review = build(c, hid)
+        result, problems, review = build(c, hid, donors.get(hid))
+        if result is None and isinstance(problems, str):      # no sheet to fit to (e.g. an alternate-tune hymn run without --alt): keep what is there
+            rows.append((hid, 'no-sheet', '', problems))
+            continue
         for stale in (os.path.join(OUT, hid + '.json'), os.path.join(REVIEW_DIR, hid + '.txt')):
             if os.path.exists(stale):
                 os.remove(stale)
         if result is None:
-            if isinstance(problems, str):
-                rows.append((hid, 'no-sheet', '', problems))
-                continue
-            parent = sheet_source(c, hid)[0] or ''
+            parent = donors.get(hid) or sheet_source(c, hid)[0] or ''
             rows.append((hid, 'needs-review', parent, ' | '.join(problems)))
             if review:
                 title = (c.execute("select first_stanza_line from hymns where _id=?", (hid,)).fetchone()[0] or '')

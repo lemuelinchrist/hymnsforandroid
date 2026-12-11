@@ -1,0 +1,6 @@
+# E1403 (The heavens God's glory declare), the printed hymnal tune "O Glorious Christ": the same music as E501_a1 / E554. E1403 has no chorus: its 8-line stanza
+# runs over the verse and chorus parts (lines 5-8 on the chorus music); two slots are melisma (-ni- of line 3, 'the' of line 5) and 'a-ted' shares one note (line 8).
+HYMN = 'E1403'; SHEET = 'E1403_a1'; NAME = 'Printed hymnal'; TUNE = '553217655523476765'; FROM = 'E501_a1'   # E501_a1 is the master of this tune code (it copies E554); the fermata length comes from it
+TOKENS = ['The', 'heav-', '-ens', "God's", 'glo-', '-ry', 'de-', 'clare,', None, 'And', 'the', 'sky', None, 'His', 'work', 'pro-', '-claim-', '-eth;', None, 'Day', None, 'un-', '-to', 'day', 'their', 'speech', 'pours', None, 'forth', 'To', 'far-', '-thest', 'reach-', '-es', 'of', 'the', 'earth.', "God's", None, 'at-', '-trib-', '-utes,', 'e-', '-ter-', '-nal', None, "pow'r", 'By', 'cre-', '-a-', '-tion', 'are', 'thus', None, 'made', 'known;', None, 'Things', None, 'hu-', '-man', 'eyes', None, "can't", 're-', '-al-', '-ize', 'By', 'things', 'He', 'cre-', '-a-ted', 'are', 'shown.', None]
+LABELS = {0: '1.'}
+NOBACK = True   # E1403's own sheet (sheetMei/E1403.mei) has Chinese title and verses; this tune's words are English

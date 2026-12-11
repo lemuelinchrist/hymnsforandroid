@@ -393,7 +393,7 @@ def read(h, paths, out_dir):
     for pi, pg in enumerate(pages):
         hs = pg.heads(); pg.hs = hs
         for s in range(len(pg.staves) // 2):
-            mine = sorted([hd for hd in hs if hd['staff'] in (2 * s, 2 * s + 1) and hd['x'] > 6 * pg.sp], key=lambda hd: hd['x'])
+            mine = sorted([hd for hd in hs if hd['staff'] in (2 * s, 2 * s + 1) and hd['x'] > (MINX if MINX else 6 * pg.sp)], key=lambda hd: hd['x'])
             # the key signature and the clef are left of the first head; time signatures are not heads (too narrow/tall): kept out by size
             first = next((hd['x'] for hd in mine if hd['up'] or hd['down'] or hd['kind'] == 'hollow'), None)
             mine = [hd for hd in mine if first is not None and hd['x'] >= first - pg.sp]
@@ -597,6 +597,7 @@ def pictures(r, out_dir):
     return files
 
 
+MINX = float(sys.argv[sys.argv.index('--minx') + 1]) if '--minx' in sys.argv else None   # --minx X: ignore everything left of x (a clef, key or time signature read as heads)
 FORCE_SHIFT = int(sys.argv[sys.argv.index('--shift') + 1]) if '--shift' in sys.argv else None
 
 if __name__ == '__main__':
@@ -604,6 +605,7 @@ if __name__ == '__main__':
     out = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else None
     if out in args: args.remove(out)
     if FORCE_SHIFT is not None: args.remove(str(FORCE_SHIFT))
+    if MINX is not None: args.remove(sys.argv[sys.argv.index('--minx') + 1])
     h, paths = args[0], args[1:]
     r = read(h, paths, out)
     print('%s: page key %s, SHIFT = %+d (page to sheet), %s; %d melody notes not found' % (

@@ -217,6 +217,16 @@ function tunesDiffer(a, b) {
   return ta !== tb && !ta.startsWith(tb) && !tb.startsWith(ta);
 }
 
+function extraTunesOf(id) {
+  try {
+    return rows("select sheet, kind, ord, tune, name from hymn_tunes where hymn_id = ? order by case kind when 'alternate' then 1 else 2 end, ord", [id])
+      .filter((r) => sheetIds.has(r.sheet))
+      .map((r) => ({sheet: r.sheet, kind: r.kind, ord: r.ord, tune: (r.tune || '').trim() || null, name: (r.name || '').trim() || null}));
+  } catch (e) {
+    return [];
+  }
+}
+
 function findSheetByTune(h) {
   const tune = (h.tune || '').trim();
   if (!tune || tune === '0') return null;
@@ -233,6 +243,14 @@ function findSheetByTune(h) {
     const n = Number(r.no) || Infinity;
     if (rank < bestRank || (rank === bestRank && n < bestNo)) { bestRank = rank; bestNo = n; best = r._id; }
   }
+  try {
+    for (const r of rows("select sheet, kind, ord from hymn_tunes where trim(tune) = ? and hymn_id != ? order by case kind when 'alternate' then 1 else 2 end, ord, hymn_id, sheet", [tune, h.id])) {
+      if (!sheetIds.has(r.sheet)) continue;
+      const rank = 8;                // after every hymn that has this tune as its own (see HymnsDao.getSheetByTune)
+      const n = Number(r.ord) || Infinity;
+      if (rank < bestRank || (rank === bestRank && n < bestNo)) { bestRank = rank; bestNo = n; best = r.sheet; }
+    }
+  } catch (e) { /* older DB without hymn_tunes */ }
   return best;
 }
 
@@ -272,9 +290,22 @@ function loadHymn(id, seen, state) {
   h.sheetId = sheetIds.has(id) ? id : (parent && !h.ownTune ? parent.sheetId : (h.ownTune ? findSheetByTune(h) : null));
   if (!h.sheetId) h.sheetId = findSheetByTune(h);   // none of its own or its parent's (or no parent): the sheet of a hymn with the same tune
   // a translation that borrows the sheet may have its own words for it (sheetLyrics/<id>.json)
-  h.lyricsId = h.sheetId && h.sheetId !== id && lyricIds.has(id) ? id : null;
+  // (also a hymn with a sheet of its own: its words for the sheet of an alternate tune that is another hymn's; the viewer uses the file only under the sheet it names as parent)
+  h.lyricsId = h.sheetId && lyricIds.has(id) ? id : null;
+  const ownExtras = extraTunesOf(id).filter((t) => t.sheet !== h.sheetId);
+  if (ownExtras.length) h.extraTunes = ownExtras;
+  else if (parent && !h.ownTune && parent.extraTunes && parent.extraTunes.length) {
+    h.extraTunes = parent.extraTunes.filter((t) => t.sheet !== h.sheetId);
+  }
   if (!state.cut) cache.set(id, h);
   return h;
+}
+
+// All tunes of a hymn in display order: main first, then alternates, then New Tunes. Empty if no sheet.
+export function tunesOf(h) {
+  if (!h || !h.sheetId) return [];
+  const main = {sheet: h.sheetId, kind: 'main', ord: 0, tune: (h.tune || '').trim() || null, name: null};
+  return [main, ...(h.extraTunes || [])];
 }
 
 export function hymn(id) {
@@ -295,13 +326,23 @@ export function allTuneFiles() { return [...new Set(Object.values(tunes))]; }
 
 // Other hymns sung to the same tune (the Android app's "similar tune"): one per hymn family (a hymn and its
 // translations), shown in the hymnal being read when that family has a version there, else in its own hymnal.
-// The tune code must be the same (the app matched any tune starting with it). `shown(code)` says which hymnals are on.
+// Checks both hymns.tune and hymn_tunes.tune. `shown(code)` says which hymnals are on.
 export function sameTune(id, shown = () => true) {
   const h = hymn(id);
   if (!h) return [];
+  return sameTuneForCode(id, h.tune, shown);
+}
+
+export function sameTuneForCode(id, tuneCode, shown = () => true) {
+  const h = hymn(id);
+  if (!h) return [];
+  const tune = (tuneCode || '').trim();
+  if (!tune || tune === '0') return [];
   if (!db) {
+    const mainCode = (h.tune || '').trim();
+    const list = tune === mainCode ? (h._sameTune || []) : ((h._sameTuneByCode && h._sameTuneByCode[tune]) || []);
     const out = [];
-    for (const item of h._sameTune || []) {
+    for (const item of list) {
       let pick = item.d || null;
       if (!pick && item.f) {
         const fam = item.f.filter((f) => shown(f.group));
@@ -313,14 +354,18 @@ export function sameTune(id, shown = () => true) {
       || BY_CODE[a.group].order - BY_CODE[b.group].order || a.no - b.no);
     return out;
   }
-  const tune = (h.tune || '').trim();
-  if (!tune || tune === '0') return [];
   const mine = h.parentId || h.id;
   const roots = new Set();
-  for (const r of rows("select _id, parent_hymn from hymns where trim(tune) = ?", [tune])) {
+  for (const r of rows('select _id, parent_hymn from hymns where trim(tune) = ?', [tune])) {
     const root = r.parent_hymn || r._id;
     if (root !== mine && exists(root)) roots.add(root);
   }
+  try {
+    for (const r of rows('select h._id, h.parent_hymn from hymn_tunes t join hymns h on h._id = t.hymn_id where trim(t.tune) = ?', [tune])) {
+      const root = r.parent_hymn || r._id;
+      if (root !== mine && exists(root)) roots.add(root);
+    }
+  } catch (e) { /* older DB without hymn_tunes */ }
   const out = [];
   for (const root of roots) {
     let pick = splitId(root) && splitId(root).group === h.group ? root : relatedIn(root, h.group);

@@ -456,6 +456,7 @@ def tokens(line):
     """Words of an English line: [(prefix, core, suffix)]; hyphenated/em-dash compounds split into separate words."""
     # Split around em-dash / en-dash so "shed—What" becomes ["shed—", "What"]
     line = re.sub(r'([—–])(?=\S)', r'\1 ', line)
+    line = re.sub(r"\b([Tt]h)(['\u2019])\s+(?=\w)", r'\1\2', line)   # "th' eternal": the elided "the" is no syllable of its own (th'e-ter-nal)
     out = []
     for raw in TOKEN.findall(line):
         parts = raw.split('-') if re.search(r'[A-Za-z]-[A-Za-z]', raw) else [raw]

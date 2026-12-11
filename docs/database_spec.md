@@ -152,6 +152,21 @@ Stores the links of a hymn or tune to places outside the app, one row per link. 
 
 `YoutubePiano.groovy` (reads `pianohymns202112.txt`) writes the `piano` rows; the Spanish and German youth provisioners (`ProvisionSpanishSupplement`, `ProvisionGermanYouth`, and the unused French and Slovak ones) write the `youtube` and `soundcloud` rows through `Dao.saveLink`, and `Dao.delete` removes them with their hymn.
 
+### `hymn_tunes`
+
+Lists additional tunes for a hymn beyond its primary sheet (`sheetMei/<hymnId>.mei`): classic alternate tunes (`<hymnId>_a<n>.mei`, e.g., `E1340_a1`), existing `BF` New Tunes (`BF<n>`), and future New Tunes without BF IDs (`<hymnId>_n<n>.mei`). Translations inherit their parent's `hymn_tunes` rows unless `ownTune` is true (e.g., a New Tune whose tune differs from its parent's). Primary key `(hymn_id, sheet)`; indexes `hymn_tunes_hymn (hymn_id, ord)` and `hymn_tunes_tune (tune)`.
+
+| Column    | Type    | Description |
+| --------- | ------- | ----------- |
+| `hymn_id` | TEXT    | Parent hymn ID (e.g., `"E1340"`, `"E1057"`). |
+| `sheet`   | TEXT    | Sheet ID without `.mei` (e.g., `"E1340_a1"`, `"BF345"`). Must exist in `app/src/main/assets/sheetMei/`. |
+| `kind`    | TEXT    | `'alternate'` (classic alternate tune) or `'new'` (New Tune). |
+| `ord`     | INTEGER | Display order within `kind` (`1`, `2`, …) — used for labels `"Alternate 1"`, `"New Tune 1"`, etc. |
+| `tune`    | TEXT    | Scale-degree tune code for this sheet, used by `findSheetByTune` and same-tune lookups. |
+| `name`    | TEXT    | Optional printed label shown alongside the kind label (e.g., `"Printed hymnal"`). |
+
+Populated by `tools/tune-sheets/populate_hymn_tunes.py --write` from `tools/tune-sheets/extra_tunes.tsv` (classic alternates and custom entries) plus existing `BF` New Tunes with `.mei` sheets; verified by `tools/tune-sheets/verify.py`.
+
 ### `SEQUENCE`
 
 | Column    | Type    | Description                           |

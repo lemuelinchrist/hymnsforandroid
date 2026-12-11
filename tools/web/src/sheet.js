@@ -365,6 +365,11 @@ export function handsOf(doc) {
 
 // ---- the view ----
 
+// A words file is fitted to the notes of one sheet. One fitted to an alternate tune's donor sheet (alt: 1) goes only under that
+// sheet. Any other (a translation's words) goes under the hymn's own sheet, whatever twin sheet its parent field names, and
+// never under another tune of the hymn: its notes are not the ones the words were fitted to.
+function overlayFits(overlay, sheetId, isMain) { return overlay.alt ? (!overlay.parent || overlay.parent === sheetId) : isMain; }
+
 export class SheetView {
   // the sheet's own style is Chorale (its chords are the complex ones that Simplify is for)
   get chorale() { const l = this.baseHands && this.baseHands.lh; return !!l && l.family === 'dynamic' && l.kind === 'chorale'; }
@@ -376,12 +381,14 @@ export class SheetView {
     this.head = el('header', 'sheet-head');
     this.titleRow = el('div', 'sheet-titlerow');
     this.spacer = el('div', 'sheet-no sheet-spacer');
+    this.tuneSlot = el('div', 'sheet-tune-slot');
+    this.tuneSlot.hidden = true;
     this.titles = el('div', 'sheet-titles');
     this.title = el('h2', 'sheet-title');
     this.subtitle = el('div', 'sheet-subtitle');
     this.number = el('div', 'sheet-no');
     this.titles.append(this.title, this.subtitle);
-    this.titleRow.append(this.spacer, this.titles, this.number);
+    this.titleRow.append(this.spacer, this.tuneSlot, this.titles, this.number);
     this.capo = el('div', 'sheet-capo');
     this.head.append(this.titleRow, this.capo);
     this.music = el('div', 'sheet-music');
@@ -448,13 +455,27 @@ export class SheetView {
     this.flush();
   }
 
+  setTuneControl(node) {
+    this.tuneSlot.replaceChildren();
+    if (node) {
+      this.tuneSlot.appendChild(node);
+      this.tuneSlot.hidden = false;
+      this.spacer.hidden = true;
+      this.titleRow.classList.add('has-tune');
+    } else {
+      this.tuneSlot.hidden = true;
+      this.spacer.hidden = false;
+      this.titleRow.classList.remove('has-tune');
+    }
+  }
+
   status(msg, cls = '') {
     this.music.innerHTML = '';
     this.music.appendChild(el('div', 'sheet-status ' + cls, msg));
   }
 
   // show a sheet; state = {guitar, shift, staff, scale}; lyricsId = a translation whose words go under the notes
-  async show(sheetId, state, lyricsId = null) {
+  async show(sheetId, state, lyricsId = null, isMain = true) {
     const token = ++this.token;
     Object.assign(this.state, state);
     this.sheetId = sheetId;
@@ -477,13 +498,13 @@ export class SheetView {
     }
     if (token !== this.token) return;
     await this.flush();
-    if (overlay) {
+    if (overlay && overlayFits(overlay, sheetId, isMain)) {
       try {
         xml = applyLyrics(xml, overlay);
         this.shownId = overlay.hymn || lyricsId;
       } catch (e) { /* the sheet with its own words */ }
     }
-    this.lyricsShown = !!overlay;
+    this.lyricsShown = !!(overlay && overlayFits(overlay, sheetId, isMain));
     this.editsId = sheetId;
     const saved = await host.edits.get(sheetId);
     if (token !== this.token) return;
@@ -558,8 +579,9 @@ export class SheetView {
     }
     this.credit.textContent = credit;
     // the hymn ID (the printed number is missing on NS and CH sheets); the hidden copy keeps the title centred
-    this.number.textContent = this.shownId;
-    this.spacer.textContent = this.shownId;
+    const shownNo = this.shownId.replace(/_[an]\d+$/, '');   // a second tune's sheet (E501_a1) is numbered as its hymn
+    this.number.textContent = shownNo;
+    this.spacer.textContent = shownNo;
 
     this.verses.innerHTML = '';
     for (const lg of mei(doc, 'lg')) {

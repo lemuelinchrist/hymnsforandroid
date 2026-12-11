@@ -19,6 +19,8 @@ import * as Player from './player.js';
 const params = new URLSearchParams(location.search);
 const sheetId = params.get('id');
 const lyricsId = params.get('lyrics');
+let tunes = null;
+try { tunes = params.get('tunes') ? JSON.parse(params.get('tunes')) : null; } catch (e) { tunes = null; }
 const root = document.documentElement;
 
 useLanguage(params.get('lang') || 'en');
@@ -68,7 +70,7 @@ if (day) pane.setAttribute('style', '--gd:' + day + ';--gn:' + (night || day));
 const tune = /^m[0-9a-z]+$/.test(params.get('tune') || '') ? '/res/raw/' + params.get('tune') + '.mid' : null;
 const close = () => { location.href = 'hymnsviewer://close'; };
 const sheet = createSheetPanel(pane, {
-  sheetId, lyricsId, id: lyricsId || sheetId,
+  sheetId, lyricsId, id: lyricsId || sheetId, tunes,
   params: new URLSearchParams({v: params.get('variant') === 'guitar' ? 'guitar' : 'piano'}),
   full: true, tune, pinch: true,
   exit: {icon: 'prev', title: tr('Back'), run: close, first: true},

@@ -18,11 +18,14 @@ import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.SeekBar;
 import android.widget.TextView;
+import androidx.appcompat.view.ContextThemeWrapper;
+import androidx.appcompat.widget.PopupMenu;
 import androidx.appcompat.widget.SwitchCompat;
 import androidx.fragment.app.Fragment;
 import com.lemuelinchrist.android.hymns.R;
 import com.lemuelinchrist.android.hymns.content.sheetmusic.SheetPlayer;
 import com.lemuelinchrist.android.hymns.entities.Hymn;
+import com.lemuelinchrist.android.hymns.entities.HymnTune;
 import com.lemuelinchrist.android.hymns.style.BookColors;
 
 import java.util.ArrayList;
@@ -72,7 +75,8 @@ public class JukeboxCard extends ContentComponent<View> implements SheetPlayer.L
     private static final int DEFAULT_BPM = 110;
     private static final Pattern BPM = Pattern.compile("midi\\.bpm=\"([0-9.]+)\"");
 
-    private final String sheetId;
+    private final List<HymnTune> playableTunes;
+    private String sheetId;
     private final SharedPreferences prefs;
     private final Random random = new Random();
     private final Map<String, TextView> categoryTabs = new HashMap<>();
@@ -94,13 +98,52 @@ public class JukeboxCard extends ContentComponent<View> implements SheetPlayer.L
     public JukeboxCard(Hymn hymn, Fragment parentFragment, View card) {
         super(hymn, parentFragment, card);
         prefs = PreferenceManager.getDefaultSharedPreferences(context);
-        sheetId = hymn.getSheetToPlay();
+        playableTunes = hymn.getPlayableTunes();
+        sheetId = playableTunes.isEmpty() ? hymn.getSheetToPlay() : playableTunes.get(0).sheet;
         card.setVisibility(View.GONE);
         if (sheetId == null) return;
         String head = hymn.getSheetHead(sheetId);
         hasOwn = head != null && head.contains("type=\"hands\"");
         bpm = tempoOf(head);
         setUp(card);
+    }
+
+    private boolean isMultiTune() {
+        return playableTunes.size() > 1;
+    }
+
+    private HymnTune currentTune() {
+        if (playableTunes.isEmpty()) return null;
+        for (HymnTune t : playableTunes) {
+            if (t.sheet.equals(sheetId)) return t;
+        }
+        return playableTunes.get(0);
+    }
+
+    private String tuneLabel(HymnTune t) {
+        if (t == null) return context.getString(R.string.tune_main);
+        if (t.isNewTune()) return context.getString(R.string.tune_new_id, t.sheet);
+        if (t.name != null) {
+            String name = "Printed hymnal".equals(t.name) ? context.getString(R.string.tune_printed_hymnal) : t.name;
+            return t.isAlternate() ? context.getString(R.string.tune_alternate_named, name) : name;
+        }
+        if (t.isMain()) return context.getString(R.string.tune_main);
+        return context.getString(R.string.tune_alternate, Math.max(1, t.ord));
+    }
+
+    /** Shows the jukebox card and starts playing a specific tune sheet (used by the grouped Tunes card). */
+    public void playTune(String targetSheetId) {
+        if (sheetId == null) return;
+        cardView.setVisibility(View.VISIBLE);
+        if (targetSheetId != null) {
+            for (HymnTune t : playableTunes) {
+                if (targetSheetId.equals(t.sheet)) {
+                    selectTune(targetSheetId, true);
+                    return;
+                }
+            }
+        }
+        start();
     }
 
     /** Told when the card starts or stops playing (the page's Play button follows it). */
@@ -161,7 +204,13 @@ public class JukeboxCard extends ContentComponent<View> implements SheetPlayer.L
         View meta = card.findViewById(R.id.jukeboxMeta);
         expandButton = card.findViewById(R.id.jukeboxExpand);
         View.OnClickListener toggleExpand = v -> setExpanded(!expanded);
-        meta.setOnClickListener(toggleExpand);
+        if (isMultiTune()) {
+            currentText.setTextColor(accent);
+            meta.setContentDescription(context.getString(R.string.tune_choose));
+            meta.setOnClickListener(this::showTuneMenu);
+        } else {
+            meta.setOnClickListener(toggleExpand);
+        }
         expandButton.setOnClickListener(toggleExpand);
 
         loopOn = prefs.getBoolean(PREF_LOOP, true);
@@ -192,27 +241,7 @@ public class JukeboxCard extends ContentComponent<View> implements SheetPlayer.L
         style = hasOwn ? DEFAULT_STYLE : FALLBACK_STYLE;
         if (stylesInGroup(groupOf(style)).size() > 1) style = randomIn(groupOf(style), null);
 
-        categoryRow.removeAllViews();
-        categoryTabs.clear();
-        for (Object[] g : GROUPS) {
-            String gid = (String) g[0];
-            if ("own".equals(gid) && !hasOwn) continue;
-            TextView tab = new TextView(context);
-            tab.setText(context.getString((Integer) g[1]));
-            tab.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
-            tab.setGravity(Gravity.CENTER);
-            tab.setSingleLine(true);
-            tab.setEllipsize(TextUtils.TruncateAt.END);
-            tab.setMinHeight(dp(32));
-            tab.setPadding(dp(6), dp(5), dp(6), dp(5));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            tab.setLayoutParams(lp);
-            tab.setOnClickListener(v -> {
-                if (!gid.equals(groupOf(style))) chooseStyle(randomStyleOf(gid));
-            });
-            categoryTabs.put(gid, tab);
-            categoryRow.addView(tab);
-        }
+        buildCategoryTabs();
 
         ColorStateList track = ColorStateList.valueOf(withAlpha(mutedCol, 0x33));
         progress = card.findViewById(R.id.jukeboxProgress);
@@ -285,7 +314,78 @@ public class JukeboxCard extends ContentComponent<View> implements SheetPlayer.L
         if (playing) start();
     }
 
+    private void buildCategoryTabs() {
+        categoryRow.removeAllViews();
+        categoryTabs.clear();
+        for (Object[] g : GROUPS) {
+            String gid = (String) g[0];
+            if ("own".equals(gid) && !hasOwn) continue;
+            TextView tab = new TextView(context);
+            tab.setText(context.getString((Integer) g[1]));
+            tab.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+            tab.setGravity(Gravity.CENTER);
+            tab.setSingleLine(true);
+            tab.setEllipsize(TextUtils.TruncateAt.END);
+            tab.setMinHeight(dp(32));
+            tab.setPadding(dp(6), dp(5), dp(6), dp(5));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            tab.setLayoutParams(lp);
+            tab.setOnClickListener(v -> {
+                if (!gid.equals(groupOf(style))) chooseStyle(randomStyleOf(gid));
+            });
+            categoryTabs.put(gid, tab);
+            categoryRow.addView(tab);
+        }
+    }
+
+    private void showTuneMenu(View anchor) {
+        PopupMenu popup = new PopupMenu(new ContextThemeWrapper(context, R.style.JukeboxPopupMenu), anchor);
+        for (int i = 0; i < playableTunes.size(); i++) {
+            HymnTune t = playableTunes.get(i);
+            String label = tuneLabel(t);
+            if (t.sheet.equals(sheetId)) label = "✓ " + label;
+            popup.getMenu().add(0, i, i, label);
+        }
+        popup.setOnMenuItemClickListener(item -> {
+            int idx = item.getItemId();
+            if (idx >= 0 && idx < playableTunes.size()) {
+                selectTune(playableTunes.get(idx).sheet, false);
+                return true;
+            }
+            return false;
+        });
+        popup.show();
+    }
+
+    private void selectTune(String nextSheetId, boolean forcePlay) {
+        if (nextSheetId == null) return;
+        boolean wasPlaying = playing;
+        boolean changed = !nextSheetId.equals(sheetId);
+        if (changed) {
+            if (playing) SheetPlayer.get(context).stop();
+            sheetId = nextSheetId;
+            String head = hymn.getSheetHead(sheetId);
+            hasOwn = head != null && head.contains("type=\"hands\"");
+            bpm = tempoOf(head);
+            if ("own".equals(groupOf(style)) && !hasOwn) {
+                style = FALLBACK_STYLE;
+            }
+            curBar = 0;
+            curBars = 0;
+            progress.setProgress(0);
+            buildCategoryTabs();
+            renderStyles();
+            showTempo();
+            updateSubtitle();
+        }
+        if (forcePlay || wasPlaying) start();
+    }
+
     private void renderHeaderTitle() {
+        if (isMultiTune()) {
+            currentText.setText(tuneLabel(currentTune()) + " ▾");
+            return;
+        }
         Object[] cur = styleRow(style);
         if (cur == null) return;
         StringBuilder sb = new StringBuilder(context.getString((Integer) cur[2]));
@@ -296,11 +396,22 @@ public class JukeboxCard extends ContentComponent<View> implements SheetPlayer.L
     }
 
     private void updateSubtitle() {
+        if (isMultiTune()) {
+            if (playing && curBar > 0 && curBars > 0) {
+                subText.setText(context.getString(R.string.jukebox_bar, curBar, curBars));
+                subText.setVisibility(View.VISIBLE);
+            } else {
+                subText.setText("");
+                subText.setVisibility(View.GONE);
+            }
+            return;
+        }
         StringBuilder sb = new StringBuilder(context.getString(R.string.jukebox_tempo, Math.round(bpm * speed())));
         if (loopOn) sb.append(" · ").append(context.getString(R.string.jukebox_loop));
         if (playing && curBar > 0 && curBars > 0) {
             sb.append(" · ").append(context.getString(R.string.jukebox_bar, curBar, curBars));
         }
+        subText.setVisibility(View.VISIBLE);
         subText.setText(sb.toString());
     }
 

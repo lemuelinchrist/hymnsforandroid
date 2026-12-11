@@ -1,0 +1,92 @@
+package com.lemuelinchrist.android.hymns.dao;
+
+import android.content.Context;
+import androidx.test.core.app.ApplicationProvider;
+import com.lemuelinchrist.android.hymns.entities.Hymn;
+import com.lemuelinchrist.android.hymns.entities.HymnTune;
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.annotation.Config;
+
+import java.util.List;
+
+import static org.junit.Assert.*;
+
+@RunWith(RobolectricTestRunner.class)
+@Config(sdk = 34)
+public class HymnTunesTest {
+    private HymnsDao dao;
+
+    @Before
+    public void setUp() {
+        Context context = ApplicationProvider.getApplicationContext();
+        dao = new HymnsDao(context);
+        dao.open();
+    }
+
+    @After
+    public void tearDown() {
+        if (dao != null) dao.close();
+    }
+
+    @Test
+    public void e1340HasMainAndPrintedAlternate() {
+        Hymn e1340 = dao.get("E1340");
+        assertNotNull(e1340);
+        List<HymnTune> tunes = e1340.getAllTunes();
+        assertTrue("E1340 should have at least 2 tunes", tunes.size() >= 2);
+        assertEquals("E1340", tunes.get(0).sheet);
+        assertTrue(tunes.get(0).isMain());
+        assertEquals("E1340_a1", tunes.get(1).sheet);
+        assertTrue(tunes.get(1).isAlternate());
+        assertEquals(1, tunes.get(1).ord);
+        assertEquals("Printed hymnal", tunes.get(1).name);
+        assertTrue(e1340.hasMultipleTunes());
+    }
+
+    @Test
+    public void translationInheritsParentExtraTunes() {
+        Hymn cs25 = dao.get("CS25");
+        assertNotNull(cs25);
+        List<HymnTune> tunes = cs25.getAllTunes();
+        assertTrue("CS25 should inherit E1340_a1 from parent E1340", tunes.size() >= 2);
+        assertEquals("E1340", tunes.get(0).sheet);
+        assertEquals("E1340_a1", tunes.get(1).sheet);
+    }
+
+    @Test
+    public void e1057ListsNewTunesFromHymnTunesTable() {
+        Hymn e1057 = dao.get("E1057");
+        assertNotNull(e1057);
+        List<HymnTune> tunes = e1057.getAllTunes();
+        assertEquals(3, tunes.size());
+        assertEquals("E1057", tunes.get(0).sheet);
+        assertEquals("BF345", tunes.get(1).sheet);
+        assertTrue(tunes.get(1).isNewTune());
+        assertEquals(1, tunes.get(1).ord);
+        assertEquals("BF545", tunes.get(2).sheet);
+        assertTrue(tunes.get(2).isNewTune());
+        assertEquals(2, tunes.get(2).ord);
+    }
+
+    @Test
+    public void ownTuneNewTuneDoesNotInheritParentExtraTunes() {
+        Hymn bf345 = dao.get("BF345");
+        assertNotNull(bf345);
+        assertTrue(bf345.hasOwnTune());
+        assertFalse("BF345 has its own tune and should not inherit E1057's extra tunes", bf345.hasMultipleTunes());
+        assertEquals(1, bf345.getAllTunes().size());
+        assertEquals("BF345", bf345.getAllTunes().get(0).sheet);
+    }
+
+    @Test
+    public void singleTuneHymnHasOneTune() {
+        Hymn e8 = dao.get("E8");
+        assertNotNull(e8);
+        assertFalse(e8.hasMultipleTunes());
+        assertEquals(1, e8.getAllTunes().size());
+    }
+}

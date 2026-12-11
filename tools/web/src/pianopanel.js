@@ -11,6 +11,7 @@
 import {styles, pattern, DEFAULT, PRESETS, presetChoice, presetOf, TONES, STRUM_DEFAULT} from './piano.js';
 import {MIN_SPEED, MAX_SPEED} from './sheetplayer.js';
 import {tr} from './i18n.js';
+import {popupMenu} from './ui.js';
 
 const IC = {
   play: '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M7.5 5.2v13.6L19 12z"/></svg>',
@@ -63,7 +64,7 @@ function sameChoice(a, b) {
   return !!a && !!b && JSON.stringify(a) === JSON.stringify(b);
 }
 
-export function createSheetDock({player, getPiano, setPiano, getBaseHands, getStrum, setStrum, isGuitar, hasStaff, hasHands, setHands, time, host = null}) {
+export function createSheetDock({player, getPiano, setPiano, getBaseHands, getStrum, setStrum, getTunes = null, isGuitar, hasStaff, hasHands, setHands, time, host = null}) {
   const root = el('section', 'ud-dock sheet-dock', null, {role: 'region', 'aria-label': tr('Play the sheet')});
   const progBar = el('div', 'ud-prog', null, {'aria-hidden': 'true'});
   const progFill = el('i');
@@ -146,7 +147,23 @@ export function createSheetDock({player, getPiano, setPiano, getBaseHands, getSt
     if (m !== 'hidden') { refresh(); setHeight(); }
   }
   const toggleOpen = () => show(mode === 'open' ? 'peek' : 'open');
-  meta.addEventListener('click', toggleOpen);
+  const activeTuneInfo = () => {
+    const tInfo = getTunes ? getTunes() : null;
+    return tInfo && tInfo.tunes && tInfo.tunes.length > 1 ? tInfo : null;
+  };
+  meta.addEventListener('click', () => {
+    const tInfo = activeTuneInfo();
+    if (tInfo) {
+      popupMenu(meta, tInfo.tunes.map((t) => ({
+        icon: 'note',
+        label: tInfo.label(t),
+        checked: t.sheet === tInfo.active,
+        run: () => tInfo.select(t.sheet),
+      })), 'sheet-menu');
+    } else {
+      toggleOpen();
+    }
+  });
   bExpand.addEventListener('click', toggleOpen);
 
   let dragY = null;
@@ -188,14 +205,16 @@ export function createSheetDock({player, getPiano, setPiano, getBaseHands, getSt
     const label = '♩ = ' + player.currentBpm;
     tempoBtn.textContent = label + (pct === 100 ? '' : ' (' + pct + '%)');
     tempoBtn.title = pct === 100 ? '' : tr('Tap: the tune\'s own tempo (♩ = {0})', own);
-    tempoBadge.textContent = label;
+    if (!activeTuneInfo()) tempoBadge.textContent = label;
     speed.value = String(player.speed);
   }
 
   function setProgress(barNo, total) {
     const pct = barNo > 0 && total > 0 ? Math.min(100, (100 * barNo) / total) : 0;
     progFill.style.width = pct + '%';
-    barBadge.textContent = barNo > 0 && total > 0 ? ' · ' + tr('Bar {0} of {1}', barNo, total) : '';
+    const multi = !!activeTuneInfo();
+    barBadge.textContent = barNo > 0 && total > 0 ? (multi ? '' : ' · ') + tr('Bar {0} of {1}', barNo, total) : '';
+    if (multi) subEl.hidden = !barBadge.textContent;
   }
 
   function refresh() {
@@ -215,9 +234,28 @@ export function createSheetDock({player, getPiano, setPiano, getBaseHands, getSt
     bExpand.classList.toggle('on', mode === 'open');
     bClose.hidden = isInline() || !playerOpen;
 
+    const tInfo = activeTuneInfo();
+    meta.classList.toggle('ud-tune-pick', !!tInfo);
+    if (tInfo) {
+      meta.setAttribute('aria-haspopup', 'menu');
+      meta.removeAttribute('aria-expanded');
+      meta.title = tr('Choose tune');
+    } else {
+      meta.removeAttribute('aria-haspopup');
+      meta.setAttribute('aria-expanded', String(mode === 'open'));
+      meta.title = tr('Style & tempo');
+    }
+
     updateTempo();
     setProgress(player.bar, player.bars);
-    extraBadge.textContent = player.loop ? ' · ' + tr('Loop') : '';
+    if (tInfo) {
+      tempoBadge.textContent = '';
+      extraBadge.textContent = '';
+      subEl.hidden = !barBadge.textContent;
+    } else {
+      extraBadge.textContent = player.loop ? ' · ' + tr('Loop') : '';
+      subEl.hidden = false;
+    }
 
     tabsEl.textContent = '';
     styleRail.textContent = '';
@@ -383,7 +421,12 @@ export function createSheetDock({player, getPiano, setPiano, getBaseHands, getSt
       summary = tr('Chords only');
     }
 
-    nameEl.textContent = summary;
+    if (tInfo) {
+      const curTune = tInfo.tunes.find((t) => t.sheet === tInfo.active) || tInfo.tunes[0];
+      nameEl.replaceChildren(document.createTextNode(tInfo.label(curTune) + ' '), el('span', 'ud-caret', '▾', {'aria-hidden': 'true'}));
+    } else {
+      nameEl.textContent = summary;
+    }
     setHeight();
   }
 

@@ -138,12 +138,6 @@ public class ContentArea extends Fragment {
             return rootView;
         }
 
-        LyricsArea lyricsArea = new LyricsArea(hymn,this,rootView);
-
-        if (hymnId != null) {
-            lyricsArea.displayLyrics();
-        }
-
         buttonContainer = rootView.findViewById(getRid("buttonContainer"));
         if(buttonContainer !=null ){
             buttonContainer.setCardBackgroundColor(BookColors.buttonBar(context, hymn.getHymnGroup()));
@@ -163,6 +157,23 @@ public class ContentArea extends Fragment {
                 (ImageButton)rootView.findViewById(getRid("similarTuneButton")));
         jukebox = new JukeboxCard(hymn, this, rootView.findViewById(R.id.jukeboxCard));
         playButton.setJukebox(jukebox);
+
+        LyricsArea lyricsArea = new LyricsArea(hymn,this,rootView);
+        lyricsArea.setTuneActions(new SameTuneSection.TuneActions() {
+            @Override
+            public void onPlayTune(String sheetId) {
+                jukebox.playTune(sheetId);
+            }
+
+            @Override
+            public void onOpenSheet(String sheetId) {
+                sheetMusicButton.launchSheetMusic(sheetId);
+            }
+        });
+
+        if (hymnId != null) {
+            lyricsArea.displayLyrics();
+        }
 
         return rootView;
     }

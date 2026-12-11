@@ -588,7 +588,11 @@ export function scoreOf(doc, choice, {hands = false, loop = false, voices = true
   if (fermIds.size) {
     events.forEach((e) => {
       if (e.hand !== 'm' || !e.ids.some((id) => fermIds.has(id))) return;
-      const end = e.q + e.d;
+      // a style that lets notes overlap a little (Chorale) makes e.q + e.d a hair later than where the next note starts: the wait
+      // belongs where the next melody note starts, else that note and the voices with it start before the wait and are not moved
+      let end = e.q + e.d;
+      const nx = events.filter((o) => o.hand === 'm' && o.q > e.q + 0.25 && o.q < end + 0.1).reduce((a, o) => Math.min(a, o.q), Infinity);
+      if (nx < Infinity && Math.abs(nx - end) < 0.1) end = nx;
       if (!waits.some((w) => Math.abs(w.end - end) < 1e-6)) waits.push({end, extra: Math.min(4, Math.max(1, e.d * (fermTimes - 1)))});
     });
     waits.sort((x, y) => x.end - y.end);

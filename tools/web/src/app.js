@@ -875,7 +875,11 @@ function jukeboxCard(hymn, stopOthers, onChange) {
   const el = h('section', {class: 'ud-dock jukebox-dock', hidden: true, role: 'region', 'aria-label': tr('Jukebox')});
   const prefs = Object.assign({loop: true}, store.get('jukebox', {}), {speed: 1});   // the tempo is not kept: every hymn starts at its own
   const keep = () => store.set('jukebox', {loop: !!prefs.loop});
-  let J = null, info = null, juke = null, playing = false, disposed = false, expanded = true, startIt = null, stopIt = null, ro = null;
+  const allTunes = DB.tunesOf(hymn);
+  let playableTunes = [];
+  let activeSheet = hymn.sheetId;
+  const sheetInfos = new Map();
+  let J = null, info = null, juke = null, playing = false, disposed = false, expanded = true, startIt = null, stopIt = null, selectTuneFn = async () => {}, ro = null;
   let inlineMode = false, readyOk = false, closeBtnRef = null, setExpandedRef = null;
   const setHeight = () => {
     if (!inlineMode && !el.hidden) document.body.style.setProperty('--editor-h', (el.offsetHeight + 14) + 'px');
@@ -889,9 +893,21 @@ function jukeboxCard(hymn, stopOthers, onChange) {
   const changed = () => { if (onChange) onChange(); };
   const ready = (async () => {
     try {
-      const [mod, xml] = await Promise.all([import('./jukebox.js'), host.mei(hymn.sheetId)]);
-      J = mod; info = J.sheetInfo(xml);
-      if (disposed || !info.playable) return false;
+      const mod = await import('./jukebox.js');
+      J = mod;
+      const list = allTunes.length ? allTunes : [{sheet: hymn.sheetId, kind: 'main', ord: 0, tune: hymn.tune || null, name: null}];
+      const loaded = await Promise.all(list.map(async (t) => {
+        try {
+          const xml = await host.mei(t.sheet);
+          const si = J.sheetInfo(xml);
+          if (si.playable) { sheetInfos.set(t.sheet, si); return t; }
+        } catch (e) { /* skip unplayable */ }
+        return null;
+      }));
+      playableTunes = loaded.filter(Boolean);
+      if (disposed || !playableTunes.length) return false;
+      activeSheet = playableTunes[0].sheet;
+      info = sheetInfos.get(activeSheet);
       readyOk = true;
       build();
       if (inlineMode && !disposed) {
@@ -911,6 +927,15 @@ function jukeboxCard(hymn, stopOthers, onChange) {
     el.hidden = false;
     syncBody();
     startIt();
+    changed();
+    return true;
+  }
+  async function playTune(sheetId) {
+    Player.unlock();
+    if (!(await ready) || disposed || !sheetInfos.has(sheetId)) return false;
+    el.hidden = false;
+    syncBody();
+    await selectTuneFn(sheetId, true);
     changed();
     return true;
   }
@@ -941,6 +966,9 @@ function jukeboxCard(hymn, stopOthers, onChange) {
     let curStyle = J.styleFor(null, info.own), curWalk = false;
     if (subsOf(curStyle.group).length > 1) curStyle = randomIn(curStyle.group);
 
+    const multiTune = playableTunes.length > 1;
+    const currentTuneObj = () => playableTunes.find((t) => t.sheet === activeSheet) || playableTunes[0];
+
     const fill = h('i');
     const progBar = h('div', {class: 'ud-prog', 'aria-hidden': 'true'}, fill);
     const playBtn = h('button', {class: 'ud-play', type: 'button', 'aria-pressed': 'false'});
@@ -949,7 +977,13 @@ function jukeboxCard(hymn, stopOthers, onChange) {
     const extraBadge = h('span');
     const barBadge = h('span');
     const subEl = h('div', {class: 'ud-sub'}, tempoBadge, extraBadge, barBadge);
-    const metaBtn = h('button', {class: 'ud-meta', type: 'button', 'aria-expanded': 'true', title: tr('Style & tempo')}, nameEl, subEl);
+    const metaBtn = h('button', {
+      class: 'ud-meta' + (multiTune ? ' ud-tune-pick' : ''),
+      type: 'button',
+      'aria-haspopup': multiTune ? 'menu' : null,
+      'aria-expanded': multiTune ? 'false' : 'true',
+      title: multiTune ? tr('Choose tune') : tr('Style & tempo'),
+    }, nameEl, subEl);
     const loopBtn = h('button', {class: 'ud-icbtn ud-loop', type: 'button', 'aria-pressed': String(!!prefs.loop), title: tr('Play again and again'), 'aria-label': tr('Loop')});
     loopBtn.innerHTML = JB_IC.loop;
     const expandBtn = h('button', {class: 'ud-icbtn ud-expand', type: 'button', 'aria-expanded': 'true', title: tr('Style & tempo'), 'aria-label': tr('Style & tempo')});
@@ -976,35 +1010,64 @@ function jukeboxCard(hymn, stopOthers, onChange) {
       expanded = !!on;
       drawer.hidden = !expanded;
       el.classList.toggle('open', expanded);
-      metaBtn.setAttribute('aria-expanded', String(expanded));
+      if (!multiTune) metaBtn.setAttribute('aria-expanded', String(expanded));
       expandBtn.setAttribute('aria-expanded', String(expanded));
       expandBtn.classList.toggle('on', expanded);
       expandBtn.innerHTML = expanded ? JB_IC.chevDown : JB_IC.chevUp;
       setHeight();
     };
     setExpandedRef = setExpanded;
-    metaBtn.addEventListener('click', () => setExpanded(!expanded));
+    if (multiTune) {
+      metaBtn.addEventListener('click', () => {
+        popupMenu(metaBtn, playableTunes.map((t) => ({
+          icon: 'note',
+          label: tuneLabel(t),
+          checked: t.sheet === activeSheet,
+          run: () => selectTuneFn(t.sheet, false),
+        })), 'sheet-menu');
+      });
+    } else {
+      metaBtn.addEventListener('click', () => setExpanded(!expanded));
+    }
     expandBtn.addEventListener('click', () => setExpanded(!expanded));
     setExpanded(true);
 
     const catBtns = new Map();
-    for (const grp of J.GROUPS) {
-      if (grp.id === 'own' && !info.own) continue;
-      const b = h('button', {type: 'button', 'aria-pressed': 'false'}, tr(grp.name));
-      b.addEventListener('click', () => {
-        if (grp.id === curStyle.group) return;
-        choose(subsOf(grp.id).length > 1 ? randomIn(grp.id) : J.STYLES.find((x) => x.group === grp.id));
-      });
-      catBtns.set(grp.id, b);
-      tabsEl.appendChild(b);
+    function buildCatTabs() {
+      tabsEl.textContent = '';
+      catBtns.clear();
+      for (const grp of J.GROUPS) {
+        if (grp.id === 'own' && !info.own) continue;
+        const b = h('button', {type: 'button', 'aria-pressed': 'false'}, tr(grp.name));
+        b.addEventListener('click', () => {
+          if (grp.id === curStyle.group) return;
+          choose(subsOf(grp.id).length > 1 ? randomIn(grp.id) : J.STYLES.find((x) => x.group === grp.id));
+        });
+        catBtns.set(grp.id, b);
+        tabsEl.appendChild(b);
+      }
+    }
+    buildCatTabs();
+
+    function renderMetaHeader() {
+      if (multiTune) {
+        const t = currentTuneObj();
+        nameEl.replaceChildren(document.createTextNode(tuneLabel(t) + ' '), h('span', {class: 'ud-caret', 'aria-hidden': 'true'}, '▾'));
+        tempoBadge.textContent = '';
+        extraBadge.textContent = '';
+        subEl.hidden = !barBadge.textContent;
+      } else {
+        const parts = [tr(curStyle.name)];
+        if (curStyle.walk && curWalk) parts.push(tr('More walking'));
+        nameEl.textContent = parts.join(' · ');
+        extraBadge.textContent = prefs.loop ? ' · ' + tr('Loop') : '';
+        subEl.hidden = false;
+      }
     }
 
     function renderStyles() {
       const subs = subsOf(curStyle.group);
-      const parts = [tr(curStyle.name)];
-      if (curStyle.walk && curWalk) parts.push(tr('More walking'));
-      nameEl.textContent = parts.join(' · ');
-      extraBadge.textContent = prefs.loop ? ' · ' + tr('Loop') : '';
+      renderMetaHeader();
       for (const [gid, b] of catBtns) b.setAttribute('aria-pressed', String(gid === curStyle.group));
 
       chipRail.textContent = '';
@@ -1040,7 +1103,7 @@ function jukeboxCard(hymn, stopOthers, onChange) {
     const showTempo = () => {
       const txt = '♩ = ' + Math.round(info.bpm * prefs.speed);
       tempoBtn.textContent = txt;
-      tempoBadge.textContent = txt;
+      if (!multiTune) tempoBadge.textContent = txt;
     };
     const show = () => {
       playBtn.innerHTML = playing ? JB_IC.stop : JB_IC.play;
@@ -1051,22 +1114,24 @@ function jukeboxCard(hymn, stopOthers, onChange) {
       playBtn.setAttribute('aria-label', label);
       loopBtn.classList.toggle('on', !!prefs.loop);
       loopBtn.setAttribute('aria-pressed', String(!!prefs.loop));
-      extraBadge.textContent = prefs.loop ? ' · ' + tr('Loop') : '';
       if (!playing) { fill.style.width = '0'; barBadge.textContent = ''; }
+      renderMetaHeader();
     };
     const onBar = (barNo, bars) => {
       fill.style.width = (100 * barNo / Math.max(1, bars)) + '%';
-      barBadge.textContent = ' · ' + tr('Bar {0} of {1}', barNo, bars);
+      barBadge.textContent = (tempoBadge.textContent ? ' · ' : '') + tr('Bar {0} of {1}', barNo, bars);
+      if (multiTune) subEl.hidden = false;
     };
     const options = () => ({style: curStyle.id, loop: !!prefs.loop, speed: prefs.speed, seed: 0, walk: !!(curStyle.walk && curWalk)});
     function start() {
       if (!playing) {
         stopOthers();
         if (juke) juke.stop();
+        const sid = activeSheet;
         juke = J.jukeboxPlayer({
           load: async () => {
             await loadScript('music.js');
-            const [xml, saved] = await Promise.all([host.mei(hymn.sheetId), host.edits.get(hymn.sheetId).catch(() => null)]);
+            const [xml, saved] = await Promise.all([host.mei(sid), host.edits.get(sid).catch(() => null)]);
             return {xml, edits: saved && saved.bars};
           },
           onBar, onStop: () => { playing = false; show(); }});
@@ -1075,6 +1140,21 @@ function jukeboxCard(hymn, stopOthers, onChange) {
       show();
       juke.play(options()).catch((e) => { console.error(e); playing = false; show(); toast(tr('Sorry, no tune for this hymn')); });
     }
+    selectTuneFn = async (nextSheetId, forcePlay) => {
+      if (!nextSheetId || !sheetInfos.has(nextSheetId)) return;
+      const wasPlaying = playing;
+      const changedSheet = nextSheetId !== activeSheet;
+      if (changedSheet) {
+        if (playing) stopIt();
+        activeSheet = nextSheetId;
+        info = sheetInfos.get(activeSheet);
+        if (curStyle.group === 'own' && !info.own) curStyle = J.styleFor(null, false);
+        buildCatTabs();
+        renderStyles();
+        showTempo();
+      }
+      if (forcePlay || wasPlaying) start();
+    };
     const again = () => { if (playing) start(); };
     startIt = start;
     stopIt = () => { if (juke) juke.stop(); playing = false; show(); };
@@ -1087,7 +1167,8 @@ function jukeboxCard(hymn, stopOthers, onChange) {
     showTempo();
     show();
   }
-  return {el, ready, toggle, close, setInline, get playing() { return playing; }, stopPlay() { if (playing) stopIt(); },
+  const isPlayable = async (sheetId) => !!(await ready) && sheetInfos.has(sheetId);
+  return {el, ready, toggle, playTune, isPlayable, close, setInline, get playing() { return playing; }, stopPlay() { if (playing) stopIt(); },
     stop() { disposed = true; if (ro) ro.disconnect(); if (juke) juke.stop(); document.body.classList.remove('jukebox-open'); }};
 }
 
@@ -1196,13 +1277,43 @@ function swapBackButton(hymn) {
     onclick: () => { swapBack = {back: hymn.id, at: back}; }}, back);
 }
 
-// other hymns sung to this tune (the Android app's "similar tune" button), as a foldable card
-function sameTuneNode(hymn) {
-  const list = DB.sameTune(hymn.id, isShown);
-  if (!list.length) return null;
-  const card = h('section', {class: 'card same-tune'});
-  append(card, [foldTitle(card, tr('Also sung to this tune'), 'sameTuneFolded'),
-    h('ul', {class: 'hymn-list'}, list.map((x) => hymnRow(x)))]);
+const tuneLabel = (t) => !t ? '' : t.kind === 'alternate' ? (t.name ? tr('Alternate - {0}', tr(t.name)) : tr('Alternate {0}', t.ord)) : t.kind === 'new' ? tr('New Tune - {0}', t.sheet) : t.name ? tr(t.name) : tr('Main tune');
+
+// other hymns sung to this tune (or grouped by tune when the hymn has >1 tune), as a foldable card
+function sameTuneNode(hymn, {onPlayTune, isPlayable, onOpenSheet} = {}) {
+  const tunes = DB.tunesOf(hymn);
+  if (tunes.length <= 1) {
+    const list = DB.sameTune(hymn.id, isShown);
+    if (!list.length) return null;
+    const card = h('section', {class: 'card same-tune'});
+    append(card, [foldTitle(card, tr('Also sung to this tune'), 'sameTuneFolded'),
+      h('ul', {class: 'hymn-list'}, list.map((x) => hymnRow(x)))]);
+    return card;
+  }
+  const card = h('section', {class: 'card same-tune same-tune-grouped'});
+  const body = h('div', {class: 'st-groups'});
+  for (const t of tunes) {
+    const mates = t.tune ? DB.sameTuneForCode(hymn.id, t.tune, isShown) : [];
+    const actions = h('div', {class: 'st-actions'});
+    if (onPlayTune) {
+      const bPlay = h('button', {type: 'button', class: 'st-mini-btn', onclick: () => onPlayTune(t.sheet)},
+        icon('play'), h('span', null, tr('Play')));
+      if (isPlayable) isPlayable(t.sheet).then((ok) => { if (!ok) bPlay.hidden = true; }, () => {});   // a chords-only sheet has nothing to play
+      actions.appendChild(bPlay);
+    }
+    if (onOpenSheet) {
+      actions.appendChild(h('button', {type: 'button', class: 'st-mini-btn', onclick: () => onOpenSheet(t.sheet)},
+        icon('note'), h('span', null, tr('Sheet'))));
+    }
+    const hd = h('div', {class: 'st-group-hd'},
+      h('div', {class: 'st-group-title'},
+        h('span', {class: 'st-group-label'}, tuneLabel(t))),
+      actions);
+    const grp = h('div', {class: 'st-group'}, hd);
+    if (mates.length) grp.appendChild(h('ul', {class: 'hymn-list'}, mates.map((x) => hymnRow(x))));
+    body.appendChild(grp);
+  }
+  append(card, [foldTitle(card, tr('Tunes for this hymn'), 'sameTuneFolded'), body]);
   return card;
 }
 
@@ -1359,7 +1470,19 @@ function hymnScreen(view, hymn) {
   const jukebox = hasSheet ? jukeboxCard(hymn, () => { Player.stop(); if (sheet && sheet.playing) sheet.togglePlay(); showPlay(false); }, () => refreshPlay()) : null;
   const railPlayerSlot = hasSheet ? h('div', {class: 'rail-player-slot'}) : null;
   const lyricsCard = h('section', {class: 'card lyrics-card'}, h('div', {class: 'lyrics-box'}, lyricsNode(hymn)));
-  const sameTuneCard = sameTuneNode(hymn);
+  const sameTuneCard = sameTuneNode(hymn, {
+    onPlayTune: jukebox ? (sheetId) => {
+      if (companionMq.matches && effectiveWideMode() !== 'lyrics') setWideMode('lyrics');
+      jukebox.playTune(sheetId);
+    } : null,
+    isPlayable: jukebox ? (sheetId) => jukebox.isPlayable(sheetId) : null,
+    onOpenSheet: hasSheet ? (sheetId) => {
+      if (companionMq.matches) { if (effectiveWideMode() === 'lyrics') setWideMode('split'); }
+      else showTab('sheet');
+      ensureSheet();
+      if (sheet) sheet.setTune(sheetId);
+    } : null,
+  });
   const detailsCard = metaNode(hymn);
   const linksCard = linksNode(hymn);
   const familyCard = otherLangs ? h('section', {class: 'card family-card'}) : null;
@@ -1548,13 +1671,14 @@ function sheetKeys(getSheet) {
 
 function sheetPanel(pane, hymn, {full, stopTune, onplay, dockHost = null, dockActive = true} = {}) {
   const note = hymn.sheetId !== hymn.id
-    ? h('p', {class: 'sheet-from'}, trh('Music of {0} ({1})', h('a', {href: '#/h/' + hymn.sheetId}, hymn.sheetId), BY_CODE[splitId(hymn.sheetId).group].name),
+    ? h('p', {class: 'sheet-from'}, trh('Music of {0} ({1})', h('a', {href: '#/h/' + hymn.sheetId.replace(/_[an]\d+$/, '')}, hymn.sheetId), BY_CODE[splitId(hymn.sheetId.replace(/_[an]\d+$/, '')).group].name),
       hymn.lyricsId ? tr(', with the words of {0}', hymn.id) : '')
     : null;
-  let inner = null, dead = false, failed = false;
+  let inner = null, dead = false, failed = false, pendingTune = null;
   const curDock = {host: dockHost, active: dockActive};
   const opts = {
     sheetId: hymn.sheetId, lyricsId: hymn.lyricsId, id: hymn.id,
+    tunes: DB.tunesOf(hymn),
     params: route.params,
     // the sheet's settings are in the URL (a link opens the same view); the other parameters (the tab) stay
     onParams: (sheet) => {
@@ -1571,6 +1695,7 @@ function sheetPanel(pane, hymn, {full, stopTune, onplay, dockHost = null, dockAc
     if (dead || !pane.isConnected) return;
     opts.dockHost = curDock.host;
     opts.dockActive = curDock.active;
+    if (pendingTune) opts.sheetId = pendingTune;
     inner = createSheetPanel(pane, opts);
     if (onplay) onplay();
   }).catch((e) => {
@@ -1586,6 +1711,7 @@ function sheetPanel(pane, hymn, {full, stopTune, onplay, dockHost = null, dockAc
     set: (patch) => inner && inner.set(patch),
     setEdit: (on) => inner && inner.setEdit(on),
     setDock: (cfg = {}) => { Object.assign(curDock, cfg); if (inner) inner.setDock(curDock); },
+    setTune: (sheetId) => { if (inner) inner.setTune(sheetId); else pendingTune = sheetId; },
     togglePlay: () => inner && inner.togglePlay(),
     destroy: () => { dead = true; if (inner) inner.destroy(); },
   };
@@ -2090,12 +2216,12 @@ function settingsScreen(view, seq) {
       }}, icon('share'), tr('Export')),
       h('button', {class: 'btn', onclick: () => fileInput.click()}, tr('Import')), fileInput)]);
   Edits.all().then(async (list) => {
-    if (!DB.isFull() && list.length) await DB.ensureHymns(list.map((r) => r.sheet));
+    if (!DB.isFull() && list.length) await DB.ensureHymns(list.map((r) => r.sheet.replace(/_[an]\d+$/, '')));
     if (seq !== renderSeq || !editedList.isConnected) return;
     editsInfo.textContent = list.length ? tn('{0} sheet with edits:', '{0} sheets with edits:', list.length) : tr('No chord edits yet.');
     list.sort((a, b) => b.updated - a.updated);
     for (const r of list) {
-      const hm = DB.hymn(r.sheet);
+      const hm = DB.hymn(r.sheet.replace(/_[an]\d+$/, ''));   // the sheet of a second tune (E1340_a1) belongs to its hymn
       if (hm) editedList.appendChild(hymnRow(hm, h('span', {class: 'snippet'}, tn('{0} bar', '{0} bars', Object.keys(r.bars).length) + ' · ' + new Date(r.updated).toLocaleDateString(lang))));
     }
   });

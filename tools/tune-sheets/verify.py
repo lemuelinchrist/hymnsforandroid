@@ -99,12 +99,13 @@ def main():
             if bad:
                 errors.append(f'{hid}.json -> {parent}: unknown id(s) in dirs: {sorted(bad)[:5]}')
 
-    # Check hymns.sheet column if present
+    # Check hymns.sheet and hymn_tunes tables if present
     if not only and os.path.exists(DB_PATH):
         con = sqlite3.connect(DB_PATH)
+        meis = {os.path.basename(p)[:-4] for p in glob.glob(os.path.join(MEI_DIR, '*.mei'))}
+        tables = {r[0] for r in con.execute("select name from sqlite_master where type='table'")}
         cols = {r[1] for r in con.execute('pragma table_info(hymns)')}
         if 'sheet' in cols:
-            meis = {os.path.basename(p)[:-4] for p in glob.glob(os.path.join(MEI_DIR, '*.mei'))}
             sheet_map = {}
             for hid, sh in con.execute("select _id, sheet from hymns where sheet is not null and sheet != ''"):
                 sheet_map[hid] = sh
@@ -117,6 +118,18 @@ def main():
                         parent = json.load(f).get('parent')
                     if parent != sheet_map[hid]:
                         errors.append(f'{hid}.json parent={parent} != DB hymns.sheet={sheet_map[hid]}')
+        if 'hymn_tunes' in tables:
+            hymn_ids = {r[0] for r in con.execute('select _id from hymns')}
+            ht_count = 0
+            for hid, sh, kind, ord_, tune in con.execute('select hymn_id, sheet, kind, ord, tune from hymn_tunes'):
+                ht_count += 1
+                if hid not in hymn_ids:
+                    errors.append(f'DB hymn_tunes: unknown hymn_id {hid}')
+                if sh not in meis:
+                    errors.append(f'DB hymn_tunes: {hid} -> {sh}.mei does not exist')
+                if kind not in ('alternate', 'new'):
+                    errors.append(f'DB hymn_tunes: {hid}/{sh} invalid kind {kind!r}')
+            print(f'Checked {ht_count} hymn_tunes rows')
         con.close()
 
     print(f'Checked {checked} sheetLyrics files; errors: {len(errors)}')

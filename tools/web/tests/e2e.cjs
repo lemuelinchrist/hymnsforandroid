@@ -750,12 +750,13 @@ async function search(page, text) {
     await test('same tune: the other hymns on E135\'s tune, one per hymn family', async () => {
       await open(page, '#/h/E135');
       const ids = await page.$$eval('.same-tune .chip', (cs) => cs.map((c) => c.textContent));
-      assert(ids.length === 12 && ids.includes('E352') && ids.includes('NS664') && !ids.includes('E135'), ids.join(' '));
+      // E548's second printed tune (an alternate in hymn_tunes) is E135's tune, so E548 is listed too (and C425, its Chinese version, under C272)
+      assert(ids.length === 13 && ids.includes('E352') && ids.includes('E548') && ids.includes('NS664') && !ids.includes('E135'), ids.join(' '));
     });
     await test('same tune from a Chinese hymn lists the Chinese versions first (C272)', async () => {
       await open(page, '#/h/C272');
       const ids = await page.$$eval('.same-tune .chip', (cs) => cs.map((c) => c.textContent));
-      assert(ids.slice(0, 3).join(' ') === 'C311 C372 C650' && !ids.includes('E352'), ids.join(' '));
+      assert(ids.slice(0, 4).join(' ') === 'C311 C372 C425 C650' && !ids.includes('E352'), ids.join(' '));
     });
     await test('no same-tune section when no other hymn has the tune (E1)', async () => {
       await open(page, '#/h/E1');

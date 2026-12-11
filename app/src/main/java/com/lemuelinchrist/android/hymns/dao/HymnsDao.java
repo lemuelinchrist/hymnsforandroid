@@ -8,6 +8,7 @@ import android.util.Log;
 import com.lemuelinchrist.android.hymns.HymnDrawer;
 import com.lemuelinchrist.android.hymns.HymnGroup;
 import com.lemuelinchrist.android.hymns.entities.Hymn;
+import com.lemuelinchrist.android.hymns.entities.HymnTune;
 import com.lemuelinchrist.android.hymns.entities.Recording;
 import com.lemuelinchrist.android.hymns.entities.Stanza;
 
@@ -304,10 +305,27 @@ public class HymnsDao {
         return !ta.equals(tb) && !ta.startsWith(tb) && !tb.startsWith(ta);
     }
 
+    /** Extra tunes (alternates and New Tunes) registered directly for {@code hymnId} in {@code hymn_tunes}. */
+    public ArrayList<HymnTune> getExtraTunesForHymn(String hymnId) {
+        ArrayList<HymnTune> out = new ArrayList<>();
+        if (isEmpty(hymnId)) return out;
+        try (Cursor cursor = database.rawQuery(
+                "select sheet, kind, ord, tune, name from hymn_tunes where hymn_id = ?"
+                        + " order by case kind when 'alternate' then 1 else 2 end, ord, hymn_id, sheet",
+                new String[]{hymnId})) {
+            while (cursor.moveToNext()) {
+                out.add(new HymnTune(cursor.getString(0), cursor.getString(1), cursor.getInt(2),
+                        cursor.getString(3), cursor.getString(4)));
+            }
+        } catch (Exception e) {
+            // table absent in older test schemas
+        }
+        return out;
+    }
+
     /**
      * Finds the best existing sheet matching {@code hymn}'s own tune code (used when {@code ownTune} is true and the
-     * hymn has no own sheet). Preference: Traditional Chinese twin (C/CS for Z/ZS) -> BF New Tune of the same parent
-     * -> Chinese sheet for Chinese hymns, or E/BF/NS/CH/C/CS for others, breaking ties by hymn number.
+     * hymn has no own sheet). Checks both {@code hymns.tune} and {@code hymn_tunes.tune}.
      */
     private String findSheetByTune(Hymn hymn) {
         String tune = hymn.getTune();
@@ -360,6 +378,25 @@ public class HymnsDao {
             }
         } catch (Exception e) {
             Log.e(HymnsDao.class.getName(), "Error finding sheet by tune for " + hymn.getHymnId(), e);
+        }
+        // Also check alternate/new tunes in hymn_tunes (e.g. a song adopting an alternate tune that no hymn uses as its main tune)
+        try (Cursor cursor = database.rawQuery(
+                "select sheet, kind, ord from hymn_tunes where trim(tune) = ? and hymn_id != ?"
+                        + " order by case kind when 'alternate' then 1 else 2 end, ord, hymn_id, sheet",
+                new String[]{tune, hymn.getHymnId()})) {
+            while (cursor.moveToNext()) {
+                String sheet = cursor.getString(0);
+                if (!hymn.hasSheetMusic(sheet)) continue;
+                int rank = 8;            // after every hymn that has this tune as its own: an alternate tune only when no hymn does
+                int ord = cursor.getInt(2);
+                if (rank < bestRank || (rank == bestRank && ord < bestNo)) {
+                    bestRank = rank;
+                    bestNo = ord;
+                    bestId = sheet;
+                }
+            }
+        } catch (Exception ignored) {
+            // table absent in older test schemas
         }
         return bestId;
     }
@@ -424,9 +461,15 @@ public class HymnsDao {
      * hymnal first, then book order and hymn number.
      */
     public List<Hymn> getSameTuneHymns(Hymn targetHymn, Set<String> disabledLanguages) {
+        if (targetHymn == null) return new ArrayList<>();
+        return getSameTuneHymnsForCode(targetHymn, targetHymn.getTune(), disabledLanguages);
+    }
+
+    /** Other hymn families that sing the given {@code tuneCode} (either as their main tune or in {@code hymn_tunes}). */
+    public List<Hymn> getSameTuneHymnsForCode(Hymn targetHymn, String tuneCode, Set<String> disabledLanguages) {
         ArrayList<Hymn> out = new ArrayList<>();
-        if (targetHymn == null) return out;
-        String tune = targetHymn.getTune() == null ? "" : targetHymn.getTune().trim();
+        if (targetHymn == null || tuneCode == null) return out;
+        String tune = tuneCode.trim();
         if (tune.isEmpty() || "0".equals(tune)) return out;
 
         String myRoot = isEmpty(targetHymn.getParentHymn()) ? targetHymn.getHymnId() : targetHymn.getParentHymn();
@@ -439,6 +482,18 @@ public class HymnsDao {
                 String root = isEmpty(parent) ? id : parent;
                 if (!root.equals(myRoot)) roots.add(root);
             }
+        }
+        try (Cursor cursor = database.rawQuery(
+                "select h._id, h.parent_hymn from hymn_tunes t join hymns h on h._id = t.hymn_id where trim(t.tune) = ?",
+                new String[]{tune})) {
+            while (cursor.moveToNext()) {
+                String id = cursor.getString(0);
+                String parent = cursor.getString(1);
+                String root = isEmpty(parent) ? id : parent;
+                if (!root.equals(myRoot)) roots.add(root);
+            }
+        } catch (Exception ignored) {
+            // table absent in older test schemas
         }
 
         HymnGroup currentGroup = targetHymn.getHymnGroup();
@@ -571,6 +626,14 @@ public class HymnsDao {
                 hymn.addRelated(parentHymn.getRelated());
 
             }
+            // Extra tunes (alternates and New Tunes): own rows first, else inherited from parent when !ownTune
+            ArrayList<HymnTune> ownExtras = getExtraTunesForHymn(hymnId);
+            if (!ownExtras.isEmpty()) {
+                hymn.setExtraTunes(ownExtras);
+            } else if (parentHymn != null && !hymn.hasOwnTune() && !parentHymn.getExtraTunes().isEmpty()) {
+                hymn.setExtraTunes(parentHymn.getExtraTunes());
+            }
+
             // no sheet of its own or from a parent (or no parent at all): the sheet of another hymn with the same tune
             if (!hymn.hasOwnSheetMusic() && hymn.getRootSheetId() == null) {
                 hymn.setTuneSheetId(findSheetByTune(hymn));

@@ -1,0 +1,53 @@
+package com.lemuelinchrist.android.hymns.entities;
+
+import java.util.Objects;
+
+/**
+ * One tune option for a hymn: either its primary/main tune ({@link #KIND_MAIN}), a classic alternate tune
+ * ({@link #KIND_ALTERNATE}), or a New Tune ({@link #KIND_NEW}). Extra tunes come from the {@code hymn_tunes} table
+ * (inherited from the parent hymn when {@code !ownTune}).
+ */
+public class HymnTune {
+    public static final String KIND_MAIN = "main";
+    public static final String KIND_ALTERNATE = "alternate";
+    public static final String KIND_NEW = "new";
+
+    public final String sheet;
+    public final String kind;
+    public final int ord;
+    public final String tune;
+    public final String name;
+
+    public HymnTune(String sheet, String kind, int ord, String tune, String name) {
+        this.sheet = sheet;
+        this.kind = kind;
+        this.ord = ord;
+        this.tune = tune == null || tune.trim().isEmpty() ? null : tune.trim();
+        this.name = name == null || name.trim().isEmpty() ? null : name.trim();
+    }
+
+    public boolean isMain() {
+        return KIND_MAIN.equals(kind);
+    }
+
+    public boolean isAlternate() {
+        return KIND_ALTERNATE.equals(kind);
+    }
+
+    public boolean isNewTune() {
+        return KIND_NEW.equals(kind);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof HymnTune)) return false;
+        HymnTune that = (HymnTune) o;
+        return ord == that.ord && Objects.equals(sheet, that.sheet) && Objects.equals(kind, that.kind);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(sheet, kind, ord);
+    }
+}

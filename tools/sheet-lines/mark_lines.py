@@ -10,7 +10,7 @@ of every line that it finds. The viewer breaks the line there (sheet.js, chartDa
 the old guess (a break after a sentence end). Re-running changes nothing (existing marks are removed first, so a
 corrected stanza moves the mark). Without --write it only reports what it would do.
 Needs app/src/main/assets/hymns.sqlite (built by the Gradle importSql task)."""
-import difflib, re, sqlite3, sys
+import difflib, os, re, sqlite3, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -99,14 +99,14 @@ def mark(s, ends):
 def main(argv):
     write = '--write' in argv
     ids = [a for a in argv if not a.startswith('--')]
-    db = sqlite3.connect(ROOT / 'app/src/main/assets/hymns.sqlite')
+    db = sqlite3.connect(os.environ.get('HYMNS_DB') or ROOT / 'app/src/main/assets/hymns.sqlite')
     files = [SHEETS / f'{i}.mei' for i in ids] or sorted(SHEETS.glob('*.mei'))
     stat = {'marked': 0, 'poor': 0, 'nowords': 0, 'changed': 0}
     for f in files:
         s = f.read_bytes().decode('utf-8')   # keeps CRLF as it is
         if 'type="kind">chords<' in s: continue   # a chords-only sheet already has a bar per line
         words = sheet_words(s)
-        target = stanza_tokens(db, f.stem)
+        target = stanza_tokens(db, re.sub(r'_[an]\d+$', '', f.stem))   # a second tune's sheet (E326_a1) has its hymn's words
         if not words or not target:
             stat['nowords'] += 1
             continue

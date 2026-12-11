@@ -42,6 +42,7 @@ public class Hymn {
     private boolean ownTune = false;
     private String ancestorSheetId;
     private String tuneSheetId;
+    private List<HymnTune> extraTunes = Collections.emptyList();
 
     public String getVerse() {
         return verse;
@@ -163,6 +164,13 @@ public class Hymn {
         this.tune = tune;
     }
 
+    /** Whether the given sheet ID exists and has a playable melody (not a chords-only sheet). */
+    public boolean isPlayableSheet(String id) {
+        if (id == null || id.isEmpty()) return false;
+        String mei = readSheetHead(id);
+        return mei != null && !mei.contains("type=\"kind\">chords<");
+    }
+
     /**
      * The sheet the Play button plays (there are no MIDI files since 2026-11-26): the hymn's own sheet, or its
      * parent's/ancestor's when the hymn has no tune of its own (as the sheet button picks it), as long as it has a
@@ -170,10 +178,7 @@ public class Hymn {
      */
     public String getSheetToPlay() {
         String id = getRootSheetId();
-        if (id == null) return null;
-        String mei = readSheetHead(id);
-        if (mei == null || mei.contains("type=\"kind\">chords<")) return null;
-        return id;
+        return isPlayableSheet(id) ? id : null;
     }
 
     /** The beginning of a sheet's MEI file (its header: the tempo, the piano part it names), or null. */
@@ -335,6 +340,45 @@ public class Hymn {
 
     public void setOwnTune(boolean ownTune) {
         this.ownTune = ownTune;
+    }
+
+    public List<HymnTune> getExtraTunes() {
+        return extraTunes;
+    }
+
+    public void setExtraTunes(List<HymnTune> extraTunes) {
+        this.extraTunes = extraTunes == null ? Collections.emptyList() : new ArrayList<>(extraTunes);
+    }
+
+    /**
+     * All tunes for this hymn in display order: the primary/main tune first, followed by classic alternates and
+     * New Tunes whose MEI files ship with the app. Empty when the hymn has no sheet music at all.
+     */
+    public List<HymnTune> getAllTunes() {
+        List<HymnTune> out = new ArrayList<>();
+        String main = getRootSheetId();
+        if (main != null) {
+            out.add(new HymnTune(main, HymnTune.KIND_MAIN, 0, tune, null));
+        }
+        for (HymnTune t : extraTunes) {
+            if (t != null && t.sheet != null && !t.sheet.equals(main) && hasSheetMusic(t.sheet)) {
+                out.add(t);
+            }
+        }
+        return out;
+    }
+
+    /** All tunes for this hymn that have a playable melody (excludes chords-only sheets). */
+    public List<HymnTune> getPlayableTunes() {
+        List<HymnTune> out = new ArrayList<>();
+        for (HymnTune t : getAllTunes()) {
+            if (isPlayableSheet(t.sheet)) out.add(t);
+        }
+        return out;
+    }
+
+    public boolean hasMultipleTunes() {
+        return getAllTunes().size() > 1;
     }
 
     public void setAncestorSheetId(String ancestorSheetId) {

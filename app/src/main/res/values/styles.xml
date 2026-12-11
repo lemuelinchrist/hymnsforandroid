@@ -35,6 +35,12 @@
         <item name="android:textColorPrimary">@color/dialog_text</item>
     </style>
 
+    <!-- Jukebox tune picker PopupMenu: MyMaterialTheme.Base makes textColorPrimary white for the toolbar -->
+    <style name="JukeboxPopupMenu" parent="">
+        <item name="android:textColorPrimary">@color/dialog_text</item>
+        <item name="android:textColor">@color/dialog_text</item>
+    </style>
+
     <!-- Rows of the Share button's menu (layout/popup_share) -->
     <style name="ShareRow">
         <item name="android:layout_width">match_parent</item>

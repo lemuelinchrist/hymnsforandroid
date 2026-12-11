@@ -222,6 +222,12 @@ export function createSheetPlayer(view, {tune, store, stopTune, onchange, onprog
       if (from >= (score ? score.length - 0.25 : 0)) { from = 0; showStartBar(); }
       start(from).catch(() => {});
     },
+    // another tune's sheet is shown: a start bar, the score and the tempo of the one before mean nothing for it
+    newSheet() {
+      stop(); from = 0; score = null; scoreXml = ''; scoreChoice = ''; bpm = DEFAULT_BPM; tempoFor = tune;
+      startShade.hidden = true; shownStartBar = 0; lastReportedBar = 0;
+      if (onchange) onchange({});
+    },
     available(ok) { canPlay = !!ok; if (!ok) api.close(); },
     refresh() {
       if (view.baseBpm) bpm = view.baseBpm;
