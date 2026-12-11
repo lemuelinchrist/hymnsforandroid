@@ -61,10 +61,6 @@ public final class HymnBooksDialog {
         ListView list = content.findViewById(R.id.hymnBookList);
         final BookAdapter adapter = new BookAdapter(context, groups, shown, pendingColors, countHymns(context));
         list.setAdapter(adapter);
-        list.setOnItemClickListener((parent, view, position, id) -> {
-            shown[position] = !shown[position];
-            adapter.notifyDataSetChanged();
-        });
 
         new AlertDialog.Builder(context)
                 .setTitle(R.string.hymn_books_title)
@@ -227,6 +223,11 @@ public final class HymnBooksDialog {
             count.setVisibility(subtitle == null ? View.GONE : View.VISIBLE);
             count.setText(subtitle);
             ((CheckBox) row.findViewById(R.id.hymnBookShown)).setChecked(shown[position]);
+            // The row itself takes the tap (not the ListView's item click, which never fired on some phones)
+            row.setOnClickListener(v -> {
+                shown[position] = !shown[position];
+                notifyDataSetChanged();
+            });
             return row;
         }
     }
