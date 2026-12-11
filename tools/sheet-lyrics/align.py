@@ -567,7 +567,7 @@ def override_lines(hid):
     """overrides/FR1.txt: '== 1.' starts a block; one line per phrase: words separated by spaces, syllables by '-'
     ('|' = a hyphen inside the text), a syllable ending in '_' is held over two notes, two syllables under one note are
     joined with the tie sign. Lines starting with # are comments. '@sung 2 3' names other French stanzas the override
-    put under the notes, so they are not printed again below the staff. '@join': the sheet has one block for stanza 1 and the chorus after it, while the database keeps them apart. '@split all' (or '@split n6 n12') lets the second note of a slur, which the sheet gives no syllable, take one: for a language that does not slur where the sheet does. A block '== +2.' is plain text shown below the staff
+    put under the notes, so they are not printed again below the staff. '@join' (or '@join 1 chorus 2'): the sheet has one block for stanza 1, the chorus and so on in that order, while the database keeps them apart. '@split all' (or '@split n6 n12') lets the second note of a slur, which the sheet gives no syllable, take one: for a language that does not slur where the sheet does. A block '== +2.' is plain text shown below the staff
     as verse 2 (the rest of a French stanza that holds two verses)."""
     path = os.path.join(OVERRIDES, hid + '.txt')
     if not os.path.exists(path):
@@ -582,7 +582,7 @@ def override_lines(hid):
             blocks['@split'] = 'all' if args == ['all'] else set(args)
             continue
         if raw.startswith('@join'):                # the sheet's one block holds stanza 1 and then the chorus
-            blocks['@join'] = True
+            blocks['@join'] = raw.split()[1:] or ['1', 'chorus']
             continue
         if raw.startswith('@sung'):                # '@sung 2 3': these French stanzas are under the notes too
             blocks['@sung'] = raw.split()[1:]
@@ -708,10 +708,13 @@ def build(c, hid, donor=None):
         fr = dict(fr)                               # the English print the chorus inside stanza 1, the target apart from it
         fr['1'] = fr['1'] + fr['chorus']
         del fr['chorus']
-    if ov.get('@join') and fr.get('chorus') and fr.get('1'):
+    if ov.get('@join'):                             # the sheet writes these stanzas out one after the other, as one block
         fr = dict(fr)
-        fr['1'] = fr['1'] + fr['chorus']
-        del fr['chorus']
+        keys = [k for k in ov['@join'] if fr.get(k)]
+        fr['1'] = [ln for k in keys for ln in fr[k]]
+        for k in keys:
+            if k != '1':
+                del fr[k]
     syl_out, problems, review = {}, [], {}
     adjust = {'hold': 0, 'merge': 0}
     quality = 'exact'
