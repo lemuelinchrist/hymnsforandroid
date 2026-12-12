@@ -3,7 +3,7 @@
 //   #/                 home: hymnals, recent, favorites
 //   #/search?q=…       search results (&all=0 for the current hymnal only)
 //   #/browse/E         a hymnal by number (&tab=cat for categories); #/browse is the current hymnal
-//   #/h/E8             a hymn: lyrics and sheet (&tab=sheet on a phone; &v=guitar&t=2&staff=0&z=50 for the sheet)
+//   #/h/E8             a hymn: lyrics and sheet (&tab=sheet on a phone; &v=guitar&t=2&staff=0&z=50 for the sheet; &sheet=E8_a1 opens on another tune)
 //   #/sheet/E8         the sheet only, for a music stand
 //   #/favorites        favorites, with import/export in the Android app's format
 //   #/settings         settings, chord edits, offline, about

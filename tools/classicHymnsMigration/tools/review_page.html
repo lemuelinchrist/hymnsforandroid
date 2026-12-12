@@ -39,7 +39,7 @@ function render(){shown=filt();const L=$('list');L.innerHTML='';let g=null;for(c
  const v=verd[h.id];r.innerHTML='<span class="dot '+(v?v.verdict:'')+'"></span><span class="id">'+h.id+'</span><span class="t">'+(h.title||'').replace(/</g,'&lt;')+'</span>'+(h.diffs.length?'<span class="dg">'+h.diffs.length+'Δ</span>':'');r.onclick=()=>open_(h.id);L.appendChild(r)}
  const done=hymns.filter(h=>verd[h.id]).length;$('count').textContent=shown.length+' shown · '+done+' of '+hymns.length+' hymns answered'}
 function open_(id){cur=id;location.hash=id;const h=hymns.find(x=>x.id===id);$('title').textContent=id+' — '+(h.title||'')+(h.tune?'  (tune '+h.tune+')':'')+(h.group?'  · '+h.group:'');
- const u='#/h/'+id+'?tab=sheet';$('fo').src=OLD+u;$('fn').src=NEW+u;
+ const m=id.match(/^(.*)_[an]\d+$/),u=m?'#/h/'+m[1]+'?tab=sheet&sheet='+id:'#/h/'+id+'?tab=sheet';$('fo').src=OLD+u;$('fn').src=NEW+u;
  const d=$('diffs');if(h.diffs.length){d.style.display='block';d.innerHTML='<b>'+(window.DL||'Notes that follow the MIDI:')+'</b> '+h.diffs.map(x=>x.replace(/</g,'&lt;')).join(' · ')}else d.style.display='none';
  $('note').value=(verd[id]&&verd[id].note)||'';mark();render();const s=document.querySelector('.row.sel');if(s)s.scrollIntoView({block:'nearest'})}
 function mark(){const v=verd[cur];$('ok').classList.toggle('on',!!v&&v.verdict==='ok');$('bad').classList.toggle('on',!!v&&v.verdict==='problem')}

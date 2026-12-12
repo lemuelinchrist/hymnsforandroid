@@ -43,6 +43,7 @@ export function createSheetPanel(pane, o) {
   const tuneLabel = (t) => !t ? '' : t.kind === 'alternate' ? (t.name ? tr('Alternate - {0}', tr(t.name)) : tr('Alternate {0}', t.ord)) : t.kind === 'new' ? tr('New Tune - {0}', t.sheet) : t.name ? tr(t.name) : tr('Main tune');
   const currentTune = () => tunes.find((t) => t.sheet === activeSheetId) || tunes[0] || null;
   const p = o.params || new URLSearchParams();
+  if (p.get('sheet') && tunes.some((t) => t.sheet === p.get('sheet'))) activeSheetId = p.get('sheet');   // &sheet=E1170_a1: open on that tune
   const prefs = sheetPrefs();
   const state = {
     guitar: p.has('v') ? p.get('v') === 'guitar' : prefs.guitar,
