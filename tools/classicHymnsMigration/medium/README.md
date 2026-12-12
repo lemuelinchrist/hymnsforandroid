@@ -32,7 +32,7 @@ changes in a bar stays near what the sheet already has, and may go above it wher
 The reader's rule: walks yes, added chords no ("minor chords like this are exactly why I wanted to avoid hymnal.net"). So every Medium
 chord is the Original's chord in effect, or the chord the four voices sound on that beat; only its bass may move to another of its tones
 (an inversion: E♭/G, B♭7/D, D7/F♯), and a 7th may be left out but not added. `tools/medium_view.py --faithful <hymn>` lists any chord that
-breaks this; `--check` lists the chords that clash with the melody (those left are the Original's own appoggiaturas); without a flag it
+breaks this; `--check` lists the chords that clash with the melody (those left are mostly the Original's own appoggiaturas and suspensions; some are a passing note over a chord Medium holds longer than the Original); without a flag it
 shows a hymn bar by bar (melody, bass, Original, our Medium, the old sheet). The melody-fit chords of `fill_static` are off (`--fill`
 turns them back on); E939 is a draft again. The walks: where a chord holds a bar or more, its first inversion on the last strong beat
 before the next chord when that bass steps into the next chord's bass (G G/B C, C C/E D7, B♭7 B♭7/D E♭). Hand-made this way: E745, E291,
@@ -47,7 +47,7 @@ the key's V or V7 allowed inside a stretch of I):
 - `tools/medium_walk_ivi.py`: where the home chord holds two bars or more, one V (V7 when the melody has the 7th) for a bar in 3/4 and
   6/8, half a bar in 4/4, near the middle, in the inversion whose bass is a step from the I's bass (B♭/D or B♭/F under E♭), when every
   strong or long melody note under it is in V7 and the note it starts on is in V; then I again (I/3 when that is the step).
-- `tools/medium_walk_inv.py`: where a chord holds a bar or more, its first inversion on the last strong beat before the next chord when
+- `tools/medium_walk_invwalk.py`: where a chord holds a bar or more, its first inversion on the last strong beat before the next chord when
   that bass steps into the next chord's bass, the melody note there is one of its tones, and the Original has no other chord there.
 Result: 370 V chords in 242 hymns, 1,976 inversions in 866 hymns. E448 is by hand (E♭ E♭/G B♭7/F E♭/G, B♭7 B♭7/D E♭, F/A into B♭7).
 
@@ -59,7 +59,7 @@ key's V7 (G♯° in A: E7/G♯); an augmented chord is played as its major chord
 melody has the chromatic note the diminished or augmented chord was for (59 beats, E1085's B♭ over D), it now passes over the plain chord.
 E601, by hand, is the model: E/G♯ under the tune's E (I-V-I), A/C♯, and in bar 7 the tenor's own walk put in the bass, A G♯ F♯ E
 (E/G♯, D/F♯, A/E: the voices' chords on those beats) into the E of bar 8; E7/D to A/C♯ (E D C♯) in bars 22-23.
-The alternate-tune sheets (`*_a1.mei`) are not part of this pipeline and keep theirs.
+The alternate-tune sheets (`*_a1.mei`) were not part of this pipeline then (they are since the next section).
 
 ## The empty-bar list by hand; alternate tunes (2026-12-12)
 
@@ -95,3 +95,23 @@ no inversion fits the melody). `medium_walk_invwalk.py` can now be imported (its
 `medium_fill_holds.py` on every hymn that still had a bar with melody and no Medium chord of its own (451 hymns, 295 tunes, 660 such
 bars, one or two in most): 470 filled, no new melody clash, every chord faithful; tune-mates came out the same. E252 (+ E419), the only
 tune with a hold of three bars, by hand (C E G C under the held C). Left: bars where no inversion or V fits the melody.
+
+## The review's fixes (2026-12-12)
+
+A review of the whole branch found, and these were fixed:
+- Sheets that change key (E323, E879, E924) were read in their first key: `load()` now reads the key bar by bar (`bars[i]['key']`,
+  `keychange`) and an accidental written once in a bar now holds to its end (`pitch()` missed 8 such notes). The drafter skips these
+  sheets like meter changes; the three are hand-made from the Original's chords (E924's walks A♭ G F G A♭, B♭ C♭ C kept).
+- A new harmony on a strong beat is never dropped by the drafter, however short (E850 bar 10's Gm, E995 bars 3 and 7's F♯m/A).
+- `medium_walk_ivi.py` put the return to I at beat 5.5 in 9/8 (E458, E787, E957): in odd meters the V lasts the bar.
+- Medium chords that the four voices do not sound: an augmented chord is played as major only where the voices have its root, else the
+  voices' triad (E1151 bar 6: Fm) or the chord before; a chord from outside the key over a diminished triad in the voices, or a 7th
+  chord from outside the key with neither root nor fifth in the voices, is a diminished chord and goes (C♯7/E♯ in C: E1005, E1205,
+  E1142); where the voices sound another full triad, theirs (E1105 bar 7: E♭ under the Original's A♭). A V of V without its root in
+  the voices (E515's E7/B) stays. A chord's 7th stays when the melody sings it (E1046 bar 13's Am7). In a minor key (the last chord
+  the relative minor) the leading tone's diminished chord is the V7 too. `medium_fill_holds.py` takes only chords the voices agree with.
+- Tune-mates of hand-made hymns copied: E30 (E11, E865), E822 (E1169, E1272, E892, E903, E927, E943), E1198 (E1288, E886), E124 (E186,
+  E277, E691, E836, E9), E358 (E125, E1299, E5), E157 (E606, E761, E763), E996 (E782). The pilots E30, E358, E966 now pass `--faithful`
+  (E30 bar 3 has the Original's B♭m7 and E♭/B♭ the melody sings). Hand corrections in `overrides.txt`: E303 12 (G7 a beat early: the
+  voices are B and F), E1305 29, E1158 9 (the Original's dominant sevenths), E1069/E1150 12-13.
+- Left: `--faithful` lists only E303 bar 12; E1355 and E715 (same tune, meter changes) keep master's Medium, which differs.

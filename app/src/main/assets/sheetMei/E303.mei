@@ -285,8 +285,8 @@
 <layer n="2"><note xml:id="v283" dur="2" pname="f" oct="4" tie="i"/><note xml:id="v284" dur="8" pname="f" oct="4" tie="t"/><note xml:id="v285" dur="8" pname="f" oct="4"/><note xml:id="v286" dur="8" dots="1" pname="f" oct="4"/><note xml:id="v287" dur="16" pname="d" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><rest xml:id="v288" dur="4"/><note xml:id="v289" dur="8" dots="1" pname="d" oct="4"/><note xml:id="v290" dur="16" pname="d" oct="4" tie="i"/><note xml:id="v291" dur="4" pname="d" oct="4" tie="t"/><note xml:id="v292" dur="8" dots="1" pname="b" oct="3"/><note xml:id="v293" dur="16" pname="g" oct="3"/></layer><layer n="2"><rest xml:id="v294" dur="4"/><note xml:id="v295" dur="8" dots="1" pname="g" oct="3"/><note xml:id="v296" dur="16" pname="g" oct="3" tie="i"/><note xml:id="v297" dur="4" pname="g" oct="3" tie="t"/><note xml:id="v298" dur="8" dots="1" pname="g" oct="2"/><note xml:id="v299" dur="16" pname="g" oct="2"/></layer></staff>
 <tie startid="#n59" endid="#n60"/>
-<harm type="medium" staff="1" tstamp="1" place="above">C♯7/E♯</harm>
-<harm type="medium" staff="1" tstamp="2" place="above">G7</harm>
+<harm type="medium" staff="1" tstamp="1" place="above">G7</harm>
+<harm type="medium" staff="1" tstamp="3" place="above">G7/B</harm>
 <harm staff="1" tstamp="1" place="above">C♯7/E♯</harm>
 <harm staff="1" tstamp="2" place="above">G7</harm>
 </measure>

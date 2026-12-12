@@ -51,21 +51,28 @@ def keyalter(p, key):
 def load(h):
     x = open(os.path.join(MEI, h + '.mei'), encoding='utf8').read()
     key = re.search(r'key\.sig="([^"]*)"', x).group(1); count = int(re.search(r'meter\.count="(\d+)"', x).group(1)); unit = int(re.search(r'meter\.unit="(\d+)"', x).group(1))
-    bars = []
+    bars = []; keys = [(k.start(), k.group(1)) for k in re.finditer(r'key\.sig="([^"]*)"', x)]
     for m in re.finditer(r'<measure\b[^>]*>(.*?)</measure>', x, re.S):
+        bkey = [k for p, k in keys if p < m.start()][-1]   # the key of this bar (E323, E879, E924 change key)
         b = m.group(1); O = []; H = []
         for a, t in re.findall(r'<harm([^>]*)>([^<]*)</harm>', b):
             ts = float(re.search(r'tstamp="([\d.]+)"', a).group(1)); (H if 'type="medium"' in a else O).append((ts, t.strip()))
         voices = []
         for s in re.findall(r'<staff\b.*?</staff>', b, re.S):
             for l in re.findall(r'<layer\b.*?</layer>', s, re.S):
-                t = 0.0; ev = []
+                t = 0.0; ev = []; carry = {}
                 for n in re.findall(r'<(?:note|rest|chord|space)\b[^>]*>', l):   # (a space keeps the time moving: E1003's alto)
                     a = dict(re.findall(r'([\w.:]+)="([^"]*)"', n)); d = 4.0 / int(a.get('dur', '4')); d *= 1.5 if a.get('dots') == '1' else 1
-                    ev.append((t, d, pitch(n, key) if n.startswith('<note') else None)); t += d
+                    p = None
+                    if n.startswith('<note'):
+                        k = (a.get('pname'), a.get('oct'))
+                        if a.get('accid'): carry[k] = a['accid']   # a written accidental holds to the end of the bar
+                        elif not a.get('accid.ges') and k in carry: n = n.replace('<note', '<note accid.ges="%s"' % carry[k], 1)
+                        p = pitch(n, bkey)
+                    ev.append((t, d, p)); t += d
                 voices.append(ev)
-        bars.append(dict(O=sorted(O), H=sorted(H), voices=voices, tup='<tuplet' in b))
-    return dict(key=key, count=count, unit=unit, bars=bars)
+        bars.append(dict(O=sorted(O), H=sorted(H), voices=voices, tup='<tuplet' in b, key=bkey))
+    return dict(key=key, count=count, unit=unit, bars=bars, keychange=len({k for _, k in keys}) > 1)
 
 def at(ev, t):
     for s, d, p in ev:
@@ -101,12 +108,13 @@ def draft(h):
         e['span'] = e['dur'] + (nx['dur'] if nx and (nx['c']['pc'], nx['c']['kind']) == (e['c']['pc'], e['c']['kind']) and nx['c']['sev'] and not e['c']['sev'] and e['ts'] == 1 else 0)   # E♭ then E♭7 lasts as long as both (E1177 bar 22: the downbeat's E♭ stays)
     beat = 1.5 if (unit == 8 and count % 3 == 0) else (2.0 if (unit == 4 and count == 6) else 1.0)   # quarters: the beat a Medium chord should last (6/4: a half, E1048 bar 3)
     def select(drop):
-        """(2026-12-12, "more movement") every Original chord that lasts a beat or more, plus the dominants, resolutions, cadential 6/4s, the
+        """(2026-12-12, the review: a new harmony on a strong beat always stays, however short: E850 bar 10's Gm) (2026-12-12, "more movement") every Original chord that lasts a beat or more, plus the dominants, resolutions, cadential 6/4s, the
         first chord and the last two bars; what goes: chords shorter than a beat, and a repeat of the chord in effect"""
         cur = None; res = {}
         for e in ev:
             c = e['c']; same = cur is not None and cur['pc'] == c['pc'] and cur['kind'] == c['kind'] and cur['bass'] == c['bass'] and cur['sev'] == c['sev']   # (C to C7 is a change: E250 bar 3)
-            ok = id(e) not in drop and not same and (e['span'] >= beat - 1e-6 or e['last'] or e is ev[0] or ((e['dom'] or e['res'] or e['cad64']) and e['dur'] >= 0.5))
+            change = cur is not None and (cur['pc'], cur['kind']) != (c['pc'], c['kind']) and c['kind'] not in 'da'
+            ok = id(e) not in drop and not same and ((e['strong'] and change) or e['span'] >= beat - 1e-6 or e['last'] or e is ev[0] or ((e['dom'] or e['res'] or e['cad64']) and e['dur'] >= 0.5))
             if ok: res.setdefault(e['bar'], []).append(e); cur = c
         return res
     chosen = select(set()); drop = set()
@@ -119,19 +127,36 @@ def draft(h):
                 drop |= {id(e) for e in es if e not in keepers}
         if len(drop) == before: break
         chosen = select(drop)
+    last = next((parse(t) for b in reversed(S['bars']) for _, t in reversed(b['O']) if parse(t)), None)
+    homes = [tonic] + ([(tonic + 9) % 12] if last and last['kind'] == 'm' and last['pc'] == (tonic + 9) % 12 else [])   # a minor key ends on the relative minor
     out = {}; cur = None
     for i in range(n):
         row = []
         for e in chosen.get(i, []):
             c = e['c']; keepslash = c['bass'] is not None
             if c['kind'] == 'd':
-                if c['pc'] == (tonic + 11) % 12:   # on the leading tone it is the key's V7 (G♯° in A: E7/G♯), which Medium may have
-                    dn = (FL if S['key'].endswith('f') else SH)[(tonic + 7) % 12]
-                    c = dict(c, root=dn, pc=(tonic + 7) % 12, kind='M', sev=True, hd=False, bass=c['pc'], bassn=(c['bassn'] or c['root']) if (c['bass'] if c['bass'] is not None else c['pc']) == c['pc'] else c['root'], text=dn + '7/' + c['root'])
+                home = next((t for t in homes if c['pc'] == (t + 11) % 12), None)
+                if home is not None:   # on the leading tone it is the key's V7 (G♯° in A or in A minor: E7/G♯), which Medium may have
+                    dn = (FL if S['key'].endswith('f') else SH)[(home + 7) % 12]
+                    c = dict(c, root=dn, pc=(home + 7) % 12, kind='M', sev=True, hd=False, bass=c['pc'], bassn=(c['bassn'] or c['root']) if (c['bass'] if c['bass'] is not None else c['pc']) == c['pc'] else c['root'], text=dn + '7/' + c['root'])
                     keepslash = True
                 else: continue   # (2026-12-12, the reader: no diminished or augmented chords in Medium) the chord before goes on
-            if c['kind'] == 'a': c = dict(c, kind='M', text=re.sub(r'(\+|aug)', '', c['text'])); keepslash = keepslash and c['bass'] in tones(c)   # E+ is played as E
-            txt = name(c, keepslash, sev=c['sev'] and (c['kind'] in 'Md' or (keepslash and c['bass'] == (c['pc'] + 10) % 12)))   # dominant and diminished sevenths stay, and a 7th in the bass (Am7/G, not Am/G)
+            vs = S['bars'][i]['voices']
+            ps = [at(v, (e['ts'] - 1) * q) for v in vs[:4]] if len(vs) >= 4 else []
+            pset = {p for p in ps if p is not None}
+            if c['kind'] == 'a':
+                c = dict(c, kind='M', text=re.sub(r'(\+|aug)', '', c['text'])); keepslash = keepslash and c['bass'] in tones(c)   # E+ is played as E
+                if pset and c['pc'] not in pset and len(pset) != 3: continue   # (the review) an augmented chord the voices do not sound: the chord before goes on (with three notes in the voices, theirs, below: E1151 bar 6's F minor)
+            if c['sev'] and len(pset) >= 2 and c['pc'] not in pset and fifth(c) not in pset and (c['pc'] - tonic) % 12 not in (0, 2, 4, 5, 7, 9, 11): continue   # a seventh chord with neither root nor fifth in the voices is a diminished chord (C♯7/E♯ in C: F and B)
+            if len(pset) == 3 and c['pc'] not in pset and (c['pc'] - tonic) % 12 not in (0, 2, 4, 5, 7, 9, 11) and any(pset == {r, (r + 3) % 12, (r + 6) % 12} for r in pset): continue   # a chord from outside the key over a diminished triad in the voices (E1005 bar 14: G♯ B F under C♯7/E♯ in C) is a diminished chord: the chord before goes on (E515's E7/B, a V of V without its root, stays)
+            if len(pset) == 3 and c['pc'] not in pset:   # the voices sound another full triad on this beat (E1105 bar 7: E♭ G B♭ under the Original's A♭): theirs
+                for r in sorted(pset):
+                    for kd, iv in (('M', 4), ('m', 3)):
+                        if pset == {r, (r + iv) % 12, (r + 7) % 12}:
+                            nm = (FL if S['key'].endswith('f') else SH)[r]; bs = ps[3] if ps[3] is not None else r
+                            c = dict(root=nm, pc=r, kind=kd, sev=False, hd=False, bass=None if bs == r else bs, bassn='' if bs == r else (FL if S['key'].endswith('f') else SH)[bs], text=nm + ('m' if kd == 'm' else ''))
+                            keepslash = bs != r
+            txt = name(c, keepslash, sev=c['sev'] and (c['kind'] in 'Md' or (keepslash and c['bass'] == (c['pc'] + 10) % 12) or (ps and ps[0] == (c['pc'] + 10) % 12)))   # (and a 7th the melody sings: E1046 bar 13's Am7)   # dominant and diminished sevenths stay, and a 7th in the bass (Am7/G, not Am/G)
             if keepslash and c['bass'] not in tones(dict(c, sev=False)) and c['bass'] not in tones(c): txt = c['text']   # a pedal or a 7th in the bass (A7/D, Cmaj7/B): the Original's own name
             if txt != cur: row.append((e['ts'], txt)); cur = txt
         if row: out[i + 1] = row
@@ -240,6 +265,8 @@ def main():
             print('%s SKIPPED: medium/%s.txt is hand-made (no draft header); --force to redraft it' % (h, h)); continue
         if len(set(re.findall(r'meter\.count="(\d+)"', open(os.path.join(MEI, h + '.mei'), encoding='utf8').read()))) > 1:
             print('%s SKIPPED: its meter changes (not handled yet)' % h); continue
+        if len(set(re.findall(r'key\.sig="([^"]*)"', open(os.path.join(MEI, h + '.mei'), encoding='utf8').read()))) > 1:
+            print('%s SKIPPED: its key changes (made by hand)' % h); continue
         S, out = draft(h); over = set()
         for l in (open(os.path.join(OUT, 'overrides.txt'), encoding='utf8').read().split('\n') if os.path.exists(os.path.join(OUT, 'overrides.txt')) else []):
             m = re.match(r'(E\d+) (\d+): ?(.*)$', l)

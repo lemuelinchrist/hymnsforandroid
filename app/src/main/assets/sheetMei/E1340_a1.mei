@@ -39,7 +39,7 @@
 <staff n="2"><layer n="1"><note xml:id="v118" dur="4" dots="1" pname="b" oct="3" accid.ges="f"/><note xml:id="v119" dur="4" dots="1" pname="a" oct="3"/><note xml:id="v120" dur="4" pname="g" oct="3"/><note xml:id="v121" dur="8" pname="g" oct="3"/><note xml:id="v122" dur="4" pname="f" oct="3"/><note xml:id="v123" dur="8" pname="f" oct="3"/></layer><layer n="2"><note xml:id="v124" dur="4" dots="1" pname="b" oct="2" accid.ges="f"/><note xml:id="v125" dur="4" dots="1" pname="b" oct="2" accid.ges="f" tie="i"/><note xml:id="v126" dur="4" pname="b" oct="2" accid.ges="f" tie="t"/><note xml:id="v127" dur="8" pname="b" oct="2" accid.ges="f"/><note xml:id="v128" dur="4" pname="a" oct="2"/><note xml:id="v129" dur="8" pname="a" oct="2"/></layer></staff>
 <tie startid="#n5" endid="#n6"/>
 <harm type="medium" staff="1" tstamp="1" place="above">B♭</harm>
-<harm type="medium" staff="1" tstamp="7" place="above">Gm/B♭</harm>
+<harm type="medium" staff="1" tstamp="7" place="above">Gm7/B♭</harm>
 <harm type="medium" staff="1" tstamp="10" place="above">F/A</harm>
 <harm staff="1" tstamp="1" place="above">B♭</harm>
 <harm staff="1" tstamp="7" place="above">Gm7/B♭</harm>
@@ -124,7 +124,7 @@
 <staff n="2"><layer n="1"><note xml:id="v188" dur="4" dots="1" pname="b" oct="3" accid.ges="f"/><note xml:id="v189" dur="4" dots="1" pname="a" oct="3"/><note xml:id="v190" dur="4" dots="1" pname="g" oct="3"/><note xml:id="v191" dur="4" pname="f" oct="3"/><note xml:id="v192" dur="8" pname="f" oct="3"/></layer><layer n="2"><note xml:id="v193" dur="4" dots="1" pname="b" oct="2" accid.ges="f"/><note xml:id="v194" dur="4" dots="1" pname="b" oct="2" accid.ges="f" tie="i"/><note xml:id="v195" dur="4" dots="1" pname="b" oct="2" accid.ges="f" tie="t"/><note xml:id="v196" dur="4" pname="b" oct="2" accid.ges="f"/><note xml:id="v197" dur="8" pname="b" oct="2" accid.ges="f"/></layer></staff>
 <tie startid="#n28" endid="#n29"/>
 <harm type="medium" staff="1" tstamp="1" place="above">B♭</harm>
-<harm type="medium" staff="1" tstamp="7" place="above">Gm/B♭</harm>
+<harm type="medium" staff="1" tstamp="7" place="above">Gm7/B♭</harm>
 <harm staff="1" tstamp="1" place="above">B♭</harm>
 <harm staff="1" tstamp="7" place="above">Gm7/B♭</harm>
 </measure>
@@ -293,7 +293,7 @@
 <staff n="2"><layer n="1"><note xml:id="v316" dur="4" dots="1" pname="f" oct="3"/><note xml:id="v317" dur="4" dots="1" pname="g" oct="3" accid="f"/><note xml:id="v318" dur="4" dots="1" pname="g" oct="3" accid="n"/><note xml:id="v319" dur="4" dots="1" pname="a" oct="3"/></layer><layer n="2"><note xml:id="v320" dur="4" dots="1" pname="c" oct="3"/><note xml:id="v321" dur="4" dots="1" pname="c" oct="3"/><note xml:id="v322" dur="4" dots="1" pname="c" oct="3"/><note xml:id="v323" dur="4" dots="1" pname="f" oct="2"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">F7/C</harm>
 <harm type="medium" staff="1" tstamp="4" place="above">A♭7/C</harm>
-<harm type="medium" staff="1" tstamp="7" place="above">Cm</harm>
+<harm type="medium" staff="1" tstamp="7" place="above">Cm7</harm>
 <harm type="medium" staff="1" tstamp="10" place="above">F7</harm>
 <harm staff="1" tstamp="1" place="above">F7/C</harm>
 <harm staff="1" tstamp="4" place="above">A♭7/C</harm>
@@ -360,7 +360,8 @@
 <layer n="2"><note xml:id="v357" dur="2" dots="1" pname="e" oct="4" accid.ges="f" tie="i"/><note xml:id="v358" dur="4" pname="e" oct="4" accid.ges="f" tie="t"/><note xml:id="v359" dur="8" pname="e" oct="4" accid.ges="f"/><note xml:id="v360" dur="4" pname="e" oct="4" accid.ges="f"/><note xml:id="v361" dur="8" pname="e" oct="4" accid.ges="f"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v362" dur="2" dots="1" pname="g" oct="3" tie="i"/><note xml:id="v363" dur="4" pname="g" oct="3" tie="t"/><note xml:id="v364" dur="8" pname="g" oct="3"/><note xml:id="v365" dur="4" pname="g" oct="3"/><note xml:id="v366" dur="8" pname="a" oct="3"/></layer><layer n="2"><note xml:id="v367" dur="2" dots="1" pname="c" oct="3" tie="i"/><note xml:id="v368" dur="4" pname="c" oct="3" tie="t"/><note xml:id="v369" dur="8" pname="c" oct="3"/><note xml:id="v370" dur="4" pname="c" oct="3"/><note xml:id="v371" dur="8" pname="c" oct="3"/></layer></staff>
 <tie startid="#n81" endid="#n82"/>
-<harm type="medium" staff="1" tstamp="1" place="above">Cm</harm>
+<harm type="medium" staff="1" tstamp="1" place="above">Cm7</harm>
+<harm type="medium" staff="1" tstamp="10" place="above">Cm7/E♭</harm>
 <harm staff="1" tstamp="1" place="above">Cm7</harm>
 </measure>
 <measure n="20"><staff n="1"><layer n="1">
@@ -575,7 +576,7 @@
 <layer n="2"><note xml:id="v516" dur="4" dots="1" pname="e" oct="4" accid.ges="f"/><note xml:id="v517" dur="4" pname="e" oct="4" accid.ges="f"/><note xml:id="v518" dur="8" pname="e" oct="4" accid.ges="f"/><note xml:id="v519" dur="4" dots="1" pname="e" oct="4" accid.ges="f"/><note xml:id="v520" dur="4" dots="1" pname="e" oct="4" accid.ges="f"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v521" dur="4" dots="1" pname="c" oct="4"/><note xml:id="v522" dur="4" pname="c" oct="4"/><note xml:id="v523" dur="8" pname="c" oct="4"/><note xml:id="v524" dur="4" dots="1" pname="c" oct="4"/><note xml:id="v525" dur="4" dots="1" pname="a" oct="3"/></layer><layer n="2"><note xml:id="v526" dur="4" dots="1" pname="f" oct="3"/><note xml:id="v527" dur="4" pname="f" oct="3"/><note xml:id="v528" dur="8" pname="f" oct="3"/><note xml:id="v529" dur="4" dots="1" pname="g" oct="3"/><note xml:id="v530" dur="4" dots="1" pname="f" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">F7</harm>
-<harm type="medium" staff="1" tstamp="7" place="above">Cm/G</harm>
+<harm type="medium" staff="1" tstamp="7" place="above">Cm7/G</harm>
 <harm type="medium" staff="1" tstamp="10" place="above">F7</harm>
 <harm staff="1" tstamp="1" place="above">F7</harm>
 <harm staff="1" tstamp="7" place="above">Cm7/G</harm>
@@ -654,7 +655,7 @@
 <layer n="2"><note xml:id="v573" dur="4" dots="1" pname="e" oct="4" accid.ges="f"/><note xml:id="v574" dur="4" pname="e" oct="4" accid.ges="f"/><note xml:id="v575" dur="8" pname="e" oct="4" accid.ges="f"/><note xml:id="v576" dur="4" dots="1" pname="e" oct="4" accid.ges="f"/><note xml:id="v577" dur="4" dots="1" pname="e" oct="4" accid.ges="f"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v578" dur="4" dots="1" pname="c" oct="4"/><note xml:id="v579" dur="4" pname="c" oct="4"/><note xml:id="v580" dur="8" pname="c" oct="4"/><note xml:id="v581" dur="4" dots="1" pname="c" oct="4"/><note xml:id="v582" dur="4" dots="1" pname="a" oct="3"/></layer><layer n="2"><note xml:id="v583" dur="4" dots="1" pname="f" oct="3"/><note xml:id="v584" dur="4" pname="f" oct="3"/><note xml:id="v585" dur="8" pname="f" oct="3"/><note xml:id="v586" dur="4" dots="1" pname="g" oct="3"/><note xml:id="v587" dur="4" dots="1" pname="f" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">F7</harm>
-<harm type="medium" staff="1" tstamp="7" place="above">Cm/G</harm>
+<harm type="medium" staff="1" tstamp="7" place="above">Cm7/G</harm>
 <harm type="medium" staff="1" tstamp="10" place="above">F7</harm>
 <harm staff="1" tstamp="1" place="above">F7</harm>
 <harm staff="1" tstamp="7" place="above">Cm7/G</harm>

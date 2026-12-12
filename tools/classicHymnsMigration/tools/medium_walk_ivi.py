@@ -51,7 +51,7 @@ def run(h):
     kn=int(re.match(r'\d+',S['key']).group(0)) if S['key']!='0' else 0
     tonic=(kn*7 if S['key'].endswith('s') else -kn*7)%12 if kn else 0; dom=(tonic+7)%12
     compound=S['unit']==8 and count%3==0
-    span = count if count==3 or compound and count==6 else count/2   # how long the V lasts: a bar in 3/4 and 6/8, half a bar in 4/4
+    span = count if count % 2 else count/2   # how long the V lasts: a bar in 3/4, 9/8 and other odd meters (9/8 gave beat 5.5: E458), half a bar in 4/4 and 12/8
     if compound and count==6: span=3
     flat=sorted(((b-1)*count+ts-1,c) for b,r in plan.items() for ts,c in r)
     vt={dom,(dom+4)%12,(dom+7)%12}; v7=vt|{(dom+10)%12}

@@ -27,6 +27,7 @@ def name(c, tonic, names, bs, kind):
 
 def run(h, write=True):
     S = MD['load'](h); plan = V.medium(h); count = S['count']; n = len(S['bars'])
+    if S.get('keychange'): return []   # a sheet that changes key is made by hand (the key's V would be the first key's)
     kn = int(re.match(r'\d+', S['key']).group(0)) if S['key'] != '0' else 0
     tonic = (kn * 7 if S['key'].endswith('s') else -kn * 7) % 12 if kn else 0
     names = SH if S['key'].endswith('s') else FL
@@ -50,6 +51,11 @@ def run(h, write=True):
             if x >= after[0][0] - 1 + 1e-6: continue
             if not same_orig(S, x, after[0][0], c): continue
             m = mel_at(S, x)
+            q = 4.0 / S['unit']; vs = bar['voices']
+            pset = {MD['at'](v, (ts - 1) * q) for v in vs[:4]} - {None} if len(vs) >= 4 else set()
+            def agrees(r, kind3):   # (the review: E392 bar 2, a V over the voices' D♭ chord) the voices sound the chord's root, or its third and another tone
+                tn = {r, (r + kind3) % 12, (r + 7) % 12}
+                return len(pset) < 3 or r in pset or ((r + kind3) % 12 in pset and len(pset & tn) >= 2)
             cands = []
             tones = MD['tones'](c)
             third = (c['pc'] + (3 if c['kind'] == 'm' else 4)) % 12; fifth = (c['pc'] + 7) % 12; sev = (c['pc'] + 10) % 12
@@ -65,6 +71,7 @@ def run(h, write=True):
                         cands.append((bs, w, None, 'V'))
             for bs, w, cc, kind in cands:
                 if bs == pb: continue
+                if not (agrees((tonic + 7) % 12, 4) if kind == 'V' else agrees(c['pc'], 3 if c['kind'] == 'm' else 4)): continue
                 sc = w + (3 if 0 < dist(bs, nb) <= 2 else 0) + (1.5 if 0 < dist(bs, pb) <= 2 else 0) - (1 if dist(bs, nb) == 0 else 0) - (0.5 if ts != 1 else 0)
                 if bs == fifth and cc is not None and not (0 < dist(bs, nb) <= 2): sc -= 2   # a 2nd inversion only as a passing bass
                 scored.append((sc, ts, bs, cc, kind))

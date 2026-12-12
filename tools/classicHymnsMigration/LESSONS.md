@@ -722,7 +722,7 @@ after the deploy workflow, which runs from a separate session.
 
 - The reader on the first bass walks (some copied from hymnal.net): "I can accept walks, but I cannot accept chord additions", naming
   E291's Em7. So the melody-fit chords are off and the hand-made walks were redone from the Original's chords: inversions only, a 7th
-  may be dropped, not added (`medium_view.py --faithful`). Across all 1,332 Medium files only E929 bar 13 (E♭/G for Gm, the drafter)
+  may be dropped, not added (`medium_view.py --faithful`). Across all 1,332 Medium files only E929 bar 13 (E♭/G for Gm, the drafter; since the review of 2026-12-12 only E303 bar 12 is left, see medium/README.md)
   and three pilots differ from that.
 - Two drafter gaps found on the way: in 6/4 it dropped every chord shorter than a dotted half (E1048 bar 3), now a half; and C to C7
   counted as no change (E250 bar 3, where the melody's B♭ needs the C7), now a change. Am7/G and Cmaj7/B keep their names (a 7th in the
