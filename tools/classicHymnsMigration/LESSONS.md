@@ -682,3 +682,31 @@ Direct edits to the .mei survive a rebuild with build_page (it only adds voice l
 
 **State.** All of it is merged on master (last merge ede385ef3, 2026-12-05). The web app and the Android assets show the new sheets only
 after the deploy workflow, which runs from a separate session.
+
+## 40. E1348 redone from the printed page (2026-12-12)
+
+- E1348's voices had come from a MIDI that looked four-part (it was never on the photo list) and were wrong in about a third of the
+  bars: the tenor and bass swapped or merged (bar 8: the tenor walks B-flat A G B-flat over a held B-flat and a low G; bars 12 and 13: the
+  bass walks down C B-flat A G and B-flat A-flat G F under a held tenor B-flat), the alto E-flat and D-flat missing (bars 11, 13, 27, 29), a
+  long chord where the page has moving quarters. Two photos (F major, like the sheet) read into `pages/voices/E1348.py`, built with
+  `pages/build_page.py`, Original chords polished (polished.tsv) and Medium drafted again from them (`medium_draft.py`, `set_medium.py`).
+- The reader (`pages/read_page.py`) named the pitches right but timed the voices by our melody, whose eighths the page does not have
+  (bars 3, 15, 19, 31, 13 and 29): the rhythm and the lower-voice order were read by eye from its system pictures and from zooms of the touching
+  heads. At the left edge of a curved page the same head reads a step lower (a C4 on a ledger line named B-flat): compare with its neighbours.
+- The page's soprano differs from hymnal.net's melody in bar 14 beat 4 (page G4, hymnal.net A4); the sheet's melody was kept.
+  Page 2's bars 29 and 33 have a half note and two quarters (or a half and two quarters) where hymnal.net holds a dotted half; the
+  voices follow the page.
+- A photographed hymn that was not on SCANS.tsv can still have a bad MIDI reading: when the reader finds errors in a sheet, a photo
+  is the way to redo it.
+
+## 41. More chords: Original named more fully, Medium keeps more, melody-fit chords (2026-12-12)
+
+- The reader found the drafted Medium bland next to the four-part harmony. Two causes: the drafter dropped what the voices do (E990's
+  voices change chord about 25 times, its Medium kept 7), and many settings truly stay on the home chord for bars (E939, E1045, E70,
+  E291: a tonic pedal with neighbour notes), where hymnal.net's extra chords are its own reharmonisation, some clashing with the voices.
+- What was done, on the reader's word ("name more chords, don't overdo it, an intermediate to expert pianist should still work with it";
+  "melody-fit chords, sparingly, the music must stay recognisable"): see medium/README.md. Numbers: the Original gained about 800 chords
+  in 268 polished rows (403 sheets with their tune-mates), every one a full chord of the voices on a beat; our Medium went from a median
+  72% to 91% of hymnal.net's chord count; 798 melody-fit chords in 498 hymns (about one per affected hymn and line).
+- Most polished Originals already named what the voices do: the voices are the limit, not the naming. The rest of the movement can only
+  come from chords the voices do not have.
