@@ -164,6 +164,7 @@
 <layer n="2"><rest xml:id="v226" dur="4"/><note xml:id="v227" dur="4" pname="g" oct="4"/><rest xml:id="v228" dur="4"/><note xml:id="v229" dur="4" pname="g" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v230" dur="4" pname="d" oct="3"/><note xml:id="v231" dur="4" pname="f" oct="4"/><note xml:id="v232" dur="4" pname="c" oct="3"/><note xml:id="v233" dur="4" pname="e" oct="4"/></layer><layer n="2"><note xml:id="v234" dur="2" pname="d" oct="2"/><note xml:id="v235" dur="2" pname="c" oct="2"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">G/D</harm>
+<harm type="medium" staff="1" tstamp="2" place="above">G7/D</harm>
 <harm type="medium" staff="1" tstamp="4" place="above">C</harm>
 <harm staff="1" tstamp="1" place="above">G/D</harm>
 <harm staff="1" tstamp="2" place="above">G7/D</harm>
@@ -211,6 +212,7 @@
 <staff n="2"><layer n="1"><note xml:id="v262" dur="2" pname="b" oct="3"/><note xml:id="v263" dur="2" pname="b" oct="3"/></layer><layer n="2"><note xml:id="v264" dur="2" pname="g" oct="2"/><note xml:id="v265" dur="2" pname="g" oct="2"/></layer></staff>
 <slur startid="#n23" endid="#n26"/>
 <harm type="medium" staff="1" tstamp="1" place="above">G7</harm>
+<harm type="medium" staff="1" tstamp="4" place="above">G</harm>
 <harm staff="1" tstamp="1" place="above">G7</harm>
 <harm staff="1" tstamp="4" place="above">G</harm>
 </measure>
@@ -220,6 +222,8 @@
 </layer>
 <layer n="2"><note xml:id="v266" dur="2" pname="b" oct="3"/><note xml:id="v267" dur="2" pname="b" oct="3"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v268" dur="2" pname="g" oct="3"/><note xml:id="v269" dur="2" pname="g" oct="3"/></layer><layer n="2"><note xml:id="v270" dur="2" pname="g" oct="2"/><note xml:id="v271" dur="2" pname="g" oct="2"/></layer></staff>
+<harm type="medium" staff="1" tstamp="1" place="above">G7</harm>
+<harm type="medium" staff="1" tstamp="4" place="above">G</harm>
 <harm staff="1" tstamp="1" place="above">G7</harm>
 <harm staff="1" tstamp="4" place="above">G</harm>
 </measure>
@@ -382,6 +386,7 @@
 <layer n="2"><rest xml:id="v397" dur="4"/><note xml:id="v398" dur="4" pname="g" oct="4"/><rest xml:id="v399" dur="4"/><note xml:id="v400" dur="4" pname="g" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v401" dur="4" pname="d" oct="3"/><note xml:id="v402" dur="4" pname="f" oct="4"/><note xml:id="v403" dur="4" pname="c" oct="3"/><note xml:id="v404" dur="4" pname="e" oct="4"/></layer><layer n="2"><note xml:id="v405" dur="2" pname="d" oct="2"/><note xml:id="v406" dur="2" pname="c" oct="2"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">G/D</harm>
+<harm type="medium" staff="1" tstamp="2" place="above">G7/D</harm>
 <harm type="medium" staff="1" tstamp="4" place="above">C</harm>
 <harm staff="1" tstamp="1" place="above">G/D</harm>
 <harm staff="1" tstamp="2" place="above">G7/D</harm>

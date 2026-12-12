@@ -96,13 +96,13 @@ def draft(h):
         res_strong = nx is not None and k + 1 < len(ev) and (ev[k + 1]['ts'] == 1 or (count == 4 and ev[k + 1]['ts'] == 3)) and (nx['pc'] - c['pc']) % 12 in (5, 0, 7) and (ev[k + 1]['abs'] - e['abs']) * q <= 1.5
         if e['dom'] and not (strong or e['dur'] >= 2 or res_strong) or (e['dom'] and weak and not strong): e['dom'] = False
         e['score'] = 3 * strong + 2 * e['dom'] + min(e['dur'], 3) + (3 if e['cad64'] else 0)
-    beat = 1.5 if (unit == 8 and count % 3 == 0) else (3.0 if (unit == 4 and count == 6) else 1.0)   # quarters: the beat a Medium chord should last
+    beat = 1.5 if (unit == 8 and count % 3 == 0) else (2.0 if (unit == 4 and count == 6) else 1.0)   # quarters: the beat a Medium chord should last (6/4: a half, E1048 bar 3)
     def select(drop):
         """(2026-12-12, "more movement") every Original chord that lasts a beat or more, plus the dominants, resolutions, cadential 6/4s, the
         first chord and the last two bars; what goes: chords shorter than a beat, and a repeat of the chord in effect"""
         cur = None; res = {}
         for e in ev:
-            c = e['c']; same = cur is not None and cur['pc'] == c['pc'] and cur['kind'] == c['kind'] and cur['bass'] == c['bass']
+            c = e['c']; same = cur is not None and cur['pc'] == c['pc'] and cur['kind'] == c['kind'] and cur['bass'] == c['bass'] and cur['sev'] == c['sev']   # (C to C7 is a change: E250 bar 3)
             ok = id(e) not in drop and not same and (e['dur'] >= beat - 1e-6 or e['last'] or e is ev[0] or ((e['dom'] or e['res'] or e['cad64']) and e['dur'] >= 0.5))
             if ok: res.setdefault(e['bar'], []).append(e); cur = c
         return res
@@ -121,7 +121,8 @@ def draft(h):
         row = []
         for e in chosen.get(i, []):
             c = e['c']; keepslash = c['bass'] is not None
-            txt = name(c, keepslash, sev=c['sev'] and c['kind'] in 'Md')   # dominant sevenths and diminished sevenths stay
+            txt = name(c, keepslash, sev=c['sev'] and (c['kind'] in 'Md' or (keepslash and c['bass'] == (c['pc'] + 10) % 12)))   # dominant and diminished sevenths stay, and a 7th in the bass (Am7/G, not Am/G)
+            if keepslash and c['bass'] not in tones(dict(c, sev=False)) and c['bass'] not in tones(c): txt = c['text']   # a pedal or a 7th in the bass (A7/D, Cmaj7/B): the Original's own name
             if txt != cur: row.append((e['ts'], txt)); cur = txt
         if row: out[i + 1] = row
     # first inversion in long stretches
@@ -233,7 +234,7 @@ def main():
         for l in (open(os.path.join(OUT, 'overrides.txt'), encoding='utf8').read().split('\n') if os.path.exists(os.path.join(OUT, 'overrides.txt')) else []):
             m = re.match(r'(E\d+) (\d+): ?(.*)$', l)
             if m and m[1] == h: out[int(m[2])] = [(float(c.split()[0]), c.strip().split(None, 1)[1]) for c in m[3].split(',') if c.strip()] if m[3].strip() != '-' else []; over.add(int(m[2]))
-        filled = fill_static(S, out, over) if '--no-fill' not in sys.argv else []   # after the overrides, and never in an overridden bar
+        filled = fill_static(S, out, over) if '--fill' in sys.argv else []   # (off since 2026-12-12: the reader takes no chord the Original does not have)   # after the overrides, and never in an overridden bar
         lines = ['# %s: draft from the Original chords (medium_draft.py), to be checked by hand' % h] + (['# melody-fit chords (not in the voices): ' + ', '.join('bar %d beat %g %s' % f for f in filled)] if filled else []) + ['%d: %s' % (b, fmt(r)) for b, r in sorted(out.items()) if r]
         if pr: print('\n'.join(lines))
         else: open(os.path.join(OUT, h + '.txt'), 'w', encoding='utf8').write('\n'.join(lines) + '\n')

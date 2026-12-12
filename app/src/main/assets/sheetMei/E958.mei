@@ -129,6 +129,7 @@
 <layer n="2"><note xml:id="v93" dur="2" dots="1" pname="c" oct="4"/><note xml:id="v94" dur="4" pname="b" oct="3"/><note xml:id="v95" dur="4" pname="c" oct="4"/><note xml:id="v96" dur="4" pname="b" oct="3"/><note xml:id="v97" dur="4" pname="a" oct="3" accid="s"/><note xml:id="v98" dur="4" pname="a" oct="3" accid.ges="s"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v99" dur="4" pname="g" oct="3"/><note xml:id="v100" dur="4" pname="b" oct="3"/><note xml:id="v101" dur="4" pname="a" oct="3"/><note xml:id="v102" dur="4" pname="g" oct="3" accid="s"/><note xml:id="v103" dur="4" pname="g" oct="3" accid="n"/><note xml:id="v104" dur="4" pname="d" oct="3"/><note xml:id="v105" dur="4" pname="e" oct="3"/><note xml:id="v106" dur="4" pname="g" oct="3"/></layer><layer n="2"><note xml:id="v107" dur="2" dots="1" pname="c" oct="3"/><note xml:id="v108" dur="4" pname="g" oct="3" accid="s"/><note xml:id="v109" dur="4" pname="c" oct="3"/><note xml:id="v110" dur="4" pname="c" oct="3"/><note xml:id="v111" dur="4" pname="c" oct="3"/><note xml:id="v112" dur="4" pname="c" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">C</harm>
+<harm type="medium" staff="1" tstamp="4" place="above">C7</harm>
 <harm staff="1" tstamp="1" place="above">C</harm>
 <harm staff="1" tstamp="4" place="above">C7</harm>
 </measure>
@@ -287,6 +288,7 @@
 <staff n="2"><layer n="1"><note xml:id="v252" dur="2" pname="g" oct="3"/><note xml:id="v253" dur="2" dots="1" pname="g" oct="3"/><note xml:id="v254" dur="4" pname="b" oct="3"/><note xml:id="v255" dur="4" pname="b" oct="3"/><note xml:id="v256" dur="4" pname="b" oct="3"/></layer><layer n="2"><note xml:id="v257" dur="2" pname="g" oct="3"/><note xml:id="v258" dur="2" dots="1" pname="g" oct="3"/><note xml:id="v259" dur="4" pname="a" oct="3"/><note xml:id="v260" dur="4" pname="g" oct="3"/><note xml:id="v261" dur="4" pname="g" oct="3"/></layer></staff>
 <tie startid="#n70" endid="#n71"/>
 <harm type="medium" staff="1" tstamp="1" place="above">G</harm>
+<harm type="medium" staff="1" tstamp="3" place="above">G7</harm>
 <harm staff="1" tstamp="1" place="above">G</harm>
 <harm staff="1" tstamp="3" place="above">G7</harm>
 </measure>
@@ -361,6 +363,7 @@
 <staff n="2"><layer n="1"><note xml:id="v311" dur="4" pname="g" oct="3"/><note xml:id="v312" dur="4" pname="d" oct="3"/><note xml:id="v313" dur="4" pname="e" oct="3"/><note xml:id="v314" dur="4" pname="g" oct="3"/><note xml:id="v315" dur="4" pname="f" oct="3"/><note xml:id="v316" dur="4" pname="d" oct="3" accid="s"/><note xml:id="v317" dur="4" pname="e" oct="3"/><note xml:id="v318" dur="4" pname="d" oct="3" accid="n"/></layer><layer n="2"><note xml:id="v319" dur="4" pname="c" oct="3"/><note xml:id="v320" dur="4" pname="c" oct="3"/><note xml:id="v321" dur="4" pname="c" oct="3"/><note xml:id="v322" dur="4" pname="c" oct="3"/><note xml:id="v323" dur="4" pname="f" oct="2"/><note xml:id="v324" dur="4" pname="f" oct="2" accid="s"/><note xml:id="v325" dur="4" pname="g" oct="2"/><note xml:id="v326" dur="4" pname="g" oct="2"/></layer></staff>
 <fermata startid="#n88" place="above"/>
 <harm type="medium" staff="1" tstamp="1" place="above">C</harm>
+<harm type="medium" staff="1" tstamp="2" place="above">C7</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">F</harm>
 <harm type="medium" staff="1" tstamp="3.5" place="above">D7/F♯</harm>
 <harm type="medium" staff="1" tstamp="4" place="above">G7</harm>

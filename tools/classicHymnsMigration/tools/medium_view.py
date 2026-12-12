@@ -63,6 +63,42 @@ def check(h, S=None, plan=None):
     return [('bar %d beat %g' % (int(p // count_) + 1, p % count_ + 1), c, why) for p, c, why in bad]
 
 
+KINDS = {'M': (0, 4, 7), 'm': (0, 3, 7), 'd': (0, 3, 6), '7': (0, 4, 7, 10), 'a': (0, 4, 8)}
+def voice_chord(S, abs_ts):
+    """the chord the four voices sound at this point, (root pc, kind M/m/d/a), when they make one (the third there), else None"""
+    count, q = S['count'], 4.0 / S['unit']; bi, t = divmod(abs_ts, count); bi = int(bi)
+    if bi >= len(S['bars']): return None
+    vs = S['bars'][bi]['voices']
+    if len(vs) < 4: return None
+    pcs = {p for p in (MD['at'](v, t * q) for v in vs[:4]) if p is not None}
+    for r in range(12):
+        for k, iv in KINDS.items():
+            tn = {(r + i) % 12 for i in iv}
+            if pcs <= tn and (r + iv[1]) % 12 in pcs and r in pcs: return (r, 'M' if k == '7' else k, k == '7' and (r + 10) % 12 in pcs)
+    return None
+
+
+def faithful(h, S=None, plan=None):
+    """the Medium chords that are neither the Original's chord in effect (root and kind; the bass may be any of its tones, a 7th may
+    be left out but not added) nor the chord the four voices sound on that beat: chords the Medium sheet would add"""
+    S = S or MD['load'](h); plan = plan if plan is not None else medium(h); count = S['count']
+    O = [(i * count + ts - 1, MD['parse'](t)) for i, b in enumerate(S['bars']) for ts, t in b['O']]
+    bad = []
+    for b, r in sorted(plan.items()):
+        for ts, c in r:
+            a = (b - 1) * count + ts - 1; pc = MD['parse'](c)
+            if not pc: bad.append((b, ts, c, 'unreadable')); continue
+            eff = [o for p, o in O if p <= a + 1e-6 and o]
+            o = eff[-1] if eff else None
+            if o and o['text'] == pc['text']: continue   # the Original's own chord, as it is written (a pedal: A7/D)
+            if pc['bass'] is not None and pc['bass'] not in MD['tones'](pc): bad.append((b, ts, c, 'bass not in the chord')); continue
+            if o and (o['pc'], o['kind']) == (pc['pc'], pc['kind']) and (o['sev'] or not pc['sev']): continue   # a 7th may be left out, not added
+            vc = voice_chord(S, a)
+            if vc and vc[:2] == (pc['pc'], pc['kind']) and (vc[2] or not pc['sev']): continue
+            bad.append((b, ts, c, 'Original: %s' % (o['text'] if o else '-')))
+    return bad
+
+
 def view(h):
     S = MD['load'](h); count, q = S['count'], 4.0 / S['unit']; plan = medium(h); old = old_medium(h)
     print('== %s  key %s  %d/%d' % (h, S['key'], count, S['unit']))
@@ -77,6 +113,8 @@ def view(h):
 if __name__ == '__main__':
     a = [x for x in sys.argv[1:] if not x.startswith('--')]
     for h in a:
-        if '--check' in sys.argv:
+        if '--faithful' in sys.argv:
+            for r in faithful(h): print(h, 'bar %d beat %g %s  (%s)' % r)
+        elif '--check' in sys.argv:
             for r in check(h): print(h, *r)
         else: view(h)

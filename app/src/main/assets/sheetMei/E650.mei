@@ -86,6 +86,7 @@
 <staff n="2"><layer n="1"><note xml:id="v43" dur="4" dots="1" pname="g" oct="3"/><note xml:id="v44" dur="4" pname="f" oct="3"/><note xml:id="v45" dur="8" pname="d" oct="3"/></layer><layer n="2"><note xml:id="v46" dur="4" dots="1" pname="g" oct="2"/><note xml:id="v47" dur="4" pname="g" oct="2"/><note xml:id="v48" dur="8" pname="g" oct="2"/></layer></staff>
 <slur startid="#n16" endid="#n17"/>
 <harm type="medium" staff="1" tstamp="1" place="above">G</harm>
+<harm type="medium" staff="1" tstamp="4" place="above">G7</harm>
 <harm staff="1" tstamp="1" place="above">G</harm>
 <harm staff="1" tstamp="4" place="above">G7</harm>
 </measure>
@@ -165,7 +166,6 @@
 <tie startid="#n33" endid="#n34"/>
 <dir startid="#n35" place="above" staff="1"><rend rend="box" fontweight="bold">Chorus</rend></dir>
 <harm type="medium" staff="1" tstamp="1" place="above">C</harm>
-<harm type="medium" staff="1" tstamp="4" place="above">Am</harm>
 <harm staff="1" tstamp="1" place="above">C</harm>
 </measure>
 <measure n="10"><staff n="1"><layer n="1">
@@ -184,7 +184,6 @@
 </layer>
 <layer n="2"><note xml:id="v92" dur="8" dots="1" pname="e" oct="4"/><note xml:id="v93" dur="16" pname="g" oct="4"/><note xml:id="v94" dur="8" pname="f" oct="4"/><note xml:id="v95" dur="4" pname="e" oct="4"/><note xml:id="v96" dur="8" pname="c" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v97" dur="8" dots="1" pname="g" oct="3"/><note xml:id="v98" dur="16" pname="g" oct="3"/><note xml:id="v99" dur="8" pname="c" oct="4"/><note xml:id="v100" dur="4" pname="c" oct="4"/><note xml:id="v101" dur="8" pname="c" oct="4"/></layer><layer n="2"><note xml:id="v102" dur="8" dots="1" pname="c" oct="3"/><note xml:id="v103" dur="16" pname="c" oct="3"/><note xml:id="v104" dur="8" pname="c" oct="3"/><note xml:id="v105" dur="4" pname="c" oct="3"/><note xml:id="v106" dur="8" pname="c" oct="3"/></layer></staff>
-<harm type="medium" staff="1" tstamp="1" place="above">C</harm>
 </measure>
 <measure n="11"><staff n="1"><layer n="1">
 <note xml:id="n41" pname="a" oct="4" dur="4" dots="1">

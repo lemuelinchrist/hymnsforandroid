@@ -717,3 +717,17 @@ after the deploy workflow, which runs from a separate session.
   come before the fills. The three tools refuse sheets whose meter changes (not handled yet). Result: 72 Medium files changed, mostly
   `°` to `°7`; E420 bar 13 lost a misread A/E. A check of all 36,009 drafted Medium chords against the Original chord in effect finds one
   difference left (E929 bar 13 beat 4, E♭/G for Gm over the same bass).
+
+## 42. Medium takes no chord the Original does not have (2026-12-12)
+
+- The reader on the first bass walks (some copied from hymnal.net): "I can accept walks, but I cannot accept chord additions", naming
+  E291's Em7. So the melody-fit chords are off and the hand-made walks were redone from the Original's chords: inversions only, a 7th
+  may be dropped, not added (`medium_view.py --faithful`). Across all 1,332 Medium files only E929 bar 13 (E♭/G for Gm, the drafter)
+  and three pilots differ from that.
+- Two drafter gaps found on the way: in 6/4 it dropped every chord shorter than a dotted half (E1048 bar 3), now a half; and C to C7
+  counted as no change (E250 bar 3, where the melody's B♭ needs the C7), now a change. Am7/G and Cmaj7/B keep their names (a 7th in the
+  bass), A7/D-style pedals stay as the Original writes them.
+- E745 had no tonic at the end: the last bar held the old sheet's A♭/E♭. Every hymn's Medium now ends on the Original's last chord.
+- The reader: "the chorale style plays very low chords that sound distorted" (E745's last bars). music.js now applies low interval
+  limits to every piano left-hand chord (clearLow): a third under C3, a fourth under A2, a second under E♭3 is opened up an octave;
+  octaves of the bass and fifths stay.

@@ -27,6 +27,26 @@
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function len(n) { return Math.max(1, n.d | 0); }
   function isRest(n) { return n.p == null || (Array.isArray(n.p) && !n.p.length); }
+  // Low interval limits: a close interval low on the piano sounds muddy (a third under C3 growls, worse on a phone speaker). For each
+  // pair of neighbouring notes of a left-hand chord, the lower note must be at least LIL[interval] (MIDI); otherwise the upper note
+  // goes up an octave (or is left out when it would go above G4 or double a note). Octaves of the bass and fifths stay as they are.
+  var LIL = {1: 52, 2: 51, 3: 48, 4: 46, 5: 45, 6: 46, 7: 34, 8: 41, 9: 41, 10: 41, 11: 41};
+  function clearLow(ps) {
+    var p = ps.slice().sort(function (a, b) { return a - b; });
+    for (var guard = 0; guard < 12; guard++) {
+      var bad = -1;
+      for (var i = 1; i < p.length; i++) {
+        var iv = p[i] - p[i - 1];
+        if ((p[i] - p[0]) % 12 === 0) continue;   // the bass again an octave up: open and clear, it stays
+        if (iv > 0 && iv < 12 && p[i - 1] < LIL[iv]) { bad = i; break; }
+      }
+      if (bad < 0) break;
+      var q = p[bad] + 12; while (p.indexOf(q) >= 0) q += 12;
+      var rest = p.slice(0, bad).concat(p.slice(bad + 1));
+      p = (q <= 67 ? rest.concat([q]) : rest).sort(function (a, b) { return a - b; });
+    }
+    return p;
+  }
   function pitchesOf(n) { return isRest(n) ? [] : Array.isArray(n.p) ? n.p.slice().sort(function (a, b) { return a - b; }) : [n.p]; }
   function samePitches(a, b) { var x = pitchesOf(a), y = pitchesOf(b); return x.length > 0 && x.length === y.length && x.every(function (p, i) { return p === y[i]; }); }
 
@@ -1189,6 +1209,7 @@
         (st.toks || []).forEach(function (t) { v[t].forEach(function (p) { p -= 12 * shift[layer(t)]; if (o.indexOf(p) < 0) o.push(p); }); });
         var isWalk = !!(st.toks && st.toks.indexOf('w') >= 0);
         var e = {g: st.g, d: st.d, p: o.length ? o.sort(function (x, y) { return x - y; }) : null};
+        if (e.p && !acc.guitar) e.p = clearLow(e.p);
         if (e.p) {
           if (acc.pedal && rate && z - st.g > st.d) e.ring = z - st.g;
           else if (usePedal && rate && !isWalk) {

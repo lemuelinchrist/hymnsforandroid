@@ -127,7 +127,7 @@
 <layer n="2"><note xml:id="v153" dur="4" pname="e" oct="4"/><note xml:id="v154" dur="4" pname="e" oct="4"/><note xml:id="v155" dur="8" dots="1" pname="c" oct="4"/><note xml:id="v156" dur="16" pname="c" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v157" dur="4" pname="c" oct="4"/><note xml:id="v158" dur="4" pname="c" oct="4"/><note xml:id="v159" dur="8" dots="1" pname="a" oct="3"/><note xml:id="v160" dur="16" pname="a" oct="3"/></layer><layer n="2"><note xml:id="v161" dur="4" pname="c" oct="2"/><note xml:id="v162" dur="4" pname="g" oct="2"/><rest xml:id="v163" dur="4"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">Am/C</harm>
-<harm type="medium" staff="1" tstamp="2" place="above">Am/G</harm>
+<harm type="medium" staff="1" tstamp="2" place="above">Am7/G</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">Am</harm>
 <harm staff="1" tstamp="1" place="above">Am/C</harm>
 <harm staff="1" tstamp="2" place="above">Am7/G</harm>
@@ -483,6 +483,7 @@
 <layer n="2"><note xml:id="v319" dur="4" pname="f" oct="4" accid="s"/><note xml:id="v320" dur="4" pname="f" oct="4" accid.ges="s"/><note xml:id="v321" dur="8" pname="f" oct="4" accid.ges="s"/><note xml:id="v322" dur="8" pname="f" oct="4" accid.ges="s"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v323" dur="4" pname="c" oct="4"/><note xml:id="v324" dur="4" pname="a" oct="3"/><note xml:id="v325" dur="8" pname="a" oct="3"/><note xml:id="v326" dur="8" pname="a" oct="3"/></layer><layer n="2"><note xml:id="v327" dur="2" dots="1" pname="d" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">D7</harm>
+<harm type="medium" staff="1" tstamp="3" place="above">D</harm>
 <harm staff="1" tstamp="1" place="above">D7</harm>
 <harm staff="1" tstamp="3" place="above">D</harm>
 </measure>

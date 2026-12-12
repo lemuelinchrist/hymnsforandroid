@@ -161,6 +161,7 @@
 <layer n="2"><note xml:id="v94" dur="2" pname="e" oct="4" accid.ges="f"/><note xml:id="v95" dur="4" pname="g" oct="4" accid.ges="f"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v96" dur="2" pname="c" oct="4"/><note xml:id="v97" dur="4" pname="e" oct="4" accid.ges="f"/></layer><layer n="2"><note xml:id="v98" dur="2" pname="a" oct="3" accid.ges="f"/><note xml:id="v99" dur="4" pname="a" oct="3" accid.ges="f"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">A♭</harm>
+<harm type="medium" staff="1" tstamp="3" place="above">A♭7</harm>
 <harm staff="1" tstamp="1" place="above">A♭</harm>
 <harm staff="1" tstamp="3" place="above">A♭7</harm>
 </measure>
@@ -267,7 +268,7 @@
 <layer n="2"><note xml:id="v160" dur="8" dots="1" pname="f" oct="4"/><note xml:id="v161" dur="16" pname="f" oct="4"/><note xml:id="v162" dur="4" pname="f" oct="4"/><note xml:id="v163" dur="4" pname="b" oct="3" accid.ges="f"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v164" dur="8" dots="1" pname="d" oct="4" accid.ges="f"/><note xml:id="v165" dur="16" pname="d" oct="4" accid.ges="f"/><note xml:id="v166" dur="4" pname="d" oct="4" accid.ges="f"/><note xml:id="v167" dur="4" pname="b" oct="3" accid.ges="f"/></layer><layer n="2"><note xml:id="v168" dur="8" dots="1" pname="a" oct="3" accid.ges="f"/><note xml:id="v169" dur="16" pname="a" oct="3" accid.ges="f"/><note xml:id="v170" dur="4" pname="b" oct="3" accid.ges="f"/><note xml:id="v171" dur="4" pname="b" oct="2" accid.ges="f"/></layer></staff>
 <fermata startid="#n56" place="above"/>
-<harm type="medium" staff="1" tstamp="1" place="above">B♭m/A♭</harm>
+<harm type="medium" staff="1" tstamp="1" place="above">B♭m7/A♭</harm>
 <harm type="medium" staff="1" tstamp="2" place="above">B♭m</harm>
 <harm staff="1" tstamp="1" place="above">B♭m7/A♭</harm>
 <harm staff="1" tstamp="2" place="above">B♭m</harm>

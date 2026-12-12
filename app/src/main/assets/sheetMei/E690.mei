@@ -305,6 +305,7 @@
 <layer n="2"><note xml:id="v190" dur="2" pname="e" oct="4" accid.ges="f" tie="i"/><note xml:id="v191" dur="8" pname="e" oct="4" accid.ges="f" tie="t"/><rest xml:id="v192" dur="8"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v193" dur="2" pname="g" oct="3" tie="i"/><note xml:id="v194" dur="8" pname="g" oct="3" tie="t"/><rest xml:id="v195" dur="8"/></layer><layer n="2"><note xml:id="v196" dur="2" pname="e" oct="3" accid.ges="f" tie="i"/><note xml:id="v197" dur="8" pname="e" oct="3" accid.ges="f" tie="t"/><rest xml:id="v198" dur="8"/></layer></staff>
 <tie startid="#n70" endid="#n71"/>
+<harm type="medium" staff="1" tstamp="1" place="above">E♭</harm>
 <harm staff="1" tstamp="1" place="above">E♭</harm>
 </measure>
 <sb/>

@@ -61,6 +61,7 @@
 <layer n="2"><note xml:id="v128" dur="4" pname="d" oct="4"/><note xml:id="v129" dur="8" dots="1" pname="d" oct="4"/><note xml:id="v130" dur="16" pname="d" oct="4"/><note xml:id="v131" dur="4" pname="d" oct="4"/><note xml:id="v132" dur="4" pname="b" oct="3"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v133" dur="4" pname="b" oct="3"/><note xml:id="v134" dur="8" dots="1" pname="b" oct="3"/><note xml:id="v135" dur="16" pname="b" oct="3"/><note xml:id="v136" dur="4" pname="b" oct="3"/><note xml:id="v137" dur="4" pname="g" oct="3"/></layer><layer n="2"><note xml:id="v138" dur="4" pname="g" oct="3"/><note xml:id="v139" dur="8" dots="1" pname="g" oct="3"/><note xml:id="v140" dur="16" pname="g" oct="3"/><note xml:id="v141" dur="4" pname="g" oct="3"/><note xml:id="v142" dur="4" pname="g" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">G</harm>
+<harm type="medium" staff="1" tstamp="2" place="above">G7</harm>
 <harm staff="1" tstamp="1" place="above">G</harm>
 <harm staff="1" tstamp="2" place="above">G7</harm>
 </measure>
@@ -78,6 +79,7 @@
 </layer>
 <layer n="2"><note xml:id="v143" dur="4" pname="f" oct="4"/><note xml:id="v144" dur="8" dots="1" pname="e" oct="4"/><note xml:id="v145" dur="16" pname="d" oct="4"/><note xml:id="v146" dur="2" pname="c" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v147" dur="4" pname="g" oct="3"/><note xml:id="v148" dur="8" dots="1" pname="g" oct="3"/><note xml:id="v149" dur="16" pname="g" oct="3"/><note xml:id="v150" dur="2" pname="g" oct="3"/></layer><layer n="2"><note xml:id="v151" dur="4" pname="g" oct="2"/><note xml:id="v152" dur="8" dots="1" pname="g" oct="2"/><note xml:id="v153" dur="16" pname="g" oct="2"/><note xml:id="v154" dur="2" pname="c" oct="3"/></layer></staff>
+<harm type="medium" staff="1" tstamp="1" place="above">G</harm>
 <harm type="medium" staff="1" tstamp="2" place="above">C/G</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">C</harm>
 <harm staff="1" tstamp="1" place="above">G</harm>

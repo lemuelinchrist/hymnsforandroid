@@ -135,7 +135,7 @@ test('spelling follows the chord', () => {
   s.acc = {pat: '1+3+5', rate: 0, low: 43};
   const mei = M.toMei(s, {left: M.accompany(s).events});
   assert.ok(/pname="f" oct="3" accid="s"/.test(mei), 'F sharp in D7, not G flat');
-  assert.ok(/pname="b" oct="2" accid.ges="f"/.test(mei), 'B flat from the key signature');
+  assert.ok(/pname="b" oct="[23]" accid.ges="f"/.test(mei), 'B flat from the key signature');
 });
 
 test('the right hand: notes of the chord under the melody', () => {

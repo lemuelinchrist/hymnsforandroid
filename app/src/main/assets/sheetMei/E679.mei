@@ -179,6 +179,7 @@
 <layer n="2"><note xml:id="v109" dur="4" pname="d" oct="4"/><note xml:id="v110" dur="8" dots="1" pname="f" oct="4"/><note xml:id="v111" dur="16" pname="f" oct="4"/><note xml:id="v112" dur="4" pname="f" oct="4"/><note xml:id="v113" dur="4" pname="f" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v114" dur="4" pname="g" oct="3"/><note xml:id="v115" dur="8" dots="1" pname="d" oct="4"/><note xml:id="v116" dur="16" pname="d" oct="4"/><note xml:id="v117" dur="4" pname="c" oct="4"/><note xml:id="v118" dur="4" pname="b" oct="3" accid="n"/></layer><layer n="2"><note xml:id="v119" dur="4" pname="g" oct="3"/><note xml:id="v120" dur="8" dots="1" pname="g" oct="3"/><note xml:id="v121" dur="16" pname="g" oct="3"/><note xml:id="v122" dur="4" pname="g" oct="3"/><note xml:id="v123" dur="4" pname="g" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">G</harm>
+<harm type="medium" staff="1" tstamp="2" place="above">G7</harm>
 <harm staff="1" tstamp="1" place="above">G</harm>
 <harm staff="1" tstamp="2" place="above">G7</harm>
 </measure>
@@ -211,6 +212,7 @@
 </layer>
 <layer n="2"><note xml:id="v131" dur="4" pname="e" oct="4"/><note xml:id="v132" dur="8" dots="1" pname="e" oct="4"/><note xml:id="v133" dur="16" pname="f" oct="4"/><note xml:id="v134" dur="4" pname="e" oct="4"/><note xml:id="v135" dur="4" pname="e" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v136" dur="4" pname="c" oct="4"/><note xml:id="v137" dur="8" dots="1" pname="c" oct="4"/><note xml:id="v138" dur="16" pname="c" oct="4"/><note xml:id="v139" dur="4" pname="c" oct="4"/><note xml:id="v140" dur="4" pname="b" oct="3" accid.ges="f"/></layer><layer n="2"><note xml:id="v141" dur="4" pname="c" oct="3"/><note xml:id="v142" dur="8" dots="1" pname="c" oct="3"/><note xml:id="v143" dur="16" pname="c" oct="3"/><note xml:id="v144" dur="4" pname="c" oct="3"/><note xml:id="v145" dur="4" pname="c" oct="3"/></layer></staff>
+<harm type="medium" staff="1" tstamp="4" place="above">C7</harm>
 <harm staff="1" tstamp="4" place="above">C7</harm>
 </measure>
 <measure n="14"><staff n="1"><layer n="1">
@@ -256,6 +258,7 @@
 <fermata startid="#n60" place="above"/>
 <harm type="medium" staff="1" tstamp="1" place="above">C</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">C/E</harm>
+<harm type="medium" staff="1" tstamp="4" place="above">C7/E</harm>
 <harm staff="1" tstamp="1" place="above">C</harm>
 <harm staff="1" tstamp="3" place="above">C/E</harm>
 <harm staff="1" tstamp="4" place="above">C7/E</harm>

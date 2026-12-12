@@ -214,7 +214,6 @@
 <layer n="2"><note xml:id="v258" dur="4" pname="b" oct="3"/><note xml:id="v259" dur="4" pname="c" oct="4"/><note xml:id="v260" dur="2" pname="b" oct="3"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v261" dur="4" pname="g" oct="3"/><note xml:id="v262" dur="4" pname="a" oct="3"/><note xml:id="v263" dur="2" pname="g" oct="3"/></layer><layer n="2"><note xml:id="v264" dur="1" pname="g" oct="2"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">G</harm>
-<harm type="medium" staff="1" tstamp="3" place="above">Em</harm>
 <harm staff="1" tstamp="1" place="above">G</harm>
 </measure>
 <sb/>
@@ -235,7 +234,6 @@
 <staff n="2"><layer n="1"><note xml:id="v270" dur="4" dots="1" pname="g" oct="3"/><note xml:id="v271" dur="8" pname="g" oct="3"/><note xml:id="v272" dur="4" pname="g" oct="3"/><note xml:id="v273" dur="4" pname="g" oct="3"/></layer><layer n="2"><note xml:id="v274" dur="4" dots="1" pname="g" oct="2"/><note xml:id="v275" dur="8" pname="b" oct="2"/><note xml:id="v276" dur="4" pname="d" oct="3"/><note xml:id="v277" dur="4" pname="g" oct="2"/></layer></staff>
 <dir startid="#n54" place="above" staff="1"><rend rend="box" fontweight="bold">Chorus</rend></dir>
 <slur startid="#n56" endid="#n57"/>
-<harm type="medium" staff="1" tstamp="1" place="above">G</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">G/D</harm>
 <harm type="medium" staff="1" tstamp="4" place="above">G</harm>
 <harm staff="1" tstamp="3" place="above">G/D</harm>
