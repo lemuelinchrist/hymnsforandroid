@@ -79,3 +79,13 @@ E501's main tune has no voices (its MIDI is a broken-chord piano pattern), so it
 reader's choice, with the chords of the alternate tune ("printed hymnal", E501_a1, A♭) taken down to G, with its inversions and more bass
 walks (G B D, C♯ D into bar 9, D7/C to G/B, B7/D♯ to Em); bar 1 G and bar 4 C (not the alternate's Bm and D), bar 3 G then Dm7 into C
 (the reader's 5-1-4). The melody stays; the sheet is now marked as made here (source Hymns For Android).
+
+## Long holds: 82 more hymns (2026-12-12)
+
+Every other hymn with 15% or more bars without a Medium chord of its own (82 hymns, 54 tunes). 15 are tune-mates of hymns already done
+by hand (E855 = E601, E734 = E231, E1094/E1123/E1253/E271/E780 = E203, E1177/E1254/E949 = E503, ...) and take their files. The rest go
+through `tools/medium_fill_holds.py`: in each held bar one chord, an inversion of the chord that holds or the key's V inside a stretch of
+I, where the Original holds the chord and the melody note is a chord tone; the bass that steps into the next chord wins, and a chord
+that would clash with the melody anywhere it sounds (not only on its own beat) is not taken. By hand: E457, E629, E374 (+ E610, E742,
+E814, E979), E1292 (+ E1303, E292, E904), E529. Held bars without a chord of their own in these 82: 316 before, 53 after (bars where
+no inversion fits the melody). `medium_walk_invwalk.py` can now be imported (its run is under `__main__`).

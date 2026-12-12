@@ -193,6 +193,7 @@
 <layer n="2"><note xml:id="v99" dur="4" dots="1" pname="g" oct="4"/><note xml:id="v100" dur="8" pname="g" oct="4"/><note xml:id="v101" dur="8" pname="f" oct="4"/><note xml:id="v102" dur="8" pname="e" oct="4" accid.ges="f"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v103" dur="4" dots="1" pname="b" oct="3" accid.ges="f"/><note xml:id="v104" dur="4" pname="b" oct="3" accid.ges="f"/><note xml:id="v105" dur="8" pname="b" oct="3" accid.ges="f"/></layer><layer n="2"><note xml:id="v106" dur="4" dots="1" pname="e" oct="3" accid.ges="f"/><note xml:id="v107" dur="4" pname="e" oct="3" accid.ges="f"/><note xml:id="v108" dur="8" pname="e" oct="3" accid.ges="f"/></layer></staff>
 <slur startid="#n40" endid="#n41"/>
+<harm type="medium" staff="1" tstamp="1" place="above">E♭/G</harm>
 </measure>
 <measure n="14"><staff n="1"><layer n="1">
 <note xml:id="n43" pname="g" oct="4" dur="4">
