@@ -35,6 +35,9 @@ def syllables(word):
         for p in parts:
             k = _count(re.sub(r"[^A-Za-z]", '', p)); out += _cut(p, k) if k > 1 else [p]
         parts = out
+    # pyphen sometimes splits trailing s/punctuation off ("eye-s,", "li-on-s'"): never leave a vowelless stub alone
+    while len(parts) > 1 and not re.search(r'[aeiouy]', parts[-1].lower()):
+        last = parts.pop(); parts[-1] += last
     return parts
 
 if __name__ == '__main__':
