@@ -257,6 +257,7 @@
 <layer n="2"><note xml:id="v287" dur="8" dots="1" pname="e" oct="4"/><note xml:id="v288" dur="16" pname="e" oct="4"/><note xml:id="v289" dur="8" dots="1" pname="e" oct="4"/><note xml:id="v290" dur="16" pname="e" oct="4" tie="i"/><note xml:id="v291" dur="4" pname="e" oct="4" tie="t"/><note xml:id="v292" dur="8" dots="1" pname="e" oct="4"/><note xml:id="v293" dur="16" pname="f" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v294" dur="8" dots="1" pname="g" oct="3"/><note xml:id="v295" dur="16" pname="g" oct="3"/><note xml:id="v296" dur="8" dots="1" pname="g" oct="3"/><note xml:id="v297" dur="16" pname="g" oct="3" tie="i"/><note xml:id="v298" dur="4" pname="g" oct="3" tie="t"/><note xml:id="v299" dur="8" dots="1" pname="g" oct="3"/><note xml:id="v300" dur="16" pname="c" oct="4"/></layer><layer n="2"><note xml:id="v301" dur="8" dots="1" pname="c" oct="3"/><note xml:id="v302" dur="16" pname="c" oct="3"/><note xml:id="v303" dur="8" dots="1" pname="c" oct="3"/><note xml:id="v304" dur="16" pname="c" oct="3" tie="i"/><note xml:id="v305" dur="4" pname="c" oct="3" tie="t"/><note xml:id="v306" dur="8" dots="1" pname="c" oct="3"/><note xml:id="v307" dur="16" pname="c" oct="3"/></layer></staff>
 <tie startid="#n63" endid="#n64"/>
+<harm type="medium" staff="1" tstamp="1" place="above">C/E</harm>
 </measure>
 <measure n="11"><staff n="1"><layer n="1">
 <note xml:id="n68" pname="g" oct="4" dur="2">

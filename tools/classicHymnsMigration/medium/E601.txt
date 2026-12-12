@@ -2,7 +2,9 @@
 # bars 2-4: A G♯ A (E/G♯ under the E of the tune); bar 5: A/C♯; bars 6-8: A G♯ F♯ E, the tenor's walk in the bass (E/G♯, D/F♯, A/E: the voices' chords);
 # bars 10 and 24: E/G♯ again; bar 19: the same walk C♯ D into E; bars 17-18: G♯ into A; bars 21-23: E D C♯ (E7/D, A/C♯);
 # no diminished or augmented chords in Medium (the Original's E° and E+ of bars 16, 17 and 20 are left to the E)
+# held bars filled by medium_fill_holds.py (inversions, the key's V in a stretch of I, the bass stepping into the next chord)
 1: 1 A
+2: 1 A/C♯
 3: 1 E/G♯
 4: 1 A
 5: 1 A/C♯
@@ -21,6 +23,7 @@
 18: 1 A
 19: 1 A/C♯, 3 E7/D
 20: 1 E
+21: 1 E/G♯
 22: 1 E7/D
 23: 1 A/C♯
 24: 1 E/G♯

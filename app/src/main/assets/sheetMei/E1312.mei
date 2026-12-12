@@ -25,6 +25,7 @@
 </layer>
 <layer n="2"><note xml:id="v104" dur="4" pname="c" oct="4"/><note xml:id="v105" dur="4" pname="c" oct="4"/><note xml:id="v106" dur="4" pname="c" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v107" dur="4" pname="g" oct="3"/><note xml:id="v108" dur="4" pname="f" oct="3"/><note xml:id="v109" dur="4" pname="e" oct="3"/></layer><layer n="2"><note xml:id="v110" dur="4" pname="c" oct="3"/><note xml:id="v111" dur="4" pname="c" oct="3"/><note xml:id="v112" dur="4" pname="c" oct="3"/></layer></staff>
+<harm type="medium" staff="1" tstamp="1" place="above">C/E</harm>
 </measure>
 <measure n="3"><staff n="1"><layer n="1">
 <note xml:id="n5" pname="g" oct="4" dur="2">
@@ -243,6 +244,7 @@
 <layer n="2"><note xml:id="v231" dur="2" pname="e" oct="4"/><note xml:id="v232" dur="4" pname="c" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v233" dur="2" pname="c" oct="4"/><note xml:id="v234" dur="4" pname="g" oct="3"/></layer><layer n="2"><note xml:id="v235" dur="2" pname="c" oct="3"/><note xml:id="v236" dur="4" pname="c" oct="3"/></layer></staff>
 <dir startid="#n45" place="above" staff="1"><rend rend="box" fontweight="bold">Chorus</rend></dir>
+<harm type="medium" staff="1" tstamp="1" place="above">G/D</harm>
 </measure>
 <measure n="18"><staff n="1"><layer n="1">
 <note xml:id="n47" pname="e" oct="4" dur="4">
@@ -283,6 +285,7 @@
 </layer>
 <layer n="2"><note xml:id="v252" dur="2" pname="f" oct="4"/><note xml:id="v253" dur="8" dots="1" pname="f" oct="4"/><note xml:id="v254" dur="16" pname="f" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v255" dur="2" pname="a" oct="3"/><note xml:id="v256" dur="8" dots="1" pname="a" oct="3"/><note xml:id="v257" dur="16" pname="a" oct="3"/></layer><layer n="2"><note xml:id="v258" dur="2" pname="f" oct="3"/><note xml:id="v259" dur="8" dots="1" pname="f" oct="3"/><note xml:id="v260" dur="16" pname="f" oct="3"/></layer></staff>
+<harm type="medium" staff="1" tstamp="1" place="above">F/A</harm>
 </measure>
 <measure n="21"><staff n="1"><layer n="1">
 <note xml:id="n55" pname="c" oct="5" dur="4">

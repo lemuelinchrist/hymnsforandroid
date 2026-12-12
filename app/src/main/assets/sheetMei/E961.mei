@@ -192,6 +192,7 @@
 <layer n="2"><note xml:id="v101" dur="2" dots="1" pname="c" oct="4"/><note xml:id="v102" dur="8" pname="f" oct="4"/><note xml:id="v103" dur="8" pname="g" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v104" dur="4" pname="a" oct="3"/><note xml:id="v105" dur="4" pname="a" oct="3"/><note xml:id="v106" dur="4" pname="a" oct="3"/><note xml:id="v107" dur="4" pname="c" oct="4"/></layer><layer n="2"><note xml:id="v108" dur="4" pname="f" oct="3"/><note xml:id="v109" dur="4" pname="f" oct="3"/><note xml:id="v110" dur="4" pname="f" oct="3"/><note xml:id="v111" dur="4" pname="f" oct="3"/></layer></staff>
 <slur startid="#n40" endid="#n41"/>
+<harm type="medium" staff="1" tstamp="1" place="above">F/A</harm>
 </measure>
 <measure n="12"><staff n="1"><layer n="1">
 <note xml:id="n42" pname="c" oct="5" dur="4" dots="1">

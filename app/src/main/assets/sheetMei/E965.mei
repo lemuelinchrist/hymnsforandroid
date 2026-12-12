@@ -33,6 +33,7 @@
 <staff n="2"><layer n="1"><note xml:id="v10" dur="4" pname="d" oct="4"/><note xml:id="v11" dur="4" pname="d" oct="4"/><note xml:id="v12" dur="4" pname="d" oct="4"/><note xml:id="v13" dur="4" pname="d" oct="4"/></layer><layer n="2"><note xml:id="v14" dur="4" pname="g" oct="3"/><note xml:id="v15" dur="4" pname="g" oct="3"/><note xml:id="v16" dur="4" pname="g" oct="3"/><note xml:id="v17" dur="4" pname="g" oct="3"/></layer></staff>
 <slur startid="#n4" endid="#n5"/>
 <slur startid="#n6" endid="#n7"/>
+<harm type="medium" staff="1" tstamp="1" place="above">G/B</harm>
 </measure>
 <measure n="3"><staff n="1"><layer n="1">
 <note xml:id="n8" pname="b" oct="4" dur="4">

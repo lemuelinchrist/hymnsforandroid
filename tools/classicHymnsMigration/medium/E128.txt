@@ -1,5 +1,7 @@
 # E128: draft from the Original chords (medium_draft.py), to be checked by hand
+# held bars filled by medium_fill_holds.py (inversions, the key's V in a stretch of I, the bass stepping into the next chord)
 1: 1 A♭
+2: 1 A♭/C
 3: 1 A♭/E♭, 4 E♭7
 4: 1 A♭, 4 A♭/C
 5: 1 E♭/B♭, 4 B♭7
@@ -8,6 +10,7 @@
 8: 1 B♭7, 4 E♭, 6 E♭7
 9: 1 A♭, 2 A♭/C
 10: 4 E♭7
+11: 1 E♭7/D♭
 12: 1 E♭7/G, 4 A♭
 13: 4 A♭/C
 14: 1 D♭, 4 C

@@ -89,3 +89,9 @@ I, where the Original holds the chord and the melody note is a chord tone; the b
 that would clash with the melody anywhere it sounds (not only on its own beat) is not taken. By hand: E457, E629, E374 (+ E610, E742,
 E814, E979), E1292 (+ E1303, E292, E904), E529. Held bars without a chord of their own in these 82: 316 before, 53 after (bars where
 no inversion fits the melody). `medium_walk_invwalk.py` can now be imported (its run is under `__main__`).
+
+## The last held bars: 451 hymns (2026-12-12)
+
+`medium_fill_holds.py` on every hymn that still had a bar with melody and no Medium chord of its own (451 hymns, 295 tunes, 660 such
+bars, one or two in most): 470 filled, no new melody clash, every chord faithful; tune-mates came out the same. E252 (+ E419), the only
+tune with a hold of three bars, by hand (C E G C under the held C). Left: bars where no inversion or V fits the melody.
