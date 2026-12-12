@@ -17,21 +17,25 @@ def parse(t):
     m = CH.match(t.strip())
     if not m: return None
     pc = (NAT[m[1]] + ALT.get(m[2], 0)) % 12; q = m[3]
-    kind = 'd' if re.match(r'(dim|°|ø)', q) else 'a' if re.match(r'(aug|\+)', q) else 'm' if re.match(r'm(?!aj)', q) else 'M'
-    sev = bool(re.search(r'7', q)) and not re.search(r'maj7|M7', q)
+    hd = bool(re.match(r'(ø|m7♭5|m7b5)', q))   # half-diminished: a diminished triad with a minor seventh
+    kind = 'd' if hd or re.match(r'(dim|°)', q) else 'a' if re.match(r'(aug|\+)', q) else 'm' if re.match(r'm(?![aA]j)', q) else 'M'
+    sev = bool(re.search(r'7', q)) and not re.search(r'[mM]aj7|M7', q)
     bass = None if not m[4] else (NAT[m[4]] + ALT.get(m[5], 0)) % 12
-    return dict(root=m[1] + m[2], pc=pc, kind=kind, sev=sev, bass=bass, bassn=(m[4] or '') + (m[5] or ''), text=t.strip())
+    return dict(root=m[1] + m[2], pc=pc, kind=kind, sev=sev, hd=hd, bass=bass, bassn=(m[4] or '') + (m[5] or ''), text=t.strip())
 def tones(c):
-    return {(c['pc'] + i) % 12 for i in ({'M': (0, 4, 7), 'm': (0, 3, 7), 'd': (0, 3, 6), 'a': (0, 4, 8)}[c['kind']] + ((10,) if c['sev'] else ()))}
+    sev = (() if not c['sev'] else (9,) if c['kind'] == 'd' and not c.get('hd') else (10,))   # °7: a diminished seventh
+    return {(c['pc'] + i) % 12 for i in ({'M': (0, 4, 7), 'm': (0, 3, 7), 'd': (0, 3, 6), 'a': (0, 4, 8)}[c['kind']] + sev)}
 def third(c): return (c['pc'] + (3 if c['kind'] in 'md' else 4)) % 12
 def fifth(c): return (c['pc'] + (6 if c['kind'] == 'd' else 8 if c['kind'] == 'a' else 7)) % 12
 def name(c, slash=True, sev=None):
-    s = c['root'] + ('m' if c['kind'] == 'm' else '°' if c['kind'] == 'd' else '+' if c['kind'] == 'a' else '')
-    if c['sev'] if sev is None else sev: s += '7'
+    if c.get('hd'): s = c['root'] + 'm7♭5'
+    else:
+        s = c['root'] + ('m' if c['kind'] == 'm' else '°' if c['kind'] == 'd' else '+' if c['kind'] == 'a' else '')
+        if c['sev'] if sev is None else sev: s += '7'
     return s + ('/' + c['bassn'] if slash and c['bassn'] else '')
 
 def pitch(n, key):
-    a = dict(re.findall(r'([\w.]+)="([^"]*)"', n))
+    a = dict(re.findall(r'([\w.:]+)="([^"]*)"', n))
     if 'pname' not in a: return None
     base = NAT[a['pname'].upper()]; acc = a.get('accid.ges') or a.get('accid')
     d = {'s': 1, 'f': -1, 'n': 0, 'ss': 2, 'ff': -2}.get(acc) if acc is not None else None
@@ -56,8 +60,8 @@ def load(h):
         for s in re.findall(r'<staff\b.*?</staff>', b, re.S):
             for l in re.findall(r'<layer\b.*?</layer>', s, re.S):
                 t = 0.0; ev = []
-                for n in re.findall(r'<(?:note|rest|chord)\b[^>]*>', l):
-                    a = dict(re.findall(r'([\w.]+)="([^"]*)"', n)); d = 4.0 / int(a.get('dur', '4')); d *= 1.5 if a.get('dots') == '1' else 1
+                for n in re.findall(r'<(?:note|rest|chord|space)\b[^>]*>', l):   # (a space keeps the time moving: E1003's alto)
+                    a = dict(re.findall(r'([\w.:]+)="([^"]*)"', n)); d = 4.0 / int(a.get('dur', '4')); d *= 1.5 if a.get('dots') == '1' else 1
                     ev.append((t, d, pitch(n, key) if n.startswith('<note') else None)); t += d
                 voices.append(ev)
         bars.append(dict(O=sorted(O), H=sorted(H), voices=voices, tup='<tuplet' in b))
@@ -102,22 +106,22 @@ def draft(h):
             ok = id(e) not in drop and not same and (e['dur'] >= beat - 1e-6 or e['last'] or e is ev[0] or ((e['dom'] or e['res'] or e['cad64']) and e['dur'] >= 0.5))
             if ok: res.setdefault(e['bar'], []).append(e); cur = c
         return res
-    chosen = select(set())
+    chosen = select(set()); drop = set()
     for _ in range(3):
-        drop = set()
+        before = len(drop)
         for i, es in chosen.items():
             b = S['bars'][i]; cap = max(3, len(b['H'])) + sum(1 for e in es if e['dom'])
             if len(es) > cap and i < n - 2:
                 keepers = sorted(es, key=lambda e: -(e['score'] + (10 if e['dom'] else 0) + (10 if e['dur'] >= 2 else 0)))[:cap]
                 drop |= {id(e) for e in es if e not in keepers}
-        if not drop: break
+        if len(drop) == before: break
         chosen = select(drop)
     out = {}; cur = None
     for i in range(n):
         row = []
         for e in chosen.get(i, []):
             c = e['c']; keepslash = c['bass'] is not None
-            txt = name(c, keepslash, sev=c['sev'] and c['kind'] == 'M')
+            txt = name(c, keepslash, sev=c['sev'] and c['kind'] in 'Md')   # dominant sevenths and diminished sevenths stay
             if txt != cur: row.append((e['ts'], txt)); cur = txt
         if row: out[i + 1] = row
     # first inversion in long stretches
@@ -141,7 +145,7 @@ def draft(h):
                 row = out.setdefault(bi + 1, []); row.append((bt + 1, name(c, False, sev=False) + '/' + bassn)); row.sort(); break
     return S, out
 
-def fill_static(S, out):
+def fill_static(S, out, over=()):
     """(2026-12-12, the reader: "add chords that fit the harmony and melody, but sparingly") where the chords hold the home chord (I of a major
     key) for a bar and a half or more, one IV, vi or ii is put on a strong beat in the middle of the stretch for half a bar (a bar in 3/4),
     when every melody note on its beats and every long note under it is one of its tones; then the home chord comes back. Not in the last two
@@ -188,6 +192,7 @@ def fill_static(S, out):
         mid = (a + end) / 2; best = None
         for s0 in sorted({x * half for x in range(int(a // half) + 1, int(end // half) + 1)}, key=lambda x: (x % count > 1e-6, abs(x + half / 2 - mid))):   # a bar's first beat first (the same place in repeated lines)
             if s0 <= a or s0 + half > end - 1e-6 or int(s0 // count) == 0: continue
+            if int(s0 // count) + 1 in over or int((s0 + half) // count) + 1 in over: continue   # a bar fixed by hand in overrides.txt
             if s0 + half < end - 1e-6 and end - (s0 + half) < 1 / q: continue   # the home chord should come back for a beat or more
             beats = [s0 + j / q for j in range(int(half * q)) ]
             ms = [melody_at(x) for x in beats] + notes_in(s0, s0 + half)
@@ -205,7 +210,11 @@ def fill_static(S, out):
         e0 = s0 + half
         if e0 < end - 1e-6 or (k + 1 < len(flat) and abs(flat[k + 1][0] - e0) > 1e-6):
             bj, tj = divmod(e0, count); bj = int(bj)
-            if bj < n: out.setdefault(bj + 1, []).append((tj + 1, t))
+            back = t   # what comes back after the fill: the Original's chord at that point (E335 bar 15: B, not the home chord)
+            for bb in range(min(bj, n - 1), -1, -1):
+                os_ = [x for x in mel[bb]['O'] if bb < bj or x[0] <= tj + 1 + 1e-6]
+                if os_: back = os_[-1][1]; break
+            if bj < n: out.setdefault(bj + 1, []).append((tj + 1, back))
         out[bi + 1].sort()
         if e0 < n * count: out.setdefault(int(e0 // count) + 1, []).sort()
         added.append((bi + 1, ts, txt))
@@ -215,11 +224,16 @@ def fmt(row): return ', '.join('%s %s' % (('%g' % ts), t) for ts, t in row)
 def main():
     a = sys.argv[1:]; pr = '--print' in a; a = [x for x in a if not x.startswith('--')]
     for h in a:
-        S, out = draft(h)
-        filled = fill_static(S, out) if '--no-fill' not in sys.argv else []
+        f = os.path.join(OUT, h + '.txt')
+        if not pr and '--force' not in sys.argv and os.path.exists(f) and 'draft from the Original chords' not in open(f, encoding='utf8').readline():
+            print('%s SKIPPED: medium/%s.txt is hand-made (no draft header); --force to redraft it' % (h, h)); continue
+        if len(set(re.findall(r'meter\.count="(\d+)"', open(os.path.join(MEI, h + '.mei'), encoding='utf8').read()))) > 1:
+            print('%s SKIPPED: its meter changes (not handled yet)' % h); continue
+        S, out = draft(h); over = set()
         for l in (open(os.path.join(OUT, 'overrides.txt'), encoding='utf8').read().split('\n') if os.path.exists(os.path.join(OUT, 'overrides.txt')) else []):
             m = re.match(r'(E\d+) (\d+): ?(.*)$', l)
-            if m and m[1] == h: out[int(m[2])] = [(float(c.split()[0]), c.strip().split(None, 1)[1]) for c in m[3].split(',') if c.strip()] if m[3].strip() != '-' else []
+            if m and m[1] == h: out[int(m[2])] = [(float(c.split()[0]), c.strip().split(None, 1)[1]) for c in m[3].split(',') if c.strip()] if m[3].strip() != '-' else []; over.add(int(m[2]))
+        filled = fill_static(S, out, over) if '--no-fill' not in sys.argv else []   # after the overrides, and never in an overridden bar
         lines = ['# %s: draft from the Original chords (medium_draft.py), to be checked by hand' % h] + (['# melody-fit chords (not in the voices): ' + ', '.join('bar %d beat %g %s' % f for f in filled)] if filled else []) + ['%d: %s' % (b, fmt(r)) for b, r in sorted(out.items()) if r]
         if pr: print('\n'.join(lines))
         else: open(os.path.join(OUT, h + '.txt'), 'w', encoding='utf8').write('\n'.join(lines) + '\n')

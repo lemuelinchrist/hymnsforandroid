@@ -43,7 +43,7 @@ def dim_over_root(ps):
 
 def tones_of(c):
     """the pitch classes of a parsed chord"""
-    iv = {'m': (0, 3, 7), 'd': (0, 3, 6), 'a': (0, 4, 8)}.get(c[1], (0, 4, 7)) + ((10,) if c[2] else ())
+    iv = {'m': (0, 3, 7), 'd': (0, 3, 6), 'a': (0, 4, 8)}.get(c[1], (0, 4, 7)) + (((9,) if c[1] == 'd' else (10,)) if c[2] else ())   # °7: a diminished seventh
     return {(c[0] + k) % 12 for k in iv}
 
 
@@ -146,6 +146,10 @@ if __name__ == '__main__':
     rows = plan_rows(); todo = args or list(rows)
     tot_old = tot_new = 0; out = {}
     for h in todo:
+        if h not in rows: print(h, 'skipped: not in polished.tsv'); continue
+        x = open(os.path.join(ROOT, PV.SH + h + '.mei'), encoding='utf8').read()
+        if len(set(re.findall(r'meter\.count="(\d+)"', x))) > 1 or len(set(re.findall(r'key\.sig="([^"]*)"', x))) > 1:
+            print(h, 'skipped: its meter or key changes (not handled yet)'); continue
         new, info = enrich(h, rows[h])
         if new is None: print(h, 'skipped:', info); continue
         o = sum(len(v) for v in rows[h].values()); n = sum(len(v) for v in new.values()); tot_old += o; tot_new += n

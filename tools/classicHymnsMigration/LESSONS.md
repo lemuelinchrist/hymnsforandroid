@@ -710,3 +710,10 @@ after the deploy workflow, which runs from a separate session.
   72% to 91% of hymnal.net's chord count; 798 melody-fit chords in 498 hymns (about one per affected hymn and line).
 - Most polished Originals already named what the voices do: the voices are the limit, not the naming. The rest of the movement can only
   come from chords the voices do not have.
+- Code review of the branch (2026-12-12) fixed, in medium_draft.py: `<space>` in a voice layer now keeps the time (287 sheets had voice
+  notes read a beat early); `xml:id` is read (voice notes written natural were read with the key's flat or sharp); `m7♭5`, `Maj7` and
+  `°7` are read and written as such (a Dm7♭5 had been dropped as a Dm, `C°7` written `C°`); the chord after a melody-fit chord is the
+  Original's chord there (E335 bar 15 had the home chord over a B); a hand-made file is never redrafted without `--force`; overrides
+  come before the fills. The three tools refuse sheets whose meter changes (not handled yet). Result: 72 Medium files changed, mostly
+  `°` to `°7`; E420 bar 13 lost a misread A/E. A check of all 36,009 drafted Medium chords against the Original chord in effect finds one
+  difference left (E929 bar 13 beat 4, E♭/G for Gm over the same bass).
