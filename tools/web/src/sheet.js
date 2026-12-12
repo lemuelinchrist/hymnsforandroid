@@ -1042,7 +1042,12 @@ export class SheetView {
           events.forEach((ev) => { if (ev.onset <= ts + 1e-6) at = ev; });
           if (at) at.chords.push(c.textContent);
         } else if (c.localName === 'dir') {
-          const ev = byId[(c.getAttribute('startid') || '').replace('#', '')];
+          let ev = byId[(c.getAttribute('startid') || '').replace('#', '')];
+          if (!ev && c.getAttribute('tstamp')) {
+            const ts = parseFloat(c.getAttribute('tstamp'));
+            events.forEach((x) => { if (x.onset <= ts + 1e-6) ev = x; });
+            if (!ev) ev = events[0];
+          }
           if (ev) ev.labels.push(c.textContent.trim());
         }
       });
@@ -1054,7 +1059,7 @@ export class SheetView {
           if (SECTION.test(l) || chordsOnly) mark(l, 'box', true);   // chords-only: stanza numbers too
           else ev.tags.push(l);
         });
-        if (ev.syl.length || ev.chords.length) line().push(ev);
+        if (ev.syl.length || ev.chords.length || ev.tags.length) line().push(ev);
         const first = ev.syl[0] || ev.syl.filter(Boolean)[0];
         if (first) syllables++;
         // the end of a line of the words: marked in the sheet (tools/sheet-lines), else guessed from the punctuation

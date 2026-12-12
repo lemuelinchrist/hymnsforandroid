@@ -409,9 +409,23 @@ export function addPiano(doc, choice) {
 
 // ---- the notes to play ----
 
-// the order the bars are played in: a repeat sign sends the music back to the start, or to the bar after the one
-// before, and the second time the first ending is left out. [index of a bar, ...]
-export function playOrder(bars) {
+// the order the bars are played in: when a sheet names an explicit bar sequence (<identifier type="playOrder">1-16, 1-15, ...</identifier>),
+// use that (1-based bar numbers and ranges); otherwise a repeat sign sends the music back to the start, or to the bar after
+// the one before, and the second time the first ending is left out. [index of a bar, ...]
+export function playOrder(bars, doc) {
+  if (doc) {
+    const id = Array.from(doc.getElementsByTagNameNS(MEI_NS, 'identifier')).find((e) => e.getAttribute('type') === 'playOrder' && e.textContent.trim());
+    if (id) {
+      const custom = [];
+      id.textContent.trim().split(/[,\s]+/).forEach((tok) => {
+        const m = /^(\d+)(?:-(\d+))?$/.exec(tok);
+        if (!m) return;
+        const a = parseInt(m[1], 10), b = m[2] ? parseInt(m[2], 10) : a, step = a <= b ? 1 : -1;
+        for (let k = a; step > 0 ? k <= b : k >= b; k += step) if (k >= 1 && k <= bars.length) custom.push(k - 1);
+      });
+      if (custom.length) return custom;
+    }
+  }
   const order = [];
   let start = 0, repeating = false, prevEnding = 0, i = 0, guard = 0;
   const done = new Set();
@@ -542,7 +556,7 @@ export function scoreOf(doc, choice, {hands = false, loop = false, voices = true
   });
 
   // the bars in the order they are played
-  const order = playOrder(bars), events = [], idQ = {}, barAt = [];
+  const order = playOrder(bars, doc), events = [], idQ = {}, barAt = [];
   let at = 0;
   order.forEach((bi) => {
     const b = bars[bi];

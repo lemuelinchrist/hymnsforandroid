@@ -571,5 +571,29 @@ const verovio = require(vfile);
     const fastEvs = run(0, 185).filter(e => e.p && e.g < 112);
     assert.ok(fastEvs.some(e => e.d >= 8), 'fast tempo relaxes Walking into half-bar spacing');
   });
+  test('bars, dirs, and playOrder: MEI repeats/endings/dirs and ordered playList', () => {
+    const s = {
+      title: 'Form Test', key: 'C', mode: 'major', time: [4, 4], tempo: 90, pickup: 0,
+      notes: [
+        {p: 60, d: 16, ch: 'C', w: ['One', 'Two']},
+        {p: 64, d: 16, ch: 'G', w: ['Cho']},
+        {p: null, d: 16},
+        {p: 67, d: 16, ch: 'Am', w: ['Bri']},
+      ],
+      bars: {1: {rptstart: true}, 3: {ending: 1, rptend: true}, 4: {ending: 2}},
+      dirs: [{bar: 1, beat: 1, text: 'Verse', box: true}, {bar: 2, beat: 1, text: 'Chorus', box: true}, {bar: 4, beat: 3, text: 'D.S.'}],
+      playOrder: '1-3, 1-2, 4, 2',
+    };
+    assert.deepStrictEqual(M.expandPlayOrder(s.playOrder, 4), [0, 1, 2, 0, 1, 3, 1]);
+    const mei = M.toMei(s);
+    assert.ok(mei.includes('<identifier type="playOrder">1-3, 1-2, 4, 2</identifier>'));
+    assert.ok(mei.includes('left="rptstart"') && mei.includes('right="rptend"'));
+    assert.ok(mei.includes('<ending n="1" label="1.">') && mei.includes('<ending n="2" label="2.">'));
+    assert.ok(mei.includes('<rend rend="box" fontweight="bold">Chorus</rend>'));
+    assert.ok(tk.loadData(mei), 'Verovio loads repeats, endings, dirs, and playOrder MEI');
+    const pl = M.playList(s, {ordered: true});
+    assert.strictEqual(pl.total, 7 * 16);
+    assert.deepStrictEqual(pl.mel.map(m => m.p), [60, 64, 60, 64, 67, 64]);
+  });
   console.log(count + ' tests passed');
 })();

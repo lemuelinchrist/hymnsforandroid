@@ -975,11 +975,11 @@ One file per hymn, MEI 5.0, generated from LilyPond sources by `tools/svg-to-lil
 | Element | Meaning |
 |---|---|
 | `meiHead//title[@type='main']`, `[@type='subordinate']` | title, subtitle (category) |
-| `meiHead//identifier[@type='hymn']`, `[@type='number']` | Hymn ID, printed number |
+| `meiHead//identifier[@type='hymn']`, `[@type='number']`, `[@type='playOrder']` | Hymn ID, printed number, and optional explicit bar playback order (1-based bar numbers/ranges, e.g. `1-16, 1-15, 17-26, 9-15`, overriding `rptstart`/`rptend` in `piano.js` `playOrder` for verse/chorus/bridge forms) |
 | `scoreDef/@key.sig` (`4f`, `1s`, `0`), `@meter.count/@meter.unit`, `@midi.bpm` | key (fifths), time, quarter-note tempo |
 | `measure/staff/layer/note[@xml:id]` with `verse[@n]/syl[@wordpos,@con]` and `label` | melody; lyric syllables per verse under the staff (`wordpos` i/m/t, `con="d"` dash, `"u"` extender) |
 | `measure/harm[@tstamp]` | chord symbol text using `♭ ♯` (e.g. `A♭`, `C/E`) |
-| `dir[@startid]` | text labels (Chorus, Sisters, D.C. al Fine) |
+| `dir[@startid]` or `dir[@tstamp]` | text labels (Verse, Chorus, Bridge, Sisters, Segno, D.S., D.C. al Fine) |
 | `ending[@n/@label]`, `measure/@left='rptstart'`, `@right='rptend'` | voltas and repeats |
 | `back/div[@type='verses']/lg[@label]/l` | verses printed below the music as plain text |
 | `back/div[@type='tailChords']` | chords printed after the last bar (space-separated text) |
