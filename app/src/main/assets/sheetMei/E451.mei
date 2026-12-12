@@ -65,8 +65,6 @@
 <layer n="2"><note xml:id="v26" dur="2" pname="f" oct="4"/><note xml:id="v27" dur="4" pname="f" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v28" dur="4" pname="a" oct="3"/><note xml:id="v29" dur="4" pname="a" oct="3" accid="f"/><note xml:id="v30" dur="4" pname="a" oct="3" accid="n"/></layer><layer n="2"><note xml:id="v31" dur="2" pname="f" oct="3"/><note xml:id="v32" dur="4" pname="f" oct="3"/></layer></staff>
 <slur startid="#n10" endid="#n11"/>
-<harm type="medium" staff="1" tstamp="2" place="above">F°</harm>
-<harm type="medium" staff="1" tstamp="3" place="above">F</harm>
 <harm staff="1" tstamp="2" place="above">F°</harm>
 <harm staff="1" tstamp="3" place="above">F</harm>
 </measure>

@@ -50,3 +50,13 @@ the key's V or V7 allowed inside a stretch of I):
 - `tools/medium_walk_inv.py`: where a chord holds a bar or more, its first inversion on the last strong beat before the next chord when
   that bass steps into the next chord's bass, the melody note there is one of its tones, and the Original has no other chord there.
 Result: 370 V chords in 242 hymns, 1,976 inversions in 866 hymns. E448 is by hand (E♭ E♭/G B♭7/F E♭/G, B♭7 B♭7/D E♭, F/A into B♭7).
+
+## No diminished or augmented chords in Medium; E601 the model (2026-12-12)
+
+The reader: "for medium we can avoid diminished and augments ... keep it simple and do either 1-5-1, or 1st/2nd inversions or bass
+walks". `medium_draft.py` now leaves a diminished chord out (the chord before goes on), except on the leading tone, where it is the
+key's V7 (G♯° in A: E7/G♯); an augmented chord is played as its major chord (E+ as E). Then the two walk passes as before. Where the
+melody has the chromatic note the diminished or augmented chord was for (59 beats, E1085's B♭ over D), it now passes over the plain chord.
+E601, by hand, is the model: E/G♯ under the tune's E (I-V-I), A/C♯, and in bar 7 the tenor's own walk put in the bass, A G♯ F♯ E
+(E/G♯, D/F♯, A/E: the voices' chords on those beats) into the E of bar 8; E7/D to A/C♯ (E D C♯) in bars 22-23.
+The alternate-tune sheets (`*_a1.mei`) are not part of this pipeline and keep theirs.

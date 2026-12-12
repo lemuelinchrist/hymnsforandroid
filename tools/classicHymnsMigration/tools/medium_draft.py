@@ -121,6 +121,13 @@ def draft(h):
         row = []
         for e in chosen.get(i, []):
             c = e['c']; keepslash = c['bass'] is not None
+            if c['kind'] == 'd':
+                if c['pc'] == (tonic + 11) % 12:   # on the leading tone it is the key's V7 (G♯° in A: E7/G♯), which Medium may have
+                    dn = (FL if S['key'].endswith('f') else SH)[(tonic + 7) % 12]
+                    c = dict(c, root=dn, pc=(tonic + 7) % 12, kind='M', sev=True, hd=False, bass=c['pc'], bassn=(c['bassn'] or c['root']) if (c['bass'] if c['bass'] is not None else c['pc']) == c['pc'] else c['root'], text=dn + '7/' + c['root'])
+                    keepslash = True
+                else: continue   # (2026-12-12, the reader: no diminished or augmented chords in Medium) the chord before goes on
+            if c['kind'] == 'a': c = dict(c, kind='M', text=re.sub(r'(\+|aug)', '', c['text'])); keepslash = keepslash and c['bass'] in tones(c)   # E+ is played as E
             txt = name(c, keepslash, sev=c['sev'] and (c['kind'] in 'Md' or (keepslash and c['bass'] == (c['pc'] + 10) % 12)))   # dominant and diminished sevenths stay, and a 7th in the bass (Am7/G, not Am/G)
             if keepslash and c['bass'] not in tones(dict(c, sev=False)) and c['bass'] not in tones(c): txt = c['text']   # a pedal or a 7th in the bass (A7/D, Cmaj7/B): the Original's own name
             if txt != cur: row.append((e['ts'], txt)); cur = txt

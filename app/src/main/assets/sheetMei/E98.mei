@@ -254,6 +254,7 @@
 </layer>
 <layer n="2"><note xml:id="v145" dur="4" dots="1" pname="f" oct="4"/><note xml:id="v146" dur="8" pname="e" oct="4" accid.ges="f"/><note xml:id="v147" dur="8" pname="d" oct="4"/><note xml:id="v148" dur="8" pname="c" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v149" dur="4" dots="1" pname="d" oct="3"/><note xml:id="v150" dur="8" pname="e" oct="3" accid.ges="f"/><note xml:id="v151" dur="8" pname="f" oct="3"/><note xml:id="v152" dur="8" pname="g" oct="3" accid="f"/></layer><layer n="2"><note xml:id="v153" dur="4" dots="1" pname="b" oct="2" accid.ges="f"/><note xml:id="v154" dur="8" pname="c" oct="3"/><note xml:id="v155" dur="8" pname="d" oct="3"/><note xml:id="v156" dur="8" pname="d" oct="3"/></layer></staff>
+<harm type="medium" staff="1" tstamp="3" place="above">B♭/D</harm>
 <harm staff="1" tstamp="2.5" place="above">Cm</harm>
 <harm staff="1" tstamp="3" place="above">B♭/D</harm>
 <harm staff="1" tstamp="3.5" place="above">D7</harm>
@@ -272,7 +273,6 @@
 <layer n="2"><note xml:id="v157" dur="4" pname="a" oct="3"/><note xml:id="v158" dur="4" pname="b" oct="3" accid.ges="f"/><note xml:id="v159" dur="8" pname="f" oct="4"/><note xml:id="v160" dur="8" pname="e" oct="4" accid.ges="f"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v161" dur="4" pname="g" oct="3" accid="f"/><note xml:id="v162" dur="4" pname="g" oct="3" accid="n"/><note xml:id="v163" dur="8" pname="a" oct="3"/><note xml:id="v164" dur="8" pname="b" oct="3" accid.ges="f"/></layer><layer n="2"><note xml:id="v165" dur="2" pname="e" oct="3" accid.ges="f"/><note xml:id="v166" dur="8" pname="e" oct="3" accid.ges="f"/><note xml:id="v167" dur="8" pname="e" oct="3" accid.ges="f"/></layer></staff>
 <slur startid="#n53" endid="#n54"/>
-<harm type="medium" staff="1" tstamp="1" place="above">E♭°7</harm>
 <harm type="medium" staff="1" tstamp="2" place="above">E♭</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">F7/E♭</harm>
 <harm staff="1" tstamp="1" place="above">E♭°7</harm>
@@ -348,7 +348,6 @@
 <layer n="2"><note xml:id="v201" dur="4" pname="a" oct="3"/><note xml:id="v202" dur="4" pname="b" oct="3" accid.ges="f"/><note xml:id="v203" dur="8" pname="f" oct="4"/><note xml:id="v204" dur="8" pname="e" oct="4" accid.ges="f"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v205" dur="4" pname="g" oct="3" accid="f"/><note xml:id="v206" dur="4" pname="g" oct="3" accid="n"/><note xml:id="v207" dur="8" pname="a" oct="3"/><note xml:id="v208" dur="8" pname="b" oct="3" accid.ges="f"/></layer><layer n="2"><note xml:id="v209" dur="2" pname="e" oct="3" accid.ges="f"/><note xml:id="v210" dur="8" pname="e" oct="3" accid.ges="f"/><note xml:id="v211" dur="8" pname="e" oct="3" accid.ges="f"/></layer></staff>
 <slur startid="#n68" endid="#n69"/>
-<harm type="medium" staff="1" tstamp="1" place="above">E♭°7</harm>
 <harm type="medium" staff="1" tstamp="2" place="above">E♭</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">F7/E♭</harm>
 <harm staff="1" tstamp="1" place="above">E♭°7</harm>

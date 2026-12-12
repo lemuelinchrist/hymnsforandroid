@@ -31,7 +31,6 @@
 <layer n="2"><note xml:id="v4" dur="4" pname="c" oct="4" accid.ges="s"/><note xml:id="v5" dur="8" pname="c" oct="4" accid="n"/><note xml:id="v6" dur="8" pname="c" oct="4" accid="s"/><note accid="n" accid.ges="n" xml:id="v7" dur="4" pname="d" oct="4"/><note xml:id="v8" dur="4" pname="c" oct="4" accid.ges="s"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v9" dur="4" pname="a" oct="3"/><note xml:id="v10" dur="4" pname="a" oct="3"/><note xml:id="v11" dur="4" pname="a" oct="3"/><note xml:id="v12" dur="4" pname="a" oct="3"/></layer><layer n="2"><note xml:id="v13" dur="4" pname="a" oct="2"/><note xml:id="v14" dur="4" pname="a" oct="2"/><note xml:id="v15" dur="4" pname="a" oct="2"/><note xml:id="v16" dur="4" pname="a" oct="2"/></layer></staff>
 <slur startid="#n3" endid="#n4"/>
-<harm type="medium" staff="1" tstamp="2" place="above">A°</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">D/A</harm>
 <harm type="medium" staff="1" tstamp="4" place="above">A</harm>
 <harm staff="1" tstamp="2" place="above">A°</harm>
@@ -104,7 +103,6 @@
 <staff n="2"><layer n="1"><note xml:id="v51" dur="4" pname="a" oct="3"/><note xml:id="v52" dur="4" pname="a" oct="3"/><note xml:id="v53" dur="4" pname="a" oct="3"/><note xml:id="v54" dur="8" pname="b" oct="3"/><note xml:id="v55" dur="8" pname="a" oct="3"/></layer><layer n="2"><note xml:id="v56" dur="4" pname="a" oct="2"/><note xml:id="v57" dur="4" pname="a" oct="2"/><note xml:id="v58" dur="4" pname="f" oct="3" accid.ges="s"/><note xml:id="v59" dur="8" pname="f" oct="3" accid="n"/><note xml:id="v60" dur="8" pname="f" oct="3" accid="s"/></layer></staff>
 <slur startid="#n18" endid="#n19"/>
 <slur startid="#n21" endid="#n22"/>
-<harm type="medium" staff="1" tstamp="2" place="above">A°</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">F♯m</harm>
 <harm type="medium" staff="1" tstamp="4" place="above">C♯7/E♯</harm>
 <harm staff="1" tstamp="2" place="above">A°</harm>
@@ -254,7 +252,6 @@
 <slur startid="#n48" endid="#n49"/>
 <slur startid="#n51" endid="#n52"/>
 <harm type="medium" staff="1" tstamp="1" place="above">A</harm>
-<harm type="medium" staff="1" tstamp="2" place="above">A°</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">F♯m</harm>
 <harm type="medium" staff="1" tstamp="4" place="above">C♯7/E♯</harm>
 <harm staff="1" tstamp="1" place="above">A</harm>
