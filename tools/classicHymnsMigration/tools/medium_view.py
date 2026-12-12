@@ -98,6 +98,7 @@ def faithful(h, S=None, plan=None):
             kn = int(re.match(r'\d+', S['key']).group(0)) if S['key'] != '0' else 0
             tonic = (kn * 7 if S['key'].endswith('s') else -kn * 7) % 12 if kn else 0
             nxt = [o2 for p2, o2 in O if p2 > a + 1e-6 and o2]
+            if o is None and (pc['pc'], pc['kind']) in ((tonic, 'M'), ((tonic + 9) % 12, 'm')): continue   # the home chord before the Original's first chord (E323's opening unison bars: Fm)
             if pc['pc'] == (tonic + 7) % 12 and pc['kind'] == 'M' and ((o and (o['pc'], o['kind']) == (tonic, 'M')) or (nxt and (nxt[0]['pc'], nxt[0]['kind']) == (tonic, 'M'))): continue   # the key's V or V7 inside a stretch of I or going to I (1-5-1, the reader allows it)
             vc = voice_chord(S, a)
             if vc and vc[:2] == (pc['pc'], pc['kind']) and (vc[2] or not pc['sev']): continue

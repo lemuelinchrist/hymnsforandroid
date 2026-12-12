@@ -12,6 +12,7 @@
 </layer>
 <layer n="2"><space xml:id="v1" dur="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v2" dur="4" pname="c" oct="3"/></layer><layer n="2"><note xml:id="v3" dur="4" pname="c" oct="3"/></layer></staff>
+<harm type="medium" staff="1" tstamp="1" place="above">Fm</harm>
 </measure>
 <measure n="2"><staff n="1"><layer n="1">
 <note xml:id="n2" pname="c" oct="4" dur="4">
