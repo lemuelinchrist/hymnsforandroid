@@ -12,6 +12,43 @@ Rules used: each chord is the Original's chord at that beat; passing, neighbour 
 line leads into the next chord (then the slash bass stays); a secondary dominant and the ii-V-I of a cadence are kept; the number of
 changes in a bar stays near what the sheet already has, and may go above it where the Original's harmony needs it.
 
+## How to work on Medium (start here)
+
+**The reader's rules** (everything below is the history of how they were reached):
+- Every Medium chord is one of: the Original's chord in effect (any of its tones in the bass; a 7th may be left out, not added), the
+  chord the four voices sound on that beat, or the key's V between or into I (1-5-1). No other added chord, above all no new minor
+  chord (hymnal.net's Em7, Dm: "exactly why I wanted to avoid hymnal.net").
+- No diminished or augmented chords at all (G♯° on the leading tone becomes the V7, E7/G♯; E+ is played as E where the voices have E).
+- Walks welcome: 1st/2nd inversions, the 1-5-1, and a bass that steps into the next chord, best taken from a voice that walks (the tenor).
+- Every hymn ends on its home chord; tune-mates (the same Original chords) get the same Medium.
+- Clean four-part hymnal harmony, not noise; the melody note on a chord's beat (and every long note under it) is one of its tones.
+
+**The files**: `medium/<hymn>.txt`, one line per bar (`7: 1 E/G♯, 2 D/F♯, 3 A/E`); `#` lines are notes. A first line `# <hymn>: draft from
+the Original chords` marks a drafted file (the tools may rewrite it); any other header ("hand-made", "same tune ... as") is hand-made and
+no tool touches it. `medium/overrides.txt`: hand corrections of single bars of drafted files (`E303 12: 1 G7`), applied by the drafter.
+
+**The tools** (run from `tools/classicHymnsMigration`, under `nice -n 10`):
+1. `python3 tools/medium_draft.py <hymn>...`: drafts from the Original (skips hand-made files, meter and key changes).
+2. `python3 tools/medium_walk_ivi.py <hymn>...` then `python3 tools/medium_walk_invwalk.py <hymn>...`: the 1-5-1 and the inversion walks
+   (drafted files only).
+3. `python3 tools/medium_fill_holds.py <hymn>...`: one inversion or V in each bar that still has no chord of its own (hand-made files too).
+4. Check: `python3 tools/medium_view.py --faithful <hymn>...` (must print nothing; E303 bar 12 is the known exception) and
+   `--check` (melody clashes; compare before and after, a new one needs a look). `python3 tools/medium_view.py <hymn>` shows a hymn
+   bar by bar (melody, bass, Original, Medium, master's Medium) for hand work.
+5. `python3 tools/set_medium.py <hymn>...` writes the files into `app/src/main/assets/sheetMei/<hymn>.mei` (`<harm type="medium">`).
+
+To hand-make a hymn: view it, write its file with a header that says what was done (no "draft from"), check, set_medium, and copy it
+to its tune-mates with a `# <mate> (same tune and Original chords as <hymn>)` header.
+
+**The reviewer** (the reader listens and compares on a phone):
+1. A build of the base: `git worktree add /tmp/medium-base master`, then `python3 /tmp/medium-base/tools/web/build.py` (its
+   `tools/web/dist`); a build of ours: `python3 tools/web/build.py`, then copy `tools/web/dist` aside (each build overwrites it).
+2. `python3 tools/classicHymnsMigration/tools/medium_review.py <dir> --group "What to check first" <hymn>...` (from the repo root).
+3. From `tools/classicHymnsMigration/tools`: `REVIEW_GROUPS=<dir>/order.tsv REVIEW_DIFFS=<dir>/diffs.tsv REVIEW_DIR=<dir>/answers
+   REVIEW_OLD_LABEL="master" REVIEW_NEW_LABEL="New Medium" REVIEW_DIFFS_LABEL="Medium chords changed:" python3 review_server.py --old
+   <base dist> --new <our dist copy> --port 8140`; share it as http://<this host's LAN address>:8140/. An alternate tune opens as
+   `#/h/E1170?tab=sheet&sheet=E1170_a1`.
+
 ## Since 2026-12-12: more movement (the reader found the first drafts bland)
 
 - `tools/enrich_original.py` first names more Original chords (polished.tsv, then `apply_polish.py --write`): a full chord the four voices
