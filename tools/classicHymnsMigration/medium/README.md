@@ -72,3 +72,10 @@ Only the Original's chords, the voices' chords and the key's V; every file passe
 The 28 alternate-tune sheets (`*_a1`) are drafted and walked like the rest (no diminished or augmented chords left anywhere in Medium).
 Two fixes in the tools: `medium_draft.py` keeps a downbeat chord that is followed by its own 7th (E♭ then E♭7: E1177, E1254, E949,
 E503 bar 22 had lost the E♭), and the two walk passes leave hand-made files alone.
+
+## E501's main tune: the printed hymnal's chords (2026-12-12)
+
+E501's main tune has no voices (its MIDI is a broken-chord piano pattern), so its sheet is a lead sheet. Its chords are replaced, by the
+reader's choice, with the chords of the alternate tune ("printed hymnal", E501_a1, A♭) taken down to G, with its inversions and more bass
+walks (G B D, C♯ D into bar 9, D7/C to G/B, B7/D♯ to Em); bar 1 G and bar 4 C (not the alternate's Bm and D), bar 3 G then Dm7 into C
+(the reader's 5-1-4). The melody stays; the sheet is now marked as made here (source Hymns For Android).
