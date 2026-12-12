@@ -76,5 +76,6 @@ def run(h, write=True):
         open(f'medium/{h}.txt','w',encoding='utf8').write('\n'.join(head+['%d: %s'%(b,', '.join('%g %s'%x for x in r)) for b,r in sorted(plan.items())])+'\n')
     return added
 for h in [x for x in sys.argv[1:] if not x.startswith("--")]:
+    if 'draft from' not in open(f'medium/{h}.txt',encoding='utf8').readline(): continue   # a hand-made file is left as it is (--force does not apply here)
     a=run(h,'--dry' not in sys.argv)
     if a and h[0]=='E': print(h, a)

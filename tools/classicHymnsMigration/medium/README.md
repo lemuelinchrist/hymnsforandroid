@@ -60,3 +60,15 @@ melody has the chromatic note the diminished or augmented chord was for (59 beat
 E601, by hand, is the model: E/G♯ under the tune's E (I-V-I), A/C♯, and in bar 7 the tenor's own walk put in the bass, A G♯ F♯ E
 (E/G♯, D/F♯, A/E: the voices' chords on those beats) into the E of bar 8; E7/D to A/C♯ (E D C♯) in bars 22-23.
 The alternate-tune sheets (`*_a1.mei`) are not part of this pipeline and keep theirs.
+
+## The empty-bar list by hand; alternate tunes (2026-12-12)
+
+The 37 hymns where a fifth or more of the bars had no Medium chord (E1045, E1333, E231, E402, E844/E1022, E1326, E711, E1336, E57/E141,
+E40, E570, E70, E347, E686, E451, E573, E687, E1018, E1030, E348, E58, E203, E363, E707, E1337, E229, E1205, E1286, E503, E513, E157,
+E81_a1, E931, E974) are hand-made in E601's way: inversions of the chord in effect (1st or 2nd), the key's V between two I's, and a
+bass that steps into the next chord, taken from the voices where they walk (E231, E402: the tenor's D C B; E348: the voices' D7/C).
+Only the Original's chords, the voices' chords and the key's V; every file passes `medium_view.py --faithful` and adds no melody clash.
+`medium_view.py --faithful` now also allows the key's V just before an Original I (1-5-1 into the I).
+The 28 alternate-tune sheets (`*_a1`) are drafted and walked like the rest (no diminished or augmented chords left anywhere in Medium).
+Two fixes in the tools: `medium_draft.py` keeps a downbeat chord that is followed by its own 7th (E♭ then E♭7: E1177, E1254, E949,
+E503 bar 22 had lost the E♭), and the two walk passes leave hand-made files alone.

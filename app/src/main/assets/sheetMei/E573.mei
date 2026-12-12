@@ -33,6 +33,8 @@
 </layer>
 <layer n="2"><note xml:id="v7" dur="8" pname="e" oct="4"/><note xml:id="v8" dur="8" pname="e" oct="4"/><note xml:id="v9" dur="8" pname="f" oct="4"/><note xml:id="v10" dur="8" pname="e" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v11" dur="8" pname="c" oct="4"/><note xml:id="v12" dur="8" pname="c" oct="4"/><note xml:id="v13" dur="8" pname="c" oct="4"/><note xml:id="v14" dur="8" pname="c" oct="4"/></layer><layer n="2"><note xml:id="v15" dur="8" pname="c" oct="3"/><note xml:id="v16" dur="8" pname="c" oct="3"/><note xml:id="v17" dur="8" pname="c" oct="3"/><note xml:id="v18" dur="8" pname="c" oct="3"/></layer></staff>
+<harm type="medium" staff="1" tstamp="2" place="above">F/C</harm>
+<harm type="medium" staff="1" tstamp="2.5" place="above">C</harm>
 </measure>
 <measure n="3"><staff n="1"><layer n="1">
 <note xml:id="n7" pname="g" oct="4" dur="8">
@@ -100,6 +102,7 @@
 </layer>
 <layer n="2"><note xml:id="v52" dur="4" dots="1" pname="e" oct="4"/><note xml:id="v53" dur="8" pname="e" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v54" dur="4" dots="1" pname="g" oct="3"/><note xml:id="v55" dur="8" pname="g" oct="3"/></layer><layer n="2"><note xml:id="v56" dur="4" dots="1" pname="c" oct="3"/><note xml:id="v57" dur="8" pname="c" oct="3"/></layer></staff>
+<harm type="medium" staff="1" tstamp="1" place="above">C/G</harm>
 </measure>
 <measure n="9"><staff n="1"><layer n="1">
 <beam>
@@ -275,6 +278,7 @@
 </layer>
 <layer n="2"><note xml:id="v151" dur="4" dots="1" pname="e" oct="4"/><note xml:id="v152" dur="8" pname="e" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v153" dur="4" dots="1" pname="g" oct="3"/><note xml:id="v154" dur="8" pname="g" oct="3"/></layer><layer n="2"><note xml:id="v155" dur="4" dots="1" pname="c" oct="3"/><note xml:id="v156" dur="8" pname="c" oct="3"/></layer></staff>
+<harm type="medium" staff="1" tstamp="1" place="above">C/G</harm>
 </measure>
 <measure n="23"><staff n="1"><layer n="1">
 <beam>

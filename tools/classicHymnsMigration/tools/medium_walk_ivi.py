@@ -100,5 +100,6 @@ def run(h):
     if added: write(h,plan)
     return added
 for h in [x for x in sys.argv[1:] if not x.startswith('--')]:
+    if 'draft from' not in open(f'medium/{h}.txt',encoding='utf8').readline(): continue   # a hand-made file is left as it is (--force does not apply here)
     a=run(h)
     if a: print(h,a)

@@ -96,6 +96,9 @@ def draft(h):
         res_strong = nx is not None and k + 1 < len(ev) and (ev[k + 1]['ts'] == 1 or (count == 4 and ev[k + 1]['ts'] == 3)) and (nx['pc'] - c['pc']) % 12 in (5, 0, 7) and (ev[k + 1]['abs'] - e['abs']) * q <= 1.5
         if e['dom'] and not (strong or e['dur'] >= 2 or res_strong) or (e['dom'] and weak and not strong): e['dom'] = False
         e['score'] = 3 * strong + 2 * e['dom'] + min(e['dur'], 3) + (3 if e['cad64'] else 0)
+    for k, e in enumerate(ev):
+        nx = ev[k + 1] if k + 1 < len(ev) else None
+        e['span'] = e['dur'] + (nx['dur'] if nx and (nx['c']['pc'], nx['c']['kind']) == (e['c']['pc'], e['c']['kind']) and nx['c']['sev'] and not e['c']['sev'] and e['ts'] == 1 else 0)   # E♭ then E♭7 lasts as long as both (E1177 bar 22: the downbeat's E♭ stays)
     beat = 1.5 if (unit == 8 and count % 3 == 0) else (2.0 if (unit == 4 and count == 6) else 1.0)   # quarters: the beat a Medium chord should last (6/4: a half, E1048 bar 3)
     def select(drop):
         """(2026-12-12, "more movement") every Original chord that lasts a beat or more, plus the dominants, resolutions, cadential 6/4s, the
@@ -103,7 +106,7 @@ def draft(h):
         cur = None; res = {}
         for e in ev:
             c = e['c']; same = cur is not None and cur['pc'] == c['pc'] and cur['kind'] == c['kind'] and cur['bass'] == c['bass'] and cur['sev'] == c['sev']   # (C to C7 is a change: E250 bar 3)
-            ok = id(e) not in drop and not same and (e['dur'] >= beat - 1e-6 or e['last'] or e is ev[0] or ((e['dom'] or e['res'] or e['cad64']) and e['dur'] >= 0.5))
+            ok = id(e) not in drop and not same and (e['span'] >= beat - 1e-6 or e['last'] or e is ev[0] or ((e['dom'] or e['res'] or e['cad64']) and e['dur'] >= 0.5))
             if ok: res.setdefault(e['bar'], []).append(e); cur = c
         return res
     chosen = select(set()); drop = set()
