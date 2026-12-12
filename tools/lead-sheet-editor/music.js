@@ -29,7 +29,8 @@
   function isRest(n) { return n.p == null || (Array.isArray(n.p) && !n.p.length); }
   // Low interval limits: a close interval low on the piano sounds muddy (a third under C3 growls, worse on a phone speaker). For each
   // pair of neighbouring notes of a left-hand chord, the lower note must be at least LIL[interval] (MIDI); otherwise the upper note
-  // goes up an octave (or is left out when it would go above G4 or double a note). Octaves of the bass and fifths stay as they are.
+  // goes up an octave (on past a note it would double; left out when that is above G4). Octaves of the bass stay as they are,
+  // and fifths too unless the lower note is below B♭1 (34).
   var LIL = {1: 52, 2: 51, 3: 48, 4: 46, 5: 45, 6: 46, 7: 34, 8: 41, 9: 41, 10: 41, 11: 41};
   function clearLow(ps) {
     var p = ps.slice().sort(function (a, b) { return a - b; });
@@ -2056,7 +2057,7 @@
     return {guitar: guitar, mel: mel, v2: v2, fill: fill, left: left, pad: pad, total: Math.max(total(notes), v2n ? total(v2n) : 0, lh ? total(lh.events) : 0)};
   }
 
-  return {guitarShape: guitarShape, symbolic: symbolic, KEYS: KEYS, PC: PC, DUR: DUR, DUR_BUTTONS: DUR_BUTTONS, ROOTS: ROOTS, QUALITIES: QUALITIES, FLAT_NAMES: FLAT_NAMES, SHARP_NAMES: SHARP_NAMES,
+  return {clearLow: clearLow, guitarShape: guitarShape, symbolic: symbolic, KEYS: KEYS, PC: PC, DUR: DUR, DUR_BUTTONS: DUR_BUTTONS, ROOTS: ROOTS, QUALITIES: QUALITIES, FLAT_NAMES: FLAT_NAMES, SHARP_NAMES: SHARP_NAMES,
     mod12: mod12, esc: esc, len: len, isRest: isRest, pitchesOf: pitchesOf, samePitches: samePitches,
     splitChord: splitChord, composeChord: composeChord, trChord: trChord, chordInfo: chordInfo, chordPitches: chordPitches,
     tonicPc: tonicPc, fifths: fifths, keyAlter: keyAlter, scalePcs: scalePcs, spell: spell, spellInChord: spellInChord, noteName: noteName, keyChords: keyChords,

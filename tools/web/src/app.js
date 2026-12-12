@@ -1335,7 +1335,7 @@ function hymnScreen(view, hymn) {
   let wideMode = store.get('wideMode', 'split');
   if (!['lyrics', 'sheet', 'split'].includes(wideMode)) wideMode = 'split';
   let userPickedMode = false;
-  const urlWantsSheet = hasSheet && ['tab', 'v', 'staff', 't', 'z'].some((k) => route.params.has(k) && (k !== 'tab' || route.params.get('tab') === 'sheet'));
+  const urlWantsSheet = hasSheet && ['tab', 'v', 'staff', 't', 'z', 'sheet'].some((k) => route.params.has(k) && (k !== 'tab' || route.params.get('tab') === 'sheet'));
   const effectiveWideMode = () => {
     if (!hasSheet) return 'lyrics';
     if (splitMq.matches) return !userPickedMode && urlWantsSheet && wideMode === 'lyrics' ? 'split' : wideMode;
@@ -1688,7 +1688,7 @@ function sheetPanel(pane, hymn, {full, stopTune, onplay, dockHost = null, dockAc
     params: route.params,
     // the sheet's settings are in the URL (a link opens the same view); the other parameters (the tab) stay
     onParams: (sheet) => {
-      const params = Object.assign(Object.fromEntries([...route.params].filter(([k]) => !['v', 'staff', 't', 'z'].includes(k))), sheet);
+      const params = Object.assign(Object.fromEntries([...route.params].filter(([k]) => !['v', 'staff', 't', 'z', 'sheet'].includes(k))), sheet);
       quietly(href('/' + route.parts[0] + '/' + hymn.id, params));
     },
     full, tune: DB.tuneFile(hymn), note, onTune: setNote,

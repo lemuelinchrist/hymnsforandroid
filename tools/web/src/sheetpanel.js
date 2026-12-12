@@ -24,7 +24,7 @@ function sheetPrefs() {
 // pane: the element to fill. o:
 //   sheetId, lyricsId, id   the sheet, the hymn whose words go under it when it is another's (or null), the hymn shown
 //   params                  URLSearchParams with v=guitar, staff=0, t=<shift>, z=<scale> (a link opens the same view)
-//   onParams(p)             the settings changed: {v, staff, t, z} as the URL should now have them
+//   onParams(p)             the settings changed: {v, staff, t, z, sheet} as the URL should now have them
 //   full                    the sheet alone: it has its own Play button
 //   tune                    the url of the hymn's tune file (the sheet is played at its tempo), or null
 //   title, note             elements above and below the toolbar, or null
@@ -181,6 +181,7 @@ export function createSheetPanel(pane, o) {
     if (!state.staff) out.staff = '0';
     if (state.shift) out.t = state.shift;
     if (state.scale !== DEFAULT_SCALE) out.z = state.scale;
+    if (tunes.length && activeSheetId !== mainSheetId) out.sheet = activeSheetId;   // another tune (a reload, a shared link and the ⤢ button keep it)
     return out;
   }
 

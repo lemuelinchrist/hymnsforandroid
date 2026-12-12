@@ -9,6 +9,15 @@ const show = events => events.map(e => (e.p ? e.p.map(nm).join('+') : 'r') + '/'
 let count = 0;
 function test(name, fn) { fn(); count++; console.log('ok  ' + name); }
 
+
+test('clearLow: low close intervals open up, octaves of the bass and fifths stay', () => {
+  assert.deepStrictEqual(M.clearLow([36, 43, 48]), [36, 43, 48]);          // C2 G2 C3: a fifth and the bass's octave
+  assert.deepStrictEqual(M.clearLow([36, 40, 43]), [36, 43, 52]);          // C2 E2 G2: the third is too low, E goes up an octave
+  assert.deepStrictEqual(M.clearLow([43, 47, 50]), [43, 50, 59]);          // G2 B2 D3: B up an octave
+  assert.deepStrictEqual(M.clearLow([60, 64, 67]), [60, 64, 67]);          // middle C: as it is
+  assert.deepStrictEqual(M.clearLow([40, 44, 57, 66]), [40, 56, 57, 66]);  // E2 G♯2: the third goes up an octave, next to A3
+});
+
 // G major, 4/4, an upbeat of one eighth; four bars: G | C D | Em (two bars)
 function song() {
   return {title: 'Test', key: 'G', mode: 'major', time: [4, 4], tempo: 90, pickup: 2, notes: [
