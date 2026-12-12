@@ -181,6 +181,7 @@
 <staff n="2"><layer n="1"><note xml:id="v196" dur="2" pname="g" oct="3" tie="i"/><tuplet num="3" numbase="2" num.visible="true" bracket.visible="false"><note xml:id="v197" dur="8" pname="g" oct="3" tie="t"/><note xml:id="v198" dur="8" pname="g" oct="3"/><note xml:id="v199" dur="8" pname="g" oct="3"/></tuplet></layer><layer n="2"><note xml:id="v200" dur="4" pname="e" oct="3" accid.ges="f"/><tuplet num="3" numbase="2" num.visible="false" bracket.visible="false"><note xml:id="v201" dur="8" pname="e" oct="3" accid.ges="f"/><note xml:id="v202" dur="8" pname="e" oct="3" accid.ges="f"/><note xml:id="v203" dur="8" pname="e" oct="3" accid.ges="f" tie="i"/></tuplet><tuplet num="3" numbase="2" num.visible="false" bracket.visible="false"><note xml:id="v204" dur="8" pname="e" oct="3" accid.ges="f" tie="t"/><note xml:id="v205" dur="8" pname="e" oct="3" accid.ges="f"/><note xml:id="v206" dur="8" pname="e" oct="3" accid.ges="f"/></tuplet></layer></staff>
 <tie startid="#n34" endid="#n35"/>
 <slur startid="#n34" endid="#n36"/>
+<harm type="medium" staff="1" tstamp="1" place="above">E♭7/G</harm>
 </measure>
 <measure n="11"><staff n="1"><layer n="1">
 <note xml:id="n38" pname="a" oct="4" dur="4">

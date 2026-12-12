@@ -39,6 +39,7 @@
 <staff n="2"><layer n="1"><note xml:id="v17" dur="2" pname="f" oct="3" tie="i"/><note xml:id="v18" dur="8" pname="f" oct="3" tie="t"/><note xml:id="v19" dur="8" pname="f" oct="3"/><note xml:id="v20" dur="8" pname="g" oct="3"/><note xml:id="v21" dur="8" pname="b" oct="3" accid.ges="f"/><note xml:id="v22" dur="8" pname="b" oct="3" accid.ges="f"/></layer><layer n="2"><note xml:id="v23" dur="2" pname="b" oct="2" accid.ges="f" tie="i"/><note xml:id="v24" dur="8" pname="b" oct="2" accid.ges="f" tie="t"/><note xml:id="v25" dur="8" pname="b" oct="2" accid.ges="f"/><note xml:id="v26" dur="4" pname="e" oct="3" accid.ges="f"/><note xml:id="v27" dur="8" pname="e" oct="3" accid.ges="f"/></layer></staff>
 <tie startid="#n4" endid="#n5"/>
 <slur startid="#n7" endid="#n8"/>
+<harm type="medium" staff="1" tstamp="1" place="above">B♭/D</harm>
 <harm type="medium" staff="1" tstamp="7" place="above">E♭</harm>
 <harm staff="1" tstamp="7" place="above">E♭</harm>
 </measure>

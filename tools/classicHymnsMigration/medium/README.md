@@ -38,3 +38,15 @@ turns them back on); E939 is a draft again. The walks: where a chord holds a bar
 before the next chord when that bass steps into the next chord's bass (G G/B C, C C/E D7, B♭7 B♭7/D E♭). Hand-made this way: E745, E291,
 E448, E250, E382, E457, E1058, E997, E1048, E309, E844, E698, E405, E301, E991, E320, E57, and the hymns that share their tunes.
 Not changed: the pilots E30, E358 (a 7th) and E966 (A♭ for B♭m7/A♭ over the pedal), as they were made.
+
+## Walks in every drafted hymn, and I-V-I (2026-12-12)
+
+The reader, on E448 left bare: "maybe I can allow a 1-5-1 chord progression if it can help fill the gaps, but definitely not new minor
+chords; 5ths are okay". So, after `medium_draft.py`, every drafted hymn goes through two passes (both keep the faithful rule, now with
+the key's V or V7 allowed inside a stretch of I):
+- `tools/medium_walk_ivi.py`: where the home chord holds two bars or more, one V (V7 when the melody has the 7th) for a bar in 3/4 and
+  6/8, half a bar in 4/4, near the middle, in the inversion whose bass is a step from the I's bass (B♭/D or B♭/F under E♭), when every
+  strong or long melody note under it is in V7 and the note it starts on is in V; then I again (I/3 when that is the step).
+- `tools/medium_walk_inv.py`: where a chord holds a bar or more, its first inversion on the last strong beat before the next chord when
+  that bass steps into the next chord's bass, the melody note there is one of its tones, and the Original has no other chord there.
+Result: 370 V chords in 242 hymns, 1,976 inversions in 866 hymns. E448 is by hand (E♭ E♭/G B♭7/F E♭/G, B♭7 B♭7/D E♭, F/A into B♭7).

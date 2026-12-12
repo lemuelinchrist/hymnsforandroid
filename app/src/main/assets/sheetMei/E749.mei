@@ -174,6 +174,7 @@
 <layer n="2"><note xml:id="v85" dur="4" pname="f" oct="4"/><note xml:id="v86" dur="4" pname="d" oct="4"/><note xml:id="v87" dur="4" pname="g" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v88" dur="4" pname="a" oct="3"/><note xml:id="v89" dur="4" pname="g" oct="3"/><note xml:id="v90" dur="4" pname="b" oct="3" accid.ges="f"/></layer><layer n="2"><note xml:id="v91" dur="4" pname="f" oct="3"/><note xml:id="v92" dur="4" pname="b" oct="2" accid.ges="f"/><note xml:id="v93" dur="4" pname="g" oct="2"/></layer></staff>
 <slur startid="#n33" endid="#n34"/>
+<harm type="medium" staff="1" tstamp="1" place="above">F/A</harm>
 <harm type="medium" staff="1" tstamp="2" place="above">Gm/B♭</harm>
 <harm type="medium" staff="1" tstamp="3" place="above">Gm</harm>
 <harm staff="1" tstamp="2" place="above">Gm/B♭</harm>

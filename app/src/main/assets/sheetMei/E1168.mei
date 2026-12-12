@@ -91,6 +91,7 @@
 <layer n="2"><note xml:id="v143" dur="4" pname="c" oct="4"/><note xml:id="v144" dur="2" pname="c" oct="4"/><note xml:id="v145" dur="4" pname="c" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v146" dur="4" pname="b" oct="3" accid.ges="f"/><note xml:id="v147" dur="2" pname="a" oct="3"/><note xml:id="v148" dur="4" pname="a" oct="3"/></layer><layer n="2"><note xml:id="v149" dur="4" pname="f" oct="3"/><note xml:id="v150" dur="2" pname="f" oct="3"/><note xml:id="v151" dur="4" pname="f" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">F</harm>
+<harm type="medium" staff="1" tstamp="3" place="above">F/A</harm>
 <harm staff="1" tstamp="1" place="above">F</harm>
 </measure>
 <measure n="7"><staff n="1"><layer n="1">
@@ -116,6 +117,7 @@
 <layer n="2"><note xml:id="v161" dur="2" dots="1" pname="e" oct="4"/><rest xml:id="v162" dur="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v163" dur="2" dots="1" pname="c" oct="4"/><rest xml:id="v164" dur="4"/></layer><layer n="2"><note xml:id="v165" dur="2" dots="1" pname="c" oct="3"/><rest xml:id="v166" dur="4"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">C</harm>
+<harm type="medium" staff="1" tstamp="3" place="above">C/E</harm>
 <harm staff="1" tstamp="1" place="above">C</harm>
 </measure>
 <sb/>

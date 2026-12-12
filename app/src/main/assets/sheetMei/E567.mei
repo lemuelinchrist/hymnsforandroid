@@ -13,6 +13,7 @@
 <layer n="2"><space xml:id="v1" dur="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v2" dur="4" pname="c" oct="3"/></layer><layer n="2"><note xml:id="v3" dur="4" pname="c" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">C7</harm>
+<harm type="medium" staff="1" tstamp="3" place="above">C7/E</harm>
 <harm staff="1" tstamp="1" place="above">C7</harm>
 </measure>
 <measure n="2"><staff n="1"><layer n="1">

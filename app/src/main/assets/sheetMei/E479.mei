@@ -36,6 +36,7 @@
 <staff n="2"><layer n="1"><note xml:id="v121" dur="2" pname="g" oct="3"/><note xml:id="v122" dur="4" pname="d" oct="3"/><note xml:id="v123" dur="2" dots="1" pname="e" oct="3"/></layer><layer n="2"><note xml:id="v124" dur="2" dots="1" pname="c" oct="3" tie="i"/><note xml:id="v125" dur="2" dots="1" pname="c" oct="3" tie="t"/></layer></staff>
 <slur startid="#n7" endid="#n8"/>
 <harm type="medium" staff="1" tstamp="1" place="above">C</harm>
+<harm type="medium" staff="1" tstamp="4" place="above">C/E</harm>
 <harm staff="1" tstamp="1" place="above">C</harm>
 </measure>
 <measure n="3"><staff n="1"><layer n="1">
@@ -145,6 +146,7 @@
 <staff n="2"><layer n="1"><note xml:id="v198" dur="2" dots="1" pname="e" oct="3" tie="i"/><note xml:id="v199" dur="2" pname="e" oct="3" tie="t"/><rest xml:id="v200" dur="4"/></layer><layer n="2"><note xml:id="v201" dur="2" dots="1" pname="c" oct="3" tie="i"/><note xml:id="v202" dur="2" pname="c" oct="3" tie="t"/><rest xml:id="v203" dur="4"/></layer></staff>
 <tie startid="#n32" endid="#n33"/>
 <harm type="medium" staff="1" tstamp="1" place="above">C</harm>
+<harm type="medium" staff="1" tstamp="4" place="above">C/E</harm>
 <harm staff="1" tstamp="1" place="above">C</harm>
 </measure>
 <sb/>
@@ -304,6 +306,8 @@
 <staff n="2"><layer n="1"><rest xml:id="v307" dur="1" dots="1"/></layer><layer n="2"><rest xml:id="v308" dur="1" dots="1"/></layer></staff>
 <dir startid="#n70" place="above" staff="1"><rend rend="box" fontweight="bold">Chorus</rend></dir>
 <tie startid="#n72" endid="#n73"/>
+<harm type="medium" staff="1" tstamp="1" place="above">G/B</harm>
+<harm type="medium" staff="1" tstamp="4" place="above">C</harm>
 </measure>
 <measure n="18"><staff n="1"><layer n="1">
 <note xml:id="n73" pname="g" oct="4" dur="1" dots="1"/>
@@ -331,6 +335,7 @@
 <layer n="2"><rest xml:id="v321" dur="1" dots="1"/></layer></staff>
 <staff n="2"><layer n="1"><rest xml:id="v322" dur="1" dots="1"/></layer><layer n="2"><rest xml:id="v323" dur="1" dots="1"/></layer></staff>
 <tie startid="#n77" endid="#n78"/>
+<harm type="medium" staff="1" tstamp="4" place="above">C/E</harm>
 </measure>
 <measure n="20"><staff n="1"><layer n="1">
 <note xml:id="n78" pname="c" oct="5" dur="1" dots="1"/>

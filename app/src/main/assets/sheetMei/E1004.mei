@@ -35,6 +35,8 @@
 </layer>
 <layer n="2"><note xml:id="v19" dur="2" pname="d" oct="4"/><note xml:id="v20" dur="2" pname="d" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v21" dur="2" pname="f" oct="3" accid.ges="s"/><note xml:id="v22" dur="2" pname="a" oct="3"/></layer><layer n="2"><note xml:id="v23" dur="2" pname="d" oct="3"/><note xml:id="v24" dur="2" pname="d" oct="3"/></layer></staff>
+<harm type="medium" staff="1" tstamp="1" place="above">A/C♯</harm>
+<harm type="medium" staff="1" tstamp="3" place="above">D</harm>
 </measure>
 <measure n="3"><staff n="1"><layer n="1">
 <note xml:id="n9" pname="f" oct="4" dur="4">
@@ -56,6 +58,7 @@
 <layer n="2"><note xml:id="v37" dur="1" pname="c" oct="4" accid.ges="s"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v38" dur="1" pname="a" oct="3"/></layer><layer n="2"><note xml:id="v39" dur="1" pname="a" oct="2"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">A</harm>
+<harm type="medium" staff="1" tstamp="3" place="above">A/C♯</harm>
 <harm staff="1" tstamp="1" place="above">A</harm>
 </measure>
 <sb/>

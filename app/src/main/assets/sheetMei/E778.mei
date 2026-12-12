@@ -48,6 +48,7 @@
 <layer n="2"><space xml:id="v21" dur="2"/><note xml:id="v22" dur="2" pname="d" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v23" dur="2" pname="f" oct="3" accid.ges="s"/><note xml:id="v24" dur="2" pname="a" oct="3"/></layer><layer n="2"><note xml:id="v25" dur="2" pname="d" oct="3"/><note xml:id="v26" dur="2" pname="d" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">D</harm>
+<harm type="medium" staff="1" tstamp="3" place="above">D/F♯</harm>
 <harm staff="1" tstamp="1" place="above">D</harm>
 </measure>
 <measure n="4"><staff n="1"><layer n="1">
@@ -209,6 +210,7 @@
 <layer n="2"><note xml:id="v106" dur="4" dots="1" pname="f" oct="4" accid.ges="s"/><note xml:id="v107" dur="8" pname="g" oct="4"/><note xml:id="v108" dur="4" pname="f" oct="4" accid.ges="s"/><note xml:id="v109" dur="4" pname="e" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v110" dur="2" dots="1" pname="d" oct="4"/><note xml:id="v111" dur="4" pname="b" oct="3"/></layer><layer n="2"><note xml:id="v112" dur="2" dots="1" pname="d" oct="3"/><note xml:id="v113" dur="4" pname="g" oct="2"/></layer></staff>
 <slur startid="#n41" endid="#n43"/>
+<harm type="medium" staff="1" tstamp="3" place="above">D/F♯</harm>
 <harm type="medium" staff="1" tstamp="4" place="above">Em/G</harm>
 <harm staff="1" tstamp="4" place="above">Em/G</harm>
 </measure>

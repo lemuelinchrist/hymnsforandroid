@@ -80,7 +80,7 @@ def voice_chord(S, abs_ts):
 
 def faithful(h, S=None, plan=None):
     """the Medium chords that are neither the Original's chord in effect (root and kind; the bass may be any of its tones, a 7th may
-    be left out but not added) nor the chord the four voices sound on that beat: chords the Medium sheet would add"""
+    be left out but not added; the key's V or V7 may come into a stretch of I) nor the chord the four voices sound on that beat: chords the Medium sheet would add"""
     S = S or MD['load'](h); plan = plan if plan is not None else medium(h); count = S['count']
     O = [(i * count + ts - 1, MD['parse'](t)) for i, b in enumerate(S['bars']) for ts, t in b['O']]
     bad = []
@@ -93,6 +93,9 @@ def faithful(h, S=None, plan=None):
             if o and o['text'] == pc['text']: continue   # the Original's own chord, as it is written (a pedal: A7/D)
             if pc['bass'] is not None and pc['bass'] not in MD['tones'](pc): bad.append((b, ts, c, 'bass not in the chord')); continue
             if o and (o['pc'], o['kind']) == (pc['pc'], pc['kind']) and (o['sev'] or not pc['sev']): continue   # a 7th may be left out, not added
+            kn = int(re.match(r'\d+', S['key']).group(0)) if S['key'] != '0' else 0
+            tonic = (kn * 7 if S['key'].endswith('s') else -kn * 7) % 12 if kn else 0
+            if pc['pc'] == (tonic + 7) % 12 and pc['kind'] == 'M' and o and (o['pc'], o['kind']) == (tonic, 'M'): continue   # the key's V or V7 inside a stretch of I (I-V-I, the reader allows it)
             vc = voice_chord(S, a)
             if vc and vc[:2] == (pc['pc'], pc['kind']) and (vc[2] or not pc['sev']): continue
             bad.append((b, ts, c, 'Original: %s' % (o['text'] if o else '-')))

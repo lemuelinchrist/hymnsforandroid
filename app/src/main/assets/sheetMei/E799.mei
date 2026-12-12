@@ -27,6 +27,8 @@
 </layer>
 <layer n="2"><note xml:id="v10" dur="2" pname="c" oct="4" accid.ges="s"/><note xml:id="v11" dur="2" pname="e" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v12" dur="2" pname="a" oct="3"/><note xml:id="v13" dur="2" pname="c" oct="4" accid.ges="s"/></layer><layer n="2"><note xml:id="v14" dur="2" pname="a" oct="2"/><note xml:id="v15" dur="2" pname="a" oct="2"/></layer></staff>
+<harm type="medium" staff="1" tstamp="1" place="above">E/G♯</harm>
+<harm type="medium" staff="1" tstamp="2" place="above">A</harm>
 </measure>
 <measure n="3"><staff n="1"><layer n="1">
 <note xml:id="n6" pname="a" oct="4" dur="4">
@@ -50,6 +52,7 @@
 <layer n="2"><note xml:id="v22" dur="1" pname="c" oct="4" accid.ges="s"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v23" dur="1" pname="a" oct="3"/></layer><layer n="2"><note xml:id="v24" dur="1" pname="a" oct="2"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">A</harm>
+<harm type="medium" staff="1" tstamp="2" place="above">A/C♯</harm>
 <harm staff="1" tstamp="1" place="above">A</harm>
 </measure>
 <sb/>
@@ -107,6 +110,7 @@
 <layer n="2"><note xml:id="v52" dur="1" pname="g" oct="3" accid.ges="s"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v53" dur="1" pname="g" oct="3" accid.ges="s"/></layer><layer n="2"><note xml:id="v54" dur="1" pname="e" oct="3"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">E</harm>
+<harm type="medium" staff="1" tstamp="2" place="above">E/G♯</harm>
 <harm staff="1" tstamp="1" place="above">E</harm>
 </measure>
 <sb/>
@@ -131,6 +135,8 @@
 </layer>
 <layer n="2"><note xml:id="v64" dur="2" pname="c" oct="4" accid.ges="s"/><note xml:id="v65" dur="2" pname="e" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v66" dur="2" pname="a" oct="3"/><note xml:id="v67" dur="2" pname="c" oct="4" accid.ges="s"/></layer><layer n="2"><note xml:id="v68" dur="2" pname="a" oct="2"/><note xml:id="v69" dur="2" pname="a" oct="2"/></layer></staff>
+<harm type="medium" staff="1" tstamp="1" place="above">E/G♯</harm>
+<harm type="medium" staff="1" tstamp="2" place="above">A</harm>
 </measure>
 <measure n="11"><staff n="1"><layer n="1">
 <note xml:id="n27" pname="a" oct="4" dur="4">

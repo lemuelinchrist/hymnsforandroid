@@ -54,6 +54,7 @@
 </layer>
 <layer n="2"><note xml:id="v22" dur="4" pname="c" oct="4"/><note xml:id="v23" dur="4" pname="b" oct="3"/><note xml:id="v24" dur="4" pname="b" oct="3"/><note xml:id="v25" dur="8" dots="1" pname="b" oct="3"/><note xml:id="v26" dur="16" pname="d" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v27" dur="4" pname="f" oct="3" accid.ges="s"/><note xml:id="v28" dur="4" pname="g" oct="3"/><note xml:id="v29" dur="4" pname="g" oct="3"/><note xml:id="v30" dur="8" dots="1" pname="g" oct="3"/><note xml:id="v31" dur="16" pname="g" oct="3"/></layer><layer n="2"><note xml:id="v32" dur="4" pname="d" oct="3"/><note xml:id="v33" dur="4" pname="g" oct="2"/><note xml:id="v34" dur="4" pname="g" oct="2"/><note xml:id="v35" dur="8" dots="1" pname="b" oct="2"/><note xml:id="v36" dur="16" pname="b" oct="2"/></layer></staff>
+<harm type="medium" staff="1" tstamp="1" place="above">D7/F♯</harm>
 <harm type="medium" staff="1" tstamp="2" place="above">G</harm>
 <harm type="medium" staff="1" tstamp="4" place="above">G/B</harm>
 <harm staff="1" tstamp="2" place="above">G</harm>
@@ -129,6 +130,7 @@
 </layer>
 <layer n="2"><note xml:id="v77" dur="4" pname="c" oct="4"/><note xml:id="v78" dur="4" pname="b" oct="3"/><note xml:id="v79" dur="4" pname="b" oct="3"/><note xml:id="v80" dur="8" pname="c" oct="4"/><note xml:id="v81" dur="8" pname="d" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v82" dur="4" pname="f" oct="3" accid.ges="s"/><note xml:id="v83" dur="4" pname="g" oct="3"/><note xml:id="v84" dur="4" pname="g" oct="3"/><note xml:id="v85" dur="8" pname="g" oct="3"/><note xml:id="v86" dur="8" pname="g" oct="3"/></layer><layer n="2"><note xml:id="v87" dur="4" pname="d" oct="3"/><note xml:id="v88" dur="4" pname="g" oct="2"/><note xml:id="v89" dur="4" pname="g" oct="2"/><note xml:id="v90" dur="8" pname="g" oct="2"/><note xml:id="v91" dur="8" pname="g" oct="2"/></layer></staff>
+<harm type="medium" staff="1" tstamp="1" place="above">D7/F♯</harm>
 <harm type="medium" staff="1" tstamp="2" place="above">G</harm>
 <harm staff="1" tstamp="2" place="above">G</harm>
 </measure>
@@ -179,6 +181,8 @@
 </layer>
 <layer n="2"><note xml:id="v116" dur="2" pname="g" oct="4"/><note xml:id="v117" dur="2" pname="d" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v118" dur="4" pname="b" oct="3"/><note xml:id="v119" dur="8" pname="b" oct="3"/><note xml:id="v120" dur="8" pname="g" oct="4"/><note xml:id="v121" dur="4" pname="g" oct="3"/><note xml:id="v122" dur="8" pname="g" oct="3"/><note xml:id="v123" dur="8" pname="d" oct="4"/></layer><layer n="2"><note xml:id="v124" dur="4" pname="g" oct="3"/><note xml:id="v125" dur="8" pname="g" oct="3"/><note xml:id="v126" dur="8" pname="g" oct="4"/><note xml:id="v127" dur="4" pname="g" oct="2"/><note xml:id="v128" dur="8" pname="g" oct="2"/><note xml:id="v129" dur="8" pname="d" oct="4"/></layer></staff>
+<harm type="medium" staff="1" tstamp="1" place="above">D/F♯</harm>
+<harm type="medium" staff="1" tstamp="3" place="above">G</harm>
 </measure>
 <measure n="11"><staff n="1"><layer n="1">
 <beam>
@@ -263,6 +267,7 @@
 </layer>
 <layer n="2"><note xml:id="v175" dur="4" pname="g" oct="4"/><note xml:id="v176" dur="8" pname="g" oct="4"/><rest xml:id="v177" dur="8"/><note xml:id="v178" dur="4" pname="d" oct="4"/><note xml:id="v179" dur="8" pname="d" oct="4"/><rest xml:id="v180" dur="8"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v181" dur="4" pname="b" oct="3"/><note xml:id="v182" dur="8" pname="b" oct="3"/><rest xml:id="v183" dur="8"/><note xml:id="v184" dur="4" pname="g" oct="3"/><note xml:id="v185" dur="8" pname="g" oct="3"/><rest xml:id="v186" dur="8"/></layer><layer n="2"><note xml:id="v187" dur="4" pname="g" oct="3"/><note xml:id="v188" dur="8" pname="g" oct="3"/><rest xml:id="v189" dur="8"/><note xml:id="v190" dur="4" pname="g" oct="2"/><note xml:id="v191" dur="8" pname="g" oct="2"/><rest xml:id="v192" dur="8"/></layer></staff>
+<harm type="medium" staff="1" tstamp="3" place="above">G/B</harm>
 </measure>
 <measure n="15"><staff n="1"><layer n="1">
 <beam>

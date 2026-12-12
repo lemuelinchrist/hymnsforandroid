@@ -118,6 +118,7 @@
 </layer>
 <layer n="2"><note xml:id="v142" dur="4" pname="c" oct="4"/><note xml:id="v143" dur="4" pname="d" oct="4"/><note xml:id="v144" dur="4" pname="e" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v145" dur="2" dots="1" pname="c" oct="3"/></layer><layer n="2"><note xml:id="v146" dur="2" dots="1" pname="c" oct="2"/></layer></staff>
+<harm type="medium" staff="1" tstamp="1" place="above">C/E</harm>
 </measure>
 <measure n="11"><staff n="1"><layer n="1">
 <note xml:id="n25" pname="a" oct="4" dur="2" dots="1">
@@ -135,6 +136,7 @@
 </layer>
 <layer n="2"><note xml:id="v150" dur="2" pname="a" oct="4"/><rest xml:id="v151" dur="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v152" dur="2" pname="f" oct="3"/><rest xml:id="v153" dur="4"/></layer><layer n="2"><note xml:id="v154" dur="2" pname="f" oct="2"/><rest xml:id="v155" dur="4"/></layer></staff>
+<harm type="medium" staff="1" tstamp="1" place="above">F/A</harm>
 </measure>
 <measure n="13"><staff n="1"><layer n="1">
 <note xml:id="n28" pname="g" oct="4" dur="4" dots="1">
@@ -403,6 +405,7 @@
 </layer>
 <layer n="2"><note xml:id="v297" dur="4" pname="f" oct="4" tie="t"/><rest xml:id="v298" dur="2"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v299" dur="4" pname="b" oct="3" tie="t"/><rest xml:id="v300" dur="2"/></layer><layer n="2"><note xml:id="v301" dur="4" pname="g" oct="3" tie="t"/><rest xml:id="v302" dur="2"/></layer></staff>
+<harm type="medium" staff="1" tstamp="1" place="above">G7/B</harm>
 </measure>
 <measure n="35"><staff n="1"><layer n="1">
 <note xml:id="n76" pname="c" oct="5" dur="2" dots="1">
@@ -467,6 +470,7 @@
 </layer>
 <layer n="2"><note xml:id="v343" dur="2" dots="1" pname="e" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v344" dur="2" dots="1" pname="c" oct="4"/></layer><layer n="2"><note xml:id="v345" dur="2" dots="1" pname="c" oct="3"/></layer></staff>
+<harm type="medium" staff="1" tstamp="1" place="above">C/E</harm>
 </measure>
 <sb/>
 <measure n="41"><staff n="1"><layer n="1">

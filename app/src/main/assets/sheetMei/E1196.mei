@@ -19,6 +19,7 @@
 <layer n="2"><rest xml:id="v1" dur="8"/><note xml:id="v2" dur="8" pname="f" oct="4" accid.ges="s"/><note xml:id="v3" dur="8" pname="g" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><rest xml:id="v4" dur="8"/><note xml:id="v5" dur="8" pname="f" oct="4" accid.ges="s"/><note xml:id="v6" dur="8" pname="f" oct="4" accid="n"/></layer><layer n="2"><rest xml:id="v7" dur="8"/><note xml:id="v8" dur="8" pname="f" oct="4" accid.ges="s"/><note xml:id="v9" dur="8" pname="f" oct="4" accid="n"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">G7</harm>
+<harm type="medium" staff="1" tstamp="3" place="above">G7/B</harm>
 <harm staff="1" tstamp="1" place="above">G7</harm>
 </measure>
 <measure n="2"><staff n="1"><layer n="1">

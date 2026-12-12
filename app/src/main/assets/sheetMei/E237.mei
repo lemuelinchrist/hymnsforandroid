@@ -102,6 +102,7 @@
 <layer n="2"><note xml:id="v46" dur="4" pname="d" oct="4" accid.ges="s"/><note xml:id="v47" dur="4" pname="d" oct="4" accid.ges="s"/><note xml:id="v48" dur="4" pname="d" oct="4" accid.ges="s"/><note xml:id="v49" dur="4" pname="d" oct="4" accid="n"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v50" dur="4" pname="g" oct="3" accid.ges="s"/><note xml:id="v51" dur="4" pname="g" oct="3" accid="n"/><note xml:id="v52" dur="4" pname="f" oct="3" accid="n"/><note xml:id="v53" dur="4" pname="g" oct="3" accid="s"/></layer><layer n="2"><note xml:id="v54" dur="4" pname="a" oct="2" accid.ges="s"/><note xml:id="v55" dur="4" pname="a" oct="2" accid.ges="s"/><note xml:id="v56" dur="4" pname="a" oct="2" accid.ges="s"/><note xml:id="v57" dur="4" pname="a" oct="2" accid.ges="s"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">A♯7</harm>
+<harm type="medium" staff="1" tstamp="3" place="above">A♯7/D</harm>
 <harm staff="1" tstamp="1" place="above">A♯7</harm>
 </measure>
 <measure n="8"><staff n="1"><layer n="1">
@@ -166,6 +167,7 @@
 <layer n="2"><note xml:id="v88" dur="1" pname="b" oct="3"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v89" dur="1" pname="b" oct="3"/></layer><layer n="2"><note xml:id="v90" dur="1" pname="g" oct="3" accid.ges="s"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">G♯m</harm>
+<harm type="medium" staff="1" tstamp="3" place="above">G♯m/B</harm>
 <harm staff="1" tstamp="1" place="above">G♯m</harm>
 </measure>
 <sb/>

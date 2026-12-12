@@ -141,6 +141,7 @@
 <layer n="2"><note xml:id="v192" dur="4" pname="f" oct="4"/><note xml:id="v193" dur="8" pname="f" oct="4"/><note xml:id="v194" dur="4" dots="1" pname="f" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v195" dur="4" pname="c" oct="4"/><note xml:id="v196" dur="8" pname="a" oct="3"/><note xml:id="v197" dur="4" dots="1" pname="a" oct="3"/></layer><layer n="2"><note xml:id="v198" dur="4" pname="f" oct="3"/><note xml:id="v199" dur="8" pname="f" oct="3"/><note xml:id="v200" dur="4" dots="1" pname="f" oct="3"/></layer></staff>
 <dir startid="#n31" place="above" staff="1"><rend rend="box" fontweight="bold">Chorus</rend></dir>
+<harm type="medium" staff="1" tstamp="4" place="above">F/A</harm>
 </measure>
 <measure n="10"><staff n="1"><layer n="1">
 <note xml:id="n34" pname="b" oct="4" dur="4">
@@ -197,6 +198,7 @@
 <layer n="2"><note xml:id="v228" dur="4" pname="c" oct="4"/><note xml:id="v229" dur="8" pname="d" oct="4"/><note xml:id="v230" dur="4" pname="c" oct="4"/><note xml:id="v231" dur="8" pname="c" oct="4" accid="s"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v232" dur="4" pname="f" oct="3"/><note xml:id="v233" dur="8" pname="f" oct="3"/><note xml:id="v234" dur="4" pname="f" oct="3"/><note xml:id="v235" dur="8" pname="e" oct="3"/></layer><layer n="2"><note xml:id="v236" dur="4" pname="f" oct="3"/><note xml:id="v237" dur="8" pname="d" oct="3"/><note xml:id="v238" dur="4" pname="f" oct="3"/><note xml:id="v239" dur="8" pname="a" oct="2"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">F</harm>
+<harm type="medium" staff="1" tstamp="4" place="above">F/A</harm>
 <harm staff="1" tstamp="1" place="above">F</harm>
 </measure>
 <measure n="14"><staff n="1"><layer n="1">

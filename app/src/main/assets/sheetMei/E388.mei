@@ -88,6 +88,7 @@
 </layer>
 <layer n="2"><note xml:id="v43" dur="4" pname="d" oct="4"/><note xml:id="v44" dur="4" pname="d" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v45" dur="4" pname="f" oct="3" accid.ges="s"/><note xml:id="v46" dur="4" pname="g" oct="3"/></layer><layer n="2"><note xml:id="v47" dur="4" pname="d" oct="3"/><note xml:id="v48" dur="4" pname="g" oct="2"/></layer></staff>
+<harm type="medium" staff="1" tstamp="1" place="above">D/F♯</harm>
 <harm type="medium" staff="1" tstamp="2" place="above">G</harm>
 <harm staff="1" tstamp="2" place="above">G</harm>
 </measure>

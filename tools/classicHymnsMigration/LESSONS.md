@@ -731,3 +731,5 @@ after the deploy workflow, which runs from a separate session.
 - The reader: "the chorale style plays very low chords that sound distorted" (E745's last bars). music.js now applies low interval
   limits to every piano left-hand chord (clearLow): a third under C3, a fourth under A2, a second under E♭3 is opened up an octave;
   octaves of the bass and fifths stay.
+- Then E448 was bare again ("lots of bars with no chords, they're just begging for bass walks"). The reader allows I-V-I and fifths, not
+  new minor chords: two passes now give every drafted hymn inversion walks and a V in long stretches of I (medium/README.md).
