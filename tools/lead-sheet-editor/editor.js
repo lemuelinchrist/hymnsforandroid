@@ -586,8 +586,15 @@
   }
   function stopPlay() { S.stop(); }
   var VOL = 0.3;   // the viewer's MIDI velocities as the editor's loudness (0..1)
-  function startPlay(from, to, loop, quiet) {
-    var pl = M.playList(sheet), ev = [], tone = prefs.tone;
+  function startPlay(from, to, loop, quiet, ordered) {
+    var pl = M.playList(sheet, {ordered: !!ordered}), ev = [], tone = prefs.tone;
+    if (pl.ordered) {
+      var bar = M.barLen(sheet), off0 = M.gridOff(sheet), pick = off0 > 0 ? bar - off0 : 0;
+      var bi = pick && from < pick ? 0 : Math.floor((from + off0) / bar);
+      var bStart = bi === 0 ? 0 : (pick ? pick + (bi - 1) * bar : bi * bar);
+      from = (pl.barStarts && bi in pl.barStarts ? pl.barStarts[bi] : 0) + Math.max(0, from - bStart);
+      to = pl.total;
+    }
     pl.mel.forEach(function (m) {
       ev.push({t: m.t, d: m.d, show: !quiet, hand: 'n', i: m.i, ps: [m.p], fire: function (when, sec) {
         if (!prefs.mel) return;
@@ -616,7 +623,7 @@
       });
     }
     if (prefs.metro && !quiet) {
-      var beat = M.beatLen(sheet), bar = M.barLen(sheet), off = M.gridOff(sheet);
+      var beat = M.beatLen(sheet), bar = M.barLen(sheet), off = pl.ordered ? 0 : M.gridOff(sheet);
       for (var g = Math.ceil(off / beat) * beat; g - off < pl.total; g += beat) (function (strong) {
         ev.push({t: g - off, d: 1, fire: function (when) { S.click(when, strong); }});
       })(g % bar === 0);
@@ -641,7 +648,7 @@
     if (prefs.loop) {
       if (many) startPlay(from, timeOf(hi() + 1, a), true);
       else { var pl = place(from); startPlay(pl.start, Math.min(pl.end, end), true); }
-    } else startPlay(!many && sel >= a.length - 1 ? 0 : from, many ? timeOf(hi() + 1, a) : end, false);
+    } else startPlay(!many && sel >= a.length - 1 ? 0 : from, many ? timeOf(hi() + 1, a) : end, false, false, !many && !!sheet.playOrder);
   }
 
   // ---- actions

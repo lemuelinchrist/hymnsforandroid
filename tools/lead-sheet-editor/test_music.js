@@ -447,6 +447,26 @@ test('playList: the dynamics of the viewer (melodyVel, leftDyn)', () => {
   assert.ok(!M.playList(song()).guitar && M.playList(Object.assign(song(), {acc: {pat: 'D', rate: 2, style: 'guitar/folk'}})).guitar, 'a guitar sheet plays its melody on the guitar');
 });
 
+test('playList: right-hand fill on a tied note at a chord change gets vels and roll', () => {
+  const s = {
+    title: 'Tied fill', key: 'C', mode: 'minor', time: [4, 4], tempo: 108, pickup: 0,
+    rh: {add: 1, on: 'chord'},
+    acc: {pat: '1 - - 5 - - c -', rate: 2, low: 40, feather: true, style: 'dynamic/adaptive'},
+    notes: [
+      {p: 67, d: 12, ch: 'G7'},
+      {p: 62, d: 4},
+      {p: 62, d: 4, tie: true, ch: 'Bb'},
+      {p: 65, d: 12},
+    ]
+  };
+  const pl = M.playList(s);
+  assert.strictEqual(pl.fill.length, 2, 'fill at both chords, including the tied note');
+  const tiedFill = pl.fill.find(f => f.i === 2);
+  assert.ok(tiedFill && Array.isArray(tiedFill.vels) && tiedFill.vels.length === tiedFill.ps.length, 'tied fill has vels');
+  assert.ok(tiedFill.vels.every(v => Number.isFinite(v) && v > 0), 'tied fill velocities are valid');
+  assert.strictEqual(tiedFill.roll, 0.012, 'tied fill keeps feather roll');
+});
+
 // the app's Verovio takes it all
 const vfile = path.join(__dirname, '../../app/src/main/assets/viewer/verovio-toolkit-wasm.js');
 if (!fs.existsSync(vfile)) { console.log(count + ' tests passed (Verovio not found: its test is left out)'); return; }
@@ -579,6 +599,30 @@ const verovio = require(vfile);
     // Fast tempo (>= 170 bpm) relaxes Walking into spacious half-bar steps
     const fastEvs = run(0, 185).filter(e => e.p && e.g < 112);
     assert.ok(fastEvs.some(e => e.d >= 8), 'fast tempo relaxes Walking into half-bar spacing');
+  });
+  test('bars, dirs, and playOrder: MEI repeats/endings/dirs and ordered playList', () => {
+    const s = {
+      title: 'Form Test', key: 'C', mode: 'major', time: [4, 4], tempo: 90, pickup: 0,
+      notes: [
+        {p: 60, d: 16, ch: 'C', w: ['One', 'Two']},
+        {p: 64, d: 16, ch: 'G', w: ['Cho']},
+        {p: null, d: 16},
+        {p: 67, d: 16, ch: 'Am', w: ['Bri']},
+      ],
+      bars: {1: {rptstart: true}, 3: {ending: 1, rptend: true}, 4: {ending: 2}},
+      dirs: [{bar: 1, beat: 1, text: 'Verse', box: true}, {bar: 2, beat: 1, text: 'Chorus', box: true}, {bar: 4, beat: 3, text: 'D.S.'}],
+      playOrder: '1-3, 1-2, 4, 2',
+    };
+    assert.deepStrictEqual(M.expandPlayOrder(s.playOrder, 4), [0, 1, 2, 0, 1, 3, 1]);
+    const mei = M.toMei(s);
+    assert.ok(mei.includes('<identifier type="playOrder">1-3, 1-2, 4, 2</identifier>'));
+    assert.ok(mei.includes('left="rptstart"') && mei.includes('right="rptend"'));
+    assert.ok(mei.includes('<ending n="1" label="1.">') && mei.includes('<ending n="2" label="2.">'));
+    assert.ok(mei.includes('<rend rend="box" fontweight="bold">Chorus</rend>'));
+    assert.ok(tk.loadData(mei), 'Verovio loads repeats, endings, dirs, and playOrder MEI');
+    const pl = M.playList(s, {ordered: true});
+    assert.strictEqual(pl.total, 7 * 16);
+    assert.deepStrictEqual(pl.mel.map(m => m.p), [60, 64, 60, 64, 67, 64]);
   });
   console.log(count + ' tests passed');
 })();

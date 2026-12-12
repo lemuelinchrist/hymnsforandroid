@@ -1609,17 +1609,35 @@
       if (opt.pedal) { var lo = onsets(left), fi = -1; left.some(function (e, i) { if (!isRest(e)) { fi = i; return true; } return false; }); if (fi >= 0) dir(lo[fi], 'con pedale', 'below'); }
     }
     var x = '<?xml version="1.0" encoding="UTF-8"?>\n<mei xmlns="http://www.music-encoding.org/ns/mei" meiversion="5.0"><meiHead><fileDesc><titleStmt><title>' +
-      esc(sheet.title || '') + '</title></titleStmt><pubStmt/></fileDesc></meiHead>\n<music><body><mdiv><score>\n' +
+      esc(sheet.title || '') + '</title></titleStmt><pubStmt>' +
+      (sheet.playOrder ? '<identifier type="playOrder">' + esc(sheet.playOrder) + '</identifier>' : '') +
+      '</pubStmt></fileDesc></meiHead>\n<music><body><mdiv><score>\n' +
       '<scoreDef key.sig="' + (f === 0 ? '0' : Math.abs(f) + (f > 0 ? 's' : 'f')) + '" meter.count="' + sheet.time[0] + '" meter.unit="' + sheet.time[1] +
       (sheet.time[0] === 4 && sheet.time[1] === 4 ? '" meter.sym="common' : '') + '" midi.bpm="' + (sheet.tempo || 90) + '">' +
       (left ? '<staffGrp symbol="brace" bar.thru="true"><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/><staffDef n="2" lines="5" clef.shape="F" clef.line="4"/></staffGrp>'
         : '<staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp>') + '</scoreDef>\n<section>\n';
-    bars.forEach(function (b, bi) {
-      var hasV2 = v2bars && v2bars[bi].items.some(function (it) { return !it.rest; });
-      x += '<measure n="' + (bi + 1) + '"' + (b.len < bar ? ' metcon="false"' : '') + (bi === bars.length - 1 ? ' right="end"' : '') +
-        '><staff n="1"><layer n="1">' + one[bi].layer + '</layer>' + (hasV2 ? '<layer n="2">' + v2m[bi].layer + '</layer>' : '') + '</staff>' +
-        (two ? '<staff n="2"><layer n="1">' + two[bi].layer + '</layer></staff>' : '') + one[bi].extra + (hasV2 ? v2m[bi].extra : '') + (two ? two[bi].extra + (dirs[bi] || '') : '') + '</measure>\n';
+    var barMeta = sheet.bars || {}, dirs1 = {};
+    (sheet.dirs || []).forEach(function (d) {
+      var bi = (d.bar | 0) - 1;
+      if (bi < 0 || bi >= bars.length) return;
+      var ts = d.beat != null ? d.beat : 1;
+      var body = d.box ? '<rend rend="box" fontweight="bold">' + esc(d.text) + '</rend>' : esc(d.text);
+      dirs1[bi] = (dirs1[bi] || '') + '<dir staff="1" place="' + (d.place || 'above') + '" tstamp="' + ts + '">' + body + '</dir>';
     });
+    var openEnd = 0;
+    bars.forEach(function (b, bi) {
+      var bm = barMeta[bi + 1] || barMeta[String(bi + 1)] || {};
+      var endN = bm.ending | 0;
+      if (openEnd && endN !== openEnd) { x += '</ending>\n'; openEnd = 0; }
+      if (endN && endN !== openEnd) { x += '<ending n="' + endN + '" label="' + esc(bm.label || (endN + '.')) + '">\n'; openEnd = endN; }
+      var hasV2 = v2bars && v2bars[bi].items.some(function (it) { return !it.rest; });
+      var leftAttr = bm.rptstart ? ' left="rptstart"' : '';
+      var rightAttr = bm.rptend ? ' right="rptend"' : (bi === bars.length - 1 ? ' right="end"' : (bm.right ? ' right="' + esc(bm.right) + '"' : ''));
+      x += '<measure n="' + (bi + 1) + '"' + (b.len < bar ? ' metcon="false"' : '') + leftAttr + rightAttr +
+        '><staff n="1"><layer n="1">' + one[bi].layer + '</layer>' + (hasV2 ? '<layer n="2">' + v2m[bi].layer + '</layer>' : '') + '</staff>' +
+        (two ? '<staff n="2"><layer n="1">' + two[bi].layer + '</layer></staff>' : '') + one[bi].extra + (dirs1[bi] || '') + (hasV2 ? v2m[bi].extra : '') + (two ? two[bi].extra + (dirs[bi] || '') : '') + '</measure>\n';
+    });
+    if (openEnd) x += '</ending>\n';
     return x + '</section>\n</score></mdiv></body></music></mei>';
   }
 
@@ -1993,9 +2011,27 @@
     return held ? '(' + s + ')' : s;
   }
 
+  // Parses a 1-based bar playOrder string (e.g. "1-16, 1-15, 17-26, 9-15") into 0-based bar indices.
+  function expandPlayOrder(spec, nBars) {
+    if (!spec || typeof spec !== 'string') return null;
+    var out = [];
+    spec.split(/[,\s]+/).forEach(function (tok) {
+      if (!tok) return;
+      var m = /^(\d+)(?:-(\d+))?$/.exec(tok);
+      if (!m) return;
+      var a = parseInt(m[1], 10), b = m[2] ? parseInt(m[2], 10) : a;
+      var step = a <= b ? 1 : -1;
+      for (var k = a; step > 0 ? k <= b : k >= b; k += step) {
+        if (k >= 1 && k <= nBars) out.push(k - 1);
+      }
+    });
+    return out.length ? out : null;
+  }
+
   // ---- what to play: {mel: [{t, d, p, i}], fill: [{t, d, ps, i}], left: [{t, d, ps, i}], pad: [{t, d, ps}], total},
-  // t and d in sixteenths
-  function playList(sheet) {
+  // t and d in sixteenths. opt.ordered: expand sheet.playOrder into repeated playback order.
+  function playList(sheet, opt) {
+    opt = opt || {};
     var notes = sheet.notes, tm = timing(notes), on = tm.map(function (x) { return x.t; }), mel = [], left = [], pad = [], fill = [], fills = rightHand(sheet);
     function dur(i) { return tm[i].d; }
     if (fills) fills.forEach(function (ps, i) {   // an added note lasts as long as its melody note, ties included, until the next added one
@@ -2035,16 +2071,24 @@
     function posOf(t) { return pick && t < pick ? t : (t + off0) % bar; }
     var fillAt = {}, feather = !!(sheet.acc && sheet.acc.feather);
     fill.forEach(function (f) { fillAt[f.i] = f; });
+    function shapeFill(f, melV) {
+      var whisper = feather && f.ps.length === 1;
+      var fillRoll = whisper ? 0.012 : f.ps.length >= 2 ? 0.01 : 0;
+      f.roll = fillRoll;
+      f.vels = f.ps.map(function (p, fi) { return whisper ? Math.round(melV * 0.55) : fillVel(melV, f.ps.length, fi); });
+      return fillRoll;
+    }
     mel.forEach(function (m) {
       m.vel = melodyVel(posOf(m.t), m.d, beat, 1);
       var f = fillAt[m.i];
       if (f) {
-        var whisper = feather && f.ps.length === 1;
-        var fillRoll = whisper ? 0.012 : f.ps.length >= 2 ? 0.01 : 0;
+        var fillRoll = shapeFill(f, m.vel);
         if (fillRoll) m.off = f.ps.length * fillRoll;
-        f.roll = fillRoll;
-        f.vels = f.ps.map(function (p, fi) { return whisper ? Math.round(m.vel * 0.55) : fillVel(m.vel, f.ps.length, fi); });
       }
+    });
+    // a fill on a tied note (e.g. a new chord entering under a held melody note) has no own mel entry
+    fill.forEach(function (f) {
+      if (!f.vels) shapeFill(f, melodyVel(posOf(f.t), f.d, beat, 1));
     });
     v2.forEach(function (m) { m.vel = melodyVel(posOf(m.t), m.d, beat, 2); });
     var byBar = {};
@@ -2054,7 +2098,42 @@
       items.forEach(function (l, k) { l.notes = dyn[k] || []; });
     });
     var acc = sheet.acc, guitar = !!(acc && (acc.guitar || /^guitar\//.test(acc.style || '')));
-    return {guitar: guitar, mel: mel, v2: v2, fill: fill, left: left, pad: pad, total: Math.max(total(notes), v2n ? total(v2n) : 0, lh ? total(lh.events) : 0)};
+    var tot = Math.max(total(notes), v2n ? total(v2n) : 0, lh ? total(lh.events) : 0);
+    if (opt.ordered && sheet.playOrder) {
+      var nBars = Math.ceil((tot + off0) / bar);
+      var ord = expandPlayOrder(sheet.playOrder, nBars);
+      if (ord) {
+        var bRange = function (bi) {
+          var s = bi === 0 ? 0 : (pick ? pick + (bi - 1) * bar : bi * bar);
+          var e = Math.min(tot, pick ? (bi === 0 ? pick : pick + bi * bar) : (bi + 1) * bar);
+          return [s, Math.max(s, e)];
+        };
+        var oMel = [], oV2 = [], oFill = [], oLeft = [], oPad = [], barStarts = {}, at = 0;
+        var cloneIn = function (src, dst, s, e, at0) {
+          src.forEach(function (x) {
+            if (x.t >= s - 1e-6 && x.t < e - 1e-6) {
+              var c = Object.assign({}, x, {t: at0 + (x.t - s)});
+              dst.push(c);
+            }
+          });
+        };
+        ord.forEach(function (bi) {
+          var r = bRange(bi), s = r[0], e = r[1], blen = e - s;
+          if (!(bi in barStarts)) barStarts[bi] = at;
+          cloneIn(mel, oMel, s, e, at);
+          cloneIn(v2, oV2, s, e, at);
+          cloneIn(fill, oFill, s, e, at);
+          cloneIn(left, oLeft, s, e, at);
+          pad.forEach(function (p) {
+            var a = Math.max(p.t, s), z = Math.min(p.t + p.d, e);
+            if (z > a + 1e-6) oPad.push(Object.assign({}, p, {t: at + (a - s), d: z - a}));
+          });
+          at += blen;
+        });
+        return {guitar: guitar, mel: oMel, v2: oV2, fill: oFill, left: oLeft, pad: oPad, total: at, ordered: true, barStarts: barStarts, order: ord};
+      }
+    }
+    return {guitar: guitar, mel: mel, v2: v2, fill: fill, left: left, pad: pad, total: tot};
   }
 
   return {clearLow: clearLow, guitarShape: guitarShape, symbolic: symbolic, KEYS: KEYS, PC: PC, DUR: DUR, DUR_BUTTONS: DUR_BUTTONS, ROOTS: ROOTS, QUALITIES: QUALITIES, FLAT_NAMES: FLAT_NAMES, SHARP_NAMES: SHARP_NAMES,
@@ -2065,5 +2144,5 @@
     chordSpans: chordSpans, chordFit: chordFit, parsePattern: parsePattern, patternText: patternText, voicing: voicing, styles: styles,
     findStyle: findStyle, styleName: styleName, rightHand: rightHand, fillUnder: fillUnder, chordsOnBeat: chordsOnBeat,
     accompany: accompany, accompanyOn: accompanyOn, barMei: barMei, leftHand: leftHand, sliceEvents: sliceEvents, replaceRange: replaceRange,
-    toMei: toMei, countLabel: countLabel, playList: playList, melodyVel: melodyVel, fillVel: fillVel, leftDyn: leftDyn, expressChorale: expressChorale, fixTriplets: fixTriplets, triplets: triplets, tripSplit: tripSplit, TRIP: TRIP, timing: timing};
+    toMei: toMei, expandPlayOrder: expandPlayOrder, countLabel: countLabel, playList: playList, melodyVel: melodyVel, fillVel: fillVel, leftDyn: leftDyn, expressChorale: expressChorale, fixTriplets: fixTriplets, triplets: triplets, tripSplit: tripSplit, TRIP: TRIP, timing: timing};
 });
