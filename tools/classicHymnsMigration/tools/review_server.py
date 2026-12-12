@@ -59,10 +59,17 @@ def _compare():
     for l in open(COMPARE, encoding='utf8').read().split('\n')[1:]:
         c = l.split('\t')
         if len(c) >= 5: by.setdefault(c[0], []).append('bar %s beat %s: %s → %s' % (c[1], c[2], c[3], c[4]))
+    grp = {}   # REVIEW_GROUPS here: the list in that file's order, under its headings; hymns it leaves out come last
+    if GROUPS:
+        for l in open(GROUPS, encoding='utf8').read().split('\n'):
+            c = l.split('\t')
+            if len(c) >= 2 and c[0] in by: grp.setdefault(c[0], c[1])
+    rank = {h: i for i, h in enumerate(grp)}
     out = []
-    for h in sorted(by, key=lambda k: -len(by[k])):
+    for h in sorted(by, key=lambda k: (rank.get(k, len(rank)), -len(by[k]))):
         r = db.execute('select ifnull(title, ""), ifnull(first_stanza_line, "") from hymns where _id=?', (h,)).fetchone()
-        out.append({'id': h, 'tune': '', 'first': True, 'diffs': by[h], 'title': (r[0] or r[1] or '') if r else ''})
+        out.append({'id': h, 'tune': '', 'first': True, 'diffs': by[h], 'title': (r[0] or r[1] or '') if r else '',
+                    'group': grp.get(h, 'Other changes' if grp else '')})
     return out
 
 def _hymns():
