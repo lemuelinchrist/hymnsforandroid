@@ -26,3 +26,13 @@ changes in a bar stays near what the sheet already has, and may go above it wher
   `# melody-fit chords` line. Not in the last two bars, not in minor hymns.
 - Hand-made files (no draft header) are never redrafted: the ten pilots, E990, E16 with E539, E760, E1072, E1014, and E939 (written
   by hand with more melody-fit chords than the rule puts in, as the example of that way).
+
+## Bass walks, by hand (2026-12-12)
+
+The plainest hymns (fewest Medium chords next to the old sheet) are made by hand with bass walks: slash chords and passing chords
+whose bass moves by step into the next chord (E745: E♭ B♭7/F E♭/G A♭ B♭), a dominant of the next chord (F7/A into B♭, E7/G♯
+into A), I vi ii V and round-the-fifths lines where the voices hold one chord for bars. Each chord holds the melody note on its own
+beat and on the strong beats; the line, the cadences and the last bars stay the Original's. `tools/medium_view.py <hymn>` shows a
+hymn bar by bar (melody, bass, Original, our Medium, the old sheet); `--check` lists the chords that clash with the melody (those
+left are the Original's own appoggiaturas). Done: E745, E291, E448, E250, E382, E457, E1058, E997, E1048, E309, E844, E698, E405,
+E301, E991, E320, E57, and the hymns that share their tunes (the file says "same tune as").
