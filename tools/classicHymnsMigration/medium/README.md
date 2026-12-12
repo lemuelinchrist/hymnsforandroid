@@ -37,6 +37,11 @@ no tool touches it. `medium/overrides.txt`: hand corrections of single bars of d
    bar by bar (melody, bass, Original, Medium, master's Medium) for hand work.
 5. `python3 tools/set_medium.py <hymn>...` writes the files into `app/src/main/assets/sheetMei/<hymn>.mei` (`<harm type="medium">`).
 
+Sheets whose meter changes (E1355: 4/4, 3/4, 4/4; 20 hymns) are drafted by `python3 tools/medium_segments.py <hymn>...` instead of
+steps 1-3: each stretch of one meter goes through the same passes on its own and the stretches are joined (its files say so in their
+header; the one-meter tools leave them alone). `medium_segments.py --check <hymn>` (also what `medium_view.py --faithful` runs for them)
+gives both checks under the hymn's bar numbers.
+
 To hand-make a hymn: view it, write its file with a header that says what was done (no "draft from"), check, set_medium, and copy it
 to its tune-mates with a `# <mate> (same tune and Original chords as <hymn>)` header.
 
@@ -152,3 +157,10 @@ A review of the whole branch found, and these were fixed:
   (E30 bar 3 has the Original's B♭m7 and E♭/B♭ the melody sings). Hand corrections in `overrides.txt`: E303 12 (G7 a beat early: the
   voices are B and F), E1305 29, E1158 9 (the Original's dominant sevenths), E1069/E1150 12-13.
 - Left: `--faithful` lists only E303 bar 12; E1355 and E715 (same tune, meter changes) keep master's Medium, which differs.
+
+## Sheets whose meter changes (2026-12-12)
+
+The 20 sheets the one-meter tools skipped (E248, E286, E305, E337, E362, E379, E383, E393, E498, E506, E649, E715, E759, E777, E1071,
+E1232, E1238, E1341, E1355, and E581's closing 3/2 bars) kept master's Medium until now. `tools/medium_segments.py` drafts them stretch by
+stretch with the usual passes; `set_medium.py` now reads each bar's own meter. E1355 and E715 (one tune) come out the same. The melody
+clashes left are the Original's own chords over passing notes and appoggiaturas, as elsewhere.

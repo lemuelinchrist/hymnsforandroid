@@ -24,7 +24,8 @@ Medium = the melody with simple chords made from the Original (four-voice) chord
 5. Reviewer: build, `medium_review.py`, `review_server.py` as in the README; the reader checks on a phone (share the LAN address).
 
 ## Traps already found
-- Sheets that change meter or key are skipped by the drafter: make them by hand (E323, E879, E924 are examples).
+- Sheets that change key are skipped by the drafter: make them by hand (E323, E879, E924). Sheets that change meter go through
+  `tools/medium_segments.py` (stretch by stretch) instead of the one-meter tools.
 - Walk passes must not touch hand-made files; `medium_fill_holds.py` does add to them (it only adds).
 - A chord the four voices do not sound (an Original misprint, an augmented chord turned major) can slip in: the drafter now checks
   the voices; look at `--check` output and the voices in `medium_view.py`.

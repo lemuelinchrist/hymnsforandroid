@@ -7,7 +7,7 @@ cadential 6/4. The number of changes in a bar stays near what the sheet's own Me
 chord, a first inversion is added where the four voices have the third in the bass. See medium/README.md."""
 import os, re, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-MEI = os.path.join(ROOT, 'app/src/main/assets/sheetMei'); OUT = os.path.join(ROOT, 'tools/classicHymnsMigration/medium')
+MEI = os.environ.get('MEDIUM_MEI') or os.path.join(ROOT, 'app/src/main/assets/sheetMei'); OUT = os.environ.get('MEDIUM_OUT') or os.path.join(ROOT, 'tools/classicHymnsMigration/medium')   # (MEDIUM_MEI, MEDIUM_OUT: medium_segments.py's stretches)
 NAT = {'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11}; ALT = {'♭': -1, '♯': 1, 'b': -1, '#': 1}
 SH = ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B']; FL = ['C','D♭','D','E♭','E','F','G♭','G','A♭','A','B♭','B']
 CH = re.compile(r'^([A-G])([♭♯b#]?)(.*?)(?:/([A-G])([♭♯b#]?))?$')
@@ -72,7 +72,8 @@ def load(h):
                     ev.append((t, d, p)); t += d
                 voices.append(ev)
         bars.append(dict(O=sorted(O), H=sorted(H), voices=voices, tup='<tuplet' in b, key=bkey))
-    return dict(key=key, count=count, unit=unit, bars=bars, keychange=len({k for _, k in keys}) > 1)
+    meters = set(re.findall(r'meter\.count="(\d+)"\s+meter\.unit="(\d+)"', x))
+    return dict(key=key, count=count, unit=unit, bars=bars, keychange=len({k for _, k in keys}) > 1, meterchange=len(meters) > 1)
 
 def at(ev, t):
     for s, d, p in ev:
@@ -263,8 +264,8 @@ def main():
         f = os.path.join(OUT, h + '.txt')
         if not pr and '--force' not in sys.argv and os.path.exists(f) and 'draft from the Original chords' not in open(f, encoding='utf8').readline():
             print('%s SKIPPED: medium/%s.txt is hand-made (no draft header); --force to redraft it' % (h, h)); continue
-        if len(set(re.findall(r'meter\.count="(\d+)"', open(os.path.join(MEI, h + '.mei'), encoding='utf8').read()))) > 1:
-            print('%s SKIPPED: its meter changes (not handled yet)' % h); continue
+        if load(h)['meterchange']:
+            print('%s SKIPPED: its meter changes (medium_segments.py drafts it stretch by stretch)' % h); continue
         if len(set(re.findall(r'key\.sig="([^"]*)"', open(os.path.join(MEI, h + '.mei'), encoding='utf8').read()))) > 1:
             print('%s SKIPPED: its key changes (made by hand)' % h); continue
         S, out = draft(h); over = set()

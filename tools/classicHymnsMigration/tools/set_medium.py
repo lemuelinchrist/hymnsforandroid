@@ -25,16 +25,15 @@ def fmt(cs): return ', '.join('%s %s' % c for c in cs) or '(holds)'
 
 def apply(h, diffs):
     p = os.path.join(MEI, h + '.mei'); x = open(p, encoding='utf8').read(); plan = read_spec(h)
-    count = int(re.search(r'meter\.count="(\d+)"', x).group(1))
     ms = list(re.finditer(r'<measure\b[^>]*>.*?</measure>', x, re.S))
-    if len(set(re.findall(r'meter\.count="(\d+)"', x))) > 1: raise SystemExit('%s: its meter changes; set_medium does not handle that yet' % h)
+    meters = [(mo.start(), int(mo.group(1))) for mo in re.finditer(r'meter\.count="(\d+)"', x)]   # each bar's own (E1355: 4/4, 3/4, 4/4)
     if plan and max(plan) > len(ms): raise SystemExit('%s: bar %d does not exist (%d bars)' % (h, max(plan), len(ms)))
     out = []; last = 0; changed = 0
     for i, m in enumerate(ms, 1):
         body = m.group(0)
         old = [(re.search(r'tstamp="([\d.]+)"', a).group(1), t) for a, t in HARM.findall(body) if 'type="medium"' in a]
         orig = [(re.search(r'tstamp="([\d.]+)"', a).group(1), t) for a, t in HARM.findall(body) if 'type=' not in a]
-        new = plan.get(i, [])
+        new = plan.get(i, []); count = [c for q, c in meters if q < m.start()][-1]
         for ts, c in new:
             if not 1 <= float(ts) < count + 1: raise SystemExit('%s bar %d: beat %s is outside the bar' % (h, i, ts))
         body = HARM.sub(lambda mo: '' if 'type="medium"' in mo.group(1) else mo.group(0), body)

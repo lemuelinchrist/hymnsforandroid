@@ -27,7 +27,7 @@ def name(c, tonic, names, bs, kind):
 
 def run(h, write=True):
     S = MD['load'](h); plan = V.medium(h); count = S['count']; n = len(S['bars'])
-    if S.get('keychange'): return []   # a sheet that changes key is made by hand (the key's V would be the first key's)
+    if S.get('keychange') or S.get('meterchange'): return []   # (medium_segments.py fills these stretch by stretch)   # a sheet that changes key is made by hand (the key's V would be the first key's)
     kn = int(re.match(r'\d+', S['key']).group(0)) if S['key'] != '0' else 0
     tonic = (kn * 7 if S['key'].endswith('s') else -kn * 7) % 12 if kn else 0
     names = SH if S['key'].endswith('s') else FL

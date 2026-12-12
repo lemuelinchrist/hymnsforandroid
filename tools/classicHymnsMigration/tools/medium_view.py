@@ -120,6 +120,11 @@ def view(h):
 if __name__ == '__main__':
     a = [x for x in sys.argv[1:] if not x.startswith('--')]
     for h in a:
+        if ('--faithful' in sys.argv or '--check' in sys.argv) and MD['load'](h)['meterchange']:
+            if '--faithful' in sys.argv:   # (one meter is assumed here: medium_segments.py checks these stretch by stretch, both checks at once)
+                import medium_segments
+                for l in medium_segments.check(h): print(l)
+            continue
         if '--faithful' in sys.argv:
             for r in faithful(h): print(h, 'bar %d beat %g %s  (%s)' % r)
         elif '--check' in sys.argv:
