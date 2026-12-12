@@ -2049,16 +2049,24 @@
     function posOf(t) { return pick && t < pick ? t : (t + off0) % bar; }
     var fillAt = {}, feather = !!(sheet.acc && sheet.acc.feather);
     fill.forEach(function (f) { fillAt[f.i] = f; });
+    function shapeFill(f, melV) {
+      var whisper = feather && f.ps.length === 1;
+      var fillRoll = whisper ? 0.012 : f.ps.length >= 2 ? 0.01 : 0;
+      f.roll = fillRoll;
+      f.vels = f.ps.map(function (p, fi) { return whisper ? Math.round(melV * 0.55) : fillVel(melV, f.ps.length, fi); });
+      return fillRoll;
+    }
     mel.forEach(function (m) {
       m.vel = melodyVel(posOf(m.t), m.d, beat, 1);
       var f = fillAt[m.i];
       if (f) {
-        var whisper = feather && f.ps.length === 1;
-        var fillRoll = whisper ? 0.012 : f.ps.length >= 2 ? 0.01 : 0;
+        var fillRoll = shapeFill(f, m.vel);
         if (fillRoll) m.off = f.ps.length * fillRoll;
-        f.roll = fillRoll;
-        f.vels = f.ps.map(function (p, fi) { return whisper ? Math.round(m.vel * 0.55) : fillVel(m.vel, f.ps.length, fi); });
       }
+    });
+    // a fill on a tied note (e.g. a new chord entering under a held melody note) has no own mel entry
+    fill.forEach(function (f) {
+      if (!f.vels) shapeFill(f, melodyVel(posOf(f.t), f.d, beat, 1));
     });
     v2.forEach(function (m) { m.vel = melodyVel(posOf(m.t), m.d, beat, 2); });
     var byBar = {};

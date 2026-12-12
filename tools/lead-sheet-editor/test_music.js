@@ -438,6 +438,26 @@ test('playList: the dynamics of the viewer (melodyVel, leftDyn)', () => {
   assert.ok(!M.playList(song()).guitar && M.playList(Object.assign(song(), {acc: {pat: 'D', rate: 2, style: 'guitar/folk'}})).guitar, 'a guitar sheet plays its melody on the guitar');
 });
 
+test('playList: right-hand fill on a tied note at a chord change gets vels and roll', () => {
+  const s = {
+    title: 'Tied fill', key: 'C', mode: 'minor', time: [4, 4], tempo: 108, pickup: 0,
+    rh: {add: 1, on: 'chord'},
+    acc: {pat: '1 - - 5 - - c -', rate: 2, low: 40, feather: true, style: 'dynamic/adaptive'},
+    notes: [
+      {p: 67, d: 12, ch: 'G7'},
+      {p: 62, d: 4},
+      {p: 62, d: 4, tie: true, ch: 'Bb'},
+      {p: 65, d: 12},
+    ]
+  };
+  const pl = M.playList(s);
+  assert.strictEqual(pl.fill.length, 2, 'fill at both chords, including the tied note');
+  const tiedFill = pl.fill.find(f => f.i === 2);
+  assert.ok(tiedFill && Array.isArray(tiedFill.vels) && tiedFill.vels.length === tiedFill.ps.length, 'tied fill has vels');
+  assert.ok(tiedFill.vels.every(v => Number.isFinite(v) && v > 0), 'tied fill velocities are valid');
+  assert.strictEqual(tiedFill.roll, 0.012, 'tied fill keeps feather roll');
+});
+
 // the app's Verovio takes it all
 const vfile = path.join(__dirname, '../../app/src/main/assets/viewer/verovio-toolkit-wasm.js');
 if (!fs.existsSync(vfile)) { console.log(count + ' tests passed (Verovio not found: its test is left out)'); return; }
