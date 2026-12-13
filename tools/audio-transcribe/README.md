@@ -134,7 +134,7 @@ rules with six corrected songs (`tune_chords.py`):
   was turned into a space ("Lord s"): fixed.
 - **Still missed**: two sixteenths on one syllable (E F on "and", "us", "re-") come out as one quarter (shorter than
   `melisma_s`); a verse that has the tune of another verse should be compared with it note by note (the stanza
-  repeats of the skill), and these are where the user's corrections went.
+  repeats), and these are where the user's corrections went.
 
 - **Triple time.** The beat tracker finds beats, not the metre, and `new_sheet_config.py` writes 4/4. When the lines
   last 12 beats and the syllables fall every third beat (BF155, "O Tide of love": lines four bars of 3/4, a chorus that

@@ -15,4 +15,4 @@ python3 tools/chord-sheet/make_chord_sheet.py song.txt BF491 "Title" --source "C
   chords over the words, with the Staff and Edit chords buttons hidden. Piano shows sounding pitch (the capo is
   added), Guitar the capo and shapes; transposing works.
 - It has no tune code and no MIDI. When the melody is written (`tools/lead-sheet-editor`), the real sheet replaces the file.
-- Songs and their recordings go into the database as for any new BF song (see the `match-youtube-songs` skill).
+- Songs and their recordings go into the database as for any new BF song (see `tools/youtube-monitor/README.md`).

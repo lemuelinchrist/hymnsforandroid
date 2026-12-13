@@ -23,7 +23,7 @@ import org.jsoup.Jsoup
  * reads them again. A tune counts as "ours" when its sheet link is in a hymnalnet_links.tsv (see below).
  *
  * Runs on the current DB (no importSql). Sheets go to the staging folders (databaseProvisioner/data/...), not the app;
- * copy them over afterwards (see the hymn-provisioning skill).
+ * copy them over afterwards (see docs/LANGUAGE_PROVISIONING_GUIDE.md).
  *
  * - A tune that an older BF song (BF1-435; its guitar sheet is the same New Tune, `_new_g.svg`) already has is skipped,
  *   never added a second time.

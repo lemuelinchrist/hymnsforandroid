@@ -1,6 +1,6 @@
 # Hymns for Android: App Architecture Deep-Dive
 
-This document provides a detailed architectural overview of the main Android application located in the `app/` directory. It is intended to be a supplement to the main `AGENTS.md` file.
+This document provides a detailed architectural overview of the main Android application located in the `app/` directory. It supplements the full specification in `docs/HYMNAL_SPEC.md`.
 
 For *what* the app does (exact display rules, search behaviour, settings, data quirks), see [`HYMNAL_SPEC.md`](./HYMNAL_SPEC.md). This document is about *how the code is organized*.
 

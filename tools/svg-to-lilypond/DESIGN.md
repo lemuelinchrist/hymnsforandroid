@@ -23,7 +23,7 @@ into a **LilyPond source file (`.ly`)**. Requirements:
 3. **Machine-readable.** Other formats (MusicXML, ABC, MIDI) can be derived from the same intermediate
    model.
 4. **Repeatable for future files.** New SVGs keep arriving from hymnal.net syncs, so conversion must be a
-   deterministic script, wrapped in a Claude skill (§12). It must not depend on case-by-case judgement.
+   deterministic script with a fixed run procedure (§12). It must not depend on case-by-case judgement.
 
 Non-goal: OCR or vision models. `music-transcriber/` tried that and was unreliable. These SVGs are vector
 output with exact coordinates, so no recognition guesswork is needed.
@@ -478,15 +478,13 @@ Still open (not fixed):
 
 ---
 
-## 12. Claude skill for future files (planned)
+## 12. Run procedure for future files
 
 New SVGs arrive via the hymnal.net sync (`HymnalNetExtractor` → `databaseProvisioner/data/{pianoSvg,guitarSvg}/`
-→ copied into `app/src/main/assets/`). The skill makes converting them a single step.
+→ copied into `app/src/main/assets/`). The procedure makes converting them a single step.
 
-- **Location:** `.claude/skills/svg-to-lilypond/SKILL.md`, alongside the existing `hymn-provisioning`
-  skill.
 - **Trigger:** "convert new sheet music", "make .ly for NS1162", or after a New Songs sync.
-- **Steps** (the skill only orchestrates; all logic lives in `tools/`):
+- **Steps** (the procedure only orchestrates; all logic lives in `tools/`):
   1. `python3 tools/svg-to-lilypond/tools/convert.py <svg files or hymn ids>`. Runs A→E and writes
      `.ly` + IR + a verification report.
   2. Read the report. For each failure, show the user the original and re-rendered side by side
@@ -523,7 +521,7 @@ New SVGs arrive via the hymnal.net sync (`HymnalNetExtractor` → `databaseProvi
    (§5) passes.
 4. Guitar variant + V7. Full-corpus run, failure report, fix loop.
 5. MusicXML/ABC export from IR (optional) and V4 MIDI check.
-6. Write the skill (§12) and document in `AGENTS.md`.
+6. Write the run procedure (§12).
 
 ---
 
@@ -663,13 +661,12 @@ over the IR with the music font shipped once. This supersedes the font-route dec
 > bar, so re-run at least those (compute the list from `build/ir`) before trusting the 9 / 9 result.
 >
 > **Continuing on another machine.** `git switch media/work` (branch on GitHub, not merged to master). Needs
-> LilyPond 2.24.x, rsvg-convert, ImageMagick, sqlite3 and Python 3 with numpy, Pillow, fontTools (see the skill file
-> `.claude/skills/svg-to-lilypond/SKILL.md`). `build/` is not in git: to look at a sheet run
+> LilyPond 2.24.x, rsvg-convert, ImageMagick, sqlite3 and Python 3 with numpy, Pillow, fontTools. `build/` is not in git: to look at a sheet run
 > `cd svg-to-lilypond && python3 tools/convert.py --variant piano svg/pianoSvg/NS349.svg`
 > then `python3 tools/compare_png.py NS349` and open `build/compare/piano_NS349.png` (left = original, right = ours).
 > `python3 tools/regress.py -j 4` (69 sheets, ~3 min) must print `69/69 as expected` after any change to the tools.
-> Glyph shapes can differ with the LilyPond version: if a new version reports `unknown glyph ids`, follow the skill file
-> section 4. Not committed on purpose: `local.properties` (SDK path), signing keys.
+> Glyph shapes can differ with the LilyPond version: if a new version reports `unknown glyph ids`, re-run
+> `glyph_names.py` and update §3 (see §12). Not committed on purpose: `local.properties` (SDK path), signing keys.
 
 ### How to run
 `python3 tools/convert.py --group E [-j 14]` (piano), or `python3 tools/convert.py path/to/X.svg ...`.
@@ -1144,8 +1141,8 @@ Python 3.12 with fontTools/numpy/Pillow.
 - **2026-10-05 (media host, task 2):** app-readiness prototype: text-as-outline tool, size comparison, `\transpose` checked on 11 hymns; report in section 15.1.
 - **2026-10-05/06 (media host, task 3):** review tail worked class by class (bar sums, tuplet brackets, dots, key changes across systems, curves across line breaks, voltas, verse blocks). Final: piano 3,166/3,179, guitar 3,164/3,179; new tier `ACCEPT_SOURCE_BAR_SUM`; 13+15 sheets left with reasons. Task 4 list written. See section 18.
 - **2026-10-05 (session 2):** Built the converter (recognize / emit / verify / convert), tests and tools; findings in §18.
-  English piano 1,350/1,362 accepted; all groups piano 3,077/3,179 and guitar 3,068/3,179. Wrote the Claude skill
-  (`.claude/skills/svg-to-lilypond/SKILL.md`). Corrected an overstatement along the way: the first New Songs run had
+  English piano 1,350/1,362 accepted; all groups piano 3,077/3,179 and guitar 3,068/3,179. Wrote the run
+  procedure (§12). Corrected an overstatement along the way: the first New Songs run had
   counted sheets as accepted that lacked repeats and voltas; the coverage check was added to prevent that.
 - **2026-10-08:** Piano vs guitar measured on all 3,179 `ly/` pairs (§10.1). Lemuel decided: piano `.ly` only, guitar
   derived by a conservative conversion (§10.2), slightly busier E charts accepted. `tools/guitar_from_piano.py` written;

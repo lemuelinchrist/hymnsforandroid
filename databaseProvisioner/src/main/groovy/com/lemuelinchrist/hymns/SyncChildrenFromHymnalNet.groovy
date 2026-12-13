@@ -12,7 +12,7 @@ import com.lemuelinchrist.hymns.lib.beans.HymnsEntity
  *   JAVA_HOME=/home/lemue/.jdk ./gradlew :databaseProvisioner:runSyncChildren -Pfrom=1 -Pto=243
  *
  * Runs on the current DB (no importSql). Sheets and MIDI go to the staging folders (databaseProvisioner/data/...),
- * not the app; copy them over afterwards (see the hymn-provisioning skill).
+ * not the app; copy them over afterwards (see docs/LANGUAGE_PROVISIONING_GUIDE.md).
  *
  * - hymnal.net serves a fake page (another song's words and sheet) for a number it doesn't have, or when pages are
  *   fetched too fast. A real page links its own sheet (child0082_p.svg on c/82), so anything else is retried after a

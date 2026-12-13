@@ -102,7 +102,8 @@ To create a release build:
 
 This produces the APK in `app/build/outputs/apk/release/`, the Google Play bundle (`.aab`) in
 `app/build/outputs/bundle/release/`, and the iOS web version in `app/build/outputs/ios/`. Release signing needs
-`keystore.properties`. See `AGENTS.md` §7 for publishing a GitHub release.
+`keystore.properties`. Releases are published on GitHub (tag `vX.Y`) with the APK attached; afterwards the web app is
+deployed from master with `gh workflow run web-app.yml --ref master`.
 
 ## Rebuilding or Customizing the App
 

@@ -4,7 +4,7 @@
 Lists every video of the channel (yt-dlp, flat, one request) and compares it with
   * the matched recordings (recordings.tsv: rows with status `linked`), and
   * the known leftovers (recordings.tsv: every other status except `unmatched`: songs not in the database, unavailable videos, non-songs, duplicates).
-Anything else is new (a new album or a song we missed): run the match-youtube-songs skill on it.
+Anything else is new (a new album or a song we missed): match it to hymns (see README.md).
 
   python3 tools/youtube-monitor/check_channel.py [--ytdlp PATH] [--videos videos.txt] [--json out.json]
 

@@ -1,6 +1,6 @@
 # YouTube channel monitor
 
-**`recordings.tsv` is the one file** (Lemuel 2026-11-23): the database import, the checkers and the download scripts all read it. The status, hymns, link label and note of a row are edited in this file by hand (or by the match-youtube-songs skill) and kept by `build_recordings.py`. `NycypcdYoutube.txt`, the `*_known.tsv` files and `link_meta.py` are gone.
+**`recordings.tsv` is the one file** (Lemuel 2026-11-23): the database import, the checkers and the download scripts all read it. The status, hymns, link label and note of a row are edited in this file by hand (or by the matching review tools) and kept by `build_recordings.py`. `NycypcdYoutube.txt`, the `*_known.tsv` files and `link_meta.py` are gone.
 
 `check_channel.py` compares the NYCYPCD channel (the recordings linked to hymns) with what the hymnal has accounted for,
 so a new album or a missed song shows up. It lists the channel with `yt-dlp --flat-playlist` (one request; install
@@ -14,7 +14,7 @@ caches its tracks in `nycypcd_releases.tsv`; without it only the Videos tab is c
 `match_titles.py` matches the NEW ones to hymns by title (see its header).
 
 Exit 0 = all accounted for, 1 = new videos listed, 2 = channel not listable. New videos go through the
-`match-youtube-songs` skill; after the review give them their status in `recordings.tsv`.
+matching review; after the review give them their status in `recordings.tsv`.
 
 To check **all 8 monitored channels** (NYCYPCD, the three `- Topic` channels, Joseph's Storehouses, Melody of Lilies, 臺灣福音書房 official, and HymnsForAndroid; excluding Hymn Singing):
 
@@ -49,4 +49,4 @@ Run `python3 -I tools/youtube-monitor/sync_editor_links.py spanish --dry-run` to
 
 ## Updating HymnsForAndroid descriptions and titles
 
-`update_descriptions.py` updates the title (`<title> - <ID>`) and description (web app link, sheet music note when `app/src/main/assets/sheetMei/<ID>.mei` exists, and lyrics from `hymns.sqlite`) of `HymnsForAndroid` videos in `recordings.tsv` via the YouTube Data API v3. See the `match-youtube-songs` skill for credentials, venv setup, and usage (`--video <ID> --show`, `--apply`).
+`update_descriptions.py` updates the title (`<title> - <ID>`) and description (web app link, sheet music note when `app/src/main/assets/sheetMei/<ID>.mei` exists, and lyrics from `hymns.sqlite`) of `HymnsForAndroid` videos in `recordings.tsv` via the YouTube Data API v3. It needs `google-api-python-client` and `google-auth-oauthlib`, an OAuth Desktop client in `~/.config/hymnsforandroid/client_secret.json` (YouTube Data API v3 enabled) and caches its token in `~/.config/hymnsforandroid/youtube_token.json`, both outside the repo. Usage: `--video <ID> --show` (dry run), `--video <ID> --apply` (one video), `--apply` (all; unchanged videos are skipped, each update costs 50 quota units).

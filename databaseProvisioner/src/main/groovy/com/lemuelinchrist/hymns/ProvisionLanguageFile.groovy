@@ -158,7 +158,7 @@ class ProvisionLanguageFile {
     }
 
     // the parent, in order of preference: English or New Songs, then Be Filled, then traditional Chinese (C, CS),
-    // never simplified Chinese (the hymn-provisioning skill, "Which hymn is the parent")
+    // never simplified Chinese (docs/database_spec.md, "Choosing Between Parent and Related")
     static String parentOf(Collection<String> related) {
         for (String pattern : ['(E|NS)[0-9]+', 'BF[0-9]+', '(C|CS)[0-9]+']) {
             String parent = related.find { it.matches(pattern) }

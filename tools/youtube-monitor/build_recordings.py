@@ -9,7 +9,7 @@ t.txt: lines `album id|album name|video id|title` (list the albums with topic_al
 `yt-dlp --flat-playlist --print "%(playlist_id)s|%(playlist_title)s|%(id)s|%(title)s" <playlist url>`).
 New video ids are added with status `unmatched` (existing rows keep everything). Since 2026-11-23 this file is the one source of truth: the
 status (`linked`, `unmatched`, `duplicate`, `not-in-database`, `other-language`, `pending-translation`, `not-a-song`, `kids-series`, `unavailable`, `new-tune`),
-the hymns and the link label of a row are edited here by hand (or by the skills) and kept by this script; the database importer
+the hymns and the link label of a row are edited here by hand (or by the review tools) and kept by this script; the database importer
 (databaseProvisioner ImportNycypcdYoutube) reads the `linked` rows. The old NycypcdYoutube.txt and *_known.tsv files are no longer read.
 Columns: video id, status, hymns, link label, album, album id, channel, publisher/studio (blank when unknown), title, note,
 platform (youtube / soundcloud), url, instrumental (1 or empty), language (the language the recording is sung in, English name; see guess_language:

@@ -6,7 +6,6 @@ import com.lemuelinchrist.hymns.lib.beans.StanzaEntity
 
 /**
  *
- * @author Antigravity CLI
  * @since 2026-05-21
  *
  */

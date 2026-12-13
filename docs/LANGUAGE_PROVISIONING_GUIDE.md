@@ -210,4 +210,4 @@ sqlite3 app/src/main/assets/hymns.sqlite "SELECT no, text FROM stanza WHERE pare
 
 - **Stage specific files by name** (`git add sqlite/hymns.sql ...`), never `git add .` or `git add -A`.
 - **Never commit `.sqlite` files** (`app/src/main/assets/hymns.sqlite` and `sqlite/hymns.sqlite` are git-ignored; `sqlite/hymns.sql` is the tracked source of truth).
-- For building and publishing releases, see [`AGENTS.md`](../AGENTS.md) §7 ("Publishing a GitHub Release").
+- For building and publishing releases, see the [README](../README.md).

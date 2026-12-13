@@ -7,11 +7,6 @@ sqlite/nppBackup
 keystore.properties
 hymnsKey.jks
 
-# Antigravity CLI settings
-.antigravitycli/*
-!.antigravitycli/skills/
-!.antigravitycli/commands/
-
 # SQLite database artifacts
 app/src/main/assets/hymns.sqlite
 sqlite/hymns.sqlite
@@ -22,7 +17,7 @@ hymnsKey-new.jks
 # Experimental SVG Transcriber project
 music-transcriber/
 
-# Version reports live in Lemuel's Claude Docs (private), not in this public repo (2026-10-27)
+# Per-version reports are private, not in this public repo
 docs/v[0-9]*/
 
 # Contributors' original files (Word, PDF, the files they email): private, kept on this PC only
@@ -31,8 +26,18 @@ databaseProvisioner/src/main/resources/originals/
 # local secrets
 .env
 
-# Local Antigravity customizations (symlinks to .claude/skills and Claude local memory)
+# Local AI-assistant settings and notes (kept outside this repository)
 .agents/
+.antigravitycli/
+.claude/
+AGENTS.md
+ANTIGRAVITY.md
+CLAUDE.md
+CLAUDE.local.md
+GEMINI.md
+
+# Local SDK path (machine-specific)
+local.properties
 
 # Scratch files (CSV worklists, transcription drafts)
 /temp/
@@ -44,7 +49,3 @@ build/
 app/release/
 __pycache__/
 *.pyc
-.claude/commands/sync-hymns-library.md
-
-# Local-only skills (not committed)
-.claude/skills/load-song-in-editor/

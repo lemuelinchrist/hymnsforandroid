@@ -255,8 +255,8 @@ changes show up blue in the page.
 
 Every save also writes `<song>/leadsheet.mei`, the sheet in the form of the app's own sheets (`assets/sheetMei`: key
 as `key.sig`, chords with a `tstamp` and written with ♯ and ♭, as the other sheets do: the viewer's guitar view moves them by those signs; the viewer reads `#` and `b` too). It is always the lead sheet alone, whatever the page shows.
-`tools/hymn-midi/make_midi.py <song>/leadsheet.mei out.mid <bpm>` makes the piano MIDI from it (the `generate-midi`
-skill); copying it into the app (`sheetMei/<id>.mei`, the hymn's tune code, `res/raw/m<tune>.mid`) is a separate step.
+`tools/hymn-midi/make_midi.py <song>/leadsheet.mei out.mid <bpm>` makes the piano MIDI from it (see
+`tools/hymn-midi/`); copying it into the app (`sheetMei/<id>.mei`, the hymn's tune code, `res/raw/m<tune>.mid`) is a separate step.
 
 `leadsheet_to_midi.py <song>/leadsheet.json out.mid [bpm]` writes the melody and the left hand as a MIDI file (the editor's own
 playback, run under Node; used for a song's `res/raw/m<tune>.mid`).
