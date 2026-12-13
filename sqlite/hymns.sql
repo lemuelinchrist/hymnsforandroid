@@ -3,7 +3,7 @@ BEGIN TRANSACTION;
 CREATE TABLE SEQUENCE (SEQ_NAME VARCHAR(50) NOT NULL, SEQ_COUNT NUMBER(19), PRIMARY KEY (SEQ_NAME));
 INSERT INTO SEQUENCE VALUES('SEQ_GEN',X'3530');
 INSERT INTO SEQUENCE VALUES('stanza',434713);
-INSERT INTO SEQUENCE VALUES('link',184975);
+INSERT INTO SEQUENCE VALUES('link',184995);
 INSERT INTO SEQUENCE VALUES('related',X'36323439');
 CREATE TABLE IF NOT EXISTS "hymns" (
 	 "_id" VARCHAR NOT NULL,
@@ -39049,12 +39049,6 @@ INSERT INTO stanza VALUES('C1006','2','救贖是照法理完成，<br/>拯救是
 INSERT INTO stanza VALUES('C1006','3','法理使我得祢稱義，<br/>生機使我與祢合一：<br/>將我重生成為神人，<br/>將我聖化全人更新。<br/>',NULL,22877,3);
 INSERT INTO stanza VALUES('C1006','4','將我變化模成榮形，<br/>新陳代謝顯於生命；<br/>生命成熟長大成人，<br/>同人配搭建成一身。<br/>',NULL,22878,4);
 INSERT INTO stanza VALUES('C1006','5','身體得贖，進入榮耀，<br/>兒子名分達到至高；<br/>與祢相調，互為居所，<br/>聖城撒冷成我詩歌。<br/>',NULL,22879,5);
-INSERT INTO stanza VALUES('C5001','1','不是水，不是土，乃是鹽；<br/>不屬海，不屬地，乃屬天；<br/>脫盡了敗壞的邪惡性情，<br/>脫盡了受造的天然生命；<br/>性質純潔，形色清日，<br/>留此是爲除人敗壞。<br/>願主保守不爲世事所累，<br/>一直不失屬天清潔之味，<br/>好顯出功用免遭人的踐踏，<br/>到恩主來時得賞不至受罰。<br/>',NULL,434714,1);
-INSERT INTO stanza VALUES('C5001','2','超過鬼，超過人，原是光；<br/>遠離海，遠離地，居山上；<br/>脫開了罪惡的淹沒侵襲，<br/>脫開了生活的困擾遮蔽；<br/>不在斗底，乃在燈臺，<br/>爲要使光照出四外。<br/>願靠恩主在此儆醒豫備，<br/>一直不離山上高超地位，<br/>好盡到職事消除人世黑暗，<br/>到進入國度仍能發光燦爛。<br/>',NULL,434715,2);
-INSERT INTO stanza VALUES('C1007','1','有時偶是青天，經常是有黑雲；<br/>我曾偶然午夜歌唱甘甜，經常不發音韻；<br/>雖然偶晴，但是經常是陰，迫我學習忍耐，<br/>迫我不能不來尋求神心，神的喜愛。<br/>有時四圍乾渴，清涼何其難得；<br/>你杖要打到多沉重，苛刻，方有可喝？<br/>你火要燒到多高熱通紅，方算試煉完全？<br/>你手須刺多深，須扎多痛，方能吸出甘甜？<br/>',NULL,434716,1);
-INSERT INTO stanza VALUES('C1007','2','有時需要荊刺，方能顯你能力；<br/>我曾輾轉接近死亡，喪失，無眠，無食，無寄。<br/>有時我須喪失我的所有，方能完全自由；<br/>我曾莫名一文，未向人求，相信不憂。<br/>有時也有爭鬥，弟兄反對弟兄，<br/>誰都想要打出最重拳頭，誰都洶洶；<br/>我曾閉戶謝客向你唱詩，知道你心最痛，<br/>知道我的，不比你的，損失；學習苦難交通。<br/>',NULL,434717,2);
-INSERT INTO stanza VALUES('C1007','3','現今已過一生，年日逐日飛滾，<br/>安坐你前，我聽『時間』步聲，使我感覺黃昏；<br/>冷月在上正在逐漸虧減，此生也在折扣；<br/>前面黑雲已經沒有幾片，大都落後；<br/>我的將來正在將我已過割分；<br/>每個消逝年日，正漸解開此生糾紛；<br/>一切『可見』正漸下沉失光，『不見』正在顯露；<br/>我的盼望正向上面仰望，我心與它同路。<br/>',NULL,434718,3);
-INSERT INTO stanza VALUES('C1007','4','回顧一生境遇：日成月，月成年，<br/>年成一生，一生來而又去，不久將到終點；<br/>回頭來看起點，那個更甜？到底，乃是朝日？<br/>還是落日？落日更近你面！更近你室！<br/>我等你的回來，我心已漸無能，<br/>我眼已漸昏花，我將離開此生帳棚；<br/>環山笑容正在招我安歇，我漸脫離累贅，<br/>我的捆綁好像都在溶解，我歸，我要即歸。<br/>',NULL,434719,4);
 INSERT INTO stanza VALUES('E1403','1','The heavens God’s glory declare,<br/>And the sky His work proclaimeth;<br/>Day unto day their speech pours forth<br/>To farthest reaches of the earth.<br/>God’s attributes, eternal pow’r<br/>By creation are thus made known;<br/>Things human eyes can’t realize<br/>By things He created are shown.<br/>',NULL,22880,1);
 INSERT INTO stanza VALUES('E1403','2','The living Creator of all<br/>Did not leave Himself without witness,<br/>With grace and harvest bounteous,<br/>He fills our hearts with gladness.<br/>Heav’n sends down rain, earth brings forth grain—<br/>As bestowed from God, living, true;<br/>Ye clothed, sustained, enjoying grace,<br/>Be mindful of Him who made you.<br/>',NULL,22881,2);
 INSERT INTO stanza VALUES('E1403','3','The Lord of all heaven and earth,<br/>Life and breath to all men giveth;<br/>Their boundaries and seasons sets<br/>That groping they might find Him yet.<br/>God—hidden, unseen mystery—<br/>Universal secret is He;<br/>All men must learn, this truth discern,<br/>Creation’s true meaning to see.<br/>',NULL,22882,3);
@@ -64662,12 +64656,6 @@ INSERT INTO stanza VALUES('Z1006','2','救赎是照法理完成，<br/>拯救是
 INSERT INTO stanza VALUES('Z1006','3','法理使我得祢称义，<br/>生机使我与祢合一：<br/>将我重生成为神人，<br/>将我圣化全人更新。<br/>','',59977,3);
 INSERT INTO stanza VALUES('Z1006','4','将我变化模成荣形，<br/>新陈代谢显于生命；<br/>生命成熟长大成人，<br/>同人配搭建成一身。<br/>','',59978,4);
 INSERT INTO stanza VALUES('Z1006','5','身体得赎，进入荣耀，<br/>儿子名分达到至高；<br/>与祢相调，互为居所，<br/>圣城撒冷成我诗歌。<br/>','',59979,5);
-INSERT INTO stanza VALUES('Z5001','1','不是水，不是土，乃是盐；<br/>不属海，不属地，乃属天；<br/>脱尽了败坏的邪恶性情，<br/>脱尽了受造的天然生命；<br/>性质纯洁，形色清日，<br/>留此是为除人败坏。<br/>愿主保守不为世事所累，<br/>一直不失属天清洁之味，<br/>好显出功用免遭人的践踏，<br/>到恩主来时得赏不至受罚。<br/>','',434720,1);
-INSERT INTO stanza VALUES('Z5001','2','超过鬼，超过人，原是光；<br/>远离海，远离地，居山上；<br/>脱开了罪恶的淹没侵袭，<br/>脱开了生活的困扰遮蔽；<br/>不在斗底，乃在灯台，<br/>为要使光照出四外。<br/>愿靠恩主在此儆醒豫备，<br/>一直不离山上高超地位，<br/>好尽到职事消除人世黑暗，<br/>到进入国度仍能发光灿烂。<br/>','',434721,2);
-INSERT INTO stanza VALUES('Z1007','1','有时偶是青天，经常是有黑云；<br/>我曾偶然午夜歌唱甘甜，经常不发音韵；<br/>虽然偶晴，但是经常是阴，迫我学习忍耐，<br/>迫我不能不来寻求神心，神的喜爱。<br/>有时四围干渴，清凉何其难得；<br/>你杖要打到多沉重，苛刻，方有可喝？<br/>你火要烧到多高热通红，方算试炼完全？<br/>你手须刺多深，须扎多痛，方能吸出甘甜？<br/>','',434722,1);
-INSERT INTO stanza VALUES('Z1007','2','有时需要荆刺，方能显你能力；<br/>我曾辗转接近死亡，丧失，无眠，无食，无寄。<br/>有时我须丧失我的所有，方能完全自由；<br/>我曾莫名一文，未向人求，相信不忧。<br/>有时也有争斗，弟兄反对弟兄，<br/>谁都想要打出最重拳头，谁都汹汹；<br/>我曾闭户谢客向你唱诗，知道你心最痛，<br/>知道我的，不比你的，损失；学习苦难交通。<br/>','',434723,2);
-INSERT INTO stanza VALUES('Z1007','3','现今已过一生，年日逐日飞滚，<br/>安坐你前，我听『时间』步声，使我感觉黄昏；<br/>冷月在上正在逐渐亏减，此生也在折扣；<br/>前面黑云已经没有几片，大都落后；<br/>我的将来正在将我已过割分；<br/>每个消逝年日，正渐解开此生纠纷；<br/>一切『可见』正渐下沉失光，『不见』正在显露；<br/>我的盼望正向上面仰望，我心与它同路。<br/>','',434724,3);
-INSERT INTO stanza VALUES('Z1007','4','回顾一生境遇：日成月，月成年，<br/>年成一生，一生来而又去，不久将到终点；<br/>回头来看起点，那个更甜？到底，乃是朝日？<br/>还是落日？落日更近你面！更近你室！<br/>我等你的回来，我心已渐无能，<br/>我眼已渐昏花，我将离开此生帐棚；<br/>环山笑容正在招我安歇，我渐脱离累赘，<br/>我的捆绑好像都在溶解，我归，我要即归。<br/>','',434725,4);
 INSERT INTO stanza VALUES('ZS330','1','让我伫立祢背后，主！<br/>让我挨着祢的脚哭，<br/>让我头发擦拭祢足，<br/>让我香膏，为着祢<br/>全然倒出。<br/><br/>我爱祢！爱祢主耶稣！<br/>为祢甘愿枉费，一无所顾。<br/>从我玉瓶倾倒香膏，<br/>为祢身、祢头、祢脚，<br/>为祢─挚爱主，我爱，祢耶稣！<br/>','',59980,1);
 INSERT INTO stanza VALUES('ZS330','2','我将贵重膏油取出，<br/>膏抹我所至爱的主；<br/>在祢脚前我今俯伏，<br/>膏油芬芳，因着爱，<br/>漫溢四处。<br/><br/>我爱祢！爱祢主耶稣！<br/>为祢甘愿枉费，一无所顾。<br/>从我玉瓶倾倒香膏，<br/>为祢身、祢头、祢脚，<br/>为祢─挚爱主，我爱，祢耶稣！<br/>','',59981,2);
 INSERT INTO stanza VALUES('ZS330','3','人说祢若凡事知道，<br/>必知是谁在摸祢脚；<br/>是的，我罪实不可告，<br/>不配摸祢，还妄想<br/>献上香膏。<br/><br/>但我爱。。。爱祢，主耶稣！<br/>爱深是因多得赦罪之故。<br/>从我玉瓶倾倒香膏，<br/>为祢身、祢头、祢脚，<br/>为祢─挚爱主，我爱，祢耶稣！<br/>','',59982,3);
@@ -116866,6 +116854,18 @@ INSERT INTO stanza VALUES('SW93','2','Ninakaa na Yesu Mfalme;<br/>Anakaa na wali
 INSERT INTO stanza VALUES('SW93','3','Ninakaa na Mfalme kwa kazi,<br/>Nina sehemu mpango Wake,<br/>Kuleta Duniani Ufalme,<br/>Na kuutangaza wokovu Wake.<br/>Dunia, kazi; thawabu;<br/>Upuzi na hasara hesabu;<br/>Kazi yangu ni kazi Yake,<br/>Msaalaba ni ujumbe wangu.<br/>',NULL,434711,3);
 INSERT INTO stanza VALUES('SW93','4','Ninakaa na Mfalme; kazi,<br/>Kazi ni Yake, si yangu;<br/>Anapanga, kuniandaa,<br/>Nguvu za kiungu ''nijaza<br/>Wajibu kawa furaha,<br/>Maombi ni sifa napoimba;<br/>Ninakaa na Mfalme wangu,<br/>Na kufanya kazi kwa nguvu za Mfalme.<br/>',NULL,434712,4);
 INSERT INTO stanza VALUES('SW93','5','Kwa kazi tutakaa na Mfalme,<br/>Mwaka kazi fanya kila siku,<br/>Labda kabla haujaisha,<br/>Utukufu Mfalme Taonekana<br/>Oh, basi ananikumbatia<br/>Oh, basi kazi bora zaidi<br/>Tutakaa na Mfalme kwa kazi,<br/>Katika furaha isiyo na mwisho!<br/>',NULL,434713,5);
+INSERT INTO stanza VALUES('C5001','1','不是水，不是土，乃是鹽；<br/>不屬海，不屬地，乃屬天；<br/>脫盡了敗壞的邪惡性情，<br/>脫盡了受造的天然生命；<br/>性質純潔，形色清日，<br/>留此是爲除人敗壞。<br/>願主保守不爲世事所累，<br/>一直不失屬天清潔之味，<br/>好顯出功用免遭人的踐踏，<br/>到恩主來時得賞不至受罰。<br/>',NULL,434714,1);
+INSERT INTO stanza VALUES('C5001','2','超過鬼，超過人，原是光；<br/>遠離海，遠離地，居山上；<br/>脫開了罪惡的淹沒侵襲，<br/>脫開了生活的困擾遮蔽；<br/>不在斗底，乃在燈臺，<br/>爲要使光照出四外。<br/>願靠恩主在此儆醒豫備，<br/>一直不離山上高超地位，<br/>好盡到職事消除人世黑暗，<br/>到進入國度仍能發光燦爛。<br/>',NULL,434715,2);
+INSERT INTO stanza VALUES('C1007','1','有時偶是青天，經常是有黑雲；<br/>我曾偶然午夜歌唱甘甜，經常不發音韻；<br/>雖然偶晴，但是經常是陰，迫我學習忍耐，<br/>迫我不能不來尋求神心，神的喜愛。<br/>有時四圍乾渴，清涼何其難得；<br/>你杖要打到多沉重，苛刻，方有可喝？<br/>你火要燒到多高熱通紅，方算試煉完全？<br/>你手須刺多深，須扎多痛，方能吸出甘甜？<br/>',NULL,434716,1);
+INSERT INTO stanza VALUES('C1007','2','有時需要荊刺，方能顯你能力；<br/>我曾輾轉接近死亡，喪失，無眠，無食，無寄。<br/>有時我須喪失我的所有，方能完全自由；<br/>我曾莫名一文，未向人求，相信不憂。<br/>有時也有爭鬥，弟兄反對弟兄，<br/>誰都想要打出最重拳頭，誰都洶洶；<br/>我曾閉戶謝客向你唱詩，知道你心最痛，<br/>知道我的，不比你的，損失；學習苦難交通。<br/>',NULL,434717,2);
+INSERT INTO stanza VALUES('C1007','3','現今已過一生，年日逐日飛滾，<br/>安坐你前，我聽『時間』步聲，使我感覺黃昏；<br/>冷月在上正在逐漸虧減，此生也在折扣；<br/>前面黑雲已經沒有幾片，大都落後；<br/>我的將來正在將我已過割分；<br/>每個消逝年日，正漸解開此生糾紛；<br/>一切『可見』正漸下沉失光，『不見』正在顯露；<br/>我的盼望正向上面仰望，我心與它同路。<br/>',NULL,434718,3);
+INSERT INTO stanza VALUES('C1007','4','回顧一生境遇：日成月，月成年，<br/>年成一生，一生來而又去，不久將到終點；<br/>回頭來看起點，那個更甜？到底，乃是朝日？<br/>還是落日？落日更近你面！更近你室！<br/>我等你的回來，我心已漸無能，<br/>我眼已漸昏花，我將離開此生帳棚；<br/>環山笑容正在招我安歇，我漸脫離累贅，<br/>我的捆綁好像都在溶解，我歸，我要即歸。<br/>',NULL,434719,4);
+INSERT INTO stanza VALUES('Z5001','1','不是水，不是土，乃是盐；<br/>不属海，不属地，乃属天；<br/>脱尽了败坏的邪恶性情，<br/>脱尽了受造的天然生命；<br/>性质纯洁，形色清日，<br/>留此是为除人败坏。<br/>愿主保守不为世事所累，<br/>一直不失属天清洁之味，<br/>好显出功用免遭人的践踏，<br/>到恩主来时得赏不至受罚。<br/>','',434720,1);
+INSERT INTO stanza VALUES('Z5001','2','超过鬼，超过人，原是光；<br/>远离海，远离地，居山上；<br/>脱开了罪恶的淹没侵袭，<br/>脱开了生活的困扰遮蔽；<br/>不在斗底，乃在灯台，<br/>为要使光照出四外。<br/>愿靠恩主在此儆醒豫备，<br/>一直不离山上高超地位，<br/>好尽到职事消除人世黑暗，<br/>到进入国度仍能发光灿烂。<br/>','',434721,2);
+INSERT INTO stanza VALUES('Z1007','1','有时偶是青天，经常是有黑云；<br/>我曾偶然午夜歌唱甘甜，经常不发音韵；<br/>虽然偶晴，但是经常是阴，迫我学习忍耐，<br/>迫我不能不来寻求神心，神的喜爱。<br/>有时四围干渴，清凉何其难得；<br/>你杖要打到多沉重，苛刻，方有可喝？<br/>你火要烧到多高热通红，方算试炼完全？<br/>你手须刺多深，须扎多痛，方能吸出甘甜？<br/>','',434722,1);
+INSERT INTO stanza VALUES('Z1007','2','有时需要荆刺，方能显你能力；<br/>我曾辗转接近死亡，丧失，无眠，无食，无寄。<br/>有时我须丧失我的所有，方能完全自由；<br/>我曾莫名一文，未向人求，相信不忧。<br/>有时也有争斗，弟兄反对弟兄，<br/>谁都想要打出最重拳头，谁都汹汹；<br/>我曾闭户谢客向你唱诗，知道你心最痛，<br/>知道我的，不比你的，损失；学习苦难交通。<br/>','',434723,2);
+INSERT INTO stanza VALUES('Z1007','3','现今已过一生，年日逐日飞滚，<br/>安坐你前，我听『时间』步声，使我感觉黄昏；<br/>冷月在上正在逐渐亏减，此生也在折扣；<br/>前面黑云已经没有几片，大都落后；<br/>我的将来正在将我已过割分；<br/>每个消逝年日，正渐解开此生纠纷；<br/>一切『可见』正渐下沉失光，『不见』正在显露；<br/>我的盼望正向上面仰望，我心与它同路。<br/>','',434724,3);
+INSERT INTO stanza VALUES('Z1007','4','回顾一生境遇：日成月，月成年，<br/>年成一生，一生来而又去，不久将到终点；<br/>回头来看起点，那个更甜？到底，乃是朝日？<br/>还是落日？落日更近你面！更近你室！<br/>我等你的回来，我心已渐无能，<br/>我眼已渐昏花，我将离开此生帐棚；<br/>环山笑容正在招我安歇，我渐脱离累赘，<br/>我的捆绑好像都在溶解，我归，我要即归。<br/>','',434725,4);
 CREATE TABLE IF NOT EXISTS "link"
 (
 	"id" INTEGER NOT NULL,
@@ -117595,19 +117595,15 @@ INSERT INTO link VALUES(182423,'E904','soundcloud','NYCYPCD','https://soundcloud
 INSERT INTO link VALUES(182424,'NS592','youtube','NYCYPCD','https://www.youtube.com/watch?v=H18qqgkQoB4',1,'Steal Me Away',NULL);
 INSERT INTO link VALUES(182425,'NS375','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/let-us-come-forward',1,'Into My Heart',NULL);
 INSERT INTO link VALUES(182426,'NS569','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/the-spirit-and-the-bride-say-come-10',1,'I Am Coming Lord',NULL);
-INSERT INTO link VALUES(182427,'NS741','youtube','NYCYPCD','https://www.youtube.com/watch?v=aFUnUEbrM0Y',1,'The Comfort Abounds',NULL);
-INSERT INTO link VALUES(182428,'NS732','youtube','NYCYPCD','https://www.youtube.com/watch?v=uQSDd9F7Ndk',1,'The Comfort Abounds',NULL);
 INSERT INTO link VALUES(182429,'E1152','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/to-jesus-every-day',1,'Joy Unspeakable',NULL);
 INSERT INTO link VALUES(182430,'E1314','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/lord-thou-wilt-soon-appear',1,'Watch, Be Ready!',NULL);
 INSERT INTO link VALUES(182431,'E473','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/no-mortal-tongue-14',1,'How Lovely Is Thy Dwelling Place',NULL);
 INSERT INTO link VALUES(182432,'E852','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/thy-dwelling-place-o-lord-i-love-6',1,'How Lovely Is Thy Dwelling Place',NULL);
-INSERT INTO link VALUES(182433,'NS717','youtube','NYCYPCD','https://www.youtube.com/watch?v=U_WbiXdp5hU',1,'The Comfort Abounds',NULL);
 INSERT INTO link VALUES(182434,'NS696','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/the-jubilee-has-come-12',1,'This Is the Year of Jubilee!',NULL);
 INSERT INTO link VALUES(182435,'NS78','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/lord-jesus-youre-lovely',1,'I Am the Lord''s',NULL);
 INSERT INTO link VALUES(182436,'NS1003','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/to-the-church-of-god-9',1,'Overcome!',NULL);
 INSERT INTO link VALUES(182437,'NS10018','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/lord-ive-set-my-heart',1,'Just as I Am',NULL);
 INSERT INTO link VALUES(182438,'NS620','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/until-we-all-arrive',1,'Just as I Am',NULL);
-INSERT INTO link VALUES(182439,'NS711','youtube','NYCYPCD','https://www.youtube.com/watch?v=OevjEgrpRgQ',1,'The Comfort Abounds',NULL);
 INSERT INTO link VALUES(182440,'NS10046','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/i-bow-my-knees-unto-the-father',1,'Channels Only',NULL);
 INSERT INTO link VALUES(182441,'NS511','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/this-divine-power-8',1,'Overcome!',NULL);
 INSERT INTO link VALUES(182442,'NS694','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/eternal-blessing',1,'Watch, Be Ready!',NULL);
@@ -117625,8 +117621,6 @@ INSERT INTO link VALUES(182453,'E448','soundcloud','NYCYPCD','https://soundcloud
 INSERT INTO link VALUES(182454,'NS638','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/manna-from-heaven-1',1,'Steal Me Away',NULL);
 INSERT INTO link VALUES(182455,'NS618','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/if-we-have-an-affectionate-love',1,'Just as I Am',NULL);
 INSERT INTO link VALUES(182456,'E285','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/come-and-rejoice-with-me-1',1,'Steal Me Away',NULL);
-INSERT INTO link VALUES(182457,'NS725','youtube','NYCYPCD','https://www.youtube.com/watch?v=qYoe1oJfHoA',1,'The Comfort Abounds',NULL);
-INSERT INTO link VALUES(182458,'NS709','youtube','NYCYPCD','https://www.youtube.com/watch?v=rA4IshatjZk',1,'The Comfort Abounds',NULL);
 INSERT INTO link VALUES(182459,'NS394','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/the-living-vine-8',1,'I Am Coming Lord',NULL);
 INSERT INTO link VALUES(182460,'E960','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/my-king-shall-soon-come-back-again',1,'The Day Approaches',NULL);
 INSERT INTO link VALUES(182461,'E1198','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/a-mighty-flowing-out-is-god',1,'Love Unknown',NULL);
@@ -117657,7 +117651,6 @@ INSERT INTO link VALUES(182485,'NS438','soundcloud','NYCYPCD','https://soundclou
 INSERT INTO link VALUES(182486,'E381','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/fill-all-my-vision',1,'I Surrender All',NULL);
 INSERT INTO link VALUES(182487,'E395','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/o-jesus-christ-grow-thou-in-me',1,'I Surrender All',NULL);
 INSERT INTO link VALUES(182488,'NS612','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/im-not-of-this-world-anymore',1,'I Surrender All',NULL);
-INSERT INTO link VALUES(182489,'E708','youtube','NYCYPCD','https://www.youtube.com/watch?v=7pWj5LixjGU',1,'The Comfort Abounds',NULL);
 INSERT INTO link VALUES(182490,'BF441','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/full-salvation',1,'How Firm a Foundation',NULL);
 INSERT INTO link VALUES(182491,'E1135','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/oh-sanctify-us-lord',1,'Into My Heart',NULL);
 INSERT INTO link VALUES(182492,'E839','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/lord-thou-art-a-potter-skilled-1',1,'How Lovely Is Thy Dwelling Place',NULL);
@@ -117671,7 +117664,6 @@ INSERT INTO link VALUES(182499,'E1216','soundcloud','NYCYPCD','https://soundclou
 INSERT INTO link VALUES(182500,'NS506','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/choose-to-be-a-living-overcomer-13',1,'Overcome!',NULL);
 INSERT INTO link VALUES(182501,'NS302','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/draw-me-dear-lord',1,'Splendid Church Life!',NULL);
 INSERT INTO link VALUES(182502,'NS138','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/what-things-were-gains-to-me',1,'Into My Heart',NULL);
-INSERT INTO link VALUES(182503,'BF158','youtube','NYCYPCD','https://www.youtube.com/watch?v=f8BxpORgzwk',1,'The Comfort Abounds',NULL);
 INSERT INTO link VALUES(182504,'E1252','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/down-in-babylon-in-captivity',1,'Love Unknown',NULL);
 INSERT INTO link VALUES(182505,'E1291','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/at-the-end-of-lukes-gospel',1,'Love Unknown',NULL);
 INSERT INTO link VALUES(182506,'E172','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/i-cannot-breathe-enough-of-thee',1,'How Firm a Foundation',NULL);
@@ -117731,9 +117723,7 @@ INSERT INTO link VALUES(182559,'NS804','soundcloud','NYCYPCD','https://soundclou
 INSERT INTO link VALUES(182560,'E341','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/it-is-well-with-my-soul-8',1,'This Is the Year of Jubilee!',NULL);
 INSERT INTO link VALUES(182561,'NS286','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/we-have-a-father',1,'Joy Unspeakable',NULL);
 INSERT INTO link VALUES(182562,'NS99','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/mary-poured-our-her-love-offering',1,'Love Unknown',NULL);
-INSERT INTO link VALUES(182563,'NS288','youtube','NYCYPCD','https://www.youtube.com/watch?v=50afX6bAF0Y',1,'The Comfort Abounds',NULL);
 INSERT INTO link VALUES(182564,'NS246','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/though-i-love-you-lord',1,'Into My Heart',NULL);
-INSERT INTO link VALUES(182565,'NS708','youtube','NYCYPCD','https://www.youtube.com/watch?v=NURcZYzfKPY',1,'The Comfort Abounds',NULL);
 INSERT INTO link VALUES(182566,'BF152','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/hast-thou-heard-him',1,'Love Unknown',NULL);
 INSERT INTO link VALUES(182567,'E328','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/complete-in-thee',1,'Channels Only',NULL);
 INSERT INTO link VALUES(182568,'E371','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/i-need-thee-every-hour-9',1,'I Am Coming Lord',NULL);
@@ -117741,15 +117731,11 @@ INSERT INTO link VALUES(182569,'NS133','soundcloud','NYCYPCD','https://soundclou
 INSERT INTO link VALUES(182570,'NS496','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/gods-central-work-and-purpose-5',1,'How Lovely Is Thy Dwelling Place',NULL);
 INSERT INTO link VALUES(182571,'BF410','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/a-little-bird-i-am-6',1,'I Am Coming Lord',NULL);
 INSERT INTO link VALUES(182572,'BF133','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/gathered-in-thy-name-lord-jesus',1,'Joy Unspeakable',NULL);
-INSERT INTO link VALUES(182573,'NS718','youtube','NYCYPCD','https://www.youtube.com/watch?v=1OLlSirkHoU',1,'The Comfort Abounds',NULL);
-INSERT INTO link VALUES(182574,'NS202','youtube','NYCYPCD','https://www.youtube.com/watch?v=ACywXJ6fOtw',1,'The Comfort Abounds',NULL);
 INSERT INTO link VALUES(182575,'NS345','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/be-thou-my-vision',1,'Joy Unspeakable',NULL);
 INSERT INTO link VALUES(182576,'NS175','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/lord-theres-always-been-one-person',1,'Channels Only',NULL);
-INSERT INTO link VALUES(182577,'BF167','youtube','NYCYPCD','https://www.youtube.com/watch?v=sIrc_lS6QWg',1,'The Comfort Abounds',NULL);
 INSERT INTO link VALUES(182578,'E1263','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/theres-a-church-in-new-york-city',1,'Channels Only',NULL);
 INSERT INTO link VALUES(182579,'E812','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/i-come-to-thee-dear-lord',1,'Love Unknown',NULL);
 INSERT INTO link VALUES(182580,'NS23','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/lovers-of-christ-in-his-ascension',1,'How Firm a Foundation',NULL);
-INSERT INTO link VALUES(182581,'NS705','youtube','NYCYPCD','https://www.youtube.com/watch?v=wWfXMYM5Xu8',1,'The Comfort Abounds',NULL);
 INSERT INTO link VALUES(182582,'E1191','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/from-my-spirit-within',1,'Higher Ground',NULL);
 INSERT INTO link VALUES(182583,'BF177','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/something-every-heart-is-loving',1,'Higher Ground',NULL);
 INSERT INTO link VALUES(182584,'NS199','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/nearer-each-day',1,'Higher Ground',NULL);
@@ -117928,7 +117914,6 @@ INSERT INTO link VALUES(182756,'E552','soundcloud','Living Stream Ministry','htt
 INSERT INTO link VALUES(182757,'E271','soundcloud','Living Stream Ministry','https://soundcloud.com/livingstreamministry/of-the-spirit-born-in-spirit-1',1,'Enter the Veil',NULL);
 INSERT INTO link VALUES(182758,'E266','soundcloud','Living Stream Ministry','https://soundcloud.com/livingstreamministry/divine-anointing-in-me-1',1,'Enter the Veil',NULL);
 INSERT INTO link VALUES(182759,'E250','soundcloud','Living Stream Ministry','https://soundcloud.com/livingstreamministry/spring-up-well-with-water',1,'Enter the Veil',NULL);
-INSERT INTO link VALUES(182760,'E889','soundcloud','Living Stream Ministry','https://soundcloud.com/livingstreamministry/by-the-blood-of-christ-the-1',2,'Enter the Veil',NULL);
 INSERT INTO link VALUES(182761,'E880','soundcloud','Living Stream Ministry','https://soundcloud.com/livingstreamministry/to-the-foe-my-word-is-always-1',1,'Enter the Veil',NULL);
 INSERT INTO link VALUES(182762,'E579','soundcloud','Living Stream Ministry','https://soundcloud.com/livingstreamministry/jesus-i-am-resting-resting',1,'Lord of All Hope',NULL);
 INSERT INTO link VALUES(182763,'E631','soundcloud','Living Stream Ministry','https://soundcloud.com/livingstreamministry/if-id-know-christs-risen-power',1,'Lord of All Hope',NULL);
@@ -118575,7 +118560,6 @@ INSERT INTO link VALUES(183403,'SY173','soundcloud',NULL,'https://soundcloud.com
 INSERT INTO link VALUES(183404,'SY174','soundcloud',NULL,'https://soundcloud.com/user-944534727/cuando-ha-de-venir',1,NULL,NULL);
 INSERT INTO link VALUES(183405,'SY175','soundcloud',NULL,'https://soundcloud.com/user-952134958/tu-plan-senor',1,NULL,NULL);
 INSERT INTO link VALUES(183406,'SY176','soundcloud',NULL,'https://soundcloud.com/damarisleg/dios-es-triuno?in=oralia-hern-ndez/sets/amaras-al-senor',1,NULL,NULL);
-INSERT INTO link VALUES(183407,'SY177','soundcloud',NULL,'https://soundcloud.com/damarisleg/la-iglesia-edificacion-the',1,NULL,NULL);
 INSERT INTO link VALUES(183408,'SY18','soundcloud',NULL,'https://soundcloud.com/user116415537/recobra-mi-ser-w-wendy',1,NULL,NULL);
 INSERT INTO link VALUES(183409,'SY185','soundcloud',NULL,'https://soundcloud.com/user-497894694-364595996/2-pero-noe-hallo-favor',1,NULL,NULL);
 INSERT INTO link VALUES(183410,'SY187','soundcloud',NULL,'https://soundcloud.com/valen_torres/mateo-24-27-eypc-2019',1,NULL,NULL);
@@ -118760,7 +118744,6 @@ INSERT INTO link VALUES(183588,'SY70','youtube',NULL,'https://www.youtube.com/wa
 INSERT INTO link VALUES(183589,'SY84','youtube',NULL,'https://www.youtube.com/watch?v=PZ2PZoXbK6o',1,NULL,NULL);
 INSERT INTO link VALUES(183590,'SY94','youtube',NULL,'https://www.youtube.com/watch?v=Zs7JyaAX2PU',1,NULL,NULL);
 INSERT INTO link VALUES(183591,'SY123','youtube',NULL,'https://www.youtube.com/watch?v=zt7S4nS3xQI',1,NULL,NULL);
-INSERT INTO link VALUES(183592,'SY177','youtube',NULL,'https://www.youtube.com/watch?v=oX79NNoNaLI',2,NULL,NULL);
 INSERT INTO link VALUES(183593,'SY178','youtube',NULL,'https://www.youtube.com/watch?v=gAvI7Il3EV4',1,NULL,NULL);
 INSERT INTO link VALUES(183594,'SY200','youtube',NULL,'https://www.youtube.com/watch?v=Q2D1SIaFPzU',1,NULL,NULL);
 INSERT INTO link VALUES(183595,'SY231','youtube',NULL,'https://www.youtube.com/watch?v=rShNw84oFik',1,NULL,NULL);
@@ -119002,7 +118985,6 @@ INSERT INTO link VALUES(183830,'NS970','soundcloud','Melody of Lilies','https://
 INSERT INTO link VALUES(183831,'NS783','youtube','Melody of Lilies','https://www.youtube.com/watch?v=xT35lawLVII',2,'Banner Songs',NULL);
 INSERT INTO link VALUES(183832,'BF588','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/god-desires-nazarites',1,'Formed into an Army—Numbers Banner Songs',NULL);
 INSERT INTO link VALUES(183833,'NS870','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/gods-economy-is-to-work-himself-into-us',1,'God''s Economy Is to Work Himself into Us (Banner Song)',NULL);
-INSERT INTO link VALUES(183834,'NS806','youtube','Melody of Lilies','https://www.youtube.com/watch?v=d6u5gtsd0XQ',1,'God''s Purpose in Dealings (Banner Song)',NULL);
 INSERT INTO link VALUES(183835,'BF589','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/grant-me-your-mercy',1,'Treasure Within',NULL);
 INSERT INTO link VALUES(183836,'NS1047','youtube','Melody of Lilies','https://www.youtube.com/watch?v=SueTwfUXKNg',1,'I''m Your Vessel',NULL);
 INSERT INTO link VALUES(183837,'NS843','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/if-we-have-the-lords-presence',1,'If We Have the Lord''s Presence (Banner Song)',NULL);
@@ -119024,7 +119006,6 @@ INSERT INTO link VALUES(183852,'BF602','soundcloud','Melody of Lilies','https://
 INSERT INTO link VALUES(183853,'NS788','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/you-are-the-way',1,'You Are the Way',NULL);
 INSERT INTO link VALUES(183854,'NS974','youtube','Melody of Lilies','https://www.youtube.com/watch?v=hwFCJ360eO4',1,'Love Prevails',NULL);
 INSERT INTO link VALUES(183855,'NS542','youtube','Melody of Lilies','https://www.youtube.com/watch?v=QNWYeO7qBzk',2,NULL,NULL);
-INSERT INTO link VALUES(183856,'NS886','youtube','Melody of Lilies','https://www.youtube.com/watch?v=T5g_QIRAt28',1,'Scripture Song - Do Not Be Fashioned According to This Age (Romans 12:2)',NULL);
 INSERT INTO link VALUES(183857,'NS884','youtube','Melody of Lilies','https://www.youtube.com/watch?v=-lLdL1X2xF0',1,NULL,NULL);
 INSERT INTO link VALUES(183858,'NS948','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/look-away-unto-jesus-5',1,'Look Away Unto Jesus',NULL);
 INSERT INTO link VALUES(183859,'NS897','youtube','Melody of Lilies','https://www.youtube.com/watch?v=-UCLR_H6VGQ',1,NULL,NULL);
@@ -119236,7 +119217,6 @@ INSERT INTO link VALUES(184064,'E669','soundcloud',NULL,'https://soundcloud.com/
 INSERT INTO link VALUES(184065,'E676','soundcloud','Arlington Students','https://soundcloud.com/hymnstream/all-thy-griefs-by-him-are',1,'Arlington Students',NULL);
 INSERT INTO link VALUES(184066,'E719','soundcloud',NULL,'https://soundcloud.com/hymnstream/like-a-river-glorious',1,'Our God Reigns',NULL);
 INSERT INTO link VALUES(184067,'BF423','soundcloud',NULL,'https://soundcloud.com/hymnstream/when-thou-wakest-in-the-morning',2,'Day By Day',NULL);
-INSERT INTO link VALUES(184068,'E889','soundcloud',NULL,'https://soundcloud.com/hymnstream/by-the-blood-of-christ-the',3,'And They Overcame',NULL);
 INSERT INTO link VALUES(184069,'E893','soundcloud',NULL,'https://soundcloud.com/hymnstream/conflict-today-is-fierce',2,'And They Overcame',NULL);
 INSERT INTO link VALUES(184070,'E1006','soundcloud','Hymn CDs','https://soundcloud.com/hymnstream/there-is-a-fountain-hymn-1006',2,'I''m Gonna Praise God',NULL);
 INSERT INTO link VALUES(184071,'BF430','soundcloud',NULL,'https://soundcloud.com/hymnstream/what-can-wash-away-my-sin',1,'And They Overcame',NULL);
@@ -120143,7 +120123,26 @@ INSERT INTO link VALUES(184971,'BF99','youtube',NULL,'https://www.youtube.com/wa
 INSERT INTO link VALUES(184972,'E1238','youtube',NULL,'https://www.youtube.com/watch?v=GxkpC4OkKzU',1,'God''s Hidden Secret',NULL);
 INSERT INTO link VALUES(184973,'E309','youtube',NULL,'https://www.youtube.com/watch?v=n8dkbAvMnPA',3,'God''s Hidden Secret',NULL);
 INSERT INTO link VALUES(184974,'BF542','youtube',NULL,'https://www.youtube.com/watch?v=a0JoRkYZl9Y',1,'God''s Hidden Secret',NULL);
-INSERT INTO link VALUES(184975,'BF596','youtube','Melody of Lilies','https://www.youtube.com/watch?v=rqZ8Ty8XJq8',1,'Treasure Within',NULL);
+INSERT INTO link VALUES(184976,'NS741','soundcloud','NYCYPCD','https://soundcloud.com/melodyoflilies/mercys-vessel',1,'The Comfort Abounds',NULL);
+INSERT INTO link VALUES(184977,'NS732','soundcloud','NYCYPCD','https://soundcloud.com/melodyoflilies/trust-and-believe',1,'The Comfort Abounds',NULL);
+INSERT INTO link VALUES(184978,'NS717','soundcloud','NYCYPCD','https://soundcloud.com/melodyoflilies/from-the-head-to-the-body',1,'The Comfort Abounds',NULL);
+INSERT INTO link VALUES(184979,'NS711','soundcloud','NYCYPCD','https://soundcloud.com/melodyoflilies/we-do-not-lose-heart',1,'The Comfort Abounds',NULL);
+INSERT INTO link VALUES(184980,'NS725','soundcloud','NYCYPCD','https://soundcloud.com/melodyoflilies/my-grace-is-sufiicient',1,'The Comfort Abounds',NULL);
+INSERT INTO link VALUES(184981,'NS709','soundcloud','NYCYPCD','https://soundcloud.com/melodyoflilies/in-nothing-be-anxious',1,'The Comfort Abounds',NULL);
+INSERT INTO link VALUES(184982,'E708','soundcloud','NYCYPCD','https://soundcloud.com/melodyoflilies/fresh-as-the-dew',1,'The Comfort Abounds',NULL);
+INSERT INTO link VALUES(184983,'BF158','soundcloud','NYCYPCD','https://soundcloud.com/melodyoflilies/in-the-church-of-jesus',1,'The Comfort Abounds',NULL);
+INSERT INTO link VALUES(184984,'NS288','soundcloud','NYCYPCD','https://soundcloud.com/melodyoflilies/whatever-may-happen',1,'The Comfort Abounds',NULL);
+INSERT INTO link VALUES(184985,'NS708','soundcloud','NYCYPCD','https://soundcloud.com/melodyoflilies/the-comfort-abounds',1,'The Comfort Abounds',NULL);
+INSERT INTO link VALUES(184986,'NS718','soundcloud','NYCYPCD','https://soundcloud.com/melodyoflilies/all-things-work-together',1,'The Comfort Abounds',NULL);
+INSERT INTO link VALUES(184987,'NS202','soundcloud','NYCYPCD','https://soundcloud.com/melodyoflilies/lord-look-into-me',1,'The Comfort Abounds',NULL);
+INSERT INTO link VALUES(184988,'BF167','soundcloud','NYCYPCD','https://soundcloud.com/melodyoflilies/if-the-path-i-travel',1,'The Comfort Abounds',NULL);
+INSERT INTO link VALUES(184989,'NS705','soundcloud','NYCYPCD','https://soundcloud.com/melodyoflilies/there-is-someone',1,'The Comfort Abounds',NULL);
+INSERT INTO link VALUES(184990,'E889','soundcloud','Living Stream Ministry','https://soundcloud.com/livingstreamministry/by-the-blood-of-christ-the-1',1,'Enter the Veil',NULL);
+INSERT INTO link VALUES(184991,'SY177','youtube',NULL,'https://www.youtube.com/watch?v=oX79NNoNaLI',1,NULL,NULL);
+INSERT INTO link VALUES(184992,'SY177','soundcloud',NULL,'https://soundcloud.com/damarisleg/la-iglesia-edificacion-the',2,NULL,NULL);
+INSERT INTO link VALUES(184993,'NS806','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/gods-purpose-in-dealings',1,'God''s Purpose in Dealings (Banner Song)',NULL);
+INSERT INTO link VALUES(184994,'NS886','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/do-not-be-fashioned-according-to-this-age-romans-122',1,'Scripture Song - Do Not Be Fashioned According to This Age (Romans 12:2)',NULL);
+INSERT INTO link VALUES(184995,'E889','soundcloud',NULL,'https://soundcloud.com/hymnstream/by-the-blood-of-christ-the',2,'And They Overcame',NULL);
 CREATE TABLE IF NOT EXISTS "hymn_tunes" (
     "hymn_id" TEXT NOT NULL,
     "sheet" TEXT NOT NULL,
