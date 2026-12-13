@@ -72,7 +72,7 @@ export function createSheetPlayer(view, {tune, store, stopTune, onchange, onprog
   const musicObserver = new MutationObserver(() => { if (open) showStartBar(true); });
   musicObserver.observe(view.music, {childList: true});
 
-  const handsOn = () => !!(!view.state.melody && view.piano && !view.state.guitar && view.state.staff);
+  const handsOn = () => !!(!view.state.melody && view.piano && !view.state.guitar);   // Chords only hides the staff, it does not stop the accompaniment
   const strumOn = () => !!(view.state.guitar && view.strum);   // the guitar sheet always plays strummed
   const accompaniment = () => (handsOn() ? view.piano : strumOn() ? strumChoice(view.strum, view.info.capo) : null);
   const voicesNow = () => view.level === 'original';   // the written voices play at the Original level only (a sheet without voices has none)

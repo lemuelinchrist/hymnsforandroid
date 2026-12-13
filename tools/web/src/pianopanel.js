@@ -64,7 +64,7 @@ function sameChoice(a, b) {
   return !!a && !!b && JSON.stringify(a) === JSON.stringify(b);
 }
 
-export function createSheetDock({player, getPiano, setPiano, getBaseHands, getStrum, setStrum, getTunes = null, isGuitar, hasStaff, hasHands, setHands, time, host = null}) {
+export function createSheetDock({player, getPiano, setPiano, getBaseHands, getStrum, setStrum, getTunes = null, isGuitar, hasHands, setHands, time, host = null}) {
   const root = el('section', 'ud-dock sheet-dock', null, {role: 'region', 'aria-label': tr('Play the sheet')});
   const progBar = el('div', 'ud-prog', null, {'aria-hidden': 'true'});
   const progFill = el('i');
@@ -222,7 +222,6 @@ export function createSheetDock({player, getPiano, setPiano, getBaseHands, getSt
     const playing = player.playing;
     const playerOpen = player.open;
     const guitar = isGuitar();
-    const staff = hasStaff();
     const hands = hasHands();
 
     bPlay.innerHTML = playing ? IC.stop : IC.play;
@@ -297,7 +296,7 @@ export function createSheetDock({player, getPiano, setPiano, getBaseHands, getSt
       if (varies && cur.seed) parts.push(tr('Shuffled'));
       parts.push(tr(tone[1]));
       summary = parts.join(' · ');
-    } else if (staff) {
+    } else {
       const {choice} = getPiano(), lh = choice.lh || null, rh = choice.rh || {add: 0, on: 'chord'};
       const cur = pattern(lh, tSig), preset = presetOf(choice, tSig);
       const baseHands = getBaseHands ? getBaseHands() : null;
@@ -417,8 +416,6 @@ export function createSheetDock({player, getPiano, setPiano, getBaseHands, getSt
       } else {
         summary = tr('Melody alone');
       }
-    } else {
-      summary = tr('Chords only');
     }
 
     if (tInfo) {

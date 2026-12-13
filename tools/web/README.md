@@ -61,7 +61,7 @@ A new text: use `tr('English text')` and add its four translations to `strings.j
 ## The sheet toolbar
 
 In front, what is used most: **Piano | Guitar**, **Chords only** (hides the staff: chords over the words, for
-guitarists and for those who read only chords), the key (**−** and **+**), **Both hands**, the zoom, and **⤢ Sheet only, for a music stand** (the
+guitarists and for those who read only chords; a sheet that is playing keeps its accompaniment), the key (**−** and **+**), **Both hands**, the zoom, and **⤢ Sheet only, for a music stand** (the
 sheet alone has ✕ back to the lyrics there). The rest is in **⋯**: **Edit chords** (for players who reharmonize; `E`),
 **Original chords** once the sheet has edits (a dot on ⋯ while it is on; `O`), **Original key and size** after a change,
 **Chords only** (piano sheet; the guitar sheet has it as a button), **Simplify chords** (guitar sheet; the piano sheet has a Simplify button instead; Original, Medium or Easy, with a dot on ⋯ while it is on), **Light paper** in the dark theme, **Print** and **Save MIDI**. **Print** prints the sheet alone as it is shown (the key, Chords only, Both hands, edited

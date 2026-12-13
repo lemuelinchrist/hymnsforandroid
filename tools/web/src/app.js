@@ -1349,14 +1349,22 @@ function hymnScreen(view, hymn) {
   const tune = DB.tuneFile(hymn);
   const playBtn = h('button', {class: 'icon-btn play', 'aria-pressed': 'false', onclick: () => togglePlay()});
   const sheetShown = () => !!(sheet && sheet.playable && (companionMq.matches ? effectiveWideMode() !== 'lyrics' : tab === 'sheet'));
+  // a sheet of chords over the words (kind "chords", no melody yet) has nothing to play: Play is disabled for it
+  let chordsOnlySheet = false;
+  if (hasSheet && !tune) {
+    host.mei(hymn.sheetId).then((xml) => {
+      chordsOnlySheet = /<identifier[^>]*type="kind"[^>]*>\s*chords\s*</.test(xml || '');
+      if (chordsOnlySheet) refreshPlay();
+    }, () => {});
+  }
   let tunePlaying = false, hiddenToken = null;   // hiddenToken: the lyrics' Play is playing the sheet unseen (playSheetHidden)
   const showPlay = (on) => { tunePlaying = on; if (!on) hiddenToken = null; refreshPlay(); };
   function refreshPlay() {
     const on = tunePlaying || !!(sheet && sheet.playing) || !!(jukebox && jukebox.playing), onSheet = sheetShown();
     playBtn.replaceChildren(icon(on ? 'pause' : 'play'));
     playBtn.setAttribute('aria-pressed', String(on));
-    playBtn.disabled = !on && !onSheet && !tune && !hasSheet;
-    const label = on ? tr('Stop (Space)') : onSheet ? tr('Play the sheet (Space)') : tune ? tr('Play the tune (Space)') : hasSheet ? tr('Play the sheet (Space)') : tr('No tune for this hymn');
+    playBtn.disabled = !on && !onSheet && !tune && (!hasSheet || chordsOnlySheet);
+    const label = on ? tr('Stop (Space)') : (chordsOnlySheet && !tune) ? tr('No tune for this hymn') : onSheet ? tr('Play the sheet (Space)') : tune ? tr('Play the tune (Space)') : hasSheet ? tr('Play the sheet (Space)') : tr('No tune for this hymn');
     playBtn.title = label;
     playBtn.setAttribute('aria-label', label);
   }
@@ -1420,6 +1428,7 @@ function hymnScreen(view, hymn) {
     if (Player.playing() === hymn.id) { Player.stop(); showPlay(false); return; }
     if (sheet && sheet.playing) { sheet.togglePlay(); return; }
     if (sheetShown()) { sheet.togglePlay(); return; }
+    if (!tune && hasSheet && chordsOnlySheet) { toast(tr('Sorry, no tune for this hymn')); return; }
     if (!tune && hasSheet) { playSheetHidden(); return; }   // no tune file: the sheet is the tune (played from the lyrics)
     if (!tune) { toast(tr('Sorry, no tune for this hymn')); return; }
     showPlay(true);

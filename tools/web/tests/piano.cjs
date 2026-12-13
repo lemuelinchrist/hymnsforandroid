@@ -567,6 +567,13 @@ async function ui(page) {
     assert(!await page.evaluate(() => document.documentElement.classList.contains('print-sheet') || !!document.querySelector('.print-path')), 'the page is back');
     assert(await page.locator('.sheet-music svg').count() === before, 'laid out for the screen again');
   });
+  await test('a chords-only sheet (BF530) has its Play button disabled', async () => {
+    await page.setViewportSize({width: 800, height: 900});
+    await page.goto(BASE + '#/h/BF530'); await page.waitForSelector('.hymn'); await settle();
+    const play = page.locator('.hymn-nav .icon-btn.play');
+    assert(await play.isDisabled(), 'BF530: Play is disabled');
+    assert(await play.getAttribute('title') === 'No tune for this hymn', 'BF530 title: ' + await play.getAttribute('title'));
+  });
   await test('the hymn page\'s Play button plays the sheet while it is shown, the tune with the lyrics alone; they stop each other', async () => {
     await page.click('.piano-panel button:text-is("Done")').catch(() => {});
     await page.setViewportSize({width: 800, height: 900});           // a tablet: one tab at a time

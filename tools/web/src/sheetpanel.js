@@ -274,7 +274,6 @@ export function createSheetPanel(pane, o) {
         getStrum: strumPick, setStrum: keepStrum,
         getTunes: tunes.length > 1 ? () => ({tunes, active: activeSheetId, label: tuneLabel, select: setTune}) : null,
         isGuitar: () => !!state.guitar,
-        hasStaff: () => !!state.staff,
         hasHands: () => !state.melody,   // a style is playing (not the melody alone)
         setHands: (on) => set({melody: !on}),
         time: () => view.time,
