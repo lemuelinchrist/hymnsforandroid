@@ -2356,7 +2356,7 @@ INSERT INTO hymns VALUES('CS532','Adapted','Anon.','哦！我們竟成為','何�
 INSERT INTO hymns VALUES('CS533',NULL,NULL,NULL,'我們在曠野流落，','CS','C大調2/4','榮耀在望','特','533',NULL,'2/4','5556715553251',NULL,NULL,'I1533,ZS533,',NULL,'榮耀在望');
 INSERT INTO hymns VALUES('CS601',NULL,'Trench C. J.','建造我，主耶穌！','神的生命，是人需要；','CS','G大調4/4','建造是神的目標','7.6.7.6.D.','601',NULL,'4/4','35656121223261121',NULL,NULL,'I1601,ZS601,E6601,',NULL,'建造是神的目標');
 INSERT INTO hymns VALUES('CS602',NULL,NULL,NULL,'我們看見祢榮耀計畫，','CS','降B大調4/4','為你計畫我們獻自己','特','602',NULL,'4/4','56121316556121316',NULL,NULL,'I1602,ZS602,E6602,',NULL,'為你計畫我們獻自己');
-INSERT INTO hymns VALUES('CS603','Adapted',NULL,NULL,'記得大衛起誓：','CS','降E大調4/4','建造當趁今日','特','603',NULL,'4/4','56121316556121316','E1248',NULL,NULL,NULL,NULL);
+INSERT INTO hymns VALUES('CS603','Adapted',NULL,NULL,'記得大衛起誓：','CS','降E大調4/4','建造當趁今日','特','603',NULL,'4/4','53234532171432','E1248',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('CS604',NULL,NULL,NULL,'全地平靜安息，','CS','降E大調2/4','我們手拿線鉈','特','604',NULL,'2/4','51333355443322',NULL,NULL,'I1604,ZS604,',NULL,'我們手拿線鉈');
 INSERT INTO hymns VALUES('CS605','Adapted','William James Kirkpatrick (1838-1921)','為建造！為建造！','萬世之前主選我，','CS','降E大調4/4','為建造','7.7.7.3. with chorus.','605',NULL,'4/4','12333331355555',NULL,NULL,'I1605,ZS605,',NULL,'為建造');
 INSERT INTO hymns VALUES('CS606','Adapted','Alfred Henry Ackley (1887-1960)','剛強！剛強！','建造神的聖殿的時候','CS','降B大調6/8','建造神的聖殿','特','606',NULL,'6/8','5566116355663','E1254',NULL,NULL,NULL,NULL);
@@ -8736,7 +8736,7 @@ INSERT INTO hymns VALUES('ZS532','Adapted','Anon.','哦！我们竟成为','何�
 INSERT INTO hymns VALUES('ZS533','','','','我们在旷野流落，','ZS','C大调2/4','荣耀在望','特','533','','2/4','5556715553251','CS533','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS601','','Trench C. J.','建造我，主耶稣！','神的生命，是人需要；','ZS','G大调4/4','建造是神的目标','7.6.7.6.D.','601','','4/4','35656121223261121','CS601','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS602','','','','我们看见祢荣耀计画，','ZS','降B大调4/4','为你计划我们献自己','特','602','','4/4','56121316556121316','CS602','',NULL,NULL,NULL);
-INSERT INTO hymns VALUES('ZS603','Adapted','','','记得大卫起誓：','ZS','降E大调4/4','建造当趁今日','特','603','','4/4','56121316556121316','E1248','',NULL,NULL,NULL);
+INSERT INTO hymns VALUES('ZS603','Adapted','','','记得大卫起誓：','ZS','降E大调4/4','建造当趁今日','特','603','','4/4','53234532171432','E1248','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS604','','','','全地平静安息，','ZS','降E大调2/4','我们手拿线铊','特','604','','2/4','51333355443322','CS604','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS605','Adapted','William James Kirkpatrick (1838-1921)','为建造！为建造！','万世之前主选我，','ZS','降E大调4/4','为建造','7.7.7.3. with chorus.','605','','4/4','12333331355555','CS605','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('ZS606','Adapted','Alfred Henry Ackley (1887-1960)','刚强！刚强！','建造神的圣殿的时候','ZS','降B大调6/8','建造神的圣殿','特','606','','6/8','5566116355663','E1254','',NULL,NULL,NULL);
