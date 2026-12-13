@@ -3,7 +3,7 @@ BEGIN TRANSACTION;
 CREATE TABLE SEQUENCE (SEQ_NAME VARCHAR(50) NOT NULL, SEQ_COUNT NUMBER(19), PRIMARY KEY (SEQ_NAME));
 INSERT INTO SEQUENCE VALUES('SEQ_GEN',X'3530');
 INSERT INTO SEQUENCE VALUES('stanza',434713);
-INSERT INTO SEQUENCE VALUES('link',184995);
+INSERT INTO SEQUENCE VALUES('link',184996);
 INSERT INTO SEQUENCE VALUES('related',X'36323439');
 CREATE TABLE IF NOT EXISTS "hymns" (
 	 "_id" VARCHAR NOT NULL,
@@ -120143,6 +120143,7 @@ INSERT INTO link VALUES(184992,'SY177','soundcloud',NULL,'https://soundcloud.com
 INSERT INTO link VALUES(184993,'NS806','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/gods-purpose-in-dealings',1,'God''s Purpose in Dealings (Banner Song)',NULL);
 INSERT INTO link VALUES(184994,'NS886','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/do-not-be-fashioned-according-to-this-age-romans-122',1,'Scripture Song - Do Not Be Fashioned According to This Age (Romans 12:2)',NULL);
 INSERT INTO link VALUES(184995,'E889','soundcloud',NULL,'https://soundcloud.com/hymnstream/by-the-blood-of-christ-the',2,'And They Overcame',NULL);
+INSERT INTO link VALUES(184996,'NS977','soundcloud','Melody of Lilies 2','https://soundcloud.com/melodyoflilies/christ-is-the-tree-of-life',3,'Southeast YP conference',NULL);
 CREATE TABLE IF NOT EXISTS "hymn_tunes" (
     "hymn_id" TEXT NOT NULL,
     "sheet" TEXT NOT NULL,

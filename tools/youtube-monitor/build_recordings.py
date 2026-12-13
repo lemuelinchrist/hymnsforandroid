@@ -150,7 +150,7 @@ def main():
     if os.path.exists(OUT):
         for p in list(csv.reader(open(OUT, encoding="utf8"), delimiter="\t"))[1:]:
             p += [""] * (len(HEAD) - len(p)); old_lang[p[0]] = p[13]; old_prio[p[0]] = p[14]; old_inst[p[0]] = p[12]; old_hymns[p[0]] = p[2]; old_order[p[0]] = p[16]; old_editor[p[0]] = p[17]
-            if p[10] != "soundcloud" or p[1] == "unmatched":      # the linked soundcloud rows are rebuilt from the database below; the unmatched ones are kept
+            if p[10] != "soundcloud" or p[1] != "linked":      # the linked soundcloud rows are rebuilt from the database below; the others (unmatched, duplicate...) are kept
                 rows[p[0]] = p
     if a.tracks:
         studio = {x.strip().lower() for x in a.studio_albums.split(",") if x.strip()}
