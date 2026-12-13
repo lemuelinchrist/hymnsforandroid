@@ -36,7 +36,7 @@ into the `link` table by the Provision script, so `recordings.tsv` never knew th
 The Gradle tasks do it: `runSpanish2026`, `runSpanishSupplement`, `runGermanYouth`, `runPortuguese`, `runPortugueseYouth` and
 `runPolish` are finalized by their book's `syncEditorLinks<Book>` task and by `runImportNycypcdYoutube`. Run the books you
 change in **one** Gradle call (each task starts with `:sqlite:importSql`), then `:sqlite:exportSql`, then
-`python3 -I tools/youtube-monitor/build_recordings.py` (it mirrors the database's SoundCloud links and keeps the tags). The sync
+`python3 -I tools/youtube-monitor/build_recordings.py` (it mirrors the database's SoundCloud links that have no YouTube twin, and keeps the tags). The sync
 prints what it changed (new rows, moved recordings, removed rows); `--dry-run` only prints it.
 
 ## Edge cases

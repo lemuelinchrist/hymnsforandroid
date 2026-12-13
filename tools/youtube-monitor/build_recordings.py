@@ -21,10 +21,12 @@ soundcloud url (Lemuel 2026-11-23: the SoundCloud track that is the same recordi
 none found; a soundcloud row has its own url there). A track that only SoundCloud has is a row with platform soundcloud and status `unmatched`
 (video id = the URL path): it is kept by this script until the database links it, and then becomes a normal linked soundcloud row.
 
-SoundCloud links (Lemuel 2026-11-19, option "mirror"): the database is the source of truth for them (the `link` table, kind
-soundcloud: the youth books' provisioners and links added by hand). Every run rewrites the soundcloud rows of this file from
-app/src/main/assets/hymns.sqlite, so edit the database (and export it), never those rows. Their `video id` is the URL path
-(`user/track`, the key of the row), status is always `linked`, channel `SoundCloud: <user>`, title the track part of the path.
+SoundCloud links (Lemuel 2026-11-19, option "mirror"; narrowed 2026-12-13 to one row per recording): the database is the source of truth
+for the soundcloud links that have no YouTube twin (the `link` table, kind soundcloud: the youth books' provisioners and links added by
+hand). Every run rewrites those soundcloud rows of this file from app/src/main/assets/hymns.sqlite, so edit the database (and export it),
+never those rows. Their `video id` is the URL path (`user/track`, the key of the row), status is always `linked`, channel
+`SoundCloud: <user>`, title the track part of the path. A SoundCloud link that is the `soundcloud url` twin of a linked YouTube row gets
+no row of its own: the YouTube row is its one row, and the importer makes the link from it (an `editor file` tag keeps a row).
 """
 import argparse, collections, csv, os, re
 
@@ -115,6 +117,11 @@ def is_unlinked_instrumental(r):
     return False
 
 
+def sc_key(url):
+    """A SoundCloud url without scheme, query and trailing slash, to compare two spellings of one track."""
+    return re.sub(r"^https?://(www\.)?soundcloud\.com/", "", url or "").split("?")[0].strip("/").lower()
+
+
 def soundcloud_rows(old_hymns=None):
     """The database's soundcloud links as rows of this file (empty list when there is no database)."""
     if not os.path.exists(DB): return []
@@ -160,7 +167,10 @@ def main():
             r[9] = ""
         is_inst = r[12] == "1" or note_inst or (r[1] != "linked" and is_unlinked_instrumental(r))
         r[10], r[11], r[12] = "youtube", "https://www.youtube.com/watch?v=" + v, "1" if is_inst else ""
-    sc = soundcloud_rows(old_hymns)
+    # one row per recording (Lemuel 2026-12-13): a database soundcloud link whose track is already the `soundcloud url` twin of a linked
+    # YouTube row is that row's own link (the importer makes it from the twin), so it gets no row of its own; only an editor's tag keeps one
+    twins = {sc_key(r[15]) for r in rows.values() if r[10] != "soundcloud" and r[1] == "linked" and r[15]}
+    sc = [r for r in soundcloud_rows(old_hymns) if sc_key(r[11]) not in twins or old_editor.get(r[0])]
     for r in sc:
         if r[0] in rows and rows[r[0]][10] == "soundcloud" and rows[r[0]][1] == "linked":      # the same track linked to several hymns
             rows[r[0]][2] = " ".join(sorted(set(rows[r[0]][2].split() + [r[2]])))
