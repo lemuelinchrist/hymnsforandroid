@@ -40,7 +40,10 @@
   </span>
   <label>Time <input type="number" id="timeN" min="1" max="12"> / <select id="timeD"><option>2</option><option>4</option><option>8</option></select></label>
   <label title="Length of the upbeat bar, in eighth notes (0 = the song starts on beat 1)">Upbeat <input type="number" id="pickup" min="0" step="0.5"> eighths</label>
-  <label>Tempo <input type="number" id="tempo" min="30" max="240"></label>
+  <label>Tempo <input type="number" id="tempo" min="20" max="320"></label>
+  <span class="seg" title="Halve or double all note lengths and tempo (diminution / augmentation)">
+    <button data-act="scaledown">÷2</button><button data-act="scaleup">×2</button>
+  </span>
   <span class="grow"></span>
   <button data-act="counts" id="counts" class="toggle" title="Show or hide the beat counting under the notes">1 &amp; 2 &amp;</button>
   <button data-act="lhshow" id="lhshow" class="toggle" title="Show the piano part (the left hand's staff, the notes added to the right hand) or the lead sheet alone">Piano part</button>

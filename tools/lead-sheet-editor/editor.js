@@ -778,14 +778,15 @@
           S = L[at].d + L[at + 1].d + L[at + 2].d;
           if (!M.TRIP[S]) { var w = L[at].d; S = w === 2 || w === 4 || w === 8 ? 2 * w : 0; }
         } else S = n.d;
-        if (!M.TRIP[S]) { toast('A triplet is an eighth, quarter or half note\'s time: make the note one of those first'); return; }
+        if (!M.TRIP[S]) { toast('A triplet takes a quarter, half or whole note\'s time: make the note one of those first'); return; }
         edit(function () {
           if (!three) {
             var m1 = blank(L[at]), m2 = blank(L[at]);
             m1.d = m2.d = 1; if (M.isRest(L[at])) { m1.p = null; m2.p = null; delete m1.w; delete m2.w; }
             L.splice(at + 1, 0, m1, m2);
           }
-          L[at].tp = true; L[at].d = S; L[at + 1].d = 1; L[at + 2].d = S - 1;   // fixTriplets then sets the real split of S
+          var sp = M.tripSplit(S);
+          L[at].tp = true; L[at].d = sp[0]; L[at + 1].d = sp[1]; L[at + 2].d = sp[2];
           sel = anchor = at; head = -1;
         });
       }
@@ -841,6 +842,14 @@
         (sheet.left || []).forEach(function (m) { if (!M.isRest(m)) m.p = M.pitchesOf(m).map(function (p) { return p + d; }); });
         sheet.key = M.FLAT_NAMES[pc] === 'Gb' ? 'F#' : M.FLAT_NAMES[pc]; fields();
       });
+    }
+    else if (a === 'scaleup' || a === 'scaledown') {
+      var factor = a === 'scaleup' ? 2 : 0.5;
+      var check = M.scaleDurations(copy(sheet), factor);
+      if (!check.ok) { toast(check.reason); return; }
+      var res;
+      edit(function () { res = M.scaleDurations(sheet, factor); fields(); });
+      toast(res.warn || ((factor > 1 ? 'Doubled' : 'Halved') + ' all note lengths (tempo ' + sheet.tempo + ' BPM)'));
     }
     else if (a === 'verse') edit(function () { var nv = verseCount(); sheet.notes.forEach(function (m) { if (m.p != null) { m.w = m.w || ['']; while (m.w.length <= nv) m.w.push(''); } }); });
     else if (a === 'voice2') {
@@ -968,7 +977,7 @@
     function headField(id, fn) { $(id).addEventListener('change', function () { edit(function () { fn($(id).value); }); }); }
     headField('title', function (v) { sheet.title = v; }); headField('key', function (v) { sheet.key = v; }); headField('mode', function (v) { sheet.mode = v; });
     headField('timeN', function (v) { sheet.time = [Math.max(1, +v || 4), sheet.time[1]]; }); headField('timeD', function (v) { sheet.time = [sheet.time[0], +v]; });
-    headField('tempo', function (v) { sheet.tempo = clamp(+v || 90, 30, 240); }); headField('pickup', function (v) { sheet.pickup = Math.max(0, Math.round((+v || 0) * 2)); });
+    headField('tempo', function (v) { sheet.tempo = clamp(+v || 90, 20, 320); }); headField('pickup', function (v) { sheet.pickup = Math.max(0, Math.round((+v || 0) * 2)); });
     $('message').addEventListener('change', function () { edit(function () { sheet.message = $('message').value; }); });
     $('chord').addEventListener('change', function () { setChordText($('chord').value); });
     $('chordClear').addEventListener('click', function () { setChordText(''); });

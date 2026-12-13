@@ -210,6 +210,76 @@
     return true;
   }
 
+  // Scale all note lengths in a sheet by 2 (augmentation) or 0.5 (diminution), adjusting tempo, upbeat and sync.
+  // Returns {ok: true, warn?: string} after mutating sheet, or {ok: false, reason: string} leaving sheet untouched.
+  function scaleDurations(sheet, factor) {
+    if (factor !== 2 && factor !== 0.5) return {ok: false, reason: 'Scale factor must be 2 or 0.5'};
+    var bar = barLen(sheet), p0 = sheet.pickup || 0;
+    if (factor < 1 && p0 % 2) return {ok: false, reason: 'Cannot halve: upbeat has a 16th-note length'};
+    function cloneNote(n) {
+      var m = {};
+      Object.keys(n).forEach(function (k) {
+        var v = n[k];
+        m[k] = Array.isArray(v) ? v.slice() : (v && typeof v === 'object' ? JSON.parse(JSON.stringify(v)) : v);
+      });
+      return m;
+    }
+    function scaleList(events, allowTriplets) {
+      var G = allowTriplets ? triplets(events) : {}, out = [];
+      for (var i = 0; i < events.length; i++) {
+        var g = G[i];
+        if (g && g.k === 0) {
+          var S2 = Math.round(g.S * factor);
+          if (!TRIP[S2]) return {ok: false, reason: factor > 1
+            ? 'Cannot double: a half-note triplet is already the largest triplet'
+            : 'Cannot halve: an eighth-note triplet is already the smallest triplet'};
+          var sp = tripSplit(S2);
+          for (var k = 0; k < 3; k++) {
+            var tn = cloneNote(events[i + k]);
+            tn.d = sp[k];
+            if (k === 0) tn.tp = true; else delete tn.tp;
+            out.push(tn);
+          }
+          i += 2;
+          continue;
+        }
+        var n = events[i], d0 = len(n);
+        if (factor < 1 && d0 % 2) return {ok: false, reason: 'Cannot halve: sheet has a 16th or dotted-8th note (would become a 32nd note)'};
+        var d2 = Math.round(d0 * factor), rem = d2, first = true;
+        while (rem > 0) {
+          var take = Math.min(16, rem);
+          if (first) {
+            var m = cloneNote(n); m.d = take; delete m.tp;
+            out.push(m);
+            first = false;
+          } else {
+            var cont = {p: Array.isArray(n.p) ? n.p.slice() : n.p, d: take};
+            if (Array.isArray(n.w)) cont.w = n.w.map(function () { return ''; });
+            if (isRest(n)) { if (n.hide) cont.hide = true; }
+            else { cont.tie = true; if (n.e) cont.e = true; }
+            out.push(cont);
+          }
+          rem -= take;
+        }
+      }
+      return {ok: true, events: allowTriplets ? fixTriplets(out) : out};
+    }
+    var rNotes = scaleList(sheet.notes || [], true);
+    if (!rNotes.ok) return rNotes;
+    var rVoice2 = sheet.voice2 && sheet.voice2.length ? scaleList(sheet.voice2, false) : null;
+    if (rVoice2 && !rVoice2.ok) return rVoice2;
+    var rLeft = sheet.left && sheet.left.length ? scaleList(sheet.left, false) : null;
+    if (rLeft && !rLeft.ok) return rLeft;
+    sheet.notes = rNotes.events;
+    if (rVoice2) sheet.voice2 = rVoice2.events;
+    if (rLeft) sheet.left = rLeft.events;
+    sheet.pickup = Math.round(p0 * factor) % bar;
+    sheet.tempo = Math.max(20, Math.min(320, Math.round((sheet.tempo || 90) * factor)));
+    if (Array.isArray(sheet.sync)) sheet.sync = sheet.sync.map(function (x) { return [Math.round(x[0] * factor), x[1]]; });
+    var hasBarMeta = (sheet.bars && Object.keys(sheet.bars).length) || (sheet.dirs && sheet.dirs.length);
+    return {ok: true, warn: hasBarMeta ? 'Note lengths scaled — check repeat barlines and directions' : ''};
+  }
+
   // the written lengths of a note of `n` sixteenths that starts at `pos` in its bar
   function pieces(bar, pos, n) {
     var out = [], vals = [16, 12, 8, 6, 4, 3, 2, 1], four = bar === 16;
@@ -2140,7 +2210,7 @@
     mod12: mod12, esc: esc, len: len, isRest: isRest, pitchesOf: pitchesOf, samePitches: samePitches,
     splitChord: splitChord, composeChord: composeChord, trChord: trChord, chordInfo: chordInfo, chordPitches: chordPitches,
     tonicPc: tonicPc, fifths: fifths, keyAlter: keyAlter, scalePcs: scalePcs, spell: spell, spellInChord: spellInChord, noteName: noteName, keyChords: keyChords,
-    barLen: barLen, beatLen: beatLen, gridOff: gridOff, meter: meter, onsets: onsets, total: total, tied: tied, splitNote: splitNote, pieces: pieces, layout: layout,
+    barLen: barLen, beatLen: beatLen, gridOff: gridOff, meter: meter, onsets: onsets, total: total, tied: tied, splitNote: splitNote, scaleDurations: scaleDurations, pieces: pieces, layout: layout,
     chordSpans: chordSpans, chordFit: chordFit, parsePattern: parsePattern, patternText: patternText, voicing: voicing, styles: styles,
     findStyle: findStyle, styleName: styleName, rightHand: rightHand, fillUnder: fillUnder, chordsOnBeat: chordsOnBeat,
     accompany: accompany, accompanyOn: accompanyOn, barMei: barMei, leftHand: leftHand, sliceEvents: sliceEvents, replaceRange: replaceRange,

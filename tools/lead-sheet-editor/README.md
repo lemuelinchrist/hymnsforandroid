@@ -25,7 +25,7 @@ file may hold hand edits. The page draws with the app's own Verovio (`app/src/ma
 - **Top bar**: the song, its title, whether the sheet is saved, Undo / Redo, **Versions** (every save keeps the version
   before it; any of them can be brought back), **Save as** (Print / PDF, the lead sheet as MEI, the sheet with the piano
   part as MEI, MIDI), the keys (**?**) and light / dark.
-- **Second bar**: key (− and + move the whole song a semitone, notes and chords), time, upbeat, tempo; on the right what
+- **Second bar**: key (− and + move the whole song a semitone, notes and chords), time, upbeat, tempo, **÷2 / ×2** (halve or double all note lengths, triplets, upbeat, sync and tempo together — diminution / augmentation); on the right what
   the sheet shows: the beat counting (**1 & 2 &**), the **piano part** (the left hand's staff and the notes added to the
   right hand; off, it is the lead sheet alone), and its size.
 - **One page for everything** (there is no switch between melody and chords): notes, words, chords and the piano part

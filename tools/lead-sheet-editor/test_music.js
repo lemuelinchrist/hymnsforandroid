@@ -624,5 +624,69 @@ const verovio = require(vfile);
     assert.strictEqual(pl.total, 7 * 16);
     assert.deepStrictEqual(pl.mel.map(m => m.p), [60, 64, 60, 64, 67, 64]);
   });
+  test('scaleDurations: double (augmentation) and halve (diminution) with triplets, pickup, sync, voice2, left', () => {
+    const base = {
+      title: 'Aug Test', key: 'Eb', mode: 'major', time: [4, 4], tempo: 81, pickup: 8,
+      sync: [[0, 10.0], [8, 12.5]],
+      notes: [
+        {p: 63, d: 2, ch: 'Bb', w: ['I']},
+        {p: 70, d: 4, w: ['plant-']},
+        {p: 65, d: 2, w: ['ed,']},
+        {p: 63, d: 1, ch: 'Eb', w: ['caus-'], tp: true},
+        {p: 63, d: 2, w: ['es']},
+        {p: 65, d: 1, w: ['the']},
+        {p: 67, d: 3, w: ['joy']},
+        {p: 65, d: 1, w: ['ful']},
+        {p: 63, d: 8, w: ['song']},
+        {p: 63, d: 16, ch: 'Eb', w: ['end']},
+      ],
+      voice2: [{p: null, d: 8}, {p: 58, d: 16, w: ['oh']}, {p: 58, d: 16, w: ['']}],
+      left: [{p: [46, 53], d: 8}, {p: [39, 46], d: 16}, {p: [39, 46], d: 16}],
+    };
+    // Cannot halve when 16ths / 8th-note triplets exist (must leave sheet untouched)
+    const before = JSON.stringify(base);
+    const badHalf = M.scaleDurations(base, 0.5);
+    assert.strictEqual(badHalf.ok, false);
+    assert.strictEqual(JSON.stringify(base), before, 'failed halve must not mutate sheet');
+
+    // Double (augmentation)
+    const up = M.scaleDurations(base, 2);
+    assert.strictEqual(up.ok, true);
+    assert.strictEqual(base.tempo, 162);
+    assert.strictEqual(base.pickup, 0, '8-sixteenth pickup doubled in 4/4 wraps to full bar (0)');
+    assert.deepStrictEqual(base.sync, [[0, 10.0], [16, 12.5]]);
+    // Triplet [1,2,1] (S=4) became quarter-note triplet [3,2,3] (S=8)
+    assert.deepStrictEqual(base.notes.slice(3, 6).map(n => n.d), [3, 2, 3]);
+    assert.strictEqual(base.notes[3].tp, true);
+    // Whole note d=16 doubled to 32 splits into two tied whole notes (16 + 16)
+    assert.strictEqual(base.notes[base.notes.length - 2].d, 16);
+    assert.strictEqual(base.notes[base.notes.length - 1].d, 16);
+    assert.strictEqual(base.notes[base.notes.length - 1].tie, true);
+    assert.strictEqual(M.total(base.notes), 80);
+    assert.strictEqual(M.total(base.voice2), 80);
+    assert.strictEqual(M.total(base.left), 80);
+    const mei = M.toMei(base);
+    assert.ok(!/dur="16"/.test(mei), 'no 16th notes remain after doubling');
+    assert.ok(tk.loadData(mei), 'Verovio loads doubled MEI cleanly');
+
+    // Double again: quarter-note triplet -> half-note triplet (S=16); tempo clamps at 320; 3rd double refuses cleanly
+    assert.strictEqual(M.scaleDurations(base, 2).ok, true);
+    assert.strictEqual(base.tempo, 320);
+    assert.deepStrictEqual(base.notes.slice(3, 6).map(n => n.d), [5, 6, 5]);
+    const snap = JSON.stringify(base);
+    assert.strictEqual(M.scaleDurations(base, 2).ok, false, 'half-note triplet cannot be doubled further');
+    assert.strictEqual(JSON.stringify(base), snap);
+
+    // Halve twice back to original durations (and check exact single round-trip tempo 81 -> 162 -> 81)
+    assert.strictEqual(M.scaleDurations(base, 0.5).ok, true);
+    assert.strictEqual(M.scaleDurations(base, 0.5).ok, true);
+    assert.deepStrictEqual(base.notes.slice(3, 6).map(n => n.d), [1, 2, 1]);
+    assert.strictEqual(M.total(base.notes), 40);
+    base.tempo = 81;
+    assert.strictEqual(M.scaleDurations(base, 2).ok, true);
+    assert.strictEqual(base.tempo, 162);
+    assert.strictEqual(M.scaleDurations(base, 0.5).ok, true);
+    assert.strictEqual(base.tempo, 81);
+  });
   console.log(count + ' tests passed');
 })();
