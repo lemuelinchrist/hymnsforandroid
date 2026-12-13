@@ -228,7 +228,7 @@ export function createSheetPlayer(view, {tune, store, stopTune, onchange, onprog
       startShade.hidden = true; shownStartBar = 0; lastReportedBar = 0;
       if (onchange) onchange({});
     },
-    available(ok) { canPlay = !!ok; if (!ok) api.close(); },
+    available(ok) { canPlay = !!ok; if (!ok && open) api.close(); },   // only when it is open: close() tells the toolbar, which asks again (a chords-only sheet looped here)
     refresh() {
       if (view.baseBpm) bpm = view.baseBpm;
       if (ctl && stale()) again(ctl.position());
