@@ -3,7 +3,7 @@ BEGIN TRANSACTION;
 CREATE TABLE SEQUENCE (SEQ_NAME VARCHAR(50) NOT NULL, SEQ_COUNT NUMBER(19), PRIMARY KEY (SEQ_NAME));
 INSERT INTO SEQUENCE VALUES('SEQ_GEN',X'3530');
 INSERT INTO SEQUENCE VALUES('stanza',434713);
-INSERT INTO SEQUENCE VALUES('link',184996);
+INSERT INTO SEQUENCE VALUES('link',184999);
 INSERT INTO SEQUENCE VALUES('related',X'36323439');
 CREATE TABLE IF NOT EXISTS "hymns" (
 	 "_id" VARCHAR NOT NULL,
@@ -117592,7 +117592,6 @@ INSERT INTO link VALUES(182420,'E19','soundcloud','NYCYPCD','https://soundcloud.
 INSERT INTO link VALUES(182421,'E949','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/christ-is-the-hope-of-glory',1,'Watch, Be Ready!',NULL);
 INSERT INTO link VALUES(182422,'NS329','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/but-flee-youthful-lusts',1,'Channels Only',NULL);
 INSERT INTO link VALUES(182423,'E904','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/we-have-a-most-glorious-king',1,'O Jesus Most Desired',NULL);
-INSERT INTO link VALUES(182424,'NS592','youtube','NYCYPCD','https://www.youtube.com/watch?v=H18qqgkQoB4',1,'Steal Me Away',NULL);
 INSERT INTO link VALUES(182425,'NS375','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/let-us-come-forward',1,'Into My Heart',NULL);
 INSERT INTO link VALUES(182426,'NS569','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/the-spirit-and-the-bride-say-come-10',1,'I Am Coming Lord',NULL);
 INSERT INTO link VALUES(182429,'E1152','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/to-jesus-every-day',1,'Joy Unspeakable',NULL);
@@ -117614,7 +117613,6 @@ INSERT INTO link VALUES(182446,'E1060','soundcloud','NYCYPCD','https://soundclou
 INSERT INTO link VALUES(182447,'E1199','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/mingle-mingle-hallelujah',1,'Higher Ground',NULL);
 INSERT INTO link VALUES(182448,'BF402','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/hallelujah-i-have-found-him',1,'How Firm a Foundation',NULL);
 INSERT INTO link VALUES(182449,'NS448','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/i-have-an-excuse',1,'How Firm a Foundation',NULL);
-INSERT INTO link VALUES(182450,'NS581','youtube','NYCYPCD','https://www.youtube.com/watch?v=9a_YNhAJAW4',1,'Just as I Am',NULL);
 INSERT INTO link VALUES(182451,'NS111','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/theres-a-gospel-of-today',1,'Channels Only',NULL);
 INSERT INTO link VALUES(182452,'NS197','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/lord-you-are-my-only-goal',1,'Splendid Church Life!',NULL);
 INSERT INTO link VALUES(182453,'E448','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/is-your-all-on-the-altar-12',1,'Overcome!',NULL);
@@ -120143,7 +120141,9 @@ INSERT INTO link VALUES(184992,'SY177','soundcloud',NULL,'https://soundcloud.com
 INSERT INTO link VALUES(184993,'NS806','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/gods-purpose-in-dealings',1,'God''s Purpose in Dealings (Banner Song)',NULL);
 INSERT INTO link VALUES(184994,'NS886','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/do-not-be-fashioned-according-to-this-age-romans-122',1,'Scripture Song - Do Not Be Fashioned According to This Age (Romans 12:2)',NULL);
 INSERT INTO link VALUES(184995,'E889','soundcloud',NULL,'https://soundcloud.com/hymnstream/by-the-blood-of-christ-the',2,'And They Overcame',NULL);
-INSERT INTO link VALUES(184996,'NS977','soundcloud','Melody of Lilies 2','https://soundcloud.com/melodyoflilies/christ-is-the-tree-of-life',3,'Southeast YP conference',NULL);
+INSERT INTO link VALUES(184997,'NS592','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/for-our-gospel',1,'Steal Me Away',NULL);
+INSERT INTO link VALUES(184998,'NS581','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/jehovah-the-great-i-am',1,'Just as I Am',NULL);
+INSERT INTO link VALUES(184999,'NS977','soundcloud','SoundCloud 1','https://soundcloud.com/melodyoflilies/christ-is-the-tree-of-life',3,NULL,NULL);
 CREATE TABLE IF NOT EXISTS "hymn_tunes" (
     "hymn_id" TEXT NOT NULL,
     "sheet" TEXT NOT NULL,
