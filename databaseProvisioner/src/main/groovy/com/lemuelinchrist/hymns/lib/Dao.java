@@ -10,8 +10,10 @@ import jakarta.persistence.Persistence;
 import jakarta.persistence.Query;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -233,6 +235,17 @@ public class Dao {
             if (o != null) tunes.add(o.toString().trim());
         }
         return tunes;
+    }
+
+    /** Sung (not instrumental) youtube/soundcloud links already in the database per hymn id: the hand-added ones that the import keeps. */
+    public Map<String, Integer> existingSungLinkCounts() {
+        Map<String, Integer> counts = new HashMap<>();
+        for (Object o : em.createNativeQuery("select hymn_id, count(*) from link where kind in ('youtube', 'soundcloud')"
+                + " and coalesce(instrumental, 0) = 0 group by hymn_id").getResultList()) {
+            Object[] r = (Object[]) o;
+            if (r[0] != null) counts.put(r[0].toString().trim(), ((Number) r[1]).intValue());
+        }
+        return counts;
     }
 
     public void addRelatedHymn(String parentHymn, String relatedToAdd) {

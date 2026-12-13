@@ -18,6 +18,9 @@ import com.lemuelinchrist.hymns.lib.beans.LinkEntity
  * one per tune code (the single highest-priority match; any non-imported instrumental already on that tune counts toward the cap, while all matched
  * recordings remain preserved in recordings.tsv). Order per target key (hymn id or tune code): 1, 2, ... sorted by priority (default 3), then sung
  * before instrumental, then link order, then file order.
+ * Limits (Lemuel, 2026-12-13): at most {@link #MAX_SUNG} sung recordings per hymn (the ones kept by hand count too; the first by the order above win) and one
+ * instrumental per tune code (piano videos are `piano` links, not instrumental ones, and do not count). A row with priority {@link #SKIP_PRIORITY} or more
+ * is not imported at all: it stays in recordings.tsv until its priority is changed.
  * It starts by deleting every imported youtube/soundcloud row that has a publisher or an album (the rows of a book's editor have neither, and
  * hand-added "SoundCloud N" rows stay), so it can be run again.
  */
@@ -28,6 +31,12 @@ class ImportNycypcdYoutube {
      * when false, always import the YouTube URL. Override at runtime with `--soundcloud` or `--youtube`.
      */
     static boolean PREFER_SOUNDCLOUD = true
+
+    /** The most sung recordings one hymn gets. */
+    static final int MAX_SUNG = 5
+
+    /** A recordings.tsv row with this priority (or a higher number) is not imported; Lemuel lowers the number to add it. */
+    static final int SKIP_PRIORITY = 6
 
     /** Resolves a hymn id (walking parent_hymn, stopping at own-tune boundary) or raw tune code to its trimmed tune code. */
     static String resolveTune(Dao dao, String hymnOrTune, Closure<Set<String>> lazyTunes) {
@@ -109,7 +118,7 @@ class ImportNycypcdYoutube {
         int cVid = col("video id"), cStatus = col("status"), cHymns = col("hymns"), cLabel = col("link label"), cAlbum = col("album / playlist"),
             cPlat = col("platform"), cInst = col("instrumental"), cSc = header.indexOf("soundcloud url"), cOrd = header.indexOf("link order"),
             cUrl = header.indexOf("url"), cEd = header.indexOf("editor file")
-        int skipped = 0
+        int skipped = 0, heldBack = 0
         lines.drop(1).each { l ->
             if (!l.trim()) return
             def c = l.split("\t", -1)
@@ -121,6 +130,7 @@ class ImportNycypcdYoutube {
             if (album == "videos") album = ""     // the channel's "all videos" list is not an album
             if (!label && !album && !editor) { skipped++; println "Skipped ${c[cVid]} (no label and no album: a link added by hand)"; return }
             String vid = c[cVid].trim()
+            if (priorities.containsKey(vid) && priorities[vid] >= SKIP_PRIORITY) { heldBack++; return }
             String scUrl = cSc >= 0 && c.length > cSc ? c[cSc].trim() : ""
             if (c[cPlat] == "soundcloud") scUrl = c[cUrl].trim()      // an editor's SoundCloud row: its own url
             boolean inst = c[cInst].trim() == "1"
@@ -137,9 +147,16 @@ class ImportNycypcdYoutube {
 
         def order = [:]
         Set<String> seenInstTune = new HashSet<>(dao.existingInstrumentalTunes())
+        Map<String, Integer> sungCount = new HashMap<>(dao.existingSungLinkCounts())
+        int overCap = 0
         int saved = 0, scSaved = 0, ytSaved = 0
         entries.each { e ->
             if (e.inst == 1 && !seenInstTune.add(e.targetKey)) return
+            if (e.inst == 0) {
+                int have = sungCount.get(e.targetKey) ?: 0
+                if (have >= MAX_SUNG) { overCap++; return }
+                sungCount.put(e.targetKey, have + 1)
+            }
             def parts = e.parts
             int n = (order[e.targetKey] ?: 0) + 1
             order[e.targetKey] = n
@@ -156,6 +173,7 @@ class ImportNycypcdYoutube {
             saved++
             if (useSoundCloud) scSaved++ else ytSaved++
         }
+        println "Held back: $heldBack with priority $SKIP_PRIORITY or more, $overCap sung recordings over the cap of $MAX_SUNG per hymn"
         println "Recordings saved: $saved ($scSaved SoundCloud, $ytSaved YouTube) for ${order.size()} targets"
         dao.clearFreedLinkIds()   // every link is written again; the ids of the deleted ones are not needed any more
     }
