@@ -1752,7 +1752,7 @@ INSERT INTO hymns VALUES('C375','','',NULL,'主，祢已使祢的自己，','C',
 INSERT INTO hymns VALUES('C376','','',NULL,'神所賜恩典，','C','降E大調4/4','經歷基督','10 10 10 10','376','作恩典',NULL,' 3521656443','E497',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('C377','','',NULL,'榮耀！榮耀！','C','降B大調4/4','經歷基督','99119','377','作生命',NULL,' 335427113662321765','E1356',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('C378','','',NULL,'何等生命！何等平安！','C','A大調4/4','經歷基督','888888重','378','作生命',NULL,' 1123546721','E499',NULL,NULL,NULL,NULL);
-INSERT INTO hymns VALUES('C379','','',NULL,'何等大能！何等大力！','C','A大調4/4','經基督督','調同前首','379','作生命',NULL,' 1123546721','E500',NULL,NULL,NULL,NULL);
+INSERT INTO hymns VALUES('C379','','',NULL,'何等大能！何等大力！','C','A大調4/4','經歷基督','調同前首','379','作生命',NULL,' 1123546721','E500',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('C380','','',NULL,'榮耀！榮耀！榮耀生命！','C','D大調4/4','經歷基督','8787雙','380','作生命',NULL,' 333455511656532',NULL,NULL,'I380,Z380,E8380,',NULL,NULL);
 INSERT INTO hymns VALUES('C381','','',NULL,'主，祢是我生命，','C','G大調4/4','經歷基督','6565雙','381','作生命',NULL,' 33321643217','E841',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('C382','','','榮耀基督，大神化身，','榮耀基督，親愛救主，','C','降A大調6/8','經歷基督','8888副','382','作生命',NULL,' 55345123211121615','E501',NULL,NULL,NULL,NULL);
@@ -8132,7 +8132,7 @@ INSERT INTO hymns VALUES('Z375','','','','主，祢已使祢的自己，','Z','G
 INSERT INTO hymns VALUES('Z376','','','','神所赐恩典，','Z','降E大调4/4','经历基督','10 10 10 10','376','作恩典','','3521656443','E497','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z377','','','','荣耀！荣耀！','Z','降B大调4/4','经历基督','99119','377','作生命','','335427113662321765','E1356','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z378','','','','何等生命！何等平安！','Z','A大调4/4','经历基督','888888重','378','作生命','','1123546721','E499','',NULL,NULL,NULL);
-INSERT INTO hymns VALUES('Z379','','','','何等大能！何等大力！','Z','A大调4/4','经基督督','调同前首','379','作生命','','1123546721','E500','',NULL,NULL,NULL);
+INSERT INTO hymns VALUES('Z379','','','','何等大能！何等大力！','Z','A大调4/4','经历基督','调同前首','379','作生命','','1123546721','E500','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z380','','','','荣耀！荣耀！荣耀生命！','Z','D大调4/4','经历基督','8787双','380','作生命','','333455511656532','C380','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z381','','','','主，祢是我生命，','Z','G大调4/4','经历基督','6565双','381','作生命','','33321643217','E841','',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('Z382','','','荣耀基督，大神化身，','荣耀基督，亲爱救主，','Z','降A大调6/8','经历基督','8888副','382','作生命','','55345123211121615','E501','',NULL,NULL,NULL);
