@@ -226,6 +226,17 @@
     <string name="browse_subjects">Subjects</string>
     <string name="browse_authors">Authors</string>
     <string name="browse_tunes">Tunes</string>
+    <string name="browse_by_number">By number</string>
+    <string name="browse_by_category">By category</string>
+    <string name="browse_other_category">Other</string>
+    <plurals name="browse_category_open">
+        <item quantity="one">%1$s, %2$d hymn, open</item>
+        <item quantity="other">%1$s, %2$d hymns, open</item>
+    </plurals>
+    <plurals name="browse_category_closed">
+        <item quantity="one">%1$s, %2$d hymn, folded</item>
+        <item quantity="other">%1$s, %2$d hymns, folded</item>
+    </plurals>
     <string name="search_preparing">Preparing the search… (once after each update)</string>
     <string name="search_in_book">%1$s · %2$d</string>
     <string name="search_all_books">All books · %1$d</string>

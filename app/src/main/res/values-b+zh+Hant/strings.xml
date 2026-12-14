@@ -167,6 +167,15 @@
     <string name="browse_subjects">類別</string>
     <string name="browse_authors">作者</string>
     <string name="browse_tunes">曲調</string>
+    <string name="browse_by_number">依號碼</string>
+    <string name="browse_by_category">依類別</string>
+    <string name="browse_other_category">其他</string>
+    <plurals name="browse_category_open">
+        <item quantity="other">%1$s，%2$d 首，已展開</item>
+    </plurals>
+    <plurals name="browse_category_closed">
+        <item quantity="other">%1$s，%2$d 首，已收合</item>
+    </plurals>
     <string name="search_preparing">正在準備搜尋…（每次更新後一次）</string>
     <string name="search_in_book">%1$s · %2$d</string>
     <string name="search_all_books">所有詩歌本 · %1$d</string>

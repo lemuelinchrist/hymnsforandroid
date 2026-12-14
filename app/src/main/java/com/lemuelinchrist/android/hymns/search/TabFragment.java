@@ -1,6 +1,7 @@
 package com.lemuelinchrist.android.hymns.search;
 
 import android.content.Context;
+import android.graphics.Typeface;
 import android.os.Bundle;
 import android.text.InputType;
 import android.util.Log;
@@ -8,7 +9,10 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.Button;
+import android.widget.LinearLayout;
 
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -126,6 +130,18 @@ public abstract class TabFragment extends Fragment {
     public void cleanUp() {
         // dao is only opened once the tab's view has been created
         if (dao != null) dao.close();
+    }
+
+    /** One choice of the row above a list (the Search tab's lists and books, the Hymn Numbers tab's By number / By category). */
+    protected static void addChoice(LinearLayout choices, String label, boolean on, View.OnClickListener onClick) {
+        Button b = new Button(choices.getContext(), null, android.R.attr.borderlessButtonStyle);
+        b.setAllCaps(false);
+        b.setText(label);
+        b.setTextColor(ContextCompat.getColor(b.getContext(), on ? R.color.choice_on : R.color.choice_off));
+        b.setTypeface(null, on ? Typeface.BOLD : Typeface.NORMAL);
+        b.setSelected(on);   // TalkBack says which choice is on, not only the colour shows it
+        b.setOnClickListener(onClick);
+        choices.addView(b);
     }
 
     public int getInputType() {

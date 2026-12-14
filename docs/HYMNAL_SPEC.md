@@ -648,7 +648,7 @@ types the number. So Search always opens on Hymn Numbers (never "the last tab"),
 
 | # | Tab | Keyboard | Empty box shows | Typing |
 |---|---|---|---|---|
-| 0 | **Hymn Numbers** (first, default) | number keypad | current book by number | `no` (word filter, §9.4) in all enabled books; order `CAST(no AS int)`, then the same number's books in the drawer's RECENT order (the current book, then the books of the latest hymns in History, up to 4 in all), then the other books in drawer order. **Submit** (Enter) jumps straight to `<book><typed number>`. Rows `<ID> - <first stanza line>`. |
+| 0 | **Hymn Numbers** (first, default) | number keypad | current book by number, or by category (§9.1.1) | `no` (word filter, §9.4) in all enabled books; order `CAST(no AS int)`, then the same number's books in the drawer's RECENT order (the current book, then the books of the latest hymns in History, up to 4 in all), then the other books in drawer order. **Submit** (Enter) jumps straight to `<book><typed number>`. Rows `<ID> - <first stanza line>`. |
 | 1 | **Search** | text | the current book's lists (§9.2) | one list of hymns from everything (§9.3) |
 | 2 | **Favorites** | none | favorites, with Back up / Restore (§8.4) | not searchable |
 | 3 | **History** | none | history | not searchable |
@@ -657,6 +657,26 @@ Every row shows the book icon of the hymn on the left. The title bar, search box
 list scrolls.
 
 Tapping the box on Favorites or History (which show an empty box) goes to the Search tab with its words.
+
+#### 9.1.1 Hymn Numbers, empty box: By number · By category
+
+A row of two choices above the list, **By number** (default) · **By category**, like the web app's hymnal page (§9.6).
+Typing a number hides the row and lists by number as above, so the number lookup is unchanged; emptying the box comes
+back to the choice made, its open categories and where it was scrolled to. The choice lasts while the search screen is
+open (also when Android makes the screen again, e.g. after the system theme changes); the screen opens on By number.
+
+- **By category:** the current book's main categories, in the order its hymns (by number) first use them, each a
+  foldable row with its number of hymns on the right; all folded, except when the book has three categories or fewer
+  (then all open). An open category shows its sub-categories as small headings (in the order first used) with their
+  hymns under them, rows `<ID> - <first stanza line>` with the book icon; hymns without a sub-category come first
+  without a heading. Tapping a hymn opens it.
+- Each hymn's category is the one its page shows (from the parent, grandparent… when it has none, §5.1), and its
+  sub-category is the one that comes with that category; hymns without one are listed under **Other**.
+- **Only where categories group:** the row is shown only when the book's hymns have categories and there is at most one
+  category for every four hymns. In some books (POR, K, RUS, SY, TA, GY, POL, POY, KI, SW, GK; CS/ZS, S and I in part) the
+  category column holds each hymn's title, a category per hymn; there the tab just lists by number, as before.
+- Why: the categories were only in the Search tab's Subjects list, a flat list of `main - sub` rows that readers did
+  not find; the Hymn Numbers tab is where the search screen opens. Subjects stays in the Search tab.
 
 Why one Search tab: the app used to have separate tabs for First Lines, Subjects, Authors, All Lyrics and Music, so
 the user had to guess where a word was before searching. All Lyrics listed stanzas, not hymns (a hymn showed once per
@@ -747,7 +767,10 @@ The web app (§14.2) searches the same way (since 2026-10-28): the same six colu
 search form, quotes, short-word rule, scores, ties and "why" line, built by `tools/web/build.py` and searched by
 `search()` in `tools/web/src/db.js`. Differences: it has no browsing lists in the search (it browses hymnals by number
 and category on their own page), it shows hidden books when they are the current one, and a hymn ID that does not
-exist says "No hymn …" instead of searching the words.
+exist says "No hymn …" instead of searching the words. Its By category page (`categories()` in `db.js`) differs from
+Android's (§9.1.1) in two ways still to be aligned: it takes a hymn's sub-category from its parent apart from the category
+(so a translation with its own category can show its parent's sub-category), and it shows the page for every book,
+also those whose categories are titles.
 
 ---
 

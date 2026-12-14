@@ -2,7 +2,6 @@ package com.lemuelinchrist.android.hymns.search.fragments;
 
 import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;
-import android.graphics.Typeface;
 import android.os.Bundle;
 import android.os.CancellationSignal;
 import android.os.Handler;
@@ -11,11 +10,9 @@ import android.os.OperationCanceledException;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import androidx.core.content.ContextCompat;
 import androidx.preference.PreferenceManager;
 
 import com.lemuelinchrist.android.hymns.HymnGroup;
@@ -258,13 +255,7 @@ public class SearchTabFragment extends TabFragment {
     }
 
     private void addChoice(String label, boolean on, View.OnClickListener onClick) {
-        Button b = new Button(choices.getContext(), null, android.R.attr.borderlessButtonStyle);
-        b.setAllCaps(false);
-        b.setText(label);
-        b.setTextColor(ContextCompat.getColor(b.getContext(), on ? R.color.choice_on : R.color.choice_off));
-        b.setTypeface(null, on ? Typeface.BOLD : Typeface.NORMAL);
-        b.setOnClickListener(onClick);
-        choices.addView(b);
+        addChoice(choices, label, on, onClick);
     }
 
     @Override

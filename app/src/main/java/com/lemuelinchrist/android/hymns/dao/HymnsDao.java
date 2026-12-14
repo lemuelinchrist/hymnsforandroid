@@ -187,6 +187,14 @@ public class HymnsDao {
         return database.rawQuery(sql, null);
     }
 
+    // every hymn of one book by number, with its subject as its page shows it (the Hymn Numbers tab's By category list)
+    public Cursor getCategoryListOf(HymnGroup hymnGroup) {
+        return database.rawQuery(CATEGORY_LIST, new String[]{hymnGroup.name()});
+    }
+
+    static final String CATEGORY_LIST = "select _id, hymn_group, no, first_stanza_line, new_tune, main_category, sub_category from "
+            + HYMNS_WITH_PARENTS + " where hymn_group = ? order by CAST(no as decimal)";
+
     private Cursor getByKeyOrTune(String filter) {
         String sql = QueryBuilder.newInstance(context, "hymns")
                 .excludeNullOnColumn("key")

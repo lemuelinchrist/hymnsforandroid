@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- a sub-category heading in an open category of the Hymn Numbers tab's By category list -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+          android:id="@+id/subCategoryName"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:paddingStart="46dp"
+          android:paddingEnd="16dp"
+          android:paddingTop="12dp"
+          android:paddingBottom="4dp"
+          android:textAllCaps="true"
+          android:letterSpacing="0.04"
+          android:textSize="13sp"
+          android:textStyle="bold"
+          android:textColor="@color/choice_off"/>

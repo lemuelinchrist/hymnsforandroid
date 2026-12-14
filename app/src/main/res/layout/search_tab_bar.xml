@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <!-- top of the Search tab: the lists of the current book while the box is empty (First Lines, Subjects, Authors,
-     Tunes), the two-way book switch while typing, and a line for "Preparing the search…" / "No hymns found" -->
+     Tunes), the two-way book switch while typing, and a line for "Preparing the search…" / "No hymns found";
+     also the top of the Hymn Numbers tab (By number · By category while the box is empty) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
               android:orientation="vertical"
               android:layout_width="match_parent"
