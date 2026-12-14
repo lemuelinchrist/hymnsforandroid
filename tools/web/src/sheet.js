@@ -11,6 +11,7 @@ import {host} from './host.js';
 import {tr} from './i18n.js';
 import {addPiano, isVoiced, melodyOnly, silentChords, spellOut} from './piano.js';
 import {simplifyBars} from './simplify.js';
+import {readJianpu, addJianpuRow, drawJianpuRow, renderJianpuView, drawArcs, keyText, meterText} from './jianpu.js';
 
 const MEI_NS = 'http://www.music-encoding.org/ns/mei';
 const XML_NS = 'http://www.w3.org/XML/1998/namespace';
@@ -431,14 +432,17 @@ export class SheetView {
     this.titles.append(this.title, this.subtitle);
     this.titleRow.append(this.spacer, this.tuneSlot, this.titles, this.number);
     this.capo = el('div', 'sheet-capo');
-    this.head.append(this.titleRow, this.capo);
+    this.jkey = el('div', 'sheet-jkey');   // jianpu: "1=♭E  4/4"
+    this.head.append(this.titleRow, this.capo, this.jkey);
     this.music = el('div', 'sheet-music');
     this.tail = el('div', 'sheet-tail');
     this.verses = el('section', 'sheet-verses');
     this.credit = el('footer', 'sheet-credit');   // where the sheet is from, as in the Android viewer
     root.append(this.head, this.music, this.tail, this.verses, this.credit);
 
-    this.state = {guitar: false, shift: 0, staff: true, scale: DEFAULT_SCALE, original: false, hands: false, simplify: ''};
+    this.state = {guitar: false, shift: 0, staff: true, scale: DEFAULT_SCALE, original: false, hands: false, simplify: '', jianpu: ''};
+    this.jianpu = null;            // the melody in jianpu (jianpu.js readJianpu) while it is shown, else null
+    this.jianpuShown = '';         // how: 'both' (under the chords, above the staff) or 'only' (the digits without the staff)
     this.piano = null;             // how the hands play when state.hands is on (piano.js: {lh, rh}); the app sets it
     this.baseBpm = 0;              // the tempo the sheet names itself (midi.bpm), 0 when it names none
     this.baseHands = null;         // the piano part the sheet starts with (handsOf), null when it names none
@@ -715,10 +719,18 @@ export class SheetView {
     this.tail.textContent = tail ? tail.join('   ') : '';
     this.info = {tonic, minor: MINOR[fifths + 7], capo, fifths};
 
+    // jianpu (jianpu.js): read from the melody as it now is (this key), before the piano part is added under it; not while the chords
+    // are edited (on the staff) nor on a sheet without a melody
+    const jp = this.jianpuMode();
+    this.jianpu = null;
+    if (jp) { try { this.jianpu = readJianpu(doc); } catch (e) { console.error('jianpu', e); } }
+    this.jianpuShown = this.jianpu ? jp : '';
+    this.jkey.textContent = this.jianpu ? keyText(this.jianpu) + '   ' + meterText(this.jianpu.start.meter) : '';
+
     // both hands: the piano part is made for the sheet as it now is (this key, these chords), and only where there
     // is a staff to read it from
     this.handsShown = false;
-    if (state.hands && this.piano && !state.guitar && state.staff && !this.chordsOnly && !(voiced && level === 'original')) {
+    if (state.hands && this.piano && !state.guitar && state.staff && this.jianpuShown !== 'only' && !this.chordsOnly && !(voiced && level === 'original')) {
       try {
         const both = doc.cloneNode(true), added = addPiano(both, this.piano);   // on a copy: all of it, or the sheet as it was
         if (added.left + added.right > 0) { doc = both; this.handsShown = true; }
@@ -753,8 +765,28 @@ export class SheetView {
       });
     }
     this.meiDoc = doc;
-    this.meiText = new XMLSerializer().serializeToString(doc);
+    if (this.jianpuShown === 'both') {
+      const withRow = doc.cloneNode(true);   // the digits' rows are for Verovio only: meiDoc stays the sheet
+      try {
+        addJianpuRow(withRow, this.jianpu);
+        this.meiText = new XMLSerializer().serializeToString(withRow);
+      } catch (e) { console.error('jianpu', e); this.noJianpu(); }
+    }
+    if (this.jianpuShown !== 'both') this.meiText = new XMLSerializer().serializeToString(doc);
     if (this.onsound) this.onsound();
+  }
+
+  // jianpu failed on this sheet: the staff alone, as if it had not been asked for
+  noJianpu() {
+    this.jianpu = null;
+    this.jianpuShown = '';
+    this.jkey.textContent = '';
+  }
+
+  // the jianpu the state asks for and this sheet can show: '', 'both' or 'only'
+  jianpuMode() {
+    const j = this.state.jianpu;
+    return (j === 'both' || j === 'only') && this.state.staff && !this.chordsOnly && !this.editing ? j : '';
   }
 
   render() {
@@ -765,6 +797,9 @@ export class SheetView {
     const chart = !this.state.staff || this.chordsOnly;
     this.root.classList.toggle('chart-mode', chart);
     if (chart) { this.renderChart(); return; }
+    if (this.jianpuShown === 'only') {
+      try { this.renderJianpu(); return; } catch (e) { console.error('jianpu', e); this.noJianpu(); }   // then the staff
+    }
     const scale = this.printing ? Math.max(DEFAULT_SCALE, this.state.scale) : this.state.scale;
     this.tk.setOptions({
       pageWidth: Math.max(400, Math.round(width * 100 / scale)),
@@ -790,7 +825,18 @@ export class SheetView {
     this.music.style.minHeight = '';
     this.music.classList.toggle('editing', this.editing);
     if (!this.editing) this.declutter();
+    if (this.jianpuShown === 'both') {
+      try { drawJianpuRow(this.music, this.jianpu); } catch (e) { console.error('jianpu', e); }
+    }
     this.mark();
+  }
+
+  // Jianpu: the digits without the staff, laid out like Chords only (by the lines of the words); on paper at a page's width
+  renderJianpu() {
+    const data = this.chartData(this.meiDoc, true);
+    const root = renderJianpuView(this.music, data, this.jianpu, {scale: this.state.scale / DEFAULT_SCALE, width: this.printing ? PRINT_WIDTH : 0});
+    // the arcs are measured: again once the fonts are in (the first drawing may be with a stand-in font)
+    if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { if (root.isConnected) drawArcs(root, this.jianpu); });
   }
 
   // Chord labels that the drawing put on top of each other (several chords under one long note): the less important one is
@@ -988,14 +1034,17 @@ export class SheetView {
   // tools/sheet-lines/mark_lines.py from the database's stanzas); a sheet without marks guesses: after a sentence ends
   // (verse 1; not before 6 syllables, so "Life! life!" stays together). A new line also starts before an ending or a
   // section label like "Chorus".
-  chartData(doc) {
+  // all (Jianpu): every note and rest (with its id, bar, onset and the chords with their beats), and the bar lines
+  chartData(doc, all = false) {
     let verseCount = 1;
     for (const v of mei(doc, 'verse')) verseCount = Math.max(verseCount, parseInt(v.getAttribute('n') || '1', 10));
 
     const lines = [[]];
     let unit = 4, syllables = 0;
     const line = () => lines[lines.length - 1];
-    const newLine = () => { if (line().length) lines.push([]); syllables = 0; };
+    // Jianpu (all): the end of a line of the words breaks before the next syllable, so the rests and held notes after it end its line
+    let pending = false;
+    const newLine = () => { if (line().length) lines.push([]); syllables = 0; pending = false; };
     const mark = (text, cls, breaks) => {
       if (breaks) newLine();
       line().push({mark: text, cls: cls || ''});
@@ -1004,9 +1053,19 @@ export class SheetView {
 
     const chordsOnly = this.chordsOnly;
     const marked = !chordsOnly && Array.from(mei(doc, 'syl')).some((y) => y.getAttribute('eol') === '1');
+    let barNo = 0;
     const measure = (m) => {
+      barNo++;
       if (chordsOnly) newLine();   // a chords-only sheet has one bar per line of the words
-      if (m.getAttribute('left') === 'rptstart') mark('‖:');
+      if (m.getAttribute('left') === 'rptstart') {
+        if (all) {
+          // Jianpu: a repeat starts the next line of the words when one has just ended, and takes the place of the bar line before it
+          if (pending) newLine();
+          const l = line(), last = l[l.length - 1];
+          if (last && last.cls === 'bar' && last.mark === '|') l.pop();
+        }
+        mark('‖:', all ? 'rpt' : '');
+      }
       const events = [], byId = {};
       let onset = 1;
       (function walk(e, factor) {
@@ -1016,6 +1075,7 @@ export class SheetView {
             const dur = parseInt(c.getAttribute('dur') || '4', 10), dots = parseInt(c.getAttribute('dots') || '0', 10);
             const beats = unit / dur * (2 - Math.pow(0.5, dots)) * factor;
             const ev = {onset, chords: [], labels: [], tags: [], syl: []};
+            if (all) Object.assign(ev, {id: xmlId(c), bar: barNo, unit, chordAt: [], rest: name !== 'note'});
             kids(c).forEach((v) => {
               if (v.localName !== 'verse') return;
               const n = parseInt(v.getAttribute('n') || '1', 10) - 1;
@@ -1040,7 +1100,7 @@ export class SheetView {
           const ts = parseFloat(c.getAttribute('tstamp') || '1');
           let at = null;
           events.forEach((ev) => { if (ev.onset <= ts + 1e-6) at = ev; });
-          if (at) at.chords.push(c.textContent);
+          if (at) { at.chords.push(c.textContent); if (all) at.chordAt.push([ts, c.textContent]); }
         } else if (c.localName === 'dir') {
           let ev = byId[(c.getAttribute('startid') || '').replace('#', '')];
           if (!ev && c.getAttribute('tstamp')) {
@@ -1053,20 +1113,29 @@ export class SheetView {
       });
 
       events.forEach((ev) => {
+        if (pending && ev.syl.length) newLine();
         // section labels go in the line as a box; others ("Sisters", "D.C. al Fine") as a small tag in the chord row
         ev.labels.forEach((l) => {
           l = l === 'scripts.segno' ? 'Segno' : l;
           if (SECTION.test(l) || chordsOnly) mark(l, 'box', true);   // chords-only: stanza numbers too
           else ev.tags.push(l);
         });
-        if (ev.syl.length || ev.chords.length || ev.tags.length) line().push(ev);
+        if (ev.syl.length || ev.chords.length || ev.tags.length || (all && ev.id)) line().push(ev);
         const first = ev.syl[0] || ev.syl.filter(Boolean)[0];
         if (first) syllables++;
         // the end of a line of the words: marked in the sheet (tools/sheet-lines), else guessed from the punctuation
         if (marked ? ev.syl[0] && ev.syl[0].eol
-          : first && first.pos !== 'i' && first.pos !== 'm' && SENTENCE_END.test(first.text) && syllables >= 6 && !chordsOnly) newLine();
+          : first && first.pos !== 'i' && first.pos !== 'm' && SENTENCE_END.test(first.text) && syllables >= 6 && !chordsOnly) {
+          if (all) pending = true; else newLine();
+        }
       });
-      if (m.getAttribute('right') === 'rptend') mark(':‖');
+      if (m.getAttribute('right') === 'rptend') mark(':‖', all ? 'rpt' : '');
+      else if (all) {
+        // a bar line ends its line, never starts one
+        const right = m.getAttribute('right'), sign = right === 'end' || right === 'dbl' ? '‖' : '|';
+        const at = line().length || lines.length < 2 ? line() : lines[lines.length - 2];
+        at.push({mark: sign, cls: 'bar'});
+      }
     };
 
     (function walk(e) {

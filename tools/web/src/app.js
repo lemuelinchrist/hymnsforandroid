@@ -3,7 +3,7 @@
 //   #/                 home: hymnals, recent, favorites
 //   #/search?q=…       search results (&all=0 for the current hymnal only)
 //   #/browse/E         a hymnal by number (&tab=cat for categories); #/browse is the current hymnal
-//   #/h/E8             a hymn: lyrics and sheet (&tab=sheet on a phone; &v=guitar&t=2&staff=0&z=50 for the sheet; &sheet=E8_a1 opens on another tune)
+//   #/h/E8             a hymn: lyrics and sheet (&tab=sheet on a phone; &v=guitar&t=2&staff=0&z=50&j=both for the sheet; &sheet=E8_a1 opens on another tune)
 //   #/sheet/E8         the sheet only, for a music stand
 //   #/favorites        favorites, with import/export in the Android app's format
 //   #/settings         settings, chord edits, offline, about
@@ -1335,7 +1335,7 @@ function hymnScreen(view, hymn) {
   let wideMode = store.get('wideMode', 'split');
   if (!['lyrics', 'sheet', 'split'].includes(wideMode)) wideMode = 'split';
   let userPickedMode = false;
-  const urlWantsSheet = hasSheet && ['tab', 'v', 'staff', 't', 'z', 'sheet'].some((k) => route.params.has(k) && (k !== 'tab' || route.params.get('tab') === 'sheet'));
+  const urlWantsSheet = hasSheet && ['tab', 'v', 'staff', 't', 'z', 'j', 'sheet'].some((k) => route.params.has(k) && (k !== 'tab' || route.params.get('tab') === 'sheet'));
   const effectiveWideMode = () => {
     if (!hasSheet) return 'lyrics';
     if (splitMq.matches) return !userPickedMode && urlWantsSheet && wideMode === 'lyrics' ? 'split' : wideMode;
@@ -1697,7 +1697,7 @@ function sheetPanel(pane, hymn, {full, stopTune, onplay, dockHost = null, dockAc
     params: route.params,
     // the sheet's settings are in the URL (a link opens the same view); the other parameters (the tab) stay
     onParams: (sheet) => {
-      const params = Object.assign(Object.fromEntries([...route.params].filter(([k]) => !['v', 'staff', 't', 'z', 'sheet'].includes(k))), sheet);
+      const params = Object.assign(Object.fromEntries([...route.params].filter(([k]) => !['v', 'staff', 't', 'z', 'j', 'sheet'].includes(k))), sheet);
       quietly(href('/' + route.parts[0] + '/' + hymn.id, params));
     },
     full, tune: DB.tuneFile(hymn), note, onTune: setNote,

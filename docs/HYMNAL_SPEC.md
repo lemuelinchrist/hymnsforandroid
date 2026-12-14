@@ -51,7 +51,7 @@ Features:
 | Favorites | Heart button; listed in the Favorites tab; back up / restore as a short text file (one "ID – first line" per hymn). |
 | History | Recently opened hymns (newest first, up to 100). The app reopens the last hymn on start. |
 | Play | Loops the hymn's melody (MIDI file looked up by tune code). |
-| Sheet music | Engraved from MEI with Verovio at screen width; piano or guitar (capo + chords derived), transpose ±6, "chords over lyrics" mode, pinch to zoom, dark in the dark themes. Translations can show their own lyrics under the borrowed sheet. On big screens (tablets, unfolded phones) the chords of the piano sheet can be edited, kept on the device and exported/imported (§11.5). |
+| Sheet music | Engraved from MEI with Verovio at screen width; piano or guitar (capo + chords derived), transpose ±6, "chords over lyrics" mode, jianpu (numbered notation) with the staff or instead of it (§11.3.2), pinch to zoom, dark in the dark themes. Translations can show their own lyrics under the borrowed sheet. On big screens (tablets, unfolded phones) the chords of the piano sheet can be edited, kept on the device and exported/imported (§11.5). |
 | YouTube (optional) | Searches YouTube for the hymn (Settings → YouTube button, off by default). The hymn's piano videos are in the links card (§6.1). |
 | Similar tune (optional) | Lists other hymns sung to the same tune, preferring the current language. |
 | Share | A menu: share the lyrics, share a link to the hymn in the web app, or copy the lyrics. |
@@ -965,8 +965,42 @@ joined, the left hand and the added notes, or the chords softly when Both hands 
 give; the tempo is the sheet's `scoreDef/@midi.bpm` (computed by `ly_to_mei.py` from the dominant sounding tempo of the hymn's MIDI file and adjusted for 2×/½× beat-unit differences, or from `leadsheetData/<id>.json` `verseBpm`, or set by the lead-sheet editor), falling back to the tune's MIDI file (`parseMidi` dominant sounding tempo) or 110. The elements of the notes that
 sound are marked in the drawn sheet and the bar that sounds is shaded; tapping a measure or note highlights that starting measure in red (kept across Stop/Play until "From the start" or closing) and starts there, while Loop wraps back to the beginning of the sheet on subsequent passes; the page follows the music until the reader scrolls;
 the tempo goes from half to one and a half times the tune's; the sheet can be saved as a MIDI file. In the sheet
-toolbar (both apps) the controls used most are in front (Piano | Guitar, Chords only, key, Both hands, zoom, Sheet only for a music
-stand; always one row: when the bar is too narrow it gives up, in this order, the zoom buttons (Smaller and Bigger go into the ⋯ menu; a two-finger pinch on the sheet changes its size on touch screens), the words of Piano | Guitar (icons), Both hands (into ⋯), the widest buttons and the words of Chords only ("Chords"), and Chords only itself (into ⋯); it wraps only below that) and the rest (Edit chords, Original chords, original key and size, light paper, Print, Save MIDI) in a ⋯ menu. Print prints the sheet alone as shown (key, Chords only, Both hands, edited chords), black on white, laid out a page wide and cut into page-high pieces so no line of music is split between pages; the web app's hymn page has no print button of its own.
+toolbar (both apps) the controls used most are in front (Piano | Guitar, Chords only, Jianpu, key, Both hands, zoom, Sheet only for a music
+stand; always one row: when the bar is too narrow it gives up, in this order, the zoom buttons (Smaller and Bigger go into the ⋯ menu; a two-finger pinch on the sheet changes its size on touch screens), the words of Piano | Guitar (icons) and Jianpu (into ⋯), Both hands (into ⋯), the widest buttons and the words of Chords only ("Chords"), and Chords only itself (into ⋯); it wraps only below that) and the rest (Edit chords, Original chords, original key and size, light paper, Print, Save MIDI) in a ⋯ menu. Print prints the sheet alone as shown (key, Chords only, Both hands, edited chords), black on white, laid out a page wide and cut into page-high pieces so no line of music is split between pages; the web app's hymn page has no print button of its own.
+
+#### 11.3.2 Jianpu (numbered notation)
+
+Both apps (the shared sheet code) can show the melody in **jianpu** (簡譜), the numbered notation of the Chinese hymnals. It is
+worked out from the sheet when it is shown (`tools/web/src/jianpu.js`): nothing is stored, so a transposed sheet, the chord
+level, chord edits and a corrected sheet all come through. The **Jianpu** button (into ⋯ on a narrow bar) opens a menu:
+
+| View | What is shown |
+|---|---|
+| Staff (the default for everyone) | the sheet as before |
+| Staff + Jianpu | the digits in a row under the chords, above the staff (Verovio leaves room for them: they are added as two rows of words above the staff, numbered after the sheet's verses; once drawn the chords move up, the digits under them, and the dots, lines, dashes and the rests' 0s are drawn in; a triplet's bracket goes under the notes) |
+| Jianpu | the digits without the staff, laid out like Chords only: the chords over the digits, the words under them, a new line where a line of the words ends (after the rests and held notes that close it); a bar breaks across the screen's width only when it is wider than a line (a long bar on a phone); ties, slurs and triplets as arcs |
+
+The choice is kept for every hymn (the `sheet` store's `jianpu`: `''`, `both` or `only`) and is in the link (`j=both`, `j=only`);
+the `J` key steps through the three. A chords-only sheet has no melody and no Jianpu button; the Jianpu view has no Both hands;
+Edit chords shows the staff. Playing lights the digits and shades the bar, as on the staff; Print prints the view shown.
+
+The rules (`readJianpu`):
+- Only the melody: staff 1, layer 1 (a four-voice sheet's alto, tenor and bass are left out).
+- A note is its degree in the **major key of the key signature**, written `1=♭E` (the accidental before the letter) with the time
+  signature in the sheet's heading; a minor tune therefore centres on 6, as the Chinese hymnals print it (C130, in G minor in
+  the book, opens 6 6 7 1 7 6). A key or time signature that changes later is shown as a box (`1=C`) where it changes.
+- A plain digit is a quarter note in any time signature. Eighths are underlined once, sixteenths twice, the lines joined within
+  a beat (a dotted quarter in 6/8, 9/8, 12/8; a short first bar counts its beats back from the bar line). A held note is followed
+  by a dash per beat (`5 -`, `5 - - -`); a dot after the digit adds half its length. A rest is `0`, once per beat it lasts.
+- The octave: a dot above (higher) or below (lower); the octave of the plain digits is the one most notes of the sheet are in.
+- Accidentals against the key (`♯4`, `♭7`: an F natural in G major is `♭7`), shown on every altered note; `♮` where a note goes
+  back to the key's own after an altered one in the same bar. A written accidental lasts the bar, as on the staff.
+- A note tied from the one before is a dash when it lasts a beat or more and starts on a beat (`5 - | - -`), else its digit again.
+
+`node tools/web/tests/jianpu.mjs` tests the rules; with `--tunes` it compares every sheet with the `tune` column (the digits the
+hymnals print). In December 2026 about 97% of the hymns with a tune and a sheet started exactly like their tune; the rest are hymns
+that sing another tune than the sheet they borrow, repeated notes counted differently, and a list of sheets where one note
+differs, to check against the printed hymnal.
 
 ### 11.4 MEI files: what the viewer relies on
 

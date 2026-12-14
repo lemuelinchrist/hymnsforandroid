@@ -1,4 +1,4 @@
-// The sheet music with its toolbar: Piano | Guitar, Chords only, the key, Both hands (and its panel at the bottom; on
+// The sheet music with its toolbar: Piano | Guitar, Chords only, Jianpu (Staff, Staff + Jianpu, Jianpu), the key, Both hands (and its panel at the bottom; on
 // the guitar sheet Strumming, a guitar strumming the chords, with a panel of its own), the
 // zoom, the sheet alone, and ⋯ (Edit chords, Original chords, the original key and size, light paper, Print, Save MIDI); the
 // player's row under it. The web app shows it beside the lyrics or alone (#/sheet/E8); the Android app's sheet viewer
@@ -15,16 +15,17 @@ import {h, append, icon, store, toast, isDark, popupMenu, themeListeners} from '
 
 forgetOldChoices();   // the choices kept under their old names (piano.js SAVED)
 
-// remembered between hymns: piano or guitar, the staff, the zoom, both hands (the guitar sheet always plays strummed, on a guitar).
-// Transposition is per hymn (in the URL only).
+// remembered between hymns: piano or guitar, the staff, the zoom, both hands (the guitar sheet always plays strummed, on a guitar),
+// jianpu (Staff for everyone until a reader picks jianpu: then it opens every hymn). Transposition is per hymn (in the URL only).
+const JIANPU = ['', 'both', 'only'];
 function sheetPrefs() {
-  return Object.assign({guitar: false, staff: true, scale: DEFAULT_SCALE, hands: false, melody: false, simplify: ''}, store.get('sheet', {}));
+  return Object.assign({guitar: false, staff: true, scale: DEFAULT_SCALE, hands: false, melody: false, simplify: '', jianpu: ''}, store.get('sheet', {}));
 }
 
 // pane: the element to fill. o:
 //   sheetId, lyricsId, id   the sheet, the hymn whose words go under it when it is another's (or null), the hymn shown
-//   params                  URLSearchParams with v=guitar, staff=0, t=<shift>, z=<scale> (a link opens the same view)
-//   onParams(p)             the settings changed: {v, staff, t, z, sheet} as the URL should now have them
+//   params                  URLSearchParams with v=guitar, staff=0, t=<shift>, z=<scale>, j=both|only (a link opens the same view)
+//   onParams(p)             the settings changed: {v, staff, t, z, j, sheet} as the URL should now have them
 //   full                    the sheet alone: it has its own Play button
 //   tune                    the url of the hymn's tune file (the sheet is played at its tempo), or null
 //   title, note             elements above and below the toolbar, or null
@@ -53,13 +54,14 @@ export function createSheetPanel(pane, o) {
     hands: !!prefs.hands,
     melody: !!prefs.melody,   // playing the melody alone (the dock's Melody): apart from Both hands, which only shows the left hand on the sheet
     simplify: ['medium', 'easy'].includes(prefs.simplify) ? prefs.simplify : '',   // Medium (the default, ''), Easy; Original is for this hymn only (sheet.js levelOf)
+    jianpu: p.has('j') ? (JIANPU.includes(p.get('j')) ? p.get('j') : '') : (JIANPU.includes(prefs.jianpu) ? prefs.jianpu : ''),
   };
   // Original (the four voices) is a choice for the hymn at hand: it is not kept, the next hymn opens at the level that was kept before
   let keptLevel = state.simplify;
   let levelForced = false;   // Edit chords put a four-voice sheet at Medium: that is not the reader's own choice, so it is not kept
   const keep = () => {
     if (state.simplify !== 'original' && !levelForced) keptLevel = state.simplify;
-    store.set('sheet', {guitar: state.guitar, staff: state.staff, scale: state.scale, hands: state.hands, melody: state.melody, simplify: keptLevel});
+    store.set('sheet', {guitar: state.guitar, staff: state.staff, scale: state.scale, hands: state.hands, melody: state.melody, simplify: keptLevel, jianpu: state.jianpu});
   };
 
   const btn = (label, title, onclick, cls = '') => h('button', {type: 'button', class: 'tb ' + cls, title, 'aria-label': title, onclick}, label);
@@ -80,6 +82,12 @@ export function createSheetPanel(pane, o) {
     ({icon: 'edit', label, checked: levelOf(state) === level, disabled: level === 'original' && !view.voiced, run: () => set({simplify: level})})), 'sheet-menu');
   const bSimple = btn(tr('Simplify'), tr('Simpler chords on the sheet'), () => simplifyMenu(bSimple), 'toggle');
   bSimple.setAttribute('aria-haspopup', 'menu');
+  // Jianpu (簡譜, numbered notation, jianpu.js): the staff alone, the digits under the chords above it, or the digits alone; the choice
+  // stays for every hymn. On a narrow bar it is in ⋯ (fit(), sheet.css)
+  const jianpuMenu = (anchor) => popupMenu(anchor, [['', tr('Staff')], ['both', tr('Staff + Jianpu')], ['only', tr('Jianpu')]].map(([mode, label]) =>
+    ({icon: 'staff', label, checked: state.staff && state.jianpu === mode, run: () => set({jianpu: mode, staff: true})})), 'sheet-menu');
+  const bJianpu = btn(tr('Jianpu'), tr('Jianpu: numbered notation with the staff or instead of it (J)'), () => jianpuMenu(bJianpu), 'jianpu');
+  bJianpu.setAttribute('aria-haspopup', 'menu');
   const bZoomOut = btn(icon('zoomOut'), tr('Smaller (Z)'), () => set({scale: state.scale - 5}), 'icon');
   const bZoomIn = btn(icon('zoomIn'), tr('Bigger (Shift+Z)'), () => set({scale: state.scale + 5}), 'icon');
   // both hands: a piano part made from the chords (piano.js); how the hands play is chosen in the panel at the bottom
@@ -100,6 +108,7 @@ export function createSheetPanel(pane, o) {
     const fit = +bar.dataset.fit || 0;
     if (fit >= 3 && !bHands.hidden) items.push({icon: 'piano', label: tr('Both hands'), checked: !!state.hands, run: () => set({hands: !state.hands})});
     if ((fit >= 5 || bStaff.hidden) && !view.chordsOnly) items.push({icon: 'staff', label: tr('Chords only'), checked: !state.staff, run: () => set({staff: !state.staff})});
+    if (fit >= 2 && !view.chordsOnly) items.push({icon: 'staff', label: tr('Jianpu'), checked: state.staff && !!state.jianpu, run: () => jianpuMenu(bMore)});
     if (fit >= 1) {
       if (state.scale > MIN_SCALE) items.push({icon: 'zoomOut', label: tr('Smaller'), run: () => set({scale: state.scale - 5})});
       if (state.scale < MAX_SCALE) items.push({icon: 'zoomIn', label: tr('Bigger'), run: () => set({scale: state.scale + 5})});
@@ -146,6 +155,7 @@ export function createSheetPanel(pane, o) {
     h('div', {class: 'seg'}, bPiano, bGuitar),
     bStaff,
     bSimple,
+    bJianpu,
     h('div', {class: 'transpose'}, bDown, keyLabel, bUp),
     bHands,
     h('div', {class: 'zoom'}, bZoomOut, bZoomIn),
@@ -179,6 +189,7 @@ export function createSheetPanel(pane, o) {
     const out = {};
     if (state.guitar !== false) out.v = 'guitar';
     if (!state.staff) out.staff = '0';
+    if (state.jianpu) out.j = state.jianpu;
     if (state.shift) out.t = state.shift;
     if (state.scale !== DEFAULT_SCALE) out.z = state.scale;
     if (tunes.length && activeSheetId !== mainSheetId) out.sheet = activeSheetId;   // another tune (a reload, a shared link and the ⤢ button keep it)
@@ -260,10 +271,12 @@ export function createSheetPanel(pane, o) {
   // Shown while the player is open (Play pressed until Close), while Both hands is on (piano sheet with staff),
   // or when hosted inline in the desktop Companion Rail (`dockHost`).
   let dock = null, dockHost = o.dockHost || null, dockActive = o.dockActive !== false;
+  // the Jianpu view is up (no staff for a piano part); while the chords are edited the staff is back
+  const jianpuOnly = () => state.jianpu === 'only' && !view.editing;
   function syncPanel(openIt = false) {
     const ready = !view.chordsOnly && !view.editing && view.renders > 0;
     const playerOpen = !!(sp && sp.open);
-    const wantHands = !state.guitar && state.staff && state.hands;
+    const wantHands = !state.guitar && state.staff && !jianpuOnly() && state.hands;
     const want = dockActive && ready && (!!dockHost || playerOpen || wantHands);
     if (!want) { if (dock) dock.show('hidden'); return; }
     if (!dock && sp) {
@@ -320,7 +333,7 @@ export function createSheetPanel(pane, o) {
   }
 
   function set(changes) {
-    if (view.editing && (changes.guitar || changes.staff === false || changes.original || ('simplify' in changes && view.voiced && levelOf(changes) !== 'medium'))) setEdit(false);
+    if (view.editing && (changes.guitar || changes.staff === false || changes.original || changes.jianpu || ('simplify' in changes && view.voiced && levelOf(changes) !== 'medium'))) setEdit(false);
     const handsOn = changes.hands === true && !state.hands;
     if ('simplify' in changes) levelForced = false;   // the reader chose a level
     Object.assign(state, changes);
@@ -348,7 +361,9 @@ export function createSheetPanel(pane, o) {
       bPlay.setAttribute('aria-pressed', String(sp.playing));
       sp.available(!view.chordsOnly);
     }
-    bHands.hidden = !!view.chordsOnly || state.guitar || !state.staff;   // a piano part needs the piano sheet's staff
+    bHands.hidden = !!view.chordsOnly || state.guitar || !state.staff || jianpuOnly();   // a piano part needs the piano sheet's staff
+    bJianpu.hidden = !!view.chordsOnly;   // a sheet of chords over the words has no melody
+    bJianpu.setAttribute('aria-pressed', String(state.staff && !!state.jianpu));
     bHands.setAttribute('aria-pressed', String(!!state.hands));
     bMore.classList.toggle('dot', !!state.original || (levelOf(state) !== 'medium' && !!view.chorale));   // the original chords are shown: a mark on ⋯, where to turn it off
     bDown.disabled = state.shift <= -MAX_SHIFT;
@@ -481,6 +496,7 @@ export function sheetKeys(getSheet) {
     p: with_((s) => s.set({guitar: false})),
     g: with_((s) => s.set({guitar: true})),
     h: with_((s) => s.set({staff: !s.state.staff})),
+    j: with_((s) => { if (!s.chordsOnly) s.set({jianpu: JIANPU[(JIANPU.indexOf(s.state.jianpu) + 1) % 3], staff: true}); }),
     b: with_((s) => { if (!s.state.guitar) s.set({hands: !s.state.hands}); }),
     m: with_((s) => s.togglePlay()),
     e: with_((s) => s.setEdit(!document.body.classList.contains('editing-chords'))),

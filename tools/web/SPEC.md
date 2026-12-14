@@ -119,6 +119,7 @@ the URL (`?v=guitar&t=2&staff=0`), so a link opens the same view.
 | Piano / Guitar | Guitar derives the capo from the key (capo shown above the music), moves chords down by the capo and drops slash basses. This is the same rule as the app. |
 | − Key + | Transposes by a semitone, from −6 to +6. Verovio moves notes, key signature and chord symbols, and the label shows the new key. |
 | Chords only | Hides the staff and shows chords over the lyrics, reflowed to the width; lit while on ("Chords" under 400 px). Sits right of Piano / Guitar. |
+| Jianpu | A menu: Staff, Staff + Jianpu (the digits under the chords, above the staff), Jianpu (the digits without the staff, chords above and words below). Kept for every hymn and in the link (`j=both`, `j=only`); `J` steps through them. Into ⋯ on a narrow bar. Not on a chords-only sheet (README, "Jianpu"). |
 | Both hands | A piano part made from the chords: a left hand on a second staff and, if chosen, notes of the chord under the melody. Turning it on opens a panel at the bottom that chooses how the hands play; Done tucks it down to a bar naming the style, which a tap or a drag up opens again (README, "Both hands"). Only on the piano sheet with the staff shown. |
 | Zoom − / + | The sheet's size (Verovio scale 20–90), remembered. Not on a screen up to 480 px wide, where the bar is one row (Piano / Guitar as icons) and Both hands is in ⋯. |
 | ⋯ | The choices used less (README, "The sheet toolbar"): Edit chords, Original chords (once there are edits; a dot on ⋯ while on), Original key and size (after a change; clicking the key label also returns to the original key), Light paper (dark theme), Save MIDI. |
@@ -126,7 +127,7 @@ the URL (`?v=guitar&t=2&staff=0`), so a link opens the same view.
 
 | Play (▶) | The hymn header's Play button: while the sheet is shown (its tab, or beside the lyrics) it plays the sheet as shown (key, chord edits, both hands when on) and lights up the notes; shades the bar that sounds and follows it down the page until the reader scrolls; tap a note or a bar to play from there; a row with the tempo (½ to 1½ times), All / Melody / Accompaniment and Loop (README, "Play sheet"). `Space` (the sheet or the tune, as Play), `M` (the sheet). The sheet alone has its own ▶ in the toolbar. |
 
-Piano/guitar, the staff, the zoom and Both hands (with its style) are remembered between hymns. Transposition is per hymn and is kept only
+Piano/guitar, the staff, jianpu, the zoom and Both hands (with its style) are remembered between hymns. Transposition is per hymn and is kept only
 in the URL. (The app opens guitar sheets with the staff hidden. Here the last choice wins, since the web app
 has no separate default-sheet setting.)
 

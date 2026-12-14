@@ -61,7 +61,8 @@ A new text: use `tr('English text')` and add its four translations to `strings.j
 ## The sheet toolbar
 
 In front, what is used most: **Piano | Guitar**, **Chords only** (hides the staff: chords over the words, for
-guitarists and for those who read only chords; a sheet that is playing keeps its accompaniment), the key (**−** and **+**), **Both hands**, the zoom, and **⤢ Sheet only, for a music stand** (the
+guitarists and for those who read only chords; a sheet that is playing keeps its accompaniment), **Jianpu** (a menu: Staff,
+Staff + Jianpu, Jianpu; see "Jianpu" below), the key (**−** and **+**), **Both hands**, the zoom, and **⤢ Sheet only, for a music stand** (the
 sheet alone has ✕ back to the lyrics there). The rest is in **⋯**: **Edit chords** (for players who reharmonize; `E`),
 **Original chords** once the sheet has edits (a dot on ⋯ while it is on; `O`), **Original key and size** after a change,
 **Chords only** (piano sheet; the guitar sheet has it as a button), **Simplify chords** (guitar sheet; the piano sheet has a Simplify button instead; Original, Medium or Easy, with a dot on ⋯ while it is on), **Light paper** in the dark theme, **Print** and **Save MIDI**. **Print** prints the sheet alone as it is shown (the key, Chords only, Both hands, edited
@@ -71,9 +72,22 @@ the page out (`html.print-sheet`). The hymn page has no print button of its own 
 lyrics, then the sheet). The menu is the Share menu's (`popupMenu` in `app.js`).
 The bar is always one row: when the pane is too narrow it gives up a little at a time (`fit()` in `sheetpanel.js`, the steps in
 `sheet.css` as `data-fit`), in this order: the zoom buttons (**Smaller** and **Bigger** go into **⋯**; two fingers on the sheet
-change its size on every touch screen, in the web app too), the words of Piano | Guitar (icons), **Both hands** (into **⋯**),
+change its size on every touch screen, in the web app too), the words of Piano | Guitar (icons) and **Jianpu** (into **⋯**), **Both hands** (into **⋯**),
 the widest buttons and the words of Chords only (just "Chords"), and last **Chords only** itself (into **⋯**); only below that
 does it wrap.
+
+## Jianpu
+
+`src/jianpu.js` turns the melody of the sheet as it is shown (staff 1, layer 1; in this key, at this level) into jianpu, the
+numbered notation of the Chinese hymnals, each time it is drawn: nothing is stored. **Staff + Jianpu** adds the digits to the
+MEI as two rows of words above the staff (so Verovio spaces the notes for them and leaves the room), then `drawJianpuRow` moves
+the chords up into that room, the digits under them, and draws the octave dots, underlines, dashes and the rests' 0s (a rest
+takes no words in Verovio) inside each note's `<g>`, so they light up with it when the sheet plays. **Jianpu** is HTML laid out
+by `renderJianpuView` from `chartData(doc, true)` of `sheet.js` (the lines of the words, every note and rest): a column per note
+and per held beat, the underlines and dots plain CSS (`.jp-*` in `sheet.css`), only the arcs of ties, slurs and triplets
+measured and drawn over it. The digits are the degree in the major key of the key signature (`1=♭E`), so a minor tune centres
+on 6; the full rules are at the top of `jianpu.js` and in `docs/HYMNAL_SPEC.md` §11.3.2. The choice is kept for every hymn
+(`jianpu` in the `sheet` store), in the link as `j=both` or `j=only`, and `J` steps through it.
 
 ## Both hands
 
@@ -188,6 +202,7 @@ node tools/web/tests/edit.cjs                # 12 checks of the chord editor, sa
 node tools/web/tests/piano.cjs               # Both hands and Play sheet: 14 checks of the buttons, the panel and the player, then every 12th sheet in five styles, also what plays and its MIDI file (--all: every sheet)
 node tools/web/tests/android.cjs            # 9 checks of the Android app's sheet viewer, served as the app serves it, on a phone screen
 node tools/web/tests/scripture.cjs          # 10 checks of the Bible references as links (src/scripture.js), also on every reference in the database
+node tools/web/tests/jianpu.mjs              # the jianpu rules (src/jianpu.js) on small sheets and every sheet (no browser); --tunes: every sheet against the tune column; --show E1: a sheet's jianpu as text
 ```
 
 They start their own `serve.py` on a spare port and use Playwright (`npm i -g playwright && npx playwright install chromium`).
@@ -200,6 +215,7 @@ They start their own `serve.py` on a spare port and use Playwright (`npm i -g pl
 | `src/app.js` | screens and routing (hash URLs), settings, favorites, the hymnal picker |
 | `src/db.js` | the database (sql.js): a hymn with its parent's fields, related hymns, search |
 | `src/sheet.js` | the sheet itself (Verovio), translated words, chord edits; both apps run it |
+| `src/jianpu.js` | jianpu: the melody's digits (`readJianpu`), drawn under the chords above the staff or on their own; both apps run it |
 | `src/sheetpanel.js` | the sheet with its toolbar, the ⋯ menu, the panels and the player's row; both apps run it |
 | `src/host.js`, `src/ui.js` | what the sheet code gets from the app it runs in; small helpers (elements, icons, the popup menu, what the device keeps) |
 | `android/` | the Android app's sheet viewer page around the shared code; `shared.txt` lists the files it takes from `src/` |

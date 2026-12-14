@@ -42,7 +42,8 @@ export function createSheetPlayer(view, {tune, store, stopTune, onchange, onprog
   view.root.prepend(startShade, shade);
 
   function placeBar(boxEl, bar) {
-    const g = bar && view.music.querySelectorAll('g.measure')[bar - 1];
+    // a bar of the staff, or of the Jianpu view (the first piece of a bar the line of the words breaks)
+    const g = bar && (view.music.querySelectorAll('g.measure')[bar - 1] || view.music.querySelector('.jp-bar[data-bar="' + bar + '"]'));
     if (!g) { boxEl.hidden = true; return; }
     const parts = Array.from(g.querySelectorAll('g.staff, g.harm, g.verse')).map((e) => e.getBoundingClientRect()).filter((x) => x.height > 0);
     const m = g.getBoundingClientRect(), box = view.root.getBoundingClientRect();
@@ -174,9 +175,10 @@ export function createSheetPlayer(view, {tune, store, stopTune, onchange, onprog
       if (id && id in score.idQ) q = score.idQ[id];
     }
     if (q == null) {
-      const bars = Array.from(view.music.querySelectorAll('g.measure'));
+      const bars = Array.from(view.music.querySelectorAll('g.measure, .jp-bar'));
       const bar = bars.find((g) => { const r = g.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; });
-      const at = bar && score.barAt.find((b) => b.bar === bars.indexOf(bar) + 1);
+      const no = bar && (bar.dataset && bar.dataset.bar ? +bar.dataset.bar : bars.indexOf(bar) + 1);
+      const at = bar && score.barAt.find((b) => b.bar === no);
       if (at) q = at.q;
     }
     if (q == null) return;
