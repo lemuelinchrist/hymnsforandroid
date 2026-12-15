@@ -2842,7 +2842,7 @@ INSERT INTO hymns VALUES('BF348','','','I''M LOVING JESUS, THIS LOVELY PERSON','
 INSERT INTO hymns VALUES('BF349','','',NULL,'If we would love the Lord and care for His unique Body,','BF',NULL,NULL,NULL,'349',NULL,NULL,NULL,'NS586',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF350','','','LORD, I LOVE YOU BECAUSE YOU LOVE ME.','Lord, I''ve set my heart; Lord, I just love You.','BF',NULL,NULL,NULL,'350',NULL,NULL,NULL,'NS10018',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF351','','',NULL,'Let the north wind blow —','BF',NULL,'Spiritual Warfare',NULL,'351',NULL,NULL,NULL,NULL,NULL,'',NULL,NULL);
-INSERT INTO hymns VALUES('BF352','','',NULL,'Make a joyful unto the Lord,','BF',NULL,'Scriptures for Singing',NULL,'352',NULL,NULL,NULL,NULL,NULL,'SY275,',NULL,'Make a Joyful Noise');
+INSERT INTO hymns VALUES('BF352','','',NULL,'Make a joyful noise unto the Lord,','BF','E Major','Scriptures for Singing',NULL,'352',NULL,'4/4','3321333321321332',NULL,'Psalms 100:1-5,','SY275,',NULL,'Make a Joyful Noise');
 INSERT INTO hymns VALUES('BF353','','',NULL,'Holding to truth in love,','BF',NULL,'The Church',NULL,'353',NULL,NULL,NULL,NULL,NULL,'',NULL,NULL);
 INSERT INTO hymns VALUES('BF354','','',NULL,'Come with me from Lebanon, my bride','BF','G Major','Scriptures for Singing',NULL,'354',NULL,'4/4','3513451556554332',NULL,'Song of Songs 4:8,','',NULL,NULL);
 INSERT INTO hymns VALUES('BF355','','',NULL,'Everyone who believes','BF','C Major','Scriptures for Singing',NULL,'355',NULL,'4/4','1232311454321213',NULL,'1 John 5:1,4,11,','',NULL,NULL);
@@ -33036,9 +33036,9 @@ INSERT INTO stanza VALUES('BF351','1','Let the north wind blow —<br/>Let the s
 INSERT INTO stanza VALUES('BF351','2','Look to the east;<br/>Look to the west;<br/>North, south, east, west —<br/>All this land you see is ours to take!<br/>',NULL,15378,15378);
 INSERT INTO stanza VALUES('BF351','3','Arise,<br/>Walk the land!<br/>He is the One who is leading us to fight;<br/>The giants there —<br/>They''re food for us!<br/>Let''s go at once and possess it,<br/>For we are well able to overcome it!<br/>',NULL,15379,15379);
 INSERT INTO stanza VALUES('BF352','1','Make a joyful noise unto the Lord,<br/>All ye, all ye lands.<br/>Serve the Lord, the Lord with gladness:<br/>Come before His presence with singing.<br/>',NULL,15380,15380);
-INSERT INTO stanza VALUES('BF352','2','Know ye that the Lord He is God:<br/>It is He that hath made us,<br/>And not we ourselves;<br/>We are his people, and the sheep of His pasture.<br/>',NULL,15381,15381);
-INSERT INTO stanza VALUES('BF352','3','Enter into His gates with thanksgiving,<br/>And into his courts with praise:<br/>Be thankful unto Him,<br/>And bless, and bless His name.<br/>',NULL,15382,15382);
-INSERT INTO stanza VALUES('BF352','4','For the Lord, the Lord is good;<br/>His mercy is everlasting;<br/>And his truth endureth to all,<br/>Endureth to all generations<br/>',NULL,15383,15383);
+INSERT INTO stanza VALUES('BF352','2','Know ye that the Lord He is God:<br/>It is He that hath made us,<br/>And not we ourselves;<br/>We are His people, and the sheep of His pasture.<br/>',NULL,15381,15381);
+INSERT INTO stanza VALUES('BF352','3','Enter into His gates with thanksgiving,<br/>And into His courts with praise:<br/>Be thankful unto Him,<br/>And bless, and bless His name.<br/>',NULL,15382,15382);
+INSERT INTO stanza VALUES('BF352','4','For the Lord, the Lord is good;<br/>His mercy is everlasting;<br/>And His truth endureth to all,<br/>Endureth to all generations.<br/>',NULL,15383,15383);
 INSERT INTO stanza VALUES('BF352','5','Hallelujah! Glory hallelujah!<br/>Hallelujah! Glory hallelujah!<br/>Hallelujah! Glory hallelujah!<br/>Hallelujah! Glory hallelujah!<br/>',NULL,15384,15384);
 INSERT INTO stanza VALUES('BF353','1','Holding to truth in love,<br/>We may be built up together<br/>That we may no longer be<br/>Children tossed by waves and winds,<br/>For out from Christ<br/>The Body is knit together<br/>For through Christ’s rich supply<br/>The Body builds itself up in love.<br/>',NULL,15385,15385);
 INSERT INTO stanza VALUES('BF353','2','Stand with me;<br/>Our purpose is the same.<br/>Run with me;<br/>Bring others to race.<br/>Grow with me;<br/>In Christ in all things.<br/>Pray with me;<br/>For Christ to gain.<br/>',NULL,15386,15386);
