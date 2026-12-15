@@ -1,7 +1,11 @@
 # install into /home/lemue/venvs/transcribe (outside the repo); torch first, from the CUDA 12.8 index (RTX 50xx needs it):
 #   pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu128
 #   pip install -r tools/audio-transcribe/requirements.txt
+#   pip install --no-deps https://github.com/CPJKU/beat_this/archive/main.zip
+# optional (for prepare.py --roformer, BS-RoFormer vocal separation):
+#   pip install --no-deps audio-separator && pip install ml-collections beartype samplerate pydub audioread julius diffq onnx2torch-py313
 demucs
+rotary-embedding-torch==0.6.5
 torchcrepe
 openai-whisper
 librosa

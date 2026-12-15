@@ -209,15 +209,30 @@ def find_bar_offset():
           ', chord change across the bar line', {k: round(v, 4) for k, v in change.items()},
           ', held syllables on beat 1', {k: round(v, 1) for k, v in weight.items()}, ')')
     return off
-if os.environ.get('BAR_OFFSET_CHECK'): find_bar_offset(); sys.exit()
-OFF = (find_bar_offset() if cfg.get('bar_offset', 'auto') == 'auto' else cfg['bar_offset']) * U
+def auto_bar_offset():
+    if (d / 'downbeats.npy').exists():
+        dbs = np.load(d / 'downbeats.npy')
+        spans = [(s['t0'], s['t1']) for s in cfg['sections']]
+        dbs_in = [db for db in dbs if any(t0 - 1.0 <= db <= t1 + 1.0 for t0, t1 in spans)]
+        if len(dbs_in) >= 2:
+            nb = cfg['beats_per_bar']
+            mods = [int(np.argmin(np.abs(beats - db))) % nb for db in dbs_in]
+            off = max(set(mods), key=mods.count)
+            print('bar offset', off, 'by downbeats', {m: mods.count(m) for m in sorted(set(mods))})
+            return off
+    return find_bar_offset()
+if os.environ.get('BAR_OFFSET_CHECK'): auto_bar_offset(); sys.exit()
+OFF = (auto_bar_offset() if cfg.get('bar_offset', 'auto') == 'auto' else cfg['bar_offset']) * U
 
 # notes from the syllables (sheet.json "notes": "syllables", the default when syllables.json exists): a hymn sings one
 # note per syllable, and the forced alignment knows where each syllable starts. The pitch of a syllable is the one its
 # voice holds longest between its start and the next syllable (the scoop at its start and the slide at its end are
 # short); a second or third note (a melisma) only where the voice settles on another semitone for MELISMA_S or more.
+# Default MELISMA_S scales with tempo (~0.42 beats, clamped to 0.14..0.26 s) so fast hymns (140-165 BPM) still catch
+# eighth-note melismas.
 by_syllable = cfg.get('notes', 'syllables' if (d / 'syllables.json').exists() else 'pitch') == 'syllables'
-MELISMA_S = cfg.get('melisma_s', 0.25)
+_bmed = float(np.median(np.diff(beats))) if len(beats) > 1 else 0.5
+MELISMA_S = cfg.get('melisma_s', float(np.clip(0.42 * _bmed, 0.14, 0.26)))
 if by_syllable:
     from scipy.ndimage import median_filter
     P = np.load(d / 'pitch.npz')
@@ -310,7 +325,12 @@ for sec in cfg['sections']:
         if clean and n[0] < clean[-1][1]: clean[-1][1] = n[0]
         n[1] = max(n[1], n[0] + 1); clean.append(n)
     for i in range(len(clean) - 1):
-        if clean[i + 1][0] - clean[i][1] <= U: clean[i][1] = clean[i + 1][0]
+        gap = clean[i + 1][0] - clean[i][1]
+        crosses_bar = ((clean[i][1] - OFF) // BAR) != ((clean[i + 1][0] - OFF) // BAR)
+        # close short gaps inside a bar (up to 1 beat) or a 1-eighth breath across a bar line,
+        # but leave a full-beat rest at the start of a new bar intact (avoids fake bar-line ties)
+        if gap <= 1 or (gap <= U and not crosses_bar):
+            clean[i][1] = clean[i + 1][0]
     sung_clean = [n for n in clean if n[3] is not None]
     for fx in sec.get('fix', []):
         if 'then' in fx:
@@ -328,7 +348,12 @@ for sec in cfg['sections']:
     lo, hi = cfg.get('range', [58, 77])
     cand = [[q for q in (n[2] - 24, n[2] - 12, n[2], n[2] + 12, n[2] + 24) if lo <= q <= hi] or [n[2]] for n in clean]
     if cfg.get('octave') == 'sung':   # one singer (no brothers and sisters an octave apart): the sung octave is the melody's,
-        cand = [[n[2]] for n in clean]   # leaps included (a line that starts low and jumps up a seventh)
+        shift = 0                     # leaps included; shift a whole section by +-12 if it sits outside the treble range
+        if clean:
+            med = float(np.median([n[2] for n in clean]))
+            while med + shift < lo + 2: shift += 12
+            while med + shift > hi - 2: shift -= 12
+        cand = [[n[2] + shift] for n in clean]
     cost = [[0.0] * len(c) for c in cand]; back = [[0] * len(c) for c in cand]
     for i in range(1, len(clean)):
         for a_, q in enumerate(cand[i]):

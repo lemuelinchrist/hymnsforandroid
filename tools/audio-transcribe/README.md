@@ -26,7 +26,7 @@ never commit it). `D` below is that folder.
 
 | # | Script | What it does | Writes |
 |---|---|---|---|
-| 1 | `prepare.py D --url <youtube url>` (or `--audio <file>`) | downloads, converts, separates the stems (Demucs `htdemucs`), tracks the beat | `source.wav`, `stems/htdemucs/source/*.wav`, `beats.npy` |
+| 1 | `prepare.py D --url <youtube url>` (or `--audio <file>`, optional `--roformer`, `--librosa-beats`) | downloads, converts, separates the stems (Demucs `htdemucs`; `--roformer` swaps `vocals.wav` to BS-RoFormer), tracks beats & downbeats (Beat This!, falls back to librosa) | `source.wav`, `stems/htdemucs/source/*.wav`, `beats.npy`, `downbeats.npy` |
 | 2 | `crepe_melody.py D` | melody of the vocals stem with CREPE: a pitch every 10 ms, cut into notes | `midi/melody_crepe.mid`, `pitch.npz` |
 | 3 | `lyrics.py D` | the sung words with Whisper (turbo) | `lyrics.json`, `lyrics.txt` |
 | 4 | `new_sheet_config.py D --title "..."` | key (music21 key finder), sections from the pauses | `sheet.json` (edit it) |
@@ -90,17 +90,13 @@ Checking: `show.py D [first bar] [last bar]` prints the sheet bar by bar (note, 
   (their words as `lines`) and compare. Fast eighth notes differ from pass to pass (scoops); the pitch most passes
   agree on goes into the section's `fix`. The beat tracker can gain or lose a beat between stanzas, so `"auto"` bar
   offsets differ per pass: take the offset that puts the long notes on beat 1 and set it as a number.
-- **Where the bars start.** The beat tracker finds beats, not beat 1. `"bar_offset": "auto"` decides in two steps.
-  First the half-bar grid on which the accompaniment's chords are clearest (the harmony changes on the bar line or the
-  half bar): one beat off, chords straddle the changes and come out flat ("Come with Me from Lebanon": offset 1 gave G
-  for eight bars, offset 0 the progression). Then, of that grid's two offsets, **the one where the chords change on
-  the bar line**: a hymn mostly holds a chord for a whole bar, so the accompaniment differs more across a bar line than
-  across the middle of a bar. Only when that says nothing (the two within 15 %) do the held syllables decide (long
-  notes on beat 1 rather than beat 3). The held syllables alone were the rule before and put the first bar line of
-  "We Rest on Thee" half a bar late: its long notes are on beat 3, while its chords (G for four beats from "rest", A
-  minor for the next four) say plainly where the bars are. On the four songs transcribed so far the chord rule finds
-  the offset that was checked by ear, each time by a factor of two or more. `BAR_OFFSET_CHECK=1 make_sheet.py D`
-  prints the choice and its numbers without making the sheet.
+- **Where the bars start.** `prepare.py` now runs **Beat This!** (ISMIR 2024) on the GPU (~0.5 s/song), writing both
+  `beats.npy` (with skipped quiet beats interpolated and a `+40 ms` offset to align beat-attack times with sung vowels)
+  and `downbeats.npy` (beat 1). When `"bar_offset": "auto"` and `downbeats.npy` is present, `make_sheet.py` reads beat 1
+  directly from the downbeats inside the active sections. Without `downbeats.npy` (older folders or `--librosa-beats`),
+  it falls back to the two-step chord rule: first the half-bar grid on which the accompaniment's chords are clearest,
+  then of that grid's two offsets **the one where the chords change on the bar line** (long sung notes on beat 1 only
+  as a tie-break). `BAR_OFFSET_CHECK=1 make_sheet.py D` prints the choice without making the sheet.
 - **Chords**, one per half bar (so on beats 1 and 3: in six corrected songs every chord change fell there; in 3/4 one per
   bar, as halves of a bar of three would put changes on beat 2½), weigh four
   kinds of evidence: the accompaniment's chroma against major and minor templates (found as **triads**: scoring
@@ -142,6 +138,23 @@ rules with six corrected songs (`tune_chords.py`):
 - **Sections and the empty bar.** python-ly writes the `||` bar line between two sections as a bar of its own with no
   notes; `make_sheet.py` removes it from the MusicXML (it gave a bar of rest before the second section and put every
   chord after it a bar early).
+
+### What the 6-song benchmark taught (BF279, BF281, BF352, BF355, BF585, BF624 — 2026-12-15)
+
+Measured across 474 syllables in six corrected songs (no manual `fix` entries):
+- **Beat This! beats + downbeats (+40 ms phase alignment + skipped-beat fill)** fixed half-time tracking (`BF624`: 81 ->
+  158 BPM) and beat-1 detection (**4/6 -> 6/6** bar offsets right), raising exact onset+pitch agreement from **65.6 % ->
+  80.2 %** (onset within an eighth: **87.6 % -> 97.5 %**; chords: **56.3 % -> 61.6 %**).
+- **Beat-relative `melisma_s`** (`clip(0.42 * beat_s, 0.14, 0.26)`) replaces the fixed `0.25 s` threshold, which had
+  been longer than an eighth note at 144-162 BPM (`BF352`, `BF355`, `BF624`).
+- **No bar-crossing rest bridge**: `make_sheet.py` still closes short breaths inside a bar, but leaves a full-beat rest
+  at the start of a new bar intact instead of stretching the previous line's ending into a fake bar-line tie.
+- **Section octave normalization for `"octave": "sung"`**: shifts a whole section by ±12 if its median pitch sits
+  outside `range` (fixing songs where a brother sings one section an octave below a sister's section: `BF355` pitch
+  50 % -> 86 %).
+- **BS-RoFormer (`--roformer`)**: tested as an optional vocal stem upgrade — clearly helped solo-vocal + acoustic
+  guitar (`BF352` pitch 74 % -> 81 %, onset 61 % -> 71 %), but was mixed on choir/harmony tracks (`BF355`) and quiet
+  passages (`BF624`), so `htdemucs` stays the default.
 
 ## Known limits
 
