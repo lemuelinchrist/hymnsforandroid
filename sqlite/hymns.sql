@@ -2836,7 +2836,7 @@ INSERT INTO hymns VALUES('BF342','','',NULL,'I will not let Thee go my Lord,','B
 INSERT INTO hymns VALUES('BF343','','',NULL,'Oh Lord You’re Breath to me,','BF',NULL,'Experience of Christ',NULL,'343',NULL,NULL,NULL,NULL,NULL,'',NULL,NULL);
 INSERT INTO hymns VALUES('BF344','','','SEARCH ME O GOD, AND KNOW MY HEART','Lord, You have searched me and You have known me','BF',NULL,NULL,NULL,'344',NULL,NULL,NULL,'NS332',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF345','','',NULL,'Jesus, lover of my soul,','BF','Eb Major',NULL,NULL,'345',NULL,'3/4','3455543332111232','E1057',NULL,NULL,1,NULL);
-INSERT INTO hymns VALUES('BF346','','','DO, LORD, WHAT YOU WILL','This time I will not question,','BF',NULL,'Consecration',NULL,'346',NULL,NULL,NULL,NULL,NULL,'',NULL,'All Is Well With Me');
+INSERT INTO hymns VALUES('BF346','','','DO, LORD, WHAT YOU WILL','This time I will not question,','BF','G Major','Consecration',NULL,'346',NULL,'4/4','1355321135532113',NULL,NULL,'',NULL,'All Is Well With Me');
 INSERT INTO hymns VALUES('BF347','','',NULL,'The Lord is my light and salvation,','BF',NULL,NULL,NULL,'347',NULL,NULL,NULL,'NS282',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF348','','','I''M LOVING JESUS, THIS LOVELY PERSON','There is a song within me;','BF',NULL,NULL,NULL,'348',NULL,NULL,NULL,'NS119',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF349','','',NULL,'If we would love the Lord and care for His unique Body,','BF',NULL,NULL,NULL,'349',NULL,NULL,NULL,'NS586',NULL,NULL,NULL,NULL);
