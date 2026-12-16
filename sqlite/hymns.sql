@@ -3,7 +3,7 @@ BEGIN TRANSACTION;
 CREATE TABLE SEQUENCE (SEQ_NAME VARCHAR(50) NOT NULL, SEQ_COUNT NUMBER(19), PRIMARY KEY (SEQ_NAME));
 INSERT INTO SEQUENCE VALUES('SEQ_GEN',X'3530');
 INSERT INTO SEQUENCE VALUES('stanza',434757);
-INSERT INTO SEQUENCE VALUES('link',185113);
+INSERT INTO SEQUENCE VALUES('link',185117);
 INSERT INTO SEQUENCE VALUES('related',X'36323439');
 CREATE TABLE IF NOT EXISTS "hymns" (
 	 "_id" VARCHAR NOT NULL,
@@ -119232,7 +119232,6 @@ INSERT INTO link VALUES(184042,'E425','soundcloud',NULL,'https://soundcloud.com/
 INSERT INTO link VALUES(184043,'E429','soundcloud','Boston, Cambridge, Newton','https://soundcloud.com/hymnstream/my-faith-looks-up-to-thee-hymn',1,'I Love Thee, Jesus',NULL);
 INSERT INTO link VALUES(184044,'BF93','soundcloud',NULL,'https://soundcloud.com/hymnstream/thy-mighty-love-o-god',2,'Come to the Waters',NULL);
 INSERT INTO link VALUES(184045,'BF93','soundcloud',NULL,'https://soundcloud.com/hymnstream/thy-mighty-love',3,'Draw Me Dear Lord',NULL);
-INSERT INTO link VALUES(184046,'BF61','soundcloud',NULL,'https://soundcloud.com/hymnstream/02-o-love-that-wilt-not-let-me-go',2,'O Love, That Wilt Not Let Me Go',NULL);
 INSERT INTO link VALUES(184047,'BF26','soundcloud',NULL,'https://soundcloud.com/hymnstream/lord-thou-hast-won-at-length-i',1,'And They Overcame',NULL);
 INSERT INTO link VALUES(184048,'E435','soundcloud',NULL,'https://soundcloud.com/hymnstream/oh-the-bitter-shame-and-sorrow',1,'And They Overcame',NULL);
 INSERT INTO link VALUES(184049,'E441','soundcloud',NULL,'https://soundcloud.com/hymnstream/i-surrender-all',3,'Come to the Waters',NULL);
@@ -119459,7 +119458,6 @@ INSERT INTO link VALUES(184278,'E341','soundcloud',NULL,'https://soundcloud.com/
 INSERT INTO link VALUES(184279,'BF479','soundcloud',NULL,'https://soundcloud.com/hymnstream/nothing-between',1,'Day By Day',NULL);
 INSERT INTO link VALUES(184280,'BF101','soundcloud',NULL,'https://soundcloud.com/hymnstream/my-stubborn-will',2,'Draw Me Dear Lord',NULL);
 INSERT INTO link VALUES(184281,'E396','soundcloud',NULL,'https://soundcloud.com/hymnstream/im-pressing-on-the-upward-way',3,'Lovers of Jesus Throughout the Ages',NULL);
-INSERT INTO link VALUES(184282,'BF61','soundcloud','WASYP','https://soundcloud.com/hymnstream/o-love-that-wilt-not-let-me-go',3,'Washington State Young People',NULL);
 INSERT INTO link VALUES(184283,'BF408','soundcloud','Arlington Students','https://soundcloud.com/hymnstream/utterly-abandoned',1,'Arlington Students',NULL);
 INSERT INTO link VALUES(184284,'BF444','soundcloud','Long Beach','https://soundcloud.com/hymnstream/have-thine-own-way-lord',2,'Christ Only Always',NULL);
 INSERT INTO link VALUES(184285,'E473','soundcloud',NULL,'https://soundcloud.com/hymnstream/14-no-mortal-tongue',4,'O Love, That Wilt Not Let Me Go',NULL);
@@ -119552,7 +119550,6 @@ INSERT INTO link VALUES(184380,'BF169','youtube','Irvine YP','https://www.youtub
 INSERT INTO link VALUES(184381,'BF170','youtube','Irvine YP','https://www.youtube.com/watch?v=Gc8RxatsVgY',1,'Strength For the Day - Irvine YP July 1999',NULL);
 INSERT INTO link VALUES(184382,'BF171','youtube','Irvine YP','https://www.youtube.com/watch?v=Q9LtbNxkO0U',1,'Strength For the Day - Irvine YP July 1999',NULL);
 INSERT INTO link VALUES(184383,'BF172','youtube','Irvine YP','https://www.youtube.com/watch?v=Mmy3pddR90E',1,'Strength For the Day - Irvine YP July 1999',NULL);
-INSERT INTO link VALUES(184384,'BF61','youtube','Irvine YP','https://www.youtube.com/watch?v=o8b3HUMo3Rc',4,'Strength For the Day - Irvine YP July 1999',NULL);
 INSERT INTO link VALUES(184385,'BF411','youtube','Irvine YP','https://www.youtube.com/watch?v=gRziw5h45Ss',1,'Strength For the Day - Irvine YP July 1999',NULL);
 INSERT INTO link VALUES(184386,'BF174','youtube','Irvine YP','https://www.youtube.com/watch?v=2GcrrOHryaY',2,'Strength For the Day - Irvine YP July 1999',NULL);
 INSERT INTO link VALUES(184387,'BF175','youtube','Irvine YP','https://www.youtube.com/watch?v=79QnVkdyC18',1,'Strength For the Day - Irvine YP July 1999',NULL);
@@ -119665,7 +119662,6 @@ INSERT INTO link VALUES(184493,'E1340','youtube','UCLA','https://www.youtube.com
 INSERT INTO link VALUES(184494,'E852','soundcloud',NULL,'https://soundcloud.com/hymnstream/thy-dwelling-place-o-lord-i',4,'The Church—God''s Joy and Heart''s Delight',NULL);
 INSERT INTO link VALUES(184495,'E319','youtube','NWS YP','https://www.youtube.com/watch?v=MfTbzwu5cEU',4,'Fount Of Every Blessing',NULL);
 INSERT INTO link VALUES(184496,'BF78','youtube','UCLA','https://www.youtube.com/watch?v=1faPck7oQpw',2,'Until The House Is Built',NULL);
-INSERT INTO link VALUES(184497,'BF61','youtube','UCLA','https://www.youtube.com/watch?v=2DUtv-H-1_4',5,'Until The House Is Built',NULL);
 INSERT INTO link VALUES(184498,'BF439','youtube','NWS YP','https://www.youtube.com/watch?v=EhFdFpS4gAU',1,'Fount Of Every Blessing',NULL);
 INSERT INTO link VALUES(184499,'BF473','youtube','NWS YP','https://www.youtube.com/watch?v=9XYjLYNzEYw',1,'Fount Of Every Blessing',NULL);
 INSERT INTO link VALUES(184500,'BF476','youtube','NWS YP','https://www.youtube.com/watch?v=hgJIPoCRJuw',1,'Fount Of Every Blessing',NULL);
@@ -120249,6 +120245,10 @@ INSERT INTO link VALUES(185110,'BF550','soundcloud','Joseph Huang 2','https://so
 INSERT INTO link VALUES(185111,'BF551','soundcloud','Joseph Huang 2','https://soundcloud.com/user-132341707/the-triune-god-song',1,NULL,NULL);
 INSERT INTO link VALUES(185112,'BF553','soundcloud','Joseph Huang 2','https://soundcloud.com/user-132341707/ezekiel-banner-song-1',1,NULL,NULL);
 INSERT INTO link VALUES(185113,'BF404','soundcloud',NULL,'https://soundcloud.com/user-132341707/be-thou-supreme-hymns-367new-tune',1,'Be Thou Supreme',NULL);
+INSERT INTO link VALUES(185114,'BF61','soundcloud','WASYP','https://soundcloud.com/hymnstream/o-love-that-wilt-not-let-me-go',2,'Washington State Young People',NULL);
+INSERT INTO link VALUES(185115,'BF61','youtube','Irvine YP','https://www.youtube.com/watch?v=o8b3HUMo3Rc',3,'Strength For the Day - Irvine YP July 1999',NULL);
+INSERT INTO link VALUES(185116,'BF61','youtube','UCLA','https://www.youtube.com/watch?v=2DUtv-H-1_4',4,'Until The House Is Built',NULL);
+INSERT INTO link VALUES(185117,'BF61','soundcloud','Joseph Huang 2','https://soundcloud.com/user-132341707/o-love-that-wilt-not-let-me-go',5,NULL,NULL);
 CREATE TABLE IF NOT EXISTS "hymn_tunes" (
     "hymn_id" TEXT NOT NULL,
     "sheet" TEXT NOT NULL,

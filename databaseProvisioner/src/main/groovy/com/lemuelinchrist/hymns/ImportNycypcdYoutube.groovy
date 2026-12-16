@@ -21,7 +21,7 @@ import com.lemuelinchrist.hymns.lib.beans.LinkEntity
  * before instrumental, then link order, then file order.
  * Limits (Lemuel, 2026-12-13): at most {@link #MAX_SUNG} sung recordings per hymn (the ones kept by hand count too; the first by the order above win) and one
  * instrumental per tune code (piano videos are `piano` links, not instrumental ones, and do not count). A row with priority {@link #SKIP_PRIORITY} or more
- * is not imported at all: it stays in recordings.tsv until its priority is changed.
+ * is imported only when its hymn has no other sung recording (an instrumental one: no other instrumental of its tune); otherwise it stays in recordings.tsv unused.
  * It starts by deleting every imported youtube/soundcloud row that has a publisher or an album (the rows of a book's editor have neither, and
  * hand-added "SoundCloud N" rows stay), so it can be run again.
  */
@@ -36,7 +36,7 @@ class ImportNycypcdYoutube {
     /** The most sung recordings one hymn gets. */
     static final int MAX_SUNG = 5
 
-    /** A recordings.tsv row with this priority (or a higher number) is not imported; Lemuel lowers the number to add it. */
+    /** A recordings.tsv row with this priority (or a higher number) is imported only when its hymn has no other recording (sung; an instrumental one: no other instrumental of its tune). */
     static final int SKIP_PRIORITY = 6
 
     /** Resolves a hymn id (walking parent_hymn, stopping at own-tune boundary) or raw tune code to its trimmed tune code. */
@@ -134,7 +134,6 @@ class ImportNycypcdYoutube {
             if (album == "videos") album = ""     // the channel's "all videos" list is not an album
             if (!label && !album && !editor) { skipped++; println "Skipped ${c[cVid]} (no label and no album: a link added by hand)"; return }
             String vid = c[cVid].trim()
-            if (priorities.containsKey(vid) && priorities[vid] >= SKIP_PRIORITY) { heldBack++; return }
             String scUrl = cSc >= 0 && c.length > cSc ? c[cSc].trim() : ""
             if (c[cPlat] == "soundcloud") scUrl = c[cUrl].trim()      // an editor's SoundCloud row: its own url
             boolean inst = c[cInst].trim() == "1"
@@ -154,7 +153,16 @@ class ImportNycypcdYoutube {
         Map<String, Integer> sungCount = new HashMap<>(dao.existingSungLinkCounts())
         int overCap = 0
         int saved = 0, scSaved = 0, ytSaved = 0
+        // Priority 6 or more (Lemuel 2026-12-16): imported only when the hymn (for an instrumental one: the tune) has no other recording of the same kind,
+        // sung or instrumental. The rows are sorted last, so by then every other recording is placed; the state is read once, when the first of them comes.
+        Set<String> hadSung = null, hadInst = null
         entries.each { e ->
+            boolean lowest = e.prio >= SKIP_PRIORITY
+            if (lowest && hadSung == null) {
+                hadSung = sungCount.findAll { it.value > 0 }.keySet() as Set<String>
+                hadInst = new HashSet<>(seenInstTune)
+            }
+            if (lowest && (e.inst == 1 ? hadInst.contains(e.targetKey) : hadSung.contains(e.targetKey))) { heldBack++; return }
             if (e.inst == 1 && !seenInstTune.add(e.targetKey)) return
             if (e.inst == 0) {
                 int have = sungCount.get(e.targetKey) ?: 0
@@ -177,7 +185,7 @@ class ImportNycypcdYoutube {
             saved++
             if (useSoundCloud) scSaved++ else ytSaved++
         }
-        println "Held back: $heldBack with priority $SKIP_PRIORITY or more, $overCap sung recordings over the cap of $MAX_SUNG per hymn"
+        println "Held back: $heldBack with priority $SKIP_PRIORITY or more (the hymn has other recordings), $overCap sung recordings over the cap of $MAX_SUNG per hymn"
         println "Recordings saved: $saved ($scSaved SoundCloud, $ytSaved YouTube) for ${order.size()} targets"
         dao.clearFreedLinkIds()   // every link is written again; the ids of the deleted ones are not needed any more
     }
