@@ -8,6 +8,7 @@ import com.lemuelinchrist.hymns.lib.beans.LinkEntity
  * Source: tools/youtube-monitor/recordings.tsv (one file for every recording we know; since 2026-11-23 it replaces NycypcdYoutube.txt): the rows with
  * platform youtube and status linked, one entry per hymn of the `hymns` column. When {@link #PREFER_SOUNDCLOUD} is true (the default),
  * rows that have a `soundcloud url` twin are imported as kind `soundcloud` with that URL, and rows without one fall back to kind `youtube`.
+ * A row of platform `soundcloud` is imported with its own URL when it has an `editor file` value or a publisher or album that is not a hand-added "SoundCloud N" label (a SoundCloud-only artist).
  * Flip {@link #PREFER_SOUNDCLOUD} to false (or pass `--youtube`) to import all rows as YouTube links instead.
  * A row with a value in the `editor file` column (a link the book's editor wrote in the book's text file, merged by
  * tools/youtube-monitor/sync_editor_links.py; docs/EDITOR_LINKS.md) is imported too, on either platform, even without publisher and album.
@@ -124,9 +125,12 @@ class ImportNycypcdYoutube {
             def c = l.split("\t", -1)
             // a row the book's editor lists (column `editor file`) is imported on either platform, with or without publisher and album
             boolean editor = cEd >= 0 && c.length > cEd && c[cEd].trim()
-            if (c[cStatus] != "linked" || !(c[cPlat] == "youtube" || (editor && c[cPlat] == "soundcloud"))) return
             String label = c[cLabel].trim()
             String album = c[cAlbum].replaceAll('\\s*\\(by [^)]*\\)\\s*$', "").trim()
+            // a SoundCloud-only row with a real publisher or album (not the hand-added "SoundCloud N" label) is imported too: the cleanup above deletes
+            // exactly such links, so without this they would be lost on the next import
+            boolean scPublished = c[cPlat] == "soundcloud" && (label || album) && !label.startsWith("SoundCloud ")
+            if (c[cStatus] != "linked" || !(c[cPlat] == "youtube" || (c[cPlat] == "soundcloud" && (editor || scPublished)))) return
             if (album == "videos") album = ""     // the channel's "all videos" list is not an album
             if (!label && !album && !editor) { skipped++; println "Skipped ${c[cVid]} (no label and no album: a link added by hand)"; return }
             String vid = c[cVid].trim()
