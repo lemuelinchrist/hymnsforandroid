@@ -1,16 +1,14 @@
 #!/usr/bin/env python3
 """Keep tools/youtube-monitor/recordings.tsv: where every recording we looked at came from.
 
-  python3 -I tools/youtube-monitor/build_recordings.py                      # refresh status/hymns of every row
-  python3 -I tools/youtube-monitor/build_recordings.py --tracks t.txt --channel "X - Topic" --publisher "X"
-        [--studio-albums "Album A,Album B" --studio "Hymn CDs"]
+  python3 -I tools/youtube-monitor/build_recordings.py     # refresh language, priority, instrumental flag and the SoundCloud rows of every row
 
-t.txt: lines `album id|album name|video id|title` (list the albums with topic_albums.py, each with
-`yt-dlp --flat-playlist --print "%(playlist_id)s|%(playlist_title)s|%(id)s|%(title)s" <playlist url>`).
-New video ids are added with status `unmatched` (existing rows keep everything). Since 2026-11-23 this file is the one source of truth: the
-status (`linked`, `unmatched`, `duplicate`, `not-in-database`, `other-language`, `pending-translation`, `not-a-song`, `kids-series`, `unavailable`, `new-tune`),
-the hymns and the link label of a row are edited here by hand (or by the review tools) and kept by this script; the database importer
-(databaseProvisioner ImportNycypcdYoutube) reads the `linked` rows. The old NycypcdYoutube.txt and *_known.tsv files are no longer read.
+Since 2026-12-16 this file keeps ONLY the `linked` rows (YouTube and SoundCloud): a recording that is not linked (unmatched, duplicate,
+not-in-database, other-language, pending-translation, not-a-song, kids-series, new-tune) is kept outside it, one file per YouTube channel or
+SoundCloud account, and moves here when it gets linked. The channel monitors and the `--tracks` option that added new videos as `unmatched` were
+retired the same day. This file is the one source of truth for the linked recordings: the
+hymns and the link label of a row are edited here by hand (or by the review tools) and kept by this script; the database importer
+(databaseProvisioner ImportNycypcdYoutube) reads the `linked` rows.
 Columns: video id, status, hymns, link label, album, album id, channel, publisher/studio (blank when unknown), title, note,
 platform (youtube / soundcloud), url, instrumental (1 or empty), language (the language the recording is sung in, English name; see guess_language:
 filled once and then kept, so a hand-set value stays; blank = not known yet), priority (1 = LSM/NYCYPCD/TWGBR, 2 = Melody of Lilies, 3 = others, 5 = low-quality; filled once and kept),
@@ -18,8 +16,7 @@ editor file (the hymns for which a book's editor lists this recording in the boo
 also keeps `hymns` and `priority` of the row in line with the file; see docs/EDITOR_LINKS.md), link order (a number: the position among the links of a hymn when priority and sung/instrumental tie, set once from the old
 NycypcdYoutube.txt and kept; blank = after the numbered ones, in file order),
 soundcloud url (Lemuel 2026-11-23: the SoundCloud track that is the same recording as this YouTube row, the same album and title; kept as it is, blank =
-none found; a soundcloud row has its own url there). A track that only SoundCloud has is a row with platform soundcloud and status `unmatched`
-(video id = the URL path): it is kept by this script until the database links it, and then becomes a normal linked soundcloud row.
+none found; a soundcloud row has its own url there). A track that only SoundCloud has is a row with platform soundcloud (video id = the URL path).
 
 SoundCloud links (Lemuel 2026-11-19, option "mirror"; narrowed 2026-12-13 to one row per recording): the database is the source of truth
 for the soundcloud links that have no YouTube twin (the `link` table, kind soundcloud: the youth books' provisioners and links added by
@@ -142,26 +139,15 @@ def soundcloud_rows(old_hymns=None):
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--tracks"); ap.add_argument("--channel"); ap.add_argument("--publisher", default="")
-    ap.add_argument("--studio-albums", default=""); ap.add_argument("--studio", default="")
-    a = ap.parse_args()
+    argparse.ArgumentParser(description=__doc__.split("\n")[0]).parse_args()
     rows = collections.OrderedDict(); old_lang = {}; old_prio = {}; old_inst = {}; old_hymns = {}; old_order = {}; old_editor = {}
     if os.path.exists(OUT):
         for p in list(csv.reader(open(OUT, encoding="utf8"), delimiter="\t"))[1:]:
             p += [""] * (len(HEAD) - len(p)); old_lang[p[0]] = p[13]; old_prio[p[0]] = p[14]; old_inst[p[0]] = p[12]; old_hymns[p[0]] = p[2]; old_order[p[0]] = p[16]; old_editor[p[0]] = p[17]
             if p[10] != "soundcloud" or p[1] != "linked":      # the linked soundcloud rows are rebuilt from the database below; the others (unmatched, duplicate...) are kept
                 rows[p[0]] = p
-    if a.tracks:
-        studio = {x.strip().lower() for x in a.studio_albums.split(",") if x.strip()}
-        for l in open(a.tracks, encoding="utf8"):
-            aid, al, v, t = l.rstrip("\n").split("|", 3)
-            if v not in rows:
-                pub = a.studio if al.lower() in studio else a.publisher
-                rows[v] = [v, "", "", "", al, aid, a.channel, pub, t, "", "youtube", "", "", "", "", "", "", ""]
     for v, r in rows.items():
         if r[10] == "soundcloud": continue      # unmatched soundcloud rows: kept as they are
-        if not r[1]: r[1] = "unmatched"         # a new row; status, hymns, link label and note of the others are the file's own
         note_inst = r[9].strip().lower() == "instrumental"
         if note_inst:
             r[9] = ""
