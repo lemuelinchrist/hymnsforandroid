@@ -3,7 +3,7 @@ BEGIN TRANSACTION;
 CREATE TABLE SEQUENCE (SEQ_NAME VARCHAR(50) NOT NULL, SEQ_COUNT NUMBER(19), PRIMARY KEY (SEQ_NAME));
 INSERT INTO SEQUENCE VALUES('SEQ_GEN',X'3530');
 INSERT INTO SEQUENCE VALUES('stanza',434757);
-INSERT INTO SEQUENCE VALUES('link',185112);
+INSERT INTO SEQUENCE VALUES('link',185113);
 INSERT INTO SEQUENCE VALUES('related',X'36323439');
 CREATE TABLE IF NOT EXISTS "hymns" (
 	 "_id" VARCHAR NOT NULL,
@@ -120248,6 +120248,7 @@ INSERT INTO link VALUES(185109,'BF549','soundcloud','Joseph Huang 2','https://so
 INSERT INTO link VALUES(185110,'BF550','soundcloud','Joseph Huang 2','https://soundcloud.com/user-132341707/jehovah-is-a-man-of-war',1,NULL,NULL);
 INSERT INTO link VALUES(185111,'BF551','soundcloud','Joseph Huang 2','https://soundcloud.com/user-132341707/the-triune-god-song',1,NULL,NULL);
 INSERT INTO link VALUES(185112,'BF553','soundcloud','Joseph Huang 2','https://soundcloud.com/user-132341707/ezekiel-banner-song-1',1,NULL,NULL);
+INSERT INTO link VALUES(185113,'BF404','soundcloud',NULL,'https://soundcloud.com/user-132341707/be-thou-supreme-hymns-367new-tune',1,'Be Thou Supreme',NULL);
 CREATE TABLE IF NOT EXISTS "hymn_tunes" (
     "hymn_id" TEXT NOT NULL,
     "sheet" TEXT NOT NULL,
