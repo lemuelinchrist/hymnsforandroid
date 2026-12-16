@@ -2843,7 +2843,7 @@ INSERT INTO hymns VALUES('BF349','','',NULL,'If we would love the Lord and care 
 INSERT INTO hymns VALUES('BF350','','','LORD, I LOVE YOU BECAUSE YOU LOVE ME.','Lord, I''ve set my heart; Lord, I just love You.','BF',NULL,NULL,NULL,'350',NULL,NULL,NULL,'NS10018',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF351','','',NULL,'Let the north wind blow —','BF',NULL,'Spiritual Warfare',NULL,'351',NULL,NULL,NULL,NULL,NULL,'',NULL,NULL);
 INSERT INTO hymns VALUES('BF352','','',NULL,'Make a joyful noise unto the Lord,','BF','E Major','Scriptures for Singing',NULL,'352',NULL,'4/4','3321333321321332',NULL,'Psalms 100:1-5,','SY275,',NULL,'Make a Joyful Noise');
-INSERT INTO hymns VALUES('BF353','','',NULL,'Holding to truth in love,','BF',NULL,'The Church',NULL,'353',NULL,NULL,NULL,NULL,NULL,'',NULL,NULL);
+INSERT INTO hymns VALUES('BF353','','',NULL,'Holding to truth in love,','BF','C Major','The Church',NULL,'353',NULL,'4/4','2535665465535532',NULL,'Ephesians 4:14-16,','',NULL,NULL);
 INSERT INTO hymns VALUES('BF354','','',NULL,'Come with me from Lebanon, my bride','BF','G Major','Scriptures for Singing',NULL,'354',NULL,'4/4','3513451556554332',NULL,'Song of Songs 4:8,','',NULL,NULL);
 INSERT INTO hymns VALUES('BF355','','',NULL,'Everyone who believes','BF','C Major','Scriptures for Singing',NULL,'355',NULL,'4/4','1232311454321213',NULL,'1 John 5:1,4,11,','',NULL,NULL);
 INSERT INTO hymns VALUES('BF356','','',NULL,'He stepped out of glory,','BF',NULL,NULL,NULL,'356',NULL,NULL,NULL,'NS762',NULL,'',NULL,NULL);
