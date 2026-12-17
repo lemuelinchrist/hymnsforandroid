@@ -127,6 +127,10 @@ def parse_melody(data, tonic, warnings, marks=None):
     bars, pending, tup = [], [], False
     alt = None
     raw = [b.strip() for b in data['melody'].strip().strip('|').split('|')]
+    # a second voice written after the song ("(Countermelody)", NS1168): the sheet is the melody only, so it stops there
+    cut = next((i for i, b in enumerate(raw) if '(Countermelody)' in b.split()), None)
+    if cut is not None:
+        raw = raw[:cut]
     for number, text in enumerate(raw, 1):
         bar = {'events': [], 'break': False, 'repeat_start': False, 'alt': alt, 'alt_start': False, 'alt_end': False}
         for index, tok in enumerate(text.split(), 1):
@@ -134,6 +138,10 @@ def parse_melody(data, tonic, warnings, marks=None):
                 pending.append(marks[number, index].replace('_', ' '))
             if tok == '(break)':
                 bar['break'] = True
+            elif tok in ('(Fine)', '(DC)'):                # "the end" / "from the top" marks of a song with a repeat (NS1174): nothing to draw
+                pass
+            elif re.fullmatch(r'\(Part_(\d+)\)', tok):      # a second part (CH33): sings stanza n, like Verse n
+                pending.append('Verse %s' % tok[6:-1])
             elif re.fullmatch(r'\(startrepeat\d*\)', tok):   # the page also writes (startrepeat5)
                 bar['repeat_start'] = True
             elif re.fullmatch(r'\(alt(\d+)\)', tok):
@@ -164,6 +172,7 @@ def parse_melody(data, tonic, warnings, marks=None):
                 length *= {0: F(1), 1: F(3, 2), 2: F(7, 4)}[len(dots)]
                 e = {'len': length, 'rest': digit == '0', 'open': '(' in parens, 'close': ')' in parens,
                      'tuplet': tup, 'tup_start': bool(opens), 'tup_end': bool(closes), 'sections': pending, 'fermata': fermata}
+                e['at'] = (number, index)
                 pending = []
                 if digit != '0':
                     e['pitch'] = degree_pitch(tonic, int(digit), ACC[acc], 4 + len(up) // 2 - len(down) // 2)
@@ -181,6 +190,8 @@ def chords_of(data, tonic, n_bars, bar_len, warnings):
     raw = [b.split() for b in data['chords'].strip().strip('|').split('|')]
     if len(raw) != n_bars:
         warnings.append('%d bars of chords, %d of melody' % (len(raw), n_bars))
+        if len(raw) > n_bars and any('(Countermelody)' in b for b in data['melody'].split('|')):
+            raw = raw[:n_bars]                       # the chords of the dropped second voice
     out, last = [], None
     slot = re.compile(r'^([A-G][#b]?[^/.]*(?:/[A-G][#b]?)?)(\.*)(/*)$')   # a chord, then its length as a note's: . dotted, / half
     for slots in raw:
