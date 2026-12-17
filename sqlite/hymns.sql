@@ -3,7 +3,7 @@ BEGIN TRANSACTION;
 CREATE TABLE SEQUENCE (SEQ_NAME VARCHAR(50) NOT NULL, SEQ_COUNT NUMBER(19), PRIMARY KEY (SEQ_NAME));
 INSERT INTO SEQUENCE VALUES('SEQ_GEN',X'3530');
 INSERT INTO SEQUENCE VALUES('stanza',434817);
-INSERT INTO SEQUENCE VALUES('link',185205);
+INSERT INTO SEQUENCE VALUES('link',185207);
 INSERT INTO SEQUENCE VALUES('related',X'36323439');
 CREATE TABLE IF NOT EXISTS "hymns" (
 	 "_id" VARCHAR NOT NULL,
@@ -120384,6 +120384,8 @@ INSERT INTO link VALUES(185202,'NS751','soundcloud','SingtotheLord','https://sou
 INSERT INTO link VALUES(185203,'NS755','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/seasons-of-refreshing',1,NULL,NULL);
 INSERT INTO link VALUES(185204,'NS679','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/the-grace-of-the-lord-jesus',2,NULL,NULL);
 INSERT INTO link VALUES(185205,'NS800','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/it-is-i',2,NULL,NULL);
+INSERT INTO link VALUES(185206,'NS1167','soundcloud','dz','https://soundcloud.com/user-945301416/open-your-mouth-all-trainees',1,NULL,NULL);
+INSERT INTO link VALUES(185207,'NS1174','soundcloud','Joseph Jenkinson','https://soundcloud.com/churchlifemusic/im-not-ashamed',1,NULL,NULL);
 CREATE TABLE IF NOT EXISTS "hymn_tunes" (
     "hymn_id" TEXT NOT NULL,
     "sheet" TEXT NOT NULL,
