@@ -57,7 +57,8 @@ def main():
     files = [i + '.mei' for i in ids] if ids else sorted(os.listdir(MEI))
     n = 0
     for f in files:
-        xml = open(os.path.join(MEI, f), encoding='utf8').read(); h = f[:-4]
+        xml = open(os.path.join(MEI, f), encoding='utf8').read()
+        h = re.sub(r'_[a-z][0-9]+$', '', f[:-4])   # an extra tune's sheet (NS118_a1, E12_n2) has the words of its hymn
         if 'type="source">Hymns For Android<' not in xml: continue
         r = db.execute("select text from stanza where parent_hymn=? and no='chorus' order by n_order", (h,)).fetchone()
         line = r[0].split('<br/>')[0] if r else (db.execute('select first_chorus_line from hymns where _id=?', (h,)).fetchone() or [''])[0]

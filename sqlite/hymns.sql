@@ -2,8 +2,8 @@ PRAGMA foreign_keys=OFF;
 BEGIN TRANSACTION;
 CREATE TABLE SEQUENCE (SEQ_NAME VARCHAR(50) NOT NULL, SEQ_COUNT NUMBER(19), PRIMARY KEY (SEQ_NAME));
 INSERT INTO SEQUENCE VALUES('SEQ_GEN',X'3530');
-INSERT INTO SEQUENCE VALUES('stanza',434757);
-INSERT INTO SEQUENCE VALUES('link',185141);
+INSERT INTO SEQUENCE VALUES('stanza',434770);
+INSERT INTO SEQUENCE VALUES('link',185205);
 INSERT INTO SEQUENCE VALUES('related',X'36323439');
 CREATE TABLE IF NOT EXISTS "hymns" (
 	 "_id" VARCHAR NOT NULL,
@@ -373,7 +373,7 @@ INSERT INTO hymns VALUES('E344','Herbert Howard Booth (1862-1926)','Herbert Howa
 INSERT INTO hymns VALUES('E345','Judson W. Van de Venter (1855-1939)','Winfield Scott Weeden (1847-1908)','SUNLIGHT, SUNLIGHT, IN MY SOUL TODAY,','I wandered in the shades of night,','E','D Major','Assurance and Joy of Salvation','8.6.8.6.','345','General','4/4','51112333455565',NULL,NULL,'POR345,',NULL,NULL);
 INSERT INTO hymns VALUES('E346','Dora Greenwell (1821-1882)','William James Kirkpatrick (1838-1921)',NULL,'I am not skilled to understand','E','Eb Major','Assurance and Joy of Salvation','8.8.8.7.','346','General','3/4','1333554432226655',NULL,NULL,'C266,POR346,Z266,K266,T346,I266,J266,',NULL,NULL);
 INSERT INTO hymns VALUES('E347','Philip Doddridge (1702-1751)','Edward Francis Rimbault, adapted (1816-1876)','HAPPY DAY, HAPPY DAY,','O happy day that fixed my choice','E','F Major','Assurance and Joy of Salvation','8.8.8.8. with chorus.','347','General','3/2','5123512334321321',NULL,NULL,'BUR204,C263,I263,J263,K263,KI91,POR347,SW91,T347,Z263,',NULL,NULL);
-INSERT INTO hymns VALUES('E348','Charles J. Butler (1860-)','James Milton Black (1856-1938)','O HALLELUJAH, YES, ''TIS JOY!','Since Christ my soul from sin set free,','E','G Major','Assurance and Joy of Salvation','8.8.8.8.D.','348','General','3/4','5123561117653312',NULL,NULL,'RUS256,T348,POR348,UR348,K256,J256,I256,SK348,C256,Z256,F348,S280,CB348,POL150,',NULL,NULL);
+INSERT INTO hymns VALUES('E348','Charles J. Butler (1860-)','James Milton Black (1856-1938)','O HALLELUJAH, YES, ''TIS JOY!','Since Christ my soul from sin set free,','E','G Major','Assurance and Joy of Salvation','8.8.8.8.D.','348','General','3/4','5123561117653312',NULL,NULL,'BF633,RUS256,T348,POR348,UR348,K256,J256,I256,SK348,C256,Z256,F348,S280,CB348,POL150,',NULL,NULL);
 INSERT INTO hymns VALUES('E349','N. Tate (1652-1715); N. Brady (1639-1726)','Hugh Wilson (1766-1824)',NULL,'As pants the hart for cooling streams','E','G Major','Longings','8.6.8.6.','349','For God','3/4','5165123213532132',NULL,'Psalms 42,','T349,Z269,RUS257,POR349,CB349,K269,UR349,J269,BUR206,C269,I269,S281,',NULL,NULL);
 INSERT INTO hymns VALUES('E350','Frances Brook','Henry James Ernest Holmes (1852-?)',NULL,'My goal is God Himself, not joy, nor peace,','E','D Major','Longings','10.10.10.10.','350','For God','4/4','3521656443',NULL,NULL,'CB350,K270,SK350,UR350,J270,I270,RUS258,F350,BUR207,G156,BF451,GY66,C270,Z270,POR350,T350,FRY154,BF53,S282,',NULL,NULL);
 INSERT INTO hymns VALUES('E351','Anonymous','Ira David Sankey (1840-1908)',NULL,'God the Almighty, Uncreated Life,','E','Ab Major','Longings','10.10.10.10.','351','For God as Life','4/4','53533216165',NULL,NULL,'J271,I271,K271,C271,Z271,S283,T351,POR351,',NULL,NULL);
@@ -550,7 +550,7 @@ INSERT INTO hymns VALUES('E521','Annie Wright Marston (1852-1937)','J. Summers',
 INSERT INTO hymns VALUES('E522','Emma Frances Shuttleworth Bevan (1827-1909)','James McGranahan (1840-1907)','NOW NONE BUT CHRIST CAN SATISFY,','O Christ, in Thee my soul hath found,','E','F Major','Experience of Christ','8.6.8.6.D.','522','As Everything','4/2','513331355553222123',NULL,NULL,'RUS375,POR522,S413,T522,K258,POL214,J258,SK522,UR522,BUR304,C258,I258,Z258,TA522,CB522,',NULL,NULL);
 INSERT INTO hymns VALUES('E523','Albert Benjamin Simpson (1843-1919)','Albert Benjamin Simpson (1843-1919)','OH, COME TO THE FOUNTAIN OF LIFE,','I have come to the Fountain of Life,','E','C Major','Experience of Christ','9.8.9.8.D.','523','As Everything','6/4','12343232156551345',NULL,NULL,'BUR596,POR523,S414,RUS376,POL215,SK523,UR523,CS250,ZS250,G215,GY111,F523,BF446,FRY158,CB523,',NULL,NULL);
 INSERT INTO hymns VALUES('E524','Theodore Monod (1836-1921)','James Mountain (1844-1933)',NULL,'I have found, I have found the way','E','F Major','Experience of Christ','Peculiar Meter.','524','As Everything','4/4','513212711122225',NULL,NULL,'POR524,',NULL,NULL);
-INSERT INTO hymns VALUES('E525','George Matheson (1842-1906)','Robert Jackson (1842-1914)',NULL,'Jesus, Fountain of my days,','E','D Major','Experience of Christ','7.7.7.7.7.7.','525','As Everything','3/4','3332344444432555',NULL,NULL,'BF447,S415,POR525,BUR597,',NULL,NULL);
+INSERT INTO hymns VALUES('E525','George Matheson (1842-1906)','Robert Jackson (1842-1914)',NULL,'Jesus, Fountain of my days,','E','D Major','Experience of Christ','7.7.7.7.7.7.','525','As Everything','3/4','3332344444432555',NULL,NULL,'BF447,BF555,S415,POR525,BUR597,',NULL,NULL);
 INSERT INTO hymns VALUES('E526','Charlotte Elliott (1789-1871)','Henri Frederick Hemy (1818-1888); Adapted by James George Walton (1821-1905)',NULL,'Lord, Thou hast made Thyself to me','E','G Major','Experience of Christ','8.8.8.8.8.8.','526','As Everything','3/4','3211712671',NULL,NULL,'S416,C375,T526,K375,J375,POR526,I375,Z375,',NULL,NULL);
 INSERT INTO hymns VALUES('E527','W. Whittingham; F. Rous','Jessie Seymour Irvine (1836-1887)',NULL,'The Lord''s my Shepherd, I''ll not want;','E','F Major','Experience of Christ','8.6.8.6.','527','As Everything','3/4','5342542171',NULL,'Psalms 23,','POR527,',NULL,NULL);
 INSERT INTO hymns VALUES('E528','Henry Williams Baker (1821-1877)','John Bacchus Dykes (1823-1876)',NULL,'The King of love my Shepherd is,','E','G Major','Experience of Christ','8.7.8.7.(I)','528','As Everything','4/4','354332215567132',NULL,'Psalms 23,','BUR305,POR528,',NULL,NULL);
@@ -1162,7 +1162,7 @@ INSERT INTO hymns VALUES('E1133','Adapted','I. E. Rummery',NULL,'O Father of glo
 INSERT INTO hymns VALUES('E1134','Adapted','Harry Dudley Clarke (1888-1957)','INTO MY HEART, INTO MY HEART,','Oh, strengthen my spirit, Lord Jesus,','E','F Major','Longings','9.7.9.7. with chorus.','1134','For Sanctification','6/4','13333211724444323',NULL,'Ephesians 3:17-20,','G170,T1134,SK1134,RUS299,POL165,S327,FR72,BUR653,ZS446,CB1134,POR1134,CS446,GY79,F1134,T10122,',NULL,NULL);
 INSERT INTO hymns VALUES('E1135','Adapted','Flora Hamilton Cassel (1852-1911)','OH, SANCTIFY US, LORD, TODAY;','Oh, sanctify us, Lord; now add Thyself to us,','E','Eb Major','Longings','12.12.12.8. with chorus.','1135','For Sanctification','4/4','561333321444',NULL,'Ephesians 5:26-29,','SK1135,K838,S328,RUS300,POL166,BUR654,CS440,G1014,F1135,ZS440,TA1135,POR1135,',NULL,NULL);
 INSERT INTO hymns VALUES('E1136','Adapted','Annie F. Harrison',NULL,'Oh, Lord grant us revelation,','E','Eb Major','Longings','8.7.8.7.D.','1136','For Sanctification','2/4','565354432613543',NULL,NULL,'T1136,S329,ZS441,BUR655,RUS301,CS441,POR1136,',NULL,NULL);
-INSERT INTO hymns VALUES('E1137','Adapted','William James Kirkpatrick (1838-1921)',NULL,'His countenance angels can often behold,','E','C Major','Longings','11.8.11.8.D. with repeat.','1137','For Fellowship of Christ''s Sufferings','6/8','55433216665',NULL,NULL,'RUS302,Z303,G160,UR1137,K303,S330,C303,POR1137,CB1137,',NULL,NULL);
+INSERT INTO hymns VALUES('E1137','Adapted','William James Kirkpatrick (1838-1921)',NULL,'His countenance angels can often behold,','E','C Major','Longings','11.8.11.8.D. with repeat.','1137','For Fellowship of Christ''s Sufferings','6/8','55433216665',NULL,NULL,'BF634,RUS302,Z303,G160,UR1137,K303,S330,C303,POR1137,CB1137,',NULL,NULL);
 INSERT INTO hymns VALUES('E1138','Adapted','John Wyeth (1770-1858)',NULL,'Lord, Thou art our consecration,','E','D Major','Consecration','8.7.8.7.D.','1138','Christ as Our Burnt Offering','3/4','321135223565321',NULL,NULL,'POR1138,RUS326,BUR656,S360,',NULL,NULL);
 INSERT INTO hymns VALUES('E1139','Adapted','Margaret Jenkins Harris (1865-1919)','I WILL GET ME TO THE MOUNTAIN,','I will get me to the mountain,','E','Eb Major','Union with Christ','8.7.8.7. with chorus.','1139','Identified with His Death and Resurrection','4/4','334321444254323',NULL,'Song of Songs 4:6,',',POR1139,K811,',NULL,NULL);
 INSERT INTO hymns VALUES('E1140','Adapted','Ira David Sankey (1840-1908)',NULL,'Our old man has been crucified with Christ;','E','Bb Major','Union with Christ','10.10.10.10.4.','1140','Identified with His Death and Resurrection','4/4','5117665453',NULL,'Romans 7,','POR1140,BUR657,',NULL,NULL);
@@ -18861,6 +18861,9 @@ INSERT INTO hymns VALUES('BF550',NULL,NULL,'God is my strength and song,','Jehov
 INSERT INTO hymns VALUES('BF551',NULL,NULL,NULL,'The Triune God is one in essence','BF','D Major','Experience of God',NULL,'551',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF553',NULL,NULL,'Under the visions of God','The most important matter for a person who serves the Lord','BF','C Major','Banner Song',NULL,'553',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF554',NULL,NULL,NULL,'According to my earnest expectation and hope','BF','G Major','Scriptures for Singing',NULL,'554',NULL,NULL,NULL,NULL,'Philippians 1:20,',NULL,NULL,'According to my earnest expectation and hope (Philippians 1:20)');
+INSERT INTO hymns VALUES('BF555','George Matheson (1842-1906)',NULL,NULL,'Jesus, Fountain of my days,','BF',NULL,'Experience of Christ','7.7.7.7.7.7.','555','As Everything',NULL,NULL,'E525',NULL,NULL,1,NULL);
+INSERT INTO hymns VALUES('BF633','Charles J. Butler (1860-)',NULL,'O HALLELUJAH, YES, ''TIS JOY!','Since Christ my soul from sin set free,','BF',NULL,'Assurance and Joy of Salvation','8.8.8.8.D.','633','General',NULL,NULL,'E348',NULL,NULL,1,NULL);
+INSERT INTO hymns VALUES('BF634','Adapted',NULL,NULL,'His countenance angels can often behold,','BF',NULL,'Longings','11.8.11.8.D. with repeat.','634','For Fellowship of Christ''s Sufferings',NULL,NULL,'E1137',NULL,NULL,1,NULL);
 CREATE TABLE IF NOT EXISTS "stanza" (
 	 "parent_hymn" TEXT NOT NULL,
 	 "no" TEXT NOT NULL,
@@ -116907,6 +116910,19 @@ INSERT INTO stanza VALUES('BF551','3','God’s goal is to dispense himself<br/>T
 INSERT INTO stanza VALUES('BF553','1','The most important matter for a person who serves the Lord<br/>Is that he must see visions of God;<br/>The most important matter for a person who serves the Lord<br/>Is that he must see visions of God;<br/>',NULL,434755,1);
 INSERT INTO stanza VALUES('BF553','chorus','Under the visions of God<br/>We are directed toward God’s destination;<br/>And our life is controlled, our life is controlled,<br/>According to God’s economy.<br/>According to God’s economy.<br/>',NULL,434756,2);
 INSERT INTO stanza VALUES('BF554','1','According to my earnest expectation and hope<br/>that in nothing I will be put to shame,<br/>but with all boldness, as always,<br/>even now Christ will be magnified in my body,<br/>whether through life or through death.<br/>',NULL,434757,1);
+INSERT INTO stanza VALUES('BF555','1','Jesus, Fountain of my days,<br/>Well-spring of my heart''s delight,<br/>Brightness of my morning rays,<br/>Solace of my hours of night;<br/>When I see Thee, I arise<br/>To the hope of cloudless skies.<br/>',NULL,434758,2682);
+INSERT INTO stanza VALUES('BF555','2','Oh, how weary were the years<br/>Ere Thy form to me was known;<br/>Oh, how gloomy were the fears<br/>When I seemed to be alone;<br/>I despaired the storm to brave<br/>Till Thy footprints touched the wave.<br/>',NULL,434759,2683);
+INSERT INTO stanza VALUES('BF555','3','But Thy presence on the deep<br/>Calmed the pulses of the sea,<br/>And the waters sank to sleep<br/>In the rest of seeing Thee;<br/>And my once rebellious will<br/>Heard the mandate, Peace, be still!<br/>',NULL,434760,2684);
+INSERT INTO stanza VALUES('BF555','4','Now Thy will and mine are one,<br/>Heart in heart, and hand in hand;<br/>All the clouds have touched the sun,<br/>And the ships have reached the land;<br/>For Thy love has said to me,<br/>No more night! And No more sea!<br/>',NULL,434761,2685);
+INSERT INTO stanza VALUES('BF633','1','Since Christ my soul from sin set free,<br/>This life has been a joy to me;<br/>And ''mid earth''s sorrows and its woe,<br/>''Tis joy my Jesus here to know.<br/>',NULL,434762,1804);
+INSERT INTO stanza VALUES('BF633','chorus','O hallelujah, yes, ''tis joy!<br/>For it is Christ that I enjoy!<br/>On land or sea, what matters where?<br/>Where Jesus is, my joy is there.<br/>',NULL,434763,1805);
+INSERT INTO stanza VALUES('BF633','2','The earth was once a bitter place<br/>Till Jesus showed His smiling face;<br/>Now joy''s begun within my soul,<br/>''Twill last while endless ages roll.<br/>',NULL,434764,1806);
+INSERT INTO stanza VALUES('BF633','3','What matters where on earth we dwell?<br/>On mountain top, or in the dell,<br/>In cottage, or a mansion fair,<br/>Where Jesus is, my joy is there. ?<br/>',NULL,434765,1807);
+INSERT INTO stanza VALUES('BF634','1','His countenance angels can often behold,<br/>But ne''er taste His love in His grace;<br/>His saints, though they know of His pure boundless love,<br/>Have never yet once seen His face.<br/>His saints will before long His visage behold,<br/>E''en in His bright glory will share;<br/>But Mary, beholding His tears as He wept.<br/>Could touch His heart''s agony there.<br/>Could touch His heart''s agony there.<br/>',NULL,434766,5936);
+INSERT INTO stanza VALUES('BF634','2','We''ll soon see the Lord, as He is, face to face,<br/>We''ll know Him as never before;<br/>But that touch today, healing our broken heart,<br/>In that day will be felt no more.<br/>That day, though our lips offer unceasing praise,<br/>No tears, then, nor prayers fervent burn;<br/>Nor is there the comfort received through much pain,<br/>Nor trust gained through trials to learn,<br/>Nor trust gained through trials to learn.<br/>',NULL,434767,5937);
+INSERT INTO stanza VALUES('BF634','3','Exceeding in glory, that day we''ll be crowned,<br/>Yet there''ll be no cross to obey;<br/>The sweet fellowship of His suff''rings for us<br/>We only can share in today.<br/>Once we''ve that rest entered, no weariness then,<br/>Nor chance will remain to partake<br/>The trials nor the hardships, nor happiness lost,<br/>Nor suffering borne for His sake,<br/>Nor suffering borne for His sake.<br/>',NULL,434768,5938);
+INSERT INTO stanza VALUES('BF634','4','Oh, chances to suffer for Him are so few,<br/>His shame and derision to bear;<br/>Such blest opportunity soon pass away,<br/>That He in our trouble may share.<br/>All loneliness, misunderstandings and scorn<br/>Despisings and sorrows will flee;<br/>I treasure these blessings, for through them, O Lord,<br/>I enter sweet oneness with Thee.<br/>I enter sweet oneness with Thee.<br/>',NULL,434769,5939);
+INSERT INTO stanza VALUES('BF634','5','I long to behold, Lord, Thy countenance soon,<br/>What rapture with Thee, Lord, to meet.<br/>But neither seek I all these trials to avoid;<br/>Such times, Lord, are too rare and sweet.<br/>Have mercy on me, fill me with Thy great love,<br/>For Thee, Lord, to live at all cost;<br/>Lest Thy servant, hoping for that blessed day,<br/>That day, regret chances were lost,<br/>That day, regret chances were lost.<br/>',NULL,434770,5940);
 CREATE TABLE IF NOT EXISTS "link"
 (
 	"id" INTEGER NOT NULL,
@@ -117593,7 +117609,6 @@ INSERT INTO link VALUES(671,'E1345','piano','1st tune','https://www.youtube.com/
 INSERT INTO link VALUES(672,'E1346','piano','1st tune','https://www.youtube.com/watch?v=4qsvey0OKpw',1,NULL,NULL);
 INSERT INTO link VALUES(673,'E1347','piano','1st tune','https://www.youtube.com/watch?v=XCllNM38pJ8',1,NULL,NULL);
 INSERT INTO link VALUES(674,'E1348','piano','1st tune','https://www.youtube.com/watch?v=HwH39T8RJPk',1,NULL,NULL);
-INSERT INTO link VALUES(62172,'NS1128','soundcloud',NULL,'https://soundcloud.com/singtothelordnet/tell-him',1,NULL,NULL);
 INSERT INTO link VALUES(69123,'E5','soundcloud','SoundCloud 1','https://soundcloud.com/isaac-estrada-654863557/hymn-5-god-our-father-we-adore-thee',1,NULL,NULL);
 INSERT INTO link VALUES(69124,'113355666653','soundcloud','SoundCloud 1','https://soundcloud.com/befilled/holy-holy-holy-lord-god-almighty',1,NULL,1);
 INSERT INTO link VALUES(69125,'E10','soundcloud','SoundCloud 1','https://soundcloud.com/jonathan-liu-726512277/o-god-th-eternal-father-thou',1,NULL,NULL);
@@ -120248,6 +120263,70 @@ INSERT INTO link VALUES(185138,'BF152','soundcloud','Grace Notes Brothers','http
 INSERT INTO link VALUES(185139,'BF94','soundcloud','Grace Notes Brothers','https://soundcloud.com/grace-notes-brothers/13-hymn-1079-if-i-gained-the-world-but-lost-the-savior-13',2,'Strength for the Day',NULL);
 INSERT INTO link VALUES(185140,'BF495','soundcloud','Grace Notes Brothers','https://soundcloud.com/grace-notes-brothers/8-hymn-433-i-am-the-lords-8',1,'The Fountain of Life',NULL);
 INSERT INTO link VALUES(185141,'BF78','soundcloud','Grace Notes Brothers','https://soundcloud.com/grace-notes-brothers/3-hymn-600-my-god-my-portion-3',3,'The Fountain of Life',NULL);
+INSERT INTO link VALUES(185142,'NS1128','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/tell-him',1,NULL,NULL);
+INSERT INTO link VALUES(185143,'NS1114','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/no-other-kind-of-prayer',1,NULL,NULL);
+INSERT INTO link VALUES(185144,'NS1072','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/the-pathway-of-life',1,NULL,NULL);
+INSERT INTO link VALUES(185145,'NS1060','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/o-word-of-god',1,NULL,NULL);
+INSERT INTO link VALUES(185146,'NS1009','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/my-god-is-joy',1,NULL,NULL);
+INSERT INTO link VALUES(185147,'NS1005','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/the-world-will-make-war-with-the-lamb',1,NULL,NULL);
+INSERT INTO link VALUES(185148,'NS1000','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/to-gain-his-pearl',2,NULL,NULL);
+INSERT INTO link VALUES(185149,'NS919','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/a-master-of-dreams',2,NULL,NULL);
+INSERT INTO link VALUES(185150,'NS912','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/rekindle',1,NULL,NULL);
+INSERT INTO link VALUES(185151,'NS906','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/now-to-the-king',1,NULL,NULL);
+INSERT INTO link VALUES(185152,'NS915','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/the-love-of-the-truth',2,NULL,NULL);
+INSERT INTO link VALUES(185153,'NS920','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/blessed-is-the-man',1,NULL,NULL);
+INSERT INTO link VALUES(185154,'NS927','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/but-if-christ-is-in-you',1,NULL,NULL);
+INSERT INTO link VALUES(185155,'NS419','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/and-we-have-the-prophetic-word',2,NULL,NULL);
+INSERT INTO link VALUES(185156,'NS933','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/no-longer',1,NULL,NULL);
+INSERT INTO link VALUES(185157,'NS939','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/thousands-of-conversations',1,NULL,NULL);
+INSERT INTO link VALUES(185158,'BF529','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/sometime-well-understand',2,NULL,NULL);
+INSERT INTO link VALUES(185159,'NS1037','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/giving-thanks-to-the-father',1,NULL,NULL);
+INSERT INTO link VALUES(185160,'NS496','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/gods-central-work-and-purpose',2,NULL,NULL);
+INSERT INTO link VALUES(185161,'NS950','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/for-a-child-is-born-to-us',1,NULL,NULL);
+INSERT INTO link VALUES(185162,'NS955','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/but-you-shall-receive-power',1,NULL,NULL);
+INSERT INTO link VALUES(185163,'NS880','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/the-kindness-of-god',1,NULL,NULL);
+INSERT INTO link VALUES(185164,'BF441','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/01-full-salvation',2,NULL,NULL);
+INSERT INTO link VALUES(185165,'NS467','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/02-but-for-me-i-will-wait-on',2,NULL,NULL);
+INSERT INTO link VALUES(185166,'NS872','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/03-for-the-mountains-will',2,NULL,NULL);
+INSERT INTO link VALUES(185167,'BF435','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/06-sun-of-my-soul',2,NULL,NULL);
+INSERT INTO link VALUES(185168,'NS471','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/07-living-christ-our-victory',2,NULL,NULL);
+INSERT INTO link VALUES(185169,'NS553','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/rejoice-in-the-lord',1,NULL,NULL);
+INSERT INTO link VALUES(185170,'BF634','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/his-countenance',1,NULL,NULL);
+INSERT INTO link VALUES(185171,'BF410','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/a-little-bird-i-am',5,NULL,NULL);
+INSERT INTO link VALUES(185172,'NS415','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/lord-i-love-you-more-today',1,NULL,NULL);
+INSERT INTO link VALUES(185173,'NS428','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/in-the-clefts-of-the-rock',1,NULL,NULL);
+INSERT INTO link VALUES(185174,'NS438','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/what-a-christ-we-have',2,NULL,NULL);
+INSERT INTO link VALUES(185175,'BF437','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/thou-magnet-of-my-soul',2,NULL,NULL);
+INSERT INTO link VALUES(185176,'E238','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/when-morning-gilds-the-skies',1,NULL,NULL);
+INSERT INTO link VALUES(185177,'NS669','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/you-are-the-ruler',1,NULL,NULL);
+INSERT INTO link VALUES(185178,'BF633','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/where-jesus-is-my-joy-is-there',1,NULL,NULL);
+INSERT INTO link VALUES(185179,'NS404','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/peace-to-the-brothers',1,NULL,NULL);
+INSERT INTO link VALUES(185180,'NS448','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/i-have-an-excuse-to-praise',3,NULL,NULL);
+INSERT INTO link VALUES(185181,'NS226','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/01-who-is-she',1,NULL,NULL);
+INSERT INTO link VALUES(185182,'BF555','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/02-jesus-fountain-of-my-days',1,NULL,NULL);
+INSERT INTO link VALUES(185183,'NS962','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/03-but-god-being-rich-in-mercy',1,NULL,NULL);
+INSERT INTO link VALUES(185184,'NS118','soundcloud','SingtotheLord (Alternate Tune)','https://soundcloud.com/singtothelordnet/04-jesus-lord-you-re-our-first',4,NULL,NULL);
+INSERT INTO link VALUES(185185,'NS967','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/05-to-know-him',1,NULL,NULL);
+INSERT INTO link VALUES(185186,'NS410','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/06-but-unto-you-who-fear-my',1,NULL,NULL);
+INSERT INTO link VALUES(185187,'NS969','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/07-happy-are-your-men',1,NULL,NULL);
+INSERT INTO link VALUES(185188,'NS1021','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/08-we-re-in-the-age-of-jubilee',1,NULL,NULL);
+INSERT INTO link VALUES(185189,'NS1106','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/09-again-therefore-jesus-spoke',1,NULL,NULL);
+INSERT INTO link VALUES(185190,'NS1107','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/10-and-jehovah-will-roar-from',1,NULL,NULL);
+INSERT INTO link VALUES(185191,'NS527','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/11-let-us-rejoice-and-exult',1,NULL,NULL);
+INSERT INTO link VALUES(185192,'NS1122','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/12-2-peter-bookends',1,NULL,NULL);
+INSERT INTO link VALUES(185193,'NS656','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/making-known-to-us',1,NULL,NULL);
+INSERT INTO link VALUES(185194,'NS661','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/lord-my-eyes-are-seeing',1,NULL,NULL);
+INSERT INTO link VALUES(185195,'NS702','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/anyone-who-hears-these-words',1,NULL,NULL);
+INSERT INTO link VALUES(185196,'NS568','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/and-they-called-rebekah',2,NULL,NULL);
+INSERT INTO link VALUES(185197,'NS734','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/on-my-bed-night-after-night',1,NULL,NULL);
+INSERT INTO link VALUES(185198,'NS518','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/simon-son-of-john',1,NULL,NULL);
+INSERT INTO link VALUES(185199,'NS735','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/the-spirit-of-the-lord-is-upon',1,NULL,NULL);
+INSERT INTO link VALUES(185200,'NS748','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/your-words-were-found',2,NULL,NULL);
+INSERT INTO link VALUES(185201,'NS402','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/where-is-the-house',2,NULL,NULL);
+INSERT INTO link VALUES(185202,'NS751','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/he-himself-is-our-peace',1,NULL,NULL);
+INSERT INTO link VALUES(185203,'NS755','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/seasons-of-refreshing',1,NULL,NULL);
+INSERT INTO link VALUES(185204,'NS679','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/the-grace-of-the-lord-jesus',2,NULL,NULL);
+INSERT INTO link VALUES(185205,'NS800','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/it-is-i',2,NULL,NULL);
 CREATE TABLE IF NOT EXISTS "hymn_tunes" (
     "hymn_id" TEXT NOT NULL,
     "sheet" TEXT NOT NULL,
@@ -120325,6 +120404,7 @@ INSERT INTO hymn_tunes VALUES('E888','E142','alternate',1,'111336651432','Diadem
 INSERT INTO hymn_tunes VALUES('E907','E135','alternate',1,'117544353542132','Mozart');
 INSERT INTO hymn_tunes VALUES('E916','E155','alternate',1,'11176712235627','St. Bees');
 INSERT INTO hymn_tunes VALUES('E926','E533','alternate',1,'5123355444433262','Cambridge');
+INSERT INTO hymn_tunes VALUES('NS118','NS118_a1','alternate',1,'1232355176765317',NULL);
 INSERT INTO hymn_tunes VALUES('CH206','BF51','new',1,'111176712333',NULL);
 INSERT INTO hymn_tunes VALUES('E1008','BF430','new',1,'12333215123332132',NULL);
 INSERT INTO hymn_tunes VALUES('E1040','BF434','new',1,'3333334443244445432321',NULL);

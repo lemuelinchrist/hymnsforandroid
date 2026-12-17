@@ -154,3 +154,23 @@ Decision (Lemuel): no duplicate sheets. 41 more hymns with a printed second tune
 **The hymn's own words under the donor sheet (2026-12-10).** Linking alone showed the donor's words, so the words are fitted: `HYMNS_DB=<db from sqlite/hymns.sql> python3 tools/sheet-lyrics/align.py --lang en --alt` (the English fitter of tools/sheet-lyrics, now also for a hymn's alternate tune that is another hymn's sheet) writes `sheetLyrics/<hymn>.json` with `parent` = the donor sheet: verse 1 / chorus under the notes, the other verses below, the hymn's title. The viewer uses such a file only under the sheet it names as parent (the main tune keeps its own sheet); `db.js` and `build.py` now give a hymn with a sheet of its own its `lyricsId` too, the Android viewer always passes it. 36 of 41 are fitted; 5 are not (E10: a syllable "th'", E300, E536, E621, E785: the text and the notes differ too much or the chorus is missing); they still show the donor's words under the notes until fitted by hand in `tools/sheet-lyrics/overrides/`.
 
 **The last three, from the scans (2026-12-10).** E10 ("th'" is no syllable: th'e-ter-nal) and E785 (donor E1062; no words under the donor's chorus) are fitted. E300: the printed second tune is the melody of E1109 and has 48 syllables for its 48 notes (phrases 6,6,6,6,8,8,8; the last line is sung twice), so it is fitted by hand in `overrides/E300.txt`. E536 (Afton) does not fit its donor E389 (44 notes against 88): hand-built sheet `E536_a1` (A major 3/4, 16 bars + pickup, fermata on 'them'), made from the scan. E621 (Trysting Place) first got its own sheet `E621_a1`, then Lemuel saw it is E58's melody and had it borrow E58 (a key lower on the page, E-flat; the sheet shows D, transposable): compared pitch by pitch the two differ only in bar 3, where E58 splits the half note into a dotted quarter and an eighth, so 'Je-sus' is fitted `Je_-sus` in `overrides/E621.txt` (the verse part '1.' and the chorus part '(C)' of E58's sheet carry lines 1-2 and 3-4); two-eighth pickups are one slot, hence `From‿the`, `And‿the`. E58's tempo was lowered from 160 to 110 bpm. That makes 28 hand-built sheets and 40 donor links (68 alternate rows). E300's New Tune BF439 turned out to be the same melody as the alternate (Lenox = E1109), so BF439's own sheet was dropped (Lemuel, 2026-12-11): BF439 keeps its entry (links, related) and borrows E1109 by its tune code, its words fitted in `overrides/BF439.txt`; its `hymn_tunes` row under E300 is gone, so E300 lists Main tune and Alternate - Lenox. Not yet checked by Lemuel; the database lists E621 in D-flat while the page prints E-flat.
+
+## 7. An alternate tune transcribed from a recording: NS118_a1 (2026-12-17)
+
+The first alternate outside the E book, and the first made from a recording instead of a printed page. A recording sings
+NS118 ("Jesus Lord, You're our first love") to another tune than its main sheet; the lead sheet came from the
+`tools/audio-transcribe` pipeline and is corrected in the lead sheet editor like a New Tune, then made into
+`sheetMei/NS118_a1.mei` with `finish_mei.py` (parent NS118: header and `<back>` stanzas from the main sheet). Row in
+`extra_tunes.tsv` and `hymn_tunes`: `alternate`, ord 1, no name (shown as "Alternate"), its own tune code.
+
+- **Two stanzas to one pass of the tune.** Like the main sheet, the tune's verse is 16 bars that carry stanzas 1 and 2
+  (the labels `1.` and `2.` under the notes), then the chorus `(C)`; the `<back>` lists stanzas 3 and 4. The recording
+  sings it that way (1+2, chorus, 3+4, chorus).
+- **Nothing in the app or the web app assumes an E hymn.** Sheet ids are checked with `[A-Z]{1,3}[0-9]+(?:_[a-z][0-9]+)?`,
+  web sheet packs are grouped by the letters before the number (`NS118_a1` goes into the `NS` pack), and the children
+  of NS118 that share its tune (FRY, GY, SY, UR, T, BF translations) inherit the alternate. A translation's
+  `sheetLyrics` file (FRY26) names NS118 as its parent, so under the alternate the viewer shows the English words.
+- **Tools.** `tools/lead-sheet-editor/mark_chorus.py` looked up the chorus by the file name, so it skipped every
+  `<hymn>_a<n>` / `_n<n>` sheet; it now strips the suffix like `tools/sheet-lines/mark_lines.py` does.
+  `mark_lines.py` reports sheets that carry two stanzas under the notes (NS118 and NS118_a1) as "poor" and marks no
+  line ends there (it aligns stanza 1 and the chorus only), so their "Chords only" view breaks lines by sentence ends.
