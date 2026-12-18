@@ -16737,7 +16737,7 @@ INSERT INTO hymns VALUES('BF476',NULL,NULL,NULL,'Take my life, and let it be','B
 INSERT INTO hymns VALUES('BF477',NULL,NULL,'SING TO HIM, SING SONGS TO HIM','Give thanks unto the Lord, call upon His name,','BF',NULL,'Scriptures for Singing',NULL,'477',NULL,NULL,NULL,NULL,'1 Chronicles 16:8-36,',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF478',NULL,NULL,NULL,'Lord, this light my heart''s longing for,','BF',NULL,'Longings',NULL,'478',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF481',NULL,NULL,NULL,'Come and rejoice with me!','BF',NULL,NULL,NULL,'481',NULL,NULL,NULL,'E285',NULL,NULL,1,NULL);
-INSERT INTO hymns VALUES('BF482',NULL,NULL,NULL,'As for me, I will call upon God,','BF','C Major','Scriptures for Singing',NULL,'482',NULL,NULL,NULL,NULL,'Psalms 55:16-18,',NULL,NULL,NULL);
+INSERT INTO hymns VALUES('BF482',NULL,NULL,NULL,'As for me, I will call upon God,','BF','Db Major','Scriptures for Singing',NULL,'482',NULL,'3/4','3453335555556316',NULL,'Psalms 55:16-18,',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF485',NULL,NULL,NULL,'If therefore you were raised together with our Christ,','BF',NULL,'Scriptures for Singing',NULL,'485',NULL,NULL,NULL,NULL,'Colossians 3:1-3,',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF487',NULL,NULL,NULL,'He who does not love has not known God,','BF',NULL,'Experience of God',NULL,'487',NULL,NULL,NULL,NULL,'1 John 4:8,19,1 Corinthians 12:31,Ephesians 4:16,',NULL,NULL,'God Is Love (1 John 4)');
 INSERT INTO hymns VALUES('BF489',NULL,NULL,NULL,'Being empowered with all power,','BF','C Major','Scriptures for Singing',NULL,'489',NULL,'4/4','5433213342345433',NULL,'Colossians 1:11-12,',NULL,NULL,NULL);
