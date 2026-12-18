@@ -151,10 +151,18 @@ public class SameTuneSection extends ContentComponent<View> {
                         0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
                 TextView labelView = new TextView(context);
-                labelView.setText(tuneLabel(t));
+                // a New Tune that is a hymn of the app (BF404): its label opens that hymn's words
+                final boolean opensHymn = t.isNewTune() && t.sheet.matches("[A-Z]+\\d+");
+                labelView.setText(opensHymn ? tuneLabel(t) + "  ›" : tuneLabel(t));
                 labelView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f);
                 labelView.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-                labelView.setTextColor(t.isMain() ? accent : textCol);
+                labelView.setTextColor(t.isMain() || opensHymn ? accent : textCol);
+                if (opensHymn) {
+                    labelView.setOnClickListener(v -> {
+                        HymnSwitcher switcher = HymnsActivity.getHymnSwitcher();
+                        if (switcher != null) switcher.switchToHymnFromTop(t.sheet);
+                    });
+                }
                 labelView.setSingleLine(true);
                 labelView.setEllipsize(TextUtils.TruncateAt.END);
                 titleWrap.addView(labelView);

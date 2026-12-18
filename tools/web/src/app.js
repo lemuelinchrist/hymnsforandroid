@@ -1207,9 +1207,15 @@ function linksNode(hymn) {
   const inst = numberSame(DB.instrumentals(hymn).map((r) => recItem(r, null, false)));
   const piano = DB.videos(hymn).map((v) => ({icon: 'piano', title: v.label || tr('Video'), sub: tr('Piano video · YouTube'),
     href: v.url, kids: []}));
-  const tunes = DB.newTunes(hymn).map((t) => ({icon: 'tune', title: tr('{0} · New tune', t.id),
-    sub: tr('Same words, another tune · opens in the app'), href: '#/h/' + t.id, inApp: true,
-    kids: numberSame(t.recordings.map((r) => recItem(r, t.id, false)))}));
+  // a New Tune listed in the Tunes card ("New Tune - BF404", which opens its words) contributes only its recordings here; one without
+  // a sheet is not in that card, so it keeps a row that opens it
+  const listed = new Set(DB.tunesOf(hymn).filter((t) => t.kind === 'new').map((t) => t.sheet));
+  const tunes = DB.newTunes(hymn).flatMap((t) => {
+    const found = numberSame(t.recordings.map((r) => recItem(r, t.id, false)));
+    if (listed.has(t.id)) return found;
+    return [{icon: 'tune', title: tr('{0} · New tune', t.id), sub: tr('Same words, another tune · opens in the app'),
+      href: '#/h/' + t.id, inApp: true, kids: found}];
+  });
   const find = [
     {icon: 'search', title: 'YouTube', sub: tr('Search for this hymn'), href: youtubeSearchUrl(hymn), kids: []},
     {icon: 'search', title: 'SoundCloud', sub: tr('Search for this hymn'), href: soundcloudSearchUrl(hymn), kids: []},
@@ -1314,7 +1320,10 @@ function sameTuneNode(hymn, {onPlayTune, isPlayable, onOpenSheet} = {}) {
     }
     const hd = h('div', {class: 'st-group-hd'},
       h('div', {class: 'st-group-title'},
-        h('span', {class: 'st-group-label'}, tuneLabel(t))),
+        // a New Tune that is a hymn of the app (BF404): its label opens that hymn's words
+        t.kind === 'new' && /^[A-Z]+\d+$/.test(t.sheet)
+          ? h('a', {class: 'st-group-label st-group-link', href: '#/h/' + t.sheet}, tuneLabel(t), ' ›')
+          : h('span', {class: 'st-group-label'}, tuneLabel(t))),
       actions);
     const grp = h('div', {class: 'st-group'}, hd);
     if (mates.length) grp.appendChild(h('ul', {class: 'hymn-list'}, mates.map((x) => hymnRow(x))));

@@ -363,10 +363,12 @@ The hymns of a book, in reading/swipe order: `SELECT no FROM hymns WHERE hymn_gr
    - **Piano videos**: `link` rows of kind `piano` where `hymn_id` is this hymn, else its parent (never for an own-tune New Tune, §5.1) (`n_order`): the label (`1st tune`) over
      `Piano video · YouTube`. A tap opens the url with `https://www.youtube.com/watch?v=` replaced by `https://www.youtube.com/embed/` (the web
      app opens the watch address as it is).
-   - **New tunes**: the hymns whose `parent_hymn` is this hymn, `hymn_group` `BF` and `new_tune` = 1, in number order: a row `BF94 · New tune` /
-     `Same words, another tune · opens in the app` (arrow `›`; a tap opens that hymn in the app), and under it, indented, that tune's own
-     sung recordings and its tune-keyed instrumentals (first line as above, second line `BF94 · <album>`). A New Tune itself, or a hymn with none, has no such section.
-   - **Showing more**: a section shows its first 3 links (a New Tune with its recordings counts as one) and a button `Show N more`, which
+   - **New tunes**: the hymns whose `parent_hymn` is this hymn, `hymn_group` `BF` and `new_tune` = 1, in number order. Only each tune's own
+     sung recordings and its tune-keyed instrumentals are listed (first line as above, second line `BF94 · <album>`): the way into the
+     New Tune's words is the "Tunes for this hymn" card, whose label `New Tune - BF94 ›` is a link that opens that hymn in the app. A New Tune
+     that is not in that card (it has no sheet, so no `hymn_tunes` row) keeps a row `BF94 · New tune` / `Same words, another tune · opens in
+     the app` (arrow `›`) with its recordings indented under it. A New Tune itself, or a hymn with none, has no such section.
+   - **Showing more**: a section shows its first 3 links (a New Tune's row, when it has one, counts as one with its recordings) and a button `Show N more`, which
      becomes `Show fewer`; the links of a book's editor do not count and are always shown. Nothing is dropped for being the 4th: every known
      sung recording of the hymn is linked (the import no longer caps sung recordings), while instrumental recordings are capped at one (highest priority) per tune code on import (all matched instrumentals stay preserved in `recordings.tsv`); a recording of the same title in the same album twice is one
      (a re-upload; mark the later one `duplicate` in `recordings.tsv`).

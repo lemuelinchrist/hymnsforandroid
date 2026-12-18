@@ -550,6 +550,7 @@ body:not(.ready) .topbar .searchbox, body:not(.ready) .hymnal-btn { visibility: 
 .st-group-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
 .st-group-title { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-width: 0; }
 .st-group-label { font: 700 14px var(--ui); color: var(--ink); }
+.st-group-link { color: var(--g); text-decoration: none; }
 .st-group-name { font: 600 11.5px var(--ui); padding: 2px 8px; border-radius: 999px; background: var(--g-soft); color: var(--g); }
 .st-actions { display: flex; gap: 6px; flex-shrink: 0; }
 .st-mini-btn {

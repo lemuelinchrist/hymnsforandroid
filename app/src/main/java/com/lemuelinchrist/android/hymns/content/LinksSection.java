@@ -120,22 +120,38 @@ public class LinksSection extends ContentComponent<View> {
             numberSame(recordings);
             numberSame(instrumentals);
             for (String id : dao.getNewTunes(hymn.getHymnId())) {
-                Item tune = new Item();
-                tune.icon = R.drawable.ic_set_tune;
-                tune.title = context.getString(R.string.links_new_tune_title, id);
-                tune.sub = context.getString(R.string.links_new_tune_sub);
-                tune.address = HYMN + id;
-                for (Recording r : dao.getRecordings(id)) tune.children.add(item(r, null, id));
+                List<Item> found = new ArrayList<>();
+                for (Recording r : dao.getRecordings(id)) found.add(item(r, null, id));
                 Hymn nt = dao.get(id);
-                for (Recording r : dao.getInstrumentals(nt != null ? nt.getTune() : null)) tune.children.add(item(r, null, id));
-                numberSame(tune.children);
-                tunes.add(tune);
+                for (Recording r : dao.getInstrumentals(nt != null ? nt.getTune() : null)) found.add(item(r, null, id));
+                numberSame(found);
+                if (listedInTunesCard(id)) {
+                    // the Tunes card has the way to the New Tune's words: only its recordings are links here
+                    tunes.addAll(found);
+                } else {
+                    // a New Tune without a sheet is not in the Tunes card: keep a row that opens it
+                    Item tune = new Item();
+                    tune.icon = R.drawable.ic_set_tune;
+                    tune.title = context.getString(R.string.links_new_tune_title, id);
+                    tune.sub = context.getString(R.string.links_new_tune_sub);
+                    tune.address = HYMN + id;
+                    tune.children.addAll(found);
+                    tunes.add(tune);
+                }
             }
         } catch (Exception e) {
             // no links then
         } finally {
             dao.close();
         }
+    }
+
+    /** True when the hymn's "TUNES FOR THIS HYMN" card lists this New Tune (it has a sheet), so that card opens its words. */
+    private boolean listedInTunesCard(String newTuneId) {
+        for (com.lemuelinchrist.android.hymns.entities.HymnTune t : hymn.getAllTunes()) {
+            if (t.isNewTune() && newTuneId.equals(t.sheet)) return true;
+        }
+        return false;
     }
 
     /** Two links of a list with the same title get numbers ("Saints' Singing 1", "Saints' Singing 2"). */
