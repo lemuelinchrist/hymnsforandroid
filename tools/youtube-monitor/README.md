@@ -7,7 +7,7 @@ hymns, link label and note of a row are edited in this file by hand (or by the m
 Recordings that are **not** linked (not in the database, duplicates, other languages, non-songs, still undecided) are not kept in this
 file any more; they are listed, one file per YouTube channel or SoundCloud account, outside this repository, and move here when they get linked.
 The YouTube channel monitors (`check_channel.py`, `check_all_channels.py`, `match_titles.py`) were retired on 2026-12-16: only SoundCloud accounts
-are monitored now. The link card shows the publisher (`link label`), else the album, never the channel.
+are monitored now. The link card shows the publisher (`link label`), else the album, never the channel. `label_map.tsv` maps a SoundCloud account or YouTube channel to the label its recordings show (a group or series name instead of a person's handle or name); `build_recordings.py` applies it to linked rows, keeps a hand-set label, and warns about a new SoundCloud account that has no entry.
 
 ## recordings.tsv: where every recording came from
 

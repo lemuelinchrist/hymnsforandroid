@@ -1,0 +1,6 @@
+# Which label the link card shows for the recordings of an account or channel (see build_recordings.py).
+# account / channel: the SoundCloud account (the part after soundcloud.com/) or the YouTube channel name, as in the "youtube channel" column.
+# replaces: raw labels (comma separated) that were typed before the map existed and must be replaced; a hand-set label that is not listed is kept.
+account / channel	label	replaces
+churchlifemusic	Church Life Music	Joseph Jenkinson
+user-945301416	All Trainees	dz

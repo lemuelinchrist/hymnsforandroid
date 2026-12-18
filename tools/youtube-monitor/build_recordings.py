@@ -18,6 +18,11 @@ NycypcdYoutube.txt and kept; blank = after the numbered ones, in file order),
 soundcloud url (Lemuel 2026-11-23: the SoundCloud track that is the same recording as this YouTube row, the same album and title; kept as it is, blank =
 none found; a soundcloud row has its own url there). A track that only SoundCloud has is a row with platform soundcloud (video id = the URL path).
 
+Link labels per account (Lemuel 2026-12-18): label_map.tsv maps an account or channel to the label the link card shows (a group or series name,
+not a person's name). Every run gives the linked rows of a mapped account that label; a hand-set label is kept (only an empty label, the
+account's handle, the row's publisher/studio or a raw label listed in the map's third column is replaced). A new SoundCloud account without
+an entry is reported as a WARNING.
+
 SoundCloud links (Lemuel 2026-11-19, option "mirror"; narrowed 2026-12-13 to one row per recording): the database is the source of truth
 for the soundcloud links that have no YouTube twin (the `link` table, kind soundcloud: the youth books' provisioners and links added by
 hand). Every run rewrites those soundcloud rows of this file from app/src/main/assets/hymns.sqlite, so edit the database (and export it),
@@ -32,6 +37,7 @@ REPO = os.path.dirname(os.path.dirname(R.rstrip("/")))
 OUT = R + "recordings.tsv"
 HEAD = ["video id", "status", "hymns", "link label", "album / playlist", "album id", "youtube channel", "publisher / studio", "title", "note",
         "platform", "url", "instrumental", "language", "priority", "soundcloud url", "link order", "editor file"]
+LABEL_MAP = R + "label_map.tsv"
 DB = os.environ.get("HYMNS_DB") or REPO + "/app/src/main/assets/hymns.sqlite"
 
 
@@ -138,6 +144,27 @@ def soundcloud_rows(old_hymns=None):
     return out
 
 
+def load_label_map():
+    """label_map.tsv: account or channel -> the label the link card shows; optional third column = raw labels it replaces (comma separated)."""
+    m = {}
+    if os.path.exists(LABEL_MAP):
+        for p in tsv(LABEL_MAP):
+            p += [""] * (3 - len(p))
+            if p[0] != "account / channel": m[p[0].strip().lower()] = (p[1].strip(), {x.strip().lower() for x in p[2].split(",") if x.strip()})
+    return m
+
+
+def apply_label_map(r, m):
+    """Give a linked row of a mapped account/channel its mapped label, unless a hand-set label is there: only an empty label, the account's
+    own handle, the row's publisher/studio or a raw label listed in the third column of the map is replaced. True when the row is mapped."""
+    if r[1] != "linked": return False
+    key = re.sub(r"^SoundCloud: ", "", r[6]).strip().lower()
+    if key not in m: return False
+    label, raw = m[key]
+    if r[3].strip().lower() in ({"", key, r[7].strip().lower()} | raw): r[3] = label
+    return True
+
+
 def main():
     argparse.ArgumentParser(description=__doc__.split("\n")[0]).parse_args()
     rows = collections.OrderedDict(); old_lang = {}; old_prio = {}; old_inst = {}; old_hymns = {}; old_order = {}; old_editor = {}
@@ -161,6 +188,11 @@ def main():
         if r[0] in rows and rows[r[0]][10] == "soundcloud" and rows[r[0]][1] == "linked":      # the same track linked to several hymns
             rows[r[0]][2] = " ".join(sorted(set(rows[r[0]][2].split() + [r[2]])))
         else: rows[r[0]] = r
+    lmap = load_label_map(); fresh = collections.Counter()
+    for v, r in rows.items():
+        if not apply_label_map(r, lmap) and r[1] == "linked" and r[10] == "soundcloud" and v not in old_lang:
+            fresh[r[6]] += 1
+    if fresh: print("WARNING: new SoundCloud account(s) with no entry in label_map.tsv (a personal name would show on the link card):", dict(fresh))
     for v, r in rows.items():
         r[13] = old_lang.get(v) or r[13] or guess_language(r)
         r[14] = old_prio.get(v) or r[14] or default_priority(r)
