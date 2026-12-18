@@ -41,6 +41,14 @@ public class LinkEntity {
     @Basic
     @jakarta.persistence.Column(name = "instrumental")
     private Integer instrumental;
+    /** who made the recording (youtube and soundcloud rows): the artist, studio or account's name as the source gives it, even when the card shows a mapped label */
+    @Basic
+    @jakarta.persistence.Column(name = "artist")
+    private String artist;
+    /** the recording's own title (youtube and soundcloud rows), kept for a later Jukebox */
+    @Basic
+    @jakarta.persistence.Column(name = "track")
+    private String track;
     /** the whole web address */
     @Basic
     @jakarta.persistence.Column(name = "url")
@@ -88,6 +96,22 @@ public class LinkEntity {
 
     public void setAlbum(String album) {
         this.album = album;
+    }
+
+    public String getArtist() {
+        return artist;
+    }
+
+    public void setArtist(String artist) {
+        this.artist = artist;
+    }
+
+    public String getTrack() {
+        return track;
+    }
+
+    public void setTrack(String track) {
+        this.track = track;
     }
 
     public Integer getInstrumental() {

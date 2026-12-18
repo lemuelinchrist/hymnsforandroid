@@ -131,16 +131,19 @@ def soundcloud_rows(old_hymns=None):
     import sqlite3, re
     out = []
     old_hymns = old_hymns or {}
-    for hymn, label, album, url, inst in sqlite3.connect(DB).execute(
-            "select hymn_id, label, album, url, instrumental from link where kind='soundcloud' order by hymn_id, n_order"):
+    con = sqlite3.connect(DB)
+    have = {c[1] for c in con.execute("pragma table_info(link)")}      # artist and track exist since 2026-12-18
+    extra = ", artist, track" if {"artist", "track"} <= have else ", null, null"
+    for hymn, label, album, url, inst, artist, track in con.execute(
+            "select hymn_id, label, album, url, instrumental" + extra + " from link where kind='soundcloud' order by hymn_id, n_order"):
         path = re.sub(r"^https?://(www\.)?soundcloud\.com/", "", url).split("?")[0].strip("/")
         note = ""
         if not path: path, note = "(no url)/" + hymn, "the database row has an empty url"
         if inst == 1 and path in old_hymns and old_hymns[path]:
             hymn = old_hymns[path]
         user = path.split("/")[0]
-        title = path.split("/")[-1].replace("-", " ")
-        out.append([path, "linked", hymn, label or "", album or "", "", "SoundCloud: " + user, "", title, note, "soundcloud", url, "1" if inst else "", "", "", url, "", ""])
+        title = track or path.split("/")[-1].replace("-", " ")
+        out.append([path, "linked", hymn, label or "", album or "", "", "SoundCloud: " + user, artist or "", title, note, "soundcloud", url, "1" if inst else "", "", "", url, "", ""])
     return out
 
 
@@ -161,7 +164,9 @@ def apply_label_map(r, m):
     key = re.sub(r"^SoundCloud: ", "", r[6]).strip().lower()
     if key not in m: return False
     label, raw = m[key]
-    if r[3].strip().lower() in ({"", key, r[7].strip().lower()} | raw): r[3] = label
+    if r[3].strip().lower() in ({"", key, r[7].strip().lower()} | raw):
+        if r[3].strip() and r[3] != label and not r[7].strip(): r[7] = r[3]      # the artist's own name stays in publisher / studio (the database keeps it as `artist`)
+        r[3] = label
     return True
 
 

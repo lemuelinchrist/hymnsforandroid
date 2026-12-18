@@ -102,7 +102,7 @@ class ImportNycypcdYoutube {
 
         def entries = []
         int idx = 0
-        def addEntry = { String hymnId, String vid, String scUrl, String label, String album, boolean inst, int prio, boolean scOnly ->
+        def addEntry = { String hymnId, String vid, String scUrl, String label, String album, boolean inst, int prio, boolean scOnly, String artist, String track ->
             String targetKey
             if (inst) {
                 targetKey = resolveTune(dao, hymnId, lazyTunes)
@@ -110,7 +110,7 @@ class ImportNycypcdYoutube {
                 if (dao.find(hymnId) == null) throw new Exception("Hymn $hymnId does not exist")
                 targetKey = hymnId
             }
-            entries << [targetKey: targetKey, vid: vid, scUrl: scUrl, scOnly: scOnly, parts: [hymnId, vid, label, album, inst ? "instrumental" : ""] as String[], prio: prio, inst: inst ? 1 : 0, idx: idx++]
+            entries << [targetKey: targetKey, vid: vid, scUrl: scUrl, scOnly: scOnly, artist: artist, track: track, parts: [hymnId, vid, label, album, inst ? "instrumental" : ""] as String[], prio: prio, inst: inst ? 1 : 0, idx: idx++]
         }
         if (recFile == null) throw new Exception("recordings.tsv not found")
         def lines = recFile.readLines("UTF-8")
@@ -118,7 +118,7 @@ class ImportNycypcdYoutube {
         def col = { String n -> int i = header.indexOf(n); if (i < 0) throw new Exception("recordings.tsv has no column $n"); i }
         int cVid = col("video id"), cStatus = col("status"), cHymns = col("hymns"), cLabel = col("link label"), cAlbum = col("album / playlist"),
             cPlat = col("platform"), cInst = col("instrumental"), cSc = header.indexOf("soundcloud url"), cOrd = header.indexOf("link order"),
-            cUrl = header.indexOf("url"), cEd = header.indexOf("editor file")
+            cUrl = header.indexOf("url"), cEd = header.indexOf("editor file"), cPub = header.indexOf("publisher / studio"), cTitle = header.indexOf("title")
         int skipped = 0, heldBack = 0
         lines.drop(1).each { l ->
             if (!l.trim()) return
@@ -138,8 +138,10 @@ class ImportNycypcdYoutube {
             if (c[cPlat] == "soundcloud") scUrl = c[cUrl].trim()      // an editor's SoundCloud row: its own url
             boolean inst = c[cInst].trim() == "1"
             String ord = cOrd >= 0 && c.length > cOrd ? c[cOrd].trim() : ""
+            String artist = cPub >= 0 && c.length > cPub ? c[cPub].trim() : ""
+            String track = cTitle >= 0 && c.length > cTitle ? c[cTitle].trim() : ""
             int before = idx
-            c[cHymns].trim().split('\\s+').each { h -> addEntry(h, vid, scUrl, label, album, inst, priorities.containsKey(vid) ? priorities[vid] : 3, c[cPlat] == "soundcloud") }
+            c[cHymns].trim().split('\\s+').each { h -> addEntry(h, vid, scUrl, label, album, inst, priorities.containsKey(vid) ? priorities[vid] : 3, c[cPlat] == "soundcloud", artist, track) }
             // rows with a link order sort by it; the others come after them, in file order
             entries.eachWithIndex { e, i -> if (i >= entries.size() - (idx - before)) e.idx = (ord.isInteger() ? ord.toInteger() : 1000000 + before) * 100 + (i - (entries.size() - (idx - before))) }
         }
@@ -178,6 +180,8 @@ class ImportNycypcdYoutube {
             link.setKind(useSoundCloud ? "soundcloud" : "youtube")
             link.setLabel(parts.length > 2 && parts[2].trim() ? parts[2].trim() : null)
             link.setAlbum(parts.length > 3 && parts[3].trim() ? parts[3].trim() : null)
+            link.setArtist(e.artist ? e.artist : null)
+            link.setTrack(e.track ? e.track : null)
             link.setInstrumental(e.inst == 1 ? 1 : null)
             link.setUrl(useSoundCloud ? e.scUrl : "https://www.youtube.com/watch?v=" + e.vid)
             link.setOrder(n)

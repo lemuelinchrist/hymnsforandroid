@@ -1189,6 +1189,13 @@ function linksNode(hymn) {
   const up = DB.inheritedLinks(hymn);
   const language = up && (languageName(splitId(up.from).group) || DB.languageOf(splitId(up.from).group));
   const foreign = up && DB.languageOf(splitId(up.from).group) !== DB.languageOf(hymn.group);
+  // two links of a list with the same title get numbers ("Saints' Singing 1", "Saints' Singing 2"); LinkTitles.java does the same
+  const numberSame = (items) => {
+    const total = {}, seen = {};
+    items.forEach((i) => { total[i.title] = (total[i.title] || 0) + 1; });
+    items.forEach((i) => { if (total[i.title] > 1) { seen[i.title] = (seen[i.title] || 0) + 1; i.title += ' ' + seen[i.title]; } });
+    return items;
+  };
   const recItem = (r, tuneId, useForeign = true) => {
     const title = r.label || r.album || platform(r.kind);
     const sub = r.label ? (r.album || platform(r.kind)) : (r.album ? platform(r.kind) : null);
@@ -1196,13 +1203,13 @@ function linksNode(hymn) {
       title: !tuneId && useForeign && foreign ? language + ' – ' + title : title,
       sub: tuneId ? (sub ? tuneId + ' · ' + sub : tuneId) : sub, tag: r.instrumental, href: r.url, pinned: !r.label && !r.album, kids: []};
   };
-  const own = (up ? up.recordings : DB.recordings(hymn)).map((r) => recItem(r, null, true));
-  const inst = DB.instrumentals(hymn).map((r) => recItem(r, null, false));
+  const own = numberSame((up ? up.recordings : DB.recordings(hymn)).map((r) => recItem(r, null, true)));
+  const inst = numberSame(DB.instrumentals(hymn).map((r) => recItem(r, null, false)));
   const piano = DB.videos(hymn).map((v) => ({icon: 'piano', title: v.label || tr('Video'), sub: tr('Piano video · YouTube'),
     href: v.url, kids: []}));
   const tunes = DB.newTunes(hymn).map((t) => ({icon: 'tune', title: tr('{0} · New tune', t.id),
     sub: tr('Same words, another tune · opens in the app'), href: '#/h/' + t.id, inApp: true,
-    kids: t.recordings.map((r) => recItem(r, t.id, false))}));
+    kids: numberSame(t.recordings.map((r) => recItem(r, t.id, false)))}));
   const find = [
     {icon: 'search', title: 'YouTube', sub: tr('Search for this hymn'), href: youtubeSearchUrl(hymn), kids: []},
     {icon: 'search', title: 'SoundCloud', sub: tr('Search for this hymn'), href: soundcloudSearchUrl(hymn), kids: []},

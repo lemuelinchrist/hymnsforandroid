@@ -189,7 +189,9 @@ CREATE TABLE "link" (                   -- links of a hymn to places outside the
   "url" TEXT NOT NULL,                  -- the whole address, e.g. 'https://www.youtube.com/watch?v=DL6lgn78DcU'
   "n_order" INTEGER,                    -- order among the hymn's links of that kind, from 1
   "album" TEXT,                         -- youtube/soundcloud: the album or playlist the recording is from
-  "instrumental" INTEGER                -- youtube/soundcloud: 1 for an instrumental recording, else NULL
+  "instrumental" INTEGER,               -- youtube/soundcloud: 1 for an instrumental recording, else NULL
+  "artist" TEXT,                        -- youtube/soundcloud: who made it as the source names them (account, artist, studio), kept even when the label shows a mapped group name; not shown yet (for a Jukebox)
+  "track" TEXT                          -- youtube/soundcloud: the recording's own title; not shown yet
 );
 CREATE INDEX stanza_parent_hymn ON stanza (parent_hymn, n_order);
 CREATE INDEX link_hymn ON link (hymn_id, kind, n_order);
@@ -352,7 +354,7 @@ The hymns of a book, in reading/swipe order: `SELECT no FROM hymns WHERE hymn_gr
      a round icon (play for sung YouTube, cloud/queue-music for SoundCloud, music note for instrumental) in the book's accent colour, a first line, a second line and an arrow `↗`. The first
      line is the **publisher** (`label`: who made the recording: NYCYPCD, Living Stream Ministry, TWGBR, Hymn CDs, the group of a "Playlist (by Group)",
      ...), else the **album** (`album`: the album or playlist), else the platform (`YouTube` / `SoundCloud`); the second line is the album
-     after a publisher, else the platform. The YouTube channel is never shown. An instrumental recording (`instrumental` = 1) also shows an
+     after a publisher, else the platform. The YouTube channel is never shown. When two links of one list (Recordings, Instrumental, or one New Tune's recordings) have the same first line, each gets its number in list order ("Saints' Singing 1", "Saints' Singing 2"); a first line that is alone stays as it is. An instrumental recording (`instrumental` = 1) also shows an
      `Instrumental` pill badge (tinted with the book's accent colour) beside its first line so it stays visible even when a long title truncates. A tap opens the stored `url`. A link with neither a publisher nor an album is one a book's
      editor chose (the Spanish and German youth books): it is always shown. A hymn with **no** sung recording of its own shows those of the nearest
      hymn above it (parent, grandparent, ... up to 5 steps, never past a New Tune whose parent has another tune, §5.1); when that hymn is in another language (`HymnGroup.getLanguage`: English for E/BF/NS/CH,

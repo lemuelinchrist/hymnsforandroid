@@ -126,13 +126,24 @@ public class LinksSection extends ContentComponent<View> {
                 for (Recording r : dao.getRecordings(id)) tune.children.add(item(r, null, id));
                 Hymn nt = dao.get(id);
                 for (Recording r : dao.getInstrumentals(nt != null ? nt.getTune() : null)) tune.children.add(item(r, null, id));
+                numberSame(tune.children);
                 tunes.add(tune);
             }
+            numberSame(recordings);
+            numberSame(instrumentals);
         } catch (Exception e) {
             // no links then
         } finally {
             dao.close();
         }
+    }
+
+    /** Two links of a list with the same title get numbers ("Saints' Singing 1", "Saints' Singing 2"). */
+    private static void numberSame(List<Item> items) {
+        List<String> titles = new ArrayList<>();
+        for (Item item : items) titles.add(item.title);
+        List<String> numbered = LinkTitles.numbered(titles);
+        for (int i = 0; i < items.size(); i++) items.get(i).title = numbered.get(i);
     }
 
     /**
