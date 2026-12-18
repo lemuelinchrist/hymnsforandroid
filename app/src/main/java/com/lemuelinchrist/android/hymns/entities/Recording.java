@@ -11,8 +11,14 @@ public class Recording {
     public final String album;     // the album or playlist, "" when unknown
     public final boolean instrumental;
     public final String url;
+    public final String artist;    // who made it as the source names them, "" when unknown (the second line when there is no publisher)
 
     public Recording(String kind, String label, String album, boolean instrumental, String url) {
+        this(kind, label, album, instrumental, url, null);
+    }
+
+    public Recording(String kind, String label, String album, boolean instrumental, String url, String artist) {
+        this.artist = artist == null ? "" : artist.trim();
         this.kind = kind;
         this.label = label == null ? "" : label.trim();
         this.album = album == null ? "" : album.trim();
@@ -34,9 +40,9 @@ public class Recording {
         return !label.isEmpty() ? label : !album.isEmpty() ? album : platform();
     }
 
-    /** The second line: the album (after a publisher), else the platform; null when the first line is the platform already. */
+    /** The second line: the album (after a publisher); after an album with no publisher, the artist, else the platform; else the platform; null when the first line is the platform already. */
     public String subtitle() {
         if (!label.isEmpty()) return !album.isEmpty() ? album : platform();
-        return !album.isEmpty() ? platform() : null;
+        return !album.isEmpty() ? (!artist.isEmpty() ? artist : platform()) : null;
     }
 }

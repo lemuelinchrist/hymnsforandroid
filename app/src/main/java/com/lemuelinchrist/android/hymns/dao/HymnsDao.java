@@ -228,11 +228,11 @@ public class HymnsDao {
      */
     public ArrayList<Recording> getRecordings(String hymnId) {
         ArrayList<Recording> recordings = new ArrayList<>();
-        try (Cursor cursor = database.rawQuery("select kind, label, album, instrumental, url from link where hymn_id = ?"
+        try (Cursor cursor = database.rawQuery("select kind, label, album, instrumental, url, artist from link where hymn_id = ?"
                 + " and kind in ('youtube', 'soundcloud') and ifnull(instrumental, 0) = 0 order by n_order, kind", new String[]{hymnId})) {
             while (cursor.moveToNext()) {
                 recordings.add(new Recording(cursor.getString(0), cursor.getString(1), cursor.getString(2),
-                        cursor.getInt(3) == 1, cursor.getString(4)));
+                        cursor.getInt(3) == 1, cursor.getString(4), cursor.getString(5)));
             }
         } catch (Exception e) {
             // none then
@@ -249,11 +249,11 @@ public class HymnsDao {
         if (tune == null) return instrumentals;
         String t = tune.trim();
         if (t.isEmpty() || "0".equals(t)) return instrumentals;
-        try (Cursor cursor = database.rawQuery("select kind, label, album, instrumental, url from link where hymn_id = ?"
+        try (Cursor cursor = database.rawQuery("select kind, label, album, instrumental, url, artist from link where hymn_id = ?"
                 + " and kind in ('youtube', 'soundcloud') and instrumental = 1 order by n_order, kind", new String[]{t})) {
             while (cursor.moveToNext()) {
                 instrumentals.add(new Recording(cursor.getString(0), cursor.getString(1), cursor.getString(2),
-                        cursor.getInt(3) == 1, cursor.getString(4)));
+                        cursor.getInt(3) == 1, cursor.getString(4), cursor.getString(5)));
             }
         } catch (Exception e) {
             // none then

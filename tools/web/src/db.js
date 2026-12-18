@@ -398,14 +398,14 @@ export function videos(hymnObj) {
 }
 
 // Sung YouTube and SoundCloud recordings of a hymn itself (in n_order, SoundCloud before YouTube on ties):
-// [{kind, label, album, instrumental, url}]. label is the publisher (empty when unknown), album the album or playlist;
+// [{kind, label, album, instrumental, url, artist}]. label is the publisher (empty when unknown), album the album or playlist;
 // a link with neither is one a book's editor chose (the youth books), which the card always shows (HymnsDao.getRecordings)
 export function recordings(hymnObj) {
   if (!db) return (hymnObj && hymnObj._recordings) || [];
-  return rows("select kind, label, album, instrumental, url from link where hymn_id = ? and kind in ('youtube', 'soundcloud')"
+  return rows("select kind, label, album, instrumental, url, artist from link where hymn_id = ? and kind in ('youtube', 'soundcloud')"
     + " and ifnull(instrumental, 0) = 0 order by n_order, kind", [hymnObj.id])
     .map((x) => ({kind: x.kind, label: (x.label || '').trim(), album: (x.album || '').trim(), instrumental: x.instrumental === 1,
-      url: (x.url || '').trim()})).filter((x) => x.url);
+      url: (x.url || '').trim(), artist: (x.artist || '').trim()})).filter((x) => x.url);
 }
 
 // Universal instrumental recordings keyed by the hymn's trimmed tune code (shared across all languages; HymnsDao.getInstrumentals)
@@ -413,10 +413,10 @@ export function instrumentals(hymnObj) {
   if (!db) return (hymnObj && hymnObj._instrumentals) || [];
   const tune = (hymnObj && hymnObj.tune || '').trim();
   if (!tune || tune === '0') return [];
-  return rows("select kind, label, album, instrumental, url from link where hymn_id = ? and kind in ('youtube', 'soundcloud')"
+  return rows("select kind, label, album, instrumental, url, artist from link where hymn_id = ? and kind in ('youtube', 'soundcloud')"
     + " and instrumental = 1 order by n_order, kind", [tune])
     .map((x) => ({kind: x.kind, label: (x.label || '').trim(), album: (x.album || '').trim(), instrumental: x.instrumental === 1,
-      url: (x.url || '').trim()})).filter((x) => x.url);
+      url: (x.url || '').trim(), artist: (x.artist || '').trim()})).filter((x) => x.url);
 }
 
 // the New Tunes of a hymn (the hymns that have it as parent and are marked new_tune), in number order, each with its sung
