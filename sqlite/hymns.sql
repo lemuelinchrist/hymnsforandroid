@@ -4143,7 +4143,7 @@ INSERT INTO hymns VALUES('NS479',NULL,'',NULL,'HE BROUGHT ME IN, INTO HIS BANQUE
 INSERT INTO hymns VALUES('NS480','E. L.; T. C.','E. L.',NULL,'Stone-ify me for Your building,','NS',NULL,'Consecration',NULL,'480','Building God’s House',NULL,'12316121512312232',NULL,NULL,'',NULL,NULL);
 INSERT INTO hymns VALUES('BF434',NULL,'','LET HIM IN! LET HIM IN!','Hark, the Savior’s knocking,','BF','F Major','Gospel',NULL,'434','Persuasion','4/4','3333334443244445432321','E1040',NULL,NULL,1,NULL);
 INSERT INTO hymns VALUES('BF435',NULL,'R. H.',NULL,'Sun of my soul, Thou Savior dear,','BF','D Major','Longings',NULL,'435','For Fellowship with Christ','3/4','34561712334561765','E374',NULL,NULL,1,NULL);
-INSERT INTO hymns VALUES('BF439','Charles Wesley (1707-1788)','Lewis Edson (1748-1820)',NULL,'Arise, my soul, arise!','BF','G Major','Assurance and Joy of Salvation','6.6.6.6.8.8.8.','439','Reconciled to God','4/4','111565512321','E300',NULL,NULL,1,NULL);
+INSERT INTO hymns VALUES('BF439','Charles Wesley (1707-1788)','Lewis Edson (1748-1820)',NULL,'Arise, my soul, arise!','BF','G Major','Assurance and Joy of Salvation','6.6.6.6.8.8.8.','439','Reconciled to God','2/4','111565512321','E300',NULL,NULL,1,NULL);
 INSERT INTO hymns VALUES('C1001','Anonymous','Anonymous',NULL,'頌讚與尊貴與榮耀歸祢，','C','F Major','讚美主','Peculiar Meter.','1001','一般','4/4','5556665531','E241',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('C1002',NULL,NULL,NULL,'阿利路、阿利路、','C','Ab Major','讚美主','Peculiar Meter.','1002','一般','4/4','34555111666443221',NULL,NULL,'Z1002,E9002,',NULL,NULL);
 INSERT INTO hymns VALUES('C1003',NULL,'Charles Austin Miles (1868-1946)',NULL,'諸天述說神的榮耀；','C','G Major','福音','8.8.8.8. with chorus.','1003','宇宙的奧祕','6/8','55345123211121615','E1403','',NULL,NULL,NULL);
