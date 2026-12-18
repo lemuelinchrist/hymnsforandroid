@@ -120080,7 +120080,6 @@ INSERT INTO link VALUES(184879,'BF623','soundcloud',NULL,'https://soundcloud.com
 INSERT INTO link VALUES(184881,'E432','soundcloud','New Zealand','https://soundcloud.com/hymnstream/oh-love-that-will-not-let-me',1,'Hymns from New Zealand',NULL,NULL,'Oh Love That Will Not Let Me Go');
 INSERT INTO link VALUES(184882,'E886','soundcloud',NULL,'https://soundcloud.com/hymnstream/a-mighty-fortress-886',1,'Lovers of Jesus Throughout the Ages',NULL,'Northwest Young People','A Mighty Fortress #886');
 INSERT INTO link VALUES(184883,'E308','soundcloud','WASYP','https://soundcloud.com/hymnstream/blessed-assurance-2',5,'Washington State Young People',NULL,'WASYP','Blessed Assurance / WASYP');
-INSERT INTO link VALUES(184884,'BF523','soundcloud',NULL,'https://soundcloud.com/hymnstream/hebrews-118-genesis-68-9',2,'All Scripture is God-Breathed',NULL,'Ugo Ibe','Hebrews 11:8 & Genesis 6:8-9 / UI');
 INSERT INTO link VALUES(184885,'BF625','soundcloud',NULL,'https://soundcloud.com/hymnstream/psalm-104-1-5',1,'Psalms',NULL,'The Brothers & The Sisters','Psalm 104:1-5');
 INSERT INTO link VALUES(184886,'BF626','soundcloud',NULL,'https://soundcloud.com/hymnstream/i-am-made-in-three-parts-yes-i',1,'Summer Jubilee Songs ''89',NULL,NULL,'I Am Made In Three Parts, Yes I Am');
 INSERT INTO link VALUES(184887,'BF627','soundcloud',NULL,'https://soundcloud.com/hymnstream/i-love-the-lord-and-thats-a',1,'Summer Jubilee Songs ''88',NULL,NULL,'I Love The Lord And That''s A Fact');
