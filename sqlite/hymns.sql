@@ -2847,7 +2847,7 @@ INSERT INTO hymns VALUES('BF353','','',NULL,'Holding to truth in love,','BF','C 
 INSERT INTO hymns VALUES('BF354','','',NULL,'Come with me from Lebanon, my bride','BF','G Major','Scriptures for Singing',NULL,'354',NULL,'4/4','3513451556554332',NULL,'Song of Songs 4:8,','',NULL,NULL);
 INSERT INTO hymns VALUES('BF355','','',NULL,'Everyone who believes','BF','C Major','Scriptures for Singing',NULL,'355',NULL,'4/4','1232311454321213',NULL,'1 John 5:1,4,11,','',NULL,NULL);
 INSERT INTO hymns VALUES('BF356','','',NULL,'He stepped out of glory,','BF',NULL,NULL,NULL,'356',NULL,NULL,NULL,'NS762',NULL,'',NULL,NULL);
-INSERT INTO hymns VALUES('BF357','','','SINGING, I LOVE YOU, LORD.','In moments like these I sing out a song.','BF',NULL,'Experience of Christ',NULL,'357','Loving Him',NULL,NULL,NULL,NULL,'SY189,',NULL,NULL);
+INSERT INTO hymns VALUES('BF357','','','SINGING, I LOVE YOU, LORD.','In moments like these I sing out a song.','BF','Eb Major','Experience of Christ',NULL,'357','Loving Him','3/4','1556314432244321',NULL,NULL,'SY189,',NULL,NULL);
 INSERT INTO hymns VALUES('BF358','','','WE LOVE THE CHURCH LIFE,','Some, these days would tell us that our Jesus is not food,','BF',NULL,NULL,NULL,'358',NULL,NULL,NULL,'NS192',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF359','','',NULL,'Not pocito, nor kidogo —','BF',NULL,NULL,NULL,'359',NULL,NULL,NULL,'NS233',NULL,'',NULL,NULL);
 INSERT INTO hymns VALUES('BF360','','',NULL,'Be Thou my vision, O Lord of my heart,','BF',NULL,NULL,NULL,'360',NULL,NULL,NULL,'NS345',NULL,NULL,NULL,NULL);
