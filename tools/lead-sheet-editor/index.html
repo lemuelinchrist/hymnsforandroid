@@ -81,7 +81,10 @@
       <button data-act="prevbar" title="The bar before (Shift Tab)">‹ Bar</button><button data-act="nextbar" title="The next bar (Tab)">Bar ›</button>
       <button data-act="prevchord" title="The chord before ([)">‹ Chord</button><button data-act="nextchord" title="The next chord (])">Chord ›</button>
     </div>
-    <div class="hint"><kbd>H</kbd> types a chord · <kbd>Alt</kbd> <kbd>A</kbd>–<kbd>G</kbd> / <kbd>Alt</kbd> <kbd>1</kbd>–<kbd>7</kbd> a chord of the key · <kbd>[</kbd> <kbd>]</kbd> chord before / after</div>
+    <div class="group"><span>Move chord</span>
+      <span class="seg"><button data-act="chordleft" title="Move chord to the note before (Alt ← or {)">←</button><button data-act="chordright" title="Move chord to the next note (Alt → or })">→</button></span>
+    </div>
+    <div class="hint"><kbd>H</kbd> types a chord · <kbd>Alt</kbd> <kbd>A</kbd>–<kbd>G</kbd> / <kbd>Alt</kbd> <kbd>1</kbd>–<kbd>7</kbd> a chord of the key · <kbd>[</kbd> <kbd>]</kbd> jump · <kbd>Alt</kbd> <kbd>←</kbd> <kbd>→</kbd> / <kbd>{</kbd> <kbd>}</kbd> move chord</div>
   </div>
 </div>
 
@@ -92,7 +95,7 @@
       <h2 id="noteTitle">Chosen note</h2>
       <div id="what">Click a note</div>
       <div id="verses" class="lead-only"></div>
-      <div class="row lead-only"><label for="chord">Chord</label><input type="text" id="chord" placeholder="G, Am, D7, G/B" autocomplete="off"><button type="button" id="chordClear" title="Remove the chord">✕</button></div>
+      <div class="row lead-only"><label for="chord">Chord</label><input type="text" id="chord" placeholder="G, Am, D7, G/B" autocomplete="off"><span class="seg"><button type="button" id="chordLeft" data-act="chordleft" title="Move chord to the note before (Alt ← or {)">←</button><button type="button" id="chordRight" data-act="chordright" title="Move chord to the next note (Alt → or })">→</button></span><button type="button" id="chordClear" title="Remove the chord">✕</button></div>
       <div class="ce-row lead-only" id="ceKey"></div>
       <div class="ce-box lead-only">
         <div class="ce-row" id="ceRoot"></div>
@@ -240,7 +243,7 @@
         <h3>Chords &amp; piano (same page, same time)</h3>
         <p><kbd>H</kbd> type a chord (then <kbd>m</kbd>, <kbd>7</kbd>, <kbd>/B</kbd> … and <kbd>Enter</kbd>) · <kbd>Alt</kbd> <kbd>A</kbd>–<kbd>G</kbd> starts one</p>
         <p><kbd>Alt</kbd> <kbd>1</kbd>–<kbd>7</kbd> a chord of the key, as numbered on its buttons</p>
-        <p><kbd>[</kbd> <kbd>]</kbd> the chord before, after · <kbd>Alt</kbd> <kbd>Del</kbd> removes the chord</p>
+        <p><kbd>[</kbd> <kbd>]</kbd> the chord before, after · <kbd>Alt</kbd> <kbd>←</kbd> <kbd>→</kbd> (or <kbd>{</kbd> <kbd>}</kbd>) move chord left, right · <kbd>Alt</kbd> <kbd>Del</kbd> removes the chord</p>
         <p>On a written-out left hand: the Melody keys; <kbd>Shift</kbd> <kbd>A</kbd>–<kbd>G</kbd> adds a note to the chord</p>
         <p>The keyboard below only plays a note: it never changes the sheet</p>
       </div>

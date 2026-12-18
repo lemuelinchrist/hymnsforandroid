@@ -31,6 +31,7 @@ file may hold hand edits. The page draws with the app's own Verovio (`app/src/ma
 - **One page for everything** (there is no switch between melody and chords): notes, words, chords and the piano part
   are all at hand at once. The keys mean notes: ↑ ↓, A–G, 3–7, N, S, T, R, Delete. Chords: **H** opens the chord box,
   **Alt** + A–G starts one, **Alt** + 1–7 puts a chord of the key, **[** and **]** go to the chord before and after,
+  **Alt ←** / **Alt →** (or **{** and **}**, or the **← / →** buttons beside the chord box) move the chord to the note before or after,
   **Alt Delete** removes it. The side panel has the chord builder and a card for each hand.
 - **The sheet** in the middle, the **side panel** on the right (the chosen note, the hands, notes between the editors).
 - **Bottom**: the player, then **the recording** as one bar across the whole width (play / pause, ▶ From this note,

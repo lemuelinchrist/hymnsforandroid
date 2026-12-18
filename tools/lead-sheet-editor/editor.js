@@ -224,6 +224,10 @@
       ceUi.bassFlat.classList.toggle('on', p.bassAcc === 'b'); ceUi.bassSharp.classList.toggle('on', p.bassAcc === '#');
       ceUi.bassFlat.disabled = ceUi.bassSharp.disabled = !p.bass;
       $('chordClear').disabled = !cur;
+      var firstCh = -1, lastCh = -1;
+      for (var ci = lo(); ci <= hi(); ci++) if (sheet.notes[ci] && sheet.notes[ci].ch) { if (firstCh < 0) firstCh = ci; lastCh = ci; }
+      document.querySelectorAll('button[data-act="chordleft"]').forEach(function (b) { b.disabled = firstCh <= 0; });
+      document.querySelectorAll('button[data-act="chordright"]').forEach(function (b) { b.disabled = lastCh < 0 || lastCh >= sheet.notes.length - 1; });
       if (document.activeElement !== $('comment')) $('comment').value = n.c || '';
     }
     document.querySelectorAll('#durs button').forEach(function (bt) { bt.classList.toggle('on', many === 1 && +bt.dataset.d === n.d); });
@@ -699,6 +703,26 @@
     if (hand !== 'n') return;
     for (var i = sel + dir; i >= 0 && i < sheet.notes.length; i += dir) if (sheet.notes[i].ch) { select(i, {quiet: true}); beepChord(sheet.notes[i].ch); return; }
   }
+  function shiftChord(dir) {
+    if (!sheet || hand !== 'n') return;
+    var notes = sheet.notes, a = lo(), b = hi(), firstCh = -1, lastCh = -1;
+    for (var i = a; i <= b; i++) if (notes[i] && notes[i].ch) { if (firstCh < 0) firstCh = i; lastCh = i; }
+    if (firstCh < 0 || (dir < 0 ? firstCh <= 0 : lastCh >= notes.length - 1)) return;
+    var moved = '';
+    edit(function () {
+      var start = dir > 0 ? lastCh : firstCh, end = dir > 0 ? firstCh : lastCh;
+      for (var j = start; dir > 0 ? j >= end : j <= end; j -= dir) {
+        if (!notes[j].ch) continue;
+        var ch = notes[j].ch, dst = notes[j + dir], prev = dst.ch;
+        dst.ch = ch;
+        if (prev && prev !== ch) notes[j].ch = prev; else delete notes[j].ch;
+        moved = ch;
+      }
+      sel = clamp(sel + dir, 0, notes.length - 1);
+      anchor = clamp(anchor + dir, 0, notes.length - 1);
+    });
+    if (moved) { if (lh || rh) audition(); else beepChord(moved); }
+  }
   function download(data, name, type) {
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], {type: type})); a.download = name; a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
@@ -874,6 +898,7 @@
     else if (a === 'play') play();
     else if (a === 'prevbar') goBar(-1); else if (a === 'nextbar') goBar(1);
     else if (a === 'prevchord') goChord(-1); else if (a === 'nextchord') goChord(1);
+    else if (a === 'chordleft') shiftChord(-1); else if (a === 'chordright') shiftChord(1);
     else if (a === 'print') window.print();
     else if (a === 'mei') download(leadMei, (song || 'sheet') + '.mei', 'application/xml');
     else if (a === 'pianomei') { if (pianoMei) download(pianoMei, (song || 'sheet') + '-piano.mei', 'application/xml'); }
@@ -1069,6 +1094,7 @@
       else if (ctrl && k.toLowerCase() === 'v') paste();
       else if (ctrl && k.toLowerCase() === 'a') { anchor = 0; sel = list().length - 1; mark(); }
       else if (k === '?') act('help');
+      else if (chordKeys && (k === 'ArrowLeft' || k === 'ArrowRight')) shiftChord(k === 'ArrowRight' ? 1 : -1);
       else if (k === 'ArrowLeft') select(sel - 1, {extend: e.shiftKey}); else if (k === 'ArrowRight') select(sel + 1, {extend: e.shiftKey});
       else if (k === 'Home') select(0, {extend: e.shiftKey}); else if (k === 'End') select(list().length - 1, {extend: e.shiftKey});
       else if (k === 'Tab') goBar(e.shiftKey ? -1 : 1);
@@ -1084,6 +1110,7 @@
       else if (e.altKey) done = false;
       else if (k === 'l' || k === 'L') act('loop'); else if (k === 'm' || k === 'M') act('metro'); else if (k === 'p' || k === 'P') act('recfrom');
       else if (k === '[' && hand === 'n') goChord(-1); else if (k === ']' && hand === 'n') goChord(1);
+      else if (k === '{' && hand === 'n') shiftChord(-1); else if (k === '}' && hand === 'n') shiftChord(1);
       else if (k === 'ArrowUp') step(1, e.shiftKey ? 'semi' : ''); else if (k === 'ArrowDown') step(-1, e.shiftKey ? 'semi' : '');
       else if (k >= '3' && k <= '7') setDur({3: 1, 4: 2, 5: 4, 6: 8, 7: 16}[k]);
       else if (k === '.') { var ns = chosen(), map = {2: 3, 3: 2, 4: 6, 6: 4, 8: 12, 12: 8}; if (ns.some(function (x) { return map[x.d]; })) edit(function () { ns.forEach(function (x) { if (map[x.d]) x.d = map[x.d]; }); }); }
