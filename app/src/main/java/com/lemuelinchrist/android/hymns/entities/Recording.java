@@ -43,6 +43,6 @@ public class Recording {
     /** The second line: the album (after a publisher); after an album with no publisher, the artist, else the platform; else the platform; null when the first line is the platform already. */
     public String subtitle() {
         if (!label.isEmpty()) return !album.isEmpty() ? album : platform();
-        return !album.isEmpty() ? (!artist.isEmpty() ? artist : platform()) : null;
+        return !album.isEmpty() ? (!artist.isEmpty() && !artist.equals(album) ? artist : platform()) : null;
     }
 }

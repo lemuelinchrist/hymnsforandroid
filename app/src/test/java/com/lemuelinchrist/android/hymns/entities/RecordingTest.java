@@ -19,6 +19,11 @@ public class RecordingTest {
     }
 
     @Test
+    public void anArtistThatRepeatsTheAlbumFallsBackToThePlatform() {
+        assertEquals("SoundCloud", new Recording("soundcloud", "", "Album", false, "u", "Album").subtitle());
+    }
+
+    @Test
     public void aPublisherKeepsTheAlbumOnTheSecondLine() {
         assertEquals("Album", new Recording("youtube", "NYCYPCD", "Album", false, "u", "Someone").subtitle());
         assertNull(new Recording("youtube", "", "", false, "u", "Someone").subtitle());

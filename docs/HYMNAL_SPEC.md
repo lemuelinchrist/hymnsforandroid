@@ -190,7 +190,7 @@ CREATE TABLE "link" (                   -- links of a hymn to places outside the
   "n_order" INTEGER,                    -- order among the hymn's links of that kind, from 1
   "album" TEXT,                         -- youtube/soundcloud: the album or playlist the recording is from
   "instrumental" INTEGER,               -- youtube/soundcloud: 1 for an instrumental recording, else NULL
-  "artist" TEXT,                        -- youtube/soundcloud: who made it as the source names them (account, artist, studio), kept even when the label shows a mapped group name; not shown yet (for a Jukebox)
+  "artist" TEXT,                        -- youtube/soundcloud: who made it as the source names them (account, artist, studio), kept even when the label shows a mapped group name; the second line of a card whose album has no label (when it differs from the album); also for a Jukebox
   "track" TEXT                          -- youtube/soundcloud: the recording's own title; not shown yet
 );
 CREATE INDEX stanza_parent_hymn ON stanza (parent_hymn, n_order);

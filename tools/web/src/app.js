@@ -1198,7 +1198,7 @@ function linksNode(hymn) {
   };
   const recItem = (r, tuneId, useForeign = true) => {
     const title = r.label || r.album || platform(r.kind);
-    const sub = r.label ? (r.album || platform(r.kind)) : (r.album ? (r.artist || platform(r.kind)) : null);
+    const sub = r.label ? (r.album || platform(r.kind)) : (r.album ? (r.artist && r.artist !== r.album ? r.artist : platform(r.kind)) : null);
     return {icon: r.instrumental ? 'note' : (r.kind === 'soundcloud' ? 'cloud' : 'play'),
       title: !tuneId && useForeign && foreign ? language + ' – ' + title : title,
       sub: tuneId ? (sub ? tuneId + ' · ' + sub : tuneId) : sub, tag: r.instrumental, href: r.url, pinned: !r.label && !r.album, kids: []};
