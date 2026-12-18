@@ -3,7 +3,7 @@ BEGIN TRANSACTION;
 CREATE TABLE SEQUENCE (SEQ_NAME VARCHAR(50) NOT NULL, SEQ_COUNT NUMBER(19), PRIMARY KEY (SEQ_NAME));
 INSERT INTO SEQUENCE VALUES('SEQ_GEN',X'3530');
 INSERT INTO SEQUENCE VALUES('stanza',434817);
-INSERT INTO SEQUENCE VALUES('link',185207);
+INSERT INTO SEQUENCE VALUES('link',185233);
 INSERT INTO SEQUENCE VALUES('related',X'36323439');
 CREATE TABLE IF NOT EXISTS "hymns" (
 	 "_id" VARCHAR NOT NULL,
@@ -120388,6 +120388,32 @@ INSERT INTO link VALUES(185204,'NS679','soundcloud','SingtotheLord','https://sou
 INSERT INTO link VALUES(185205,'NS800','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/it-is-i',2,NULL,NULL,'SingtotheLord','It Is I');
 INSERT INTO link VALUES(185206,'NS1167','soundcloud','All Trainees','https://soundcloud.com/user-945301416/open-your-mouth-all-trainees',1,NULL,NULL,'dz','Open Your Mouth! - All Trainees S’26');
 INSERT INTO link VALUES(185207,'NS1174','soundcloud','Church Life Music','https://soundcloud.com/churchlifemusic/im-not-ashamed',1,NULL,NULL,'Joseph Jenkinson','I''m Not Ashamed');
+INSERT INTO link VALUES(185208,'NS406','soundcloud','Church Life Music','https://soundcloud.com/churchlifemusic/but-god',3,'Much More',NULL,NULL,'But God');
+INSERT INTO link VALUES(185209,'BF527','soundcloud','Church Life Music','https://soundcloud.com/churchlifemusic/how-sweet-the-name-of-jesus',4,'Much More',NULL,NULL,'How Sweet The Name Of Jesus Sounds');
+INSERT INTO link VALUES(185210,'BF426','soundcloud','Church Life Music','https://soundcloud.com/churchlifemusic/jesus-sun-and-shield',2,'Much More',NULL,NULL,'Jesus, Sun And Shield');
+INSERT INTO link VALUES(185211,'NS1166','soundcloud','Church Life Music','https://soundcloud.com/churchlifemusic/above',2,'Much More',NULL,NULL,'Above');
+INSERT INTO link VALUES(185212,'NS210','soundcloud','Church Life Music','https://soundcloud.com/churchlifemusic/he-understands-you-thoroughly',4,'Much More',NULL,NULL,'He Understands You Thoroughly');
+INSERT INTO link VALUES(185213,'NS116','soundcloud','Church Life Music','https://soundcloud.com/churchlifemusic/love-medely',5,'Much More',NULL,NULL,'Love Medely');
+INSERT INTO link VALUES(185214,'BF442','soundcloud','Church Life Music','https://soundcloud.com/churchlifemusic/how-firm-a-foundation',3,'Much More',NULL,NULL,'How Firm A Foundation');
+INSERT INTO link VALUES(185215,'NS1162','soundcloud','Church Life Music','https://soundcloud.com/churchlifemusic/because-of-gods-unchanging',1,'Much More',NULL,NULL,'Because Of God''s Unchanging Love');
+INSERT INTO link VALUES(185216,'NS1158','soundcloud','Church Life Music','https://soundcloud.com/churchlifemusic/abba-father',1,'Much More',NULL,NULL,'Abba Father');
+INSERT INTO link VALUES(185217,'NS853','soundcloud','Church Life Music','https://soundcloud.com/churchlifemusic/true-worshippers',2,'Much More',NULL,NULL,'True Worshippers');
+INSERT INTO link VALUES(185218,'NS707','soundcloud','Church Life Music','https://soundcloud.com/churchlifemusic/recover-my-heart',3,'Much More',NULL,NULL,'Recover My Heart');
+INSERT INTO link VALUES(185219,'NS37','soundcloud','Church Life Music','https://soundcloud.com/churchlifemusic/ive-got-a-river-of-life',3,'Much More',NULL,NULL,'I''ve Got A River Of Life');
+INSERT INTO link VALUES(185220,'3123543321','soundcloud','Church Life Music','https://soundcloud.com/churchlifemusic/deep-into-thy-name',1,'Hidden Pearls (Hymns) - London Philharmonic Orchestra',1,NULL,'Deep Into Thy Name');
+INSERT INTO link VALUES(185221,'513543112432175','soundcloud','Church Life Music','https://soundcloud.com/churchlifemusic/therefore-they-shall-come-1342',1,NULL,1,NULL,'Therefore they shall come (#1342)');
+INSERT INTO link VALUES(185222,'E285','soundcloud','Church Life Music','https://soundcloud.com/churchlifemusic/come-and-rejoice-with-me',2,'Hidden Pearls (Hymns) - London Philharmonic Orchestra',NULL,NULL,'Come And Rejoice With Me');
+INSERT INTO link VALUES(185223,'E206','soundcloud','Church Life Music','https://soundcloud.com/churchlifemusic/o-christ-he-is-the-fountain',3,'Hidden Pearls (Hymns) - London Philharmonic Orchestra',NULL,NULL,'O Christ, He Is The Fountain');
+INSERT INTO link VALUES(185224,'E172','soundcloud','Church Life Music','https://soundcloud.com/churchlifemusic/i-cannot-breathe-enough-of',5,'Hidden Pearls (Hymns) - London Philharmonic Orchestra',NULL,NULL,'I Cannot Breathe Enough Of Thee');
+INSERT INTO link VALUES(185225,'E296','soundcloud','Church Life Music','https://soundcloud.com/churchlifemusic/and-can-it-be',2,'Hidden Pearls (Hymns) - London Philharmonic Orchestra',NULL,NULL,'And Can It Be');
+INSERT INTO link VALUES(185226,'NS10051','soundcloud','Church Life Music','https://soundcloud.com/churchlifemusic/where-is-he-my-jesus',3,'Hidden Pearls (Hymns) - London Philharmonic Orchestra',NULL,NULL,'Where Is He, My Jesus');
+INSERT INTO link VALUES(185227,'E325','soundcloud','Church Life Music','https://soundcloud.com/churchlifemusic/satisfied',1,'Hidden Pearls (Hymns) - London Philharmonic Orchestra',NULL,NULL,'Satisfied');
+INSERT INTO link VALUES(185228,'E482','soundcloud','Church Life Music','https://soundcloud.com/churchlifemusic/i-am-crucified-with-christ',3,'Hidden Pearls (Hymns) - London Philharmonic Orchestra',NULL,NULL,'I Am Crucified With Christ');
+INSERT INTO link VALUES(185229,'E893','soundcloud','Church Life Music','https://soundcloud.com/churchlifemusic/conflict-today-is-fierce',3,'Hidden Pearls (Hymns) - London Philharmonic Orchestra',NULL,NULL,'Conflict Today Is Fierce');
+INSERT INTO link VALUES(185230,'E547','soundcloud','Church Life Music','https://soundcloud.com/churchlifemusic/something-evry-heart-is-loving',2,'Hidden Pearls (Hymns) - London Philharmonic Orchestra',NULL,NULL,'Something Ev''ry Heart Is Loving');
+INSERT INTO link VALUES(185231,'NS10052','soundcloud','Church Life Music','https://soundcloud.com/churchlifemusic/lord-keep-my-heart',3,'Hidden Pearls (Hymns) - London Philharmonic Orchestra',NULL,NULL,'Lord, Keep My Heart');
+INSERT INTO link VALUES(185232,'3333321116617','soundcloud','Church Life Music','https://soundcloud.com/churchlifemusic/track-3',1,'Hymns - Guitar Instrumental',1,NULL,'Track 3');
+INSERT INTO link VALUES(185233,'551111776656543','soundcloud','Church Life Music','https://soundcloud.com/churchlifemusic/track-18',1,'Hymns - Guitar Instrumental',1,NULL,'Track 18');
 CREATE TABLE IF NOT EXISTS "hymn_tunes" (
     "hymn_id" TEXT NOT NULL,
     "sheet" TEXT NOT NULL,
