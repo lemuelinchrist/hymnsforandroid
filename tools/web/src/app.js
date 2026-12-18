@@ -1677,13 +1677,17 @@ function sheetScreen(view, hymn) {
 let sheetModPromise = null;
 const loadSheetPanel = () => sheetModPromise || (sheetModPromise = Promise.all([loadScript('music.js'), import('./sheetpanel.js')]).then(([, m]) => m));
 
+// the keys of the sheet: the same as sheetKeys in sheetpanel.js (the Android viewer's), kept here because sheetpanel.js is
+// loaded only when a sheet is first opened; a key added there goes here too
 function sheetKeys(getSheet) {
   const with_ = (fn) => () => { const s = getSheet(); if (s) fn(s); };
+  const jianpu = ['', 'both', 'only'];
   return {
     p: with_((s) => s.set({guitar: false})),
     g: with_((s) => s.set({guitar: true})),
     h: with_((s) => s.set({staff: !s.state.staff})),
-    b: with_((s) => s.set({hands: !s.state.hands})),
+    j: with_((s) => { if (!s.chordsOnly) s.set({jianpu: jianpu[(jianpu.indexOf(s.state.jianpu || '') + 1) % 3], staff: true}); }),
+    b: with_((s) => { if (!s.state.guitar) s.set({hands: !s.state.hands}); }),
     m: with_((s) => s.togglePlay()),
     e: with_((s) => s.setEdit(!document.body.classList.contains('editing-chords'))),
     o: with_((s) => s.set({original: !s.state.original})),

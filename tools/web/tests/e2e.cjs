@@ -1419,6 +1419,17 @@ async function search(page, text) {
       await t.ctx.close();
     });
 
+    await test('the J key goes through Staff, Staff + Jianpu and Jianpu on the sheet, and the link follows (j=)', async () => {
+      const t = await newPage(browser, {locale: 'en-US'});
+      await t.page.goto(BASE + '#/sheet/E8');
+      await t.page.waitForSelector('.sheet-music svg', {timeout: 60000});
+      const j = () => new URL(t.page.url().replace('#/', '')).searchParams.get('j') || '';
+      const seen = [];
+      for (let i = 0; i < 3; i++) { await t.page.keyboard.press('j'); await t.page.waitForTimeout(600); seen.push(j()); }
+      assert(seen.join() === 'both,only,', 'j= after each J: ' + seen);
+      await t.ctx.close();
+    });
+
     await test('no errors in the browser console', async () => {
       assert(!errors.length, errors.slice(0, 10).join('\n'));
     });
