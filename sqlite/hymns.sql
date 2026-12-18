@@ -119334,7 +119334,6 @@ INSERT INTO link VALUES(184084,'E1154','soundcloud',NULL,'https://soundcloud.com
 INSERT INTO link VALUES(184085,'E1157','soundcloud',NULL,'https://soundcloud.com/hymnstream/his-banner-over-me-is-love',1,'Supplement Songs',NULL,'Brothers in Dallas','His Banner Over Me Is Love');
 INSERT INTO link VALUES(184086,'BF548','soundcloud',NULL,'https://soundcloud.com/hymnstream/dear-lord-jesus-precious-jesus',1,'Supplement Songs',NULL,'Brothers in Dallas','Dear Lord Jesus, Precious Jesus');
 INSERT INTO link VALUES(184087,'E1159','soundcloud',NULL,'https://soundcloud.com/hymnstream/jesus-lord-im-captured-by-thy',4,'Jesus, Lover of My Soul',NULL,'Sisters 2005','Jesus Lord I''m Captured by Thy Beauty');
-INSERT INTO link VALUES(184088,'E1159','soundcloud',NULL,'https://soundcloud.com/hymnstream/jesus-lord-im-captured-by',5,'Draw Me Dear Lord',NULL,'B&D','Jesus Lord I''m Captured By Thy Beauty');
 INSERT INTO link VALUES(184090,'E1172','soundcloud',NULL,'https://soundcloud.com/hymnstream/lo-the-conflict-of-the-ages',1,'The Love of God is Greater Far',NULL,'Full-Timers','Lo, The Conflict Of The Ages');
 INSERT INTO link VALUES(184091,'E1172','soundcloud',NULL,'https://soundcloud.com/hymnstream/lo-the-conflict-of-the-ages-1',2,'Supplement Songs',NULL,'Brothers in Dallas','Lo, the Conflict of the Ages');
 INSERT INTO link VALUES(184092,'E1221','soundcloud',NULL,'https://soundcloud.com/hymnstream/glorious-church-life-1221',2,'The Church—God''s Joy and Heart''s Delight',NULL,NULL,'Glorious Church Life (1221)');
@@ -119368,7 +119367,6 @@ INSERT INTO link VALUES(184120,'NS100','soundcloud',NULL,'https://soundcloud.com
 INSERT INTO link VALUES(184121,'NS111','soundcloud',NULL,'https://soundcloud.com/hymnstream/theres-a-gospel-of-today',3,'The Love of God is Greater Far',NULL,'Full-Timers','There''s A Gospel Of Today');
 INSERT INTO link VALUES(184122,'NS115','soundcloud',NULL,'https://soundcloud.com/hymnstream/good-morning-lord-jesus',1,'Summer Jubilee Songs ''88',NULL,NULL,'Good Morning, Lord Jesus');
 INSERT INTO link VALUES(184123,'NS115','soundcloud',NULL,'https://soundcloud.com/hymnstream/good-morning-lord-jesus-1',2,'Summer Jubilee Songs ''89',NULL,NULL,'Good Morning, Lord Jesus');
-INSERT INTO link VALUES(184124,'NS123','soundcloud',NULL,'https://soundcloud.com/hymnstream/i-am-the-vine-you-are-the',1,'Draw Me Dear Lord',NULL,'B&D','I Am The Vine, You Are The Branches');
 INSERT INTO link VALUES(184125,'NS138','soundcloud',NULL,'https://soundcloud.com/hymnstream/i-wont-give-up',2,'So Immensely',NULL,'OKC ''04','I Won''t Give Up!');
 INSERT INTO link VALUES(184126,'NS148','soundcloud',NULL,'https://soundcloud.com/hymnstream/just-to-behold-you',1,'Day By Day',NULL,NULL,'Just To Behold You');
 INSERT INTO link VALUES(184127,'NS151','soundcloud',NULL,'https://soundcloud.com/hymnstream/what-miracle-what-mystery',2,'Lovers of Jesus Throughout the Ages',NULL,'Northwest Young People','What Miracle! What Mystery!');
@@ -119400,10 +119398,8 @@ INSERT INTO link VALUES(184152,'NS258','soundcloud',NULL,'https://soundcloud.com
 INSERT INTO link VALUES(184153,'NS282','soundcloud',NULL,'https://soundcloud.com/hymnstream/the-lord-is-my-light-and',1,'Jesus Christ, You are the Man-Savior',NULL,'ND','The Lord Is My Light And Salvation');
 INSERT INTO link VALUES(184154,'NS282','soundcloud',NULL,'https://soundcloud.com/hymnstream/the-lord-is-my-light-and-1',2,'Draw Me Dear Lord',NULL,'B&D','The Lord Is My Light And Salvation');
 INSERT INTO link VALUES(184155,'NS287','soundcloud',NULL,'https://soundcloud.com/hymnstream/there-are-times-in-my-life',2,'Jesus, Lover of My Soul',NULL,'Sisters 2005','There are Times in My Life');
-INSERT INTO link VALUES(184156,'NS287','soundcloud',NULL,'https://soundcloud.com/hymnstream/there-are-times-in-my-life-1',3,'Draw Me Dear Lord',NULL,'B&D','There Are Times In My Life');
 INSERT INTO link VALUES(184157,'NS294','soundcloud',NULL,'https://soundcloud.com/hymnstream/jesus-christ-you-are-the-man',1,'Jesus Christ, You are the Man-Savior',NULL,'ND','Jesus Christ You Are The Man Savior');
 INSERT INTO link VALUES(184158,'NS302','soundcloud',NULL,'https://soundcloud.com/hymnstream/draw-me-dear-lord',2,'Jesus, Lover of My Soul',NULL,'Sisters 2005','Draw Me, Dear Lord');
-INSERT INTO link VALUES(184159,'NS302','soundcloud',NULL,'https://soundcloud.com/hymnstream/draw-me-dear-lord-1',3,'Draw Me Dear Lord',NULL,'B&D','Draw Me Dear Lord');
 INSERT INTO link VALUES(184160,'NS323','soundcloud',NULL,'https://soundcloud.com/hymnstream/behold-what-manner-of-love',1,'Day By Day',NULL,NULL,'Behold What Manner Of Love');
 INSERT INTO link VALUES(184161,'NS338','soundcloud',NULL,'https://soundcloud.com/hymnstream/blessed-are-those-who-wash',1,'And They Overcame',NULL,'The Saints at UCLA','Blessed Are Those Who Wash Their Robes');
 INSERT INTO link VALUES(184162,'NS339','soundcloud',NULL,'https://soundcloud.com/hymnstream/but-holding-to-truth-in-love',1,'This Divine Romance',NULL,'Church in Oklahoma City','But Holding To Truth In Love');
@@ -119510,9 +119506,7 @@ INSERT INTO link VALUES(184267,'E1179','soundcloud','Long Beach','https://soundc
 INSERT INTO link VALUES(184268,'E1193','soundcloud','Long Beach','https://soundcloud.com/hymnstream/life-is-god-the-father-in-1',2,'Christ Only Always',NULL,'Long Beach','Life Is God The Father In Christ Jesus / Long Beach');
 INSERT INTO link VALUES(184269,'E1208','soundcloud','Arlington Students','https://soundcloud.com/hymnstream/mercy-now-is-flowing',1,'Arlington Students',NULL,NULL,'Mercy Now is Flowing');
 INSERT INTO link VALUES(184270,'E1222','soundcloud',NULL,'https://soundcloud.com/hymnstream/sing-aloud-your-praises-1',2,'Supplement Songs',NULL,'Brothers in Dallas','Sing Aloud Your Praises');
-INSERT INTO link VALUES(184271,'E1331','soundcloud',NULL,'https://soundcloud.com/hymnstream/just-taste-and-see-1',2,'Draw Me Dear Lord',NULL,'B&D','Just Taste And See');
 INSERT INTO link VALUES(184272,'E1331','soundcloud',NULL,'https://soundcloud.com/hymnstream/just-taste-and-see',3,'Jesus, Lover of My Soul',NULL,'Sisters 2005','Just Taste and See');
-INSERT INTO link VALUES(184273,'E1338','soundcloud',NULL,'https://soundcloud.com/hymnstream/this-is-my-rest-forever-1',4,'Draw Me Dear Lord',NULL,'B&D','This Is My Rest Forever');
 INSERT INTO link VALUES(184274,'E152','youtube',NULL,'https://www.youtube.com/watch?v=YjznvRCSTxM',3,'Christ Liveth in Me',NULL,NULL,'O How Deep and How Far-reaching');
 INSERT INTO link VALUES(184275,'E166','soundcloud',NULL,'https://soundcloud.com/hymnstream/hymn-166',5,'Four Brothers',NULL,'4 brothers','Hymn 166');
 INSERT INTO link VALUES(184276,'E305','soundcloud',NULL,'https://soundcloud.com/hymnstream/sing-oh-sing-of-my-redeemer',1,'Lovers of Jesus Throughout the Ages',NULL,'Northwest Young People','Sing Oh Sing of My Redeemer #305');
@@ -119939,8 +119933,6 @@ INSERT INTO link VALUES(184727,'E334','soundcloud',NULL,'https://soundcloud.com/
 INSERT INTO link VALUES(184728,'NS25','soundcloud',NULL,'https://soundcloud.com/hymnstream/oh-lord-i-love-you',1,'Our Response',NULL,'England YP','Oh Lord I Love You');
 INSERT INTO link VALUES(184730,'NS716','soundcloud',NULL,'https://soundcloud.com/hymnstream/lord-i-open-to-your-life',1,'Crazy Lovers of Jesus',NULL,NULL,'Lord I Open To Your Life');
 INSERT INTO link VALUES(184731,'E1051','soundcloud',NULL,'https://soundcloud.com/hymnstream/1051-i-hear-thy-welcome-voice',5,'And They Overcame',NULL,'The Saints at UCLA','1051 I hear Thy welcome voice');
-INSERT INTO link VALUES(184732,'E1336','soundcloud',NULL,'https://soundcloud.com/hymnstream/what-shall-i-do-unto-the-lord',4,'Draw Me Dear Lord',NULL,'B&D','What Shall I Do Unto The Lord');
-INSERT INTO link VALUES(184733,'BF345','soundcloud',NULL,'https://soundcloud.com/hymnstream/jesus-lover-of-my-love-soul',3,'Draw Me Dear Lord',NULL,'B&D','Jesus Lover Of My Love Soul');
 INSERT INTO link VALUES(184734,'NS60','soundcloud',NULL,'https://soundcloud.com/hymnstream/oh-theres-one-in-me',1,'Draw Me Dear Lord',NULL,'B&D','Oh There''s One In Me');
 INSERT INTO link VALUES(184735,'NS50','soundcloud','NWS YP','https://soundcloud.com/hymnstream/he-tells-me-guard-thy-heart',1,'Loved with Everlasting Love',NULL,'Seattle 2000','He Tells Me Guard Thy Heart');
 INSERT INTO link VALUES(184736,'E1083','soundcloud',NULL,'https://soundcloud.com/hymnstream/jesus-oh-what-a-name',2,'Supplement Songs',NULL,'Brothers in Dallas','Jesus, Oh What a Name');
@@ -119984,7 +119976,6 @@ INSERT INTO link VALUES(184777,'E1339','soundcloud',NULL,'https://soundcloud.com
 INSERT INTO link VALUES(184778,'NS10036','soundcloud',NULL,'https://soundcloud.com/hymnstream/psalm-132-13-14',1,'Psalms',NULL,'The Brothers & The Sisters','Psalm 132:13-14');
 INSERT INTO link VALUES(184779,'BF432','soundcloud',NULL,'https://soundcloud.com/hymnstream/precious-is-the-jewel',1,'Our Response',NULL,'England YP','Precious Is The Jewel');
 INSERT INTO link VALUES(184780,'BF483','soundcloud',NULL,'https://soundcloud.com/hymnstream/saviour',1,'Our Response',NULL,'England YP','Saviour');
-INSERT INTO link VALUES(184781,'BF525','soundcloud',NULL,'https://soundcloud.com/hymnstream/my-life-of-faliure',2,'Draw Me Dear Lord',NULL,'B&D','My Life Of Faliure');
 INSERT INTO link VALUES(184782,'E435','soundcloud',NULL,'https://soundcloud.com/hymnstream/none-of-self-and-all-of-thee',2,'This Divine Romance',NULL,'Church in Oklahoma City','None Of Self And All Of Thee');
 INSERT INTO link VALUES(184783,'BF442','soundcloud','Arlington Students','https://soundcloud.com/hymnstream/how-firm-a-foudation-ye-saints',1,'Arlington Students',NULL,NULL,'How Firm a Foudation Ye Saints');
 INSERT INTO link VALUES(184784,'E255','soundcloud',NULL,'https://soundcloud.com/hymnstream/i-am-breathing-breathing-255',3,'Lovers of Jesus Throughout the Ages',NULL,'Northwest Young People','I am Breathing, Breathing #255');
