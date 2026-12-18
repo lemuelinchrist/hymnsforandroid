@@ -117,6 +117,8 @@ public class LinksSection extends ContentComponent<View> {
             for (Recording r : dao.getInstrumentals(hymn.getTune())) {
                 instrumentals.add(item(r, null, null));
             }
+            numberSame(recordings);
+            numberSame(instrumentals);
             for (String id : dao.getNewTunes(hymn.getHymnId())) {
                 Item tune = new Item();
                 tune.icon = R.drawable.ic_set_tune;
@@ -129,8 +131,6 @@ public class LinksSection extends ContentComponent<View> {
                 numberSame(tune.children);
                 tunes.add(tune);
             }
-            numberSame(recordings);
-            numberSame(instrumentals);
         } catch (Exception e) {
             // no links then
         } finally {

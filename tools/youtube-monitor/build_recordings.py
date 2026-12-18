@@ -18,7 +18,7 @@ NycypcdYoutube.txt and kept; blank = after the numbered ones, in file order),
 soundcloud url (Lemuel 2026-11-23: the SoundCloud track that is the same recording as this YouTube row, the same album and title; kept as it is, blank =
 none found; a soundcloud row has its own url there). A track that only SoundCloud has is a row with platform soundcloud (video id = the URL path).
 
-Link labels per account (Lemuel 2026-12-18): label_map.tsv maps an account or channel to the label the link card shows (a group or series name,
+Link labels per account: label_map.tsv maps an account or channel to the label the link card shows (a group or series name,
 not a person's name). Every run gives the linked rows of a mapped account that label; a hand-set label is kept (only an empty label, the
 account's handle, the row's publisher/studio or a raw label listed in the map's third column is replaced). A new SoundCloud account without
 an entry is reported as a WARNING.
