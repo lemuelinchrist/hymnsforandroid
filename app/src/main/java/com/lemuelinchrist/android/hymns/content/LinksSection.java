@@ -149,7 +149,7 @@ public class LinksSection extends ContentComponent<View> {
     /** True when the hymn's "TUNES FOR THIS HYMN" card lists this New Tune (it has a sheet), so that card opens its words. */
     private boolean listedInTunesCard(String newTuneId) {
         for (com.lemuelinchrist.android.hymns.entities.HymnTune t : hymn.getAllTunes()) {
-            if (t.isNewTune() && newTuneId.equals(t.sheet)) return true;
+            if (t.isNewTuneHymn() && newTuneId.equals(t.sheet)) return true;
         }
         return false;
     }

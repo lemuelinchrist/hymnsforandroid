@@ -152,7 +152,7 @@ public class SameTuneSection extends ContentComponent<View> {
 
                 TextView labelView = new TextView(context);
                 // a New Tune that is a hymn of the app (BF404): its label opens that hymn's words
-                final boolean opensHymn = t.isNewTune() && t.sheet.matches("[A-Z]+\\d+");
+                final boolean opensHymn = t.isNewTuneHymn();
                 labelView.setText(opensHymn ? tuneLabel(t) + "  ›" : tuneLabel(t));
                 labelView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f);
                 labelView.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));

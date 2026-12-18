@@ -38,6 +38,11 @@ public class HymnTune {
         return KIND_NEW.equals(kind);
     }
 
+    /** A New Tune that is a hymn of the app (sheet = its id, like "BF404"): the Tunes card's label for it opens that hymn. */
+    public boolean isNewTuneHymn() {
+        return isNewTune() && sheet != null && sheet.matches("[A-Z]+\\d+");
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

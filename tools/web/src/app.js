@@ -1209,7 +1209,7 @@ function linksNode(hymn) {
     href: v.url, kids: []}));
   // a New Tune listed in the Tunes card ("New Tune - BF404", which opens its words) contributes only its recordings here; one without
   // a sheet is not in that card, so it keeps a row that opens it
-  const listed = new Set(DB.tunesOf(hymn).filter((t) => t.kind === 'new').map((t) => t.sheet));
+  const listed = new Set(DB.tunesOf(hymn).filter(isNewTuneHymn).map((t) => t.sheet));
   const tunes = DB.newTunes(hymn).flatMap((t) => {
     const found = numberSame(t.recordings.map((r) => recItem(r, t.id, false)));
     if (listed.has(t.id)) return found;
@@ -1290,6 +1290,8 @@ function swapBackButton(hymn) {
     onclick: () => { swapBack = {back: hymn.id, at: back}; }}, back);
 }
 
+// a New Tune that is a hymn of the app (sheet = its id, "BF404"): the Tunes card's label opens it, so the links card leaves its row out (HymnTune.isNewTuneHymn)
+const isNewTuneHymn = (t) => t.kind === 'new' && /^[A-Z]+\d+$/.test(t.sheet);
 const tuneLabel = (t) => !t ? '' : t.kind === 'alternate' ? (t.name ? tr('Alternate - {0}', tr(t.name)) : tr('Alternate {0}', t.ord)) : t.kind === 'new' ? tr('New Tune - {0}', t.sheet) : t.name ? tr(t.name) : tr('Main tune');
 
 // other hymns sung to this tune (or grouped by tune when the hymn has >1 tune), as a foldable card
@@ -1321,7 +1323,7 @@ function sameTuneNode(hymn, {onPlayTune, isPlayable, onOpenSheet} = {}) {
     const hd = h('div', {class: 'st-group-hd'},
       h('div', {class: 'st-group-title'},
         // a New Tune that is a hymn of the app (BF404): its label opens that hymn's words
-        t.kind === 'new' && /^[A-Z]+\d+$/.test(t.sheet)
+        isNewTuneHymn(t)
           ? h('a', {class: 'st-group-label st-group-link', href: '#/h/' + t.sheet}, tuneLabel(t), ' ›')
           : h('span', {class: 'st-group-label'}, tuneLabel(t))),
       actions);
