@@ -364,19 +364,22 @@ async function search(page, text) {
       await open(page, '#/h/C4');
       assert((await rowsOf('Instrumental')).some((x) => x.includes('soundcloud.com/befilled/holy-holy-holy-lord-god-almighty')), 'C4 shares E6 SoundCloud instrumental: ' + await rowsOf('Instrumental'));
     });
-    await test('links card: a youth book editor\'s link has no publisher or album and is always shown (SY110)', async () => {
+    await test('links card: an album without a publisher has the artist on its second line (SY110)', async () => {
       await open(page, '#/h/SY110');
       const r = await rowsOf('Recordings');
-      assert(r.length === 1 && r[0].includes('| YouTube ') && !(await page.locator('.links-card .lk-more').count()), 'SY110: ' + r);
+      assert(r.length === 1 && r[0].startsWith('¡ La Espléndida Vida De Iglesia! | NYCYPCD ') && !(await page.locator('.links-card .lk-more').count()), 'SY110: ' + r);
     });
-    await test('new tunes: a hymn lists its New Tunes (open in the app) with their recordings under them', async () => {
+    await test('new tunes: a New Tune in the Tunes card opens from its label there and gives the links card only its recordings; one without a sheet keeps its row', async () => {
       await open(page, '#/h/E12');
-      assert((await rowsOf('New tunes'))[0] === 'BF171 · New tune | Same words, another tune · opens in the app #/h/BF171', 'E12: ' + await rowsOf('New tunes'));
-      await page.click('.links-card a[href="#/h/BF171"]');
+      const e12 = await rowsOf('New tunes');
+      assert(e12.length && e12.every((x) => !x.startsWith('BF171 · New tune')) && e12[0].includes('| BF171 · '), 'E12: ' + e12);
+      await page.click('.st-group-link[href="#/h/BF171"]');
       await page.waitForURL(/#\/h\/BF171/);
       await open(page, '#/h/E1079');
       const t = await rowsOf('New tunes');
-      assert(t[0].startsWith('BF94 · New tune') && t[1].startsWith('NYCYPCD | BF94 · Channels Only'), 'E1079: ' + t);
+      assert(t.every((x) => !x.startsWith('BF94 · New tune')) && t[0].startsWith('NYCYPCD | BF94 · Channels Only'), 'E1079: ' + t);
+      await open(page, '#/h/E152');
+      assert((await rowsOf('New tunes')).includes('BF631 · New tune | Same words, another tune · opens in the app #/h/BF631'), 'E152 keeps BF631 (no sheet): ' + await rowsOf('New tunes'));
       await open(page, '#/h/BF171');
       assert(!(await heads()).includes('New tunes'), 'a New Tune lists no New Tunes');
     });

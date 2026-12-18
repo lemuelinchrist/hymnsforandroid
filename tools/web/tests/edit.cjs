@@ -170,9 +170,10 @@ const chordsOf = (page) => page.$$eval('.sheet-music g.harm', (gs) => gs.map((g)
       const other = await browser.newContext({viewport: {width: 1280, height: 900}});
       const p2 = await other.newPage();
       await open(p2, '#/sheet/E8?v=piano');
-      // as if bar 2 (Em on beat 3) and bar 5 (Am, C; written "dim"/"°" alike) had been put into the sheet already
+      // as if bar 2 (D, Em, Bm on beats 2-4, E8's chords since its own Medium of 2026-12-12) had been put into the sheet
+      // already; bar 4's edit (G, D7) is not in the sheet and stays
       await p2.evaluate(async () => (await import('./edits.js')).put('E8', {
-        '2': {was: [[1, 'X']], chords: [[3, 'Em']]}, '4': {was: [[1, 'G']], chords: [[1, 'G'], [3, 'D7']]}}));
+        '2': {was: [[1, 'X']], chords: [[2, 'D'], [3, 'Em'], [4, 'Bm']]}, '4': {was: [[1, 'G']], chords: [[1, 'G'], [3, 'D7']]}}));
       await p2.reload();
       await p2.waitForSelector('.sheet-music svg', {timeout: 60000});
       await p2.waitForTimeout(300);

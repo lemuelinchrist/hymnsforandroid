@@ -137,7 +137,8 @@ const BF500 = 'id=BF500&variant=piano&accent=%230099cc&accentNight=%2333b5e5&tun
   await test('Save MIDI hands the file to the app (a WebView does not download)', async () => {
     await page.click('.sheet-bar .tb.sheet-more'); await page.click('.share-menu button:has-text("Save MIDI")'); await page.waitForTimeout(800);
     const f = await page.evaluate(() => window.__bridge.file);
-    assert(f && f.name === 'BF500.mid' && f.head === 'MThd' && f.size > 200, 'the file: ' + JSON.stringify(f));
+    // "-piano" when Both hands is on (sheetplayer.js), as it is here
+    assert(f && /^BF500(-piano)?\.mid$/.test(f.name) && f.head === 'MThd' && f.size > 200, 'the file: ' + JSON.stringify(f));
   });
   await test('the camera cutout and the keyboard (setInsets, setKeyboard)', async () => {
     await page.evaluate(() => { window.setInsets(30, 0, 0, 40); window.setKeyboard(200); });
