@@ -199,7 +199,7 @@ The app opens `index.html?id=E8&variant=piano&theme=dark&accent=…&accentNight=
 node tools/web/tests/e2e.cjs                 # 63 checks in Chromium: search, hymns, sheets, tunes, Android behaviour, offline, phone
 node tools/web/tests/e2e.cjs --sheets 300    # also renders 300 random sheets in four modes each (--sheets all: every one)
 node tools/web/tests/edit.cjs                # 12 checks of the chord editor, saving, export and import
-node tools/web/tests/piano.cjs               # Both hands and Play sheet: 14 checks of the buttons, the panel and the player, then every 12th sheet in five styles, also what plays and its MIDI file (--all: every sheet)
+node tools/web/tests/piano.cjs               # Both hands and Play sheet: 4 checks of the player and the toolbar (fermatas, the sound level, Print, a chords-only sheet; the old panel's checks were retired when it became the Bottom Dock), then every 12th sheet in five styles, also what plays and its MIDI file (--all: every sheet)
 node tools/web/tests/android.cjs            # 9 checks of the Android app's sheet viewer, served as the app serves it, on a phone screen
 node tools/web/tests/scripture.cjs          # 10 checks of the Bible references as links (src/scripture.js), also on every reference in the database
 node tools/web/tests/jianpu.mjs              # the jianpu rules (src/jianpu.js) on small sheets and every sheet (no browser); --tunes: every sheet against the tune column; --show E1: a sheet's jianpu as text
