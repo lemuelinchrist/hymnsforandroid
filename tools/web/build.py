@@ -277,7 +277,7 @@ def build_hymn_shards(assets, groups, sheet_ids, lyric_ids, tunes):
     for r in con.execute('select parent_hymn, no, text, note from stanza order by parent_hymn, n_order'):
         stanzas.setdefault(r['parent_hymn'], []).append({'no': r['no'], 'text': r['text'], 'note': r['note']})
     links = {}
-    for r in con.execute('select hymn_id, kind, label, album, instrumental, url from link order by hymn_id, n_order, kind'):
+    for r in con.execute('select hymn_id, kind, label, album, instrumental, url, artist from link order by hymn_id, n_order, kind'):
         links.setdefault(r['hymn_id'], []).append(dict(r))
     hymn_tunes_by_hymn = {}
     hymn_tunes_by_code = {}
@@ -455,14 +455,14 @@ def build_hymn_shards(assets, groups, sheet_ids, lyric_ids, tunes):
     def get_recordings(hid):
         recs = [x for x in links.get(hid, ()) if x['kind'] in ('youtube', 'soundcloud') and x['instrumental'] != 1 and (x['url'] or '').strip()]
         return [{'kind': x['kind'], 'label': (x['label'] or '').strip(), 'album': (x['album'] or '').strip(),
-                 'instrumental': x['instrumental'] == 1, 'url': (x['url'] or '').strip()} for x in recs]
+                 'instrumental': x['instrumental'] == 1, 'url': (x['url'] or '').strip(), 'artist': (x['artist'] or '').strip()} for x in recs]
 
     def get_instrumentals(tune_code):
         if not tune_code or tune_code == '0':
             return []
         recs = [x for x in links.get(tune_code, ()) if x['kind'] in ('youtube', 'soundcloud') and x['instrumental'] == 1 and (x['url'] or '').strip()]
         return [{'kind': x['kind'], 'label': (x['label'] or '').strip(), 'album': (x['album'] or '').strip(),
-                 'instrumental': True, 'url': (x['url'] or '').strip()} for x in recs]
+                 'instrumental': True, 'url': (x['url'] or '').strip(), 'artist': (x['artist'] or '').strip()} for x in recs]
 
     def get_inherited_links(hid, h, recs):
         if recs or h['ownTune']:
