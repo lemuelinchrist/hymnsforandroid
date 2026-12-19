@@ -61,8 +61,8 @@ A new text: use `tr('English text')` and add its four translations to `strings.j
 ## The sheet toolbar
 
 In front, what is used most: **Piano | Guitar**, **Chords only** (hides the staff: chords over the words, for
-guitarists and for those who read only chords; a sheet that is playing keeps its accompaniment), **Jianpu** (a menu: Staff,
-Staff + Jianpu, Jianpu; see "Jianpu" below), the key (**−** and **+**), **Both hands**, the zoom, and **⤢ Sheet only, for a music stand** (the
+guitarists and for those who read only chords; a sheet that is playing keeps its accompaniment), **Numbered notes** (a menu: Staff,
+Staff + Numbered notes, Numbered notes; shown as 簡譜/简谱 in Chinese; see "Jianpu" below), the key (**−** and **+**), **Both hands**, the zoom, and **⤢ Sheet only, for a music stand** (the
 sheet alone has ✕ back to the lyrics there). The rest is in **⋯**: **Edit chords** (for players who reharmonize; `E`),
 **Original chords** once the sheet has edits (a dot on ⋯ while it is on; `O`), **Original key and size** after a change,
 **Chords only** (piano sheet; the guitar sheet has it as a button), **Simplify chords** (guitar sheet; the piano sheet has a Simplify button instead; Original, Medium or Easy, with a dot on ⋯ while it is on), **Light paper** in the dark theme, **Print** and **Save MIDI**. **Print** prints the sheet alone as it is shown (the key, Chords only, Both hands, edited
@@ -72,7 +72,7 @@ the page out (`html.print-sheet`). The hymn page has no print button of its own 
 lyrics, then the sheet). The menu is the Share menu's (`popupMenu` in `app.js`).
 The bar is always one row: when the pane is too narrow it gives up a little at a time (`fit()` in `sheetpanel.js`, the steps in
 `sheet.css` as `data-fit`), in this order: the zoom buttons (**Smaller** and **Bigger** go into **⋯**; two fingers on the sheet
-change its size on every touch screen, in the web app too), the words of Piano | Guitar (icons) and **Jianpu** (into **⋯**), **Both hands** (into **⋯**),
+change its size on every touch screen, in the web app too), the words of Piano | Guitar (icons) and **Numbered notes** (into **⋯**), **Both hands** (into **⋯**),
 the widest buttons and the words of Chords only (just "Chords"), and last **Chords only** itself (into **⋯**); only below that
 does it wrap.
 

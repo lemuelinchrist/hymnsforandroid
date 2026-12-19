@@ -84,9 +84,9 @@ export function createSheetPanel(pane, o) {
   bSimple.setAttribute('aria-haspopup', 'menu');
   // Jianpu (簡譜, numbered notation, jianpu.js): the staff alone, the digits under the chords above it, or the digits alone; the choice
   // stays for every hymn. On a narrow bar it is in ⋯ (fit(), sheet.css)
-  const jianpuMenu = (anchor) => popupMenu(anchor, [['', tr('Staff')], ['both', tr('Staff + Jianpu')], ['only', tr('Jianpu')]].map(([mode, label]) =>
+  const jianpuMenu = (anchor) => popupMenu(anchor, [['', tr('Staff')], ['both', tr('Staff + Numbered notes')], ['only', tr('Numbered notes')]].map(([mode, label]) =>
     ({icon: 'staff', label, checked: state.staff && state.jianpu === mode, run: () => set({jianpu: mode, staff: true})})), 'sheet-menu');
-  const bJianpu = btn(tr('Jianpu'), tr('Jianpu: numbered notation with the staff or instead of it (J)'), () => jianpuMenu(bJianpu), 'jianpu');
+  const bJianpu = btn(tr('Numbered notes'), tr('Numbered notes (Jianpu): 1–7 melody numbers with the staff or instead of it (J)'), () => jianpuMenu(bJianpu), 'jianpu');
   bJianpu.setAttribute('aria-haspopup', 'menu');
   const bZoomOut = btn(icon('zoomOut'), tr('Smaller (Z)'), () => set({scale: state.scale - 5}), 'icon');
   const bZoomIn = btn(icon('zoomIn'), tr('Bigger (Shift+Z)'), () => set({scale: state.scale + 5}), 'icon');
@@ -108,7 +108,7 @@ export function createSheetPanel(pane, o) {
     const fit = +bar.dataset.fit || 0;
     if (fit >= 3 && !bHands.hidden) items.push({icon: 'piano', label: tr('Both hands'), checked: !!state.hands, run: () => set({hands: !state.hands})});
     if ((fit >= 5 || bStaff.hidden) && !view.chordsOnly) items.push({icon: 'staff', label: tr('Chords only'), checked: !state.staff, run: () => set({staff: !state.staff})});
-    if (fit >= 2 && !view.chordsOnly) items.push({icon: 'staff', label: tr('Jianpu'), checked: state.staff && !!state.jianpu, run: () => jianpuMenu(bMore)});
+    if (fit >= 2 && !view.chordsOnly) items.push({icon: 'staff', label: tr('Numbered notes'), checked: state.staff && !!state.jianpu, run: () => jianpuMenu(bMore)});
     if (fit >= 1) {
       if (state.scale > MIN_SCALE) items.push({icon: 'zoomOut', label: tr('Smaller'), run: () => set({scale: state.scale - 5})});
       if (state.scale < MAX_SCALE) items.push({icon: 'zoomIn', label: tr('Bigger'), run: () => set({scale: state.scale + 5})});
