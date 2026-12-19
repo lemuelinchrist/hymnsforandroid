@@ -1052,6 +1052,7 @@ export class SheetView {
     const readUnit = (e) => { if (e.getAttribute('meter.unit')) unit = parseInt(e.getAttribute('meter.unit'), 10); };
 
     const chordsOnly = this.chordsOnly;
+    let lastShown = null, heldIds = [];
     const marked = !chordsOnly && Array.from(mei(doc, 'syl')).some((y) => y.getAttribute('eol') === '1');
     let barNo = 0;
     const measure = (m) => {
@@ -1076,6 +1077,7 @@ export class SheetView {
             const beats = unit / dur * (2 - Math.pow(0.5, dots)) * factor;
             const ev = {onset, chords: [], labels: [], tags: [], syl: []};
             if (all) Object.assign(ev, {id: xmlId(c), bar: barNo, unit, chordAt: [], rest: name !== 'note'});
+            else if (name === 'note') ev.id = xmlId(c);   // Chords only: the note it lights up while it sounds
             kids(c).forEach((v) => {
               if (v.localName !== 'verse') return;
               const n = parseInt(v.getAttribute('n') || '1', 10) - 1;
@@ -1120,7 +1122,13 @@ export class SheetView {
           if (SECTION.test(l) || chordsOnly) mark(l, 'box', true);   // chords-only: stanza numbers too
           else ev.tags.push(l);
         });
-        if (ev.syl.length || ev.chords.length || ev.tags.length || (all && ev.id)) line().push(ev);
+        if (ev.syl.length || ev.chords.length || ev.tags.length || (all && ev.id)) {
+          if (heldIds.length) { ev.held = heldIds; heldIds = []; }
+          line().push(ev); lastShown = ev;
+        } else if (!all && ev.id) {
+          // Chords only: a note with no word or chord of its own (a held or slurred note) lights up the word it belongs to
+          if (lastShown) (lastShown.held = lastShown.held || []).push(ev.id); else heldIds.push(ev.id);
+        }
         const first = ev.syl[0] || ev.syl.filter(Boolean)[0];
         if (first) syllables++;
         // the end of a line of the words: marked in the sheet (tools/sheet-lines), else guessed from the punctuation
@@ -1181,6 +1189,9 @@ export class SheetView {
         if (first) inWord = first.pos === 'i' || first.pos === 'm';
 
         const seg = el('span', 'cseg');
+        // the notes it shows, for playing (sheetplayer.js lights up the note that sounds, and a tap plays from it)
+        if (ev.id) seg.id = ev.id;
+        (ev.held || []).forEach((id) => { const n = el('span', 'cnote'); n.id = id; seg.appendChild(n); });
         const ch = el('span', 'ch');
         ev.tags.forEach((t) => ch.appendChild(el('span', 'tag', t)));
         ch.appendChild(document.createTextNode(ev.chords.join('  ')));

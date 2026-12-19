@@ -105,7 +105,10 @@ export function createSheetPlayer(view, {tune, store, stopTune, onchange, onprog
     let first = null;
     for (const id of ids) {
       const sel = '[id="' + id + '"], [id^="' + id + '_"]';
-      view.music.querySelectorAll(sel).forEach((e) => { e.classList.add('playing'); if (!first) first = e; });
+      view.music.querySelectorAll(sel).forEach((e) => {
+        e = e.closest('.cseg') || e;   // Chords only: a held note lights up the word it belongs to
+        e.classList.add('playing'); if (!first) first = e;
+      });
     }
     return first;
   };

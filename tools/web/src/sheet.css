@@ -141,6 +141,13 @@ html.print-sheet .sheet-titlerow.has-tune .sheet-spacer { display: block !import
 .cseg { display: inline-flex; flex-direction: column; }
 .cseg .ch { color: var(--g); font-weight: bold; font-family: var(--ui); font-size: .85em; min-height: 1.3em; padding-right: .45em; white-space: pre; }
 .cseg .ly { white-space: pre; line-height: 1.3; min-height: 1.3em; }
+/* the word that sounds while playing (sheetplayer.js), shaded like the bar on the staff */
+.cseg { border-radius: 4px; transition: background-color .08s; }
+.cseg.playing { background: color-mix(in srgb, var(--g) 18%, transparent); }
+.cseg.playing .ly { color: var(--g); }
+.sheet.dark .cseg.playing { background: color-mix(in srgb, var(--g) 30%, transparent); }
+.sheet.dark .cseg.playing .ly { color: color-mix(in srgb, var(--g) 55%, #fff); }
+@media print { .cseg.playing { background: none; } .cseg.playing .ly { color: inherit; } }
 .cseg .tag { color: var(--ink); font-weight: normal; font-style: italic; font-family: serif; margin-right: .3em; }
 .mark { align-self: flex-end; margin-right: .35em; font-weight: bold; line-height: 1.3; }
 .mark.box { border: 1px solid var(--ink); padding: 0 .25em; font-size: .8em; margin-bottom: .15em; }

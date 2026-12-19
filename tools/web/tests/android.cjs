@@ -114,6 +114,19 @@ const BF500 = 'id=BF500&variant=piano&accent=%230099cc&accentNight=%2333b5e5&tun
     await page.click('.ud-dock.sheet-dock .ud-close'); await page.waitForTimeout(300);
     await page.click('.sheet-bar .tb.sheet-more'); await page.click('.share-menu button:has-text("Both hands")'); await page.waitForTimeout(500);
   });
+  await test('Chords only: ▶ lights up the word that sounds and moves on with the music', async () => {
+    await page.keyboard.press('h'); await page.waitForSelector('.chart .cseg');
+    await page.click('.tb.playsheet'); await page.waitForTimeout(1200);
+    const lit = () => page.evaluate(() => Array.from(document.querySelectorAll('.cseg.playing')).map((e) => e.id));
+    const first = await lit();
+    assert(first.length === 1 && first[0], 'one word lit: ' + JSON.stringify(first));
+    await page.waitForTimeout(2000);
+    const later = await lit();
+    assert(later.length === 1 && later[0] !== first[0], 'it moved on: ' + JSON.stringify([first, later]));
+    await page.click('.ud-dock.sheet-dock .ud-close'); await page.waitForTimeout(300);
+    assert(await page.locator('.cseg.playing').count() === 0, 'nothing lit once stopped');
+    await page.keyboard.press('h'); await page.waitForSelector('.sheet-music svg');
+  });
   await test('chord editing fits a phone: three lines, saved through the app, Back closes it', async () => {
     await page.click('.sheet-bar .tb.sheet-more'); await page.click('.share-menu button:has-text("Edit chords")'); await page.waitForTimeout(500);
     assert(await page.evaluate(() => window.__bridge.editing) === true, 'the app knows (Back closes the editor)');
