@@ -16810,7 +16810,7 @@ INSERT INTO hymns VALUES('BF538',NULL,NULL,NULL,'Little children, love one anoth
 INSERT INTO hymns VALUES('BF539',NULL,NULL,NULL,'The Word, the Word, I love the Word of God.','BF','E Major','The Word of God',NULL,'539','Loving the Word',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF540',NULL,NULL,NULL,'Those who wait, wait on Jehovah','BF','B Major','Scriptures for Singing',NULL,'540',NULL,NULL,NULL,NULL,'Isaiah 40:31,',NULL,NULL,'Those who wait (Isaiah 40:31)');
 INSERT INTO hymns VALUES('BF541',NULL,NULL,NULL,'Who is she?','BF','A Major','The Church',NULL,'541','As Christ''s Bride','4/4','3455556334432123',NULL,NULL,NULL,NULL,NULL);
-INSERT INTO hymns VALUES('BF586',NULL,NULL,'Triune God,','Amazing and incredible,','BF','C Major','Experience of Christ',NULL,'586',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);
+INSERT INTO hymns VALUES('BF586',NULL,NULL,'Triune God,','Amazing and incredible,','BF','Db Major','Experience of Christ',NULL,'586',NULL,'12/8','5333121613331216',NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF587',NULL,NULL,NULL,'He has made everything beautiful','BF','B Major','Scriptures for Singing',NULL,'587',NULL,NULL,NULL,NULL,'Ecclesiastes 3:11,',NULL,NULL,'He has made everything beautiful (Ecclesiastes 3:11)');
 INSERT INTO hymns VALUES('BF588','Living Stream Ministry','Melody of Lilies',NULL,'God desires that all His people be Nazarites;','BF','G Major','Consecration',NULL,'588',NULL,'4/4','1545566654345154',NULL,NULL,NULL,NULL,'God desires Nazarites');
 INSERT INTO hymns VALUES('BF589','Living Stream Ministry','Melody of Lilies',NULL,'By Your mercy, Lord,','BF','F Major','Consecration',NULL,'589',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'Grant Me Your Mercy');
