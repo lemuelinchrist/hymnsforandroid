@@ -16780,7 +16780,7 @@ INSERT INTO hymns VALUES('BF571',NULL,NULL,NULL,'The steadfast love of the Lord 
 INSERT INTO hymns VALUES('BF572',NULL,NULL,NULL,'As the hart pants','BF','D Major','Scriptures for Singing',NULL,'572',NULL,NULL,NULL,NULL,'Psalms 42:1-2,','',NULL,NULL);
 INSERT INTO hymns VALUES('BF573',NULL,NULL,'He’s the rock who’s following me!','Jesus Christ is the rock smitten,','BF','Eb Major','Experience of Christ',NULL,'573',NULL,'4/4','3321551651612232',NULL,NULL,'',NULL,'He''s the rock who''s following me! (한)');
 INSERT INTO hymns VALUES('BF574',NULL,NULL,NULL,'I’m standing on the shore!','BF','Bb Major','Experience of Christ',NULL,'574',NULL,NULL,NULL,NULL,NULL,'',NULL,NULL);
-INSERT INTO hymns VALUES('BF575',NULL,NULL,NULL,'This common faith of mine,','BF','G Major','Experience of God',NULL,'575',NULL,NULL,NULL,NULL,NULL,'',NULL,NULL);
+INSERT INTO hymns VALUES('BF575',NULL,NULL,NULL,'This common faith of mine,','BF','E Major','Experience of God',NULL,'575',NULL,'4/4','5555613333215611',NULL,NULL,'',NULL,NULL);
 INSERT INTO hymns VALUES('BF576',NULL,NULL,'Hallelujah!!, Hallelujah!!','You are awesome, O God,','BF','E Major','Scriptures for Singing',NULL,'576',NULL,NULL,NULL,NULL,'Psalms 68:35,','',NULL,NULL);
 INSERT INTO hymns VALUES('BF577',NULL,NULL,NULL,'Jehovah bless you and keep you;','BF',NULL,'Scriptures for Singing',NULL,'577',NULL,NULL,NULL,NULL,'Numbers 6:24-26,','',NULL,NULL);
 INSERT INTO hymns VALUES('BF578',NULL,NULL,NULL,'Let us rise up early for the vineyards;','BF','G Major','Scriptures for Singing',NULL,'578',NULL,NULL,NULL,NULL,'Song of Songs 7:12,','',NULL,'Let us rise up early (Song of Songs 7:12)');
