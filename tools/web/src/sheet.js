@@ -1091,8 +1091,10 @@ export class SheetView {
             onset += beats;
           } else if (name === 'tuplet') {
             walk(c, factor * parseInt(c.getAttribute('numbase') || '2', 10) / parseInt(c.getAttribute('num') || '3', 10));
-          } else if (name === 'beam' || name === 'staff' || name === 'layer') {
+          } else if (name === 'beam') {
             walk(c, factor);
+          } else if (name === 'staff' || name === 'layer') {
+            if ((c.getAttribute('n') || '1') === '1') walk(c, factor);   // melody voice only (skip alto/tenor/bass on voiced sheets)
           }
         });
       })(m, 1);

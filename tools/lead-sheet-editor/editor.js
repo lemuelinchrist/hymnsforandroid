@@ -715,7 +715,7 @@
         if (!notes[j].ch) continue;
         var ch = notes[j].ch, dst = notes[j + dir], prev = dst.ch;
         dst.ch = ch;
-        if (prev && prev !== ch) notes[j].ch = prev; else delete notes[j].ch;
+        if (prev) notes[j].ch = prev; else delete notes[j].ch;
         moved = ch;
       }
       sel = clamp(sel + dir, 0, notes.length - 1);

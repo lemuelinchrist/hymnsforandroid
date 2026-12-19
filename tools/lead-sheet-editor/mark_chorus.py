@@ -15,7 +15,7 @@ has (C) but lacks the Chorus box gets the box added at its (C) note. Run it afte
 import html, os, re, sqlite3, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 MEI = os.path.join(ROOT, 'app/src/main/assets/sheetMei')
-CHORUS_DIR_RE = re.compile(r'>\s*Chorus\s*<', re.I)
+CHORUS_DIR_RE = re.compile(r'<dir\b[^>]*>(?:<rend\b[^>]*>)?\s*Chorus\s*(?:</rend>)?</dir>', re.I)
 
 def norm(s): return re.sub(r'[^a-z0-9]', '', html.unescape(s).lower())
 

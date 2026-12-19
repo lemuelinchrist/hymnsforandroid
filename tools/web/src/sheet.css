@@ -143,6 +143,7 @@ html.print-sheet .sheet-titlerow.has-tune .sheet-spacer { display: block !import
 .cseg .ly { white-space: pre; line-height: 1.3; min-height: 1.3em; }
 /* the word that sounds while playing (sheetplayer.js), shaded like the bar on the staff */
 .cseg { border-radius: 4px; transition: background-color .08s; }
+.cseg .cnote { display: none; }
 .cseg.playing { background: color-mix(in srgb, var(--g) 18%, transparent); }
 .cseg.playing .ly { color: var(--g); }
 .sheet.dark .cseg.playing { background: color-mix(in srgb, var(--g) 30%, transparent); }
