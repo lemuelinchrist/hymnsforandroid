@@ -123,7 +123,7 @@
 <staff n="2"><layer n="1"><note xml:id="v193" dur="8" dots="1" pname="a" oct="3" accid.ges="f"/><note xml:id="v194" dur="16" pname="b" oct="3" accid.ges="f"/></layer><layer n="2"><note xml:id="v195" dur="8" dots="1" pname="a" oct="3" accid.ges="f"/><note xml:id="v196" dur="16" pname="a" oct="3" accid.ges="f"/></layer></staff>
 <harm type="medium" staff="1" tstamp="3" place="above">E♭/B♭</harm>
 <harm staff="1" tstamp="1" place="above">A♭</harm>
-</measure>
+<dir startid="#n31" place="above" staff="1"><rend rend="box" fontweight="bold">Chorus</rend></dir></measure>
 <measure n="12"><staff n="1"><layer n="1">
 <note xml:id="n33" pname="e" oct="5" dur="4" dots="1" accid.ges="f"><verse n="1"><syl wordpos="i" con="d">fol</syl></verse></note>
 <note xml:id="n34" pname="f" oct="5" dur="8"><verse n="1"><syl wordpos="t">low</syl></verse></note>

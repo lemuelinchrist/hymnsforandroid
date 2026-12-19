@@ -1,20 +1,33 @@
 #!/usr/bin/env python3
-"""Marks where the chorus starts in our own sheets: the label (C) at the first note of the chorus, as the sheets from
-hymnal.net have it (<verse n="1"><label>(C)</label><syl>...). The viewer shows it left of the word, and
-tools/sheet-lyrics/align.py reads it to split a sheet's words into the stanza and the chorus.
+"""Marks where the chorus starts in our own sheets: both the inline lyric label (C) at the first note of the chorus
+(<verse n="1"><label>(C)</label><syl>...) and the boxed Chorus heading above the staff
+(<dir startid="#..." place="above" staff="1"><rend rend="box" fontweight="bold">Chorus</rend></dir>), matching the sheets from
+hymnal.net. The viewer draws the boxed Chorus above the staff (and starts a Chorus section in Guitar/Chords view), while
+tools/sheet-lyrics/align.py reads (C) to split a sheet's words into the stanza and the chorus.
 
   python3 tools/lead-sheet-editor/mark_chorus.py            # report what would change, for every sheet of ours (source Hymns For Android)
   python3 tools/lead-sheet-editor/mark_chorus.py --write    # do it
   python3 tools/lead-sheet-editor/mark_chorus.py BF153 E336 --write
 
 The chorus is the hymn's chorus stanza (the first line of it, else first_chorus_line). Its first words (up to six) are looked for in the
-sheet's first verse; the label goes on the first note of the word where they are found, when that is the only place. A sheet that has
-a (C) already, no chorus, or a chorus that is not in its music is left alone and listed. Run it after adding or changing a sheet of ours."""
+sheet's first verse; both markers go on the first note of the word where they are found, when that is the only place. A sheet that already
+has (C) but lacks the Chorus box gets the box added at its (C) note. Run it after adding or changing a sheet of ours."""
 import html, os, re, sqlite3, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 MEI = os.path.join(ROOT, 'app/src/main/assets/sheetMei')
+CHORUS_DIR_RE = re.compile(r'>\s*Chorus\s*<', re.I)
 
 def norm(s): return re.sub(r'[^a-z0-9]', '', html.unescape(s).lower())
+
+def add_chorus_dir(xml, note_pos):
+    """Adds the boxed Chorus <dir> before </measure> for the note starting at note_pos, if no Chorus <dir> exists."""
+    if CHORUS_DIR_RE.search(xml): return xml, False
+    head = re.match(r'<note\b[^>]*>', xml[note_pos:]).group(0)
+    idm = re.search(r'xml:id="([^"]+)"', head)
+    if not idm: return xml, False
+    mend = xml.index('</measure>', note_pos)
+    tag = '<dir startid="#%s" place="above" staff="1"><rend rend="box" fontweight="bold">Chorus</rend></dir>' % idm.group(1)
+    return xml[:mend] + tag + xml[mend:], True
 
 def words(xml):
     """[(position of the word's first note, normalised word)] of the first verse"""
@@ -30,24 +43,29 @@ def words(xml):
     if cur: ws.append((first, norm(cur)))
     return [w for w in ws if w[1]]
 
-def mark(xml, chorus_line, chorus_len=0):
+def mark(xml, chorus_line='', chorus_len=0):
     """-> (new xml or None, reason)"""
-    if '<label>(C)</label>' in xml: return None, 'has (C)'
+    if '<label>(C)</label>' in xml:
+        if CHORUS_DIR_RE.search(xml): return None, 'has (C) and Chorus'
+        cpos = xml.index('<label>(C)</label>')
+        npos = xml.rfind('<note', 0, cpos)
+        if npos < 0: return None, 'cannot find note for (C)'
+        new, added = add_chorus_dir(xml, npos)
+        return (new, 'added Chorus box') if added else (None, 'no xml:id on (C) note')
+    if not chorus_line: return None, 'no chorus'
     cw = [norm(w) for w in re.sub(r'<[^>]+>', ' ', chorus_line).split() if norm(w)][:6]
     if len(cw) < 2: return None, 'chorus line too short'
     ws = words(xml); names = [w[1] for w in ws]
     for n in range(len(cw), 1, -1):                     # the full six words first, then fewer
         hits = [i for i in range(len(names)) if names[i:i + n] == cw[:n] and i > 0]
-        if len(hits) == 1:
-            pos = ws[hits[0]][0]; head = re.match(r'<note\b[^>]*>', xml[pos:]).group(0)
-            end = xml.index('</note>', pos)
-            seg = xml[pos:end]; seg2 = seg.replace('<verse n="1">', '<verse n="1"><label>(C)</label>', 1)
-            return xml[:pos] + seg2 + xml[end:], 'marked at word %d' % hits[0]
         if len(hits) > 1 and hits[-1] - hits[0] < chorus_len: hits = hits[:1]   # the chorus repeats its own first line
         if len(hits) == 1:
             pos = ws[hits[0]][0]
             end = xml.index('</note>', pos)
-            return xml[:pos] + xml[pos:end].replace('<verse n="1">', '<verse n="1"><label>(C)</label>', 1) + xml[end:], 'marked at word %d' % hits[0]
+            xml2 = xml[:pos] + xml[pos:end].replace('<verse n="1">', '<verse n="1"><label>(C)</label>', 1) + xml[end:]
+            xml3, added_dir = add_chorus_dir(xml2, pos)
+            why = 'marked (C) + Chorus box at word %d' % hits[0] if added_dir else 'marked (C) at word %d' % hits[0]
+            return xml3, why
         if len(hits) > 1: return None, 'the first words come %d times' % len(hits)
     return None, 'the chorus is not in the music'
 
@@ -62,13 +80,13 @@ def main():
         if 'type="source">Hymns For Android<' not in xml: continue
         r = db.execute("select text from stanza where parent_hymn=? and no='chorus' order by n_order", (h,)).fetchone()
         line = r[0].split('<br/>')[0] if r else (db.execute('select first_chorus_line from hymns where _id=?', (h,)).fetchone() or [''])[0]
-        if not line: continue
+        if not line and '<label>(C)</label>' not in xml: continue
         clen = len(re.sub(r'<[^>]+>', ' ', r[0]).split()) if r else 0
-        new, why = mark(xml, line, clen)
+        new, why = mark(xml, line or '', clen)
         if new is None:
-            if why != 'has (C)': print('%-8s left alone: %s' % (h, why))
+            if why != 'has (C) and Chorus': print('%-8s left alone: %s' % (h, why))
             continue
-        print('%-8s %s' % (h, why)); n += 1
+        print('%-8s %s' % (f[:-4], why)); n += 1
         if '--write' in sys.argv: open(os.path.join(MEI, f), 'w', encoding='utf8').write(new)
     print(n, 'sheets %s' % ('marked' if '--write' in sys.argv else 'would be marked'))
 
