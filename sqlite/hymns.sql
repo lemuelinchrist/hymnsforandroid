@@ -2860,7 +2860,7 @@ INSERT INTO hymns VALUES('BF366','','',NULL,'The divine economy is God''s plan t
 INSERT INTO hymns VALUES('BF367','','',NULL,'When we live in the mingled spirit','BF',NULL,'Banner Song',NULL,'367',NULL,NULL,NULL,NULL,NULL,'TA1511,',NULL,NULL);
 INSERT INTO hymns VALUES('BF368','','',NULL,'The fellowship of the eternal life,','BF',NULL,'Banner Song',NULL,'368',NULL,NULL,NULL,NULL,NULL,'',NULL,NULL);
 INSERT INTO hymns VALUES('BF369','','',NULL,'In Christ''s death we have been separated from sins,','BF',NULL,'Banner Song',NULL,'369',NULL,NULL,NULL,NULL,NULL,'',NULL,NULL);
-INSERT INTO hymns VALUES('BF370','','',NULL,'We should not walk by sight','BF',NULL,'Ministry Outlines and Excerpts',NULL,'370',NULL,NULL,NULL,NULL,NULL,'',NULL,NULL);
+INSERT INTO hymns VALUES('BF370','','',NULL,'We should not walk by sight','BF','C Major','Ministry Outlines and Excerpts',NULL,'370',NULL,'4/4','1213553444443432',NULL,NULL,'',NULL,NULL);
 INSERT INTO hymns VALUES('BF371','','','THIS TRIUNE GOD PASSED THROUGH THE PROCESS,','This wonderful faith and this super-excellent love,','BF',NULL,NULL,NULL,'371',NULL,NULL,NULL,'NS1073',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF372','','','IT WAS FOR HER THE CHURCH — HIS BRIDE','Don’t you want to know your God','BF',NULL,NULL,NULL,'372',NULL,NULL,NULL,'NS352',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF373','','',NULL,'Oneness is not unity,','BF',NULL,NULL,NULL,'373',NULL,NULL,NULL,'NS414',NULL,NULL,NULL,NULL);
