@@ -8,11 +8,13 @@ writes sheet.ly, sheet.pdf, sheet.png, sheet.midi and sheet.musicxml (for MuseSc
 Per section (sheet.json "sections", t0..t1 in seconds of the recording):
 - notes snapped to eighths of the tracked beat, held to the next note across gaps up to a beat (breaths, clipped ends);
 - "notes": "syllables" (default with syllables.json): one note per syllable, the pitch its voice holds longest, a second
-  note only where the voice holds another pitch for "melisma_s"; "notes": "pitch": the melody MIDI's notes, every
+  note only where the voice holds another pitch long enough ("melisma_s", less for a note it falls from, more for a
+  slide into the next syllable); "notes": "pitch": the melody MIDI's notes, every
   syllable getting a run of one or more of them by its time (dynamic programming: timing error plus a small cost for
   each extra melisma note), a note split when there are fewer notes than syllables;
 - a note outside "scale" (a slide into the next note) moves to the nearest scale note, towards the next note;
-- the octave of each note is chosen so the line moves smoothly inside "range" (brothers and sisters in one octave);
+- the octave of each note is chosen inside "range": intervals up to a sixth as sung, bigger raw jumps (brothers and
+  sisters) smoothed into one octave;
 - chords: one per half bar, chroma of the other+bass stems against major, minor and dominant-7 templates, smoothed.
 It prints, per section, the syllables and any lost; show.py prints the result bar by bar to check it.
 """
@@ -239,25 +241,56 @@ if by_syllable:
     pt, pconf = P['t'], P['conf']
     pv = P['voiced'] if 'voiced' in P.files else pconf >= 0.5
     pm_ = pretty_midi.hz_to_note_number(np.maximum(P['f0'], 1)) - (float(P['tuning']) if 'tuning' in P.files else 0.0)
+def voiced_runs(st, nx):
+    """the voiced frames between st and nx and their runs of one semitone, in order ([first, last frame, semitone];
+    frames are 10 ms), or None when hardly voiced"""
+    i0, i1 = np.searchsorted(pt, st), np.searchsorted(pt, nx)
+    idx = np.arange(i0, i1)[pv[i0:i1]]
+    if len(idx) < 3:   # hardly voiced (a short word on a consonant): the less sure frames, else the last pitch
+        idx = np.arange(i0, i1)[pconf[i0:i1] >= 0.2]
+    if len(idx) < 3: return None
+    semi = np.round(median_filter(pm_[idx], size=min(9, len(idx)) | 1, mode='nearest')).astype(int)
+    runs = []
+    for k, q in zip(idx, semi):
+        if runs and runs[-1][2] == q and k - runs[-1][1] <= 3: runs[-1][1] = k
+        else: runs.append([k, k, int(q)])
+    # a pitch between two semitones on its way (47.6 rounds to B for 20 ms inside a C) and unvoiced frames inside a
+    # note cut one sung note into short runs, each under the melisma length ("hour": B flat, then C as 0.11 + 0.07
+    # beats): blips under 30 ms go, then runs of one semitone with at most 80 ms between them are one
+    if len(runs) > 1:
+        runs = [r for r in runs if r[1] - r[0] >= 3] or [max(runs, key=lambda r: r[1] - r[0])]
+        joined = [runs[0]]
+        for r in runs[1:]:
+            if r[2] == joined[-1][2] and r[0] - joined[-1][1] <= 8: joined[-1] = [joined[-1][0], r[1], r[2]]
+            else: joined.append(list(r))
+        runs = joined
+    return idx, runs
+
 def syllable_notes(syls, t_end):
     out, prev = [], None
+    spans = [(st, syls[j + 1][0] if j + 1 < len(syls) else t_end) for j, (st, _) in enumerate(syls)]
+    vr = [voiced_runs(st, nx) for st, nx in spans]
+    mains = [None if v is None else max(v[1], key=lambda r: r[1] - r[0])[2] for v in vr]
     for j, (st, lab) in enumerate(syls):
-        nx = syls[j + 1][0] if j + 1 < len(syls) else t_end
-        i0, i1 = np.searchsorted(pt, st), np.searchsorted(pt, nx)
-        idx = np.arange(i0, i1)[pv[i0:i1]]
-        if len(idx) < 3:   # hardly voiced (a short word on a consonant): the less sure frames, else the last pitch
-            idx = np.arange(i0, i1)[pconf[i0:i1] >= 0.2]
-        if len(idx) < 3:
+        nx = spans[j][1]
+        if vr[j] is None:
             if prev is not None: out.append([unit(st), unit(nx), prev, lab])
             continue
-        semi = np.round(median_filter(pm_[idx], size=min(9, len(idx)) | 1, mode='nearest')).astype(int)
-        # runs of one semitone, in order; frames are 10 ms
-        runs = []
-        for k, q in zip(idx, semi):
-            if runs and runs[-1][2] == q and k - runs[-1][1] <= 3: runs[-1][1] = k
-            else: runs.append([k, k, int(q)])
+        idx, runs = vr[j]
         main = max(runs, key=lambda r: r[1] - r[0])
-        long = [r for r in runs if (r[1] - r[0]) * 0.01 >= MELISMA_S or r is main]
+        # how long another pitch must be held to be a note of its own depends on where it is (measured on 35 sheets
+        # corrected by ear with tune_notes.py, 2026-12-20): a pitch the voice falls from into the main one is a note of
+        # its own already at 0.7 MELISMA_S (A-G on "it", C-B: a scoop rises into a note, it does not fall); one it rises
+        # from needs 1.2 (mostly a scoop); the last pitch before the next syllable, on that syllable's pitch, is the
+        # slide into it or an anticipation of it unless held 2 MELISMA_S; any other pitch after the main one (a turn)
+        # MELISMA_S. Shorter turns (the B flat-C-B flat of "hour", 0.67) were real less often than slides.
+        nxt = mains[j + 1] if j + 1 < len(mains) else None
+        def needed(i, r):
+            if r[0] < main[0]: return MELISMA_S * (0.7 if r[2] > main[2] else 1.2)
+            later = [x for x in runs[i + 1:] if x[2] % 12 != r[2] % 12 and x[1] - x[0] >= 3]
+            if not later and nxt is not None and r[2] % 12 == nxt % 12: return 2 * MELISMA_S
+            return MELISMA_S
+        long = [r for i, r in enumerate(runs) if r is main or (r[1] - r[0]) * 0.01 >= needed(i, r)]
         held = []   # the notes of this syllable: long runs, same-pitch neighbours joined; an octave apart is the same
         for r in long:   # note too (the tracker going from the brothers to the sisters on a held note), not a melisma
             if held and held[-1][2] % 12 == r[2] % 12: held[-1][1] = r[1]
@@ -272,7 +305,7 @@ def syllable_notes(syls, t_end):
         prev = held[-1][2]
     return out
 
-music, lyr, qmidi = [], [], []
+music, lyr, qmidi, notes_dump = [], [], [], []
 cur_key = (cfg['key'], cfg.get('mode', 'major'))   # a section can have its own "key", "mode" and "scale"
 for sec in cfg['sections']:
     ns = [[n.start, n.end, n.pitch] for n in raw if sec['t0'] <= n.start < sec['t1']]
@@ -344,7 +377,8 @@ for sec in cfg['sections']:
             if n[2] % 12 not in scale:
                 nxt = clean[i + 1][2] if i + 1 < len(clean) else n[2]
                 n[2] = n[2] + (1 if nxt > n[2] else -1) if (n[2] + (1 if nxt > n[2] else -1)) % 12 in scale else n[2] - (1 if nxt > n[2] else -1)
-    # octave per note: the line moves smoothly (no leaps over a sixth) and stays in the singing range lo..hi
+    # octave per note: the line keeps the sung intervals, moves smoothly (no leaps over a sixth) where the tracker
+    # jumped octaves, and stays in the singing range lo..hi
     lo, hi = cfg.get('range', [58, 77])
     cand = [[q for q in (n[2] - 24, n[2] - 12, n[2], n[2] + 12, n[2] + 24) if lo <= q <= hi] or [n[2]] for n in clean]
     if cfg.get('octave') == 'sung':   # one singer (no brothers and sisters an octave apart): the sung octave is the melody's,
@@ -357,7 +391,13 @@ for sec in cfg['sections']:
     cost = [[0.0] * len(c) for c in cand]; back = [[0] * len(c) for c in cand]
     for i in range(1, len(clean)):
         for a_, q in enumerate(cand[i]):
-            opts = [cost[i - 1][b_] + (abs(q - r) if abs(q - r) <= 9 else 20 + abs(q - r)) for b_, r in enumerate(cand[i - 1])]
+            # two sung notes up to a sixth apart are one voice: their interval as sung is kept (8 for changing it), so
+            # a real leap stays ("Him, Must wor-": F, B flat a fifth down, G a sixth up; the smoothest line had put the
+            # B flat a fourth up); a bigger raw jump is the tracker going between the brothers and the sisters:
+            # smoothness decides
+            dr = clean[i][2] - clean[i - 1][2]
+            opts = [cost[i - 1][b_] + (abs(q - r) if abs(q - r) <= 9 else 20 + abs(q - r)) + (8 if abs(dr) <= 9 and q - r != dr else 0)
+                    for b_, r in enumerate(cand[i - 1])]
             back[i][a_] = int(np.argmin(opts)); cost[i][a_] = min(opts) + 3 * abs(q - clean[i][2]) / 12   # keep the sung octave if it fits
     k = int(np.argmin(cost[-1])); pick = [0] * len(clean)
     for i in range(len(clean) - 1, -1, -1):
@@ -384,6 +424,7 @@ for sec in cfg['sections']:
         lyr.append('_' if lab is None else ('"' + lab.replace(' --', '') + '"' + (' --' if lab.endswith('--') else '')))
         qmidi.append((s - first, e - first, pp, len(music)))
         pos = e
+        notes_dump.append([s, e, pp, lab, sec['mark']])
     rest = (BAR - (pos - first) % BAR) % BAR
     toks += ['r' + x for x in DUR[rest]] if rest else []
     nh = ((pos + rest - first) // BAR) * HPB
@@ -398,6 +439,8 @@ for sec in cfg['sections']:
     print(sec['mark'], len(syls), 'syllables,', sum(1 for n in clean if n[3]), 'sung,', 'lost:', lost, len(clean), 'notes,', (pos - first) // BAR + 1, 'bars,',
           sum(1 for n in clean if n[3] is None), 'melisma notes')
 
+if os.environ.get('NOTES_DUMP'):   # the notes as [start, end (eighths), MIDI pitch, syllable, section] and stop: for
+    json.dump(notes_dump, open(os.environ['NOTES_DUMP'], 'w')); sys.exit()   # measuring against corrected sheets (tune_notes.py)
 tempo = round(60 / np.median(np.diff(beats)))
 ly = f"""\\version "2.24.0"
 \\header {{ title = "{cfg['title']}" subtitle = "Draft transcribed from a recording: check by ear" tagline = ##f }}

@@ -38,6 +38,11 @@ Checking: `show.py D [first bar] [last bar]` prints the sheet bar by bar (note, 
 `check_by_ear.py D melody_crepe` writes a stereo file with the vocals left and the melody as a plain tone right;
 `roll.py D <from s> <to s> melody_crepe` draws a piano roll (`roll.png`).
 
+Measuring a rule change: `tune_notes.py [D ...] [-v]` runs `make_sheet.py` (with `NOTES_DUMP`: it writes nothing into
+the folder) on every song in `temp/transcribe/` the user corrected (`leadsheet.json`) and counts, per matched syllable,
+octave errors, other wrong pitches and lost or extra melisma notes against the corrected sheet; `-v` lists them. Run it
+before and after changing a note rule (`tune_chords.py` does the same for the chords).
+
 ## sheet.json
 
 | Key | Meaning |
@@ -53,7 +58,7 @@ Checking: `show.py D [first bar] [last bar]` prints the sheet bar by bar (note, 
 | `words` | fixes for misheard words, `{"history production": "His reproduction"}` |
 | `lines` | the known words in place of Whisper's, one line each with its start: `[{"start": 54.7, "text": "Come with me from Lebanon, my bride"}, ...]` (`"end"` on the last line); the start of each from `lyrics.txt` |
 | `notes` | `"syllables"` (default with `syllables.json`): one note per syllable, see below; `"pitch"`: the older way |
-| `melisma_s` | how long (s) the voice must hold a second pitch inside one syllable to write it as a second note (0.25) |
+| `melisma_s` | how long (s) the voice must hold a second pitch inside one syllable to write it as a second note (default `clip(0.42 * beat, 0.14, 0.26)`; 0.7 of it for a pitch the voice falls from into the main one, 1.2 for one it rises from, 2 for the slide into the next syllable's pitch) |
 | `hyphens` | syllables pyphen gets wrong, `{"Lebanon": "Leb-a-non"}` (it leaves many names whole; a possessive `s'` is always kept on the last syllable) |
 | `sections` | `[{"mark": "A", "t0": 17.0, "t1": 34.5, "repeat": 2}, ...]`, seconds of the recording; keep one pass of a part sung twice and mark it `repeat` |
 | a section's `key`, `mode`, `scale` | a section in another key than the song's (a chorus in B major after a stanza in D major): the key signature changes there, and its chords and its scale follow |
@@ -74,7 +79,8 @@ Checking: `show.py D [first bar] [last bar]` prints the sheet bar by bar (note, 
 - **One note per syllable.** A hymn sings almost every syllable on one note, so the notes are made from the syllables
   (`"notes": "syllables"`, the default once `syllables.json` exists): a syllable's pitch is the semitone its voice holds
   longest between its start and the next syllable, so the scoop into it and the slide out of it do not count; it gets a
-  second or third note only where the voice settles on another semitone for `melisma_s` (0.25 s) or more. Cutting the
+  second or third note only where the voice settles on another semitone for `melisma_s` or more (less or more by where
+  the pitch is, see "What 35 corrected sheets taught" below). Cutting the
   pitch line into notes first (`"notes": "pitch"`, the older way, then matched to the syllables by a dynamic programme)
   wrote passing slides and other voices as notes of their own: on "Come with Me from Lebanon" 82 notes for 59
   syllables, against 65 this way.
@@ -82,7 +88,9 @@ Checking: `show.py D [first bar] [last bar]` prints the sheet bar by bar (note, 
   rounding then flips between them (F♯ and G for one sung note). `crepe_melody.py` measures the offset on the sure
   frames and takes it out (it prints it; near 0 for a recording in tune).
 - **Octave and key.** A choir sings the melody in two octaves; the sheet writes one, and a held note on which the
-  tracker goes from the brothers to the sisters (an octave jump inside a syllable) stays one note. Out-of-key notes
+  tracker goes from the brothers to the sisters (an octave jump inside a syllable) stays one note. Between notes, a
+  raw interval up to a sixth is one voice and is kept as sung; a bigger one is taken as an octave jump of the tracker
+  and smoothed. Out-of-key notes
   are almost always slides, **unless a whole part is out of key**: then the part is in another key ("Bend Me to Thy
   Will": stanza in D major, chorus in B major, written flat as G/B/D/F sharp snapped into D major until the chorus got
   its own `key` and `scale`).
@@ -155,6 +163,24 @@ Measured across 474 syllables in six corrected songs (no manual `fix` entries):
 - **BS-RoFormer (`--roformer`)**: tested as an optional vocal stem upgrade — clearly helped solo-vocal + acoustic
   guitar (`BF352` pitch 74 % -> 81 %, onset 61 % -> 71 %), but was mixed on choir/harmony tracks (`BF355`) and quiet
   passages (`BF624`), so `htdemucs` stays the default.
+
+### What 35 corrected sheets taught (2026-12-20)
+
+`tune_notes.py` on 35 songs the user corrected by ear (2,740 matched syllables), before -> after: octave errors
+66 -> 46, other wrong pitches 266 -> 252, lost melisma notes 88 -> 80, extra ones 57 -> 58.
+- **A pitch's runs were cut up**: a pitch passing between two semitones (47.6 rounds to B for 20 ms inside a C) or a
+  few unvoiced frames split one sung note into runs each shorter than `melisma_s`. Blips under 30 ms are dropped and
+  runs of one semitone with up to 80 ms between them joined.
+- **Where a second pitch sits says what it is.** Labelled against the corrected sheets: a pitch held before the main one
+  that the voice *falls* from (C into B, A into G) was a real note about half the time from 0.7 `melisma_s` up; one it
+  *rises* from is a scoop more often (1.2); the last pitch of a syllable on the next syllable's pitch was a slide in 27
+  of 30 cases between 1 and 2 `melisma_s` (2); a short turn after the main pitch (B flat-C-B flat, under 1) was a slide
+  more often than a note, so it stays at 1 (add such a turn with a section's `fix` `"then"`).
+- **Real leaps were smoothed away.** The octave rule chose the smoothest line, so a sung F-B flat-G (down a fifth, up a
+  sixth) became a line a third apart an octave too high. Keeping raw intervals up to a sixth (a cost of 8 for changing
+  one) fixed most octave errors; what is left is mostly whole phrases an octave off, and a `range` whose floor is
+  above the melody (B flat3 for a line going down to F3 or G3: check the low notes against `range`). A lower default
+  floor for choirs, and a soft floor, were both tried and made it worse.
 
 ## Known limits
 
