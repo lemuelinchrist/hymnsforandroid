@@ -22,11 +22,13 @@ y, sr = librosa.load(d / 'stems/htdemucs/source/vocals.wav', sr=B.sample_rate, m
 model = B.get_model(with_star=False).to('cuda').eval(); tok = B.get_tokenizer(); aligner = B.get_aligner()
 out = []
 for i, ln in enumerate(lines):
-    text = ' ' + re.sub(r"[^A-Za-z' ]", ' ', ln['text'].replace('\u2019', "'")) + ' '   # a curly apostrophe is part of the word
+    text = ' ' + re.sub(r"[^A-Za-z'\- ]", ' ', ln['text'].replace('\u2019', "'")) + ' '   # a curly apostrophe is part of the word
+    # so is a hyphen between letters ("all-inclusive": one word on the sheet, cut there into syllables); any other goes
+    text = re.sub(r"(?<![A-Za-z])-|-(?![A-Za-z])", ' ', text)
     for wrong, right in cfg.get('words', {}).items():
         text = re.sub(' ' + re.escape(wrong) + ' ', ' ' + right + ' ', text, flags=re.I)
     written = text.split()                 # the words as written here (case from the line or the fix)
-    shown = [w.lower() for w in written]   # what the aligner gets
+    shown = [w.lower().replace('-', '') for w in written]   # what the aligner gets (letters and apostrophes)
     # from just before the line, but not back into the line before (its last word would take this line's first)
     t0 = max(0, ln['start'] - 0.6, out[-1]['end'] if out else 0)
     t1 = ln['end'] if cfg.get('lines') and 'end' in cfg['lines'][i] else (lines[i + 1]['start'] if i + 1 < len(lines) else ln['end'] + 1.0)
@@ -37,8 +39,10 @@ for i, ln in enumerate(lines):
     spans = aligner(em[0], tok(shown))
     fr = wav.shape[1] / em.shape[1] / sr
     for w, cw, sp in zip(shown, written, spans):
-        parts = hyphens[w].split('-') if w in hyphens else syllables(cw)
-        if w in hyphens and cw[:1].isupper(): parts[0] = parts[0][:1].upper() + parts[0][1:]
+        hk = cw.lower() if cw.lower() in hyphens else w   # "hyphens" may name the word with its hyphen or without
+        parts = (hyphens[hk].split('-') if hk in hyphens else
+                 [p for part in cw.split('-') for p in syllables(part)])   # a compound: each part on its own
+        if hk in hyphens and cw[:1].isupper(): parts[0] = parts[0][:1].upper() + parts[0][1:]
         # pyphen cuts a possessive off as its own syllable ("li-on-s'"): it belongs to the last one
         while len(parts) > 1 and re.fullmatch(r"'?s?'?", parts[-1]):
             last = parts.pop(); parts[-1] += last

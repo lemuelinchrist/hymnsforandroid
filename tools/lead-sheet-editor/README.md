@@ -32,7 +32,12 @@ file may hold hand edits. The page draws with the app's own Verovio (`app/src/ma
   are all at hand at once. The keys mean notes: ↑ ↓, A–G, 3–7, N, S, T, R, Delete. Chords: **H** opens the chord box,
   **Alt** + A–G starts one, **Alt** + 1–7 puts a chord of the key, **[** and **]** go to the chord before and after,
   **Alt ←** / **Alt →** (or **{** and **}**, or the **← / →** buttons beside the chord box) move the chord to the note before or after,
-  **Alt Delete** removes it. The side panel has the chord builder and a card for each hand.
+  **Alt Delete** removes it. Words move the same way: **Alt Shift ←** / **Alt Shift →** (or **<** and **>**, or the
+  **← / →** buttons beside the word box, or *Move word* in the toolbar) move the chosen syllable, or all the chosen
+  ones, to the sung note before or after (rests and tied notes are passed over). A syllable in the way moves on with
+  it, up to the first melisma note, which takes up the shift, so the words after that stay put; the note left behind
+  becomes a melisma note of the word before (`M.shiftWords`; each verse on its own). The side panel has the chord
+  builder and a card for each hand.
 - **The sheet** in the middle, the **side panel** on the right (the chosen note, the hands, notes between the editors).
 - **Bottom**: the player, then **the recording** as one bar across the whole width (play / pause, ▶ From this note,
   speed, Follow, **Go to this note**, and a long slider to jump anywhere in the song: grey lines are the places set by

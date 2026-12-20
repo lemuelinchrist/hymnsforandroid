@@ -10,6 +10,32 @@ let count = 0;
 function test(name, fn) { fn(); count++; console.log('ok  ' + name); }
 
 
+test('shiftWords: a syllable moves a note, the ones in its way move on up to a melisma note, rests and ties are passed', () => {
+  const mk = spec => spec.split(' ').map(x => x === 'r' ? {p: null, d: 2} : x === '^' ? {p: 60, d: 2, tie: true} : {p: 60, d: 2, w: [x === '_' ? '' : x]});
+  const words = ns => ns.map(n => n.p == null ? 'r' : n.tie ? '^' : (n.w[0] || '_')).join(' ');
+  let ns = mk('We are learn- _ ing Christ');               // "learn-" one note early: to the right, into the melisma note
+  assert.deepStrictEqual(M.shiftWords(ns, 2, 2, 1), {a: 3, b: 3, pushed: 0});
+  assert.strictEqual(words(ns), 'We are _ learn- ing Christ');
+  ns = mk('We are learn- ing _ Christ');                   // "are" to the right pushes "learn- ing" up to the melisma note
+  assert.deepStrictEqual(M.shiftWords(ns, 1, 1, 1), {a: 2, b: 2, pushed: 2});
+  assert.strictEqual(words(ns), 'We _ are learn- ing Christ');
+  assert.deepStrictEqual(M.shiftWords(ns, 2, 2, -1), {a: 1, b: 1, pushed: 0});   // and back
+  assert.strictEqual(words(ns), 'We are _ learn- ing Christ');
+  ns = mk('the Bo- _ dy r of Christ _');                     // a chosen run moves as one, over a rest
+  assert.deepStrictEqual(M.shiftWords(ns, 3, 5, 1), {a: 5, b: 6, pushed: 1});   // "Christ" is pushed into the melisma note
+  assert.strictEqual(words(ns), 'the Bo- _ _ r dy of Christ');
+  ns = mk('life ^ _ The');                                  // a tied note takes no word
+  assert.deepStrictEqual(M.shiftWords(ns, 0, 0, 1), {a: 2, b: 2, pushed: 0});
+  assert.strictEqual(words(ns), '_ ^ life The');
+  ns = mk('a b c');                                         // no free note that way: nothing changes
+  assert.strictEqual(M.shiftWords(ns, 0, 0, 1), null);
+  assert.strictEqual(M.shiftWords(ns, 0, 0, -1), null);
+  assert.strictEqual(words(ns), 'a b c');
+  ns = [{p: 60, d: 2, w: ['one', 'a']}, {p: 60, d: 2, w: ['', 'b']}, {p: 60, d: 2, w: ['two', '']}];   // each verse on its own
+  M.shiftWords(ns, 0, 0, 1);
+  assert.deepStrictEqual(ns.map(n => n.w), [['', ''], ['one', 'a'], ['two', 'b']]);
+});
+
 test('clearLow: low close intervals open up, octaves of the bass and fifths stay', () => {
   assert.deepStrictEqual(M.clearLow([36, 43, 48]), [36, 43, 48]);          // C2 G2 C3: a fifth and the bass's octave
   assert.deepStrictEqual(M.clearLow([36, 40, 43]), [36, 43, 52]);          // C2 E2 G2: the third is too low, E goes up an octave

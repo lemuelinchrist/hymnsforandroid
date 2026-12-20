@@ -37,6 +37,11 @@ Checking: `show.py D [first bar] [last bar]` prints the sheet bar by bar (note, 
 `grid.py D <seconds> [<seconds> ...]` prints the raw sung pitch per eighth for each stanza side by side (one time per stanza, the same sung beat in each), with the strongest pitches of the vocals stem: it uses neither the words nor the octave rule, so it shows what the sheet got wrong where all stanzas went wrong alike;
 `check_by_ear.py D melody_crepe` writes a stereo file with the vocals left and the melody as a plain tone right;
 `roll.py D <from s> <to s> melody_crepe` draws a piano roll (`roll.png`).
+`triplets.py D` lists the half bars of `leadsheet.json` the recording may sing as a quarter-note triplet (three
+onsets in two beats with a short first gap), for the ear: the sheet's eighth grid cannot write one. It is a list to
+listen to, not a detector: on the 17 triplets of five corrected sheets it found 9 and flagged 14 other half bars of 301,
+because singers put both rhythms in between (see its docstring). A figure flagged each time it comes back, or in both
+passes of a repeated part, is the strong case (BF367: 7 times "King-dom of God").
 
 Measuring a rule change: `tune_notes.py [D ...] [-v]` runs `make_sheet.py` (with `NOTES_DUMP`: it writes nothing into
 the folder) on every song in `temp/transcribe/` the user corrected (`leadsheet.json`) and counts, per matched syllable,
@@ -135,7 +140,12 @@ rules with six corrected songs (`tune_chords.py`):
 - **Syllables**: pyphen leaves "rivers", "Jerusalem", "Above" whole and cuts "Baby-lon" short, so a same-pitch syllable
   pair became one long note and the syllables after it slipped. `syllabify.py` cuts by vowel groups when pyphen finds
   fewer (ri-vers, Je-ru-sa-lem, A-bove, Ba-by-lon): onset 85 % -> 90 %, onset+pitch 80 % -> 85 %. A curly apostrophe
-  was turned into a space ("Lord s"): fixed.
+  was turned into a space ("Lord s"): fixed. The vowel count took the final e of "comes", "makes", "rule", "whole" for a
+  syllable ("be-co-mes", "ru-le": an extra note, and the words after it an eighth late; BF367): a final e is silent
+  also after a vowel + l and before an s (not after a hiss: pla-ces, nor in ta-bles); 23 of the 804 words of the
+  transcribed songs changed, all to the right split.
+  `align_words.py` turned a hyphen into a space, so "all-inclusive" came out as two words on the sheet ("all
+  in-clu-sive") and its "hyphens" entry never matched: a hyphen between letters now stays (one word, cut there).
 - **Still missed**: two sixteenths on one syllable (E F on "and", "us", "re-") come out as one quarter (shorter than
   `melisma_s`); a verse that has the tune of another verse should be compared with it note by note (the stanza
   repeats), and these are where the user's corrections went.
@@ -184,6 +194,6 @@ Measured across 474 syllables in six corrected songs (no manual `fix` entries):
 
 ## Known limits
 
-- Rhythm is snapped to eighths: dotted rhythms and triplets need checking.
+- Rhythm is snapped to eighths: dotted rhythms and triplets need checking (`triplets.py` lists the likely triplets).
 - Where voices overlap (call and answer, a descant) the line can jump between voices.
 - A short instrumental part with no singing gives no notes; leave it out of the sections.

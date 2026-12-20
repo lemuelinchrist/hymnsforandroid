@@ -159,6 +159,41 @@
     }
     return notes;
   }
+  // ---- moving words: the syllables of notes a..b one sung note to the left (dir -1) or right (+1). A rest or a tied note
+  // holds no word and is passed over. A syllable in the way moves on with them, up to the first note with no syllable (a
+  // melisma note), which takes up the shift, so the words after it stay where they are; the note the chosen syllables
+  // leave becomes a melisma note of the word before. Each verse moves on its own. Changes notes and returns where the
+  // chosen syllables are now ({a, b}, and how many other syllables moved: pushed), or null (no free note that way).
+  function shiftWords(notes, a, b, dir) {
+    var sung = function (i) { return notes[i] && notes[i].p != null && !notes[i].tie; };
+    var word = function (i, v) { return (notes[i].w && notes[i].w[v]) || ''; };
+    var idx = [], nv = 1, m = 0, i, v, k;
+    for (i = dir > 0 ? a : b; i >= 0 && i < notes.length; i += dir) if (sung(i)) idx.push(i);
+    while (m < idx.length && idx[m] >= a && idx[m] <= b) m++;   // the chosen sung notes come first
+    if (!m || idx.length <= m) return null;
+    notes.forEach(function (n) { if (n.w && n.w.length > nv) nv = n.w.length; });
+    var free = [], pushed = 0;
+    for (v = 0; v < nv; v++) {
+      var any = false;
+      for (k = 0; k < m; k++) if (word(idx[k], v)) any = true;
+      if (!any) { free.push(-1); continue; }   // this verse has no word in the chosen notes: left alone
+      for (k = m; k < idx.length && word(idx[k], v); k++);
+      if (k >= idx.length) return null;
+      free.push(k);
+    }
+    if (free.every(function (f) { return f < 0; })) return null;
+    for (v = 0; v < nv; v++) {
+      if (free[v] < 0) continue;
+      pushed = Math.max(pushed, free[v] - m);
+      for (k = free[v]; k > 0; k--) {
+        var n = notes[idx[k]]; n.w = n.w || [];
+        while (n.w.length <= v) n.w.push('');
+        n.w[v] = word(idx[k - 1], v);
+      }
+      notes[idx[0]].w[v] = '';
+    }
+    return dir > 0 ? {a: idx[1], b: idx[m], pushed: pushed} : {a: idx[m], b: idx[1], pushed: pushed};
+  }
   function triplets(notes) {   // event index -> {k: 0..2, S, W (written length), at (index of the first)}
     var out = {};
     for (var i = 0; i + 2 < notes.length; i++) {
@@ -2214,5 +2249,5 @@
     chordSpans: chordSpans, chordFit: chordFit, parsePattern: parsePattern, patternText: patternText, voicing: voicing, styles: styles,
     findStyle: findStyle, styleName: styleName, rightHand: rightHand, fillUnder: fillUnder, chordsOnBeat: chordsOnBeat,
     accompany: accompany, accompanyOn: accompanyOn, barMei: barMei, leftHand: leftHand, sliceEvents: sliceEvents, replaceRange: replaceRange,
-    toMei: toMei, expandPlayOrder: expandPlayOrder, countLabel: countLabel, playList: playList, melodyVel: melodyVel, fillVel: fillVel, leftDyn: leftDyn, expressChorale: expressChorale, fixTriplets: fixTriplets, triplets: triplets, tripSplit: tripSplit, TRIP: TRIP, timing: timing};
+    toMei: toMei, expandPlayOrder: expandPlayOrder, countLabel: countLabel, playList: playList, melodyVel: melodyVel, fillVel: fillVel, leftDyn: leftDyn, expressChorale: expressChorale, fixTriplets: fixTriplets, shiftWords: shiftWords, triplets: triplets, tripSplit: tripSplit, TRIP: TRIP, timing: timing};
 });
