@@ -18854,7 +18854,7 @@ INSERT INTO hymns VALUES('BF631',NULL,NULL,NULL,'O how deep and how far-reaching
 INSERT INTO hymns VALUES('BF632',NULL,NULL,NULL,'Once I was an empty man,','BF','C Major','Gospel',NULL,'632','Testimony',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF543',NULL,NULL,'Lord, today I love You.','Every day’s a new beginning.','BF','D Major','Experience of Christ',NULL,'543','Loving Him',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF544',NULL,NULL,NULL,'He who overcomes,','BF','D Major','Scriptures for Singing',NULL,'544',NULL,NULL,NULL,NULL,'Revelation 3:12,',NULL,NULL,'He who overcomes (Revelation 3:12)');
-INSERT INTO hymns VALUES('BF547',NULL,NULL,NULL,'But an hour is coming,','BF','Bb Major','Scriptures for Singing',NULL,'547',NULL,NULL,NULL,NULL,'John 4:23-24,',NULL,NULL,'In spirit and truthfulness (John 4:23-24)');
+INSERT INTO hymns VALUES('BF547',NULL,NULL,NULL,'But an hour is coming,','BF','Bb Major','Scriptures for Singing',NULL,'547',NULL,'4/4','1112152166511666',NULL,'John 4:23-24,',NULL,NULL,'In spirit and truthfulness (John 4:23-24)');
 INSERT INTO hymns VALUES('BF549',NULL,NULL,NULL,'O dear Lord, have your way','BF','C Major','Consecration',NULL,'549','Yielding to the Lord',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF550',NULL,NULL,'God is my strength and song,','Jehovah is a man of war,','BF','Bb Major','Scriptures for Singing',NULL,'550',NULL,NULL,NULL,NULL,'Exodus 15:1-18,',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF551',NULL,NULL,NULL,'The Triune God is one in essence','BF','D Major','Experience of God',NULL,'551',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);
