@@ -58,6 +58,23 @@ The names of the books and a new person's first book are read by `build.py` from
 (`app/src/main/res/values-*/strings.xml`), so adding a language there needs a language in `i18n.js` and `strings.js` too.
 A new text: use `tr('English text')` and add its four translations to `strings.js`.
 
+## Simplify: Original, Medium, Easy
+
+`simplify.js`. A classic hymn with its four voices has two sets of chords in its MEI: the Original (named from the voices) and
+the hand-made Medium (`<harm type="medium">`). **Easy** is worked out from Medium in the viewer, nothing is stored: plain triads
+(no slash bass, sevenths left out, a colour chord becomes the main chord nearest to it) and a chord a guitar can strum: at most
+one chord a bar in 3/4, 3/2, 9/8 and 2/4, at most two in 4/4, 2/2, 4/2, 6/8, 6/4 and 12/8, changing only on the bar's first
+beat or its middle. Each slot takes, of the Medium chords that sound in it, the one that best holds the melody (the note on the
+slot's first beat counts most; the chord that goes on from before wins a tie), so a chord written on the last beat of a bar
+that carries into the next moves to the next bar's first beat. One exception, anywhere in the hymn: **V to I**, when the I comes
+on a slot's first beat (or is the hymn's last chord), keeps its V on the V's own beat (the classic hymns' cadence, and an easy
+change to strum); not an I V I inside one bar (a neighbour, not a cadence), and at most one chord more than the bar's slots allow
+(where two would crowd a bar, the V that ends a phrase wins). Every chord is on a beat, and the hymn ends on its last chord. No
+chord is added that Medium does not have.
+`node tools/web/tests/simplify.mjs E12 E1` shows sheets bar by bar (Original/Medium chords, Medium, Easy); `--stats` the
+chords a bar per level over all English sheets (2026-12-20: Medium 1.79, Easy 1.06). The **guitar sheet** opens on Easy
+(Medium can be chosen and is kept for the guitar apart from the piano's level); what plays is the Medium chords at every level.
+
 ## The sheet toolbar
 
 In front, what is used most: **Piano | Guitar**, **Chords only** (hides the staff: chords over the words, for
@@ -65,7 +82,7 @@ guitarists and for those who read only chords; a sheet that is playing keeps its
 Staff + Numbered notes, Numbered notes; shown as 簡譜/简谱 in Chinese; see "Jianpu" below), the key (**−** and **+**), **Both hands**, the zoom, and **⤢ Sheet only, for a music stand** (the
 sheet alone has ✕ back to the lyrics there). The rest is in **⋯**: **Edit chords** (for players who reharmonize; `E`),
 **Original chords** once the sheet has edits (a dot on ⋯ while it is on; `O`), **Original key and size** after a change,
-**Chords only** (piano sheet; the guitar sheet has it as a button), **Simplify chords** (guitar sheet; the piano sheet has a Simplify button instead; Original, Medium or Easy, with a dot on ⋯ while it is on), **Light paper** in the dark theme, **Print** and **Save MIDI**. **Print** prints the sheet alone as it is shown (the key, Chords only, Both hands, edited
+**Chords only** (piano sheet; the guitar sheet has it as a button), **Simplify chords** (guitar sheet; the piano sheet has a Simplify button instead; Original, Medium or Easy on the piano sheet, Medium or Easy on the guitar sheet, which opens on Easy and keeps its own choice; a dot on ⋯ while the level is not the sheet's usual one: Medium on the piano, Easy on the guitar), **Light paper** in the dark theme, **Print** and **Save MIDI**. **Print** prints the sheet alone as it is shown (the key, Chords only, Both hands, edited
 chords), black on white: `sheet.js` lays the music out a page wide in page-high pieces that fit A4 and Letter, so no
 line of music is cut between pages (it does so for the browser's own printing too), and `sheet.css` leaves the rest of
 the page out (`html.print-sheet`). The hymn page has no print button of its own (the browser's Print still gives the

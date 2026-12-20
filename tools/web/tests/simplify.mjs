@@ -13,9 +13,11 @@ function read(xml) {
   const sig = (/key\.sig="([^"]*)"/.exec(sd) || [0, '0'])[1], m = /^(\d+)([sf])?$/.exec(sig), f = m ? +m[1] * (m[2] === 'f' ? -1 : 1) : 0;
   const sharp = 'fcgdaeb'.slice(0, Math.max(0, f)), flat = 'beadgcf'.slice(0, Math.max(0, -f));
   const bars = [];
+  const voiced = /<harm\b[^>]*type="medium/.test(xml);   // a four-part sheet: its Medium chords, as the viewer gives them to Simplify
   for (const mm of xml.matchAll(/<measure\b[^>]*>([\s\S]*?)<\/measure>/g)) {
     const body = mm[1], events = []; let t = 0;
-    for (const e of body.matchAll(/<(note|rest)\b([^>]*?)\/?>/g)) {
+    const tune = (/<layer\b[^>]*>([\s\S]*?)<\/layer>/.exec(body) || [0, ''])[1];   // the first voice: the melody
+    for (const e of tune.matchAll(/<(note|rest)\b([^>]*?)\/?>/g)) {
       const at = Object.fromEntries([...e[2].matchAll(/([\w.:]+)="([^"]*)"/g)].map((x) => [x[1], x[2]]));
       const len = unit / +at.dur * (at.dots === '1' ? 1.5 : 1);
       let pc = null;
@@ -24,9 +26,11 @@ function read(xml) {
         const alt = a ? ({s: 1, f: -1, n: 0, x: 2, ss: 2, ff: -2}[a] || 0) : sharp.includes(l) ? 1 : flat.includes(l) ? -1 : 0;
         pc = ((NAT[l] + alt) % 12 + 12) % 12;
       }
-      events.push({onset: 1 + t, len, pc}); t += len;
+      if (at.grace) continue;
+      events.push({onset: 1 + t, len, pc, mel: true}); t += len;
     }
-    const chords = [...body.matchAll(/<harm\b[^>]*tstamp="([^"]*)"[^>]*>([^<]*)<\/harm>/g)].map((h) => [+h[1], h[2]]);
+    const chords = [...body.matchAll(/<harm\b([^>]*)>([^<]*)<\/harm>/g)]
+      .filter((h) => !voiced || /type="medium/.test(h[1])).map((h) => [+(/tstamp="([^"]*)"/.exec(h[1]) || [0, 1])[1], h[2]]);
     bars.push({unit, count, len: t, events, chords, fifths: f});
   }
   return bars;

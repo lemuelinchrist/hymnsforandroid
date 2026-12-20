@@ -124,7 +124,7 @@ Index: `hymn_tunes_hymn (hymn_id, ord)` and `hymn_tunes_tune (tune)`.
 
 ## 6. Printed second tunes: hand-built sheets (2026-12-07)
 
-Tools: `tools/tune-sheets/` (`make_sheet.py` builds an `<hymn>_a1.mei` from a spec in `printed/<hymn>_a1.py`; `print_heads.py` lists the note heads of a page photo; `register_printed.py` adds the `extra_tunes.tsv` and `hymn_tunes` rows). Original = the printed notes with chords named from them; Medium = hand-made, slightly fewer chords; Easy is derived.
+Tools: `tools/tune-sheets/` (`make_sheet.py` builds an `<hymn>_a1.mei` from a spec in `printed/<hymn>_a1.py`; `print_heads.py` lists the note heads of a page photo; `register_printed.py` adds the `extra_tunes.tsv` and `hymn_tunes` rows). Original = the printed notes with chords named from them; Medium = hand-made, slightly fewer chords; Easy is derived (at most a chord a bar in 3/4, two in 4/4, plus the V of a V to I; the guitar sheet's default; `tools/web/README.md`, "Simplify").
 Built (22 sheets): E326, E393, E339, E355, E407, E413, E425, E460, E466, E526, E533, E567, E662, E718, E810, E874, E881, E81, E927, E955, E632 (same music as E425).
 Built since: E501_a1 and E1403_a1 (same music as E554, made with `tools/tune-sheets/copy_sheet.py`), E1170_a1 (hand-built; `make_sheet.py` now supports ties across bars and chorus labels via `LABELS`).
 

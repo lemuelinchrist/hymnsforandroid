@@ -1,7 +1,7 @@
 // Simpler chords for the piano sheet ("Simplify" in the toolbar, two levels). Only what is shown changes: the sheet, its
 // chord edits and what plays stay as they are. Pure functions on plain bars, so that it runs in node as well (tests/simplify.mjs).
 //
-// A bar is {unit, count, len, events: [{onset, len, pc}], chords: [[tstamp, text]], fifths}: the meter, the bar's length, its
+// A bar is {unit, count, len, events: [{onset, len, pc, mel}], chords: [[tstamp, text]], fifths}: the meter, the bar's length, its
 // melody notes (pitch class, in the meter's unit from beat 1), its chords, as sheet.js scanBars reads them, and the key signature.
 //
 // The chords are weighed by what they do in the key (2026-11-27). The main chords, on the 1st, 2nd, 4th, 5th and 6th degrees
@@ -12,8 +12,17 @@
 //   Medium   light touch-ups: the same chords at the same places, in a simple shape (a triad or a plain seventh) with their
 //            slash bass; a chord equal to the one before it is not written again. (Until 2026-11-28 a bar had at most three
 //            changes; no more.) A sheet with its four voices has hand-made Medium chords and does not use this (sheet.js levelOf).
-//   Easy     plain triads in root position, no slash bass; each main chord and secondary dominant at its place; a colour chord
-//            becomes the main chord that shares most of its notes and holds the melody best.
+//   Easy     plain triads in root position, no slash bass; a colour chord becomes the main chord that shares most of its notes
+//            and holds the melody best. Since 2026-12-20 also a chord a guitar can strum (the guitar sheet opens on Easy): at most
+//            one chord a bar where the bar has three beats (3/4, 3/2, 9/8) or two short ones (2/4), at most two in a bar of four
+//            (4/4, 2/2, 4/2, 6/8, 6/4, 12/8), changing only on the bar's first beat or its middle (beat 3 in 4/4, 4 in 6/8). Each
+//            slot takes, of the chords that sound in it, the one that holds its melody best (the note on the slot's first beat
+//            above all; the chord that goes on from before when it holds it as well), so a chord written on the last beat of a
+//            bar that goes on into the next (an anticipation: D, then A on beat 3 under the note that leads into the next bar)
+//            moves to the next bar's first beat. One exception: V to I, where the I comes on a slot's first beat (or is the
+//            hymn's last chord), keeps its V on the V's own beat, anywhere in the hymn (the classic hymns' cadence, an easy change
+//            to strum); not an I V I inside one bar, and one chord more than the slots at most. Every chord is on a beat, the hymn
+//            ends on its last chord, and no chord is added that the sheet does not have.
 
 export const LEVELS = ['medium', 'easy'];
 
@@ -95,8 +104,7 @@ export function simplifyBars(bars, level, skip) {
   // the melody under a chord: [pitch class, weight in quarters]
   const melody = (x) => {
     const b = bars[x.bar], notes = [];
-    b.events.forEach((e) => {
-      if (e.pc == null) return;
+    melodyEvents(b).forEach((e) => {
       const a = (e.onset - 1) * 4 / b.unit, z = a + e.len * 4 / b.unit, w = Math.min(z, x.to) - Math.max(a, x.from);
       if (w > 1e-6) notes.push([e.pc, w * (Math.abs(a - x.from) < 1e-6 ? 1.5 : 1)]);
     });
@@ -159,17 +167,7 @@ export function simplifyBars(bars, level, skip) {
       x.out = (c.pc === x.c.pc ? x.c.spell : spellPc(c.pc)) + SUFFIX[c.type];
       x.pcOut = c.pc;
     });
-    // a chord shorter than a beat goes on in the one before it (one change a beat at most), but a V that resolves to I stays
-    const beatQ = (b) => (b.unit === 8 && b.count % 3 === 0 && b.count > 3 ? 1.5 : b.unit === 2 ? 2 : 1);
-    let last = null;
-    flat.forEach((x, k) => {
-      if (x.unknown) { last = null; return; }
-      const next = flat[k + 1], short = x.to - x.from < beatQ(bars[x.bar]) - 1e-6 && x.from > 1e-6;
-      const cadence = x.pcOut === (key.tonic + 7) % 12 && next && !next.unknown && next.pcOut === key.tonic && x.to - x.from >= beatQ(bars[x.bar]) / 2 - 1e-6;
-      if (short && !cadence && last) x.out = last.out;
-      else last = x;
-    });
-    kept.forEach((k) => { if (k) k.res = k.res.filter((x, j) => j === 0 || x.out !== k.res[j - 1].out); });
+    return easyBars(bars, flat, key, skip, out);
   }
 
   // the chords of each bar, written where they change
@@ -181,6 +179,152 @@ export function simplifyBars(bars, level, skip) {
     const orig = bars[i].chords.slice().sort((p, q) => p[0] - q[0]);
     if (texts.length !== orig.length || texts.some(([t, o], j) => o !== orig[j][1] || t !== orig[j][0])) out[i] = texts;
     before = texts.length ? texts[texts.length - 1][1] : before;
+  });
+  return out;
+}
+
+// ---- Easy: a chord a slot (2026-12-20) ----
+
+// the slots of a bar, in quarters from its start: one, or two (the bar's first beat and its middle) in a bar of four beats
+// (4/4, 4/2, 12/8), of two long ones (2/2, 6/8) or of six (6/4); a short bar (a pickup) is one slot
+function slotsOf(b) {
+  const full = b.count * 4 / b.unit, lenQ = b.len * 4 / b.unit;
+  const compound = b.unit === 8 && b.count % 3 === 0 && b.count > 3;
+  const pulses = compound ? b.count / 3 : b.count;
+  const two = pulses % 2 === 0 && full >= 3 - 1e-6 && lenQ >= full - 1e-6;
+  return two ? [0, full / 2] : [0];
+}
+const pulseQ = (b) => (b.unit === 8 && b.count % 3 === 0 && b.count > 3 ? 1.5 : 4 / b.unit);
+
+// the melody of the sheet: the notes of its first voice (a four-part sheet also lists the alto, tenor and bass: mel false)
+const melodyEvents = (b) => b.events.filter((e) => e.pc != null && e.mel !== false);
+
+function easyBars(bars, flat, key, skip, out) {
+  // where each bar starts, in quarters from the start of the hymn
+  const start = [];
+  let at = 0;
+  bars.forEach((b) => { start.push(at); at += b.len * 4 / b.unit; });
+  const end = at;
+  const barred = (i) => skip.has(i) || !bars[i].chords.every(([, t]) => shapeOf(t));   // an edited bar, or a chord this cannot read: as it is
+
+  // the chords in Easy shape on the hymn's time line: {from, to, out, pc}
+  const line = [];
+  flat.forEach((x) => {
+    if (x.unknown || x.bar == null) return;
+    const from = start[x.bar] + x.from;
+    if (line.length && line[line.length - 1].out === x.out) return;
+    line.push({from, out: x.out, pc: x.pcOut});
+  });
+  line.forEach((c, k) => { c.to = k + 1 < line.length ? line[k + 1].from : end; });
+  if (!line.length) return out;
+  const inEffect = (t) => { let c = null; for (const x of line) { if (x.from <= t + 1e-6) c = x; else break; } return c; };
+  const pcsOf = (text) => { const c = shapeOf(text); return c ? tones(c) : []; };
+
+  // the melody notes, on the same time line: {from, to, pc}
+  const notes = [];
+  bars.forEach((b, i) => melodyEvents(b).forEach((e) => {
+    const from = start[i] + (e.onset - 1) * 4 / b.unit;
+    notes.push({from, to: from + e.len * 4 / b.unit, pc: e.pc});
+  }));
+
+  // per bar, the chords of its slots: [[quarter in the bar, chord text]]
+  const chosen = bars.map(() => null);
+  let prev = null;   // the chord that sounds before this slot
+  bars.forEach((b, i) => {
+    if (barred(i)) { const c = inEffect(start[i] + b.len * 4 / b.unit - 1e-6); prev = c ? c.out : null; return; }
+    const lenQ = b.len * 4 / b.unit, pq = pulseQ(b), slots = slotsOf(b), res = [];
+    slots.forEach((s0, k) => {
+      const a = start[i] + s0, z = start[i] + (k + 1 < slots.length ? slots[k + 1] : lenQ);
+      if (z - a < 1e-6) return;
+      const cands = [];
+      const cur = inEffect(a);
+      if (cur) cands.push(cur.out);
+      line.forEach((c) => { if (c.from > a + 1e-6 && c.from < z - 1e-6 && !cands.includes(c.out)) cands.push(c.out); });
+      if (!cands.length) return;
+      const score = (text) => {
+        const t = pcsOf(text);
+        let sc = 0;
+        notes.forEach((n) => {
+          const w = Math.min(n.to, z) - Math.max(n.from, a);
+          if (w < 1e-6) return;
+          const on = n.from - start[i];
+          const weight = Math.abs(n.from - a) < 1e-6 || n.from < a ? 3 : Math.abs(on / pq - Math.round(on / pq)) < 1e-6 ? 1.5 : 1;   // the slot's first note (or the one held into it) counts most
+          sc += (t.includes(n.pc) ? 1 : -1) * w * weight;
+        });
+        line.forEach((c) => { if (c.out === text) sc += 0.5 * Math.max(0, Math.min(c.to, z) - Math.max(c.from, a)); });   // how long it sounds here
+        if (text === prev) sc += 0.75;   // a chord that goes on is no change
+        if (cur && text === cur.out) sc += 0.25;
+        return sc;
+      };
+      let best = cands[0], bestScore = score(best);
+      cands.slice(1).forEach((c) => { const v = score(c); if (v > bestScore + 1e-9) { best = c; bestScore = v; } });
+      if (best !== prev) res.push([s0, best]);
+      prev = best;
+    });
+    chosen[i] = res;
+  });
+
+  const barAt = (t) => bars.findIndex((b, i) => start[i] <= t + 1e-6 && t < start[i] + b.len * 4 / b.unit - 1e-6);
+  // the chord the reader sees at a time, and before a bar (from the bars worked out so far; a bar left as it is, its own last chord)
+  const shownBefore = (i) => {
+    for (let j = i - 1; j >= 0; j--) {
+      if (chosen[j] && chosen[j].length) return chosen[j][chosen[j].length - 1][1];
+      if (!chosen[j] && bars[j].chords.length) return null;
+    }
+    return null;
+  };
+  const shownAt = (t) => {
+    const i = barAt(t);
+    if (i < 0 || !chosen[i]) return null;
+    let c = shownBefore(i);
+    chosen[i].forEach(([s0, x]) => { if (start[i] + s0 <= t + 1e-6) c = x; });
+    return c;
+  };
+
+  const last = line[line.length - 1];
+  const lastBar = barAt(last.from);
+
+  // V to I (2026-12-20: the classic hymns' cadence, and an easy change to strum): where the I comes on a slot's first beat (a
+  // bar's first beat or its middle), the V before it is shown on its own beat even where the slot did not keep it. An I that
+  // comes on a weak beat and goes on into the next bar is an anticipation: it moves to the next bar as any chord does.
+  const dom = (key.tonic + 7) % 12;
+  const cap = (j) => slotsOf(bars[j]).length + 1;   // one chord more than the slots allow, at most (the last cadence's bar too)
+  const changes = (j) => chosen[j].filter((x, i, r) => (i === 0 ? shownBefore(j) !== x[1] : x[1] !== r[i - 1][1])).length;
+  for (let k = line.length - 2; k >= 0; k--) {   // from the end: the V that ends a phrase first, where two would crowd a bar
+    const v = line[k], one = line[k + 1];
+    if (v.pc !== dom || one.pc !== key.tonic) continue;
+    const ib = barAt(one.from), vb = barAt(v.from);
+    if (ib < 0 || vb < 0 || barred(ib) || barred(vb) || !chosen[ib] || !chosen[vb] || ib - vb > 1) continue;
+    if (one !== last && !slotsOf(bars[ib]).some((s0) => Math.abs(start[ib] + s0 - one.from) < 1e-6)) continue;   // the I on a weak beat (the hymn's last chord is always an arrival)
+    if (shownAt(one.from) !== one.out || shownAt(one.from - 1e-3) === v.out) continue;   // the slot chose another chord there, or the V is shown
+    if (ib === vb && shownAt(v.from - 1e-3) === one.out) continue;   // I V I in one bar: the V is a neighbour, not a cadence
+    const pq = pulseQ(bars[vb]), q = Math.floor((v.from - start[vb]) / pq + 1e-6) * pq, at = start[vb] + q;   // on its beat, where a guitar strums
+    if (at >= one.from - 1e-6) continue;
+    const saved = [chosen[vb], chosen[ib]];
+    // the V from its beat up to the I, the I where it comes
+    for (const j of new Set([vb, ib])) chosen[j] = chosen[j].filter(([s0]) => { const t = start[j] + s0; return t < at - 1e-6 || t > one.from - 1e-6; });
+    chosen[vb] = chosen[vb].concat([[q, v.out]]).sort((x, y) => x[0] - y[0]);
+    if (!chosen[ib].some(([s0]) => Math.abs(start[ib] + s0 - one.from) < 1e-6)) chosen[ib] = chosen[ib].concat([[one.from - start[ib], one.out]]).sort((x, y) => x[0] - y[0]);
+    if (changes(vb) > cap(vb) || changes(ib) > cap(ib)) { chosen[vb] = saved[0]; chosen[ib] = saved[1]; }
+  }
+  for (let j = 0; j < chosen.length; j++) if (chosen[j]) chosen[j] = chosen[j].filter((x, i, r) => (i === 0 ? shownBefore(j) !== x[1] : x[1] !== r[i - 1][1]));
+
+  // the hymn ends on its last chord (its home chord), where the sheet has it
+  if (lastBar >= 0 && chosen[lastBar] && !barred(lastBar)) {
+    const res = chosen[lastBar], shownLast = res.length ? res[res.length - 1][1] : shownBefore(lastBar);
+    if (shownLast !== last.out) {
+      const pq = pulseQ(bars[lastBar]), q = Math.floor(Math.max(0, last.from - start[lastBar]) / pq + 1e-6) * pq;   // on its beat
+      chosen[lastBar] = res.filter(([s0]) => s0 < q - 1e-6).concat([[q, last.out]]);
+    }
+  }
+
+  // written as tstamps; a bar is listed when its chords differ from the sheet's
+  chosen.forEach((res, i) => {
+    if (!res) return;
+    const b = bars[i];
+    const texts = res.map(([q, x]) => [Math.round((1 + q * b.unit / 4) * 1000) / 1000, x]);
+    const orig = b.chords.slice().sort((p, q) => p[0] - q[0]);
+    if (texts.length !== orig.length || texts.some(([t, o], j) => o !== orig[j][1] || Math.abs(t - orig[j][0]) > 1e-6)) out[i] = texts;
   });
   return out;
 }

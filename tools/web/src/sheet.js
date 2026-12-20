@@ -256,21 +256,23 @@ function scanBars(doc) {
   };
   const scanBar = (m) => {
     const bar = {el: m, unit, count, events: [], len: 0, fifths};
-    const walk = (e, start, factor) => {
+    // mel: the note is in the first layer of the first staff (the tune; a four-part sheet has the alto, tenor and bass in the others)
+    const walk = (e, start, factor, mel = true) => {
       let onset = start;
+      let nth = 0;
       kids(e).forEach((c) => {
         const name = c.localName;
         if (name === 'note' || name === 'rest' || name === 'space') {
           const dur = parseInt(c.getAttribute('dur') || '4', 10), dots = parseInt(c.getAttribute('dots') || '0', 10);
           const len = unit / dur * (2 - Math.pow(0.5, dots)) * factor;
-          bar.events.push({id: xmlId(c), onset, len, pc: name === 'note' ? pcOf(c) : null});
+          bar.events.push({id: xmlId(c), onset, len, pc: name === 'note' ? pcOf(c) : null, mel});
           onset += len;
         } else if (name === 'tuplet') {
-          onset = walk(c, onset, factor * parseInt(c.getAttribute('numbase') || '2', 10) / parseInt(c.getAttribute('num') || '3', 10));
+          onset = walk(c, onset, factor * parseInt(c.getAttribute('numbase') || '2', 10) / parseInt(c.getAttribute('num') || '3', 10), mel);
         } else if (name === 'beam') {
-          onset = walk(c, onset, factor);
+          onset = walk(c, onset, factor, mel);
         } else if (name === 'staff' || name === 'layer') {
-          const end = walk(c, 1, factor);
+          const end = walk(c, 1, factor, mel && nth++ === 0);
           if (name === 'layer') bar.len = Math.max(bar.len, end - 1);
         }
       });
@@ -356,7 +358,10 @@ function applyEdits(doc, bars, edits) {
 // (isVoiced) has two sets of chords: the Original ones, named from the voices as they sound (<harm> with no type), and the Medium
 // ones, hand-made (<harm type="medium">). Original shows the four parts with their chords; Medium and Easy show the melody with
 // the Medium chords (Easy simplified from them by simplify.js). Any other sheet has one set: Medium and Easy are worked out from it.
+// The guitar sheet has its own choice, state.guitarLevel: Easy (the default, '': a chord a bar or half bar, to strum) or Medium;
+// never Original (2026-12-20). What plays is the Medium chords at every level.
 export function levelOf(state) {
+  if (state && state.guitar) return state.guitarLevel === 'medium' ? 'medium' : 'easy';
   const v = state && state.simplify;
   return v === 'original' || v === 'easy' ? v : 'medium';
 }
@@ -440,7 +445,7 @@ export class SheetView {
     this.credit = el('footer', 'sheet-credit');   // where the sheet is from, as in the Android viewer
     root.append(this.head, this.music, this.tail, this.verses, this.credit);
 
-    this.state = {guitar: false, shift: 0, staff: true, scale: DEFAULT_SCALE, original: false, hands: false, simplify: '', jianpu: ''};
+    this.state = {guitar: false, shift: 0, staff: true, scale: DEFAULT_SCALE, original: false, hands: false, simplify: '', guitarLevel: '', jianpu: ''};
     this.jianpu = null;            // the melody in jianpu (jianpu.js readJianpu) while it is shown, else null
     this.jianpuShown = '';         // how: 'both' (under the chords, above the staff) or 'only' (the digits without the staff)
     this.piano = null;             // how the hands play when state.hands is on (piano.js: {lh, rh}); the app sets it
@@ -667,7 +672,7 @@ export class SheetView {
       xml = tk.getMEI();
       tk.setOptions({transpose: ''});
     }
-    const voiced = this.voiced, level = state.guitar && voiced && levelOf(state) === 'original' ? 'medium' : levelOf(state);   // (the guitar sheet: Medium's chords at most)
+    const voiced = this.voiced, level = levelOf(state);   // (the guitar sheet: Easy or Medium, never Original)
     // what sounds always has the Medium chords: a style made from the Original chords sounds crude. The level only decides whether the
     // written voices play (sheetplayer.js: Original plays them, Medium and Easy play the melody with the Medium chords or a style)
     this.soundXml = voiced ? new XMLSerializer().serializeToString(chordLevel(parseXml(xml), 'medium')) : xml;

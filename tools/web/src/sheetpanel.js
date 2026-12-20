@@ -19,7 +19,7 @@ forgetOldChoices();   // the choices kept under their old names (piano.js SAVED)
 // jianpu (Staff for everyone until a reader picks jianpu: then it opens every hymn). Transposition is per hymn (in the URL only).
 const JIANPU = ['', 'both', 'only'];
 function sheetPrefs() {
-  return Object.assign({guitar: false, staff: true, scale: DEFAULT_SCALE, hands: false, melody: false, simplify: '', jianpu: ''}, store.get('sheet', {}));
+  return Object.assign({guitar: false, staff: true, scale: DEFAULT_SCALE, hands: false, melody: false, simplify: '', guitarLevel: '', jianpu: ''}, store.get('sheet', {}));
 }
 
 // pane: the element to fill. o:
@@ -54,6 +54,7 @@ export function createSheetPanel(pane, o) {
     hands: !!prefs.hands,
     melody: !!prefs.melody,   // playing the melody alone (the dock's Melody): apart from Both hands, which only shows the left hand on the sheet
     simplify: ['medium', 'easy'].includes(prefs.simplify) ? prefs.simplify : '',   // Medium (the default, ''), Easy; Original is for this hymn only (sheet.js levelOf)
+    guitarLevel: prefs.guitarLevel === 'medium' ? 'medium' : '',   // the guitar sheet's own: Easy (the default, ''), or Medium
     jianpu: p.has('j') ? (JIANPU.includes(p.get('j')) ? p.get('j') : '') : (JIANPU.includes(prefs.jianpu) ? prefs.jianpu : ''),
   };
   // Original (the four voices) is a choice for the hymn at hand: it is not kept, the next hymn opens at the level that was kept before
@@ -61,7 +62,7 @@ export function createSheetPanel(pane, o) {
   let levelForced = false;   // Edit chords put a four-voice sheet at Medium: that is not the reader's own choice, so it is not kept
   const keep = () => {
     if (state.simplify !== 'original' && !levelForced) keptLevel = state.simplify;
-    store.set('sheet', {guitar: state.guitar, staff: state.staff, scale: state.scale, hands: state.hands, melody: state.melody, simplify: keptLevel, jianpu: state.jianpu});
+    store.set('sheet', {guitar: state.guitar, staff: state.staff, scale: state.scale, hands: state.hands, melody: state.melody, simplify: keptLevel, guitarLevel: state.guitarLevel, jianpu: state.jianpu});
   };
 
   const btn = (label, title, onclick, cls = '') => h('button', {type: 'button', class: 'tb ' + cls, title, 'aria-label': title, onclick}, label);
@@ -77,9 +78,11 @@ export function createSheetPanel(pane, o) {
   // (just "Chords" under 400 px, where there is no room for more: sheet.css)
   const bStaff = btn([h('span', {class: 'full'}, tr('Chords only')), h('span', {class: 'short'}, tr('Chords'))], tr('Show or hide the staff (H)'), () => set({staff: !state.staff}), 'toggle');
   // "Simplify" (piano sheet; the guitar sheet keeps Chords only and has Simplify in ⋯): simpler chords on the sheet, a choice of
-  // Original, Medium and Easy (simplify.js)
-  const simplifyMenu = (anchor) => popupMenu(anchor, [['original', tr('Original')], ['medium', tr('Medium')], ['easy', tr('Easy')]].map(([level, label]) =>
-    ({icon: 'edit', label, checked: levelOf(state) === level, disabled: level === 'original' && !view.voiced, run: () => set({simplify: level})})), 'sheet-menu');
+  // Original, Medium and Easy (simplify.js); the guitar sheet has its own choice of Medium and Easy (its default), kept apart
+  const simplifyMenu = (anchor) => popupMenu(anchor, [['original', tr('Original')], ['medium', tr('Medium')], ['easy', tr('Easy')]]
+    .filter(([level]) => !(state.guitar && level === 'original')).map(([level, label]) =>
+      ({icon: 'edit', label, checked: levelOf(state) === level, disabled: level === 'original' && !view.voiced,
+        run: () => set(state.guitar ? {guitarLevel: level === 'medium' ? 'medium' : ''} : {simplify: level})})), 'sheet-menu');
   const bSimple = btn(tr('Simplify'), tr('Simpler chords on the sheet'), () => simplifyMenu(bSimple), 'toggle');
   bSimple.setAttribute('aria-haspopup', 'menu');
   // Jianpu (簡譜, numbered notation, jianpu.js): the staff alone, the digits under the chords above it, or the digits alone; the choice
@@ -314,7 +317,7 @@ export function createSheetPanel(pane, o) {
     if (on && dock) dock.show('hidden');
     if (on) {
       // a sheet with its four voices is edited at its Medium level: those are the chords that are changed (Original is named from the voices)
-      const level = view.voiced && levelOf(state) !== 'medium' ? {simplify: 'medium'} : {};
+      const level = view.voiced && levelOf({...state, guitar: false}) !== 'medium' ? {simplify: 'medium'} : {};   // (the piano's level: editing leaves the guitar sheet)
       if (level.simplify) levelForced = true;
       Object.assign(state, {guitar: false, staff: true, original: false}, level);
       if (!editor) {
@@ -365,7 +368,7 @@ export function createSheetPanel(pane, o) {
     bJianpu.hidden = !!view.chordsOnly;   // a sheet of chords over the words has no melody
     bJianpu.setAttribute('aria-pressed', String(state.staff && !!state.jianpu));
     bHands.setAttribute('aria-pressed', String(!!state.hands));
-    bMore.classList.toggle('dot', !!state.original || (levelOf(state) !== 'medium' && !!view.chorale));   // the original chords are shown: a mark on ⋯, where to turn it off
+    bMore.classList.toggle('dot', !!state.original || (levelOf(state) !== (state.guitar ? 'easy' : 'medium') && !!view.chorale));   // not the sheet's usual chords: a mark on ⋯, where to turn it off
     bDown.disabled = state.shift <= -MAX_SHIFT;
     bUp.disabled = state.shift >= MAX_SHIFT;
     bZoomOut.disabled = state.scale <= MIN_SCALE;
