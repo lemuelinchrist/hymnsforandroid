@@ -120463,7 +120463,6 @@ INSERT INTO link VALUES(185280,'NS191','soundcloud','Chicago Saints','https://so
 INSERT INTO link VALUES(185281,'BF452','soundcloud','Chicago Saints','https://soundcloud.com/joseph-huang-11/unto-him-that-hath-thou-givest',3,'Miscellaneous Recordings',NULL,'Joseph Huang','Unto Him That Hath Thou Givest');
 INSERT INTO link VALUES(185282,'BF547','soundcloud','Chicago Saints','https://soundcloud.com/joseph-huang-11/john-4-23-24',2,'Miscellaneous Recordings',NULL,'Joseph Huang','John 4 23 - 24');
 INSERT INTO link VALUES(185283,'BF636','soundcloud','Chicago Saints','https://soundcloud.com/joseph-huang-11/arise-my-soul-alt-alt-tune',1,'Miscellaneous Recordings',NULL,'Joseph Huang','Arise, My Soul (Alt. Alt. Tune)');
-INSERT INTO link VALUES(185284,'NS1018','soundcloud','Chicago Saints','https://soundcloud.com/joseph-huang-11/2-corinthians-1-20-22',1,'Miscellaneous Recordings',NULL,'Joseph Huang','2 Corinthians 1 20 - 22');
 INSERT INTO link VALUES(185285,'BF639','soundcloud','Chicago Saints','https://soundcloud.com/joseph-huang-11/13-hebrews-medley',1,NULL,NULL,'Joseph Huang','13 Hebrews Medley');
 INSERT INTO link VALUES(185286,'NS378','youtube','FTTM Graduates','https://www.youtube.com/watch?v=EgUEsaZgtIE',2,NULL,NULL,NULL,'A LIFE OF NO REGRETS');
 CREATE TABLE IF NOT EXISTS "hymn_tunes" (
