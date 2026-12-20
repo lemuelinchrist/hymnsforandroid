@@ -34336,10 +34336,10 @@ INSERT INTO stanza VALUES('CB483','2','Nabanhaw ko uban ni Cristo,<br/>Kabalaan 
 INSERT INTO stanza VALUES('CB483','3','Nabuhi ko uban ni Cristo,<br/>Nag-una S’ya, mosunod ko;<br/>Sa gapos ko natangtangan na,<br/>Kaugalingon patay na, busa<br/>Himayaong Dios!<br/>',NULL,17290,3);
 INSERT INTO stanza VALUES('CB483','4','Nabuhi ko alang kang Cristo,<br/>Mga bahin ’yang masugo,<br/>Di’s kasugoan, kondi’s grasya,<br/>Imbis sala, S’ya ang maghari.<br/>Himayaong Dios!<br/>',NULL,17291,4);
 INSERT INTO stanza VALUES('CB483','5','Magtubo ko diha ni Cristo,<br/>Di na’s butang ikaulaw;<br/>Bunga lunlon pagkabalaan,<br/>Kinabuhing dayon sangputan,<br/>Himayaong Dios!<br/>',NULL,17292,5);
-INSERT INTO stanza VALUES('CB486','1','Giisip namatay ubang Jesus,<br/>Nabuhi na’s bag-ong kinabuhi;<br/>Jesus tutokan hangtud’s himaya,<br/>Sa matag gutlo Imoha ako.<br/>Matag gutlo ampingan’s gugma N’ya,<br/>May kinabuhi gikan’s itaas;<br/>Jesus tutokan hangtud’s himaya,<br/>Sa matag gutlo, Imoha ako.<br/>2 Moaway S’ya alang sa matarung,<br/>Sa tigiay S’yay makigbisug gyud;<br/>Puti gyung bandila ’yang ituboy,<br/>Matag gutlo bantayan N’ya ako.<br/>',NULL,17293,1);
-INSERT INTO stanza VALUES('CB486','3','Wa gyuy pagsulayng di S’ya mag-uban,<br/>Wa gyuy luwan nga di N’ya pas-anon,<br/>Way kasubong di ka N’ya duyogan,<br/>Matag gutlo Iyang giatiman.<br/>',NULL,17294,2);
-INSERT INTO stanza VALUES('CB486','4','Wa gyuy kasakit o agulo ba,<br/>Luhang motulo, o danguyngoy ta,<br/>Kakuyaw ba nga didto sa trono<br/>Matag gutlo gihunahuna N’ya.<br/>',NULL,17295,3);
-INSERT INTO stanza VALUES('CB486','5','Way kaluyahong di mabati N’ya,<br/>Way sakit nga di Niya ma-ayo;<br/>Matag gutlo lisud ba’g hayahay,<br/>Manlul’was ko magpabilin nako.<br/>',NULL,17296,4);
+INSERT INTO stanza VALUES('CB486','1','Giisip namatay ubang Jesus,<br/>Nabuhi na’s bag-ong kinabuhi;<br/>Jesus tutokan hangtud’s himaya,<br/>Sa matag gutlo Imoha ako.<br/>',NULL,17293,1);
+INSERT INTO stanza VALUES('CB486','3','Wa gyuy pagsulayng di S’ya mag-uban,<br/>Wa gyuy luwan nga di N’ya pas-anon,<br/>Way kasubong di ka N’ya duyogan,<br/>Matag gutlo Iyang giatiman.<br/>',NULL,17294,4);
+INSERT INTO stanza VALUES('CB486','4','Wa gyuy kasakit o agulo ba,<br/>Luhang motulo, o danguyngoy ta,<br/>Kakuyaw ba nga didto sa trono<br/>Matag gutlo gihunahuna N’ya.<br/>',NULL,17295,5);
+INSERT INTO stanza VALUES('CB486','5','Way kaluyahong di mabati N’ya,<br/>Way sakit nga di Niya ma-ayo;<br/>Matag gutlo lisud ba’g hayahay,<br/>Manlul’was ko magpabilin nako.<br/>',NULL,17296,6);
 INSERT INTO stanza VALUES('CB487','1','Nalansang ko sa krus uban ni Cristo,<br/>Sa unod natangtangan ako;<br/>Karon nabuhi uban sa Ginoo,<br/>Sa kinabuhi’s pagkabanhaw!<br/>',NULL,17297,1);
 INSERT INTO stanza VALUES('CB487','chorus','Nalansang sa Krus, Ginoo ug ako,<br/>Sa Calvario, sa Calvario,<br/>Uban Niya nabuhi’s pagkabanhaw,<br/>Magpabilin gyud N’ya.<br/>',NULL,17298,2);
 INSERT INTO stanza VALUES('CB488','1','Gipakita Mong misteryo,<br/>Uban Nimo namatay ko;<br/>Way laing paagi’g gahum<br/>Nga ako magmadaugon.<br/>',NULL,17299,1);
@@ -34683,10 +34683,10 @@ INSERT INTO stanza VALUES('CB602','4','Pagkasuod! Pagkaduol!<br/>Dios na-kinabuh
 INSERT INTO stanza VALUES('CB602','5','Katingad-an! Espiritu!<br/>Dios na-kinabuhi’s tawo!<br/>Laing dagway sab S’ya sa Dios,<br/>Nailang Espiritu;<br/>Nagtuto, nagdasig sa tawo,<br/>Nagbalay’s sulod nila.<br/>',NULL,17637,5);
 INSERT INTO stanza VALUES('CB602','6','Kahimaya! Kabililhon!<br/>Maila ang Trinidad!<br/>Amahan nianhi’s Anak,<br/>Anak na-Espiritu.<br/>Tawo masudlan’s Espiritu,<br/>Dios ma-kinabuhi n’ya.<br/>',NULL,17638,6);
 INSERT INTO stanza VALUES('CB602','7','Misteryoso, tinuod gyud!<br/>Dios kanako nisulod!<br/>Nianhi, nausa nako,<br/>Aron makinabuhi.<br/>Hallelujah! Hallelujah!<br/>Di mohunong’s pagdayeg!<br/>',NULL,17639,7);
-INSERT INTO stanza VALUES('CB608','1','Tulo’y persona, usa’g pagkamao<br/>Ang Amahan, Anak, ug Esp’ritu.<br/>Pinaagi’s Esp’ritu diha’s Anak<br/>Dios nisulod sa pagkatawo ta!<br/>Dios Trinidad, karon atong tanan!<br/>Katingad-an! O himaya!<br/>Diosnong Gasa di mahurot nato!<br/>Pagkalabaw! Pagkaayo!<br/>2 Pagkadato sa Amahang tinubdan<br/>Sa tanang atong gipahimuslan!<br/>Kabulahan, naato kining tanan,<br/>Magamit ta hangtud’s kahangturan.<br/>',NULL,17640,1);
-INSERT INTO stanza VALUES('CB608','3','Ang Anak pagpadayag sa Amahan,<br/>Diha’s unod nipuyo’s katawhan!<br/>Buhat’s katubsanan pagkagamhanan,<br/>Nausa sa Dios kita nga tanan!<br/>',NULL,17641,2);
-INSERT INTO stanza VALUES('CB608','4','Espiritu m’oy pagsulod sa Anak,<br/>Kinabuhi kanato isangkap.<br/>Espiritu ta ug Espiritu N’ya,<br/>Katingad-ang nasagol, nausa!<br/>',NULL,17642,3);
-INSERT INTO stanza VALUES('CB608','5','Matuod gyud Dios karon Espiritu,<br/>Matandog, masinati na nato;<br/>Na-usa ta ka espiritu sa Dios,<br/>Sama N’ya’s kinabuhi sa bug-os!<br/>',NULL,17643,4);
+INSERT INTO stanza VALUES('CB608','1','Tulo’y persona, usa’g pagkamao<br/>Ang Amahan, Anak, ug Esp’ritu.<br/>Pinaagi’s Esp’ritu diha’s Anak<br/>Dios nisulod sa pagkatawo ta!<br/>',NULL,17640,1);
+INSERT INTO stanza VALUES('CB608','3','Ang Anak pagpadayag sa Amahan,<br/>Diha’s unod nipuyo’s katawhan!<br/>Buhat’s katubsanan pagkagamhanan,<br/>Nausa sa Dios kita nga tanan!<br/>',NULL,17641,4);
+INSERT INTO stanza VALUES('CB608','4','Espiritu m’oy pagsulod sa Anak,<br/>Kinabuhi kanato isangkap.<br/>Espiritu ta ug Espiritu N’ya,<br/>Katingad-ang nasagol, nausa!<br/>',NULL,17642,5);
+INSERT INTO stanza VALUES('CB608','5','Matuod gyud Dios karon Espiritu,<br/>Matandog, masinati na nato;<br/>Na-usa ta ka espiritu sa Dios,<br/>Sama N’ya’s kinabuhi sa bug-os!<br/>',NULL,17643,6);
 INSERT INTO stanza VALUES('CB609','1','Daygon Ka sa misteryo Mo,<br/>Makakontak gyud ko Nimo;<br/>Kanhi di gyud Ka maduol,<br/>Karon Espiritu nang duol.<br/>',NULL,17644,1);
 INSERT INTO stanza VALUES('CB609','2','Amahan, Anak, Espiritu,<br/>Dios, dayong kinabuhi ko;<br/>Kanako sangkap Kang hingpit,<br/>Kinaiya Mo maambit.<br/>',NULL,17645,2);
 INSERT INTO stanza VALUES('CB609','3','Dios mao ang Espiritu,<br/>Daw hangin niabot nako;<br/>Ni’ni masinatian ko<br/>Katingad-an N’yang misteryo.<br/>',NULL,17646,3);
@@ -116979,6 +116979,10 @@ INSERT INTO stanza VALUES('BF635','3','Oh, wonder of all wonders,<br/>That throu
 INSERT INTO stanza VALUES('BF635','chorus','Oh, make me understand it,<br/>Help me to take it in,<br/>What it meant to Thee, the Holy One,<br/>To bear away my sin,<br/>To bear away my sin.<br/>',NULL,434815,6);
 INSERT INTO stanza VALUES('BF635','4','Then melt my heart, O Savior,<br/>Bend me, yea, break me down,<br/>Until I own Thee Conqueror,<br/>And Lord and Sov’reign crown,<br/>And Lord and Sov’reign crown.<br/>',NULL,434816,7);
 INSERT INTO stanza VALUES('BF635','chorus','Oh, make me understand it,<br/>Help me to take it in,<br/>What it meant to Thee, the Holy One,<br/>To bear away my sin,<br/>To bear away my sin.<br/>',NULL,434817,8);
+INSERT INTO stanza VALUES('CB608','chorus','Dios Trinidad, karon atong tanan!<br/>Katingad-an! O himaya!<br/>Diosnong Gasa di mahurot nato!<br/>Pagkalabaw! Pagkaayo!<br/>',NULL,434818,2);
+INSERT INTO stanza VALUES('CB608','2','Pagkadato sa Amahang tinubdan<br/>Sa tanang atong gipahimuslan!<br/>Kabulahan, naato kining tanan,<br/>Magamit ta hangtud’s kahangturan.<br/>',NULL,434819,3);
+INSERT INTO stanza VALUES('CB486','chorus','Matag gutlo ampingan’s gugma N’ya,<br/>May kinabuhi gikan’s itaas;<br/>Jesus tutokan hangtud’s himaya,<br/>Sa matag gutlo, Imoha ako.<br/>',NULL,434820,2);
+INSERT INTO stanza VALUES('CB486','2','Moaway S’ya alang sa matarung,<br/>Sa tigiay S’yay makigbisug gyud;<br/>Puti gyung bandila ’yang ituboy,<br/>Matag gutlo bantayan N’ya ako.<br/>',NULL,434821,3);
 CREATE TABLE IF NOT EXISTS "link"
 (
 	"id" INTEGER NOT NULL,
