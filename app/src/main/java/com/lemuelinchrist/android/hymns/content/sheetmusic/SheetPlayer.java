@@ -16,6 +16,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.webkit.WebViewAssetLoader;
 import androidx.webkit.WebViewClientCompat;
+import com.lemuelinchrist.android.hymns.content.soundcloud.SoundCloudPlayer;
 import com.lemuelinchrist.android.hymns.logbook.ChordEdits;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -107,6 +108,7 @@ public final class SheetPlayer {
      */
     public void play(String sheetId, @Nullable Options options, @Nullable Listener l) {
         if (sheetId == null || !SHEET_ID.matcher(sheetId).matches()) return;
+        SoundCloudPlayer.pauseIfActive();   // one player at a time
         handler.removeCallbacks(dropWebView);
         if (listener != l) tellStopped();
         listener = l;

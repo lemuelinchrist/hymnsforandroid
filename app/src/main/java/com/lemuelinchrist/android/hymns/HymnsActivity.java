@@ -27,6 +27,7 @@ import androidx.preference.PreferenceManager;
 import androidx.viewpager.widget.ViewPager;
 import com.lemuelinchrist.android.hymns.content.OnLyricVisibleListener;
 import com.lemuelinchrist.android.hymns.content.OtherLanguagesSection;
+import com.lemuelinchrist.android.hymns.content.soundcloud.SoundCloudBar;
 import com.lemuelinchrist.android.hymns.dao.SearchIndex;
 import com.lemuelinchrist.android.hymns.search.SearchActivity;
 import com.lemuelinchrist.android.hymns.settings.SettingsActivity;
@@ -57,6 +58,9 @@ public class HymnsActivity extends AppCompatActivity implements OnLyricVisibleLi
     private boolean preferenceChanged = true;
     private HymnDrawer hymnDrawer;
     private static HymnSwitcher hymnSwitcher;
+    private SoundCloudBar soundCloudBar;
+    private int navigationBarHeight;   // the system's navigation bar (edge to edge): the bottom things stay above it
+    private int soundCloudBarHeight;   // the SoundCloud bar's, 0 when it is gone
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -81,13 +85,9 @@ public class HymnsActivity extends AppCompatActivity implements OnLyricVisibleLi
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.root_layout), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
 
-            // keep the back-to-hymn button above the navigation bar
-            View backButton = findViewById(R.id.back_to_hymn);
-            if (backButton != null) {
-                ViewGroup.MarginLayoutParams margins = (ViewGroup.MarginLayoutParams) backButton.getLayoutParams();
-                margins.bottomMargin = Math.round(16 * getResources().getDisplayMetrics().density) + systemBars.bottom;
-                backButton.setLayoutParams(margins);
-            }
+            // keep the back-to-hymn button and the SoundCloud bar above the navigation bar
+            navigationBarHeight = systemBars.bottom;
+            layoutBottom();
 
             // Dynamically set the height of the status bar scrim
             View statusScrim = findViewById(R.id.status_bar_scrim);
@@ -191,6 +191,46 @@ public class HymnsActivity extends AppCompatActivity implements OnLyricVisibleLi
         mDrawerLayout.setDrawerListener(mDrawerToggle);
         setDisplayConfig();
         hymnSwitcher=this;
+        soundCloudBar = new SoundCloudBar(this, findViewById(R.id.soundcloudBar), px -> {
+            soundCloudBarHeight = px;
+            layoutBottom();
+        });
+    }
+
+    /**
+     * The bottom of the screen: the SoundCloud bar above the navigation bar (at most 660 dp wide, centred, on a wide
+     * screen), the pages ending above it, and the back-to-hymn button above both.
+     */
+    private void layoutBottom() {
+        float density = getResources().getDisplayMetrics().density;
+        int gap = Math.round(10 * density);
+        View bar = findViewById(R.id.soundcloudBar);
+        if (bar != null) {
+            ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) bar.getLayoutParams();
+            lp.bottomMargin = gap + navigationBarHeight;
+            int widthDp = getResources().getConfiguration().screenWidthDp;
+            lp.width = widthDp > 680 ? Math.round(660 * density) : ViewGroup.LayoutParams.MATCH_PARENT;
+            bar.setLayoutParams(lp);
+        }
+        int barRoom = soundCloudBarHeight > 0 ? soundCloudBarHeight + gap : 0;
+        View pages = findViewById(R.id.hymn_fragment_viewpager);
+        if (pages != null && pages.getPaddingBottom() != barRoom) pages.setPadding(0, 0, 0, barRoom);
+        View backButton = findViewById(R.id.back_to_hymn);
+        if (backButton != null) {
+            ViewGroup.MarginLayoutParams margins = (ViewGroup.MarginLayoutParams) backButton.getLayoutParams();
+            margins.bottomMargin = Math.round(16 * density) + navigationBarHeight + barRoom;
+            backButton.setLayoutParams(margins);
+        }
+    }
+
+    /** A hymn number tapped in the SoundCloud bar's queue: that hymn opens, and Back returns to the one being read. */
+    public void openHymnFromSoundCloud(String hymnId) {
+        try {
+            selectedHymnGroup = HymnGroup.getHymnGroupFromID(hymnId);
+            hymnBookCollection.switchToHymnAndRememberChoice(hymnId);
+        } catch (NoSuchHymnGroupException e) {
+            Log.w(getClass().getSimpleName(), "no such hymn: " + hymnId);
+        }
     }
 
     /**
@@ -385,11 +425,13 @@ public class HymnsActivity extends AppCompatActivity implements OnLyricVisibleLi
         super.onConfigurationChanged(newConfig);
         // refresh screen when screen orientation changes
         hymnBookCollection.refresh();
+        layoutBottom();
     }
 
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        if (soundCloudBar != null) soundCloudBar.release();
         if (sharedPreferences != null) {
             sharedPreferences.unregisterOnSharedPreferenceChangeListener(this);
         }

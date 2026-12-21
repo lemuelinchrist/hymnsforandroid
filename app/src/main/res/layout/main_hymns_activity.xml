@@ -63,6 +63,17 @@
                     app:autoSizeTextType="uniform"
                     app:autoSizeMinTextSize="9sp"
                     app:autoSizeMaxTextSize="15sp"/>
+
+            <!-- the SoundCloud bar (content/soundcloud/SoundCloudBar): while a queue of SoundCloud recordings plays,
+                 above the pages; HymnsActivity keeps it above the navigation bar and the pages clear of it -->
+            <include
+                    layout="@layout/soundcloud_bar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|center_horizontal"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginRight="10dp"
+                    android:layout_marginBottom="10dp"/>
         </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
         <!-- the book drawer: a header, the books (HymnDrawer: Recent, All books) and a link to the Hymn Books setting -->

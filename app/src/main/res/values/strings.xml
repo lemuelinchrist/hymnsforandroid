@@ -421,4 +421,18 @@
     <string name="lyricFiller" translatable="false">
         ##1##\nGlory be to God the Father,\nAnd to Christ the Son,\nGlory to the Holy Spirit-\nEver One.\n\n##2##\nAs we view the vast creation,\nPlanned with wondrous skill,\nSo our hearts would move to worship,\nAnd be still.\n\n##3##\nBut, our God, how great Thy yearning\nTo have sons who love\nIn the Son e\'en now to praise Thee,\nLove to prove!\n\n##4##\n\'Twas Thy thought in revelation,\nTo present to men\nSecrets of Thine own affections,\nTheirs to win.\n\n##5##\nSo in Christ, through His redemption\n(Vanquished evil powers!)\nThou hast brought, in new creation,\nWorshippers!\n\n##6##\nGlory be to God the Father,\nAnd to Christ the Son,\nGlory to the Holy Spirit\nEver One.\n\n\n</string>
 
+    <!-- the SoundCloud bar (content/soundcloud) -->
+    <string name="soundcloud_name" translatable="false">SoundCloud</string>
+    <string name="soundcloud_play">Play</string>
+    <string name="soundcloud_pause">Pause</string>
+    <string name="soundcloud_previous">Previous</string>
+    <string name="soundcloud_next">Next</string>
+    <string name="soundcloud_close">Close the player</string>
+    <string name="soundcloud_show_queue">Show the queue</string>
+    <string name="soundcloud_queue">Queue</string>
+    <string name="soundcloud_album_count">%1$s · %2$d</string>
+    <string name="soundcloud_open_hymn">Open hymn %1$s</string>
+    <string name="soundcloud_offline">SoundCloud needs an internet connection</string>
+    <string name="soundcloud_error">This recording could not be played</string>
+
 </resources>

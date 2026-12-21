@@ -38,7 +38,9 @@ displayed, how search works, how navigation works), the screens, and the sheet-m
 ## 1. Product summary
 
 A fully **offline** digital hymnal for the hymns used in the Lord's recovery, in 31 books (languages and
-collections). No account, no network calls, no tracking, no permissions.
+collections). No account, no tracking. The only network use is the SoundCloud bar (§7.7), when the reader taps a
+SoundCloud recording; for it the Android app asks the `INTERNET` and `ACCESS_NETWORK_STATE` permissions (normal
+permissions: granted at install, no prompt). Everything else works without a network.
 
 Features:
 
@@ -355,7 +357,7 @@ The hymns of a book, in reading/swipe order: `SELECT no FROM hymns WHERE hymn_gr
      line is the **publisher** (`label`: who made the recording: NYCYPCD, Living Stream Ministry, TWGBR, Hymn CDs, the group of a "Playlist (by Group)",
      ...), else the **album** (`album`: the album or playlist), else the platform (`YouTube` / `SoundCloud`); the second line is the album
      after a publisher; after an album with no publisher, the `artist` when there is one, else the platform. The YouTube channel is never shown. When two links of one list (Recordings, Instrumental, or one New Tune's recordings) have the same first line, each gets its number in list order ("Saints' Singing 1", "Saints' Singing 2"); a first line that is alone stays as it is. An instrumental recording (`instrumental` = 1) also shows an
-     `Instrumental` pill badge (tinted with the book's accent colour) beside its first line so it stays visible even when a long title truncates. A tap opens the stored `url`. A link with neither a publisher nor an album is one a book's
+     `Instrumental` pill badge (tinted with the book's accent colour) beside its first line so it stays visible even when a long title truncates. A tap opens the stored `url`, except on a **sung SoundCloud recording**, which plays in the app's SoundCloud bar with the rest of its album (§7.7); its arrow is `▸` instead of `↗`, and a long press (Ctrl/Cmd-click on the web) opens it on SoundCloud as before. A link with neither a publisher nor an album is one a book's
      editor chose (the Spanish and German youth books): it is always shown. A hymn with **no** sung recording of its own shows those of the nearest
      hymn above it (parent, grandparent, ... up to 5 steps, never past a New Tune whose parent has another tune, §5.1); when that hymn is in another language (`HymnGroup.getLanguage`: English for E/BF/NS/CH,
      Chinese for the four Chinese books, the youth books and supplements in their main language) each sung first line starts with the language
@@ -539,6 +541,42 @@ Why a menu and not one action: lyrics with a link appended would make everyone w
 and a hidden long press for the link would go unnoticed.
 
 ---
+
+### 7.7 SoundCloud bar (playing SoundCloud recordings in the app)
+
+A tap on a sung SoundCloud recording in the links card (§6, item 6; not an instrumental, which is keyed by tune code,
+not by a hymn) plays it in the app:
+
+- **The queue**: the tapped recording first, then the album's other SoundCloud recordings in random order. The album
+  is the `link` rows of kind `soundcloud`, not instrumental, with the same `album` and the same `artist` (an album name
+  alone is not enough: "Day By Day" or "Scripture Songs" exist from more than one artist). A recording linked to more
+  than one hymn is in the queue once, with all its hymns, the hymn it was tapped on first. A recording with no album
+  plays alone. Only recordings the app links are in the queue, so every one of them belongs to a hymn of the app.
+- **The bar**: at the bottom of the hymn screen (a rounded card 10 dp from the edges, above the navigation bar, at most
+  660 dp wide, centred), over every hymn while the queue lasts: a 3 dp progress edge, the artwork, the hymn number in
+  its book's accent colour and the recording's title (from the `track` column, else SoundCloud's), the **credit line**,
+  then Previous, Play/Pause (a round button in the book's colour), Next and Close. The pages end above the bar and the
+  back-to-hymn button moves up over it. Previous goes back to the start of the recording, or to the one before when
+  it has played less than 3 s. When a recording ends the next one plays; after the last, the bar stays, paused.
+  Close stops it and the bar goes.
+- **Credit**: the credit line is always on the bar, first, so a narrow bar never cuts it: SoundCloud's cloud mark and
+  `SoundCloud` in SoundCloud's orange (opens the track on SoundCloud), then `·` and the artist as SoundCloud names
+  them (opens their SoundCloud page). The sound itself is SoundCloud's own embedded player (the Widget API), which
+  the queue shows.
+- **The queue sheet**: a tap on the title (or the artwork) opens it (Android: a bottom sheet; web: a panel above the
+  bar): the album's name, its artist and the number of recordings, SoundCloud's player, then every recording as a row:
+  its hymn number in a pill of the book's colour, and its title. The row playing is tinted and bold. A tap on a row
+  plays it; a tap on the hymn number opens that hymn (Back returns to the hymn being read) and closes the sheet.
+- **One player at a time**: the hymn's own players (Play, the jukebox, the sheet music viewer's playback) pause the
+  SoundCloud recording, and a SoundCloud recording that starts stops them.
+- **Background**: when the app goes to the background the recording pauses (there is no media service or lock-screen
+  control yet). A screen made again by a turn or a theme change does not count.
+- **No network**: a tap says `SoundCloud needs an internet connection` and nothing else changes; a recording that
+  cannot be played says `This recording could not be played` and the next one plays.
+- **Web app**: the same bar (`tools/web/src/soundcloud.js`) at the bottom of every screen of the app; it steps aside
+  (and keeps playing) while the chord editor or the piano panel is open, and the floating jukebox dock, the
+  back-to-hymn button and the toasts move up over it. A browser that does not let the sound start by itself (iPhone)
+  opens the queue after 4 s with `Tap play on the SoundCloud player to start`.
 
 ## 8. Navigation, history and favorites
 

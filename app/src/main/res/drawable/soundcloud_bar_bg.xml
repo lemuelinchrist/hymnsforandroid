@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The SoundCloud bar: a rounded card; SoundCloudBar sets its colour from the theme (hymnCardBackground) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="18dp"/>
+    <solid android:color="#FFFFFF"/>
+</shape>

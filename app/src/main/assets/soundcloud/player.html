@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- SoundCloud's embedded player (the Widget API) for the app's SoundCloud bar (content/soundcloud/SoundCloudPlayer.java).
+     The app calls scLoad/scPlay/scPause/scPrev; the page tells the app what the widget does through window.HymnsSoundCloud.
+     Shown in the bar's queue (so the people who made the recording are seen and linked), else played unseen. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+  iframe { display: block; width: 100%; height: 120px; border: 0; }
+</style>
+<script src="https://w.soundcloud.com/player/api.js"></script>
+</head>
+<body>
+<iframe id="sc" title="SoundCloud" allow="autoplay; encrypted-media" scrolling="no"></iframe>
+<script>
+  const app = window.HymnsSoundCloud;
+  const OPTIONS = {auto_play: true, visual: false, show_artwork: true, hide_related: true, show_comments: false,
+    show_user: true, show_reposts: false, show_teaser: false, buying: false, sharing: false, download: false};
+  const frame = document.getElementById('sc');
+  let widget = null;
+
+  function bindEvents() {
+    const E = SC.Widget.Events;
+    for (const ev of [E.PLAY, E.PAUSE, E.FINISH, E.ERROR, E.PLAY_PROGRESS]) widget.unbind(ev);
+    widget.bind(E.PLAY, () => { app.playing(); sendSound(); });
+    widget.bind(E.PAUSE, () => app.paused());
+    widget.bind(E.FINISH, () => app.finished());
+    widget.bind(E.ERROR, () => app.failed());
+    widget.bind(E.PLAY_PROGRESS, (e) => { app.progress(e.relativePosition || 0); });
+    sendSound();
+    // auto_play is not kept in a WebView: every recording loaded is one to play (a tap, or the one before ended)
+    widget.play();
+  }
+  // who made the recording and where it is, for the bar's credit line
+  function sendSound() {
+    widget.getCurrentSound((s) => {
+      if (!s) return;
+      const user = s.user || {};
+      app.sound(JSON.stringify({title: s.title || '', url: s.permalink_url || '', user: user.username || '',
+        userUrl: user.permalink_url || '', artwork: s.artwork_url || user.avatar_url || ''}));
+    });
+  }
+
+  window.scLoad = (url) => {
+    if (typeof SC === 'undefined') { app.failed(); return; }   // api.js did not load: no network
+    if (!widget) {
+      const params = Object.entries(OPTIONS).map(([k, v]) => k + '=' + v).join('&');
+      frame.src = 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(url) + '&' + params;
+      widget = SC.Widget(frame);
+      widget.bind(SC.Widget.Events.READY, bindEvents);
+    } else {
+      widget.load(url, Object.assign({}, OPTIONS, {callback: bindEvents}));
+    }
+  };
+  window.scPlay = () => { if (widget) widget.play(); };
+  window.scPause = () => { if (widget) widget.pause(); };
+  // back to the start of the recording, or to the one before when it has only just begun
+  window.scPrev = () => {
+    if (!widget) return;
+    widget.getPosition((ms) => { if (ms > 3000) widget.seekTo(0); else app.previous(); });
+  };
+</script>
+</body>
+</html>

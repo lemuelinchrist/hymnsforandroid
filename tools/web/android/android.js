@@ -31,6 +31,8 @@ if (params.get('paper') === 'light' && store.get('sheetPaper', undefined) === un
 
 // where the sheets come from: the app's assets, served over https (WebViewAssetLoader)
 const bridge = window.HymnsEdits;
+// the viewer starts to play: the app's SoundCloud bar pauses (one player at a time)
+Player.onStart(() => { if (bridge && bridge.playing) bridge.playing(); });
 setHost({
   verovio: () => 'verovio-toolkit-wasm.js',
   mei: async (id) => {

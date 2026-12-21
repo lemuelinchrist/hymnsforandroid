@@ -7,6 +7,7 @@ import android.database.sqlite.SQLiteDatabase;
 import android.util.Log;
 import com.lemuelinchrist.android.hymns.HymnDrawer;
 import com.lemuelinchrist.android.hymns.HymnGroup;
+import com.lemuelinchrist.android.hymns.content.soundcloud.SoundCloudPlayer;
 import com.lemuelinchrist.android.hymns.entities.Hymn;
 import com.lemuelinchrist.android.hymns.entities.HymnTune;
 import com.lemuelinchrist.android.hymns.entities.Recording;
@@ -17,6 +18,9 @@ import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * Created by lemuelcantos on 24/7/13.
@@ -238,6 +242,40 @@ public class HymnsDao {
             // none then
         }
         return recordings;
+    }
+
+    /**
+     * The SoundCloud recordings of an album (the same album and artist in the link table, not instrumental), each once
+     * with every hymn it is linked to, in hymn order: the SoundCloud bar's queue (SoundCloudPlayer.queueFor). Empty
+     * for a recording with no album.
+     */
+    public ArrayList<SoundCloudPlayer.Track> getAlbumTracks(String album, String artist) {
+        ArrayList<SoundCloudPlayer.Track> tracks = new ArrayList<>();
+        if (album == null || album.trim().isEmpty()) return tracks;
+        LinkedHashMap<String, List<String>> hymns = new LinkedHashMap<>();
+        Map<String, String[]> about = new HashMap<>();
+        try (Cursor cursor = database.rawQuery("select hymn_id, url, track, artist from link where kind = 'soundcloud'"
+                + " and album = ? and ifnull(artist, '') = ? and ifnull(instrumental, 0) = 0 order by hymn_id",
+                new String[]{album.trim(), artist == null ? "" : artist.trim()})) {
+            while (cursor.moveToNext()) {
+                String url = cursor.getString(1) == null ? "" : cursor.getString(1).trim();
+                if (url.isEmpty()) continue;
+                List<String> ids = hymns.get(url);
+                if (ids == null) {
+                    ids = new ArrayList<>();
+                    hymns.put(url, ids);
+                    about.put(url, new String[]{cursor.getString(2), cursor.getString(3)});
+                }
+                if (!ids.contains(cursor.getString(0))) ids.add(cursor.getString(0));
+            }
+        } catch (Exception e) {
+            // none then
+        }
+        for (Map.Entry<String, List<String>> e : hymns.entrySet()) {
+            String[] a = about.get(e.getKey());
+            tracks.add(new SoundCloudPlayer.Track(e.getKey(), e.getValue(), a[0], a[1]));
+        }
+        return tracks;
     }
 
     /**

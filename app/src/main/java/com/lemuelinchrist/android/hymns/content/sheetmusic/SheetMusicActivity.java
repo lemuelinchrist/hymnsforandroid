@@ -36,6 +36,7 @@ import androidx.webkit.WebViewAssetLoader;
 import androidx.webkit.WebViewClientCompat;
 import com.lemuelinchrist.android.hymns.HymnGroup;
 import com.lemuelinchrist.android.hymns.R;
+import com.lemuelinchrist.android.hymns.content.soundcloud.SoundCloudPlayer;
 import com.lemuelinchrist.android.hymns.logbook.ChordEdits;
 import com.lemuelinchrist.android.hymns.style.BookColors;
 import com.lemuelinchrist.android.hymns.style.Theme;
@@ -321,6 +322,12 @@ public class SheetMusicActivity extends AppCompatActivity {
                     page.evaluateJavascript("window.afterPrint && window.afterPrint()", null);
                 }
             });
+        }
+
+        /** The viewer started to play (player.js onStart): a SoundCloud recording pauses, one player at a time. */
+        @JavascriptInterface
+        public void playing() {
+            runOnUiThread(SoundCloudPlayer::pauseIfActive);
         }
 
         @JavascriptInterface

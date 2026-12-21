@@ -332,4 +332,17 @@
     <string name="about_no_email">找不到电子邮件 app。请写信到 %1$s</string>
     <string name="about_no_browser">找不到浏览器。网址是 %1$s</string>
 
+    <!-- the SoundCloud bar (content/soundcloud) -->
+    <string name="soundcloud_play">播放</string>
+    <string name="soundcloud_pause">暂停</string>
+    <string name="soundcloud_previous">上一首</string>
+    <string name="soundcloud_next">下一首</string>
+    <string name="soundcloud_close">关闭播放器</string>
+    <string name="soundcloud_show_queue">显示播放列表</string>
+    <string name="soundcloud_queue">播放列表</string>
+    <string name="soundcloud_album_count">%1$s · %2$d</string>
+    <string name="soundcloud_open_hymn">打开诗歌 %1$s</string>
+    <string name="soundcloud_offline">SoundCloud 需要网络连接</string>
+    <string name="soundcloud_error">无法播放这段录音</string>
+
 </resources>

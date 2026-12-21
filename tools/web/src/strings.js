@@ -445,6 +445,16 @@ const ZH_HANT = {
   "Show {0} more": "再顯示 {0} 項",
   "Show fewer": "收起",
   "Search for this hymn": "搜尋這首詩歌",
+  // the SoundCloud bar (soundcloud.js)
+  "Queue": "播放清單",
+  "Show the queue": "顯示播放清單",
+  "Previous": "上一首",
+  "Next": "下一首",
+  "Pause": "暫停",
+  "Open on SoundCloud": "在 SoundCloud 開啟",
+  "This recording could not be played": "無法播放這段錄音",
+  "Tap play on the SoundCloud player to start": "請點 SoundCloud 播放器上的播放鍵開始",
+  "SoundCloud could not be reached. Are you online?": "無法連上 SoundCloud。你有連上網路嗎？",
 };
 
 const ZH_HANS = {
@@ -888,6 +898,16 @@ const ZH_HANS = {
   "Show {0} more": "再显示 {0} 项",
   "Show fewer": "收起",
   "Search for this hymn": "搜索这首诗歌",
+  // the SoundCloud bar (soundcloud.js)
+  "Queue": "播放列表",
+  "Show the queue": "显示播放列表",
+  "Previous": "上一首",
+  "Next": "下一首",
+  "Pause": "暂停",
+  "Open on SoundCloud": "在 SoundCloud 打开",
+  "This recording could not be played": "无法播放这段录音",
+  "Tap play on the SoundCloud player to start": "请点 SoundCloud 播放器上的播放键开始",
+  "SoundCloud could not be reached. Are you online?": "无法连上 SoundCloud。你有连上网络吗？",
 };
 
 export const STRINGS = {'zh-Hant': ZH_HANT, 'zh-Hans': ZH_HANS};

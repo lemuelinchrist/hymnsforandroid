@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The SoundCloud bar's queue (a bottom sheet, SoundCloudBar.openQueue): the album and who made it, SoundCloud's own
+     player (the same WebView that plays), then each recording with its hymn number (a tap on the number opens the hymn) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:paddingTop="16dp">
+    <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+        <TextView
+                android:id="@+id/soundcloudAlbum"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="17sp"
+                android:fontFamily="sans-serif-medium"
+                android:textColor="?attr/hymnText"/>
+        <TextView
+                android:id="@+id/soundcloudAlbumCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:textSize="13sp"
+                android:textColor="?attr/hymnTextMuted"/>
+    </LinearLayout>
+    <FrameLayout
+            android:id="@+id/soundcloudWidget"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:layout_marginTop="10dp"/>
+    <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp">
+        <LinearLayout
+                android:id="@+id/soundcloudList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="12dp"/>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

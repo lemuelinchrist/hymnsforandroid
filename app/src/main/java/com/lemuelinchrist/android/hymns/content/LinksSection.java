@@ -21,6 +21,7 @@ import com.lemuelinchrist.android.hymns.HymnGroup;
 import com.lemuelinchrist.android.hymns.HymnSwitcher;
 import com.lemuelinchrist.android.hymns.HymnsActivity;
 import com.lemuelinchrist.android.hymns.R;
+import com.lemuelinchrist.android.hymns.content.soundcloud.SoundCloudBar;
 import com.lemuelinchrist.android.hymns.dao.HymnsDao;
 import com.lemuelinchrist.android.hymns.entities.Hymn;
 import com.lemuelinchrist.android.hymns.entities.Recording;
@@ -40,10 +41,12 @@ import java.util.Set;
  * 600 dp and wider ({@code R.integer.links_columns} above 1: an unfolded foldable, a tablet) the links are cards in a
  * grid. A section shows its first {@link #SHOWN} links and a "Show N more" button; the links a book's editor chose
  * (a {@link Recording#isPinned() pinned} link: the Spanish and German youth books) are always shown.
- * The card hides itself when there is nothing to show.
+ * The card hides itself when there is nothing to show. A sung SoundCloud recording plays in the app, in the SoundCloud
+ * bar, with the rest of its album after it ({@link SoundCloudBar}); a long press opens it on SoundCloud.
  */
 public class LinksSection extends ContentComponent<View> {
     private static final String ARROW = "↗";
+    private static final String PLAY = "▸";       // plays in the app (the SoundCloud bar)
     private static final String HYMN = "hymn:";   // an address that is a hymn of the app, not a web page
     private static final int SHOWN = 3;           // links a section shows before "Show N more"
 
@@ -60,6 +63,8 @@ public class LinksSection extends ContentComponent<View> {
         boolean tag;         // "Instrumental" pill next to the title
         String address;
         boolean pinned;
+        // a sung SoundCloud recording of a hymn of the app: plays in the app's SoundCloud bar with the rest of its album
+        String soundCloudHymn, album, artist;
         List<Item> children = new ArrayList<>();
     }
 
@@ -99,12 +104,14 @@ public class LinksSection extends ContentComponent<View> {
             videos = dao.getLinksOrParent(hymn.getHymnId(), hymn.getParentHymn(), "piano");
             ArrayList<Recording> own = dao.getRecordings(hymn.getHymnId());
             String language = null;
+            String owner = hymn.getHymnId();   // the hymn the recordings are linked to
             if (own.isEmpty() && !hymn.hasOwnTune()) {
                 // no recording of its own: the nearest hymn above it that has one (an English hymn's for a translation, ...);
                 // never for a New Tune, whose parent sings another tune
                 String ancestor = dao.getLinkedAncestor(hymn.getParentHymn());
                 if (ancestor != null && !ancestor.equals(hymn.getHymnId())) {
                     own = dao.getRecordings(ancestor);
+                    owner = ancestor;
                     HymnGroup ancestorGroup = HymnGroup.getHymnGroupFromID(ancestor);
                     if (ancestorGroup.languageBook() != hymn.getHymnGroup().languageBook()) {
                         language = ancestorGroup.getLanguageName(context);
@@ -112,7 +119,7 @@ public class LinksSection extends ContentComponent<View> {
                 }
             }
             for (Recording r : own) {
-                recordings.add(item(r, language, null));
+                recordings.add(playable(item(r, language, null), r, owner));
             }
             for (Recording r : dao.getInstrumentals(hymn.getTune())) {
                 instrumentals.add(item(r, null, null));
@@ -121,7 +128,7 @@ public class LinksSection extends ContentComponent<View> {
             numberSame(instrumentals);
             for (String id : dao.getNewTunes(hymn.getHymnId())) {
                 List<Item> found = new ArrayList<>();
-                for (Recording r : dao.getRecordings(id)) found.add(item(r, null, id));
+                for (Recording r : dao.getRecordings(id)) found.add(playable(item(r, null, id), r, id));
                 Hymn nt = dao.get(id);
                 for (Recording r : dao.getInstrumentals(nt != null ? nt.getTune() : null)) found.add(item(r, null, id));
                 numberSame(found);
@@ -177,6 +184,16 @@ public class LinksSection extends ContentComponent<View> {
         item.tag = r.instrumental;
         item.address = r.url;
         item.pinned = r.isPinned();
+        return item;
+    }
+
+    /** A sung SoundCloud recording plays in the app (SoundCloudBar); YouTube and the instrumentals open outside it. */
+    private static Item playable(Item item, Recording r, String hymnId) {
+        if ("soundcloud".equals(r.kind) && !r.instrumental) {
+            item.soundCloudHymn = hymnId;
+            item.album = r.album;
+            item.artist = r.artist;
+        }
         return item;
     }
 
@@ -287,7 +304,7 @@ public class LinksSection extends ContentComponent<View> {
         fill(row, item);
         TextView arrow = row.findViewById(R.id.linkArrow);
         arrow.setTextSize(TypedValue.COMPLEX_UNIT_SP, size);
-        arrow.setText(item.address.startsWith(HYMN) ? "›" : ARROW);
+        arrow.setText(item.address.startsWith(HYMN) ? "›" : item.soundCloudHymn != null ? PLAY : ARROW);
         parent.addView(row);
     }
 
@@ -328,7 +345,16 @@ public class LinksSection extends ContentComponent<View> {
             sub.setText(item.sub);
         }
         final String address = item.address;
-        row.setOnClickListener(v -> open(address));
+        if (item.soundCloudHymn != null) {
+            // a tap plays it in the app with the rest of its album; a long press opens it on SoundCloud as before
+            row.setOnClickListener(v -> SoundCloudBar.playRecording(context, address, item.soundCloudHymn, item.album, item.artist));
+            row.setOnLongClickListener(v -> {
+                open(address);
+                return true;
+            });
+        } else {
+            row.setOnClickListener(v -> open(address));
+        }
     }
 
     private void open(String address) {
