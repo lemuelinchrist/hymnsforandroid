@@ -16719,7 +16719,7 @@ INSERT INTO hymns VALUES('POY137',NULL,NULL,'VAMOS TE INVOCAR,','Senhor, sempre 
 INSERT INTO hymns VALUES('POY138',NULL,NULL,'TODO INSTANTE DEUS VEM ME SUPRIR,','Fonte viva és, Senhor,','POY',NULL,'Fonte viva és, Senhor',NULL,'138',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('POY139',NULL,NULL,NULL,'Amor perfeito! Sempre paciente;','POY',NULL,'Amor perfeito! Sempre paciente',NULL,'139',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('POY140',NULL,NULL,NULL,'Bênção eterna do Deus Triúno flui;','POY',NULL,'Bênção eterna do Deus Triúno flui',NULL,'140',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);
-INSERT INTO hymns VALUES('BF455',NULL,NULL,NULL,'Amazing grace! How sweet the sound,','BF',NULL,NULL,NULL,'455',NULL,NULL,NULL,'E313',NULL,NULL,1,NULL);
+INSERT INTO hymns VALUES('BF455',NULL,NULL,NULL,'Amazing grace! How sweet the sound,','BF','E Major',NULL,NULL,'455',NULL,'4/4','1355343114311431','E313',NULL,NULL,1,NULL);
 INSERT INTO hymns VALUES('BF456',NULL,NULL,NULL,'Lie still, and let Him mould thee!','BF',NULL,NULL,NULL,'456',NULL,NULL,NULL,'E450',NULL,NULL,1,'Bend me to Thy will');
 INSERT INTO hymns VALUES('BF458',NULL,NULL,NULL,'Jesus, I live to Thee,','BF','E Major',NULL,NULL,'458',NULL,NULL,NULL,'E504',NULL,NULL,1,NULL);
 INSERT INTO hymns VALUES('BF460',NULL,NULL,NULL,'There is a place of quiet rest,','BF',NULL,NULL,NULL,'460',NULL,NULL,NULL,'E375',NULL,NULL,1,'Near to the heart of God');
