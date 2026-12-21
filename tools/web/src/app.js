@@ -151,6 +151,7 @@ function groupStyle(code) {
   const g = groupColors(code);
   return `--gd:${g.day};--gn:${g.night}`;
 }
+SC.setBookStyle((id) => groupStyle(splitId(id).group));
 
 function setBookColor(code, preset) {
   const def = BY_CODE[code];

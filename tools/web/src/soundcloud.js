@@ -25,6 +25,9 @@ let root = null, frame = null, widget = null, api = null;
 let queue = [], pos = -1, playing = false, sound = null, album = null, open = false, started = false, nudge = null;
 const startListeners = new Set();
 const ui = {};
+// a hymn's book colour as a style attribute ("--gd:…;--gn:…"), from app.js, so the queue uses the colours the reader chose
+let bookStyle = () => null;
+export function setBookStyle(fn) { bookStyle = fn; }
 
 // fn() is called whenever a SoundCloud recording starts: the hymn page stops its own players then
 export function onStart(fn) { startListeners.add(fn); return () => startListeners.delete(fn); }
@@ -155,7 +158,8 @@ const hymnLabel = (t) => t.hymns.join(', ');
 function drawNow() {
   if (!root || pos < 0) return;
   const t = queue[pos];
-  ui.t1.textContent = hymnLabel(t) + ' · ' + (t.title || (sound && sound.title) || '');
+  ui.t1.replaceChildren(h('span', {class: 'sc-id', style: bookStyle(t.hymns[0])}, hymnLabel(t)),
+    ' · ' + (t.title || (sound && sound.title) || ''));
   const user = sound && sound.user;
   const artist = (user && user.username) || t.artist || '';
   // the credit comes first, so a narrow bar never cuts it: SoundCloud's mark (the track's page), then the artist (their page)
@@ -180,7 +184,7 @@ function drawQueue() {
   ui.head.replaceChildren(
     h('span', {class: 'sc-album'}, album && album.album ? album.album : tr('Queue')),
     h('span', {class: 'sc-count'}, album && album.artist ? album.artist + ' · ' + queue.length : String(queue.length)));
-  ui.list.replaceChildren(...queue.map((t, i) => h('li', {class: i === pos ? 'now' : null},
+  ui.list.replaceChildren(...queue.map((t, i) => h('li', {class: i === pos ? 'now' : null, style: bookStyle(t.hymns[0])},
     h('a', {class: 'sc-hymn', href: '#/h/' + t.hymns[0], onclick: () => setOpen(false)}, t.hymns[0]),
     h('button', {type: 'button', class: 'sc-track', onclick: () => playAt(i)}, t.title || t.url))));
 }

@@ -663,10 +663,13 @@ body.editing-chords .sc-player, body.piano-open .sc-player, body.piano-peek .sc-
 .sc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .sc-list li { display: flex; align-items: center; gap: 10px; border-radius: 10px; }
 .sc-list li.now { background: color-mix(in srgb, var(--g) 13%, transparent); }
-.sc-hymn {
-  flex: none; min-width: 52px; text-align: center; padding: 5px 8px; border-radius: 8px; text-decoration: none;
-  font: 700 13px var(--ui); color: var(--g); background: color-mix(in srgb, var(--g) 10%, transparent);
+.sc-hymn {   /* the hymn number in its book's colour, as the back-to-hymn button */
+  flex: none; min-width: 60px; text-align: center; padding: 5px 8px; border-radius: 8px; text-decoration: none;
+  font: 700 13px var(--ui); color: #fff; background: var(--g);
 }
+:root[data-theme="dark"] :is(.sc-hymn, .sc-btn.sc-play), :root[data-theme="black"] :is(.sc-hymn, .sc-btn.sc-play) { color: #121316; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.sc-hymn, .sc-btn.sc-play) { color: #121316; } }
+.sc-id { color: var(--g); }
 .sc-track {
   flex: 1; min-width: 0; text-align: left; padding: 11px 4px; border: 0; background: none; color: inherit; font: inherit;
   font-size: 14.5px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
