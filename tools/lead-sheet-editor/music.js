@@ -366,10 +366,20 @@
       put(idx, isRest(n), len(n)); placed += len(n);
     });
     if (minTotal > placed) put(-1, true, minTotal - placed);   // the other hand goes on longer
-    if (pos < cur.len && cur.items.length) put(-1, true, cur.len - pos);   // fill the last bar with rests
+    var lastBm = (sheet.bars && (sheet.bars[bars.length] || sheet.bars[String(bars.length)])) || {};
+    if (sheet.pickup > 0 && sheet.pickup < bar && lastBm.rptend && pos === bar - sheet.pickup && cur.items.length) {
+      cur.items.forEach(function (it) { it.pos += bar - pos; });
+      cur.len = pos;   // exact closing complement of the upbeat pickup (no trailing rest pad)
+    } else if (pos < cur.len && cur.items.length) put(-1, true, cur.len - pos);   // fill the last bar with rests
     return bars;
   }
 
+  function endGrid(sheet) {
+    var bar = barLen(sheet), off = gridOff(sheet), raw = total(sheet.notes) + off;
+    var nBars = Math.ceil(raw / bar), bm = (sheet.bars && (sheet.bars[nBars] || sheet.bars[String(nBars)])) || {};
+    if (sheet.pickup > 0 && sheet.pickup < bar && bm.rptend && raw % bar === bar - sheet.pickup) return raw;
+    return nBars * bar;
+  }
   // ---- the chords in time
   // [{i (note), ch, info, g, end}]: where each chord sounds for the left hand and pad. Each chord plays at its own time,
   // off the beat too (matching chordsOnBeat). Two chords closer than an eighth (MIN_APART): only one sounds, the one
@@ -388,7 +398,7 @@
       }
       out.push({i: i, ch: n.ch, info: chordInfo(n.ch), g: g, onBeat: onBeat});
     });
-    var end = Math.ceil((total(notes) + off) / bar) * bar;
+    var end = endGrid(sheet);
     out.forEach(function (s, k) { s.end = k + 1 < out.length ? out[k + 1].g : Math.max(end, s.g); });
     return out;
   }
@@ -998,7 +1008,7 @@
     var base = sheet.acc || null, notes = sheet.notes;
     if (!base && !notes.some(function (n) { return n.lh; })) return null;
     var bar = barLen(sheet), beat = beatLen(sheet), off = gridOff(sheet), on = onsets(notes), spans = chordSpans(sheet);
-    var endG = Math.ceil((total(notes) + off) / bar) * bar, first = off ? bar : 0;
+    var endG = endGrid(sheet), first = off ? bar : 0;
     if (endG <= 0) return null;
     function spanAt(g) { for (var k = spans.length - 1; k >= 0; k--) if (spans[k].g <= g) return g < spans[k].end ? spans[k] : null; return null; }
     // the pattern changes, snapped to the beat like the chords
@@ -1009,7 +1019,7 @@
       var sp = spanAt(g), until = n.lh['for'] === 'bar' ? (Math.floor(g / bar) + 1) * bar : n.lh['for'] === 'chord' && sp ? sp.end : Infinity;
       changes.push({g: g, end: until, a: n.lh, i: i});
     });
-    var bars = [], fx = fifths(sheet); for (var b = 0; b < endG; b += bar) bars.push({g: b, len: bar, beat: beat, fifths: fx});
+    var bars = [], fx = fifths(sheet); for (var b = 0; b < endG; b += bar) bars.push({g: b, len: Math.min(bar, endG - b), beat: beat, fifths: fx});
     var fills = rightHand(sheet), mel = [], last = -1;   // the right hand: the melody (and voice2), or the lowest note added under it
     notes.forEach(function (n, i) { if (!isRest(n)) mel.push([on[i] + off, on[i] + off + len(n), fills && fills[i] ? fills[i][0] : n.p]); });
     for (var i = notes.length - 1; i >= 0; i--) if (!isRest(notes[i]) && !tied(notes, i)) { last = on[i] + off; break; }
