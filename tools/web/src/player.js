@@ -7,6 +7,10 @@
 
 let ctx = null, master = null;
 let current = null;                       // {key, stop()}
+// told whenever a tune or a sheet starts to play: another player in the page (the SoundCloud bar) pauses then
+const startListeners = new Set();
+export function onStart(fn) { startListeners.add(fn); return () => startListeners.delete(fn); }
+const started = () => startListeners.forEach((fn) => { try { fn(); } catch (e) { console.error(e); } });
 const files = new Map();                  // url -> Promise of the parsed song
 
 // ---- multi-sampled acoustic grand piano (Salamander Yamaha C5) ----
@@ -507,6 +511,7 @@ export async function tuneTempo(url) {
 //   o: {from, bpm, speed, loop, mute: {m, f, l, c: true}, onFrame(q, ids), onEnd()}
 export function playScore(score, o) {
   stop();
+  started();
   const c = audio(), key = 'sheet';
   const out = c.createGain();
   out.connect(master);
@@ -660,6 +665,7 @@ export function toMidi(score, bpm, title = '') {
 // play a tune file (midi/<hash>.mid or .mp3); key says what is playing (the hymn ID). Must be called from a tap.
 export async function play(url, key) {
   stop();
+  started();
   audio();                                             // unlock audio inside the tap, before anything is awaited
   const token = current = {key, stop() {}};
   if (/\.mp3$/.test(url)) {

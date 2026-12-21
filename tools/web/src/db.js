@@ -408,6 +408,22 @@ export function recordings(hymnObj) {
       url: (x.url || '').trim(), artist: (x.artist || '').trim()})).filter((x) => x.url);
 }
 
+// The SoundCloud recordings of one album (the same album and artist in the link table), each once with every hymn it
+// is linked to: [{url, hymns: [id], title, artist}], in hymn order. [] before the full database is open.
+export function albumTracks(album, artist) {
+  if (!db || !album) return [];
+  const byUrl = new Map();
+  for (const x of rows("select hymn_id, url, track, artist from link where kind = 'soundcloud' and album = ? and ifnull(artist, '') = ?"
+    + " and ifnull(instrumental, 0) = 0 order by hymn_id", [album, artist || ''])) {
+    const url = (x.url || '').trim();
+    if (!url) continue;
+    const t = byUrl.get(url) || {url, hymns: [], title: (x.track || '').trim(), artist: (x.artist || '').trim()};
+    if (!t.hymns.includes(x.hymn_id)) t.hymns.push(x.hymn_id);
+    byUrl.set(url, t);
+  }
+  return [...byUrl.values()];
+}
+
 // Universal instrumental recordings keyed by the hymn's trimmed tune code (shared across all languages; HymnsDao.getInstrumentals)
 export function instrumentals(hymnObj) {
   if (!db) return (hymnObj && hymnObj._instrumentals) || [];

@@ -15,6 +15,7 @@ import {setHost, host} from './host.js';
 import {fetchGzJson, loadScript, cacheDataResponse} from './files.js';
 import * as Edits from './edits.js';
 import * as Player from './player.js';
+import * as SC from './soundcloud.js';
 import {h, append, icon, store, toast, stickyToast, isDark, popupMenu, themeListeners} from './ui.js';
 
 // ---- where the sheet code gets its sheets (host.js; the Android app's viewer has its own) ----
@@ -1196,14 +1197,17 @@ function linksNode(hymn) {
     items.forEach((i) => { if (total[i.title] > 1) { seen[i.title] = (seen[i.title] || 0) + 1; i.title += ' ' + seen[i.title]; } });
     return items;
   };
-  const recItem = (r, tuneId, useForeign = true) => {
+  // a SoundCloud recording a hymn of the app sings (not an instrumental, which is keyed by its tune) plays in the app's
+  // SoundCloud bar, with the rest of its album after it (prototype)
+  const recItem = (r, tuneId, useForeign = true, hymnId = null) => {
     const title = r.label || r.album || platform(r.kind);
     const sub = r.label ? (r.album || platform(r.kind)) : (r.album ? (r.artist && r.artist !== r.album ? r.artist : platform(r.kind)) : null);
     return {icon: r.instrumental ? 'note' : (r.kind === 'soundcloud' ? 'cloud' : 'play'),
       title: !tuneId && useForeign && foreign ? language + ' – ' + title : title,
-      sub: tuneId ? (sub ? tuneId + ' · ' + sub : tuneId) : sub, tag: r.instrumental, href: r.url, pinned: !r.label && !r.album, kids: []};
+      sub: tuneId ? (sub ? tuneId + ' · ' + sub : tuneId) : sub, tag: r.instrumental, href: r.url, pinned: !r.label && !r.album, kids: [],
+      sc: r.kind === 'soundcloud' && !r.instrumental && hymnId ? {url: r.url, hymn: hymnId, album: r.album, artist: r.artist} : null};
   };
-  const own = numberSame((up ? up.recordings : DB.recordings(hymn)).map((r) => recItem(r, null, true)));
+  const own = numberSame((up ? up.recordings : DB.recordings(hymn)).map((r) => recItem(r, null, true, up ? up.from : hymn.id)));
   const inst = numberSame(DB.instrumentals(hymn).map((r) => recItem(r, null, false)));
   const piano = DB.videos(hymn).map((v) => ({icon: 'piano', title: v.label || tr('Video'), sub: tr('Piano video · YouTube'),
     href: v.url, kids: []}));
@@ -1211,7 +1215,7 @@ function linksNode(hymn) {
   // a sheet is not in that card, so it keeps a row that opens it
   const listed = new Set(DB.tunesOf(hymn).filter(isNewTuneHymn).map((t) => t.sheet));
   const tunes = DB.newTunes(hymn).flatMap((t) => {
-    const found = numberSame(t.recordings.map((r) => recItem(r, t.id, false)));
+    const found = numberSame(t.recordings.map((r) => recItem(r, t.id, false, t.id)));
     if (listed.has(t.id)) return found;
     return [{icon: 'tune', title: tr('{0} · New tune', t.id), sub: tr('Same words, another tune · opens in the app'),
       href: '#/h/' + t.id, inApp: true, kids: found}];
@@ -1221,12 +1225,14 @@ function linksNode(hymn) {
     {icon: 'search', title: 'SoundCloud', sub: tr('Search for this hymn'), href: soundcloudSearchUrl(hymn), kids: []},
   ];
   const row = (it, child) => h('a', {class: 'lk-row' + (child ? ' child' : ''), href: it.href,
-    target: it.inApp ? null : '_blank', rel: it.inApp ? null : 'noopener'},
+    target: it.inApp ? null : '_blank', rel: it.inApp ? null : 'noopener',
+    // Ctrl/Cmd/Shift-click still opens SoundCloud itself
+    onclick: it.sc ? (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); playSoundCloud(it.sc); } : null},
   h('span', {class: 'lk-ic'}, icon(it.icon)),
   h('span', {class: 'lk-t'},
     h('span', {class: 'lk-t1'}, h('span', {class: 'lk-title'}, it.title), it.tag ? h('span', {class: 'lk-tag'}, tr('Instrumental')) : null),
     it.sub ? h('span', {class: 'lk-t2'}, it.sub) : null),
-  h('span', {class: 'lk-go', 'aria-hidden': 'true'}, it.inApp ? '›' : '↗'));
+  h('span', {class: 'lk-go', 'aria-hidden': 'true'}, it.inApp ? '›' : it.sc ? '▸' : '↗'));
   const section = (key, title, items) => {
     if (!items.length) return null;
     const box = h('div', {class: 'lk-section'});
@@ -1250,6 +1256,17 @@ function linksNode(hymn) {
     section('rec', tr('Recordings'), own), section('inst', tr('Instrumental'), inst),
     section('piano', tr('Piano videos'), piano), section('tunes', tr('New tunes'), tunes), section('search', tr('Search'), find)]);
   return card;
+}
+
+// the SoundCloud bar's queue for a tapped recording: that recording first, then the rest of its album in random order
+function playSoundCloud({url, hymn, album, artist}) {
+  const all = DB.albumTracks(album, artist);
+  const found = all.find((t) => t.url === url);
+  const first = found ? Object.assign({}, found, {hymns: [hymn, ...found.hymns.filter((x) => x !== hymn)]})
+    : {url, hymns: [hymn], title: '', artist: artist || ''};
+  const rest = all.filter((t) => t.url !== url);
+  for (let i = rest.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [rest[i], rest[j]] = [rest[j], rest[i]]; }
+  SC.playQueue([first, ...rest], album ? {album, artist} : null);
 }
 
 function familyNode(hymn) {
@@ -1635,8 +1652,16 @@ function hymnScreen(view, hymn) {
       return sheet;
     }),
   };
+  // a SoundCloud recording started (the bar at the bottom): this page's own players stop
+  const offSoundCloud = SC.onStart(() => {
+    Player.stop();
+    if (jukebox && jukebox.playing) jukebox.stopPlay();
+    if (sheet && sheet.playing) sheet.togglePlay();
+    showPlay(false);
+  });
   cleanup = () => {
     disposed = true;
+    offSoundCloud();
     companionMq.removeEventListener('change', onWide);
     splitMq.removeEventListener('change', onWide);
     if (sheet) sheet.destroy();

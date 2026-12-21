@@ -610,3 +610,72 @@ body:has(.hymn.two-pane:not([data-wide-mode="lyrics"])) .ud-dock.jukebox-dock { 
 @media (max-width: 839px) {
   body:has(.hymn[data-tab="sheet"]) .ud-dock.jukebox-dock { display: none !important; }
 }
+
+/* ---- The SoundCloud bar (prototype, soundcloud.js): at the bottom of every screen while a queue plays; the queue (with
+   SoundCloud's own player in it) opens above it. Other docks, the back-to-hymn button and the toast move up over it. ---- */
+:root { --sc-h: 66px; }
+.sc-player {
+  position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 31;
+  max-width: 660px; margin: 0 auto; display: flex; flex-direction: column;
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--line-strong); border-radius: 18px; overflow: hidden;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, .16), 0 2px 6px rgba(15, 23, 42, .06);
+  color: var(--ink); font-family: var(--ui); transition: transform .2s;
+}
+/* the editors that sit at the bottom of the sheet: the bar steps aside (it keeps playing) */
+body.editing-chords .sc-player, body.piano-open .sc-player, body.piano-peek .sc-player { transform: translateY(calc(100% + 20px)); pointer-events: none; }
+.sc-progress { height: 3px; background: color-mix(in srgb, var(--g) 18%, transparent); }
+.sc-progress i { display: block; height: 100%; width: 0; background: var(--g); transition: width .25s linear; }
+.sc-main { display: flex; align-items: center; gap: 2px; padding: 6px 6px 7px 8px; min-height: 54px; }
+.sc-who { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; }
+.sc-art { width: 42px; height: 42px; border-radius: 6px; object-fit: cover; flex: none; cursor: pointer; }
+.sc-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.sc-info {
+  display: flex; align-items: center; gap: 6px; min-width: 0; padding: 0; border: 0; background: none; color: inherit;
+  font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.sc-t1 { min-width: 0; font-size: 14.5px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-chev { flex: none; display: grid; place-items: center; width: 22px; height: 22px; color: var(--ink); opacity: .7; transition: transform .2s; }
+.sc-player.open .sc-chev { transform: rotate(180deg); }
+.sc-t2 { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-t2 a { color: inherit; text-decoration: none; }
+.sc-t2 a:hover { text-decoration: underline; }
+.sc-t2 .sc-on { color: #ff5500; font-weight: 650; display: inline-flex; align-items: center; gap: 3px; vertical-align: bottom; }   /* SoundCloud's orange */
+.sc-t2 .sc-on .icon svg { width: 15px; height: 15px; }
+.sc-btn {
+  flex: none; width: 42px; height: 42px; display: grid; place-items: center; border: 0; border-radius: 50%;
+  background: none; color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.sc-btn:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.sc-btn:disabled { opacity: .35; cursor: default; background: none; }
+.sc-btn.sc-play { background: var(--g); color: #fff; }
+/* the queue: off screen (still laid out, so the widget keeps playing) until opened */
+.sc-panel { position: fixed; left: -10000px; top: 0; width: 360px; }
+.sc-player.open .sc-panel {
+  position: static; width: auto; max-height: min(62vh, 560px); overflow-y: auto; border-bottom: 1px solid var(--line);
+  padding: 12px 12px 6px; display: flex; flex-direction: column; gap: 10px;
+}
+.sc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.sc-album { font-weight: 700; font-size: 15.5px; }
+.sc-count { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.sc-frame { width: 100%; height: 120px; border: 0; border-radius: 10px; display: block; }
+.sc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.sc-list li { display: flex; align-items: center; gap: 10px; border-radius: 10px; }
+.sc-list li.now { background: color-mix(in srgb, var(--g) 13%, transparent); }
+.sc-hymn {
+  flex: none; min-width: 52px; text-align: center; padding: 5px 8px; border-radius: 8px; text-decoration: none;
+  font: 700 13px var(--ui); color: var(--g); background: color-mix(in srgb, var(--g) 10%, transparent);
+}
+.sc-track {
+  flex: 1; min-width: 0; text-align: left; padding: 11px 4px; border: 0; background: none; color: inherit; font: inherit;
+  font-size: 14.5px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sc-list li.now .sc-track { font-weight: 650; }
+/* room for the bar: under the page, and the docks, the back-to-hymn button and the toast move up */
+body.sc-open #view { padding-bottom: calc(var(--sc-h) + 24px); }
+body.sc-open.jukebox-open #view { padding-bottom: calc(var(--editor-h, 120px) + var(--sc-h) + 24px); }
+body.sc-open .ud-dock:not(.jukebox-inline) { bottom: calc(var(--sc-h) + 18px + env(safe-area-inset-bottom)); }
+body.sc-open .swap-back { bottom: calc(var(--sc-h) + 26px + env(safe-area-inset-bottom)); }
+body.sc-open #toast { bottom: calc(var(--sc-h) + 30px + env(safe-area-inset-bottom)); }
+body.sc-open.sc-queue-open #toast { bottom: auto; top: calc(var(--top, 60px) + 16px); }
