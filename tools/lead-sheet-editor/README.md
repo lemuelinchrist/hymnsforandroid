@@ -322,6 +322,7 @@ sheet is shown: "Both hands", `tools/web/README.md`. It does not read `piano.mei
 | `editor.js` | the page's behaviour: what is chosen, the panels, every change as an undo step and a save |
 | `test_music.js` | tests of `music.js`, and of its MEI through the app's Verovio |
 | `mark_chorus.py` | the `(C)` lyric label and boxed `Chorus` heading at the first note of the chorus in our own sheets (run it after adding a sheet; `--write` to change them) |
+| `add_back_verses.py` | writes the stanzas a sheet does not carry under its notes into `<back>` from the database (`--check` only reports); run it before importing a sheet |
 | `from_musicxml.py`, `finish_mei.py` | a MusicXML draft into `leadsheet.json`; `leadsheet.mei` into a sheet of the app |
 
 ## Limits
