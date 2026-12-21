@@ -2133,6 +2133,36 @@
     return out.length ? out : null;
   }
 
+  function hasRepeats(sheet) {
+    if (sheet.playOrder && typeof sheet.playOrder === 'string' && sheet.playOrder.trim()) return true;
+    var bm = sheet.bars;
+    if (!bm) return false;
+    return Object.keys(bm).some(function (k) { var b = bm[k]; return b && (b.rptstart || b.rptend || b.ending); });
+  }
+
+  function expandBars(sheet, nBars) {
+    if (sheet.playOrder) {
+      var custom = expandPlayOrder(sheet.playOrder, nBars);
+      if (custom) return custom;
+    }
+    var bm = sheet.bars || {};
+    if (!hasRepeats(sheet)) return null;
+    var order = [], start = 0, repeating = false, prevEnding = 0, i = 0, guard = 0, done = {};
+    while (i < nBars && guard++ < nBars * 4 + 10) {
+      var b = bm[i + 1] || bm[String(i + 1)] || {};
+      var ending = b.ending | 0;
+      if (b.rptstart) start = i;
+      if (repeating && ending === 1) { i++; continue; }
+      if (repeating && ending === 0 && prevEnding >= 2) { repeating = false; start = i; }
+      order.push(i);
+      prevEnding = ending;
+      if (b.rptend && !done[i]) { done[i] = true; repeating = true; i = start; continue; }
+      if (b.rptend) { repeating = false; start = i + 1; }
+      i++;
+    }
+    return order.length ? order : null;
+  }
+
   // ---- what to play: {mel: [{t, d, p, i}], fill: [{t, d, ps, i}], left: [{t, d, ps, i}], pad: [{t, d, ps}], total},
   // t and d in sixteenths. opt.ordered: expand sheet.playOrder into repeated playback order.
   function playList(sheet, opt) {
@@ -2204,9 +2234,9 @@
     });
     var acc = sheet.acc, guitar = !!(acc && (acc.guitar || /^guitar\//.test(acc.style || '')));
     var tot = Math.max(total(notes), v2n ? total(v2n) : 0, lh ? total(lh.events) : 0);
-    if (opt.ordered && sheet.playOrder) {
+    if (opt.ordered && hasRepeats(sheet)) {
       var nBars = Math.ceil((tot + off0) / bar);
-      var ord = expandPlayOrder(sheet.playOrder, nBars);
+      var ord = expandBars(sheet, nBars);
       if (ord) {
         var bRange = function (bi) {
           var s = bi === 0 ? 0 : (pick ? pick + (bi - 1) * bar : bi * bar);
@@ -2214,18 +2244,31 @@
           return [s, Math.max(s, e)];
         };
         var oMel = [], oV2 = [], oFill = [], oLeft = [], oPad = [], barStarts = {}, at = 0;
-        var cloneIn = function (src, dst, s, e, at0) {
+        var cloneIn = function (src, dst, s, e, at0, skipTieP) {
           src.forEach(function (x) {
             if (x.t >= s - 1e-6 && x.t < e - 1e-6) {
+              if (skipTieP != null && Math.abs(x.t - s) < 1e-6 && x.p === skipTieP && dst.length) {
+                var prev = dst[dst.length - 1];
+                if (prev.p === x.p && prev.t + prev.d >= at0 - 1e-6) {
+                  prev.d = Math.max(prev.d, at0 + x.d - prev.t);
+                  return;
+                }
+              }
               var c = Object.assign({}, x, {t: at0 + (x.t - s)});
               dst.push(c);
             }
           });
         };
-        ord.forEach(function (bi) {
+        ord.forEach(function (bi, oi) {
           var r = bRange(bi), s = r[0], e = r[1], blen = e - s;
           if (!(bi in barStarts)) barStarts[bi] = at;
-          cloneIn(mel, oMel, s, e, at);
+          var skipTieP = null;
+          if (oi > 0 && ord[oi - 1] !== bi - 1) {
+            // Volta jump (e.g. from bar 18 straight to 2nd ending bar 20): merge a leading tied note of the same pitch
+            var firstIdx = notes.findIndex(function (_, ni) { return on[ni] >= s - 1e-6 && on[ni] < e - 1e-6; });
+            if (firstIdx >= 0 && notes[firstIdx].tie && !isRest(notes[firstIdx])) skipTieP = notes[firstIdx].p;
+          }
+          cloneIn(mel, oMel, s, e, at, skipTieP);
           cloneIn(v2, oV2, s, e, at);
           cloneIn(fill, oFill, s, e, at);
           cloneIn(left, oLeft, s, e, at);
@@ -2249,5 +2292,5 @@
     chordSpans: chordSpans, chordFit: chordFit, parsePattern: parsePattern, patternText: patternText, voicing: voicing, styles: styles,
     findStyle: findStyle, styleName: styleName, rightHand: rightHand, fillUnder: fillUnder, chordsOnBeat: chordsOnBeat,
     accompany: accompany, accompanyOn: accompanyOn, barMei: barMei, leftHand: leftHand, sliceEvents: sliceEvents, replaceRange: replaceRange,
-    toMei: toMei, expandPlayOrder: expandPlayOrder, countLabel: countLabel, playList: playList, melodyVel: melodyVel, fillVel: fillVel, leftDyn: leftDyn, expressChorale: expressChorale, fixTriplets: fixTriplets, shiftWords: shiftWords, triplets: triplets, tripSplit: tripSplit, TRIP: TRIP, timing: timing};
+    toMei: toMei, expandPlayOrder: expandPlayOrder, hasRepeats: hasRepeats, expandBars: expandBars, countLabel: countLabel, playList: playList, melodyVel: melodyVel, fillVel: fillVel, leftDyn: leftDyn, expressChorale: expressChorale, fixTriplets: fixTriplets, shiftWords: shiftWords, triplets: triplets, tripSplit: tripSplit, TRIP: TRIP, timing: timing};
 });

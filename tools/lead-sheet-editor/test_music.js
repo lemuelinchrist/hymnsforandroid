@@ -650,6 +650,30 @@ const verovio = require(vfile);
     assert.strictEqual(pl.total, 7 * 16);
     assert.deepStrictEqual(pl.mel.map(m => m.p), [60, 64, 60, 64, 67, 64]);
   });
+  test('repeat barlines & 1st/2nd endings expand playback without playOrder (incl. volta tie)', () => {
+    const s = {
+      title: 'Rpt Test', key: 'D', mode: 'major', time: [4, 4], tempo: 120, pickup: 8,
+      notes: [
+        {p: 66, d: 8, w: ['I']},
+        {p: 69, d: 16, ch: 'D', w: ['mem']},
+        {p: 64, d: 16, ch: 'A', w: ['sown']},
+        {p: 64, d: 8, tie: true, w: ['']},
+        {p: 66, d: 8, w: ['I']},
+        {p: 64, d: 8, tie: true, w: ['']},
+        {p: 66, d: 8, w: ['In']},
+        {p: 69, d: 16, ch: 'D', w: ['deed']},
+      ],
+      bars: {2: {rptstart: true}, 4: {ending: 1, rptend: true}, 5: {ending: 2}},
+    };
+    assert.ok(M.hasRepeats(s));
+    assert.deepStrictEqual(M.expandBars(s, 6), [0, 1, 2, 3, 1, 2, 4, 5]);
+    const pl = M.playList(s, {ordered: true});
+    assert.strictEqual(pl.total, 8 + 7 * 16);
+    // 2nd pass merges the tied E4 (64) of ending 2 onto bar 3's sown (16+8 = 24), no re-attack!
+    assert.deepStrictEqual(pl.mel.map(m => [m.p, m.d]), [
+      [66, 8], [69, 16], [64, 24], [66, 8], [69, 16], [64, 24], [66, 8], [69, 16]
+    ]);
+  });
   test('scaleDurations: double (augmentation) and halve (diminution) with triplets, pickup, sync, voice2, left', () => {
     const base = {
       title: 'Aug Test', key: 'Eb', mode: 'major', time: [4, 4], tempo: 81, pickup: 8,

@@ -16753,7 +16753,7 @@ INSERT INTO hymns VALUES('BF500',NULL,NULL,NULL,'By the rivers of Babylon','BF',
 INSERT INTO hymns VALUES('BF502',NULL,NULL,NULL,'For You are my God,','BF','G Major','Experience of Christ',NULL,'502','Loving Him',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF504',NULL,NULL,NULL,'Marvelous grace of our loving Lord,','BF','Bb Major','Praise of the Lord',NULL,'504',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'Grace Greater Than Sin');
 INSERT INTO hymns VALUES('BF505',NULL,NULL,NULL,'I love You Lord, so I turn my heart','BF','D Major','Experience of Christ',NULL,'505','Loving Him',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
-INSERT INTO hymns VALUES('BF506',NULL,NULL,NULL,'I remember concerning you','BF','D Major','Scriptures for Singing',NULL,'506',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);
+INSERT INTO hymns VALUES('BF506',NULL,NULL,NULL,'I remember concerning you','BF','D Major','Scriptures for Singing',NULL,'506',NULL,'4/4','3455435435435435',NULL,'Jeremiah 2:2,Jeremiah 31:3,',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF508',NULL,NULL,NULL,'Lord I give my heart again to You,','BF','D Major','Experience of Christ',NULL,'508','Loving Him',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF512',NULL,NULL,NULL,'Lord You’re altogether lovely','BF','D Major','Experience of Christ',NULL,'512','Loving Him',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF514',NULL,NULL,NULL,'Sitting beside a well','BF','C Major','Gospel',NULL,'514',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);

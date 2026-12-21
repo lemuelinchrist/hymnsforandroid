@@ -662,7 +662,7 @@
     if (prefs.loop) {
       if (many) startPlay(from, timeOf(hi() + 1, a), true);
       else { var pl = place(from); startPlay(pl.start, Math.min(pl.end, end), true); }
-    } else startPlay(!many && sel >= a.length - 1 ? 0 : from, many ? timeOf(hi() + 1, a) : end, false, false, !many && !!sheet.playOrder);
+    } else startPlay(!many && sel >= a.length - 1 ? 0 : from, many ? timeOf(hi() + 1, a) : end, false, false, !many && M.hasRepeats(sheet));
   }
 
   // ---- actions

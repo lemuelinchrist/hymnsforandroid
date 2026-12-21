@@ -327,7 +327,7 @@ sheet is shown: "Both hands", `tools/web/README.md`. It does not read `piano.mei
 
 ## Limits
 
-One voice in each hand (the right hand's added notes move with the melody, in its rhythm); triplets only of three equal notes (eighth, quarter, half), no repeats or endings (write the lines out); the keys with up to six sharps or
+One voice in each hand (the right hand's added notes move with the melody, in its rhythm); triplets only of three equal notes (eighth, quarter, half); repeats and 1st/2nd endings play back via `sheet.bars` (`rptstart`, `rptend`, `ending`) or `sheet.playOrder`; the keys with up to six sharps or
 five flats. A written-out left hand does not follow later changes of the melody's lengths: it keeps its own time. A
 sheet from someone's recording is a derivative of their arrangement: it stays in `temp/` (not tracked) until the owner
 decides what goes into the app.
