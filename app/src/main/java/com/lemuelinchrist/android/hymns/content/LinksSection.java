@@ -26,6 +26,7 @@ import com.lemuelinchrist.android.hymns.dao.HymnsDao;
 import com.lemuelinchrist.android.hymns.entities.Hymn;
 import com.lemuelinchrist.android.hymns.entities.Recording;
 import com.lemuelinchrist.android.hymns.style.BookColors;
+import com.lemuelinchrist.android.hymns.utils.Texts;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -230,7 +231,7 @@ public class LinksSection extends ContentComponent<View> {
         LinearLayout heading = new LinearLayout(context);
         heading.setOrientation(LinearLayout.HORIZONTAL);
         TextView name = new TextView(context, null, 0, R.style.HymnLabel);
-        name.setText(title.toUpperCase(context.getResources().getConfiguration().getLocales().get(0)));
+        name.setText(title.toUpperCase(Texts.locale(context)));
         name.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         TextView count = new TextView(context, null, 0, R.style.HymnLabel);
         count.setText(String.valueOf(items.size()));

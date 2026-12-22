@@ -223,4 +223,19 @@ public class HymnSearchTest {
         assertEquals("jesus, θεοσ σ бог", folded);
     }
 
+
+    /** Read in parts of 1,000: every hymn is found, each once, in the same order as before. */
+    @Test
+    public void broadSearchFindsEveryHymnOnce() {
+        try (android.database.Cursor c = db.rawQuery("select count(*) from search where instr(music, 'major') or instr(body, 'major')"
+                + " or instr(first, 'major') or instr(title, 'major') or instr(chorus, 'major') or instr(subject, 'major') or instr(people, 'major')", null)) {
+            c.moveToFirst();
+            List<HymnSearch.Result> found = search("major", HymnGroup.E);
+            assertTrue(c.getInt(0) > 10_000);
+            assertEquals(c.getInt(0), found.size());
+            Set<String> ids = new HashSet<>();
+            for (HymnSearch.Result r : found) assertTrue(r.id, ids.add(r.id));
+            for (int i = 1; i < found.size(); i++) assertTrue(found.get(i - 1).score >= found.get(i).score);
+        }
+    }
 }

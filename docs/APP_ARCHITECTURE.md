@@ -40,7 +40,7 @@ Before any screen opens, `HymnsApplication` sets the night mode from the Theme s
 ### 2. `HymnBookCollection.java`
 -   **Role:** Navigation and ViewPager Logic.
 -   **Responsibilities:**
-    -   Acts as the primary coordinator for the `ViewPager`.
+    -   Acts as the primary coordinator for the `ViewPager` (`utils/SafeViewPager`, which survives two fingers on a page).
     -   Creates and caches one `HymnBookGroup` adapter per hymn book, on first use.
     -   Contains the core logic for switching between hymns (`switchToHymn`, `switchToHymnAndRememberChoice`) and translating between related hymns in different languages (`translateTo`). A switch to a related hymn (`switchToRelatedHymn`) also asks `HymnsActivity` to show the round back-to-hymn button for the hymn left; any other hymn shown (`onLyricVisible`) hides it. The hymn left is remembered as a scroll fraction (`ContentArea.getScrollFraction`) and the related hymn is scrolled to it (`scrollToFraction`, kept while the page is laid out); other switches open at the top. A book is opened on the target page at once (`switchHymnBook(group, hymnNo)`), so hymn 1 is never shown on the way.
     -   Maintains a `HymnStack` (`utils/HymnStack.java`) of hymns for the Back button. `switchToHymnAndRememberChoice` pushes the current hymn and then the target; plain `switchToHymn` and swiping do not touch the stack.
@@ -50,7 +50,7 @@ Before any screen opens, `HymnsApplication` sets the night mode from the Theme s
 ### 3. `HymnBookGroup` (Inner class of `HymnBookCollection`)
 -   **Role:** `ViewPager` Adapter.
 -   **Responsibilities:**
-    -   Extends `FragmentStatePagerAdapter`.
+    -   Extends `FragmentStatePagerAdapter`, without saving the state of the pages swiped past (it outgrew Android's 1 MB limit after about 200 hymns).
     -   Provides the `ViewPager` with `ContentArea` fragments for each hymn.
     -   Holds the ordered list of hymn numbers for a specific hymn book.
 
@@ -74,7 +74,7 @@ Before any screen opens, `HymnsApplication` sets the night mode from the Theme s
 ### 5. `HymnsDao.java` (package `dao`)
 -   **Role:** Data Access Layer.
 -   **Responsibilities:**
-    -   Encapsulates all SQLite database interactions. The database is `assets/hymns.sqlite`, copied to the app's database folder by `HymnsSqliteHelper` on first run and again whenever the app's `versionCode` changes.
+    -   Encapsulates all SQLite database interactions. The database is `assets/hymns.sqlite`, copied to the app's database folder by `HymnsSqliteHelper` on first run and again whenever the app's `versionCode` changes. The copy is made beside the old file and replaces it only when complete: on a full phone the hymns of the last version stay in use (and the copy is tried again at the next start); with none at all `NoSpaceActivity` asks to free some space.
     -   The `get(String hymnId)` method is the most critical. It fetches a `Hymn` and its `Stanza` objects.
     -   **Implements the "Parent Hymn" logic:** When fetching a hymn, it also fetches its parent (if one exists) and merges the data, providing a unified view to the rest of the app. This is a key piece of business logic located in the data layer.
     -   Provides the search queries (`getBy...`), which return a `Cursor` for the search lists, and `getHymnsWithSimilarTune` (see [`FEATURE_SIMILAR_TUNE.md`](./FEATURE_SIMILAR_TUNE.md)).

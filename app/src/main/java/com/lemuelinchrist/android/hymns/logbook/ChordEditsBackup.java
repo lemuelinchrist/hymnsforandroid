@@ -19,6 +19,7 @@ import com.lemuelinchrist.android.hymns.R;
 import com.lemuelinchrist.android.hymns.content.sheetmusic.SheetMusicActivity;
 import com.lemuelinchrist.android.hymns.dao.HymnsDao;
 import com.lemuelinchrist.android.hymns.entities.Hymn;
+import com.lemuelinchrist.android.hymns.utils.Texts;
 import org.json.JSONObject;
 
 import java.io.File;
@@ -95,7 +96,7 @@ public class ChordEditsBackup {
                 String firstLine = hymn == null || hymn.getFirstStanzaLine() == null ? "" : " – " + hymn.getFirstStanzaLine().trim().replaceAll("[,;:]+$", "");
                 ((TextView) row.findViewById(R.id.chordEditsHymn)).setText(sheet.id + firstLine);
                 ((TextView) row.findViewById(R.id.chordEditsDetail)).setText(
-                        activity.getResources().getQuantityString(R.plurals.chord_edits_bars, sheet.bars, sheet.bars,
+                        Texts.quantity(activity, R.plurals.chord_edits_bars, sheet.bars, sheet.bars,
                                 date.format(new Date(sheet.updated))));
                 row.setOnClickListener(v -> {
                     dialog.dismiss();
@@ -208,7 +209,7 @@ public class ChordEditsBackup {
         if (ids.size() > MAX_LISTED) listed = activity.getString(R.string.list_and_more, listed, ids.size() - MAX_LISTED);
         dialog()
                 .setTitle(R.string.chord_edits_import_title)
-                .setMessage(activity.getResources().getQuantityString(R.plurals.chord_edits_import_body, ids.size(),
+                .setMessage(Texts.quantity(activity, R.plurals.chord_edits_import_body, ids.size(),
                         ids.size(), listed))
                 .setPositiveButton(R.string.import_button, (dialog, which) -> {
                     ChordEdits.ImportResult result = chordEdits.importSheets(sheets);
@@ -222,7 +223,7 @@ public class ChordEditsBackup {
     }
 
     private String plural(int id, int count) {
-        return activity.getResources().getQuantityString(id, count, count);
+        return Texts.quantity(activity, id, count, count);
     }
 
     private AlertDialog.Builder dialog() {

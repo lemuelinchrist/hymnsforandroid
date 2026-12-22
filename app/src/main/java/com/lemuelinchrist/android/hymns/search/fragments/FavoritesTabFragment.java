@@ -11,6 +11,7 @@ import com.lemuelinchrist.android.hymns.R;
 import com.lemuelinchrist.android.hymns.search.SearchActivity;
 import com.lemuelinchrist.android.hymns.search.TabFragment;
 import com.lemuelinchrist.android.hymns.search.searchadapters.FavoritesAdapter;
+import com.lemuelinchrist.android.hymns.utils.Texts;
 
 /**
  * Created by lemuelcantos on 29/1/15.
@@ -52,7 +53,7 @@ public class FavoritesTabFragment extends TabFragment {
         int count = adapter.getItemCount();
         if (favoritesCount != null) {
             favoritesCount.setText(count == 0 ? getString(R.string.favorites_none)
-                    : getResources().getQuantityString(R.plurals.favorites_count, count, count));
+                    : Texts.quantity(requireContext(), R.plurals.favorites_count, count, count));
         }
     }
 

@@ -241,6 +241,11 @@
     <string name="search_in_book">%1$s · %2$d</string>
     <string name="search_all_books">All books · %1$d</string>
     <string name="search_no_hymns">No hymns found</string>
+    <string name="search_failed">The search did not work this time. Please try again.</string>
+    <!-- instead of the hymns when the phone is too full to copy them (NoSpaceActivity) -->
+    <string name="no_space_title">Not enough space</string>
+    <string name="no_space_body">Hymns could not unpack its hymns because your phone is full. Please free about 60 MB, then try again.</string>
+    <string name="try_again">Try again</string>
     <string name="search_go_to">Go to &lt;b>%1$s&lt;/b></string>
     <string name="search_why_subject">Subject: %1$s</string>
     <string name="search_why_author">Author: %1$s</string>

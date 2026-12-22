@@ -16,6 +16,7 @@ import com.lemuelinchrist.android.hymns.logbook.LogBook;
 import com.lemuelinchrist.android.hymns.settings.HymnBooksDialog;
 import com.lemuelinchrist.android.hymns.style.BookColors;
 import com.lemuelinchrist.android.hymns.style.BookIcons;
+import com.lemuelinchrist.android.hymns.utils.Texts;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -155,7 +156,7 @@ public class HymnDrawer extends BaseAdapter {
         TextView count = row.findViewById(R.id.hymnGroupCount);
         Integer hymns = counts.get(group.name());
         String subtitle = group.getSubtitle(context, hymns == null ? null
-                : context.getResources().getQuantityString(R.plurals.hymns_count, hymns, String.format(Locale.getDefault(), "%,d", hymns)));
+                : Texts.quantity(context, R.plurals.hymns_count, hymns, String.format(Locale.getDefault(), "%,d", hymns)));
         count.setVisibility(subtitle == null ? View.GONE : View.VISIBLE);
         count.setText(subtitle);
 

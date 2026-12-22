@@ -1,6 +1,7 @@
 package com.lemuelinchrist.android.hymns.search;
 
 import android.database.Cursor;
+import android.database.sqlite.SQLiteBlobTooBigException;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.CancellationSignal;
 
@@ -65,6 +66,9 @@ public final class HymnSearch {
     private static final Pattern NUMBER = Pattern.compile("^#?(\\d+)$");
 
     private static final List<String> COLUMNS = Arrays.asList("first", "title", "chorus", "subject", "people", "music", "body");
+
+    /** Hymns read at a time, so that each part fits well inside one 2 MB CursorWindow (a hymn is at most about 650 bytes). */
+    private static final int PAGE = 1000, SMALLEST_PAGE = 50;
 
     private HymnSearch() {
     }
@@ -194,24 +198,32 @@ public final class HymnSearch {
         }
 
         String sql = "SELECT id, grp, no, line, first, chorus, subject, people, music, title, " + bodyRank
-                + " FROM search WHERE " + where;
-        Cursor c = db.rawQuery(sql, args.toArray(new String[0]), cancel);
-        try {
-            while (c.moveToNext()) {
-                if (cancel != null && cancel.isCanceled()) return Collections.emptyList();
-                HymnGroup group;
-                try {
-                    group = HymnGroup.valueOf(c.getString(1));
-                } catch (IllegalArgumentException e) {
-                    continue;
+                + ", rowid FROM search WHERE (" + where + ") AND rowid > ";
+        String[] values = args.toArray(new String[0]);
+        // In parts: a common word finds 15,000 hymns, more than one CursorWindow holds, and on some phones filling the
+        // next window fails with SQLiteBlobTooBigException. A part that still fails is read again as smaller ones.
+        long last = Long.MIN_VALUE;
+        int page = PAGE;
+        while (true) {
+            List<Result> part = new ArrayList<>();
+            long partLast = last;
+            int rows = 0;
+            try (Cursor c = db.rawQuery(sql + last + " ORDER BY rowid LIMIT " + page, values, cancel)) {
+                while (c.moveToNext()) {
+                    if (cancel != null && cancel.isCanceled()) return Collections.emptyList();
+                    rows++;
+                    partLast = c.getLong(11);
+                    Result r = result(query, c);
+                    if (r != null) part.add(r);
                 }
-                int[] score = score(query, c.getString(4), c.getString(5), c.getString(6), c.getString(7),
-                        c.getString(8), c.getString(9), c.getInt(10));
-                results.add(new Result(c.getString(0), group, c.getInt(2), c.getString(3),
-                        Where.values()[score[1]], score[0]));
+            } catch (SQLiteBlobTooBigException e) {
+                if (page <= SMALLEST_PAGE) throw e;
+                page = Math.max(SMALLEST_PAGE, page / 4);
+                continue;
             }
-        } finally {
-            c.close();
+            results.addAll(part);
+            last = partLast;
+            if (rows < page) break;
         }
         if (cancel != null && cancel.isCanceled()) return Collections.emptyList();
 
@@ -222,6 +234,19 @@ public final class HymnSearch {
             return a.no - b.no;
         });
         return results;
+    }
+
+    // the hymn of a row of search(), scored; null for a book this version doesn't know
+    private static Result result(Query query, Cursor c) {
+        HymnGroup group;
+        try {
+            group = HymnGroup.valueOf(c.getString(1));
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+        int[] score = score(query, c.getString(4), c.getString(5), c.getString(6), c.getString(7),
+                c.getString(8), c.getString(9), c.getInt(10));
+        return new Result(c.getString(0), group, c.getInt(2), c.getString(3), Where.values()[score[1]], score[0]);
     }
 
     private static void appendMatch(StringBuilder sql, String col, boolean shortWord, String needle, List<String> args) {

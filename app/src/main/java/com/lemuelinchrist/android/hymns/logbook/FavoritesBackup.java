@@ -18,6 +18,7 @@ import com.lemuelinchrist.android.hymns.R;
 import com.lemuelinchrist.android.hymns.content.FaveButton;
 import com.lemuelinchrist.android.hymns.dao.HymnsDao;
 import com.lemuelinchrist.android.hymns.entities.Hymn;
+import com.lemuelinchrist.android.hymns.utils.Texts;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
@@ -264,11 +265,11 @@ public class FavoritesBackup {
     }
 
     private String hymns(int count) {
-        return activity.getResources().getQuantityString(R.plurals.hymns_count, count, String.valueOf(count));
+        return Texts.quantity(activity, R.plurals.hymns_count, count, String.valueOf(count));
     }
 
     private String plural(int id, int count) {
-        return activity.getResources().getQuantityString(id, count, count);
+        return Texts.quantity(activity, id, count, count);
     }
 
     private AlertDialog.Builder dialog() {

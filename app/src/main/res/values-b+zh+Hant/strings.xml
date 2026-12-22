@@ -180,6 +180,11 @@
     <string name="search_in_book">%1$s · %2$d</string>
     <string name="search_all_books">所有詩歌本 · %1$d</string>
     <string name="search_no_hymns">找不到詩歌</string>
+    <string name="search_failed">這次搜尋沒有成功，請再試一次。</string>
+    <!-- instead of the hymns when the phone is too full to copy them (NoSpaceActivity) -->
+    <string name="no_space_title">空間不足</string>
+    <string name="no_space_body">手機空間已滿，無法載入詩歌。請騰出約 60 MB 的空間，然後再試一次。</string>
+    <string name="try_again">再試一次</string>
     <string name="search_go_to">前往 &lt;b>%1$s&lt;/b></string>
     <string name="search_why_subject">類別：%1$s</string>
     <string name="search_why_author">作詞：%1$s</string>

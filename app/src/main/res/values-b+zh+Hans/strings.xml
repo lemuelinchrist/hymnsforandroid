@@ -180,6 +180,11 @@
     <string name="search_in_book">%1$s · %2$d</string>
     <string name="search_all_books">所有诗歌本 · %1$d</string>
     <string name="search_no_hymns">找不到诗歌</string>
+    <string name="search_failed">这次搜索没有成功，请再试一次。</string>
+    <!-- instead of the hymns when the phone is too full to copy them (NoSpaceActivity) -->
+    <string name="no_space_title">空间不足</string>
+    <string name="no_space_body">手机空间已满，无法载入诗歌。请腾出约 60 MB 的空间，然后再试一次。</string>
+    <string name="try_again">再试一次</string>
     <string name="search_go_to">前往 &lt;b>%1$s&lt;/b></string>
     <string name="search_why_subject">类别：%1$s</string>
     <string name="search_why_author">作词：%1$s</string>

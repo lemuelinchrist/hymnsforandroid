@@ -33,7 +33,7 @@
 
                 />
             </com.google.android.material.appbar.AppBarLayout>
-            <androidx.viewpager.widget.ViewPager
+            <com.lemuelinchrist.android.hymns.utils.SafeViewPager
                     android:id="@+id/hymn_fragment_viewpager"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"

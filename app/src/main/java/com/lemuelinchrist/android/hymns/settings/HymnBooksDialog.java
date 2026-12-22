@@ -25,6 +25,7 @@ import com.lemuelinchrist.android.hymns.R;
 import com.lemuelinchrist.android.hymns.dao.HymnsSqliteHelper;
 import com.lemuelinchrist.android.hymns.style.BookColors;
 import com.lemuelinchrist.android.hymns.style.BookIcons;
+import com.lemuelinchrist.android.hymns.utils.Texts;
 
 import java.util.EnumMap;
 import java.util.HashMap;
@@ -218,7 +219,7 @@ public final class HymnBooksDialog {
             TextView count = row.findViewById(R.id.hymnBookCount);
             Integer hymns = counts.get(group.name());
             String subtitle = group.getSubtitle(context, hymns == null ? null
-                    : context.getResources().getQuantityString(R.plurals.hymns_count, hymns,
+                    : Texts.quantity(context, R.plurals.hymns_count, hymns,
                     String.format(java.util.Locale.getDefault(), "%,d", hymns)));
             count.setVisibility(subtitle == null ? View.GONE : View.VISIBLE);
             count.setText(subtitle);
