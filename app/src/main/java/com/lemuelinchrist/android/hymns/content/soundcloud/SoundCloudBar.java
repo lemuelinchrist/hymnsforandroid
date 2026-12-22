@@ -36,6 +36,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.ColorUtils;
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.lemuelinchrist.android.hymns.HymnGroup;
 import com.lemuelinchrist.android.hymns.HymnsActivity;
@@ -59,6 +60,9 @@ import java.util.concurrent.Executors;
  * recording with its hymn (a tap plays it; its number opens the hymn).
  */
 public class SoundCloudBar implements SoundCloudPlayer.Listener {
+    /** The widest the bar and its queue get, in dp: on a wide screen they are centred. */
+    public static final int MAX_WIDTH_DP = 660;
+
     private static final int SOUNDCLOUD_ORANGE = 0xFFFF5500;
     private static final ExecutorService ARTWORK = Executors.newSingleThreadExecutor();
 
@@ -79,6 +83,8 @@ public class SoundCloudBar implements SoundCloudPlayer.Listener {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private BottomSheetDialog queueDialog;
     private LinearLayout queueList;
+    private TextView queueName, queueCount;
+    private FrameLayout queueWidget;
     private String artShown;
     private int lastHeight = -1;
 
@@ -124,19 +130,21 @@ public class SoundCloudBar implements SoundCloudPlayer.Listener {
     }
 
     /**
-     * Plays a recording tapped in a hymn's links card, with the rest of its album after it (the same album and artist
-     * in the link table, in random order).
+     * Plays a recording tapped in a hymn's links card, then in random order the rest of its album (the same album and
+     * artist in the link table), or for a recording with no album the artist's other recordings, 30 in all at most.
      */
     public static void playRecording(Context context, String url, String hymnId, String album, String artist) {
-        List<SoundCloudPlayer.Track> albumTracks;
+        boolean hasAlbum = album != null && !album.trim().isEmpty();
+        List<SoundCloudPlayer.Track> others;
         HymnsDao dao = new HymnsDao(context);
         try {
             dao.open();
-            albumTracks = dao.getAlbumTracks(album, artist);
+            others = hasAlbum ? dao.getAlbumTracks(album, artist) : dao.getArtistTracks(url, artist);
         } finally {
             dao.close();
         }
-        SoundCloudPlayer.get(context).play(SoundCloudPlayer.queueFor(url, hymnId, artist, albumTracks, new Random()),
+        int most = hasAlbum ? Integer.MAX_VALUE : SoundCloudPlayer.MOST_OF_AN_ARTIST;
+        SoundCloudPlayer.get(context).play(SoundCloudPlayer.queueFor(url, hymnId, artist, others, most, new Random()),
                 album, artist);
     }
 
@@ -245,18 +253,18 @@ public class SoundCloudBar implements SoundCloudPlayer.Listener {
         if (queueDialog != null && queueDialog.isShowing()) return;
         View content = LayoutInflater.from(activity).inflate(R.layout.soundcloud_queue, null, false);
         queueList = content.findViewById(R.id.soundcloudList);
-        TextView albumName = content.findViewById(R.id.soundcloudAlbum);
-        TextView count = content.findViewById(R.id.soundcloudAlbumCount);
-        String album = player.getAlbum();
-        albumName.setText(album.isEmpty() ? activity.getString(R.string.soundcloud_queue) : album);
-        int n = player.getQueue().size();
-        count.setText(player.getAlbumArtist().isEmpty() ? String.valueOf(n)
-                : activity.getString(R.string.soundcloud_album_count, player.getAlbumArtist(), n));
-        FrameLayout widget = content.findViewById(R.id.soundcloudWidget);
-        player.attach(widget);
+        queueName = content.findViewById(R.id.soundcloudAlbum);
+        queueCount = content.findViewById(R.id.soundcloudAlbumCount);
+        queueWidget = content.findViewById(R.id.soundcloudWidget);
 
         queueDialog = new BottomSheetDialog(activity);
         queueDialog.setContentView(content);
+        // Open in full: the default first height is the window's height less 9/16 of its width, a strip on a tablet
+        // held sideways. A swipe down closes it. As wide as the bar at most.
+        BottomSheetBehavior<FrameLayout> behavior = queueDialog.getBehavior();
+        behavior.setSkipCollapsed(true);
+        behavior.setState(BottomSheetBehavior.STATE_EXPANDED);
+        behavior.setMaxWidth(dp(MAX_WIDTH_DP));
         if (queueDialog.getWindow() != null) {
             View sheet = queueDialog.findViewById(com.google.android.material.R.id.design_bottom_sheet);
             if (sheet != null) sheet.setBackgroundColor(BookColors.color(activity, R.attr.hymnCardBackground));
@@ -265,6 +273,8 @@ public class SoundCloudBar implements SoundCloudPlayer.Listener {
             player.detach();
             queueDialog = null;
             queueList = null;
+            queueName = queueCount = null;
+            queueWidget = null;
         });
         fillQueue();
         queueDialog.show();
@@ -272,8 +282,15 @@ public class SoundCloudBar implements SoundCloudPlayer.Listener {
 
     private void fillQueue() {
         if (queueList == null) return;
+        player.attach(queueWidget);   // a player made again (SoundCloud could not be reached before) is shown too
         queueList.removeAllViews();
         List<SoundCloudPlayer.Track> queue = player.getQueue();
+        // the album and who made it, or for an artist's recordings the artist
+        String album = player.getAlbum(), artist = player.getAlbumArtist();
+        String heading = !album.isEmpty() ? album : !artist.isEmpty() ? artist : player.getUser();
+        queueName.setText(heading.isEmpty() ? activity.getString(R.string.soundcloud_queue) : heading);
+        queueCount.setText(album.isEmpty() || artist.isEmpty() ? String.valueOf(queue.size())
+                : activity.getString(R.string.soundcloud_album_count, artist, queue.size()));
         int now = player.getPosition();
         int text = BookColors.color(activity, R.attr.hymnText);
         for (int i = 0; i < queue.size(); i++) {
@@ -298,7 +315,7 @@ public class SoundCloudBar implements SoundCloudPlayer.Listener {
             pill.setTypeface(Typeface.DEFAULT_BOLD);
             pill.setTextColor(Color.WHITE);
             pill.setGravity(Gravity.CENTER);
-            pill.setMinWidth(dp(60));
+            pill.setMinWidth(dp(68));   // four digits (NS1072) too, so the titles line up
             pill.setPadding(dp(8), dp(5), dp(8), dp(5));
             pill.setBackgroundResource(R.drawable.soundcloud_pill_bg);
             if (group != null) pill.getBackground().mutate().setTint(BookColors.buttonBar(activity, group));

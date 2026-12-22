@@ -245,18 +245,37 @@ public class HymnsDao {
     }
 
     /**
-     * The SoundCloud recordings of an album (the same album and artist in the link table, not instrumental), each once
-     * with every hymn it is linked to, in hymn order: the SoundCloud bar's queue (SoundCloudPlayer.queueFor). Empty
-     * for a recording with no album.
+     * The SoundCloud recordings of an album (the same album and artist in the link table), for the SoundCloud bar's
+     * queue (SoundCloudPlayer.queueFor). Empty for a recording with no album.
      */
     public ArrayList<SoundCloudPlayer.Track> getAlbumTracks(String album, String artist) {
+        if (album == null || album.trim().isEmpty()) return new ArrayList<>();
+        return soundCloudTracks("l.album = ? and ifnull(l.artist, '') = ?", album.trim(), artist == null ? "" : artist.trim());
+    }
+
+    /**
+     * Everything the app links of the artist of a recording with no album, in an album or not: the recordings with the
+     * same artist name, or, when the link names no artist (most links a book's editor chose), those of the same
+     * SoundCloud account. The name goes first because one account can hold many singers' recordings (hymnstream).
+     */
+    public ArrayList<SoundCloudPlayer.Track> getArtistTracks(String url, String artist) {
+        if (artist != null && !artist.trim().isEmpty()) return soundCloudTracks("l.artist = ?", artist.trim());
+        String account = SoundCloudPlayer.accountOf(url);
+        if (account.isEmpty()) return new ArrayList<>();
+        return soundCloudTracks("substr(l.url, 1, length(?1)) = ?1", account);
+    }
+
+    /**
+     * Sung SoundCloud recordings, each once with every hymn it is linked to, in hymn order. One the link table has no
+     * title for is named after its hymn.
+     */
+    private ArrayList<SoundCloudPlayer.Track> soundCloudTracks(String where, String... args) {
         ArrayList<SoundCloudPlayer.Track> tracks = new ArrayList<>();
-        if (album == null || album.trim().isEmpty()) return tracks;
         LinkedHashMap<String, List<String>> hymns = new LinkedHashMap<>();
         Map<String, String[]> about = new HashMap<>();
-        try (Cursor cursor = database.rawQuery("select hymn_id, url, track, artist from link where kind = 'soundcloud'"
-                + " and album = ? and ifnull(artist, '') = ? and ifnull(instrumental, 0) = 0 order by hymn_id",
-                new String[]{album.trim(), artist == null ? "" : artist.trim()})) {
+        try (Cursor cursor = database.rawQuery("select l.hymn_id, l.url, coalesce(nullif(trim(l.track), ''),"
+                + " nullif(trim(h.title), ''), h.first_stanza_line), l.artist from link l left join hymns h on h._id = l.hymn_id"
+                + " where l.kind = 'soundcloud' and ifnull(l.instrumental, 0) = 0 and " + where + " order by l.hymn_id", args)) {
             while (cursor.moveToNext()) {
                 String url = cursor.getString(1) == null ? "" : cursor.getString(1).trim();
                 if (url.isEmpty()) continue;

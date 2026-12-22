@@ -4,26 +4,34 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import android.net.ConnectivityManager;
 import android.net.NetworkCapabilities;
+import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
+import android.view.View;
 import android.view.ViewGroup;
-import android.webkit.JavascriptInterface;
+import android.webkit.WebMessage;
+import android.webkit.WebMessagePort;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.webkit.WebResourceErrorCompat;
 import androidx.webkit.WebViewAssetLoader;
 import androidx.webkit.WebViewClientCompat;
 import com.lemuelinchrist.android.hymns.R;
 import com.lemuelinchrist.android.hymns.content.PlayButton;
 import com.lemuelinchrist.android.hymns.content.sheetmusic.SheetPlayer;
+import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.net.URI;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 
@@ -31,15 +39,26 @@ import java.util.concurrent.CopyOnWriteArrayList;
  * Plays a queue of SoundCloud recordings for the SoundCloud bar ({@link SoundCloudBar}), for the whole app: the queue
  * goes on while the reader moves from hymn to hymn. A tap on a SoundCloud recording in a hymn's links card plays it
  * first, then the album's other recordings that the app links (the same album and artist in the link table) in random
- * order ({@link #queueFor}); every recording in it belongs to a hymn of the app.
+ * order, or for a recording with no album the artist's others ({@link #queueFor}); every recording in it belongs to a
+ * hymn of the app.
  * <p>
  * The sound is SoundCloud's own embedded player (the Widget API) in a WebView of the application
  * (assets/soundcloud/player.html), played unseen and shown in the bar's queue. One player at a time: the hymn's own
  * players (the sheet, the jukebox, the sheet music viewer) pause it ({@link #pauseIfActive()}), and a recording that
  * starts stops them. It pauses when the app goes to the background (HymnsApplication): there is no media service yet.
+ * A recording takes a moment to load, so {@link #wanted} keeps whether it is still to be heard when it is ready.
+ * <p>
+ * The page and the app talk through a message port that only the page is given: SoundCloud's frame inside it cannot
+ * call the app.
  */
 public final class SoundCloudPlayer {
-    private static final String PAGE = "https://" + WebViewAssetLoader.DEFAULT_DOMAIN + "/assets/soundcloud/player.html";
+    /** The longest queue made of an artist's recordings (for one with no album), the tapped one included. */
+    public static final int MOST_OF_AN_ARTIST = 30;
+    private static final String ORIGIN = "https://" + WebViewAssetLoader.DEFAULT_DOMAIN;
+    private static final String PAGE = ORIGIN + "/assets/soundcloud/player.html";
+    private static final String SOUNDCLOUD = "https://soundcloud.com/";
+    /** How long a recording may take to load before SoundCloud counts as out of reach. */
+    private static final long LOAD_TIMEOUT_MS = 20_000;
     private static SoundCloudPlayer instance;
 
     /** A recording of the queue: its address, the hymns it is linked to (the one it was chosen from first), its title, who made it. */
@@ -73,7 +92,12 @@ public final class SoundCloudPlayer {
     private final List<Listener> listeners = new CopyOnWriteArrayList<>();
     private WebView webview;
     private boolean ready;
+    private WebMessagePort port;   // the page's, kept while the page lives
     private String pending;   // the address to load as soon as the page is ready
+    private boolean wanted;   // the reader wants to hear it: false from a pause, also while it still loads
+    private long pausedAt;
+    private final Runnable skip = this::next;   // after a recording that cannot be played
+    private final Runnable loadTimeout = this::unreachable;
 
     private List<Track> queue = new ArrayList<>();
     private int pos = -1;
@@ -92,19 +116,41 @@ public final class SoundCloudPlayer {
         return instance;
     }
 
-    /** Pauses the recording, if one plays: another player of the app starts, or the app goes to the background. */
+    /**
+     * Pauses the recording, playing or still loading: another player of the app starts, or the app goes to the
+     * background.
+     */
     public static synchronized void pauseIfActive() {
-        if (instance != null && instance.playing) instance.pause();
+        if (instance != null && (instance.playing || instance.wanted)) instance.pause();
+    }
+
+    /** The address of the SoundCloud account a recording is on ("https://soundcloud.com/name/"), else "" (a short link). */
+    public static String accountOf(String url) {
+        if (url == null || !url.startsWith(SOUNDCLOUD)) return "";
+        int end = url.indexOf('/', SOUNDCLOUD.length());
+        return end <= SOUNDCLOUD.length() ? "" : url.substring(0, end + 1);
+    }
+
+    /** An https address on this host or under it: what SoundCloud's player says is checked before the app uses it. */
+    static boolean isOn(String url, String host) {
+        try {
+            URI uri = new URI(url);
+            String h = uri.getHost() == null ? "" : uri.getHost().toLowerCase(Locale.ROOT);
+            return "https".equalsIgnoreCase(uri.getScheme()) && (h.equals(host) || h.endsWith("." + host));
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     /**
-     * The queue for a tapped recording: that recording first (with the hymn it was tapped on first), then the album's
-     * other recordings in random order. album: the album's recordings in the link table; empty when it has no album.
+     * The queue for a tapped recording: that recording first (with the hymn it was tapped on first), then the others
+     * in random order. others: its album's recordings in the link table, or its artist's when it has no album (it can
+     * be among them); most: the longest the queue gets.
      */
-    public static List<Track> queueFor(String url, String hymnId, String artist, List<Track> album, Random random) {
+    public static List<Track> queueFor(String url, String hymnId, String artist, List<Track> others, int most, Random random) {
         Track first = null;
         List<Track> rest = new ArrayList<>();
-        for (Track t : album) {
+        for (Track t : others) {
             if (t.url.equals(url)) first = t;
             else rest.add(t);
         }
@@ -116,17 +162,13 @@ public final class SoundCloudPlayer {
         List<Track> result = new ArrayList<>();
         result.add(new Track(url, hymns, first != null ? first.title : "", first != null ? first.artist : artist));
         Collections.shuffle(rest, random);
-        result.addAll(rest);
+        result.addAll(rest.subList(0, Math.min(rest.size(), most - 1)));
         return result;
     }
 
     /** Plays a queue from its first recording; album and artist name the queue. Call it on the main thread, from a tap. */
     public void play(List<Track> tracks, String album, String artist) {
-        if (tracks.isEmpty()) return;
-        if (!online()) {
-            Toast.makeText(context, R.string.soundcloud_offline, Toast.LENGTH_LONG).show();
-            return;
-        }
+        if (tracks.isEmpty() || saidOffline()) return;
         queue = new ArrayList<>(tracks);
         this.album = album == null ? "" : album;
         this.albumArtist = artist == null ? "" : artist;
@@ -135,8 +177,17 @@ public final class SoundCloudPlayer {
 
     public void playAt(int index) {
         if (index < 0 || index >= queue.size()) return;
+        handler.removeCallbacks(skip);
+        if (saidOffline()) {   // the bar stays on the recording it has, which may still play to its end
+            wanted = playing;
+            changed();
+            return;
+        }
         pos = index;
         playing = false;
+        wanted = true;
+        handler.removeCallbacks(loadTimeout);
+        handler.postDelayed(loadTimeout, LOAD_TIMEOUT_MS);
         progress = 0;
         soundTitle = soundUrl = user = userUrl = artwork = "";
         String url = queue.get(index).url;
@@ -153,12 +204,36 @@ public final class SoundCloudPlayer {
     }
 
     public void togglePlay() {
-        if (webview == null || pos < 0) return;
-        run(playing ? "scPause()" : "scPlay()");
+        if (pos < 0) return;
+        if (playing) {
+            pause();
+        } else if (webview == null) {   // SoundCloud could not be reached: try again
+            playAt(pos);
+        } else {
+            wanted = true;
+            run("scPlay()");
+        }
     }
 
     public void pause() {
+        wanted = false;
+        pausedAt = SystemClock.elapsedRealtime();
+        handler.removeCallbacks(skip);
         if (webview != null) run("scPause()");
+        if (playing) {
+            playing = false;
+            changed();
+        }
+    }
+
+    /**
+     * It sounds though it was paused: SoundCloud's player does not hear a pause while a recording is just starting, so
+     * it is paused again. Not when it was started in SoundCloud's own player, which takes its being on the screen.
+     */
+    private boolean pausedAgain() {
+        if (wanted || (webview.getWindowVisibility() == View.VISIBLE && SystemClock.elapsedRealtime() - pausedAt > 1500)) return false;
+        run("scPause()");
+        return true;
     }
 
     public void next() {
@@ -171,17 +246,34 @@ public final class SoundCloudPlayer {
 
     /** Stops and forgets the queue: the bar goes away. */
     public void close() {
+        drop();
+        queue = new ArrayList<>();
+        pos = -1;
+        changed();
+    }
+
+    /** SoundCloud's player did not load: the queue stops where it is, and Play or a tap on a recording tries again. */
+    private void unreachable() {
+        if (pos < 0) return;
+        if (wanted) Toast.makeText(context, online() ? R.string.soundcloud_unreachable : R.string.soundcloud_offline, Toast.LENGTH_LONG).show();
+        drop();
+        changed();
+    }
+
+    /** Lets go of the page; the queue stays. */
+    private void drop() {
+        handler.removeCallbacks(skip);
+        handler.removeCallbacks(loadTimeout);
         if (webview != null) {
             detach();
             webview.destroy();
             webview = null;
         }
+        port = null;
         ready = false;
         pending = null;
-        queue = new ArrayList<>();
-        pos = -1;
         playing = false;
-        changed();
+        wanted = false;
     }
 
     // ---- what the bar shows ----
@@ -259,7 +351,7 @@ public final class SoundCloudPlayer {
 
     /** Shows SoundCloud's own player in the bar's queue (it is the same WebView, which goes on playing). */
     public void attach(ViewGroup parent) {
-        if (webview == null) return;
+        if (webview == null || webview.getParent() == parent) return;
         detach();
         parent.addView(webview, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
     }
@@ -277,8 +369,8 @@ public final class SoundCloudPlayer {
         if (webview == null || webview.getParent() != null) return;
         float density = context.getResources().getDisplayMetrics().density;
         int w = Math.round(360 * density), h = Math.round(120 * density);
-        webview.measure(android.view.View.MeasureSpec.makeMeasureSpec(w, android.view.View.MeasureSpec.EXACTLY),
-                android.view.View.MeasureSpec.makeMeasureSpec(h, android.view.View.MeasureSpec.EXACTLY));
+        webview.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY));
         webview.layout(0, 0, w, h);
     }
 
@@ -300,6 +392,12 @@ public final class SoundCloudPlayer {
         for (Listener l : listeners) l.onSoundCloudProgress(progress);
     }
 
+    private boolean saidOffline() {
+        if (online()) return false;
+        Toast.makeText(context, R.string.soundcloud_offline, Toast.LENGTH_LONG).show();
+        return true;
+    }
+
     private boolean online() {
         ConnectivityManager cm = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
         if (cm == null) return true;
@@ -307,7 +405,7 @@ public final class SoundCloudPlayer {
         return caps != null && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
     }
 
-    @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
+    @SuppressLint("SetJavaScriptEnabled")
     private void create() {
         final WebViewAssetLoader loader = new WebViewAssetLoader.Builder()
                 .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(context))
@@ -325,13 +423,26 @@ public final class SoundCloudPlayer {
             @Override
             public boolean shouldOverrideUrlLoading(@NonNull WebView view, @NonNull WebResourceRequest request) {
                 if (!request.isForMainFrame()) return false;
-                SoundCloudBar.openOutside(view.getContext(), request.getUrl().toString());
+                String url = request.getUrl().toString();
+                if (isOn(url, "soundcloud.com")) SoundCloudBar.openOutside(view.getContext(), url);
                 return true;
+            }
+
+            // SoundCloud's script or its player did not come (no network, or one that blocks it): no need to wait for the timeout
+            @Override
+            public void onReceivedError(@NonNull WebView view, @NonNull WebResourceRequest request, @NonNull WebResourceErrorCompat error) {
+                Uri uri = request.getUrl();
+                if (!"w.soundcloud.com".equals(uri.getHost()) || uri.getPath() == null || !uri.getPath().startsWith("/player")) return;
+                handler.post(() -> {
+                    if (view == webview) unreachable();
+                });
             }
 
             @Override
             public void onPageFinished(WebView view, String url) {
+                if (ready || view != webview) return;
                 ready = true;
+                connect();
                 if (pending != null) {
                     load(pending);
                     pending = null;
@@ -342,83 +453,86 @@ public final class SoundCloudPlayer {
         webview.getSettings().setAllowFileAccess(false);
         webview.getSettings().setDomStorageEnabled(true);
         webview.getSettings().setMediaPlaybackRequiresUserGesture(false);   // the tap on the link was the gesture, in the app
-        webview.addJavascriptInterface(new Bridge(), "HymnsSoundCloud");
         sizeUnseen();
         webview.loadUrl(PAGE);
     }
 
-    /** What player.html tells the app. It is called on the page's own thread. */
-    private class Bridge {
-        @JavascriptInterface
-        public void playing() {
-            handler.post(() -> {
-                if (pos < 0) return;
+    /** Gives the page its end of the message port; it tells the app {"event": …} through it (player.html). */
+    private void connect() {
+        WebMessagePort[] ends = webview.createWebMessageChannel();
+        port = ends[0];
+        port.setWebMessageCallback(new WebMessagePort.WebMessageCallback() {
+            @Override
+            public void onMessage(WebMessagePort from, WebMessage message) {
+                if (from != port || pos < 0) return;   // a page let go of
+                try {
+                    heard(new JSONObject(message.getData()));
+                } catch (JSONException ignored) {
+                    // not one of the page's
+                }
+            }
+        }, handler);
+        webview.postWebMessage(new WebMessage("port", new WebMessagePort[]{ends[1]}), Uri.parse(ORIGIN));
+    }
+
+    private void heard(JSONObject message) {
+        switch (message.optString("event")) {
+            case "loaded":
+                handler.removeCallbacks(loadTimeout);
+                if (wanted) run("scPlay()");
+                break;
+            case "playing":
+                if (pausedAgain()) return;
+                wanted = true;
                 playing = true;
                 // one player at a time: the hymn's own stop
                 SheetPlayer.stopIfActive();
                 PlayButton.stopCurrentlyPlayingButton();
                 changed();
-            });
-        }
-
-        @JavascriptInterface
-        public void paused() {
-            handler.post(() -> {
+                break;
+            case "paused":
                 playing = false;
                 changed();
-            });
-        }
-
-        @JavascriptInterface
-        public void finished() {
-            handler.post(() -> {
+                break;
+            case "finished":
                 playing = false;
-                if (hasNext()) playAt(pos + 1);
+                if (wanted && hasNext()) playAt(pos + 1);
                 else changed();
-            });
-        }
-
-        @JavascriptInterface
-        public void failed() {
-            handler.post(() -> {
-                if (pos < 0) return;
-                Toast.makeText(context, online() ? R.string.soundcloud_error : R.string.soundcloud_offline, Toast.LENGTH_SHORT).show();
+                break;
+            case "failed":
+                handler.removeCallbacks(loadTimeout);
+                handler.removeCallbacks(skip);
                 playing = false;
-                changed();
-                if (hasNext() && online()) handler.postDelayed(SoundCloudPlayer.this::next, 1200);
-            });
-        }
-
-        @JavascriptInterface
-        public void previous() {
-            handler.post(() -> {
-                if (pos > 0) playAt(pos - 1);
-            });
-        }
-
-        @JavascriptInterface
-        public void progress(final float relative) {
-            handler.post(() -> {
-                progress = relative;
-                tellProgress();
-            });
-        }
-
-        @JavascriptInterface
-        public void sound(final String json) {
-            handler.post(() -> {
-                try {
-                    JSONObject o = new JSONObject(json);
-                    soundTitle = o.optString("title");
-                    soundUrl = o.optString("url");
-                    user = o.optString("user");
-                    userUrl = o.optString("userUrl");
-                    artwork = o.optString("artwork");
-                    changed();
-                } catch (Exception ignored) {
-                    // the bar keeps what the link table says
+                if (wanted) {
+                    Toast.makeText(context, online() ? R.string.soundcloud_error : R.string.soundcloud_offline, Toast.LENGTH_SHORT).show();
+                    if (hasNext() && online()) handler.postDelayed(skip, 1200);
                 }
-            });
+                changed();
+                break;
+            case "unreachable":
+                unreachable();
+                break;
+            case "previous":
+                if (pos > 0) playAt(pos - 1);
+                break;
+            case "progress":
+                pausedAgain();
+                progress = (float) message.optDouble("relative", 0);
+                tellProgress();
+                break;
+            case "sound":
+                soundTitle = message.optString("title");
+                soundUrl = checked(message.optString("url"), "soundcloud.com");
+                user = message.optString("user");
+                userUrl = checked(message.optString("userUrl"), "soundcloud.com");
+                artwork = checked(message.optString("artwork"), "sndcdn.com");
+                changed();
+                break;
+            default:
         }
+    }
+
+    private static String checked(String url, String host) {
+        return isOn(url, host) ? url : "";
     }
 }

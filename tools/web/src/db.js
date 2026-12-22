@@ -408,16 +408,30 @@ export function recordings(hymnObj) {
       url: (x.url || '').trim(), artist: (x.artist || '').trim()})).filter((x) => x.url);
 }
 
-// The SoundCloud recordings of one album (the same album and artist in the link table), each once with every hymn it
-// is linked to: [{url, hymns: [id], title, artist}], in hymn order. [] before the full database is open.
+// The SoundCloud recordings of one album (the same album and artist in the link table; HymnsDao.getAlbumTracks)
 export function albumTracks(album, artist) {
-  if (!db || !album) return [];
+  return album ? soundCloudTracks("l.album = ? and ifnull(l.artist, '') = ?", [album, artist || '']) : [];
+}
+
+// Everything the app links of the artist of a recording with no album: the same artist name, or when the link names no
+// artist the same SoundCloud account (HymnsDao.getArtistTracks; one account can hold many singers, so the name goes first)
+export function artistTracks(url, artist) {
+  if (artist) return soundCloudTracks('l.artist = ?', [artist]);
+  const account = (/^https:\/\/soundcloud\.com\/[^/]+\//.exec(url) || [''])[0];
+  return account ? soundCloudTracks('substr(l.url, 1, length(?1)) = ?1', [account]) : [];
+}
+
+// sung SoundCloud recordings, each once with every hymn it is linked to: [{url, hymns: [id], title, artist}], in hymn
+// order; one with no title in the link table is named after its hymn. [] before the full database is open.
+function soundCloudTracks(where, args) {
+  if (!db) return [];
   const byUrl = new Map();
-  for (const x of rows("select hymn_id, url, track, artist from link where kind = 'soundcloud' and album = ? and ifnull(artist, '') = ?"
-    + " and ifnull(instrumental, 0) = 0 order by hymn_id", [album, artist || ''])) {
+  for (const x of rows("select l.hymn_id, l.url, coalesce(nullif(trim(l.track), ''), nullif(trim(h.title), ''), h.first_stanza_line) as name, l.artist"
+    + " from link l left join hymns h on h._id = l.hymn_id where l.kind = 'soundcloud' and ifnull(l.instrumental, 0) = 0 and " + where
+    + ' order by l.hymn_id', args)) {
     const url = (x.url || '').trim();
     if (!url) continue;
-    const t = byUrl.get(url) || {url, hymns: [], title: (x.track || '').trim(), artist: (x.artist || '').trim()};
+    const t = byUrl.get(url) || {url, hymns: [], title: (x.name || '').trim(), artist: (x.artist || '').trim()};
     if (!t.hymns.includes(x.hymn_id)) t.hymns.push(x.hymn_id);
     byUrl.set(url, t);
   }

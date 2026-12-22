@@ -209,7 +209,7 @@ public class HymnsActivity extends AppCompatActivity implements OnLyricVisibleLi
             ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) bar.getLayoutParams();
             lp.bottomMargin = gap + navigationBarHeight;
             int widthDp = getResources().getConfiguration().screenWidthDp;
-            lp.width = widthDp > 680 ? Math.round(660 * density) : ViewGroup.LayoutParams.MATCH_PARENT;
+            lp.width = widthDp > 680 ? Math.round(SoundCloudBar.MAX_WIDTH_DP * density) : ViewGroup.LayoutParams.MATCH_PARENT;
             bar.setLayoutParams(lp);
         }
         int barRoom = soundCloudBarHeight > 0 ? soundCloudBarHeight + gap : 0;

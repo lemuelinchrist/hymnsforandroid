@@ -1,7 +1,7 @@
 // The SoundCloud player (prototype): a bar at the bottom of the app that plays a queue of SoundCloud recordings and
 // stays while the reader moves from hymn to hymn. A tap on a SoundCloud link in a hymn's "Listen and links" card plays
 // that recording first, then the album's other recordings that the app links (the link table: same album, same
-// artist) in random order. Every recording in the queue belongs to a hymn of the app, so each row opens its hymn.
+// artist) in random order, or for a recording with no album the artist's others (app.js playSoundCloud). Every recording in the queue belongs to a hymn of the app, so each row opens its hymn.
 //
 // The sound comes from SoundCloud's own embedded player (the Widget API, https://developers.soundcloud.com/docs/api/html5-widget)
 // in an iframe. The bar and the queue are ours; the widget itself is shown in the opened queue, and the bar always
@@ -14,7 +14,9 @@ import {loadScript} from './files.js';
 import * as Player from './player.js';
 
 const API = 'https://w.soundcloud.com/player/api.js';
-const WIDGET_OPTIONS = {auto_play: true, visual: false, show_artwork: true, hide_related: true, show_comments: false,
+const LOAD_TIMEOUT = 20000;   // ms a recording may take to load before SoundCloud counts as out of reach
+// bindEvents starts a recording once it is ready, as the reader may have paused it meanwhile
+const WIDGET_OPTIONS = {auto_play: false, visual: false, show_artwork: true, hide_related: true, show_comments: false,
   show_user: true, show_reposts: false, show_teaser: false, buying: false, sharing: false, download: false};
 const SVG = (d) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">${d}</svg>`;
 const SKIP_PREV = SVG('<path d="M6 5h2v14H6zM20 5v14L9.5 12z"/>');
@@ -23,6 +25,9 @@ const SKIP_NEXT = SVG('<path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/>');
 
 let root = null, frame = null, widget = null, api = null;
 let queue = [], pos = -1, playing = false, sound = null, album = null, open = false, started = false, nudge = null;
+let wanted = false;   // the reader wants to hear it: false from a pause, also while it still loads
+let run = 0;          // counts the queues, so one replaced or closed while api.js loads does not start
+let skip = null, loadTimer = null, pausedAt = 0;
 const startListeners = new Set();
 const ui = {};
 // a hymn's book colour as a style attribute ("--gd:…;--gn:…"), from app.js, so the queue uses the colours the reader chose
@@ -31,7 +36,21 @@ export function setBookStyle(fn) { bookStyle = fn; }
 
 // fn() is called whenever a SoundCloud recording starts: the hymn page stops its own players then
 export function onStart(fn) { startListeners.add(fn); return () => startListeners.delete(fn); }
-export function pause() { if (widget && playing) widget.pause(); }
+export function pause() {
+  wanted = false;
+  pausedAt = Date.now();
+  clearTimeout(skip);
+  clearTimeout(nudge);
+  if (widget) widget.pause();
+  if (playing) { playing = false; drawNow(); }
+}
+// It sounds though it was paused: SoundCloud's player does not hear a pause while a recording is just starting, so it is
+// paused again. Not when it was started in SoundCloud's own player, which takes the queue being open.
+function pausedAgain() {
+  if (wanted || (open && Date.now() - pausedAt > 1500)) return false;
+  widget.pause();
+  return true;
+}
 export const isActive = () => !!root && pos >= 0;
 
 // the app's own players pause this one
@@ -39,7 +58,10 @@ Player.onStart(() => pause());
 
 // tracks: [{url, hymns: [id], title, artist}], the first one plays first; from: {album, artist} for the queue's header
 export async function playQueue(tracks, from) {
-  if (!tracks.length) return;
+  if (!tracks.length || saidOffline()) return;
+  const mine = ++run;
+  if (widget) pause();
+  wanted = true;
   queue = tracks;
   album = from || null;
   pos = -1;
@@ -48,16 +70,41 @@ export async function playQueue(tracks, from) {
   try {
     api = api || (await loadScript(API), window.SC);
   } catch (e) {
-    toast(tr('SoundCloud could not be reached. Are you online?'));
+    if (mine !== run) return;
+    toast(UNREACHABLE());
     close();
     return;
   }
-  playAt(0);
+  if (mine === run) playAt(0, wanted);
 }
 
-function playAt(i) {
+const UNREACHABLE = () => tr('SoundCloud could not be reached. Are you online?');
+function saidOffline() {
+  if (navigator.onLine !== false) return false;
+  toast(UNREACHABLE());
+  return true;
+}
+
+// SoundCloud's player did not load: the queue stops where it is, and Play or a tap on a recording tries again in a new frame
+function unreachable() {
+  if (wanted) toast(UNREACHABLE());
+  clearTimers();
+  const fresh = newFrame();
+  frame.replaceWith(fresh);
+  frame = fresh;
+  widget = null;
+  playing = wanted = false;
+  drawNow();
+}
+function clearTimers() { for (const t of [skip, nudge, loadTimer]) clearTimeout(t); }
+
+function playAt(i, play = true) {
   if (i < 0 || i >= queue.length) return;
+  clearTimers();
+  if (saidOffline()) { wanted = playing; drawNow(); return; }   // the bar stays on the recording it has, which may play to its end
   pos = i;
+  wanted = play;
+  playing = false;
   sound = null;
   started = false;
   drawNow();
@@ -71,18 +118,19 @@ function playAt(i) {
   } else {
     widget.load(url, Object.assign({}, WIDGET_OPTIONS, {callback: bindEvents}));
   }
-  // a browser may refuse to start the sound on its own (iPhone): then the widget's own play button has to be tapped
-  clearTimeout(nudge);
-  nudge = setTimeout(() => {
-    if (!started && pos === i) { setOpen(true); toast(tr('Tap play on the SoundCloud player to start')); }
-  }, 4000);
+  loadTimer = setTimeout(unreachable, LOAD_TIMEOUT);
 }
 
 // (re)bound after each load, so no event is bound twice
 function bindEvents() {
+  if (!widget) return;   // closed meanwhile
+  clearTimeout(loadTimer);
   const E = api.Widget.Events;
   for (const ev of [E.PLAY, E.PAUSE, E.FINISH, E.ERROR, E.PLAY_PROGRESS]) widget.unbind(ev);
   widget.bind(E.PLAY, () => {
+    if (pausedAgain()) return;
+    clearTimeout(nudge);
+    wanted = true;
     playing = true;
     started = true;
     Player.stop();
@@ -91,18 +139,29 @@ function bindEvents() {
     drawNow();
   });
   widget.bind(E.PAUSE, () => { playing = false; drawNow(); });
-  widget.bind(E.FINISH, () => { playing = false; if (pos < queue.length - 1) playAt(pos + 1); else drawNow(); });
+  widget.bind(E.FINISH, () => { playing = false; if (wanted && pos < queue.length - 1) playAt(pos + 1); else drawNow(); });
   widget.bind(E.ERROR, () => {
+    clearTimers();
+    playing = false;
+    drawNow();
+    if (!wanted) return;
     toast(tr('This recording could not be played'));
-    if (pos < queue.length - 1) setTimeout(() => playAt(pos + 1), 1200);
+    if (pos < queue.length - 1) skip = setTimeout(() => playAt(pos + 1), 1200);
   });
-  widget.bind(E.PLAY_PROGRESS, (e) => { ui.progress.style.width = (100 * (e.relativePosition || 0)).toFixed(2) + '%'; });
-  widget.getCurrentSound((s) => { if (s) { sound = s; drawNow(); } });
+  widget.bind(E.PLAY_PROGRESS, (e) => { pausedAgain(); ui.progress.style.width = (100 * (e.relativePosition || 0)).toFixed(2) + '%'; });
+  widget.getCurrentSound((s) => { if (s) { sound = s; drawNow(); drawHead(); } });
+  if (!wanted) return;
+  widget.play();
+  // a browser may refuse to start the sound on its own (iPhone): then the widget's own play button has to be tapped
+  nudge = setTimeout(() => {
+    if (!started && wanted) { setOpen(true); toast(tr('Tap play on the SoundCloud player to start')); }
+  }, 4000);
 }
 
 function togglePlay() {
-  if (!widget) return;
-  if (playing) widget.pause(); else widget.play();
+  if (playing) pause();
+  else if (widget) { wanted = true; widget.play(); }
+  else if (pos >= 0) playAt(pos);   // SoundCloud could not be reached: try again
 }
 function prev() {
   if (!widget) return;
@@ -111,11 +170,12 @@ function prev() {
 function next() { if (pos < queue.length - 1) playAt(pos + 1); }
 
 function close() {
-  clearTimeout(nudge);
+  run++;
+  clearTimers();
   if (widget) { try { widget.pause(); } catch (e) { /* gone */ } }
   if (root) root.remove();
   root = frame = widget = null;
-  queue = []; pos = -1; playing = false; sound = null; open = false;
+  queue = []; pos = -1; playing = wanted = false; sound = null; open = false;
   document.body.classList.remove('sc-open', 'sc-queue-open');
 }
 
@@ -126,9 +186,11 @@ function setOpen(on) {
   ui.expand.setAttribute('aria-expanded', String(open));
 }
 
+const newFrame = () => h('iframe', {class: 'sc-frame', title: 'SoundCloud', allow: 'autoplay; encrypted-media', scrolling: 'no', frameborder: 'no'});
+
 function build() {
   if (root) return;
-  frame = h('iframe', {class: 'sc-frame', title: 'SoundCloud', allow: 'autoplay; encrypted-media', scrolling: 'no', frameborder: 'no'});
+  frame = newFrame();
   ui.head = h('div', {class: 'sc-head'});
   ui.list = h('ol', {class: 'sc-list'});
   const panel = h('div', {class: 'sc-panel', role: 'region', 'aria-label': tr('Queue')}, ui.head, frame, ui.list);
@@ -178,12 +240,18 @@ function drawNow() {
   if (!playing && !started) ui.progress.style.width = '0';
 }
 
-// the queue: the album's name and who made it, then each recording with its hymn (a tap plays it; the hymn number opens the hymn)
+// the queue's title: the album and who made it, or for an artist's recordings the artist
+function drawHead() {
+  const {album: name, artist} = album || {};
+  ui.head.replaceChildren(
+    h('span', {class: 'sc-album'}, name || artist || (sound && sound.user && sound.user.username) || tr('Queue')),
+    h('span', {class: 'sc-count'}, name && artist ? artist + ' · ' + queue.length : String(queue.length)));
+}
+
+// the queue: its title, then each recording with its hymn (a tap plays it; the hymn number opens the hymn)
 function drawQueue() {
   if (!root) return;
-  ui.head.replaceChildren(
-    h('span', {class: 'sc-album'}, album && album.album ? album.album : tr('Queue')),
-    h('span', {class: 'sc-count'}, album && album.artist ? album.artist + ' · ' + queue.length : String(queue.length)));
+  drawHead();
   ui.list.replaceChildren(...queue.map((t, i) => h('li', {class: i === pos ? 'now' : null, style: bookStyle(t.hymns[0])},
     h('a', {class: 'sc-hymn', href: '#/h/' + t.hymns[0], onclick: () => setOpen(false)}, t.hymns[0]),
     h('button', {type: 'button', class: 'sc-track', onclick: () => playAt(i)}, t.title || t.url))));

@@ -1259,15 +1259,18 @@ function linksNode(hymn) {
   return card;
 }
 
-// the SoundCloud bar's queue for a tapped recording: that recording first, then the rest of its album in random order
+// the SoundCloud bar's queue for a tapped recording: that recording first, then in random order the rest of its album,
+// or for a recording with no album the artist's others, MOST_OF_AN_ARTIST in all at most (SoundCloudPlayer.queueFor)
+const MOST_OF_AN_ARTIST = 30;
 function playSoundCloud({url, hymn, album, artist}) {
-  const all = DB.albumTracks(album, artist);
+  const all = album ? DB.albumTracks(album, artist) : DB.artistTracks(url, artist);
   const found = all.find((t) => t.url === url);
   const first = found ? Object.assign({}, found, {hymns: [hymn, ...found.hymns.filter((x) => x !== hymn)]})
     : {url, hymns: [hymn], title: '', artist: artist || ''};
   const rest = all.filter((t) => t.url !== url);
   for (let i = rest.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [rest[i], rest[j]] = [rest[j], rest[i]]; }
-  SC.playQueue([first, ...rest], album ? {album, artist} : null);
+  if (!album) rest.splice(MOST_OF_AN_ARTIST - 1);
+  SC.playQueue([first, ...rest], {album, artist});
 }
 
 function familyNode(hymn) {
@@ -2335,6 +2338,7 @@ function setupServiceWorker() {
     && !document.body.classList.contains('editing-chords')
     && !document.body.classList.contains('sheet-playing')
     && !Player.playing()
+    && !SC.isActive()   // a SoundCloud queue, playing or paused, would be lost
     && !offlineRunning
     && $('#loading').hidden;
   const reloadNow = () => { if (reloading) return; reloading = true; location.reload(); };

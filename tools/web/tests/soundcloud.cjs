@@ -1,0 +1,173 @@
+// The SoundCloud bar (src/soundcloud.js) with a stand-in for SoundCloud's player, so it can be slow, deaf to a pause or
+// unable to play a recording when the test says so. Needs a built dist/ (python3 tools/web/build.py) and Playwright:
+//   node tools/web/tests/soundcloud.cjs          --real also plays one recording from SoundCloud itself
+const {spawn, execSync} = require('child_process');
+const path = require('path');
+function loadPlaywright() {
+  try { return require('playwright'); } catch (e) { /* not installed here */ }
+  if (process.env.PW) return require(process.env.PW);
+  return require(path.join(execSync('npm root -g').toString().trim(), 'playwright'));
+}
+const {chromium} = loadPlaywright();
+const PORT = parseInt(process.env.PORT || '8797', 10), BASE = `http://127.0.0.1:${PORT}/`;
+
+// SC.Widget as the bar uses it. window.fake: {delay, deaf, broken: [url part], silent}; window.sounding = the address heard
+const FAKE_API = `
+window.fake = window.fake || {delay: 50, deaf: 0, broken: [], silent: false};
+window.sounding = null;
+const E = {READY: 'ready', PLAY: 'play', PAUSE: 'pause', FINISH: 'finish', ERROR: 'error', PLAY_PROGRESS: 'progress'};
+window.SC = {Widget: function (frame) {
+  const on = {}; let url = decodeURIComponent((/url=([^&]+)/.exec(frame.src) || [])[1] || ''), startedAt = 0;
+  const fire = (ev, d) => (on[ev] || []).slice().forEach((f) => f(d));
+  const w = {
+    bind: (ev, f) => (on[ev] = on[ev] || []).push(f), unbind: (ev) => { delete on[ev]; },
+    load: (u, o) => { url = u; window.sounding = null; if (!fake.silent) setTimeout(() => o.callback(), fake.delay); },
+    play: () => { if (fake.broken.some((b) => url.includes(b))) { setTimeout(() => fire(E.ERROR), 10); return; }
+      window.sounding = url; startedAt = Date.now(); setTimeout(() => { if (window.sounding) fire(E.PLAY); }, 10); },
+    pause: () => { if (!window.sounding || Date.now() - startedAt < fake.deaf) return; window.sounding = null; setTimeout(() => fire(E.PAUSE), 5); },
+    seekTo: () => {}, getPosition: (f) => f(0),
+    getCurrentSound: (f) => f({title: 'x', permalink_url: url, user: {username: 'Someone', permalink_url: 'https://soundcloud.com/someone'}}),
+  };
+  setInterval(() => { if (window.sounding === url) fire(E.PLAY_PROGRESS, {relativePosition: .1}); }, 100);
+  if (!fake.silent) setTimeout(() => fire(E.READY), fake.delay);
+  window.finish = () => { window.sounding = null; fire(E.FINISH); };
+  return w;
+}};
+window.SC.Widget.Events = E;`;
+
+let passed = 0, failed = 0;
+async function test(name, fn) {
+  try { await fn(); passed++; console.log('  ✓ ' + name); } catch (e) { failed++; console.log(`  ✗ ${name}\n      ${e.message || e}`); }
+}
+function assert(cond, msg) { if (!cond) throw new Error(msg); }
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function open(browser, hash, {api = FAKE_API, before} = {}) {
+  const ctx = await browser.newContext({viewport: {width: 1000, height: 800}, serviceWorkers: 'block'});
+  const page = await ctx.newPage();
+  if (api !== null) {
+    await page.route('https://w.soundcloud.com/**', (r) => (r.request().url().includes('api.js')
+      ? (api ? r.fulfill({contentType: 'text/javascript', body: api}) : r.abort())
+      : r.fulfill({contentType: 'text/html', body: ''})));
+  }
+  if (before) await page.addInitScript(before);
+  await page.goto(BASE + hash);
+  await page.waitForSelector('.links-card a[href*="soundcloud.com/"]:not([href*="/search"])', {timeout: 30000});
+  await page.evaluate(() => import('./db.js').then((m) => m.whenFull()));   // the queue needs every hymn's links
+  return page;
+}
+const tap = (page) => page.click('.links-card a[href*="soundcloud.com/"]:not([href*="/search"])');
+const queue = (page) => page.$$eval('.sc-list li', (l) => l.map((x) => ({hymn: x.querySelector('.sc-hymn').textContent, name: x.querySelector('.sc-track').textContent, now: x.classList.contains('now')})));
+const now = async (page) => (await queue(page)).findIndex((x) => x.now);
+const sounding = (page) => page.evaluate(() => window.sounding);
+// what the app's own players do when they start
+const hymnPlays = (page) => page.evaluate(() => import('./soundcloud.js').then((m) => m.pause()));
+
+async function main() {
+  const server = spawn('python3', [path.join(__dirname, '..', 'serve.py'), '--port', String(PORT), '--bind', '127.0.0.1'], {stdio: 'ignore'});
+  let browser;
+  try {
+    for (let i = 0; i < 50; i++) { try { if ((await fetch(BASE + 'data/version.json')).ok) break; } catch (e) { /* not up yet */ } await wait(200); }
+    browser = await chromium.launch({args: ['--autoplay-policy=no-user-gesture-required']});
+    await Promise.all([
+      test('a recording with an album: the album is the queue', async () => {
+        const page = await open(browser, '#/h/E1');
+        await tap(page); await wait(400);
+        const q = await queue(page);
+        assert(q.length === 12 && q[0].hymn === 'E1' && q[0].now, JSON.stringify(q));
+        assert(await page.textContent('.sc-album') === 'The Triune God Has Now Become Our All', 'title');
+        assert(await sounding(page), 'it plays');
+      }),
+      test('no album: 30 of the artist, the tapped one first', async () => {
+        const page = await open(browser, '#/h/E238');
+        await tap(page); await wait(400);
+        const q = await queue(page);
+        assert(q.length === 30 && q[0].hymn === 'E238', q.length + ' ' + JSON.stringify(q[0]));
+        assert(await page.textContent('.sc-album') === 'SingtotheLord' && await page.textContent('.sc-count') === '30', 'title');
+      }),
+      test('no album and no artist: the account, named after their hymns', async () => {
+        const page = await open(browser, '#/h/E1');
+        const tracks = await page.evaluate(() => import('./db.js').then((m) => m.artistTracks('https://soundcloud.com/liederstroeme/x', '')));
+        assert(tracks.length > 10, 'tracks: ' + tracks.length);
+        assert(tracks.every((t) => t.url.startsWith('https://soundcloud.com/liederstroeme/') && t.title), JSON.stringify(tracks[0]));
+      }),
+      test('paused while it loads: it does not start', async () => {
+        const page = await open(browser, '#/h/E1', {before: 'window.fake = {delay: 600, deaf: 0, broken: []}'});
+        await tap(page); await wait(250); await hymnPlays(page); await wait(900);
+        assert(await sounding(page) === null, 'it sounds');
+        await page.click('.sc-play'); await wait(200);
+        assert(await sounding(page), 'Play starts it');
+      }),
+      test('a pause the player does not hear is said again', async () => {
+        const page = await open(browser, '#/h/E1', {before: 'window.fake = {delay: 50, deaf: 700, broken: []}'});
+        await tap(page); await wait(250); assert(await sounding(page), 'plays first');
+        await hymnPlays(page); await wait(900);
+        assert(await sounding(page) === null, 'it still sounds');
+      }),
+      test('a recording that cannot be played: the next one, or the one chosen meanwhile', async () => {
+        const page = await open(browser, '#/h/E1');
+        await tap(page); await wait(300);
+        await page.evaluate(() => { window.fake.broken = ['soundcloud.com']; });
+        await page.click('.sc-info'); await wait(300);
+        await page.click('.sc-list li:nth-child(3) .sc-track'); await wait(300);   // fails
+        await page.evaluate(() => { window.fake.broken = []; });
+        await page.click('.sc-list li:nth-child(9) .sc-track'); await wait(1600);
+        assert(await now(page) === 8, 'chosen: ' + await now(page));
+        await page.evaluate(() => { window.fake.broken = ['soundcloud.com']; });
+        await page.click('.sc-list li:nth-child(5) .sc-track'); await wait(300);
+        await page.evaluate(() => { window.fake.broken = []; }); await wait(1300);
+        assert(await now(page) === 5 && await sounding(page), 'skipped to: ' + await now(page));
+      }),
+      test('the end of a recording plays the next', async () => {
+        const page = await open(browser, '#/h/E1');
+        await tap(page); await wait(300); await page.evaluate(() => window.finish()); await wait(300);
+        assert(await now(page) === 1 && await sounding(page), 'now ' + await now(page));
+      }),
+      test('offline: a message, and the bar stays where it is', async () => {
+        const page = await open(browser, '#/h/E1');
+        await tap(page); await wait(300); await page.context().setOffline(true);
+        await page.click('.sc-btn[title="Next"]'); await wait(200);
+        assert(await now(page) === 0, 'now ' + await now(page));
+        assert((await page.textContent('#toast')).includes('could not be reached'), 'toast');
+      }),
+      test('SoundCloud blocked: a message, no bar', async () => {
+        const page = await open(browser, '#/h/E1', {api: ''});
+        await tap(page); await wait(500);
+        assert(!(await page.$('.sc-player')), 'the bar stays');
+        assert((await page.textContent('#toast')).includes('could not be reached'), 'toast');
+      }),
+      test('a player that never answers: a message, and Play tries again', async () => {
+        const page = await open(browser, '#/h/E1', {before: 'window.fake = {delay: 50, deaf: 0, broken: [], silent: true}'});
+        await tap(page); await wait(20600);
+        assert((await page.textContent('#toast')).includes('could not be reached'), 'toast: ' + await page.textContent('#toast'));
+        await page.evaluate(() => { window.fake.silent = false; });
+        await page.click('.sc-play'); await wait(300);
+        assert(await sounding(page), 'Play tries again');
+      }),
+      test('not printed, and no room taken from an open editor', async () => {
+        const page = await open(browser, '#/h/E1');
+        await tap(page); await wait(300);
+        const pad = () => page.$eval('#view', (v) => parseFloat(getComputedStyle(v).paddingBottom));
+        assert(await pad() >= 80, 'room for the bar: ' + await pad());
+        for (const c of ['editing-chords', 'piano-open', 'piano-peek']) {
+          await page.evaluate((k) => { document.documentElement.style.setProperty('--editor-h', '300px'); document.body.classList.add(k); }, c);
+          assert(await pad() === 316, c + ': ' + await pad());
+          await page.evaluate((k) => document.body.classList.remove(k), c);
+        }
+        await page.emulateMedia({media: 'print'});
+        assert(await page.$eval('.sc-player', (x) => getComputedStyle(x).display) === 'none', 'printed');
+      }),
+      ...(process.argv.includes('--real') ? [test('SoundCloud itself plays (network)', async () => {
+        const page = await open(browser, '#/h/E238', {api: null});
+        await tap(page); await page.waitForFunction(() => parseFloat((document.querySelector('.sc-progress i') || {style: {}}).style.width) > 0.3, null, {timeout: 25000});
+        assert((await page.textContent('.sc-t2')).includes('SingtotheLord'), 'credit');
+      })] : []),
+    ]);
+  } finally {
+    if (browser) await browser.close();
+    server.kill();
+  }
+  console.log(`${passed} passed, ${failed} failed`);
+  process.exit(failed ? 1 : 0);
+}
+main().catch((e) => { console.error(e); process.exit(1); });

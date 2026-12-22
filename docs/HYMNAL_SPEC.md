@@ -550,11 +550,14 @@ not by a hymn) plays it in the app:
 - **The queue**: the tapped recording first, then the album's other SoundCloud recordings in random order. The album
   is the `link` rows of kind `soundcloud`, not instrumental, with the same `album` and the same `artist` (an album name
   alone is not enough: "Day By Day" or "Scripture Songs" exist from more than one artist). A recording linked to more
-  than one hymn is in the queue once, with all its hymns, the hymn it was tapped on first. A recording with no album
-  plays alone. Only recordings the app links are in the queue, so every one of them belongs to a hymn of the app.
+  than one hymn is in the queue once, with all its hymns, the hymn it was tapped on first. A recording with **no album**
+  is followed by its artist's other recordings, in an album or not, in random order, 30 in the queue at most: the rows
+  with the same `artist`, or when the row names none (most links a book's editor chose) those of the same SoundCloud
+  account (`https://soundcloud.com/<account>/`). The name goes first because one account can hold many singers'
+  recordings. With no others it plays alone. A row with no `track` title is named after its hymn. Only recordings the app links are in the queue, so every one of them belongs to a hymn of the app.
 - **The bar**: at the bottom of the hymn screen (a rounded card 10 dp from the edges, above the navigation bar, at most
   660 dp wide, centred), over every hymn while the queue lasts: a 3 dp progress edge, the artwork, the hymn number in
-  its book's accent colour and the recording's title (from the `track` column, else SoundCloud's), the **credit line**,
+  its book's accent colour and the recording's title (from the `track` column, else the hymn's title or first line, else SoundCloud's), the **credit line**,
   then Previous, Play/Pause (a round button in the book's colour), Next and Close. The pages end above the bar and the
   back-to-hymn button moves up over it. Previous goes back to the start of the recording, or to the one before when
   it has played less than 3 s. When a recording ends the next one plays; after the last, the bar stays, paused.
@@ -564,18 +567,27 @@ not by a hymn) plays it in the app:
   them (opens their SoundCloud page). The sound itself is SoundCloud's own embedded player (the Widget API), which
   the queue shows.
 - **The queue sheet**: a tap on the title (or the artwork) opens it (Android: a bottom sheet; web: a panel above the
-  bar): the album's name, its artist and the number of recordings, SoundCloud's player, then every recording as a row:
+  bar; the sheet opens in full, at most as wide as the bar, and one swipe down closes it): the album's name, its artist
+  and the number of recordings (for an artist's recordings: the artist and the number), SoundCloud's player, then every recording as a row:
   its hymn number in a pill of the book's colour, and its title. The row playing is tinted and bold. A tap on a row
   plays it; a tap on the hymn number opens that hymn (Back returns to the hymn being read) and closes the sheet.
 - **One player at a time**: the hymn's own players (Play, the jukebox, the sheet music viewer's playback) pause the
-  SoundCloud recording, and a SoundCloud recording that starts stops them.
+  SoundCloud recording, and a SoundCloud recording that starts stops them. A pause also holds for a recording that is
+  still loading (it is then ready, paused), and is said again if SoundCloud's player, just starting, did not hear it.
 - **Background**: when the app goes to the background the recording pauses (there is no media service or lock-screen
   control yet). A screen made again by a turn or a theme change does not count.
-- **No network**: a tap says `SoundCloud needs an internet connection` and nothing else changes; a recording that
-  cannot be played says `This recording could not be played` and the next one plays.
+- **No network**: a tap, Next or the end of a recording says `SoundCloud needs an internet connection` and the bar stays
+  on the recording it has. When SoundCloud's player does not load (a network that blocks it, or nothing within 20 s) it
+  says `SoundCloud could not be reached. Are you online?` and the queue stops there; Play or a tap on a recording tries
+  again (on the web, when its script does not load, the bar goes). A single recording that cannot be played says `This
+  recording could not be played` and the next one plays after 1.2 s, unless another is chosen or it is paused meanwhile.
+- **What SoundCloud's page can do** (Android): it runs in a frame of the app's page and cannot call the app (only the
+  app's page is given the message port), and only `https` addresses of `soundcloud.com` (links) and `sndcdn.com`
+  (artwork) are taken from it.
 - **Web app**: the same bar (`tools/web/src/soundcloud.js`) at the bottom of every screen of the app; it steps aside
   (and keeps playing) while the chord editor or the piano panel is open, and the floating jukebox dock, the
-  back-to-hymn button and the toasts move up over it. A browser that does not let the sound start by itself (iPhone)
+  back-to-hymn button and the toasts move up over it. It is not printed, and while a queue is open the page does not
+  reload itself for a new build. A browser that does not let the sound start by itself (iPhone)
   opens the queue after 4 s with `Tap play on the SoundCloud player to start`.
 
 ## 8. Navigation, history and favorites
