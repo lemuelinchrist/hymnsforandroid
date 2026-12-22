@@ -100,10 +100,10 @@ public class HymnTunesTest {
 
     @Test
     public void chordsOnlyNewTuneNeverPlaysTheOriginalTune() {
-        Hymn bf458 = dao.get("BF458");
-        assertTrue(bf458.hasMultipleTunes());
-        assertNull(bf458.getSheetToPlay());
-        assertTrue(bf458.getPlayableTunes().isEmpty());
+        Hymn bf472 = dao.get("BF472");
+        assertTrue(bf472.hasMultipleTunes());
+        assertNull(bf472.getSheetToPlay());
+        assertTrue(bf472.getPlayableTunes().isEmpty());
     }
 
     @Test
