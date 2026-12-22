@@ -15180,7 +15180,7 @@ INSERT INTO hymns VALUES('BF475','Eliza E. Hewitt',NULL,'O THERE IS SUNSHINE, BL
 INSERT INTO hymns VALUES('BF479','Charles Albert Tindley (1851-1933)','H. J.','NOTHING BETWEEN MY SOUL AND THE SAVIOR,','Nothing between my soul and the Savior,','BF','C Major','Longings','10.8.9.9. with chorus.','479','For Fellowship with Christ','3/4','3234325443511665432','E372',NULL,NULL,1,NULL);
 INSERT INTO hymns VALUES('BF480','Evan H. Hopkins','Grace Notes Brothers','NOTHING BETWEEN, LORD, NOTHING BETWEEN;','Nothing between, Lord, nothing between;','BF','C Major','Longings','Peculiar Meter.','480','For Fellowship with Christ','4/4','355555431121355','E373',NULL,NULL,1,NULL);
 INSERT INTO hymns VALUES('BF483','Anonymous','S. J.','LEAD ME HIGHER UP THE MOUNTAIN,','Savior, lead me up the mountain,','BF','C Major','Longings','8.7.8.7.D. with chorus.','483','For Fellowship with Christ','4/4','321135543453155','E378',NULL,NULL,1,NULL);
-INSERT INTO hymns VALUES('BF484','Lelia Naylor Morris (1862-1929)',NULL,'SWEET WILL OF GOD, STILL FOLD ME CLOSER,','My stubborn will at last hath yielded;','BF','Bb Major','Longings','9.8.9.8.D. with chorus.','484','For Obedience to Christ',NULL,NULL,'E383',NULL,NULL,1,NULL);
+INSERT INTO hymns VALUES('BF484','Lelia Naylor Morris (1862-1929)',NULL,'SWEET WILL OF GOD, STILL FOLD ME CLOSER,','My stubborn will at last hath yielded;','BF','G Major','Longings','9.8.9.8.D. with chorus.','484','For Obedience to Christ','4/4','3355335517533334','E383',NULL,NULL,1,NULL);
 INSERT INTO hymns VALUES('BF486','Horatius Bonar (1808-1889)','P. A. L.','THY WAY, NOT MINE, O LORD,','Thy way, not mine, O Lord,','BF','D Major','Longings','6.6.6.6.D. with chorus.','486','For Christ''s Leading','4/4','5123166234217','E393',NULL,NULL,1,NULL);
 INSERT INTO hymns VALUES('BF488','Benjamin Mansell Ramsey (1849-1923)','E. E.',NULL,'Teach me Thy way, O Lord,','BF','G Major','Longings','6.4.6.4.6.6.6.4.','488','For the Lord''s Way','3/4','321265613221','E406',NULL,NULL,1,NULL);
 INSERT INTO hymns VALUES('BF492','Paul Gerhardt (1607-1676)','J. N.',NULL,'O Lord, Thy boundless love to me','BF','G Major','Longings','8.8.8.8.8.8.','492','For Love','4/4','5212315251712316','E428',NULL,NULL,1,NULL);
@@ -120863,7 +120863,7 @@ INSERT INTO hymn_tunes VALUES('E377','BF167','new',1,'33234323117567',NULL);
 INSERT INTO hymn_tunes VALUES('E378','BF411','new',1,'1235565333321651',NULL);
 INSERT INTO hymn_tunes VALUES('E378','BF483','new',2,'321135543453155',NULL);
 INSERT INTO hymn_tunes VALUES('E383','BF101','new',1,'56121316556121316',NULL);
-INSERT INTO hymn_tunes VALUES('E383','BF484','new',2,NULL,NULL);
+INSERT INTO hymn_tunes VALUES('E383','BF484','new',2,'3355335517533334',NULL);
 INSERT INTO hymn_tunes VALUES('E389','BF406','new',1,'55554434523',NULL);
 INSERT INTO hymn_tunes VALUES('E393','BF486','new',1,'5123166234217',NULL);
 INSERT INTO hymn_tunes VALUES('E394','BF35','new',1,'555343216111233',NULL);
