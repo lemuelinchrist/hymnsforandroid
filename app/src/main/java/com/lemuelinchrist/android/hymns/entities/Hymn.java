@@ -43,6 +43,7 @@ public class Hymn {
     private String ancestorSheetId;
     private String tuneSheetId;
     private List<HymnTune> extraTunes = Collections.emptyList();
+    private List<HymnTune> familyTunes = Collections.emptyList();
 
     public String getVerse() {
         return verse;
@@ -351,16 +352,31 @@ public class Hymn {
     }
 
     /**
+     * On a New Tune: the other tunes of its words, its parent's own tune first, then the parent's extra ones. Kept apart
+     * from {@link #getExtraTunes()} so that a translation of the New Tune does not inherit them.
+     */
+    public List<HymnTune> getFamilyTunes() {
+        return familyTunes;
+    }
+
+    public void setFamilyTunes(List<HymnTune> familyTunes) {
+        this.familyTunes = familyTunes == null ? Collections.emptyList() : new ArrayList<>(familyTunes);
+    }
+
+    /**
      * All tunes for this hymn in display order: the primary/main tune first, followed by classic alternates and
-     * New Tunes whose MEI files ship with the app. Empty when the hymn has no sheet music at all.
+     * New Tunes whose MEI files ship with the app; on a New Tune: this one, then {@link #getFamilyTunes()}.
+     * Empty when the hymn has no sheet music at all.
      */
     public List<HymnTune> getAllTunes() {
         List<HymnTune> out = new ArrayList<>();
         String main = getRootSheetId();
         if (main != null) {
-            out.add(new HymnTune(main, HymnTune.KIND_MAIN, 0, tune, null));
+            out.add(new HymnTune(main, HymnTune.KIND_MAIN, 0, tune, familyTunes.isEmpty() ? null : HymnTune.THIS_TUNE));
         }
-        for (HymnTune t : extraTunes) {
+        List<HymnTune> others = new ArrayList<>(extraTunes);
+        others.addAll(familyTunes);
+        for (HymnTune t : others) {
             if (t != null && t.sheet != null && !t.sheet.equals(main) && hasSheetMusic(t.sheet)) {
                 out.add(t);
             }
@@ -368,9 +384,13 @@ public class Hymn {
         return out;
     }
 
-    /** All tunes for this hymn that have a playable melody (excludes chords-only sheets). */
+    /**
+     * All tunes for this hymn that have a playable melody (excludes chords-only sheets). None for a New Tune whose own
+     * sheet is chords-only: the Play button would sing the original tune in its place.
+     */
     public List<HymnTune> getPlayableTunes() {
         List<HymnTune> out = new ArrayList<>();
+        if (!familyTunes.isEmpty() && getSheetToPlay() == null) return out;
         for (HymnTune t : getAllTunes()) {
             if (isPlayableSheet(t.sheet)) out.add(t);
         }

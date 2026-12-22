@@ -378,10 +378,23 @@ async function search(page, text) {
       await open(page, '#/h/E1079');
       const t = await rowsOf('New tunes');
       assert(t.every((x) => !x.startsWith('BF94 · New tune')) && t[0].startsWith('NYCYPCD | BF94 · Channels Only'), 'E1079: ' + t);
-      await open(page, '#/h/E152');
-      assert((await rowsOf('New tunes')).includes('BF631 · New tune | Same words, another tune · opens in the app #/h/BF631'), 'E152 keeps BF631 (no sheet): ' + await rowsOf('New tunes'));
+      await open(page, '#/h/E933');
+      assert((await rowsOf('New tunes')).includes('BF466 · New tune | Same words, another tune · opens in the app #/h/BF466'), 'E933 keeps BF466 (no sheet): ' + await rowsOf('New tunes'));
       await open(page, '#/h/BF171');
       assert(!(await heads()).includes('New tunes'), 'a New Tune lists no New Tunes');
+    });
+    await test('tunes card on a New Tune: this tune, the original one and the other New Tunes; its translations and chords-only ones (BF484, SK643, BF458)', async () => {
+      const labels = () => page.$$eval('.st-group-label', (els) => els.map((e) => e.textContent + (e.getAttribute('href') ? ' ' + e.getAttribute('href') : '')));
+      await open(page, '#/h/BF484');
+      assert((await labels()).join(' | ') === 'This tune - BF484 | Original tune - E383 › #/h/E383 | New Tune - BF101 › #/h/BF101', 'BF484: ' + await labels());
+      await open(page, '#/h/E383');
+      assert((await labels()).join(' | ') === 'Main tune | New Tune - BF101 › #/h/BF101 | New Tune - BF484 › #/h/BF484', 'E383: ' + await labels());
+      await open(page, '#/h/SK643');
+      assert(!(await labels()).length, 'SK643: ' + await labels());
+      // a chords-only New Tune has nothing to play: no Play on any of its tunes, so it never sings the original tune by mistake
+      await open(page, '#/h/BF458');
+      assert((await labels())[0] === 'This tune - BF458', 'BF458: ' + await labels());
+      await page.waitForFunction(() => { const b = [...document.querySelectorAll('.st-mini-btn')].filter((x) => x.textContent.trim() === 'Play'); return b.length && b.every((x) => x.hidden); }, null, {timeout: 20000});
     });
     await test('the header of a New Tune ends with "(New Tune)", other hymns have none (BF171, E12)', async () => {
       await open(page, '#/h/BF171');

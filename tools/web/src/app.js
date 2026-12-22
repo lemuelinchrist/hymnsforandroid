@@ -908,6 +908,7 @@ function jukeboxCard(hymn, stopOthers, onChange) {
       }));
       playableTunes = loaded.filter(Boolean);
       if (disposed || !playableTunes.length) return false;
+      if (hymn.familyTunes && playableTunes[0].sheet !== hymn.sheetId) return false;   // a chords-only New Tune: Play must not sing the original tune instead
       activeSheet = playableTunes[0].sheet;
       info = sheetInfos.get(activeSheet);
       readyOk = true;
@@ -1313,7 +1314,8 @@ function swapBackButton(hymn) {
 
 // a New Tune that is a hymn of the app (sheet = its id, "BF404"): the Tunes card's label opens it, so the links card leaves its row out (HymnTune.isNewTuneHymn)
 const isNewTuneHymn = (t) => t.kind === 'new' && /^[A-Z]+\d+$/.test(t.sheet);
-const tuneLabel = (t) => !t ? '' : t.kind === 'alternate' ? (t.name ? tr('Alternate - {0}', tr(t.name)) : tr('Alternate {0}', t.ord)) : t.kind === 'new' ? tr('New Tune - {0}', t.sheet) : t.name ? tr(t.name) : tr('Main tune');
+const tuneHymn = (t) => (t.kind === 'original' ? t.name : isNewTuneHymn(t) ? t.sheet : null);   // the hymn a tune's label opens, or null (HymnTune.hymnToOpen)
+const tuneLabel = (t) => !t ? '' : t.kind === 'alternate' ? (t.name ? tr('Alternate - {0}', tr(t.name)) : tr('Alternate {0}', t.ord)) : t.kind === 'new' ? tr('New Tune - {0}', t.sheet) : t.kind === 'original' ? tr('Original tune - {0}', t.name) : t.name === 'This tune' ? tr('This tune - {0}', t.sheet) : t.name ? tr(t.name) : tr('Main tune');
 
 // other hymns sung to this tune (or grouped by tune when the hymn has >1 tune), as a foldable card
 function sameTuneNode(hymn, {onPlayTune, isPlayable, onOpenSheet} = {}) {
@@ -1344,8 +1346,9 @@ function sameTuneNode(hymn, {onPlayTune, isPlayable, onOpenSheet} = {}) {
     const hd = h('div', {class: 'st-group-hd'},
       h('div', {class: 'st-group-title'},
         // a New Tune that is a hymn of the app (BF404): its label opens that hymn's words
-        isNewTuneHymn(t)
-          ? h('a', {class: 'st-group-label st-group-link', href: '#/h/' + t.sheet}, tuneLabel(t), ' ›')
+        // and the original tune's label opens the hymn this New Tune was made for
+        tuneHymn(t)
+          ? h('a', {class: 'st-group-label st-group-link', href: '#/h/' + tuneHymn(t)}, tuneLabel(t), ' ›')
           : h('span', {class: 'st-group-label'}, tuneLabel(t))),
       actions);
     const grp = h('div', {class: 'st-group'}, hd);

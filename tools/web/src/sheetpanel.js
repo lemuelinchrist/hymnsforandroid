@@ -41,7 +41,7 @@ export function createSheetPanel(pane, o) {
   // the hymn's own sheet (its translation words fit only there), which is not the sheet the viewer opened on when a
   // tune's Sheet button opened it
   const mainSheetId = (tunes.find((t) => t.kind === 'main') || {}).sheet || o.sheetId;
-  const tuneLabel = (t) => !t ? '' : t.kind === 'alternate' ? (t.name ? tr('Alternate - {0}', tr(t.name)) : tr('Alternate {0}', t.ord)) : t.kind === 'new' ? tr('New Tune - {0}', t.sheet) : t.name ? tr(t.name) : tr('Main tune');
+  const tuneLabel = (t) => !t ? '' : t.kind === 'alternate' ? (t.name ? tr('Alternate - {0}', tr(t.name)) : tr('Alternate {0}', t.ord)) : t.kind === 'new' ? tr('New Tune - {0}', t.sheet) : t.kind === 'original' ? tr('Original tune - {0}', t.name) : t.name === 'This tune' ? tr('This tune - {0}', t.sheet) : t.name ? tr(t.name) : tr('Main tune');
   const currentTune = () => tunes.find((t) => t.sheet === activeSheetId) || tunes[0] || null;
   const p = o.params || new URLSearchParams();
   if (p.get('sheet') && tunes.some((t) => t.sheet === p.get('sheet'))) activeSheetId = p.get('sheet');   // &sheet=E1170_a1: open on that tune

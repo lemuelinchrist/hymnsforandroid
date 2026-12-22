@@ -49,6 +49,7 @@ Index: `hymn_tunes_hymn (hymn_id, ord)` and `hymn_tunes_tune (tune)`.
 ### 2.4 Child hymns & translations
 - A child hymn (`S501`, `FR501`, `C501`, …) with `ownTune == false` inherits its parent's extra tunes from `hymn_tunes`.
 - A child hymn with `ownTune == true` (e.g. a Chinese hymn sung to a different tune from its English parent) does **not** inherit its parent's extra tunes.
+- A New Tune with its own sheet (BF484 of E383) shows the family of tunes from its side: `This tune - BF484`, `Original tune - E383 ›`, `New Tune - BF101 ›` (`Hymn.getFamilyTunes`, `familyTunes` in `db.js` and `build.py`; kind `original`, `name` = the parent's id). Kept apart from `extraTunes` so that translations of the New Tune do not inherit it; none is playable when the New Tune's own sheet is chords-only.
 - **Lyrics overlay safety**: a translation's `sheetLyrics/<hymnId>.json` specifies `"parent": "<sheetId>"`. When the reader switches to another tune whose sheet ID does not match the overlay's `parent`, the viewer skips that overlay (showing the alternate/new tune's own English words) unless a tune-specific overlay exists.
 
 ### 2.5 Existing & future New Tunes

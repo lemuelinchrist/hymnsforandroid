@@ -297,15 +297,22 @@ function loadHymn(id, seen, state) {
   else if (parent && !h.ownTune && parent.extraTunes && parent.extraTunes.length) {
     h.extraTunes = parent.extraTunes.filter((t) => t.sheet !== h.sheetId);
   }
+  // a New Tune with a sheet of its own also lists the other tunes of its words: its parent's own ("original", name = the hymn
+  // it opens) and the parent's extra ones. Kept apart from extraTunes: a translation of the New Tune does not take them (HymnsDao.familyTunes)
+  if (row.new_tune === 1 && parent && !parent.newTune && h.sheetId === id) {
+    h.familyTunes = [...(parent.sheetId ? [{sheet: parent.sheetId, kind: 'original', ord: 0, tune: (parent.tune || '').trim() || null, name: parent.id}] : []),
+      ...(parent.extraTunes || []).filter((t) => t.sheet !== id)];
+  }
   if (!state.cut) cache.set(id, h);
   return h;
 }
 
-// All tunes of a hymn in display order: main first, then alternates, then New Tunes. Empty if no sheet.
+// All tunes of a hymn in display order: main first, then alternates, then New Tunes; on a New Tune: this one, the original
+// tune of its words, then their other tunes. Empty if no sheet.
 export function tunesOf(h) {
   if (!h || !h.sheetId) return [];
-  const main = {sheet: h.sheetId, kind: 'main', ord: 0, tune: (h.tune || '').trim() || null, name: null};
-  return [main, ...(h.extraTunes || [])];
+  const main = {sheet: h.sheetId, kind: 'main', ord: 0, tune: (h.tune || '').trim() || null, name: h.familyTunes && h.familyTunes.length ? 'This tune' : null};
+  return [main, ...(h.extraTunes || []), ...(h.familyTunes || [])];
 }
 
 export function hymn(id) {

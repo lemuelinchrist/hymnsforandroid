@@ -123,6 +123,8 @@ public class JukeboxCard extends ContentComponent<View> implements SheetPlayer.L
     private String tuneLabel(HymnTune t) {
         if (t == null) return context.getString(R.string.tune_main);
         if (t.isNewTune()) return context.getString(R.string.tune_new_id, t.sheet);
+        if (t.isOriginal()) return context.getString(R.string.tune_original_id, t.name);
+        if (t.isThisTune()) return context.getString(R.string.tune_this_id, t.sheet);
         if (t.name != null) {
             String name = "Printed hymnal".equals(t.name) ? context.getString(R.string.tune_printed_hymnal) : t.name;
             return t.isAlternate() ? context.getString(R.string.tune_alternate_named, name) : name;

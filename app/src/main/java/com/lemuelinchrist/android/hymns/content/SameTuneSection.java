@@ -119,6 +119,7 @@ public class SameTuneSection extends ContentComponent<View> {
         int pillStroke = withAlpha(mutedCol, 0x38);
         int accentSoft = withAlpha(accent, 0x1A);
 
+        List<HymnTune> playable = hymn.getPlayableTunes();
         HymnsDao dao = new HymnsDao(context);
         try {
             dao.open();
@@ -151,8 +152,9 @@ public class SameTuneSection extends ContentComponent<View> {
                         0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
                 TextView labelView = new TextView(context);
-                // a New Tune that is a hymn of the app (BF404): its label opens that hymn's words
-                final boolean opensHymn = t.isNewTuneHymn();
+                // a New Tune that is a hymn of the app (BF404), or the hymn a New Tune was made for: its label opens that hymn's words
+                final String toOpen = t.hymnToOpen();
+                final boolean opensHymn = toOpen != null;
                 labelView.setText(opensHymn ? tuneLabel(t) + "  ›" : tuneLabel(t));
                 labelView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f);
                 labelView.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
@@ -160,7 +162,7 @@ public class SameTuneSection extends ContentComponent<View> {
                 if (opensHymn) {
                     labelView.setOnClickListener(v -> {
                         HymnSwitcher switcher = HymnsActivity.getHymnSwitcher();
-                        if (switcher != null) switcher.switchToHymnFromTop(t.sheet);
+                        if (switcher != null) switcher.switchToHymnFromTop(toOpen);
                     });
                 }
                 labelView.setSingleLine(true);
@@ -168,7 +170,7 @@ public class SameTuneSection extends ContentComponent<View> {
                 titleWrap.addView(labelView);
                 head.addView(titleWrap);
 
-                if (tuneActions != null && hymn.isPlayableSheet(t.sheet)) {
+                if (tuneActions != null && playable.contains(t)) {
                     TextView playBtn = makeActionPill("▶ " + context.getString(R.string.tune_play),
                             accent, accentSoft, withAlpha(accent, 0x44));
                     LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(
@@ -251,6 +253,8 @@ public class SameTuneSection extends ContentComponent<View> {
     private String tuneLabel(HymnTune t) {
         if (t == null) return context.getString(R.string.tune_main);
         if (t.isNewTune()) return context.getString(R.string.tune_new_id, t.sheet);
+        if (t.isOriginal()) return context.getString(R.string.tune_original_id, t.name);
+        if (t.isThisTune()) return context.getString(R.string.tune_this_id, t.sheet);
         if (t.name != null) {
             String name = "Printed hymnal".equals(t.name) ? context.getString(R.string.tune_printed_hymnal) : t.name;
             return t.isAlternate() ? context.getString(R.string.tune_alternate_named, name) : name;

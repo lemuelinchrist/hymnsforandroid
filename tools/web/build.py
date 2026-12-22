@@ -412,6 +412,11 @@ def build_hymn_shards(assets, groups, sheet_ids, lyric_ids, tunes):
             h['extraTunes'] = own_extras
         elif parent and not h['ownTune'] and parent.get('extraTunes'):
             h['extraTunes'] = [t for t in parent['extraTunes'] if t['sheet'] != h['sheetId']]
+        # a New Tune also lists the other tunes of its words (db.js loadHymn, HymnsDao.familyTunes)
+        if row.get('new_tune') == 1 and parent and not parent['newTune'] and h['sheetId'] == hid:
+            h['familyTunes'] = ([{'sheet': parent['sheetId'], 'kind': 'original', 'ord': 0,
+                                  'tune': (parent['tune'] or '').strip() or None, 'name': parent['id']}] if parent['sheetId'] else []) \
+                + [t for t in parent.get('extraTunes') or () if t['sheet'] != hid]
         resolved[hid] = h
         return h
 
@@ -564,11 +569,10 @@ def build_hymn_shards(assets, groups, sheet_ids, lyric_ids, tunes):
 
         same_tune = build_same_tune(tune_code)
         same_tune_by_code = {}
-        if h.get('extraTunes'):
-            for et in h['extraTunes']:
-                ec = et.get('tune')
-                if ec and ec != tune_code and ec not in same_tune_by_code:
-                    same_tune_by_code[ec] = build_same_tune(ec)
+        for et in (h.get('extraTunes') or []) + (h.get('familyTunes') or []):
+            ec = et.get('tune')
+            if ec and ec != tune_code and ec not in same_tune_by_code:
+                same_tune_by_code[ec] = build_same_tune(ec)
 
         pv, nx = prev_next[hid]
         rec = dict(h)

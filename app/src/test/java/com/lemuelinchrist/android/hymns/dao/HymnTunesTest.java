@@ -73,13 +73,45 @@ public class HymnTunesTest {
     }
 
     @Test
-    public void ownTuneNewTuneDoesNotInheritParentExtraTunes() {
+    public void newTuneListsTheOtherTunesOfItsWords() {
         Hymn bf345 = dao.get("BF345");
         assertNotNull(bf345);
         assertTrue(bf345.hasOwnTune());
-        assertFalse("BF345 has its own tune and should not inherit E1057's extra tunes", bf345.hasMultipleTunes());
-        assertEquals(1, bf345.getAllTunes().size());
-        assertEquals("BF345", bf345.getAllTunes().get(0).sheet);
+        assertTrue("not inherited as its own extra tunes", bf345.getExtraTunes().isEmpty());
+        List<HymnTune> tunes = bf345.getAllTunes();
+        assertEquals(3, tunes.size());
+        assertEquals("BF345", tunes.get(0).sheet);
+        assertTrue(tunes.get(0).isThisTune());
+        assertNull(tunes.get(0).hymnToOpen());
+        assertEquals("E1057", tunes.get(1).sheet);
+        assertTrue(tunes.get(1).isOriginal());
+        assertEquals("E1057", tunes.get(1).hymnToOpen());
+        assertEquals("BF545", tunes.get(2).sheet);
+        assertEquals("BF545", tunes.get(2).hymnToOpen());
+        assertEquals("Play starts with this tune", "BF345", bf345.getPlayableTunes().get(0).sheet);
+    }
+
+    @Test
+    public void originalHymnKeepsMainTune() {
+        HymnTune main = dao.get("E1057").getAllTunes().get(0);
+        assertTrue(main.isMain());
+        assertFalse(main.isThisTune());
+    }
+
+    @Test
+    public void chordsOnlyNewTuneNeverPlaysTheOriginalTune() {
+        Hymn bf458 = dao.get("BF458");
+        assertTrue(bf458.hasMultipleTunes());
+        assertNull(bf458.getSheetToPlay());
+        assertTrue(bf458.getPlayableTunes().isEmpty());
+    }
+
+    @Test
+    public void translationOfANewTuneHasOnlyThatTune() {
+        Hymn sk643 = dao.get("SK643");   // its parent is BF34, a New Tune of an English hymn
+        assertTrue(dao.get("BF34").hasMultipleTunes());
+        assertEquals(1, sk643.getAllTunes().size());
+        assertEquals("BF34", sk643.getAllTunes().get(0).sheet);
     }
 
     @Test

@@ -156,7 +156,7 @@ Stores the links of a hymn or tune to places outside the app, one row per link. 
 
 ### `hymn_tunes`
 
-Lists additional tunes for a hymn beyond its primary sheet (`sheetMei/<hymnId>.mei`): classic alternate tunes (`<hymnId>_a<n>.mei`, e.g., `E1340_a1`), existing `BF` New Tunes (`BF<n>`), and future New Tunes without BF IDs (`<hymnId>_n<n>.mei`). Translations inherit their parent's `hymn_tunes` rows unless `ownTune` is true (e.g., a New Tune whose tune differs from its parent's). Primary key `(hymn_id, sheet)`; indexes `hymn_tunes_hymn (hymn_id, ord)` and `hymn_tunes_tune (tune)`.
+Lists additional tunes for a hymn beyond its primary sheet (`sheetMei/<hymnId>.mei`): classic alternate tunes (`<hymnId>_a<n>.mei`, e.g., `E1340_a1`), existing `BF` New Tunes (`BF<n>`), and future New Tunes without BF IDs (`<hymnId>_n<n>.mei`). Translations inherit their parent's `hymn_tunes` rows unless `ownTune` is true (e.g., a New Tune whose tune differs from its parent's). A New Tune shows its parent's tune and the parent's other tunes from these same rows, so it needs none of its own. After a New Tune gets a sheet, run `tools/tune-sheets/populate_hymn_tunes.py --write` and `:sqlite:exportSql`, or its parent does not list it. Primary key `(hymn_id, sheet)`; indexes `hymn_tunes_hymn (hymn_id, ord)` and `hymn_tunes_tune (tune)`.
 
 | Column    | Type    | Description |
 | --------- | ------- | ----------- |

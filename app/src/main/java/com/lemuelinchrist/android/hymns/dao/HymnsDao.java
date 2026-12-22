@@ -698,6 +698,18 @@ public class HymnsDao {
             } else if (parentHymn != null && !hymn.hasOwnTune() && !parentHymn.getExtraTunes().isEmpty()) {
                 hymn.setExtraTunes(parentHymn.getExtraTunes());
             }
+            // a New Tune with a sheet of its own also lists the other tunes of its words (web: db.js familyTunes)
+            if (hymn.isNewTune() && parentHymn != null && !parentHymn.isNewTune() && hymn.hasOwnSheetMusic()) {
+                ArrayList<HymnTune> family = new ArrayList<>();
+                String original = parentHymn.getRootSheetId();
+                if (original != null) {
+                    family.add(new HymnTune(original, HymnTune.KIND_ORIGINAL, 0, parentHymn.getTune(), parentHymn.getHymnId()));
+                }
+                for (HymnTune t : parentHymn.getExtraTunes()) {
+                    if (!hymnId.equals(t.sheet)) family.add(t);
+                }
+                hymn.setFamilyTunes(family);
+            }
 
             // no sheet of its own or from a parent (or no parent at all): the sheet of another hymn with the same tune
             if (!hymn.hasOwnSheetMusic() && hymn.getRootSheetId() == null) {
