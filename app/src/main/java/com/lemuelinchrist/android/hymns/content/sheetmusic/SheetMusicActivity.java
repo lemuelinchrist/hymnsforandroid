@@ -16,6 +16,7 @@ import android.view.View;
 import android.view.WindowManager;
 import android.widget.Toast;
 import android.webkit.JavascriptInterface;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.view.ViewGroup;
@@ -177,6 +178,15 @@ public class SheetMusicActivity extends AppCompatActivity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 sendCutoutToViewer();   // the insets usually arrive before the page can take them
+            }
+
+            // without this, a WebView whose process ends (short of memory, or its own crash) takes the app with it;
+            // the reader is back on the hymn and can open the sheet again
+            @Override
+            public boolean onRenderProcessGone(@NonNull WebView view, @NonNull RenderProcessGoneDetail detail) {
+                letGo();
+                finish();
+                return true;
             }
         });
         webview.getSettings().setJavaScriptEnabled(true);
@@ -390,14 +400,17 @@ public class SheetMusicActivity extends AppCompatActivity {
 
     @Override
     protected void onDestroy() {
-        if (webview != null) {
-            // a WebView that is only dropped keeps running (and its audio playing) until the process ends
-            ViewGroup parent = (ViewGroup) webview.getParent();
-            if (parent != null) parent.removeView(webview);
-            webview.destroy();
-            webview = null;
-        }
+        letGo();
         super.onDestroy();
+    }
+
+    /** A WebView that is only dropped keeps running (and its audio playing) until the process ends. */
+    private void letGo() {
+        if (webview == null) return;
+        ViewGroup parent = (ViewGroup) webview.getParent();
+        if (parent != null) parent.removeView(webview);
+        webview.destroy();
+        webview = null;
     }
 
     private boolean closeIfRequested(Uri url) {

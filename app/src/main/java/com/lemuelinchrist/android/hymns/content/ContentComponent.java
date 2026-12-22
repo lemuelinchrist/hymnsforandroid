@@ -17,17 +17,16 @@ public abstract class ContentComponent<V extends View> {
     protected final Fragment parentFragment;
     protected final V view;
     protected final Context context;
-    private final LogBook historyLogBook;
 
     public ContentComponent(final Hymn hymn, final Fragment parentFragment, V view) {
         this.hymn = hymn;
         this.parentFragment = parentFragment;
         this.view = view;
         this.context = parentFragment.getContext();
-        this.historyLogBook = new LogBook(context,HISTORY_LOGBOOK_FILE);
     }
 
     protected void logToHistory() {
-        historyLogBook.log(hymn);
+        // read here and not in the constructor: a page has a dozen components, and each would read the whole file
+        new LogBook(context, HISTORY_LOGBOOK_FILE).log(hymn);
     }
 }

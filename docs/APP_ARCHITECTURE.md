@@ -70,6 +70,7 @@ Before any screen opens, `HymnsApplication` sets the night mode from the Theme s
         -   `JukeboxCard`: the inline Jukebox card (above the lyrics on phones, hidden until Play; in the right Companion Rail on `sw600dp+`, visible by default in an idle state via `R.bool.jukebox_default_open` — collapsed on `sw600dp`, expanded on `sw600dp-w840dp`, close button hidden) (unified Proposal 1 look matching the sheet music dock: 3 dp top progress bar, 1-row Play/Style/Loop/Expand/Close bar — on multi-tune hymns displaying the active tune `Main tune ▾` with a `PopupMenu` picker beside Play — collapsible drawer with 4 segmented category tabs — Hymn's own, Piano, Guitar, Melody — horizontal style pills, Chorale `More walking`, and Tempo slider); plays through `sheetmusic/SheetPlayer` (`play(id, Options, Listener)`: the page, `tools/web/android/play.js`, makes the notes with `tools/web/src/jukebox.js` and reports the bar and the end; see [`ACCOMPANIMENT_STYLES.md`](./ACCOMPANIMENT_STYLES.md)); hidden when the hymn has nothing to play.
         -   The button bar: `FaveButton`, `PlayButton` (loops `res/raw/m<tune>.mid`, or the hymn's sheet through `sheetmusic/SheetPlayer`, a hidden WebView running `assets/viewer/play.html`, when the sheet is ours or there is no MIDI file; hidden when there is neither), `sheetmusic/SheetMusicButton` (hidden when no sheet resolves), `YoutubeButton` (with `YouTubeSearchLauncher`), `SimilarTuneButton`, `ShareButton` (share the lyrics or a web app link, or copy the lyrics). Each button logs the hymn to history when tapped.
     -   Fires the `onLyricVisible` event when it becomes visible to the user, signaling a page change.
+    -   The three WebViews (`SheetMusicActivity`, `SheetPlayer`, `SoundCloudPlayer`) all answer `onRenderProcessGone`: when Android ends a WebView's process, the sheet closes or the play stops, and the next tap makes a new page. A new WebView needs the same, or it takes the app with it.
 
 ### 5. `HymnsDao.java` (package `dao`)
 -   **Role:** Data Access Layer.
@@ -100,7 +101,8 @@ Before any screen opens, `HymnsApplication` sets the night mode from the Theme s
 -   **Role:** History and favorites storage.
 -   **Responsibilities:**
     -   A set of `HymnRecord` (hymn ID, group, first line, date), serialized to an internal file with `InternalStorage` (Java serialization). Two files: `logBook` (history, constant `ContentArea.HISTORY_LOGBOOK_FILE`) and `faveLogBook` (favorites, `FaveButton.FAVE_LOG_BOOK_FILE`).
-    -   Reloads the file before every change, since several pages hold their own `LogBook` instances.
+    -   Reloads the file before every change, since several pages hold their own `LogBook` instances. A page's components read History only when they log a hymn (each reading the whole file while the page was made froze slow phones).
+    -   `InternalStorage` saves with an `AtomicFile`: the old file stays until the new one is complete, so an app closed halfway through a save does not lose the Favorites.
     -   `getOrderedRecordList()` returns newest first, at most 100.
 
 ### 9. `SettingsActivity.java` (package `settings`)

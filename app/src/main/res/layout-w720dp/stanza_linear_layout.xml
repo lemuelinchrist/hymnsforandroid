@@ -5,7 +5,7 @@
               android:orientation="horizontal"
               android:layout_gravity="center"
 >
-    <TextView
+    <com.lemuelinchrist.android.hymns.utils.SafeTextView
             android:id="@+id/leftColumnTextView"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -19,7 +19,7 @@
             android:layout_gravity="fill_horizontal|center_vertical"
             android:textIsSelectable="true"
     />
-    <TextView
+    <com.lemuelinchrist.android.hymns.utils.SafeTextView
             android:id="@+id/rightColumnTextView"
             android:layout_width="0dp"
             android:layout_height="wrap_content"

@@ -16,6 +16,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.FileProvider;
 import com.lemuelinchrist.android.hymns.R;
+import com.lemuelinchrist.android.hymns.utils.Launch;
 import com.lemuelinchrist.android.hymns.content.sheetmusic.SheetMusicActivity;
 import com.lemuelinchrist.android.hymns.dao.HymnsDao;
 import com.lemuelinchrist.android.hymns.entities.Hymn;
@@ -78,8 +79,8 @@ public class ChordEditsBackup {
                 .setTitle(R.string.chord_edits_title)
                 .setView(view)
                 .setPositiveButton(R.string.export_button, (d, which) -> export())
-                .setNegativeButton(R.string.import_button, (d, which) -> openFileLauncher.launch(
-                        new String[]{"application/json", "text/*", "application/octet-stream"}))
+                .setNegativeButton(R.string.import_button, (d, which) -> Launch.orTell(activity, openFileLauncher,
+                        new String[]{"application/json", "text/*", "application/octet-stream"}, R.string.file_could_not_open))
                 .setNeutralButton(R.string.close, null)
                 .create();
 
@@ -126,7 +127,7 @@ public class ChordEditsBackup {
                 .setTitle(R.string.chord_edits_export_title)
                 .setItems(new String[]{activity.getString(R.string.send_email_chat_drive), activity.getString(R.string.save_file_device)}, (dialog, which) -> {
                     if (which == 0) share();
-                    else saveFileLauncher.launch(fileName());
+                    else Launch.orTell(activity, saveFileLauncher, fileName(), R.string.file_not_saved_there);
                 })
                 .show();
     }

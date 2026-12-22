@@ -1,9 +1,12 @@
 package com.lemuelinchrist.android.hymns.content;
 
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.util.Log;
+import android.widget.Toast;
+import com.lemuelinchrist.android.hymns.R;
 import com.lemuelinchrist.android.hymns.entities.Hymn;
 
 import java.util.regex.Matcher;
@@ -37,7 +40,11 @@ public class YouTubeSearchLauncher {
         Log.i(this.getClass().getName(),"Converting search to URL: " + url);
         Intent i = new Intent(Intent.ACTION_VIEW);
         i.setData(Uri.parse(url));
-        context.startActivity(i);
+        try {
+            context.startActivity(i);
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(context, context.getString(R.string.about_no_browser, url), Toast.LENGTH_LONG).show();
+        }
     }
 
     // The saints who post recordings put the number in the title ("Hymn 313", "NS 46") and other churches' hymnals

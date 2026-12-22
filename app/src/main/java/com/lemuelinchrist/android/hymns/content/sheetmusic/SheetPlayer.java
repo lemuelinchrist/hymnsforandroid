@@ -10,6 +10,7 @@ import android.webkit.ConsoleMessage;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebChromeClient;
 import android.webkit.WebView;
 import androidx.annotation.NonNull;
@@ -174,6 +175,14 @@ public final class SheetPlayer {
                 ready = true;
                 if (wanted != null) run(wantedJs);
             }
+
+            // without this, a WebView whose process ends (short of memory, or its own crash) takes the app with it
+            @Override
+            public boolean onRenderProcessGone(@NonNull WebView view, @NonNull RenderProcessGoneDetail detail) {
+                Log.e(TAG, "the player's page is gone");
+                if (view == webview) gone();
+                return true;
+            }
         });
         webview.getSettings().setJavaScriptEnabled(true);
         webview.getSettings().setAllowFileAccess(false);
@@ -183,6 +192,15 @@ public final class SheetPlayer {
         webview.setWebChromeClient(new AudioLog());
         ready = false;
         webview.loadUrl("https://" + WebViewAssetLoader.DEFAULT_DOMAIN + "/assets/viewer/play.html");
+    }
+
+    /** The page's process ended: the play stops, and the next one makes a new page. */
+    private void gone() {
+        playNo++;
+        wanted = null;
+        handler.removeCallbacks(dropWebView);
+        drop();
+        tellStopped();
     }
 
     private void drop() {

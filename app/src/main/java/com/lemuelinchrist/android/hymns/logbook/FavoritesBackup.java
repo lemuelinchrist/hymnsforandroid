@@ -15,6 +15,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.FileProvider;
 import com.lemuelinchrist.android.hymns.HymnGroup;
 import com.lemuelinchrist.android.hymns.R;
+import com.lemuelinchrist.android.hymns.utils.Launch;
 import com.lemuelinchrist.android.hymns.content.FaveButton;
 import com.lemuelinchrist.android.hymns.dao.HymnsDao;
 import com.lemuelinchrist.android.hymns.entities.Hymn;
@@ -90,7 +91,7 @@ public class FavoritesBackup {
                 .setTitle(R.string.fav_backup_choose)
                 .setItems(new String[]{activity.getString(R.string.send_email_chat_drive), activity.getString(R.string.save_file_phone)}, (dialog, which) -> {
                     if (which == 0) share();
-                    else saveFileLauncher.launch(FILE_NAME);
+                    else Launch.orTell(activity, saveFileLauncher, FILE_NAME, R.string.file_not_saved_there);
                 })
                 .show();
     }
@@ -99,7 +100,7 @@ public class FavoritesBackup {
         dialog()
                 .setTitle(R.string.fav_restore_title)
                 .setItems(new String[]{activity.getString(R.string.fav_restore_open_file), activity.getString(R.string.fav_restore_paste)}, (dialog, which) -> {
-                    if (which == 0) openFileLauncher.launch(new String[]{"text/*", "application/octet-stream"});
+                    if (which == 0) Launch.orTell(activity, openFileLauncher, new String[]{"text/*", "application/octet-stream"}, R.string.file_could_not_open);
                     else restoreFromClipboard();
                 })
                 .show();

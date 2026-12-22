@@ -414,7 +414,7 @@ Consequences worth testing:
   Arabic-script font is Naskh, the style of Arabic and Farsi, which Urdu readers find hard to read. The web app does
   the same through `:lang(ur)`.
 - Font size = the setting (14/18/22/26/32 sp; default 18), applied to header and lyrics.
-- Lyrics text is selectable.
+- Lyrics text is selectable (`utils/SafeTextView`: on some phones Android's own selection throws on a long press, which then selects nothing instead of closing the app).
 
 **Columns.** In portrait each emitted block is one row. In landscape or on screens ≥720dp wide, blocks fill a
 **two-column grid** left-to-right (stanza 1 | chorus, stanza 2 | chorus, …); full-width blocks (notes) close the

@@ -10,6 +10,7 @@ import android.os.Looper;
 import android.os.SystemClock;
 import android.view.View;
 import android.view.ViewGroup;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebMessage;
 import android.webkit.WebMessagePort;
 import android.webkit.WebResourceRequest;
@@ -447,6 +448,16 @@ public final class SoundCloudPlayer {
                     load(pending);
                     pending = null;
                 }
+            }
+
+            // without this, a WebView whose process ends (short of memory, or its own crash) takes the app with it
+            @Override
+            public boolean onRenderProcessGone(@NonNull WebView view, @NonNull RenderProcessGoneDetail detail) {
+                if (view == webview) {
+                    drop();   // the queue stays: Play loads the recording again
+                    changed();
+                }
+                return true;
             }
         });
         webview.getSettings().setJavaScriptEnabled(true);

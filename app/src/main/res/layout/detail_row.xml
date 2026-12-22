@@ -13,7 +13,7 @@
             android:paddingRight="16dp"
             android:textColor="?attr/hymnTextMuted"/>
 
-    <TextView
+    <com.lemuelinchrist.android.hymns.utils.SafeTextView
             android:id="@+id/detailValue"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
