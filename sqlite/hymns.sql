@@ -18879,7 +18879,7 @@ INSERT INTO hymns VALUES('BF635','K. A. M. Kelly (1869-1942)','I. C.','OH, MAKE 
 INSERT INTO hymns VALUES('BF637',NULL,NULL,NULL,'What we need more than anything else','BF','C Major','Ministry Outlines and Excerpts',NULL,'637',NULL,'4/4','3455554311143212',NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF638',NULL,NULL,'And now I wander and thirst no longer,','Once I wandered in this vain, decaying, turbulent world,','BF','D Major','Experience of Christ',NULL,'638','As Food and Drink',NULL,NULL,NULL,NULL,NULL,NULL,'Once I wandered');
 INSERT INTO hymns VALUES('BF639',NULL,NULL,NULL,'Christ our High Priest','BF','G Major','Scriptures for Singing',NULL,'639',NULL,NULL,NULL,NULL,'Hebrews 4:15-16; 7:25; 12:2,',NULL,NULL,'Christ our High Priest (Hebrews Medley)');
-INSERT INTO hymns VALUES('BF636',NULL,NULL,NULL,'Arise, my soul, arise!','BF',NULL,NULL,NULL,'636',NULL,NULL,NULL,'E300',NULL,NULL,1,NULL);
+INSERT INTO hymns VALUES('BF636',NULL,NULL,NULL,'Arise, my soul, arise!','BF','D Major',NULL,NULL,'636',NULL,'4/4','5316555316551444','E300',NULL,NULL,1,NULL);
 INSERT INTO hymns VALUES('BF640',NULL,NULL,NULL,'Is it rain, little flower?','BF','C Major',NULL,NULL,'640',NULL,NULL,NULL,'E729',NULL,NULL,1,NULL);
 INSERT INTO hymns VALUES('BF641',NULL,NULL,NULL,'Abide with me! Fast falls the eventide;','BF','G Major',NULL,NULL,'641',NULL,NULL,NULL,'E370',NULL,NULL,1,NULL);
 INSERT INTO hymns VALUES('BF642',NULL,NULL,NULL,'I grew up hearing of You','BF','D Major','Experience of Christ',NULL,'642','Loving Him','3/4',NULL,NULL,NULL,NULL,NULL,NULL);
@@ -120842,6 +120842,7 @@ INSERT INTO hymn_tunes VALUES('E287','BF409','new',1,'33333212221321',NULL);
 INSERT INTO hymn_tunes VALUES('E288','BF530','new',1,NULL,NULL);
 INSERT INTO hymn_tunes VALUES('E293','BF401','new',1,'5555366655553444',NULL);
 INSERT INTO hymn_tunes VALUES('E300','BF439','new',1,'111565512321',NULL);
+INSERT INTO hymn_tunes VALUES('E300','BF636','new',2,'5316555316551444',NULL);
 INSERT INTO hymn_tunes VALUES('E313','BF455','new',1,'1355343114311431',NULL);
 INSERT INTO hymn_tunes VALUES('E321','BF441','new',1,'345176543451132',NULL);
 INSERT INTO hymn_tunes VALUES('E323','BF59','new',1,'3216321266711233',NULL);
