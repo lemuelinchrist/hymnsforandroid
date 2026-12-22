@@ -3,7 +3,7 @@ BEGIN TRANSACTION;
 CREATE TABLE SEQUENCE (SEQ_NAME VARCHAR(50) NOT NULL, SEQ_COUNT NUMBER(19), PRIMARY KEY (SEQ_NAME));
 INSERT INTO SEQUENCE VALUES('SEQ_GEN',X'3530');
 INSERT INTO SEQUENCE VALUES('stanza',434908);
-INSERT INTO SEQUENCE VALUES('link',185619);
+INSERT INTO SEQUENCE VALUES('link',185621);
 INSERT INTO SEQUENCE VALUES('related',X'36323439');
 CREATE TABLE IF NOT EXISTS "hymns" (
 	 "_id" VARCHAR NOT NULL,
@@ -119615,7 +119615,6 @@ INSERT INTO link VALUES(184280,'BF101','soundcloud',NULL,'https://soundcloud.com
 INSERT INTO link VALUES(184281,'E396','soundcloud',NULL,'https://soundcloud.com/hymnstream/im-pressing-on-the-upward-way',3,'Lovers of Jesus Throughout the Ages',NULL,'Northwest Young People','I''m Pressing on the Upward Way #396');
 INSERT INTO link VALUES(184283,'BF408','soundcloud','Arlington Students','https://soundcloud.com/hymnstream/utterly-abandoned',1,'Arlington Students',NULL,NULL,'Utterly Abandoned');
 INSERT INTO link VALUES(184284,'BF444','soundcloud','Long Beach','https://soundcloud.com/hymnstream/have-thine-own-way-lord',2,'Christ Only Always',NULL,'Long Beach','Have Thine Own Way, Lord / Long Beach');
-INSERT INTO link VALUES(184286,'E504','soundcloud','Shiloh River','https://soundcloud.com/hymnstream/jesus-i-live-to-thee',1,'Jesus, I Live To Thee',NULL,'Shiloh River','Jesus, I Live To Thee / SR');
 INSERT INTO link VALUES(184287,'E505','soundcloud','Long Beach','https://soundcloud.com/hymnstream/theres-a-man-in-the-glory-2',4,'Christ Only Always',NULL,'Long Beach','There''s A Man In The Glory / Long Beach');
 INSERT INTO link VALUES(184288,'E546','soundcloud',NULL,'https://soundcloud.com/hymnstream/i-love-my-lord',3,'O How Deep and How Far Reaching',NULL,NULL,'I Love My Lord');
 INSERT INTO link VALUES(184289,'BF136','soundcloud',NULL,'https://soundcloud.com/hymnstream/i-take-thy-promise-1',2,'O How Deep and How Far Reaching',NULL,NULL,'I Take Thy Promise');
@@ -119697,7 +119696,6 @@ INSERT INTO link VALUES(184372,'BF474','soundcloud','New Zealand','https://sound
 INSERT INTO link VALUES(184373,'BF545','soundcloud','Long Beach','https://soundcloud.com/hymnstream/jesus-lover-of-my-soul-2',2,'Christ Only Always',NULL,'Long Beach','Jesus, Lover Of My Soul / Long Beach');
 INSERT INTO link VALUES(184374,'E319','soundcloud',NULL,'https://soundcloud.com/hymnstream/come-thou-fount-of-every-2',3,'Lovers of Jesus Throughout the Ages',NULL,'Northwest Young People','Come Thou Fount of Every Blessing #319');
 INSERT INTO link VALUES(184378,'BF93','soundcloud',NULL,'https://soundcloud.com/hymnstream/thy-mighty-love-oh-god',4,'The Love of God is Greater Far',NULL,'Full-Timers','Thy Mighty Love, Oh God, Constraineth Me');
-INSERT INTO link VALUES(184417,'BF458','youtube',NULL,'https://www.youtube.com/watch?v=8N2LaLhv_8g',1,'Something New 2002',NULL,NULL,'Jesus I live to Thee Hymn 504');
 INSERT INTO link VALUES(184443,'NS78','youtube',NULL,'https://www.youtube.com/watch?v=1JYIQs6hJBs',4,'Something New 1995 - 1996',NULL,NULL,'Lord Jesus You''re lovely');
 INSERT INTO link VALUES(184444,'NS291','youtube',NULL,'https://www.youtube.com/watch?v=-5CDXHSb9zM',2,'Something New 1997',NULL,NULL,'A Quote from Watchman Nee');
 INSERT INTO link VALUES(184445,'NS320','youtube',NULL,'https://www.youtube.com/watch?v=kL_zG_Sduys',2,'Something New 1997',NULL,NULL,'All Fitting Life 2 Corinthians 6 1, footnote 1');
@@ -120715,6 +120713,7 @@ INSERT INTO link VALUES(185616,'E493','soundcloud',NULL,'https://soundcloud.com/
 INSERT INTO link VALUES(185617,'E551','soundcloud',NULL,'https://soundcloud.com/hymns-for-android/17-hallelujah-to-the-lamb921-17',2,'Pressing On 1999',NULL,NULL,'Hallelujah to the Lamb!');
 INSERT INTO link VALUES(185618,'E770','soundcloud',NULL,'https://soundcloud.com/hymns-for-android/05-in-the-holiest-place770-5',4,'Pressing On 1999',NULL,NULL,'In the holiest place');
 INSERT INTO link VALUES(185619,'E960','soundcloud',NULL,'https://soundcloud.com/hymns-for-android/03-my-king-will-soon-come-back-again-3',4,'Pressing On 1999',NULL,NULL,'My king will soon come back again');
+INSERT INTO link VALUES(185620,'BF458','soundcloud','Shiloh River','https://soundcloud.com/hymnstream/jesus-i-live-to-thee',1,'Jesus, I Live To Thee',NULL,'Shiloh River','Jesus, I Live To Thee / SR');
 CREATE TABLE IF NOT EXISTS "hymn_tunes" (
     "hymn_id" TEXT NOT NULL,
     "sheet" TEXT NOT NULL,
