@@ -134,10 +134,6 @@ public class LyricsArea extends ContentComponent<ViewGroup> {
             if (detailsTable.getChildCount() == 0) {
                 view.findViewById(getRid("detailsCard")).setVisibility(View.GONE);
             }
-            // the cards below it: other hymns sung to this tune, piano videos and links
-            if (sameTune != null) sameTune.display();
-            links.display();
-
             // ######################## Build Lyric Text
 
             String chorusText = "";
@@ -197,6 +193,19 @@ public class LyricsArea extends ContentComponent<ViewGroup> {
             Log.e(this.getClass().getSimpleName(), e.toString());
         }
 
+        // the cards below the words: other hymns sung to this tune, piano videos and links. After the words, and each on
+        // its own, so that an error in one never leaves the hymn without its words
+        if (hymn == null) return;
+        if (sameTune != null) displayCard("same tune", sameTune::display);
+        displayCard("links", links::display);
+    }
+
+    private void displayCard(String name, Runnable display) {
+        try {
+            display.run();
+        } catch (RuntimeException e) {
+            Log.e(this.getClass().getSimpleName(), "could not show the card: " + name, e);
+        }
     }
 
     private void buildLyricViewAndAttach(final StringBuilder text, HymnGroup selectedHymnGroup, boolean isFullWidthRow) {

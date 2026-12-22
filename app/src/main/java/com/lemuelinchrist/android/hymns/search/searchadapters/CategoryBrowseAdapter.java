@@ -19,6 +19,7 @@ import com.lemuelinchrist.android.hymns.search.IndexViewHolder;
 import com.lemuelinchrist.android.hymns.search.SearchActivity;
 import com.lemuelinchrist.android.hymns.style.BookIcons;
 import com.lemuelinchrist.android.hymns.style.ScriptFont;
+import com.lemuelinchrist.android.hymns.utils.Texts;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -182,7 +183,7 @@ public class CategoryBrowseAdapter extends RecyclerView.Adapter<RecyclerView.Vie
             bold(h.name);
             h.count.setText(String.valueOf(cat.count));
             h.chevron.setRotation(isOpen ? 0 : -90);
-            h.itemView.setContentDescription(context.getResources().getQuantityString(
+            h.itemView.setContentDescription(Texts.quantity(context, 
                     isOpen ? R.plurals.browse_category_open : R.plurals.browse_category_closed, cat.count, cat.name, cat.count));
             h.itemView.setOnClickListener(v -> toggle(cat));
         } else if (holder instanceof SubHolder) {
