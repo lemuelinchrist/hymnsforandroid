@@ -104,8 +104,25 @@ public class HymnsWithParentsTest {
         assertEquals(e383[0], bf484[0]);
         assertEquals(e383[1], bf484[1]);
         assertNotEquals(e383[2], bf484[2]);
-        assertNull(bf484[2]);
-        assertNull(bf484[3]);
-        assertNull(bf484[4]);
+        // every New Tune of a hymn with another tune shows its own music or none (a key of its own may be the parent's too)
+        String own = " from hymns h join hymns p on p._id = h.parent_hymn join " + HymnsDao.HYMNS_WITH_PARENTS + " v on v._id = h._id"
+                + " where h.new_tune = 1 and ifnull(p.new_tune, 0) != 1";
+        assertTrue("New Tunes to look at", number("select count(*)" + own) > 50);
+        for (String column : new String[]{"tune", "key", "composer"}) {
+            assertEquals(column + " taken from the parent", 0, number("select count(*)" + own
+                    + " and ifnull(v." + column + ", '') != ifnull(h." + column + ", '')"));
+            assertTrue("a parent has a " + column + " the New Tune lacks", number("select count(*)" + own
+                    + " and ifnull(h." + column + ", '') = '' and ifnull(p." + column + ", '') != ''") > 0);
+        }
+    }
+
+    private int number(String sql) {
+        Cursor c = db.rawQuery(sql, null);
+        try {
+            c.moveToFirst();
+            return c.getInt(0);
+        } finally {
+            c.close();
+        }
     }
 }
