@@ -7,6 +7,7 @@ import android.os.CancellationSignal;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.OperationCanceledException;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -181,7 +182,9 @@ public class SearchTabFragment extends TabFragment {
             setAdapter(null);
             showStatus(getString(R.string.search_preparing));
             SearchIndex.prepare(requireContext(), () -> {
-                if (isAdded() && filter.equals(typed)) search();
+                if (!isAdded() || !filter.equals(typed)) return;
+                // not built (a full phone): say so, rather than try again and again
+                if (SearchIndex.isReady()) search(); else showFailed();
             });
             return;
         }
@@ -222,6 +225,12 @@ public class SearchTabFragment extends TabFragment {
                 });
             } catch (OperationCanceledException ignored) {
                 // superseded by a newer keystroke
+            } catch (RuntimeException e) {
+                // an error on this thread would close the app
+                Log.e("SearchTabFragment", "search failed", e);
+                main.post(() -> {
+                    if (count == searchCount.get() && isAdded()) showFailed();
+                });
             }
         });
     }
@@ -247,6 +256,12 @@ public class SearchTabFragment extends TabFragment {
         else status.setVisibility(View.GONE);
         setAdapter(new SearchResultAdapter(container.getContext(), R.layout.recyclerview_hymn_list,
                 goTo, shown, query.terms, dao, whyCache));
+    }
+
+    private void showFailed() {
+        choices.removeAllViews();
+        setAdapter(null);
+        showStatus(getString(R.string.search_failed));
     }
 
     private void showStatus(String text) {

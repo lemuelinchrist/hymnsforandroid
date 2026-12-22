@@ -27,6 +27,7 @@ import androidx.preference.PreferenceManager;
 import androidx.viewpager.widget.ViewPager;
 import com.lemuelinchrist.android.hymns.content.OnLyricVisibleListener;
 import com.lemuelinchrist.android.hymns.content.OtherLanguagesSection;
+import com.lemuelinchrist.android.hymns.dao.HymnsSqliteHelper;
 import com.lemuelinchrist.android.hymns.dao.SearchIndex;
 import com.lemuelinchrist.android.hymns.search.SearchActivity;
 import com.lemuelinchrist.android.hymns.settings.SettingsActivity;
@@ -61,6 +62,12 @@ public class HymnsActivity extends AppCompatActivity implements OnLyricVisibleLi
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (!HymnsSqliteHelper.isReady(this)) {
+            // no hymns to show: the phone was too full to copy them
+            startActivity(new Intent(this, NoSpaceActivity.class));
+            finish();
+            return;
+        }
         black = Theme.isBlack(this);
         Theme.applyOverlay(this);
         Log.d(this.getClass().getName(), "start app");

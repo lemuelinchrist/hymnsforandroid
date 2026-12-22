@@ -50,6 +50,12 @@
                 android:name="android.support.UI_OPTIONS"
                 android:value="splitActionBarWhenNarrow" />
         </activity>
+        <!-- instead of the hymns when the phone is too full to copy them -->
+        <activity
+            android:name=".NoSpaceActivity"
+            android:label="@string/app_name"
+            android:theme="@style/Translucent"
+            android:exported="false" />
         <activity
             android:name=".search.SearchActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"

@@ -746,6 +746,9 @@ Live as you type, about 80 ms after the last key (100 ms on web), run off the ma
   phone and nothing to the download). It is its own database file, `search.sqlite`, whose `user_version` is the app's
   `versionCode`, so building never locks the hymn database and an update rebuilds it. Typing before it is ready shows
   "Preparing the search… (once after each update)" and searches as soon as it is ready.
+- **Results are read 1,000 hymns at a time** (a common word finds 15,000, more than Android's 2 MB cursor window holds).
+  An error while searching, or a table that could not be built, shows "The search did not work this time. Please try
+  again." and never closes the app.
 
 ### 9.4 Word filter (Hymn Numbers tab)
 

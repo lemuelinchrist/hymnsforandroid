@@ -37,7 +37,7 @@ import java.util.concurrent.Executors;
 public final class SearchIndex {
 
     private static final String TAG = SearchIndex.class.getSimpleName();
-    private static final String FILE = "search.sqlite";
+    static final String FILE = "search.sqlite";
     private static final ExecutorService builder = Executors.newSingleThreadExecutor();
     private static final List<Runnable> waiting = new ArrayList<>();
     private static SQLiteDatabase db;
@@ -50,6 +50,11 @@ public final class SearchIndex {
     public static synchronized SQLiteDatabase get(Context context) {
         if (db == null) prepare(context, null);
         return db;
+    }
+
+    /** Whether the search table can be used now; false after {@link #prepare} called back: it could not be built. */
+    public static synchronized boolean isReady() {
+        return db != null;
     }
 
     /**
@@ -94,7 +99,7 @@ public final class SearchIndex {
         }
 
         // copies hymns.sqlite out of the app first, if this is a new install or an update
-        HymnsSqliteHelper.getInstance(context);
+        HymnsSqliteHelper helper = HymnsSqliteHelper.getInstance(context);
         File hymns = context.getDatabasePath("hymns.sqlite");
         File temp = context.getDatabasePath(FILE + ".tmp");
         context.deleteDatabase(FILE + ".tmp");
@@ -103,7 +108,8 @@ public final class SearchIndex {
         SQLiteDatabase target = SQLiteDatabase.openOrCreateDatabase(temp, null);
         try {
             build(source, target);
-            target.setVersion(version);
+            // from the hymns of an older version (no room for the new ones): built again at the next start
+            target.setVersion(helper.isStale() ? 0 : version);
         } finally {
             source.close();
             target.close();
