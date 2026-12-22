@@ -4,6 +4,8 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 import android.view.ViewGroup;
+import android.os.Bundle;
+import android.os.Parcelable;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentStatePagerAdapter;
@@ -337,6 +339,18 @@ public class HymnBookCollection implements OnLyricVisibleListener {
             currentContentArea = lyric;
 
             return lyric;
+        }
+
+        /**
+         * Without the saved state of the pages swiped past ("states" in FragmentStatePagerAdapter): 5 KB a page, it passed
+         * Android's 1 MB limit after some 200 hymns, and leaving the app then crashed it (TransactionTooLargeException).
+         * Nothing is lost: a page opens at its top anyway.
+         */
+        @Override
+        public Parcelable saveState() {
+            Parcelable state = super.saveState();
+            if (state instanceof Bundle) ((Bundle) state).remove("states");
+            return state;
         }
 
         @Override
