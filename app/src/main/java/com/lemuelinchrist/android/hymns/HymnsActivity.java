@@ -12,6 +12,7 @@ import android.view.*;
 import android.widget.AdapterView;
 import android.widget.ListView;
 import android.widget.TextView;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
@@ -65,7 +66,9 @@ public class HymnsActivity extends AppCompatActivity implements OnLyricVisibleLi
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+        // Not given to super, which would make the hymn pages of before again, without their hymns and in no book: the
+        // book and its pages are made anew (HymnBookCollection), on the hymn kept in onSaveInstanceState.
+        super.onCreate(null);
         if (!HymnsSqliteHelper.isReady(this)) {
             // no hymns to show: the phone was too full to copy them
             startActivity(new Intent(this, NoSpaceActivity.class));
@@ -128,7 +131,7 @@ public class HymnsActivity extends AppCompatActivity implements OnLyricVisibleLi
         sharedPreferences.registerOnSharedPreferenceChangeListener(this);
 
         // Instantiate a ViewPager and a PagerAdapter.
-        hymnBookCollection = new HymnBookCollection(this,(ViewPager) findViewById(R.id.hymn_fragment_viewpager));
+        hymnBookCollection = new HymnBookCollection(this,(ViewPager) findViewById(R.id.hymn_fragment_viewpager), savedInstanceState);
 
         mDrawerLayout = findViewById(R.id.drawer_layout);
         backToHymn = findViewById(R.id.back_to_hymn);
@@ -288,6 +291,13 @@ public class HymnsActivity extends AppCompatActivity implements OnLyricVisibleLi
         super.onPostCreate(savedInstanceState);
         // Sync the toggle state after onRestoreInstanceState has occurred.
         mDrawerToggle.syncState();
+    }
+
+    /** Android closes the app in the background, or makes the screen again: it opens on the hymn it was on. */
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (hymnBookCollection != null) hymnBookCollection.saveState(outState);
     }
 
     private void selectDrawerItem(int position) {

@@ -78,6 +78,15 @@ public class LogBookTest {
     }
 
     @Test
+    public void loggingTheSameHymnTwiceSavesOnce() {
+        new LogBook(context, FILE).log(hymn("E1"));
+        java.util.Date first = new LogBook(context, FILE).getAllRecords()[0].getRecordDate();
+        new LogBook(context, FILE).log(hymn("E1"));
+        assertEquals(first, new LogBook(context, FILE).getAllRecords()[0].getRecordDate());
+        assertEquals(Arrays.asList("E1"), savedIds());
+    }
+
+    @Test
     public void usesTheChorusLineWhenThereIsNoStanza() {
         Hymn hymn = hymn("NS1");
         hymn.setFirstStanzaLine("");

@@ -610,6 +610,8 @@ not by a hymn) plays it in the app:
   hymn of its book and **remove the ID from History and Favorites**. If the book is unknown, show `E1`.
 - On start: open the most recent History entry, else the first hymn of the book in the app's language (§10.1): `E1`
   in English, `C1` in Traditional Chinese, `Z1` in Simplified Chinese.
+- When Android closed the app in the background, or makes the screen again (the theme changes), it opens on the hymn it was
+  on, also one swiped to, and Back returns to the same hymns as before.
 
 ### 8.2 Back stack (MUST)
 
@@ -659,8 +661,8 @@ A web build SHOULD map this onto browser history (`#/E1` style URLs) so the brow
   exist (as written, else upper-cased). Then ask "Add N hymns to your favorites?" (with how many are already there and how
   many are not in this version), and add them on top in the file's order. Nothing found: "No favorites found".
 - The web app reads and writes the same text, so favorites move between the two.
-- Android's own backup (Google backup, phone-to-phone transfer) carries the favorites; the hymn database is left out of
-  it (`backup_rules.xml`, `data_extraction_rules.xml`) because Google keeps at most 25 MB per app.
+- Android's own backup (Google backup, phone-to-phone transfer) carries the favorites; the hymn database and the
+  search table made from it are left out of it (`backup_rules.xml`, `data_extraction_rules.xml`) because Google keeps at most 25 MB per app.
 
 ### 8.5 Book drawer
 

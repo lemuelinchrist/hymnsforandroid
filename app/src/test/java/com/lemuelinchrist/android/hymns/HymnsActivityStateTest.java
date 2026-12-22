@@ -51,4 +51,57 @@ public class HymnsActivityStateTest {
         TextView words = again.get().findViewById(R.id.hymn_fragment_viewpager).findViewById(R.id.leftColumnTextView);
         assertTrue("a hymn is shown again", words != null && words.length() > 0);
     }
+
+    private static String title(HymnsActivity screen) {
+        return String.valueOf(screen.getSupportActionBar().getTitle());
+    }
+
+    /** Android closed the app on a hymn swiped to, which is not in History. */
+    @Test
+    public void opensAgainOnTheHymnSwipedTo() {
+        ActivityController<HymnsActivity> screen = Robolectric.buildActivity(HymnsActivity.class).setup();
+        ShadowLooper.idleMainLooper();
+        screen.get().openHymnFromSoundCloud("NS157");
+        ShadowLooper.idleMainLooper();
+        ViewPager pager = screen.get().findViewById(R.id.hymn_fragment_viewpager);
+        pager.setCurrentItem(pager.getCurrentItem() + 3, false);
+        ShadowLooper.idleMainLooper();
+        String swipedTo = title(screen.get());
+        assertTrue(swipedTo, swipedTo.startsWith("NS") && !swipedTo.equals("NS157"));
+
+        Bundle state = new Bundle();
+        screen.pause().stop().saveInstanceState(state).destroy();
+        ActivityController<HymnsActivity> again = Robolectric.buildActivity(HymnsActivity.class).setup(state);
+        ShadowLooper.idleMainLooper();
+        assertEquals(swipedTo, title(again.get()));
+        // no page of before is left behind: the hymn and its neighbours
+        assertTrue(again.get().getSupportFragmentManager().getFragments().size() <= 3);
+        // Back goes where it went before
+        again.get().getOnBackPressedDispatcher().onBackPressed();
+        ShadowLooper.idleMainLooper();
+        assertNotEquals(swipedTo, title(again.get()));
+    }
+
+    /** Android closed the app while Search was open: the hymn chosen there opens, and Back returns to the one before. */
+    @Test
+    public void aHymnChosenInSearchOpensThoughTheScreenWasClosed() {
+        ActivityController<HymnsActivity> screen = Robolectric.buildActivity(HymnsActivity.class).setup();
+        ShadowLooper.idleMainLooper();
+        ViewPager pager = screen.get().findViewById(R.id.hymn_fragment_viewpager);
+        pager.setCurrentItem(40, false);
+        ShadowLooper.idleMainLooper();
+        String before = title(screen.get());
+        Bundle state = new Bundle();
+        screen.pause().stop().saveInstanceState(state).destroy();
+
+        // the result comes before the screen resumes
+        ActivityController<HymnsActivity> again = Robolectric.buildActivity(HymnsActivity.class).create(state).start().restoreInstanceState(state).postCreate(state);
+        again.get().openHymnFromSoundCloud("NS46");
+        again.resume().visible();
+        ShadowLooper.idleMainLooper();
+        assertEquals("NS46", title(again.get()));
+        again.get().getOnBackPressedDispatcher().onBackPressed();
+        ShadowLooper.idleMainLooper();
+        assertEquals(before, title(again.get()));
+    }
 }

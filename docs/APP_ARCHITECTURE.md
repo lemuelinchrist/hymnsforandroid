@@ -50,7 +50,8 @@ Before any screen opens, `HymnsApplication` sets the night mode from the Theme s
 ### 3. `HymnBookGroup` (Inner class of `HymnBookCollection`)
 -   **Role:** `ViewPager` Adapter.
 -   **Responsibilities:**
-    -   Extends `FragmentStatePagerAdapter`, without saving the state of the pages swiped past (it outgrew Android's 1 MB limit after about 200 hymns).
+    -   Extends `FragmentStatePagerAdapter`, without saving any page's state (it outgrew Android's 1 MB limit after about 200 hymns).
+    -   `saveState` keeps the hymn being read and the Back stack for when Android closes the app in the background or makes the screen again (`HymnsActivity.onSaveInstanceState`). `HymnsActivity` gives `super.onCreate` no saved state, so the old pages are not made again; the book opens anew on that hymn. `opening` is the hymn on its way to being shown, which a refresh in between goes on to (a hymn chosen in Search after the app was closed).
     -   Provides the `ViewPager` with `ContentArea` fragments for each hymn.
     -   Holds the ordered list of hymn numbers for a specific hymn book.
 

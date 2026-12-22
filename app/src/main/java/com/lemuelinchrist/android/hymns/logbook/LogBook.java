@@ -94,6 +94,8 @@ public class LogBook {
     /** Adds the hymn with the current time and saves. A hymn already in the log book moves to the top. */
     public void log(Hymn hymn) {
         load();
+        // a hymn that is opened is logged more than once, by the page and by the book: one save is enough
+        if (isLatest(hymn.getHymnId())) return;
 
         // Remove existing record in the log if any (exiting record means record with the same hymnId)
         HymnRecord record = remove(hymn);
@@ -108,6 +110,17 @@ public class LogBook {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    /** Whether the hymn is the newest in the list, logged in the last few seconds. */
+    private boolean isLatest(String hymnId) {
+        HymnRecord latest = null;
+        for (HymnRecord record : logBook) {
+            if (latest == null || record.getRecordDate().after(latest.getRecordDate())) latest = record;
+        }
+        if (latest == null || !latest.getHymnId().equals(hymnId)) return false;
+        long age = System.currentTimeMillis() - latest.getRecordDate().getTime();
+        return age >= 0 && age < 5000;
     }
 
     /** Newest first, at most 100 (History). */

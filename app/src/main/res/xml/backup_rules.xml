@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Android's own backup (Android 11 and older). The hymn database is copied from the app's assets, so leave it out:
+<!-- Android's own backup (Android 11 and older). The hymn database is copied from the app's assets, and the search table is
+     made from it on the phone (24 MB), so leave both out:
      Google keeps at most 25 MB per app, and the backup that carries the favorites fails as a whole when it is bigger. -->
 <full-backup-content>
     <exclude domain="database" path="hymns.sqlite" />
     <exclude domain="database" path="hymns.sqlite-journal" />
+    <exclude domain="database" path="hymns.sqlite.new" />
+    <exclude domain="database" path="search.sqlite" />
+    <exclude domain="database" path="search.sqlite-journal" />
+    <exclude domain="database" path="search.sqlite.tmp" />
 </full-backup-content>

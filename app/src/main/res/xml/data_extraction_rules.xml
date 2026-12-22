@@ -4,9 +4,17 @@
     <cloud-backup>
         <exclude domain="database" path="hymns.sqlite" />
         <exclude domain="database" path="hymns.sqlite-journal" />
+        <exclude domain="database" path="hymns.sqlite.new" />
+        <exclude domain="database" path="search.sqlite" />
+        <exclude domain="database" path="search.sqlite-journal" />
+        <exclude domain="database" path="search.sqlite.tmp" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="database" path="hymns.sqlite" />
         <exclude domain="database" path="hymns.sqlite-journal" />
+        <exclude domain="database" path="hymns.sqlite.new" />
+        <exclude domain="database" path="search.sqlite" />
+        <exclude domain="database" path="search.sqlite-journal" />
+        <exclude domain="database" path="search.sqlite.tmp" />
     </device-transfer>
 </data-extraction-rules>

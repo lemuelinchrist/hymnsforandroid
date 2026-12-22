@@ -38,6 +38,10 @@ public class HymnBookCollection implements OnLyricVisibleListener {
     private int switchToken = 0;
     private HymnStack hymnStack = new HymnStack(HymnGroup.DEFAULT_HYMN_NUMBER);
     private boolean hymnStackSeeded = false;
+    // the hymn on its way to being shown: the one of the saved state, or a switch the pager has not made yet. A refresh
+    // meanwhile (the screen resumes) goes on to it and not back to the page before.
+    private String opening;
+    private static final String STATE_HYMN = "hymn", STATE_STACK = "hymnStack";
     // the hymn the back-to-hymn button belongs to (the related hymn we switched to), until another hymn is shown
     private String relatedTo;
     // how far down the hymn left was scrolled, for the related hymn being switched to (not scrolled to its top)
@@ -50,7 +54,8 @@ public class HymnBookCollection implements OnLyricVisibleListener {
         return System.currentTimeMillis() < keepToolbarUntil;
     }
 
-    public HymnBookCollection(final HymnsActivity context, final ViewPager lyricPager) {
+    /** @param savedState what {@link #saveState} kept when Android closed the screen, or null */
+    public HymnBookCollection(final HymnsActivity context, final ViewPager lyricPager, Bundle savedState) {
         this.context = context;
         dao = new HymnsDao(context);
         this.lyricPager = lyricPager;
@@ -76,12 +81,30 @@ public class HymnBookCollection implements OnLyricVisibleListener {
         });
 
         switchHymnBook(HymnGroup.getHymnGroupFromID(HymnGroup.firstHymn(context)));
+
+        opening = savedState == null ? null : savedState.getString(STATE_HYMN);
+        ArrayList<String> stack = savedState == null ? null : savedState.getStringArrayList(STATE_STACK);
+        if (opening != null && stack != null && !stack.isEmpty()) {
+            hymnStack.restore(stack);
+            hymnStackSeeded = true;
+        }
+    }
+
+    /** The hymn being read, also one swiped to (which is not in History), and the hymns Back returns to. */
+    public void saveState(Bundle state) {
+        String hymnId = opening != null ? opening : getCurrentHymnId();
+        if (hymnId == null) return;
+        state.putString(STATE_HYMN, hymnId);
+        state.putStringArrayList(STATE_STACK, hymnStack.latest(100));
     }
 
     public void refresh() {
         String currentHymnId;
         // If current hymn id is not present, get it from history
-        if(getCurrentHymnId()==null) {
+        if (opening != null) {
+            currentHymnId = opening;
+            opening = null;
+        } else if(getCurrentHymnId()==null) {
             LogBook historyLogBook = new LogBook(context,HISTORY_LOGBOOK_FILE);
             HymnRecord[] records = historyLogBook.getOrderedRecordList();
             currentHymnId = records.length>0 ? records[0].getHymnId() : HymnGroup.firstHymn(context);
@@ -151,6 +174,7 @@ public class HymnBookCollection implements OnLyricVisibleListener {
     public void switchToHymnAndRememberChoice(String hymnNo) {
         // remember where we came from first, then the new hymn, so Back returns to where we came from
         String from = getCurrentHymnId();
+        if (from == null) from = opening;   // the screen is being made again
         if (from != null) hymnStack.push(from);
         hymnStack.push(hymnNo);
         switchToHymn(hymnNo);
@@ -221,11 +245,13 @@ public class HymnBookCollection implements OnLyricVisibleListener {
         }
 
 
+        opening = hymnId;
         final int token = ++switchToken;
         new Handler(Looper.getMainLooper()).post(new Runnable() {
             @Override
             public void run() {
                 if (token != switchToken || context.isFinishing() || context.isDestroyed()) return;
+                opening = null;
                 Log.i(getClass().getName(), "Hymn group switch should have been completed by now. \n" +
                         "position of hymn no: " + currentHymnBookGroup.getPositionOfHymnNo(selectedHymnNumber) +
                         "\n attempting to switch to hymn number: " + selectedHymnNumber);
@@ -342,15 +368,18 @@ public class HymnBookCollection implements OnLyricVisibleListener {
         }
 
         /**
-         * Without the saved state of the pages swiped past ("states" in FragmentStatePagerAdapter): 5 KB a page, it passed
-         * Android's 1 MB limit after some 200 hymns, and leaving the app then crashed it (TransactionTooLargeException).
-         * Nothing is lost: a page opens at its top anyway.
+         * Nothing of the pages: the hymn is kept by {@link HymnBookCollection#saveState}, and a page opens at its top
+         * anyway. FragmentStatePagerAdapter keeps 5 KB for each page swiped past, which passed Android's 1 MB limit
+         * after some 200 hymns: leaving the app then crashed it (TransactionTooLargeException).
          */
         @Override
         public Parcelable saveState() {
-            Parcelable state = super.saveState();
-            if (state instanceof Bundle) ((Bundle) state).remove("states");
-            return state;
+            return null;
+        }
+
+        /** Also a state kept by a version before v5.16.4, whose pages are no longer there. */
+        @Override
+        public void restoreState(Parcelable state, ClassLoader loader) {
         }
 
         @Override

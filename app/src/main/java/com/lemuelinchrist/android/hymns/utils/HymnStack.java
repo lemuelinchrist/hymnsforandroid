@@ -38,6 +38,16 @@ public class HymnStack {
         stack.add(firstHymn);
     }
 
+    /** The latest hymns of the stack, at most this many, for {@link #restore}. */
+    public ArrayList<String> latest(int most) {
+        return new ArrayList<>(stack.subList(0, Math.min(most, stack.size())));
+    }
+
+    /** The stack as {@link #latest} gave it (not empty). */
+    public void restore(ArrayList<String> hymns) {
+        stack = new ArrayList<>(hymns);
+    }
+
     /** True when there is a hymn to go back to. */
     public boolean hasPrevious() {
         return stack.size() > 1;
