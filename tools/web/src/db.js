@@ -72,15 +72,19 @@ async function idbGet(key) {
   }
 }
 
+// true when the file was stored (false: private mode or storage full, the next visit downloads again)
 async function idbPut(key, value) {
   try {
     const d = await idb();
-    await new Promise((resolve) => {
+    return await new Promise((resolve) => {
       const tx = d.transaction('files', 'readwrite');
       tx.objectStore('files').put(value, key);
-      tx.oncomplete = tx.onerror = tx.onabort = () => resolve();
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = tx.onabort = () => resolve(false);
     });
-  } catch (e) { /* private mode or storage full: the next visit downloads again */ }
+  } catch (e) {
+    return false;
+  }
 }
 
 // Stage 1 (fast): read data/version.json (counts, shard directory) and check whether this version's SQLite is already in IndexedDB
@@ -146,7 +150,7 @@ export function whenFull() {
         staleKey = null;
         bytes = await gunzip(await fetchBytes(version.dbFile, version.dbGzSize, notify));
         const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
-        savedPromise = idbPut(key, u8).then(() => clearOld(key));
+        savedPromise = idbPut(key, u8).then((saved) => saved && clearOld(key));   // never drop the old copy when the new one was not stored
       } else {
         savedPromise = Promise.resolve();
       }
@@ -177,7 +181,7 @@ export async function updateInBackground() {
     const key = 'db-' + version.db;
     if (await idbHas(key)) return true;
     const bytes = await gunzip(await fetchBytes(version.dbFile, version.dbGzSize));
-    await idbPut(key, bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes));
+    if (!(await idbPut(key, bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes)))) return false;   // keep the old one
     await clearOld(key);
     staleKey = null;
     return true;
@@ -208,7 +212,10 @@ export async function open(onProgress = () => {}) {
 export async function ensureHymn(rawId) {
   const id = currentId((rawId || '').toUpperCase());
   if (!id) return null;
-  if (db) return hymn(id);
+  if (db) {
+    const h = hymn(id);
+    if (h || !staleKey) return h;      // an earlier build's database lacks the hymns added since: the shard has them
+  }
   if (shardHymns.has(id)) return shardHymns.get(id);
   const s = splitId(id);
   if (!s || !version || !version.hymnsDir) return null;
