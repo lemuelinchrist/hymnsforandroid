@@ -13,6 +13,7 @@ const cache = new Map();        // hymn ID -> merged hymn (from SQLite)
 const shardHymns = new Map();   // hymn ID -> pre-resolved hymn from a shard (before full SQLite opens)
 const missingShards = new Set();
 let initPromise = null;
+let staleKey = null;           // the database of an earlier build, opened while the new one is fetched in the background
 let fullPromise = null;
 let savedPromise = Promise.resolve();
 const progressListeners = new Set();
@@ -44,6 +45,20 @@ async function idbHas(key) {
   }
 }
 
+// every key of the store that starts with a prefix (the databases of earlier builds)
+async function idbKeys(prefix) {
+  try {
+    const d = await idb();
+    return await new Promise((resolve) => {
+      const req = d.transaction('files').objectStore('files').getAllKeys();
+      req.onsuccess = () => resolve(req.result.filter((k) => typeof k === 'string' && k.startsWith(prefix)));
+      req.onerror = () => resolve([]);
+    });
+  } catch (e) {
+    return [];
+  }
+}
+
 async function idbGet(key) {
   try {
     const d = await idb();
@@ -72,11 +87,27 @@ async function idbPut(key, value) {
 export function init() {
   if (!initPromise) {
     initPromise = (async () => {
-      const res = await fetch('data/version.json', {cache: 'no-cache'});
-      if (!res.ok) throw new Error('HTTP ' + res.status + ' for data/version.json');
-      cacheDataResponse('data/version.json', res.clone());
+      // A slow or missing network must not hold the app back: after 4 seconds the copy kept from the last visit is used.
+      let res = null;
+      try {
+        const ctl = new AbortController();
+        const timer = setTimeout(() => ctl.abort(), 4000);
+        try { res = await fetch('data/version.json', {cache: 'no-cache', signal: ctl.signal}); } finally { clearTimeout(timer); }
+        if (!res.ok) throw new Error('HTTP ' + res.status + ' for data/version.json');
+        cacheDataResponse('data/version.json', res.clone());
+      } catch (e) {
+        const kept = 'caches' in window ? await caches.open('hymns-data').then((c) => c.match(new URL('data/version.json', location.href).href)).catch(() => null) : null;
+        if (!kept) throw e;
+        res = kept;
+      }
       version = await res.json();
-      const cached = await idbHas('db-' + version.db);
+      // a new build has a new database name: the one of the last visit still works now, the new one is fetched afterwards
+      staleKey = null;
+      let cached = await idbHas('db-' + version.db);
+      if (!cached) {
+        staleKey = (await idbKeys('db-')).find((k) => k !== 'db-' + version.db) || null;
+        cached = !!staleKey;
+      }
       return {version, cached};
     })().catch((e) => { initPromise = null; throw e; });
   }
@@ -110,7 +141,9 @@ export function whenFull() {
         return r.json();
       });
       let [SQL, bytes] = await Promise.all([sqlReady, idbGet(key)]);
+      if (!bytes && staleKey) bytes = await idbGet(staleKey);   // the last visit's database: open at once, update afterwards
       if (!bytes) {
+        staleKey = null;
         bytes = await gunzip(await fetchBytes(version.dbFile, version.dbGzSize, notify));
         const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
         savedPromise = idbPut(key, u8).then(() => clearOld(key));
@@ -134,6 +167,27 @@ export function whenFull() {
   }
   return fullPromise;
 }
+
+// An earlier build's database is open: fetch the new one quietly and keep it for the next visit, so nobody waits for it.
+let updating = false;
+export async function updateInBackground() {
+  if (!staleKey || updating || !version) return false;
+  updating = true;
+  try {
+    const key = 'db-' + version.db;
+    if (await idbHas(key)) return true;
+    const bytes = await gunzip(await fetchBytes(version.dbFile, version.dbGzSize));
+    await idbPut(key, bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes));
+    await clearOld(key);
+    staleKey = null;
+    return true;
+  } catch (e) {
+    return false;           // the next visit tries again
+  } finally {
+    updating = false;
+  }
+}
+export const hasStale = () => !!staleKey;
 
 export async function openFull(onProgress) {
   if (db) return version;

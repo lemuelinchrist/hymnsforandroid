@@ -2414,6 +2414,8 @@ async function start() {
   if (!cached) {
     DB.whenFull().then(() => DB.whenSaved()).then(() => document.body.classList.add('db-ready')).catch(() => {});
   }
+  // a database of an earlier build was opened: the new one is fetched quietly once the app has been idle a while
+  if (cached && DB.hasStale()) setTimeout(() => DB.updateInBackground(), 15000);
   offlineInBackground();
 }
 
