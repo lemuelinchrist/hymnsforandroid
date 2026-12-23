@@ -34,6 +34,9 @@ test('shiftWords: a syllable moves a note, the ones in its way move on up to a m
   ns = [{p: 60, d: 2, w: ['one', 'a']}, {p: 60, d: 2, w: ['', 'b']}, {p: 60, d: 2, w: ['two', '']}];   // each verse on its own
   M.shiftWords(ns, 0, 0, 1);
   assert.deepStrictEqual(ns.map(n => n.w), [['', ''], ['one', 'a'], ['two', 'b']]);
+  ns = [{p: 60, d: 2}, {p: 60, d: 2, w: ['a']}, {p: 60, d: 2}];   // the first chosen note never had words (its tie was taken away)
+  assert.deepStrictEqual(M.shiftWords(ns, 0, 1, 1), {a: 1, b: 2, pushed: 0});
+  assert.deepStrictEqual(ns.map(n => (n.w && n.w[0]) || ''), ['', '', 'a']);
 });
 
 test('clearLow: low close intervals open up, octaves of the bass and fifths stay', () => {

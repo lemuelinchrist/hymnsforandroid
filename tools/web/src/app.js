@@ -410,7 +410,7 @@ async function render() {
       settingsScreen(view, seq);
       title = tr('Settings') + ' · ' + title;
     } else if ((screen === 'h' || screen === 'sheet') && arg) {
-      const hymn = DB.hymn(arg) || (!DB.isFull() ? await DB.ensureHymn(arg) : null);
+      const hymn = DB.hymn(arg) || await DB.ensureHymn(arg);
       if (seq !== renderSeq) return;
       if (!hymn) {
         notFound(view, arg);
@@ -521,7 +521,7 @@ function homeScreen(view, seq) {
   view.appendChild(home);
   installHintFor(home);   // Chrome may fire its install prompt after this screen is drawn
 
-  if (!DB.isFull()) {
+  if (!DB.isComplete()) {
     const needed = [...store.get('recent', []).slice(0, 8), ...favorites().slice(0, 8)];
     if (needed.some((id) => !DB.hymn(id))) {
       DB.ensureHymns(needed).then(() => { if (seq === renderSeq && home.isConnected) drawLists(); });
@@ -607,7 +607,7 @@ async function searchScreen(view, q, seq) {
   const pq = DB.parseQuery(q, currentGroup);
 
   if (pq.id) {
-    const main = DB.hymn(pq.id) || (!DB.isFull() ? await DB.ensureHymn(pq.id) : null);
+    const main = DB.hymn(pq.id) || await DB.ensureHymn(pq.id);
     if (seq !== renderSeq) return;
     const box = h('div', {class: 'search'});
     view.replaceChildren(box);
@@ -2034,7 +2034,7 @@ async function shareText(text, title) {
 }
 
 async function favoritesScreen(view, seq) {
-  if (!DB.isFull()) {
+  if (!DB.isComplete()) {
     await DB.ensureHymns(favorites());
     if (seq !== renderSeq) return;
   }
@@ -2285,7 +2285,7 @@ function settingsScreen(view, seq) {
       }}, icon('share'), tr('Export')),
       h('button', {class: 'btn', onclick: () => fileInput.click()}, tr('Import')), fileInput)]);
   Edits.all().then(async (list) => {
-    if (!DB.isFull() && list.length) await DB.ensureHymns(list.map((r) => r.sheet.replace(/_[an]\d+$/, '')));
+    if (!DB.isComplete() && list.length) await DB.ensureHymns(list.map((r) => r.sheet.replace(/_[an]\d+$/, '')));
     if (seq !== renderSeq || !editedList.isConnected) return;
     editsInfo.textContent = list.length ? tn('{0} sheet with edits:', '{0} sheets with edits:', list.length) : tr('No chord edits yet.');
     list.sort((a, b) => b.updated - a.updated);

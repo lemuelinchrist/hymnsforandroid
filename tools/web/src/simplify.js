@@ -231,7 +231,7 @@ function easyBars(bars, flat, key, skip, out) {
   const chosen = bars.map(() => null);
   let prev = null;   // the chord that sounds before this slot
   bars.forEach((b, i) => {
-    if (barred(i)) { const c = inEffect(start[i] + b.len * 4 / b.unit - 1e-6); prev = c ? c.out : null; return; }
+    if (barred(i)) { if (b.chords.length || skip.has(i)) prev = null; return; }   // it shows chords of its own: the next bar writes its chord again, also the one from before
     const lenQ = b.len * 4 / b.unit, pq = pulseQ(b), slots = slotsOf(b), res = [];
     slots.forEach((s0, k) => {
       const a = start[i] + s0, z = start[i] + (k + 1 < slots.length ? slots[k + 1] : lenQ);
@@ -269,7 +269,7 @@ function easyBars(bars, flat, key, skip, out) {
   const shownBefore = (i) => {
     for (let j = i - 1; j >= 0; j--) {
       if (chosen[j] && chosen[j].length) return chosen[j][chosen[j].length - 1][1];
-      if (!chosen[j] && bars[j].chords.length) return null;
+      if (!chosen[j] && (bars[j].chords.length || skip.has(j))) return null;
     }
     return null;
   };

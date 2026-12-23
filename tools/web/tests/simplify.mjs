@@ -47,6 +47,14 @@ if (args[0] === '--mei') {   // --mei <level> <id>: the sheet with the chords of
   }));
   process.exit(0);
 }
+if (!args.length) {   // the rules that broke once
+  const bar = (chords, ...pcs) => ({count: 4, unit: 4, len: 4, chords: chords.map((c, i) => [1 + 2 * i, c]), events: pcs.map((pc, i) => ({onset: 1 + 4 / pcs.length * i, len: 4 / pcs.length, pc}))});
+  const C = () => bar(['C'], 0), F = () => bar(['F'], 5);
+  const shown = (bars, skip) => simplifyBars(bars, 'easy', new Set(skip)).map((r, i) => (r || bars[i].chords).map((x) => x[1]).join(' '));
+  const eq = (what, got, want) => { if (got.join('|') !== want) { console.error('FAIL ' + what + ': ' + got.join('|') + ', not ' + want); process.exitCode = 1; } else console.log('ok ' + what); };
+  eq('a bar after an edited one writes its chord again', shown([C(), bar(['F', 'Bb7'], 5, 10), C(), F(), C()], [1]), 'C|F Bb7|C|F|C');
+  eq('a bar after N.C. writes its chord again', shown([C(), bar(['N.C.'], 0), C()], []), 'C|N.C.|C');
+}
 if (args.includes('--stats')) {
   const ids = fs.readdirSync(DIR).filter((f) => /^E\d+\.mei$/.test(f));
   const tot = {orig: 0, light: 0, medium: 0, easy: 0, bars: 0, fit: {orig: 0, light: 0, medium: 0, easy: 0}, notes: 0};

@@ -1,14 +1,22 @@
 package com.lemuelinchrist.android.hymns.dao;
 
+import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.database.sqlite.SQLiteDatabase;
+import android.net.Uri;
 import androidx.test.core.app.ApplicationProvider;
 import com.lemuelinchrist.android.hymns.HymnGroup;
+import com.lemuelinchrist.android.hymns.NoSpaceActivity;
+import com.lemuelinchrist.android.hymns.logbook.RestoreFavoritesActivity;
+import com.lemuelinchrist.android.hymns.search.SearchActivity;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.android.controller.ActivityController;
 import org.robolectric.annotation.Config;
 
 import java.io.File;
@@ -16,8 +24,10 @@ import java.io.FilterInputStream;
 import java.io.IOException;
 import java.io.RandomAccessFile;
 import java.lang.reflect.Field;
+import java.util.Arrays;
 
 import static org.junit.Assert.*;
+import static org.robolectric.Shadows.shadowOf;
 
 /** The copy of the hymn database at the first start and after an update, when the phone is full and when it is not. */
 @RunWith(RobolectricTestRunner.class)
@@ -36,6 +46,7 @@ public class HymnsSqliteHelperTest {
     @After
     public void tearDown() throws Exception {
         full(-1);
+        HymnsSqliteHelper.rename = File::renameTo;
         restart();
     }
 
@@ -126,6 +137,34 @@ public class HymnsSqliteHelperTest {
         restart();
         assertNotEquals("OLD", author());
         assertNotEquals(5, userVersion());
+    }
+
+    /** A favorites file tapped in another app, and the search screen, with no hymns on a full phone: asks for space, no crash. */
+    @Test
+    public void otherScreensAskForSpaceWhenThereAreNoHymns() {
+        context.deleteDatabase("hymns.sqlite");
+        full(0);
+        for (Class<? extends Activity> screen : Arrays.asList(RestoreFavoritesActivity.class, SearchActivity.class)) {
+            Intent intent = new Intent(context, screen).setData(Uri.parse("content://files/favorites.txt"));
+            try (ActivityController<? extends Activity> controller = Robolectric.buildActivity(screen, intent).create()) {
+                assertTrue(controller.get().isFinishing());
+                assertEquals(NoSpaceActivity.class.getName(),
+                        shadowOf(controller.get()).getNextStartedActivity().getComponent().getClassName());
+            }
+        }
+    }
+
+    @Test
+    public void updateThatCannotReplaceTheFileKeepsTheOldHymns() throws Exception {
+        makeOlder();
+        restart();
+        HymnsSqliteHelper.rename = (from, to) -> false;
+        assertTrue(HymnsSqliteHelper.isReady(context));
+        assertEquals("OLD", author());
+        assertTrue(hymns() > 1000);
+        HymnsSqliteHelper.rename = File::renameTo;
+        restart();
+        assertNotEquals("OLD", author());
     }
 
     @Test
