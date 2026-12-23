@@ -2,8 +2,8 @@ PRAGMA foreign_keys=OFF;
 BEGIN TRANSACTION;
 CREATE TABLE SEQUENCE (SEQ_NAME VARCHAR(50) NOT NULL, SEQ_COUNT NUMBER(19), PRIMARY KEY (SEQ_NAME));
 INSERT INTO SEQUENCE VALUES('SEQ_GEN',X'3530');
-INSERT INTO SEQUENCE VALUES('stanza',434929);
-INSERT INTO SEQUENCE VALUES('link',185670);
+INSERT INTO SEQUENCE VALUES('stanza',434945);
+INSERT INTO SEQUENCE VALUES('link',185697);
 INSERT INTO SEQUENCE VALUES('related',X'36323439');
 CREATE TABLE IF NOT EXISTS "hymns" (
 	 "_id" VARCHAR NOT NULL,
@@ -18931,6 +18931,11 @@ INSERT INTO hymns VALUES('BF687',NULL,NULL,NULL,'For He is our God,','BF','Ab Ma
 INSERT INTO hymns VALUES('BF688',NULL,NULL,'What is my part in Your move?','Lord, here I am, what do You see?','BF','C Major','Consecration',NULL,'688','Answering the Lord’s Call',NULL,NULL,NULL,'Revelation 14:1-5',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF689',NULL,NULL,NULL,'When I behold the wonders of Your hand,','BF','Bb Major','Consecration',NULL,'689','Constrained by the Lord’s Love',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF690',NULL,NULL,NULL,'For I had much joy (much joy, much joy)','BF','C Major','Scriptures for Singing',NULL,'690',NULL,NULL,NULL,NULL,'Philemon 7',NULL,NULL,'For I had much joy (Philemon 7)');
+INSERT INTO hymns VALUES('BF691',NULL,NULL,'Thank You, Lord, that You allow me to fail.','Blessed are those who fail;','BF','G Major','Comfort in Trials',NULL,'691','By God’s Sovereignty',NULL,NULL,NULL,NULL,NULL,NULL,'Blessed Are Those Who Fail');
+INSERT INTO hymns VALUES('BF692',NULL,NULL,'Christ has come to cast fire upon the earth;','The life-sap is flowing,','BF','A Major','Experience of Christ',NULL,'692','As Life',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
+INSERT INTO hymns VALUES('BF693',NULL,NULL,'Be ready to move, be ready to go,','The Passover feast, including the lamb,','BF','D Major','Experience of Christ',NULL,'693','As Food',NULL,NULL,NULL,'Exodus 12:3-11',NULL,NULL,'The Passover Feast');
+INSERT INTO hymns VALUES('BF694',NULL,NULL,NULL,'How precious is Your lovingkindness, O God!','BF','D Major','Scriptures for Singing',NULL,'694',NULL,NULL,NULL,NULL,'Psalms 36:7-9',NULL,NULL,'How precious is Your lovingkindness, O God! (Psalm 36:7-9)');
+INSERT INTO hymns VALUES('BF695',NULL,NULL,NULL,'My people have committed two evils:','BF','E Major','Scriptures for Singing',NULL,'695',NULL,NULL,NULL,NULL,'Jeremiah 2:13; John 4:14',NULL,NULL,'My people have committed two evils (Jeremiah 2:13; John 4:14)');
 CREATE TABLE IF NOT EXISTS "stanza" (
 	 "parent_hymn" TEXT NOT NULL,
 	 "no" TEXT NOT NULL,
@@ -117145,6 +117150,22 @@ INSERT INTO stanza VALUES('BF689','6','I’m opening more than one little part,<
 INSERT INTO stanza VALUES('BF689','7','Lord, gain the worshippers that You desire,<br/>The ones who worship in reality.<br/>Oh, work Yourself into my being until, Lord,<br/>True worship, Lord, is gained for Thee.<br/>',NULL,434927,7);
 INSERT INTO stanza VALUES('BF690','1','For I had much joy (much joy, much joy)<br/>And encouragement (and encouragement)<br/>Over your love (over your love),<br/>Over your love.<br/>',NULL,434928,1);
 INSERT INTO stanza VALUES('BF690','2','Because the inward parts of the saints<br/>Have been refreshed through you, my brother;<br/>Because the inward parts of the saints<br/>Have been refreshed through you, my sister;<br/>Because the inward parts of the saints<br/>Have been refreshed through you, through you!<br/>',NULL,434929,2);
+INSERT INTO stanza VALUES('BF691','1','Blessed are those who fail;<br/>Blessed are those who fall.<br/>This is God’s sovereign way,<br/>That He would become our all.<br/>Through failure we can know God,<br/>Experience and enjoy Him.<br/>',NULL,434930,1);
+INSERT INTO stanza VALUES('BF691','chorus','Thank You, Lord, that You allow me to fail.<br/>I was dead, but now I live.<br/>Praise You for not always letting me prevail.<br/>Though my heart be broken, my spirit be broken,<br/>Make these failures precious and sweet to me.<br/>',NULL,434931,2);
+INSERT INTO stanza VALUES('BF691','2','As the younger son,<br/>I was lost but found again.<br/>As the Father, You<br/>Waited for me to return.<br/>Together we’re rejoicing;<br/>Your riches and love now reach me.<br/>',NULL,434932,3);
+INSERT INTO stanza VALUES('BF692','1','The life-sap is flowing,<br/>And the branches are growing<br/>In the resurrected Christ.<br/>The life-fire is burning,<br/>And the Gentiles are turning<br/>To the resurrected Christ.<br/>',NULL,434933,1);
+INSERT INTO stanza VALUES('BF692','chorus','Christ has come to cast fire upon the earth;<br/>This fire has been kindled already.<br/>Christ, the Spirit, is fire within the saints:<br/>The resurrected, glorified Christ!<br/>',NULL,434934,2);
+INSERT INTO stanza VALUES('BF692','2','The thornbush is burning,<br/>Yet there is no consuming,<br/>For the fuel is God Himself.<br/>Our gift we are fanning;<br/>Now our spirit is flaming<br/>With the resurrected Christ.<br/>',NULL,434935,3);
+INSERT INTO stanza VALUES('BF693','1','The Passover feast, including the lamb,<br/>With bitter herbs and unleavened bread,<br/>Is God’s full salvation for ev’ry house;<br/>From bondage we are freed!<br/>',NULL,434936,1);
+INSERT INTO stanza VALUES('BF693','chorus','Be ready to move, be ready to go,<br/>Be ready to work and defeat God’s foe;<br/>By eating of Christ, you’ll be energized<br/>To move on out and be sanctified.<br/>I’m ready to move, I’m ready to fight,<br/>I’m taking my stand in Jesus Christ;<br/>The blood of the Lamb is making us bold<br/>To keep this feast, to reach God’s goal.<br/>',NULL,434937,2);
+INSERT INTO stanza VALUES('BF693','2','God’s judgment is past, His righteousness met;<br/>The Passover Lamb has been sacrificed.<br/>We are released to feast on the Lord<br/>By praising Jesus Christ!<br/>',NULL,434938,3);
+INSERT INTO stanza VALUES('BF693','3','The Passover Lamb has now been prepared;<br/>The blood of the Lamb for us has been shed,<br/>And Christ as the Lamb is our roasted feast.<br/>How we are richly fed!<br/>',NULL,434939,4);
+INSERT INTO stanza VALUES('BF693','4','We love You, dear Lamb, with all of our hearts,<br/>Your head and Your legs and Your inward parts.<br/>Your wisdom is ours, and we are Your move;<br/>Lord Jesus, we love You!<br/>',NULL,434940,5);
+INSERT INTO stanza VALUES('BF694','1','How precious is Your lovingkindness, O God!<br/>Thus the sons of men take refuge<br/>In the shadow of Your wings.<br/>They are saturated<br/>With the fatness of Your house,<br/>And You cause them to drink<br/>Of the river of Your pleasures.<br/>For with You is the fountain of life;<br/>In Your light we see light.<br/>',NULL,434941,1);
+INSERT INTO stanza VALUES('BF695','1','My people have committed two evils:<br/>Forsaken Me, the fountain of living waters,<br/>Hewn out for themselves cisterns, broken cisterns,<br/>Which hold no water.<br/>',NULL,434942,1);
+INSERT INTO stanza VALUES('BF695','2','But whoever drinks of the water that He gives<br/>Shall by no means thirst forever;<br/>But the water that He gives will become in us<br/>A fountain of water springing up.<br/>',NULL,434943,2);
+INSERT INTO stanza VALUES('BF695','3','God’s intention in His economy<br/>Is to be the source of life,<br/>The fountain of living waters,<br/>To dispense Himself to man.<br/>',NULL,434944,3);
+INSERT INTO stanza VALUES('BF695','4','Your heart’s desire be our desire;<br/>Spring up in us and make Your home in our heart.<br/>',NULL,434945,4);
 CREATE TABLE IF NOT EXISTS "link"
 (
 	"id" INTEGER NOT NULL,
@@ -119420,7 +119441,6 @@ INSERT INTO link VALUES(183991,'NS596','youtube',NULL,'https://www.youtube.com/w
 INSERT INTO link VALUES(183992,'NS648','youtube',NULL,'https://www.youtube.com/watch?v=lGkPGFLfNwU',1,'Christ in You, Christ in Me',NULL,NULL,'After Breakfast');
 INSERT INTO link VALUES(183993,'NS650','youtube',NULL,'https://www.youtube.com/watch?v=tSGVqKm2Ghs',1,'And the Light Shines (Remastered 2023 Edition)',NULL,NULL,'Come to Me (Remastered 2023 Edition)');
 INSERT INTO link VALUES(183994,'NS724','youtube',NULL,'https://www.youtube.com/watch?v=QZVctanyPjo',2,'Christ Liveth in Me',NULL,NULL,'Emmanuel');
-INSERT INTO link VALUES(183995,'NS952','youtube',NULL,'https://www.youtube.com/watch?v=LjN1re1Iyos',1,'And the Light Shines (Remastered 2023 Edition)',NULL,NULL,'The Son of God (Remastered 2023 Edition)');
 INSERT INTO link VALUES(183996,'NS1057','youtube',NULL,'https://www.youtube.com/watch?v=7c5DT3izCZY',1,'Christ in You, Christ in Me',NULL,NULL,'A Wise Man');
 INSERT INTO link VALUES(183997,'NS1064','youtube',NULL,'https://www.youtube.com/watch?v=xnhcLLebz9o',1,'Christ in You, Christ in Me',NULL,NULL,'Peace I Leave With You');
 INSERT INTO link VALUES(184001,'CH2','soundcloud',NULL,'https://soundcloud.com/hymnstream/let-the-glory-of-the-lord-endure-forever',1,'Brothers Hymns',NULL,NULL,'Let The Glory Of The Lord Endure Forever');
@@ -120361,7 +120381,6 @@ INSERT INTO link VALUES(185233,'551111776656543','soundcloud','Church Life Music
 INSERT INTO link VALUES(185234,'E425','soundcloud',NULL,'https://soundcloud.com/joseph-huang-11/08-prince-of-peace-control-my',1,'O Love, That Wilt Not Let Me Go',NULL,'Joseph Huang','Prince Of Peace, Control My Will');
 INSERT INTO link VALUES(185236,'NS166','soundcloud',NULL,'https://soundcloud.com/joseph-huang-11/01-fallen-in-her-condition',1,'O Love, That Wilt Not Let Me Go',NULL,'Joseph Huang','Fallen In Her Condition');
 INSERT INTO link VALUES(185237,'NS620','soundcloud',NULL,'https://soundcloud.com/joseph-huang-11/17-until-we-all-arrive',3,'O Love, That Wilt Not Let Me Go',NULL,'Joseph Huang','Until We All Arrive');
-INSERT INTO link VALUES(185238,'NS952','soundcloud',NULL,'https://soundcloud.com/joseph-huang-11/16-the-son-of-god-is-in-my',2,'O Love, That Wilt Not Let Me Go',NULL,'Joseph Huang','The Son Of God Is In My Spirit');
 INSERT INTO link VALUES(185239,'NS123','soundcloud',NULL,'https://soundcloud.com/hymnstream/abide-in-me-1',1,'Notes of Gladness',NULL,'Seattle YP','Abide In Me');
 INSERT INTO link VALUES(185240,'E1151','soundcloud',NULL,'https://soundcloud.com/joseph-huang-11/11-drink-a-river',3,'O Love, That Wilt Not Let Me Go',NULL,'Joseph Huang','Drink A River!');
 INSERT INTO link VALUES(185241,'E1331','soundcloud',NULL,'https://soundcloud.com/hymnstream/just-taste-and-see',2,'Jesus, Lover of My Soul',NULL,'Sisters 2005','Just Taste and See');
@@ -120788,7 +120807,33 @@ INSERT INTO link VALUES(185666,'NS115','soundcloud','House of Bethany','https://
 INSERT INTO link VALUES(185667,'BF628','soundcloud','House of Bethany','https://soundcloud.com/bethannemo/o-jehovah-in-the-morning',2,'Good Morning, Lord Jesus',NULL,'House of Bethany','O Jehovah In The Morning');
 INSERT INTO link VALUES(185668,'NS205','soundcloud','House of Bethany','https://soundcloud.com/bethannemo/nothing-can-content-me-more',3,'Good Morning, Lord Jesus',NULL,'House of Bethany','Nothing Can Content Me More');
 INSERT INTO link VALUES(185669,'CH25','soundcloud','House of Bethany','https://soundcloud.com/bethannemo/hes-a-serving-savior',1,'Good Morning, Lord Jesus',NULL,'House of Bethany','He''s A Serving Savior');
-INSERT INTO link VALUES(185670,'BF628','soundcloud','amayzhangrace','https://soundcloud.com/amayzhangrace/morninnnnnng-edit',3,NULL,NULL,'amayzhangrace','O Jehovah in the Morning');
+INSERT INTO link VALUES(185671,'NS952','soundcloud','Phoenix Saints','https://soundcloud.com/user-657261864/04-the-son-of-god-is-in-my-spirit',1,'What a Christ We Have',NULL,'Champaign Students','The Son Of God Is In My Spirit');
+INSERT INTO link VALUES(185672,'NS952','youtube',NULL,'https://www.youtube.com/watch?v=LjN1re1Iyos',2,'And the Light Shines (Remastered 2023 Edition)',NULL,NULL,'The Son of God (Remastered 2023 Edition)');
+INSERT INTO link VALUES(185673,'NS952','soundcloud',NULL,'https://soundcloud.com/joseph-huang-11/16-the-son-of-god-is-in-my',3,'O Love, That Wilt Not Let Me Go',NULL,'Joseph Huang','The Son Of God Is In My Spirit');
+INSERT INTO link VALUES(185674,'NS438','soundcloud','Phoenix Saints','https://soundcloud.com/user-657261864/02-what-a-christ-we-have',3,'What a Christ We Have',NULL,'Champaign Students','What A Christ We Have');
+INSERT INTO link VALUES(185675,'NS530','soundcloud','Phoenix Saints','https://soundcloud.com/user-657261864/above-the-waste-and-emptiness',4,'Michigan & Busey',NULL,'Champaign Students','Above The Waste And Emptiness');
+INSERT INTO link VALUES(185676,'BF691','soundcloud','Phoenix Saints','https://soundcloud.com/user-657261864/blessed-are-those-who-fail',1,NULL,NULL,'Phoenix Saints','Blessed are Those Who Fail');
+INSERT INTO link VALUES(185677,'NS598','soundcloud','Phoenix Saints','https://soundcloud.com/user-657261864/face-to-face',3,'Morning Jams',NULL,'Phoenix Saints','Face to face');
+INSERT INTO link VALUES(185678,'NS928','soundcloud','Phoenix Saints','https://soundcloud.com/user-657261864/i-anticipated-the-dawn',2,'Michigan & Busey',NULL,'Champaign Students','I Anticipated The Dawn');
+INSERT INTO link VALUES(185679,'NS415','soundcloud','Phoenix Saints','https://soundcloud.com/user-657261864/lord-i-love-you-more',3,'Morning Jams',NULL,'Phoenix Saints','Lord I Love You More');
+INSERT INTO link VALUES(185680,'BF628','soundcloud','Phoenix Saints','https://soundcloud.com/user-657261864/o-jehovah-in-the-morning',3,'Michigan & Busey',NULL,'Champaign Students','O Jehovah In The Morning');
+INSERT INTO link VALUES(185681,'BF692','soundcloud','Phoenix Saints','https://soundcloud.com/user-657261864/the-life-sap-is-flowing',1,'Michigan & Busey',NULL,'Champaign Students','The Life Sap Is Flowing');
+INSERT INTO link VALUES(185682,'BF693','soundcloud','Phoenix Saints','https://soundcloud.com/user-657261864/the-passover-feast',1,'Michigan & Busey',NULL,'Champaign Students','The Passover Feast');
+INSERT INTO link VALUES(185683,'NS499','soundcloud','Phoenix Saints','https://soundcloud.com/user-657261864/the-vision-of-gods-building',4,'Michigan & Busey',NULL,'Champaign Students','The Vision Of God''s Building');
+INSERT INTO link VALUES(185684,'NS1020','soundcloud','Phoenix Saints','https://soundcloud.com/user-657261864/10-unless-jehovah-psalm-127-1-2',1,'What a Christ We Have',NULL,'Champaign Students','Unless Jehovah (Psalm 127:1-2)');
+INSERT INTO link VALUES(185685,'NS614','soundcloud','Phoenix Saints','https://soundcloud.com/user-657261864/05-im-coming-again-to-this-fountain-within',2,'What a Christ We Have',NULL,'Champaign Students','I''m Coming Again To This Fountain Within');
+INSERT INTO link VALUES(185686,'NS417','soundcloud','Phoenix Saints','https://soundcloud.com/user-657261864/09-waters-to-swim-in',2,'What a Christ We Have',NULL,'Champaign Students','Waters To Swim In');
+INSERT INTO link VALUES(185687,'NS381','soundcloud','Phoenix Saints','https://soundcloud.com/user-657261864/01-i-am-the-living-bread-john-6-51',2,'What a Christ We Have',NULL,'Champaign Students','I Am the Living Bread (John 6:51)');
+INSERT INTO link VALUES(185688,'BF694','soundcloud','Phoenix Saints','https://soundcloud.com/user-657261864/how-precious-psalm-367',1,NULL,NULL,'Phoenix Saints','How Precious (Psalm 36:7-9)');
+INSERT INTO link VALUES(185689,'BF695','soundcloud','Phoenix Saints','https://soundcloud.com/user-657261864/07-my-people-have-jeremiah-2-13',1,'What a Christ We Have',NULL,'Champaign Students','My People Have (Jeremiah 2:13)');
+INSERT INTO link VALUES(185690,'NS104','soundcloud','Phoenix Saints','https://soundcloud.com/user-657261864/03-o-that-christ-may-make-his-home',3,'What a Christ We Have',NULL,'Champaign Students','O That Christ May Make His Home');
+INSERT INTO link VALUES(185691,'BF628','soundcloud','amayzhangrace','https://soundcloud.com/amayzhangrace/morninnnnnng-edit',4,NULL,NULL,'amayzhangrace','O Jehovah in the Morning');
+INSERT INTO link VALUES(185692,'E48','soundcloud','Phoenix Saints','https://soundcloud.com/user-657261864/we-bless-thee-god-and-father',3,'Michigan & Busey',NULL,'Champaign Students','We Bless Thee God And Father');
+INSERT INTO link VALUES(185693,'NS123','soundcloud','Phoenix Saints','https://soundcloud.com/user-657261864/contacting-god',2,'Michigan & Busey',NULL,'Champaign Students','Contacting God');
+INSERT INTO link VALUES(185694,'BF442','soundcloud','Phoenix Saints','https://soundcloud.com/user-657261864/hymn-339-alternate-tune-how-firm-a-foundation',4,NULL,NULL,'Phoenix Saints','Hymn 339 (Alternate Tune) - How Firm a Foundation');
+INSERT INTO link VALUES(185695,'BF59','soundcloud','Phoenix Saints','https://soundcloud.com/user-657261864/i-heard-the-voice-of-jesus',3,'Michigan & Busey',NULL,'Champaign Students','I Heard The Voice Of Jesus');
+INSERT INTO link VALUES(185696,'NS595','soundcloud','Phoenix Saints','https://soundcloud.com/user-657261864/but-you-are-a-chosen-race',2,'Spring Break 2016 Jams',NULL,'Phoenix Saints','But You Are A Chosen Race');
+INSERT INTO link VALUES(185697,'111312321333342','soundcloud','Phoenix Saints','https://soundcloud.com/user-657261864/12-waiting-on-thee',1,'What a Christ We Have',1,'Champaign Students','Waiting On Thee');
 CREATE TABLE IF NOT EXISTS "hymn_tunes" (
     "hymn_id" TEXT NOT NULL,
     "sheet" TEXT NOT NULL,
