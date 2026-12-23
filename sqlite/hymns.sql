@@ -21246,7 +21246,7 @@ INSERT INTO stanza VALUES('E449','1','Have Thine own way, Lord,<br/>Have Thine o
 INSERT INTO stanza VALUES('E449','2','Have Thine own way, Lord,<br/>Have Thine own way;<br/>Search me and try me,<br/>Master, today.<br/>Whiter than snow, Lord,<br/>Wash me just now,<br/>As in Thy presence<br/>Humbly I bow.<br/>',NULL,2296,2296);
 INSERT INTO stanza VALUES('E449','3','Have Thine own way, Lord,<br/>Have Thine own way;<br/>Wounded and weary,<br/>Help me, I pray.<br/>Power, all power,<br/>Surely is Thine,<br/>Touch me and heal me,<br/>Savior divine.<br/>',NULL,2297,2297);
 INSERT INTO stanza VALUES('E449','4','Have Thine own way, Lord,<br/>Have Thine own way;<br/>Hold o''er my being<br/>Absolute sway.<br/>Fill with Thy Spirit<br/>Till all shall see<br/>Christ only, always,<br/>Living in me.<br/>',NULL,2298,2298);
-INSERT INTO stanza VALUES('E450','1','Lie still, and let Him mould thee!<br/>Oh, Lord, I would obey;<br/>Be Thou the skillful, Potter,<br/>And I the yielding clay.<br/>',NULL,2299,2299);
+INSERT INTO stanza VALUES('E450','1','Lie still, and let Him mould thee!<br/>Oh, Lord, I would obey;<br/>Be Thou the skillful Potter,<br/>And I the yielding clay.<br/>',NULL,2299,2299);
 INSERT INTO stanza VALUES('E450','chorus','Bend me, oh, bend me to Thy will,<br/>While in Thy hand I''m lying still.<br/>',NULL,2300,2300);
 INSERT INTO stanza VALUES('E450','2','In Thy dear hand I''m resting,<br/>Oh, hold me quiet there;<br/>Then soften me and mould me,<br/>And for Thy will prepare.<br/>',NULL,2301,2301);
 INSERT INTO stanza VALUES('E450','3','I need not fear to trust Thee,<br/>Thy love and skill are such,<br/>New lessons Thou wilt teach me,<br/>While yielding to Thy touch.<br/>',NULL,2302,2302);
