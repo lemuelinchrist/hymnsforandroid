@@ -1,4 +1,4 @@
-"""The lead sheet editor's local server.  usage: python3 tools/lead-sheet-editor/server.py [--port 8777] [--root temp/transcribe]
+"""The lead sheet editor's local server.  usage: python3 tools/lead-sheet-editor/server.py [--host 127.0.0.1] [--port 8777] [--root temp/transcribe]
 
 Serves the editor (index.html and its scripts) and the sheets under <root>: one folder per song with a leadsheet.json.
 The json file is the shared state: the page saves into it, and anyone editing the file directly (an agent, a text
@@ -153,8 +153,9 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('--host', default='127.0.0.1', help='the address to listen on: another one opens the editor to other devices (it has no password)')
     ap.add_argument('--port', type=int, default=8777); ap.add_argument('--root', default=str(REPO / 'temp/transcribe'))
     a = ap.parse_args()
     Handler.root = Path(a.root).resolve()
-    print(f'Lead sheet editor: http://localhost:{a.port}/   (sheets in {Handler.root})', flush=True)
-    ThreadingHTTPServer(('127.0.0.1', a.port), Handler).serve_forever()
+    print(f'Lead sheet editor: http://{"localhost" if a.host == "127.0.0.1" else a.host}:{a.port}/   (sheets in {Handler.root})', flush=True)
+    ThreadingHTTPServer((a.host, a.port), Handler).serve_forever()

@@ -11,7 +11,7 @@ what anyone else wrote into it.
 ## Use
 
 ```sh
-python3 tools/lead-sheet-editor/server.py                # http://localhost:8777/ ; --port, --root (default temp/transcribe)
+python3 tools/lead-sheet-editor/server.py                # http://localhost:8777/ ; --host (another device: this computer's own address, no password), --port, --root (default temp/transcribe)
 /home/lemue/venvs/transcribe/bin/python tools/lead-sheet-editor/from_musicxml.py temp/transcribe/<song>   # sheet.musicxml -> leadsheet.json
 node tools/lead-sheet-editor/test_music.js               # the tests of the logic (music.js)
 ```
