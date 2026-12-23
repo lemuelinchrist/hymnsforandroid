@@ -2,8 +2,8 @@ PRAGMA foreign_keys=OFF;
 BEGIN TRANSACTION;
 CREATE TABLE SEQUENCE (SEQ_NAME VARCHAR(50) NOT NULL, SEQ_COUNT NUMBER(19), PRIMARY KEY (SEQ_NAME));
 INSERT INTO SEQUENCE VALUES('SEQ_GEN',X'3530');
-INSERT INTO SEQUENCE VALUES('stanza',434908);
-INSERT INTO SEQUENCE VALUES('link',185621);
+INSERT INTO SEQUENCE VALUES('stanza',434927);
+INSERT INTO SEQUENCE VALUES('link',185656);
 INSERT INTO SEQUENCE VALUES('related',X'36323439');
 CREATE TABLE IF NOT EXISTS "hymns" (
 	 "_id" VARCHAR NOT NULL,
@@ -18925,6 +18925,11 @@ INSERT INTO hymns VALUES('BF681',NULL,NULL,NULL,'The overcomers as the shining s
 INSERT INTO hymns VALUES('BF682',NULL,NULL,NULL,'In His heavenly ministry','BF','Eb Major','Banner Song',NULL,'682','2012 Winter - Crystallisation-Study of Daniel & Zechariah Banner 4','4/4','1511232123232217',NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF683',NULL,NULL,NULL,'Father, we adore You,','BF','E Major','Praise of the Lord',NULL,'683',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'Father, we adore You');
 INSERT INTO hymns VALUES('BF684',NULL,'Adapted from Down by the Riverside','Now in our spirit we can see,','We see a picture of the Triune God','BF','G Major','Experience of God',NULL,'684','The Triune God','4/4','332356113',NULL,'Revelation 1; John 15','NS131',NULL,'We see a picture of the Triune God');
+INSERT INTO hymns VALUES('BF685',NULL,NULL,NULL,'But unto you who fear My name,','BF','C Major','Scriptures for Singing',NULL,'685',NULL,NULL,NULL,NULL,'Malachi 4:2',NULL,NULL,'But unto you who fear My name (Malachi 4:2)');
+INSERT INTO hymns VALUES('BF686',NULL,NULL,NULL,'Come into every corner of my heart;','BF','Eb Major','Longings',NULL,'686','For a Soft and Open Heart',NULL,NULL,NULL,NULL,NULL,NULL,'Come In');
+INSERT INTO hymns VALUES('BF687',NULL,NULL,NULL,'For He is our God,','BF','Ab Major','Scriptures for Singing',NULL,'687',NULL,NULL,NULL,NULL,'Psalms 95:7-8',NULL,NULL,'Do Not Harden Your Heart (Psalms 95:7-8)');
+INSERT INTO hymns VALUES('BF688',NULL,NULL,'What is my part in Your move?','Lord, here I am, what do You see?','BF','C Major','Consecration',NULL,'688','Answering the Lord’s Call',NULL,NULL,NULL,'Revelation 14:1-5',NULL,NULL,NULL);
+INSERT INTO hymns VALUES('BF689',NULL,NULL,NULL,'When I behold the wonders of Your hand,','BF','Bb Major','Consecration',NULL,'689','Constrained by the Lord’s Love',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 CREATE TABLE IF NOT EXISTS "stanza" (
 	 "parent_hymn" TEXT NOT NULL,
 	 "no" TEXT NOT NULL,
@@ -117118,6 +117123,25 @@ INSERT INTO stanza VALUES('BF684','1','We see a picture of the Triune God<br/>In
 INSERT INTO stanza VALUES('BF684','chorus','Now in our spirit we can see,<br/>The Triune God is all we need;<br/>Mingling with us to produce<br/>His many sons;<br/>Shining forth with God eternally,<br/>In the New Jerusalem we<br/>Will express the Triune God<br/>Forevermore.<br/>',NULL,434906,2);
 INSERT INTO stanza VALUES('BF684','2','Another picture in John 15:<br/>A long green vine to see.<br/>With branches fruitfully<br/>Flowing out the Spirit; we<br/>Are well tended by the husbandman.<br/>Grafted into Christ the Son;<br/>Abiding in the Triune God.<br/>',NULL,434907,3);
 INSERT INTO stanza VALUES('BF684','3','The ultimate consummation:<br/>The New Jerusalem.<br/>A corporate entity<br/>Shining God in eternity.<br/>City’s gold, pearl and precious stone;<br/>Work of Father, Spirit, Son—<br/>With Him we’re forever one.<br/>',NULL,434908,4);
+INSERT INTO stanza VALUES('BF685','1','But unto you who fear My name,<br/>But unto you who fear My name,<br/>Will the Sun of righteousness<br/>Arise with healing in His wings,<br/>And you will go forth<br/>And leap about like well-fed calves.<br/>',NULL,434909,1);
+INSERT INTO stanza VALUES('BF686','1','Come into every corner of my heart;<br/>I’d like to know Your healing art.<br/>The things I could never fix on my own<br/>I now lay down.<br/>',NULL,434910,1);
+INSERT INTO stanza VALUES('BF686','2','Come and replace all that I know;<br/>Bring me to where I do not wish to go.<br/>Though I may think I know best,<br/>But only You know where’s my rest.<br/>',NULL,434911,2);
+INSERT INTO stanza VALUES('BF686','3','Come into my mind, emotion, will;<br/>Teach me to trust You, and be still.<br/>Even if I fuss and fight,<br/>Lord, I know Your ways are right.<br/>',NULL,434912,3);
+INSERT INTO stanza VALUES('BF686','4','Come into every room in my being,<br/>All of the parts I’ve kept unseen.<br/>But the love that You have for me<br/>Constrains me utterly.<br/>',NULL,434913,4);
+INSERT INTO stanza VALUES('BF687','1','For He is our God,<br/>And we are the people of His pasture;<br/>For He is our God,<br/>And we are the flock of His hand.<br/>Do not harden your heart<br/>Today if you hear His voice;<br/>Do not harden your heart;<br/>He is speaking to you today.<br/>',NULL,434914,1);
+INSERT INTO stanza VALUES('BF688','1','Lord, here I am, what do You see?<br/>I open to Your searching, seeking, burning eyes.<br/>Infuse Yourself into me, Lord,<br/>That my heart’s goal would be Your ultimate desire and move.<br/>',NULL,434915,1);
+INSERT INTO stanza VALUES('BF688','chorus','What is my part in Your move?<br/>I look to You, the Lamb, to settle now my course;<br/>I give my heart, Lord, now to prove,<br/>I’ll be Your living witness in my daily life.<br/>',NULL,434916,2);
+INSERT INTO stanza VALUES('BF688','2','We have no hope apart from You;<br/>For us to live is Christ and all things else are loss.<br/>Lord, here we are, fill us now;<br/>Your call we’ll answer and with all the saints pursue.<br/>',NULL,434917,3);
+INSERT INTO stanza VALUES('BF688','chorus','What is our part in Your move?<br/>We look to You, the Lamb, to settle now our course;<br/>We give our heart, Lord, now to prove,<br/>We’ll be Your living witnesses in our daily life.<br/>',NULL,434918,4);
+INSERT INTO stanza VALUES('BF688','3','Now here we are, with open heart;<br/>We’re here to bear the ultimate responsibility.<br/>We know Your heart, and know our part<br/>In the producing of Your Bride, the one new man.<br/>',NULL,434919,5);
+INSERT INTO stanza VALUES('BF688','chorus','We’ve found our part in Your move;<br/>We’ve looked to You, the Lamb, to settle now our course;<br/>Fulfill our call, Christ as our all,<br/>Living to You for Your ultimate move!<br/>',NULL,434920,6);
+INSERT INTO stanza VALUES('BF689','1','When I behold the wonders of Your hand,<br/>Your majesty and grandeur breaking through,<br/>I’m humbled by the power of Your work, Lord,<br/>And bow with reverence to You.<br/>',NULL,434921,1);
+INSERT INTO stanza VALUES('BF689','2','When I behold the details of the earth,<br/>The strokes of care that brush through every hue,<br/>Reminded that I am so very small, Lord,<br/>Why do I hold back, Lord, from You?<br/>',NULL,434922,2);
+INSERT INTO stanza VALUES('BF689','3','Why did You make this vast, amazing place?<br/>Why do You send us harvests full and sweet?<br/>Why do You render so much love and care, Lord?<br/>Oh Lord, why do You care for me?<br/>',NULL,434923,3);
+INSERT INTO stanza VALUES('BF689','4','Why did You come to live a life on earth?<br/>Why did You die for me on Calvary?<br/>Why did You seek me out when I was lost, Lord?<br/>Why do You love, Lord, even me?<br/>',NULL,434924,4);
+INSERT INTO stanza VALUES('BF689','5','For many years I held back, Lord, from You,<br/>Reserving cherished places in my being.<br/>But now my heart is softened by Your love, Lord,<br/>Come in, oh Lord, make home in me.<br/>',NULL,434925,5);
+INSERT INTO stanza VALUES('BF689','6','I’m opening more than one little part,<br/>I’m opening my whole heart up to You.<br/>Do all that’s in Your heart concerning me, Lord;<br/>I’m not afraid, Lord, I have You.<br/>',NULL,434926,6);
+INSERT INTO stanza VALUES('BF689','7','Lord, gain the worshippers that You desire,<br/>The ones who worship in reality.<br/>Oh, work Yourself into my being until, Lord,<br/>True worship, Lord, is gained for Thee.<br/>',NULL,434927,7);
 CREATE TABLE IF NOT EXISTS "link"
 (
 	"id" INTEGER NOT NULL,
@@ -120714,6 +120738,41 @@ INSERT INTO link VALUES(185617,'E551','soundcloud',NULL,'https://soundcloud.com/
 INSERT INTO link VALUES(185618,'E770','soundcloud',NULL,'https://soundcloud.com/hymns-for-android/05-in-the-holiest-place770-5',4,'Pressing On 1999',NULL,NULL,'In the holiest place');
 INSERT INTO link VALUES(185619,'E960','soundcloud',NULL,'https://soundcloud.com/hymns-for-android/03-my-king-will-soon-come-back-again-3',4,'Pressing On 1999',NULL,NULL,'My king will soon come back again');
 INSERT INTO link VALUES(185620,'BF458','soundcloud','Shiloh River','https://soundcloud.com/hymnstream/jesus-i-live-to-thee',1,'Jesus, I Live To Thee',NULL,'Shiloh River','Jesus, I Live To Thee / SR');
+INSERT INTO link VALUES(185622,'BF689','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/when-i-behold-the-wonders-of-your-hand',1,NULL,NULL,'Singing to the Lord','When I Behold the Wonders of Your Hand');
+INSERT INTO link VALUES(185623,'NS238','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/from-my-heart-comes-a-melody',1,NULL,NULL,'Singing to the Lord','From my heart comes a melody');
+INSERT INTO link VALUES(185624,'NS10','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/before-you-get-the-answer',1,NULL,NULL,'Singing to the Lord','Before you get the answer, you get the Answer');
+INSERT INTO link VALUES(185625,'NS231','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/lord-jesus-i-love-you-youre-my-all',2,'Hour by hour, day by day',NULL,'Singing to the Lord','Lord Jesus, I love You - You’re my all');
+INSERT INTO link VALUES(185626,'BF687','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/do-not-harden-your-heart',1,'Hour by hour, day by day',NULL,'Singing to the Lord','Do not harden your heart');
+INSERT INTO link VALUES(185627,'BF686','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/come-in',1,'Hour by hour, day by day',NULL,'Singing to the Lord','Come in');
+INSERT INTO link VALUES(185628,'G41','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/so-sus-der-name-jesus-ist',1,'German Hymns',NULL,'Singing to the Lord','Jesus, süß dein Name klingt');
+INSERT INTO link VALUES(185629,'NS10050','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/zion-is-gods-habitation',2,'How good and how pleasant',NULL,'Singing to the Lord','Zion is God''s habitation');
+INSERT INTO link VALUES(185630,'NS268','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/search-me-o-god',3,'How good and how pleasant',NULL,'Singing to the Lord','Search me, O God');
+INSERT INTO link VALUES(185631,'NS361','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/the-goal-of-the-gospel',4,'As the world rushes on, I''m reminded of Thee',NULL,'Singing to the Lord','The goal of the gospel');
+INSERT INTO link VALUES(185632,'NS264','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/lord-i-am-continually-with-thee',3,'As the world rushes on, I''m reminded of Thee',NULL,'Singing to the Lord','Lord, I am continually with Thee');
+INSERT INTO link VALUES(185633,'FRY35','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/jean-651-je-suis-le-pain-vivant',1,'As the world rushes on, I''m reminded of Thee',NULL,'Singing to the Lord','Jean 6:51 - Je suis le pain vivant');
+INSERT INTO link VALUES(185634,'NS761','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/in-these-times-of-restlessness',1,'As the world rushes on, I''m reminded of Thee',NULL,'Singing to the Lord','In these times of restlessness');
+INSERT INTO link VALUES(185635,'NS642','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/as-the-world-rushes-on-1',1,'As the world rushes on, I''m reminded of Thee',NULL,'Singing to the Lord','As the world rushes on');
+INSERT INTO link VALUES(185636,'G405','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/seit-wir-uns-trennten',1,'German Hymns',NULL,'Singing to the Lord','Seit wir uns trennten damals in Bethanien');
+INSERT INTO link VALUES(185637,'GY145','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/kuess-den-sohn',1,'German Hymns',NULL,'Singing to the Lord','Küss den Sohn');
+INSERT INTO link VALUES(185638,'E723','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/he-giveth-more-grace',1,'The center of God''s will my home',NULL,'Singing to the Lord','He giveth more grace');
+INSERT INTO link VALUES(185639,'NS576','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/draw-me-we-will-run-1',1,'The center of God''s will my home',NULL,'Singing to the Lord','Draw me, we will run');
+INSERT INTO link VALUES(185640,'NS771','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/dont-forget',2,'The center of God''s will my home',NULL,'Singing to the Lord','Don''t forget');
+INSERT INTO link VALUES(185641,'BF688','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/lord-here-i-am',1,'The center of God''s will my home',NULL,'Singing to the Lord','Lord, here I am');
+INSERT INTO link VALUES(185642,'G80','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/so-wie-die-schone-hennablume',1,'German Hymns',NULL,'Singing to the Lord','So wie die schöne Hennablume');
+INSERT INTO link VALUES(185643,'G122','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/hauche-deinen-geist-auf-mich-herr-122',1,'German Hymns',NULL,'Singing to the Lord','Hauche Deinen Geist auf mich, Herr');
+INSERT INTO link VALUES(185644,'G438','soundcloud','Singing to the Lord (New Tune)','https://soundcloud.com/singing-to-the-lord/so-wie-ich-bin-438',1,'German Hymns',NULL,'Singing to the Lord','So wie ich bin');
+INSERT INTO link VALUES(185645,'G318','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/ich-komm-zu-dir-o-herr',1,'German Hymns',NULL,'Singing to the Lord','Ich komm zu Dir, o Herr');
+INSERT INTO link VALUES(185646,'G40','soundcloud','Singing to the Lord (New Tune)','https://soundcloud.com/singing-to-the-lord/wie-sus-der-name-jesu-klingt',1,'German Hymns',NULL,'Singing to the Lord','Wie süß der Name Jesu klingt');
+INSERT INTO link VALUES(185647,'G443','soundcloud','Singing to the Lord (New Tune)','https://soundcloud.com/singing-to-the-lord/fels-des-heils-geoffnet-mir-443',1,'German Hymns',NULL,'Singing to the Lord','Fels des Heils, geöffnet mir');
+INSERT INTO link VALUES(185648,'BF685','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/but-unto-you',1,'I''m just made to be filled',NULL,'Singing to the Lord','But unto you (Malachi 4:2)');
+INSERT INTO link VALUES(185649,'NS292','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/i-was-made-to-be-filled-with',2,'I''m just made to be filled',NULL,'Singing to the Lord','I''m just made to be filled with the Lord');
+INSERT INTO link VALUES(185650,'NS115','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/good-morning-lord-jesus',3,'I''m just made to be filled',NULL,'Singing to the Lord','Good morning, Lord Jesus ~ eng/de/rus');
+INSERT INTO link VALUES(185651,'NS691','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/we-have-a-living-christ-conference',1,'Winter School of Truth 2018',NULL,'Singing to the Lord','We have a living Christ (at the WST)');
+INSERT INTO link VALUES(185652,'NS703','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/rom-7-19-20-8-2',1,'Winter School of Truth 2018',NULL,'Singing to the Lord','Rom. 7:19-20 & 8:2');
+INSERT INTO link VALUES(185653,'GY259','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/johannes-16-22-33',2,'German Hymns',NULL,'Singing to the Lord','Johannes 16:22, 33 - Ich habe die Welt überwunden');
+INSERT INTO link VALUES(185654,'GY162','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/es-ist-somit-offensichtlich-2-kor-1314-fusnote',2,'German Hymns',NULL,'Singing to the Lord','Es ist somit offensichtlich... (2. Kor. 13:14, Fußnote)');
+INSERT INTO link VALUES(185655,'NS691','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/we-have-a-living-christ',2,'Winter School of Truth 2018',NULL,'Singing to the Lord','We have a living Christ');
+INSERT INTO link VALUES(185656,'NS585','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/john-14-6',1,'Winter School of Truth 2016',NULL,'Singing to the Lord','John 14:6');
 CREATE TABLE IF NOT EXISTS "hymn_tunes" (
     "hymn_id" TEXT NOT NULL,
     "sheet" TEXT NOT NULL,
