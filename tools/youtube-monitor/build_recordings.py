@@ -11,7 +11,7 @@ hymns and the link label of a row are edited here by hand (or by the review tool
 (databaseProvisioner ImportNycypcdYoutube) reads the `linked` rows.
 Columns: video id, status, hymns, link label, album, album id, channel, publisher/studio (blank when unknown), title, note,
 platform (youtube / soundcloud), url, instrumental (1 or empty), language (the language the recording is sung in, English name; see guess_language:
-filled once and then kept, so a hand-set value stays; blank = not known yet), priority (1 = LSM/NYCYPCD/TWGBR, 2 = Melody of Lilies, 3 = others, 5 = low-quality; filled once and kept),
+filled once and then kept, so a hand-set value stays; blank = not known yet), priority (1 = LSM/NYCYPCD/TWGBR, 2 = Melody of Lilies / Grace Notes Brothers / North Western Saints, 3 = others, 5 = low-quality; filled once and kept),
 editor file (the hymns for which a book's editor lists this recording in the book's text file; written by sync_editor_links.py, which
 also keeps `hymns` and `priority` of the row in line with the file; see docs/EDITOR_LINKS.md), link order (a number: the position among the links of a hymn when priority and sung/instrumental tie, set once from the old
 NycypcdYoutube.txt and kept; blank = after the numbered ones, in file order),
@@ -73,12 +73,19 @@ PRIORITY_1_SOURCES = {
 }
 
 
+PRIORITY_2_SOURCES = {
+    "Melody of Lilies",
+    "Grace Notes Brothers", "SoundCloud: grace-notes-brothers",
+    "North Western Saints", "SoundCloud: nwscds",
+}
+
+
 def default_priority(r):
-    """1 = LSM / NYCYPCD / Taiwan Gospel Book Room, 2 = Melody of Lilies, 3 = everything else."""
+    """1 = LSM / NYCYPCD / Taiwan Gospel Book Room, 2 = Melody of Lilies / Grace Notes Brothers / North Western Saints, 3 = everything else."""
     sources = {r[3].strip(), r[6].strip(), r[7].strip()}
     if sources & PRIORITY_1_SOURCES:
         return "1"
-    if "Melody of Lilies" in sources:
+    if sources & PRIORITY_2_SOURCES:
         return "2"
     return "3"
 
