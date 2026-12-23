@@ -2,8 +2,8 @@ PRAGMA foreign_keys=OFF;
 BEGIN TRANSACTION;
 CREATE TABLE SEQUENCE (SEQ_NAME VARCHAR(50) NOT NULL, SEQ_COUNT NUMBER(19), PRIMARY KEY (SEQ_NAME));
 INSERT INTO SEQUENCE VALUES('SEQ_GEN',X'3530');
-INSERT INTO SEQUENCE VALUES('stanza',434927);
-INSERT INTO SEQUENCE VALUES('link',185656);
+INSERT INTO SEQUENCE VALUES('stanza',434929);
+INSERT INTO SEQUENCE VALUES('link',185670);
 INSERT INTO SEQUENCE VALUES('related',X'36323439');
 CREATE TABLE IF NOT EXISTS "hymns" (
 	 "_id" VARCHAR NOT NULL,
@@ -18930,6 +18930,7 @@ INSERT INTO hymns VALUES('BF686',NULL,NULL,NULL,'Come into every corner of my he
 INSERT INTO hymns VALUES('BF687',NULL,NULL,NULL,'For He is our God,','BF','Ab Major','Scriptures for Singing',NULL,'687',NULL,NULL,NULL,NULL,'Psalms 95:7-8',NULL,NULL,'Do Not Harden Your Heart (Psalms 95:7-8)');
 INSERT INTO hymns VALUES('BF688',NULL,NULL,'What is my part in Your move?','Lord, here I am, what do You see?','BF','C Major','Consecration',NULL,'688','Answering the Lord’s Call',NULL,NULL,NULL,'Revelation 14:1-5',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF689',NULL,NULL,NULL,'When I behold the wonders of Your hand,','BF','Bb Major','Consecration',NULL,'689','Constrained by the Lord’s Love',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
+INSERT INTO hymns VALUES('BF690',NULL,NULL,NULL,'For I had much joy (much joy, much joy)','BF','C Major','Scriptures for Singing',NULL,'690',NULL,NULL,NULL,NULL,'Philemon 7',NULL,NULL,'For I had much joy (Philemon 7)');
 CREATE TABLE IF NOT EXISTS "stanza" (
 	 "parent_hymn" TEXT NOT NULL,
 	 "no" TEXT NOT NULL,
@@ -117142,6 +117143,8 @@ INSERT INTO stanza VALUES('BF689','4','Why did You come to live a life on earth?
 INSERT INTO stanza VALUES('BF689','5','For many years I held back, Lord, from You,<br/>Reserving cherished places in my being.<br/>But now my heart is softened by Your love, Lord,<br/>Come in, oh Lord, make home in me.<br/>',NULL,434925,5);
 INSERT INTO stanza VALUES('BF689','6','I’m opening more than one little part,<br/>I’m opening my whole heart up to You.<br/>Do all that’s in Your heart concerning me, Lord;<br/>I’m not afraid, Lord, I have You.<br/>',NULL,434926,6);
 INSERT INTO stanza VALUES('BF689','7','Lord, gain the worshippers that You desire,<br/>The ones who worship in reality.<br/>Oh, work Yourself into my being until, Lord,<br/>True worship, Lord, is gained for Thee.<br/>',NULL,434927,7);
+INSERT INTO stanza VALUES('BF690','1','For I had much joy (much joy, much joy)<br/>And encouragement (and encouragement)<br/>Over your love (over your love),<br/>Over your love.<br/>',NULL,434928,1);
+INSERT INTO stanza VALUES('BF690','2','Because the inward parts of the saints<br/>Have been refreshed through you, my brother;<br/>Because the inward parts of the saints<br/>Have been refreshed through you, my sister;<br/>Because the inward parts of the saints<br/>Have been refreshed through you, through you!<br/>',NULL,434929,2);
 CREATE TABLE IF NOT EXISTS "link"
 (
 	"id" INTEGER NOT NULL,
@@ -120428,7 +120431,6 @@ INSERT INTO link VALUES(185307,'E645','soundcloud','amayzhangrace','https://soun
 INSERT INTO link VALUES(185308,'BF438','soundcloud','amayzhangrace','https://soundcloud.com/amayzhangrace/o-jesus-most-desired',2,NULL,NULL,'amayzhangrace','O Jesus Most Desired');
 INSERT INTO link VALUES(185309,'NS534','soundcloud','amayzhangrace','https://soundcloud.com/amayzhangrace/luke-24-13-32',3,NULL,NULL,'amayzhangrace','Luke 24: 13-32');
 INSERT INTO link VALUES(185310,'NS10076','soundcloud','amayzhangrace','https://soundcloud.com/amayzhangrace/thats-why-i-love-him-with-allison-and-priscilla',3,NULL,NULL,'amayzhangrace','That''s Why I Love Him | with Allison and Priscilla');
-INSERT INTO link VALUES(185311,'BF628','soundcloud','amayzhangrace','https://soundcloud.com/amayzhangrace/morninnnnnng-edit',2,NULL,NULL,'amayzhangrace','O Jehovah in the Morning');
 INSERT INTO link VALUES(185312,'NS251','soundcloud','Living Stream Ministry','https://soundcloud.com/ken-moses-nugas-772246920/crystallization-study-of-2-1',1,'Training Banner Songs',NULL,'Living Stream Ministry','Crystallization-study of 2 Corinthians--Banner Song');
 INSERT INTO link VALUES(185313,'BF645','soundcloud','Living Stream Ministry','https://soundcloud.com/ken-moses-nugas-772246920/crystallization-17837260',1,'Training Banner Songs',NULL,'Living Stream Ministry','Crystallization-study of Colossians--Banner Song');
 INSERT INTO link VALUES(185314,'BF363','soundcloud','Living Stream Ministry','https://soundcloud.com/ken-moses-nugas-772246920/crystallization-study-of-1-3',1,'Training Banner Songs',NULL,'Living Stream Ministry','Crystallization-study of 1 and 2 Thessalonians and Song of Songs 7--8--Banner Song 1');
@@ -120773,6 +120775,20 @@ INSERT INTO link VALUES(185653,'GY259','soundcloud','Singing to the Lord','https
 INSERT INTO link VALUES(185654,'GY162','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/es-ist-somit-offensichtlich-2-kor-1314-fusnote',2,'German Hymns',NULL,'Singing to the Lord','Es ist somit offensichtlich... (2. Kor. 13:14, Fußnote)');
 INSERT INTO link VALUES(185655,'NS691','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/we-have-a-living-christ',2,'Winter School of Truth 2018',NULL,'Singing to the Lord','We have a living Christ');
 INSERT INTO link VALUES(185656,'NS585','soundcloud','Singing to the Lord','https://soundcloud.com/singing-to-the-lord/john-14-6',1,'Winter School of Truth 2016',NULL,'Singing to the Lord','John 14:6');
+INSERT INTO link VALUES(185657,'NS757','soundcloud','House of Bethany','https://soundcloud.com/bethannemo/everything-is-in-the-breath',1,NULL,NULL,'House of Bethany','Everything is in the Breath');
+INSERT INTO link VALUES(185658,'NS766','soundcloud','House of Bethany','https://soundcloud.com/bethannemo/enoch-and-god-cover',1,NULL,NULL,'House of Bethany','Enoch and God (cover)');
+INSERT INTO link VALUES(185659,'BF641','soundcloud','House of Bethany','https://soundcloud.com/bethannemo/abide-with-me-hymn-370-new-tune',2,NULL,NULL,'House of Bethany','Abide with Me! Fast Falls the Eventide | Hymn #370 (New Tune)');
+INSERT INTO link VALUES(185660,'BF402','soundcloud','House of Bethany','https://soundcloud.com/bethannemo/all-my-life-long-i-had-panted',4,'Oh, Come See a Man!',NULL,'NYC Students','All My Life Long I Had Panted');
+INSERT INTO link VALUES(185661,'NS340','soundcloud','House of Bethany','https://soundcloud.com/bethannemo/fill-my-cup-lord',2,'Oh, Come See a Man!',NULL,'NYC Students','Fill My Cup, Lord');
+INSERT INTO link VALUES(185662,'NS347','soundcloud','House of Bethany','https://soundcloud.com/bethannemo/oh-come-see-a-man',3,'Oh, Come See a Man!',NULL,'NYC Students','Oh, Come See A Man');
+INSERT INTO link VALUES(185663,'NS37','soundcloud','House of Bethany','https://soundcloud.com/bethannemo/ive-got-a-river-of-life',4,'Oh, Come See a Man!',NULL,'NYC Students','I''ve Got A River Of Life');
+INSERT INTO link VALUES(185664,'BF690','soundcloud','House of Bethany','https://soundcloud.com/bethannemo/philemon-7',1,'Oh, Come See a Man!',NULL,'NYC Students','Philemon 7');
+INSERT INTO link VALUES(185665,'NS497','soundcloud','House of Bethany','https://soundcloud.com/bethannemo/begin-the-day-with-god',2,'Good Morning, Lord Jesus',NULL,'House of Bethany','Begin The Day With God');
+INSERT INTO link VALUES(185666,'NS115','soundcloud','House of Bethany','https://soundcloud.com/bethannemo/good-morning-lord-jesus',4,'Good Morning, Lord Jesus',NULL,'House of Bethany','Good Morning Lord Jesus');
+INSERT INTO link VALUES(185667,'BF628','soundcloud','House of Bethany','https://soundcloud.com/bethannemo/o-jehovah-in-the-morning',2,'Good Morning, Lord Jesus',NULL,'House of Bethany','O Jehovah In The Morning');
+INSERT INTO link VALUES(185668,'NS205','soundcloud','House of Bethany','https://soundcloud.com/bethannemo/nothing-can-content-me-more',3,'Good Morning, Lord Jesus',NULL,'House of Bethany','Nothing Can Content Me More');
+INSERT INTO link VALUES(185669,'CH25','soundcloud','House of Bethany','https://soundcloud.com/bethannemo/hes-a-serving-savior',1,'Good Morning, Lord Jesus',NULL,'House of Bethany','He''s A Serving Savior');
+INSERT INTO link VALUES(185670,'BF628','soundcloud','amayzhangrace','https://soundcloud.com/amayzhangrace/morninnnnnng-edit',3,NULL,NULL,'amayzhangrace','O Jehovah in the Morning');
 CREATE TABLE IF NOT EXISTS "hymn_tunes" (
     "hymn_id" TEXT NOT NULL,
     "sheet" TEXT NOT NULL,
