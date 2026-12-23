@@ -2,8 +2,8 @@ PRAGMA foreign_keys=OFF;
 BEGIN TRANSACTION;
 CREATE TABLE SEQUENCE (SEQ_NAME VARCHAR(50) NOT NULL, SEQ_COUNT NUMBER(19), PRIMARY KEY (SEQ_NAME));
 INSERT INTO SEQUENCE VALUES('SEQ_GEN',X'3530');
-INSERT INTO SEQUENCE VALUES('stanza',434945);
-INSERT INTO SEQUENCE VALUES('link',185725);
+INSERT INTO SEQUENCE VALUES('stanza',434970);
+INSERT INTO SEQUENCE VALUES('link',185752);
 INSERT INTO SEQUENCE VALUES('related',X'36323439');
 CREATE TABLE IF NOT EXISTS "hymns" (
 	 "_id" VARCHAR NOT NULL,
@@ -18936,6 +18936,13 @@ INSERT INTO hymns VALUES('BF692',NULL,NULL,'Christ has come to cast fire upon th
 INSERT INTO hymns VALUES('BF693',NULL,NULL,'Be ready to move, be ready to go,','The Passover feast, including the lamb,','BF','D Major','Experience of Christ',NULL,'693','As Food',NULL,NULL,NULL,'Exodus 12:3-11',NULL,NULL,'The Passover Feast');
 INSERT INTO hymns VALUES('BF694',NULL,NULL,NULL,'How precious is Your lovingkindness, O God!','BF','D Major','Scriptures for Singing',NULL,'694',NULL,NULL,NULL,NULL,'Psalms 36:7-9',NULL,NULL,'How precious is Your lovingkindness, O God! (Psalm 36:7-9)');
 INSERT INTO hymns VALUES('BF695',NULL,NULL,NULL,'My people have committed two evils:','BF','E Major','Scriptures for Singing',NULL,'695',NULL,NULL,NULL,NULL,'Jeremiah 2:13; John 4:14',NULL,NULL,'My people have committed two evils (Jeremiah 2:13; John 4:14)');
+INSERT INTO hymns VALUES('BF696',NULL,NULL,'Stay in the process of being ready.','Are you ready for the wedding?','BF','Ab Major','Consecration',NULL,'696','Preparing the Bride',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
+INSERT INTO hymns VALUES('BF697',NULL,NULL,'O Lord, Your life knows what to do,','How the Lord moves, I do not know.','BF','Bb Major','Experience of Christ',NULL,'697','As Life',NULL,NULL,NULL,NULL,NULL,NULL,'How the Lord Moves');
+INSERT INTO hymns VALUES('BF698',NULL,NULL,'Save me from working for You,','I always come back to love,','BF','Ab Major','Experience of Christ',NULL,'698','Loving Him',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
+INSERT INTO hymns VALUES('BF699',NULL,NULL,NULL,'Lord, I’ve missed You very very much.','BF','A Major','Consecration',NULL,'699','Following the Lord','4/4','1235321213511115655',NULL,NULL,NULL,NULL,NULL);
+INSERT INTO hymns VALUES('BF700',NULL,NULL,'All-inclusive tender care, to me.','Shepherd my soul,','BF','C Major','Experience of Christ',NULL,'700','As the Shepherd',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
+INSERT INTO hymns VALUES('BF701',NULL,NULL,NULL,'The Lord’s recovery is God becoming flesh,','BF','A Major','The Church',NULL,'701','The Lord’s Recovery',NULL,NULL,NULL,NULL,NULL,NULL,'The Lord’s Recovery Is');
+INSERT INTO hymns VALUES('BF702',NULL,NULL,'So measure me and possess me!','The waters reached the ankles and the knees','BF','G Major','Fulness of the Spirit',NULL,'702','As the Living Water',NULL,NULL,NULL,'Ezekiel 47:3-5',NULL,NULL,'The Waters Reached the Ankles and the Knees (Ezekiel 47:3-5)');
 CREATE TABLE IF NOT EXISTS "stanza" (
 	 "parent_hymn" TEXT NOT NULL,
 	 "no" TEXT NOT NULL,
@@ -117166,6 +117173,31 @@ INSERT INTO stanza VALUES('BF695','1','My people have committed two evils:<br/>F
 INSERT INTO stanza VALUES('BF695','2','But whoever drinks of the water that He gives<br/>Shall by no means thirst forever;<br/>But the water that He gives will become in us<br/>A fountain of water springing up.<br/>',NULL,434943,2);
 INSERT INTO stanza VALUES('BF695','3','God’s intention in His economy<br/>Is to be the source of life,<br/>The fountain of living waters,<br/>To dispense Himself to man.<br/>',NULL,434944,3);
 INSERT INTO stanza VALUES('BF695','4','Your heart’s desire be our desire;<br/>Spring up in us and make Your home in our heart.<br/>',NULL,434945,4);
+INSERT INTO stanza VALUES('BF696','1','Are you ready for the wedding?<br/>Are you washed and beautified<br/>In the rhema word of the Lord?<br/>Come, are you feasting? Are you<br/>Having the dear bridegroom with you?<br/>Is there an expectation to?<br/>',NULL,434946,1);
+INSERT INTO stanza VALUES('BF696','chorus','Stay in the process of being ready.<br/>It is a stitch work day by day.<br/>And while the Spirit is working,<br/>Just open more to Him and say,<br/>“Lord Jesus, make home in my heart.”<br/>',NULL,434947,2);
+INSERT INTO stanza VALUES('BF696','2','Don’t feel like you’re a failure.<br/>He will not dare compare you.<br/>You have your course to grow in life.<br/>Righteousness’ all from God and<br/>Christ is the source of everything that<br/>You will need for Christian life.<br/>',NULL,434948,3);
+INSERT INTO stanza VALUES('BF696','3','In the church life, in His Body,<br/>You’ll find the armor ready,<br/>To fight against the enemy.<br/>Dependent on the Lord, we<br/>Just claim His victory,<br/>And take the facts accomplished, praising Him!<br/>',NULL,434949,4);
+INSERT INTO stanza VALUES('BF697','1','How the Lord moves, I do not know.<br/>How He works in ways that would not show,<br/>Clearing pathways within my soul,<br/>Bringing life divine in me, to make me grow.<br/>',NULL,434950,1);
+INSERT INTO stanza VALUES('BF697','chorus','O Lord, Your life knows what to do,<br/>Building up and breaking through.<br/>Imperceptibly are the ways You choose to move.<br/>',NULL,434951,2);
+INSERT INTO stanza VALUES('BF697','2','What I thought was done was only some.<br/>There was more for me to overcome.<br/>Learn to trust the Lord, with effort none.<br/>Trust the life divine in me to be the one.<br/>',NULL,434952,3);
+INSERT INTO stanza VALUES('BF697','3','When it was my end, the Father sent.<br/>When I cannot try, He did the best.<br/>As a fallen one, I just confess,<br/>And believe the blood, more than time, can really cleanse.<br/>',NULL,434953,4);
+INSERT INTO stanza VALUES('BF697','4','Though I would arise, I still am dead,<br/>Resurrection works something instead.<br/>Though I still don’t know how to be led,<br/>In the faith of Christ, I know, I should not dread.<br/>',NULL,434954,5);
+INSERT INTO stanza VALUES('BF698','1','I always come back to love,<br/>Loving You, is it enough?<br/>To drop all the work, live like a dove?<br/>With all the works, it’s such a rush,<br/>Yet, within, I don’t have much<br/>Assurance that it’s also what You want.<br/>',NULL,434955,1);
+INSERT INTO stanza VALUES('BF698','chorus','Save me from working for You,<br/>More than I do love You,<br/>I want nothing to do with religion.<br/>I give my first love to You,<br/>Forsake the forms of no use,<br/>Without Your presence it’s not really worth it<br/>To me or to You.<br/>Cause me to break through<br/>My concepts, my ways,<br/>Your Spirit to take,<br/>Loving You all my days.<br/>',NULL,434956,2);
+INSERT INTO stanza VALUES('BF698','2','I know my feelings cannot prove<br/>Whether I truly love You.<br/>It fluctuates each day with all my moods…<br/>But why? I still cannot explain<br/>How I need to call Your name,<br/>And crave Your speaking to me day by day.<br/>',NULL,434957,3);
+INSERT INTO stanza VALUES('BF698','3','With degradation at the door,<br/>Lord, You have to be much more,<br/>A sevenfold intensified support.<br/>Without Your word, I have no way,<br/>Lord, Your Spirit guides the way,<br/>And teaches me Your graces every day.<br/>',NULL,434958,4);
+INSERT INTO stanza VALUES('BF698','4','A simple lover may I be,<br/>Always eat the living tree,<br/>That little pow’r be magnified in me.<br/>Released from toil, jubilee,<br/>In my spirit to be free,<br/>From all the oldness dwelling within me.<br/>',NULL,434959,5);
+INSERT INTO stanza VALUES('BF699','1','Lord, I’ve missed You very very much.<br/>I just long to meet You once again.<br/>Will tomorrow’s dawning be the one new chance<br/>I could meet and see You once again?<br/>From the bottom of my very heart,<br/>I’m just desperate longing in my heart.<br/>Please assure, please come to be my all in all.<br/>This whole world’s still darkness unto me.<br/>Though my heart has been given You whole,<br/>Lord, I still don’t know where to go!<br/>This tent and altar living,<br/>Lord, by faith still keep me moving on!<br/>Though no strength of mine to run this course,<br/>This far road ahead a simple choice.<br/>If this road is one that lets me meet my Lord,<br/>Though I’m crippled, I still would carry on.<br/>',NULL,434960,1);
+INSERT INTO stanza VALUES('BF699','2','Let my riches become, oh, so old.<br/>I just want to be hot and not be cold.<br/>Dearest Lord, I’m willing to be none again,<br/>So, dear Lord, You could be more and more.<br/>’Tis, this is the precious kingdom life.<br/>I will pay the price beyond my strife.<br/>Jesus Christ is both my price and my reward,<br/>That I’ll spend, but still gain more and more.<br/>Oh! This One I love is my all!<br/>Drawing me, I follow, that’s all.<br/>I am lost in love; I hear His calling!<br/>He will be the One who rivals all!<br/>So, dear Lord, keep flooding my poor soul;<br/>Add Yourself and end all my woes!<br/>You are mine and my one satisfaction.<br/>Oh, I want to gain You more and more.<br/>',NULL,434961,2);
+INSERT INTO stanza VALUES('BF700','1','Shepherd my soul,<br/>My inward condition.<br/>I open to You;<br/>My mind, will, emotion,<br/>All need You.<br/>Spread from my spirit to my soul.<br/>',NULL,434962,1);
+INSERT INTO stanza VALUES('BF700','chorus','All-inclusive tender care, to me.<br/>Administrating there, behind the scenes.<br/>Your rod and Your staff,<br/>They comfort me.<br/>',NULL,434963,2);
+INSERT INTO stanza VALUES('BF700','2','Encourage me, Lord,<br/>To walk in Your presence,<br/>Just trusting You, Lord,<br/>And stay in enjoyment;<br/>Live by You,<br/>And anchored in the vision of Your word.<br/>',NULL,434964,3);
+INSERT INTO stanza VALUES('BF701','1','The Lord’s recovery is God becoming flesh,<br/>The flesh becoming the life-giving Spirit,<br/>And the life-giving Spirit becoming the sevenfold<br/>Intensified Spirit to build up the church<br/>That becomes the Body of Christ<br/>And that consummates the New Jerusalem,<br/>And that consummates the New Jerusalem.<br/>',NULL,434965,1);
+INSERT INTO stanza VALUES('BF702','1','The waters reached the ankles and the knees<br/>And a thousand cubits flowed the water to my loins.<br/>Another thousand, it became a river<br/>So high I cannot go against the flow.<br/>',NULL,434966,1);
+INSERT INTO stanza VALUES('BF702','chorus','So measure me and possess me!<br/>Oh, do not let me stay unjudged.<br/>I want the flow, not what I know.<br/>Lord, lay this self aside.<br/>',NULL,434967,2);
+INSERT INTO stanza VALUES('BF702','2','Lord, I confess, I’m always compensating<br/>The lack of grace with all my efforts vain.<br/>I should have turned to find the grace for timely<br/>Help by the infusing of Your eyes.<br/>',NULL,434968,3);
+INSERT INTO stanza VALUES('BF702','3','Toward the east, this flow is toward the glory,<br/>Preeminent within our lives.<br/>Out of the op’ning and the consecration<br/>Shall flow a stream to irrigate the land.<br/>',NULL,434969,4);
+INSERT INTO stanza VALUES('BF702','4','A golden girdle is upon His breast and<br/>It means His judgment is in love.<br/>It’s not for me, it is all for the Body,<br/>This river flows back to the house.<br/>',NULL,434970,5);
 CREATE TABLE IF NOT EXISTS "link"
 (
 	"id" INTEGER NOT NULL,
@@ -120834,6 +120866,33 @@ INSERT INTO link VALUES(185722,'NS10045','soundcloud',NULL,'https://soundcloud.c
 INSERT INTO link VALUES(185723,'BF61','soundcloud','WASYP','https://soundcloud.com/hymnstream/o-love-that-wilt-not-let-me-go',3,'Washington State Young People',NULL,'WASYP','O Love, That Wilt Not Let Me Go / WASYP');
 INSERT INTO link VALUES(185724,'E319','soundcloud',NULL,'https://soundcloud.com/hymnstream/come-thou-fount-of-every-2',4,'Lovers of Jesus Throughout the Ages',NULL,'Northwest Young People','Come Thou Fount of Every Blessing #319');
 INSERT INTO link VALUES(185725,'BF78','soundcloud','UCLA','https://soundcloud.com/jed-fehrenbach/13-my-god-my-portion',3,'Until The House Is Built',NULL,'UCLA','My God My Portion');
+INSERT INTO link VALUES(185726,'E654','soundcloud','Saints'' Singing','https://soundcloud.com/rnbwnj/be-all-at-rest-classic-tune-1',1,NULL,NULL,'Rnbw..','Be All at Rest');
+INSERT INTO link VALUES(185727,'E708','soundcloud','Saints'' Singing','https://soundcloud.com/rnbwnj/fresh-as-the-dew-of-the',4,'Singing & Sighing',NULL,'Rnbw..','Fresh as the Dew of the Morning');
+INSERT INTO link VALUES(185728,'BF32','soundcloud','Saints'' Singing','https://soundcloud.com/rnbwnj/i-know-not-what-awaits-me',2,NULL,NULL,'Rnbw..','I Know Not What Awaits Me');
+INSERT INTO link VALUES(185729,'BF469','soundcloud','Saints'' Singing','https://soundcloud.com/rnbwnj/lord-the-spirit-truth-divine',2,NULL,NULL,'Rnbw..','Lord, the Spirit, Truth Divine');
+INSERT INTO link VALUES(185730,'NS1071','soundcloud','Saints'' Singing','https://soundcloud.com/rnbwnj/and-peter-means-and-you',1,NULL,NULL,'Rnbw..','And Peter');
+INSERT INTO link VALUES(185731,'BF696','soundcloud','Saints'' Singing','https://soundcloud.com/rnbwnj/are-you-ready-for-the-wedding',1,'Just Believe',NULL,'Rnbw..','Are You Ready for the Wedding?');
+INSERT INTO link VALUES(185732,'NS1032','soundcloud','Saints'' Singing','https://soundcloud.com/rnbwnj/gods-only-goal-in-time',2,NULL,NULL,'Rnbw..','God''s Only Goal In Time');
+INSERT INTO link VALUES(185733,'NS911','soundcloud','Saints'' Singing','https://soundcloud.com/rnbwnj/how-long',2,NULL,NULL,'Rnbw..','How Long (Keep my heart always burning)');
+INSERT INTO link VALUES(185734,'NS884','soundcloud','Saints'' Singing','https://soundcloud.com/rnbwnj/i-choose-to-remain',2,NULL,NULL,'Rnbw..','I choose to remain');
+INSERT INTO link VALUES(185735,'NS982','soundcloud','Saints'' Singing','https://soundcloud.com/rnbwnj/im-learning-how-to-spend-time-with-the-lord',1,NULL,NULL,'Rnbw..','I''m learning how to spend time with the Lord');
+INSERT INTO link VALUES(185736,'BF699','soundcloud','Saints'' Singing','https://soundcloud.com/rnbwnj/a-tent-and-altar-living',1,NULL,NULL,'Rnbw..','Lord, I''ve missed you very very much');
+INSERT INTO link VALUES(185737,'NS483','soundcloud','Saints'' Singing','https://soundcloud.com/rnbwnj/my-love-is-like-a-dove',1,'My Respite',NULL,'Rnbw..','My love is like a dove (S.S. 2:14)');
+INSERT INTO link VALUES(185738,'NS1060','soundcloud','Saints'' Singing','https://soundcloud.com/rnbwnj/o-word-of-god',2,NULL,NULL,'Rnbw..','O Word of God');
+INSERT INTO link VALUES(185739,'NS56','soundcloud','Saints'' Singing','https://soundcloud.com/rnbwnj/rain-on-me',2,NULL,NULL,'Rnbw..','Rain on me');
+INSERT INTO link VALUES(185740,'NS1128','soundcloud','Saints'' Singing','https://soundcloud.com/rnbwnj/tell-him',2,NULL,NULL,'Rnbw..','Tell Him');
+INSERT INTO link VALUES(185741,'BF701','soundcloud','Saints'' Singing','https://soundcloud.com/rnbwnj/the-lords-recovery-is',1,'Making ourselves ready',NULL,'Rnbw..','The Lord''s Recovery Is');
+INSERT INTO link VALUES(185742,'BF702','soundcloud','Saints'' Singing','https://soundcloud.com/rnbwnj/the-waters-reached-the-ankles-1',1,'Reconstitute',NULL,'Rnbw..','The Waters Reached the Ankles (Ezekiel 47)');
+INSERT INTO link VALUES(185743,'NS413','soundcloud','Saints'' Singing','https://soundcloud.com/rnbwnj/two-kisses',2,NULL,NULL,'Rnbw..','Two Kisses');
+INSERT INTO link VALUES(185744,'E370','soundcloud','Saints'' Singing','https://soundcloud.com/rnbwnj/abide-with-me-classic-tune',1,'My Respite',NULL,'Rnbw..','Abide with Me');
+INSERT INTO link VALUES(185745,'E387','soundcloud','Saints'' Singing','https://soundcloud.com/rnbwnj/i-am-thine-o-lord-387',1,'Singing & Sighing',NULL,'Rnbw..','I Am Thine, O Lord');
+INSERT INTO link VALUES(185746,'BF177','soundcloud','Saints'' Singing','https://soundcloud.com/rnbwnj/547-something-every-heart',4,'Records of Recess',NULL,'Rnbw..','Something Every Heart');
+INSERT INTO link VALUES(185747,'NS873','soundcloud','Saints'' Singing','https://soundcloud.com/rnbwnj/meeting-my-lord',1,NULL,NULL,'Rnbw..','Meeting my Lord');
+INSERT INTO link VALUES(185748,'NS939','soundcloud','Saints'' Singing','https://soundcloud.com/rnbwnj/thousands-of-conversations-m4a',2,NULL,NULL,'Rnbw..','Thousands of conversations');
+INSERT INTO link VALUES(185749,'BF697','soundcloud','Saints'' Singing','https://soundcloud.com/rnbwnj/how-the-lord-moves',1,'Just Believe',NULL,'Rnbw..','How the Lord Moves');
+INSERT INTO link VALUES(185750,'BF698','soundcloud','Saints'' Singing','https://soundcloud.com/rnbwnj/i-always-come-back-to-love',1,'My Respite',NULL,'Rnbw..','I always come back to love');
+INSERT INTO link VALUES(185751,'BF700','soundcloud','Saints'' Singing','https://soundcloud.com/rnbwnj/shepherd-my-soul',1,'Making ourselves ready',NULL,'Rnbw..','Shepherd My Soul');
+INSERT INTO link VALUES(185752,'NS980','soundcloud','Saints'' Singing','https://soundcloud.com/rnbwnj/the-god-mens-divine-right',1,NULL,NULL,'Rnbw..','The God-men''s Divine Right');
 CREATE TABLE IF NOT EXISTS "hymn_tunes" (
     "hymn_id" TEXT NOT NULL,
     "sheet" TEXT NOT NULL,
