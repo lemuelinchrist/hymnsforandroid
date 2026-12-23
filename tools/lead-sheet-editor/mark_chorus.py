@@ -9,7 +9,8 @@ tools/sheet-lyrics/align.py reads (C) to split a sheet's words into the stanza a
   python3 tools/lead-sheet-editor/mark_chorus.py --write    # do it
   python3 tools/lead-sheet-editor/mark_chorus.py BF153 E336 --write
 
-The chorus is the hymn's chorus stanza (the first line of it, else first_chorus_line). Its first words (up to six) are looked for in the
+The chorus is the hymn's chorus stanza (the first line of it, else first_chorus_line); a hymn without words of its own, such as a New
+Tune, has its parent's. Its first words (up to six) are looked for in the
 sheet's first verse; both markers go on the first note of the word where they are found, when that is the only place. A sheet that already
 has (C) but lacks the Chorus box gets the box added at its (C) note. Run it after adding or changing a sheet of ours."""
 import html, os, re, sqlite3, sys
@@ -78,6 +79,8 @@ def main():
         xml = open(os.path.join(MEI, f), encoding='utf8').read()
         h = re.sub(r'_[a-z][0-9]+$', '', f[:-4])   # an extra tune's sheet (NS118_a1, E12_n2) has the words of its hymn
         if 'type="source">Hymns For Android<' not in xml: continue
+        if not db.execute('select 1 from stanza where parent_hymn=?', (h,)).fetchone():   # no words of its own (a New Tune): its parent's
+            h = (db.execute('select parent_hymn from hymns where _id=?', (h,)).fetchone() or [None])[0] or h
         r = db.execute("select text from stanza where parent_hymn=? and no='chorus' order by n_order", (h,)).fetchone()
         line = r[0].split('<br/>')[0] if r else (db.execute('select first_chorus_line from hymns where _id=?', (h,)).fetchone() or [''])[0]
         if not line and '<label>(C)</label>' not in xml: continue
