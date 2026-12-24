@@ -381,7 +381,7 @@ INSERT INTO hymns VALUES('E352','Margaret E. Barber (1869-1930)','Wolfgang Amade
 INSERT INTO hymns VALUES('E353','George Orlia Webster (1866-1942)','Charles Hutchinson Gabriel (1856-1932)','I NEED JESUS, I NEED JESUS,','I need Jesus, my need I now confess;','E','D Major','Longings','Peculiar Meter.','353','For Christ','2/2','3221355565',NULL,NULL,'BUR208,POR353,',NULL,NULL);
 INSERT INTO hymns VALUES('E354','Handley Carr Glyn Moule (1841-1920)','Frederick Cook Atkinson (1841-1896)',NULL,'Come in, O come! The door stands open now;','E','Bb Major','Longings','10.10.10.10.','354','For Christ','4/4','3334365443',NULL,NULL,'C277,Z277,K277,T354,I277,J277,F354,POR354,',NULL,NULL);
 INSERT INTO hymns VALUES('E355','George West Frazer (1840-1896)','G. Paisiello',NULL,'O blessed, living Lord,','E','Eb Major','Longings','6.6.8.6.','355','For Christ','3/4','53321213453642',NULL,NULL,'POR355,',NULL,NULL);
-INSERT INTO hymns VALUES('E356','Margaret E. Barber (1869-1930)','Robert Jackson (1842-1914)',NULL,'Thou Magnet of my soul!','E','F Major','Longings','6.6.8.6.','356','For Christ','3/4','333413543232',NULL,NULL,'POL151,POR356,BF437,S285,RUS260,F356,',NULL,NULL);
+INSERT INTO hymns VALUES('E356','Margaret E. Barber (1869-1930)','Robert Jackson (1842-1914)',NULL,'Thou Magnet of my soul!','E','F Major','Longings','6.6.8.6.','356','For Christ','3/4','333413543232',NULL,NULL,'POL151,POR356,BF437,S285,RUS260,F356,BF703,',NULL,NULL);
 INSERT INTO hymns VALUES('E357','Charles Wesley (1707-1788)','J. Foster',NULL,'Come, Jesus, Lord, with holy fire,','E','F Major','Longings','8.8.6.8.8.6.','357','For Christ','3/4','1321554323',NULL,NULL,'POR357,Z279,T357,CB357,J279,I279,K279,S286,RUS261,C279,BUR209,',NULL,NULL);
 INSERT INTO hymns VALUES('E358','Charles Wesley (1707-1788)','John Zundel (1815-1882)',NULL,'Love Divine, all love excelling,','E','Bb Major','Longings','8.7.8.7.D.','358','For Christ','4/4','55653232176165453',NULL,NULL,'BUR210,POR358,C274,T358,K274,J274,I274,S287,CB358,Z274,RUS262,',NULL,NULL);
 INSERT INTO hymns VALUES('E359','Horatius Bonar (1808-1889)','William Howard Doane (1832-1915)','O LIGHT, ALL LIGHT EXCELLING,','O Light of light, shine in!','E','F Major','Longings','6.6.6.6. with chorus.','359','For Christ','3/4','134313356535',NULL,NULL,'BUR211,Z278,T359,POR359,CB359,UR359,S288,K278,J278,I278,RUS263,C278,',NULL,NULL);
@@ -15204,7 +15204,7 @@ INSERT INTO hymns VALUES('BF556',NULL,'P. Z.; P. Z.','JESUS, JESUS IS MY LIFE NO
 INSERT INTO hymns VALUES('BF440','G. R. H. Wood',NULL,'RIVERS OF LIVING WATER,','Rivers of living water,','BF','D Major','Fulness of the Spirit','7.7.8.7. with chorus.','440','As the Living Water','4/4','3251217653254565','E251',NULL,NULL,1,NULL);
 INSERT INTO hymns VALUES('BF441',NULL,'R. H.',NULL,'Full salvation! Full salvation!','BF','Ab Major','Assurance and Joy of Salvation','8.7.8.7.8.7.','441','Saved by Grace','4/4','345176543451132','E321',NULL,NULL,1,NULL);
 INSERT INTO hymns VALUES('BF442','“K” in Rippon’s Selection of Hymns, 1787','P. A.',NULL,'How firm a foundation, ye saints of the Lord,','BF','Ab Major','Assurance and Joy of Salvation','11.11.11.11.11.11.D.','442','A Firm Foundation','4/4','55435551756','E339',NULL,NULL,1,NULL);
-INSERT INTO hymns VALUES('BF437','Margaret E. Barber (1869-1930)','R. H.',NULL,'Thou Magnet of my soul!','BF','F Major','Longings','6.6.8.6.','437','For Christ','3/4','51122331665432','E356',NULL,NULL,1,NULL);
+INSERT INTO hymns VALUES('BF437','Margaret E. Barber (1869-1930)','R. H.',NULL,'Thou Magnet of my soul!','BF','D Major','Longings','6.6.8.6.','437','For Christ','3/4','51122331665432','E356',NULL,NULL,1,NULL);
 INSERT INTO hymns VALUES('BF438','Ray Palmer (1808-1887)','Melissa Rosado',NULL,'I give my heart to Thee,','BF','Eb Major','Experience of Christ','6.6.8.6.D.','438','Love for Him','4/4','1517777111761','E543',NULL,'SY371,',1,'O Jesus Most Desired');
 INSERT INTO hymns VALUES('BF436','Ned Nossaman','R. H.',NULL,'Through God’s word, my hope at His returning','BF','D Major','Comfort in Trials','10.9.10.9.D.','436','By God''s Sovereignty','4/4','1233432121233','E1210',NULL,NULL,1,NULL);
 INSERT INTO hymns VALUES('BF443','Herbert Howard Booth (1862-1926)',NULL,'LET ME LOVE THEE, SAVIOR,','Let me love Thee, Thou art claiming','BF','A Major','Longings','8.7.8.7.D. with chorus.','443','For Love to Christ','4/4','3451712145613432','E369',NULL,NULL,1,NULL);
@@ -18943,6 +18943,7 @@ INSERT INTO hymns VALUES('BF699',NULL,NULL,NULL,'Lord, I’ve missed You very ve
 INSERT INTO hymns VALUES('BF700',NULL,NULL,'All-inclusive tender care, to me.','Shepherd my soul,','BF','C Major','Experience of Christ',NULL,'700','As the Shepherd',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF701',NULL,NULL,NULL,'The Lord’s recovery is God becoming flesh,','BF','A Major','The Church',NULL,'701','The Lord’s Recovery',NULL,NULL,NULL,NULL,NULL,NULL,'The Lord’s Recovery Is');
 INSERT INTO hymns VALUES('BF702',NULL,NULL,'So measure me and possess me!','The waters reached the ankles and the knees','BF','G Major','Fulness of the Spirit',NULL,'702','As the Living Water',NULL,NULL,NULL,'Ezekiel 47:3-5',NULL,NULL,'The Waters Reached the Ankles and the Knees (Ezekiel 47:3-5)');
+INSERT INTO hymns VALUES('BF703','Margaret E. Barber (1869-1930)',NULL,NULL,'Thou Magnet of my soul!','BF','D Major','Longings','6.6.8.6.','703','For Christ','3/4','3156711761432315','E356',NULL,NULL,1,NULL);
 CREATE TABLE IF NOT EXISTS "stanza" (
 	 "parent_hymn" TEXT NOT NULL,
 	 "no" TEXT NOT NULL,
@@ -120214,7 +120215,7 @@ INSERT INTO link VALUES(185171,'BF410','soundcloud','SingtotheLord','https://sou
 INSERT INTO link VALUES(185172,'NS415','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/lord-i-love-you-more-today',1,NULL,NULL,'SingtotheLord','Lord I Love You More Today');
 INSERT INTO link VALUES(185173,'NS428','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/in-the-clefts-of-the-rock',1,NULL,NULL,'SingtotheLord','In The Clefts Of The Rock');
 INSERT INTO link VALUES(185174,'NS438','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/what-a-christ-we-have',2,NULL,NULL,'SingtotheLord','What A Christ We Have');
-INSERT INTO link VALUES(185175,'BF437','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/thou-magnet-of-my-soul',2,NULL,NULL,'SingtotheLord','Thou Magnet Of My Soul');
+INSERT INTO link VALUES(185175,'BF437','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/thou-magnet-of-my-soul',1,NULL,NULL,'SingtotheLord','Thou Magnet Of My Soul');
 INSERT INTO link VALUES(185176,'E238','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/when-morning-gilds-the-skies',1,NULL,NULL,'SingtotheLord','When Morning Gilds The Skies');
 INSERT INTO link VALUES(185177,'NS669','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/you-are-the-ruler',1,NULL,NULL,'SingtotheLord','You Are The Ruler');
 INSERT INTO link VALUES(185178,'BF633','soundcloud','SingtotheLord','https://soundcloud.com/singtothelordnet/where-jesus-is-my-joy-is-there',1,NULL,NULL,'SingtotheLord','Where Jesus Is My Joy Is There');
@@ -120836,7 +120837,7 @@ INSERT INTO link VALUES(185871,'NS245','soundcloud','Something New Series','http
 INSERT INTO link VALUES(185872,'BF403','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/26-hymn-252-26',2,'Something New 1995 - 1996',NULL,'Something New Series','Hymn #252');
 INSERT INTO link VALUES(185873,'BF409','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/05-hymn-287-6',1,'Something New 1995 - 1996',NULL,'Something New Series','Hymn #287');
 INSERT INTO link VALUES(185874,'BF401','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/09-hymn-293-9',1,'Something New 1995 - 1996',NULL,'Something New Series','Hymn #293');
-INSERT INTO link VALUES(185875,'BF437','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/13-hymn-356-13',1,'Something New 1995 - 1996',NULL,'Something New Series','Hymn #356');
+INSERT INTO link VALUES(185875,'BF703','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/13-hymn-356-13',1,'Something New 1995 - 1996',NULL,'Something New Series','Hymn #356');
 INSERT INTO link VALUES(185876,'BF511','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/21-hymn-545-20',2,'Something New 1995 - 1996',NULL,'Something New Series','Hymn #545');
 INSERT INTO link VALUES(185877,'BF422','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/01-hymn-857-1',1,'Something New 1995 - 1996',NULL,'Something New Series','Hymn #857');
 INSERT INTO link VALUES(185878,'BF425','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/28-hyymn-513-28',3,'Something New 1995 - 1996',NULL,'Something New Series','Hyymn #513');
@@ -121036,6 +121037,7 @@ INSERT INTO hymn_tunes VALUES('E350','BF53','new',1,'12321612217',NULL);
 INSERT INTO hymn_tunes VALUES('E350','BF451','new',2,'5323231453',NULL);
 INSERT INTO hymn_tunes VALUES('E352','BF429','new',1,'51355315135516',NULL);
 INSERT INTO hymn_tunes VALUES('E356','BF437','new',1,'51122331665432',NULL);
+INSERT INTO hymn_tunes VALUES('E356','BF703','new',2,'3156711761432315',NULL);
 INSERT INTO hymn_tunes VALUES('E367','BF404','new',1,'34523213443212',NULL);
 INSERT INTO hymn_tunes VALUES('E369','BF443','new',1,'3451712145613432',NULL);
 INSERT INTO hymn_tunes VALUES('E370','BF641','new',1,NULL,NULL);
