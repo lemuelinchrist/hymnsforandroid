@@ -969,7 +969,13 @@
       })},
       {id: 'guitar', name: 'Guitar', hint: 'strummed or picked like a guitar', kinds: GUITAR.map(function (gk) {
         var extra = gk[5] || {};
-        return {id: gk[0], name: gk[1], hint: gk[2], pick: !!extra.pick, rhythms: [Object.assign({id: '8', name: '', pat: gk[3], shortPat: gk[4], rate: eighth, low: 40, guitar: true}, extra)]};
+        var strum8 = Object.assign({id: '8', name: '', pat: gk[3], shortPat: gk[4], rate: eighth, low: 40, guitar: true}, extra), rhythms = [strum8];
+        // Folk strum and Ballad also strum on the beat, for a sheet written in long notes (accompanyOn: strumHalfTimed)
+        if (extra.moods && !extra.pick && !m.compound && beat > eighth) {
+          strum8.name = beat === 4 ? 'Eighths' : 'Twice a beat';
+          rhythms.push(Object.assign({}, strum8, {id: '4', name: beat === 4 ? 'Quarters' : 'On the beat', rate: beat}));
+        }
+        return {id: gk[0], name: gk[1], hint: gk[2], pick: !!extra.pick, rhythms: rhythms};
       })},
       {id: 'dynamic', name: 'Dynamic', hint: 'musical patterns that breathe and move', kinds: [
         {id: 'adaptive', name: 'Adaptive', hint: 'phrase-shuffled flowing piano: warm pedaled sway, serene arches, soft rolled chords and lyrical walks, unhurried on pauses', rhythms: [
@@ -1172,7 +1178,8 @@
       // and brisk quarter-note walking into spacious half-bar pacing so they never sound frantic.
       var isCompoundBar = bars[bi].beat === 6;
       var halfTimed = !!(acc.pick && rate && tl.bpm > 0 && !isCompoundBar && (rate / 4) * (60 / tl.bpm) < 0.21);
-      var strumHalfTimed = !!(strumDyn && rate && tl.bpm > 0 && !isCompoundBar && (rate / 4) * (60 / tl.bpm) < 0.175);
+      var strumOnBeat = !!(strumDyn && !isCompoundBar && rate >= (bars[bi].beat || 4));   // the "Quarters" strum: the same figures, at any tempo
+      var strumHalfTimed = strumOnBeat || !!(strumDyn && rate && tl.bpm > 0 && !isCompoundBar && (rate / 4) * (60 / tl.bpm) < 0.175);
       var pianoHalfTimed = !!(curMood && !acc.guitar && !acc.chorale && !acc.walking && rate && tl.bpm > 0 && !isCompoundBar && (rate / 4) * (60 / tl.bpm) < (curMood.halfTimeMs || 0.21));
       var walkFast = !!(acc.walking && curMood && !isCompoundBar && tl.bpm >= 170 && rate);
       if (halfTimed) {
@@ -1192,7 +1199,7 @@
           var spFast = parsePattern(acc.shortPat); if (spFast.length) useParts = spFast;
         }
       } else if (strumHalfTimed) {
-        rate *= 2;
+        if (!strumOnBeat) rate *= 2;
         var fmId = curMood ? curMood.id : 'campfire';
         var fStr;
         if (curMood && curMood.softStrum) {

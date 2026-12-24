@@ -404,6 +404,16 @@ test('guitar: open shapes, strums down and up, phrase-shuffled picking, plucked 
   assert.ok(fastFolk.every((e) => e.d >= 4), 'at ♩=200 folk strum relaxes to quarter-feel pacing');
   const fastBallad = runGuitar(balladR, 0, 200).filter((e) => e.p && e.g < 112);
   assert.ok(fastBallad.every((e) => e.d >= 4), 'at ♩=200 ballad strum relaxes to quarter-feel pacing');
+  // "Quarters": the same relaxed strums by choice, for a sheet in long notes that is not that fast
+  ['folk', 'ballad'].forEach((id) => {
+    const rh = M.styles({time: [4, 4]}).find((f) => f.id === 'guitar').kinds.find((k) => k.id === id).rhythms;
+    assert.deepStrictEqual(rh.map((r) => r.id + ' ' + r.name + ' ' + r.rate), ['8 Eighths 2', '4 Quarters 4'], id + ': two speeds of strum');
+    const at = (r, bpm) => M.accompany({key: 'G', mode: 'major', time: [4, 4], tempo: bpm, notes: [{p: 67, d: 16, ch: 'G'}, {p: 67, d: 8, ch: 'C'}, {p: 67, d: 8, ch: 'D'}, {p: 67, d: 16, ch: 'G'}, {p: 67, d: 16}], acc: Object.assign({style: 'guitar/' + id}, r)}).events.filter((e) => e.p);
+    assert.ok(at(rh[0], 150).some((e) => e.d < 4), id + ': eighths at 150');
+    assert.ok(at(rh[1], 150).every((e) => e.d >= 4), id + ': no stroke shorter than a quarter at 150');
+    assert.strictEqual(show(at(rh[1], 200)), show(at(rh[0], 200)), id + ': the strums a fast sheet gets by itself');
+  });
+  assert.ok(M.styles({time: [6, 8]}).find((f) => f.id === 'guitar').kinds.every((k) => k.rhythms.length === 1), '6/8 keeps its one strum');
   assert.strictEqual(show(runPick(0)), show(runPick(0)), 'same seed plays the same picking');
   assert.notStrictEqual(show(runPick(0)), show(runPick(1)), 'another seed shuffles phrases');
   assert.notStrictEqual(show(runPick(1)), show(runPick(2)), 'and another');
