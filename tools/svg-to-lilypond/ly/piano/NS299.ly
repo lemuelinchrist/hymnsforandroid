@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 d'4 d'4 e'8[ fis'8~] | fis'8[ a'8~(] a'2.~ | a'2) fis'4 e'4 | d'1~ | d'2 fis'4 e'4 | d'1~ | d'2 fis'4.( e'8) | e'1~ \break | e'2 fis'4 e'8([ d'8)] | e'8([ d'8~ d'8) d'8~(] d'2~ | d'2) fis'4 a'4 | b'1~ | b'2 fis'4 a'4 | b'1~ | b'2 b'4 d''4 | cis''8( b'4.) a'4 g'8[ fis'8~] \break | fis'8 e'4. fis'4^\markup { \box \bold "Chorus" } e'8([ d'8)] | e'8([ d'8~] d'2.~ | d'2) fis'4 e'8([ d'8)] | e'8([ d'8~] d'2. \break | d'2) fis'4 e'4 | d'2 d'4 d'8[ d'8~] | d'4. fis'8~ fis'8[ g'8] fis'4 | e'1 \bar "|."
+  r4 d'4 d'4 e'8[ fis'8~] | fis'8[ a'8~(] a'2.~ | a'2) fis'4 e'4 | d'1~ | d'2 fis'4 e'4 | d'1~ | d'2 fis'4.( e'8) | e'1~ \break | e'2 fis'4 e'8([ d'8)] | e'8( d'4) d'8~( d'2~ | d'2) fis'4 a'4 | b'1~ | b'2 fis'4 a'4 | b'1~ | b'2 b'4 d''4 | cis''8( b'4.) a'4 g'8[ fis'8~] \break | fis'8 e'4. fis'4 ^\markup { \box \bold "Chorus" } e'8([ d'8)] | e'8([ d'8~] d'2.~ | d'2) fis'4 e'8([ d'8)] | e'8([ d'8~] d'2. \break | d'2) fis'4 e'4 | d'2 d'4 d'8[ d'8~] | d'4. fis'8~ fis'8[ g'8] fis'4 | e'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "I’m" "so" "at" -- "tract" -- _ "ed" _ _ "by" "Your" "love," _ "And" "I’m" "drawn" _ "by" _ "You" _ "In" _ "Your" _ "sweet" -- _ _ "ness," _ "to" "pur" -- "sue," _ "af" -- "ter" "You" _ "For" "my" "full" _ "sat" -- "is" -- "fac" -- _ "tion." \set stanza = "(C)" "I’m" "in" _ "love," _ _ _ "I’m" "in" _ "love," _ _ _ "I’m" "in" "love" "With" "the" "most" _ "beau" -- _ "ti" -- "ful" "One."
+  \set ignoreMelismata = ##t \set stanza = "1." "I’m" "so" "at" -- "tract" -- _ "ed" _ _ "by" "Your" "love," _ "And" "I’m" "drawn" _ "by" _ "You" _ "In" _ "Your" _ "sweet" -- _ "ness," _ "to" "pur" -- "sue," _ "af" -- "ter" "You" _ "For" "my" "full" _ "sat" -- "is" -- "fac" -- _ "tion." \set stanza = "(C)" "I’m" "in" _ "love," _ _ _ "I’m" "in" _ "love," _ _ _ "I’m" "in" "love" "With" "the" "most" _ "beau" -- _ "ti" -- "ful" "One."
 }
 
 \score {

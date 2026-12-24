@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 f'4 f'4 g'4 | a'4 f'8[ g'8~] g'8 a'4. | r4 g'4 g'4 f'4 | e'4 c'8[ d'8~] d'8 e'4. \break | r4 f'4 f'4 g'4 | a'4 f'8[ g'8~] g'8 a'4. | r2 g'4 f'4 | e'1 \break | r4 f'4 f'4 g'4 | a'4 f'8[ g'8~] g'8 a'4. | r4 g'4 g'4 f'4 | e'4 c'8[ d'8~] d'8 e'4. \break | r4 f'4 f'4 g'4 | a'4 f'8[ g'8~] g'8 a'4. | f'2 e'2 | f'1 \break | r2^\markup { \box \bold "Chorus" } \tuplet 3/2 { c''4 b'4 c''4 } | d''4 c''8[ bes'8~(] bes'8[ a'8~ a'8) bes'8~] | bes'2 \tuplet 3/2 { bes'4 a'4 bes'4 } | c''4 bes'8[ a'8~(] a'8[ g'8~ g'8) a'8~] \break | a'2 \tuplet 3/2 { a'4 gis'4 a'4 } | bes'4 a'8[ g'8~] g'8 f'4. | r2 f'4 a'4 | g'4.( a'8~ a'4 bes'4) | r2 \tuplet 3/2 { c''4 b'4 c''4 } | d''4 c''8[ bes'8~(] bes'8[ a'8~ a'8) bes'8~] \break | bes'2 \tuplet 3/2 { bes'4 a'4 bes'4 } | c''4 bes'8[ a'8~(] a'8[ g'8~ g'8) a'8~] | a'2 \tuplet 3/2 { a'4 gis'4 a'4 } | bes'4 a'8[ g'8~] g'8 f'4. | f'2 e'2 | f'1 \bar "|."
+  r4 f'4 f'4 g'4 | a'4 f'8[ g'8~] g'8 a'4. | r4 g'4 g'4 f'4 | e'4 c'8[ d'8~] d'8 e'4. \break | r4 f'4 f'4 g'4 | a'4 f'8[ g'8~] g'8 a'4. | r2 g'4 f'4 | e'1 \break | r4 f'4 f'4 g'4 | a'4 f'8[ g'8~] g'8 a'4. | r4 g'4 g'4 f'4 | e'4 c'8[ d'8~] d'8 e'4. \break | r4 f'4 f'4 g'4 | a'4 f'8[ g'8~] g'8 a'4. | f'2 e'2 | f'1 \break | r2 ^\markup { \box \bold "Chorus" } \tuplet 3/2 { c''4 b'4 c''4 } | d''4 c''8[ bes'8~(] bes'8 a'4) bes'8~ | bes'2 \tuplet 3/2 { bes'4 a'4 bes'4 } | c''4 bes'8[ a'8~(] a'8 g'4) a'8~ \break | a'2 \tuplet 3/2 { a'4 gis'4 a'4 } | bes'4 a'8[ g'8~] g'8 f'4. | r2 f'4 a'4 | g'4.( a'8~ a'4 bes'4) | r2 \tuplet 3/2 { c''4 b'4 c''4 } | d''4 c''8[ bes'8~(] bes'8 a'4) bes'8~ \break | bes'2 \tuplet 3/2 { bes'4 a'4 bes'4 } | c''4 bes'8[ a'8~(] a'8 g'4) a'8~ | a'2 \tuplet 3/2 { a'4 gis'4 a'4 } | bes'4 a'8[ g'8~] g'8 f'4. | f'2 e'2 | f'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "God" "wants" "some" -- "one" "to" "love" _ "Him," "Not" "just" "some" -- "one" "to" "serve" _ "Him;" "He" "wants" "some" -- "one" "to" "love" _ "Him" "As" "His" "bride." "God" "wants" "some" -- "one" "to" "match" _ "Him," "Not" "just" "to" "im" -- "i" -- "tate" _ "Him;" "He" "wants" "a" "coun" -- "ter" -- "part," _ "One" "from" "His" "side." \set stanza = "(C)" "For" "this" "He" "came" "down" "to" _ _ _ "us," _ "He" "came" "to" "court," "to" "woo" _ _ _ "us," _ "A" -- "way" "from" "ev" -- "ery" -- _ "thing," "and" "un" -- "to" "Him." _ _ _ "Now" "we’re" "es" -- "poused" "un" -- "to" _ _ _ "Him," _ "Pledged" "and" "be" -- "trothed" "un" -- "to" _ _ _ "Him;" _ "Yes," "we" "are" "bound" "un" -- "to" _ "Him" "by" "His" "love."
+  \set ignoreMelismata = ##t \set stanza = "1." "God" "wants" "some" -- "one" "to" "love" _ "Him," "Not" "just" "some" -- "one" "to" "serve" _ "Him;" "He" "wants" "some" -- "one" "to" "love" _ "Him" "As" "His" "bride." "God" "wants" "some" -- "one" "to" "match" _ "Him," "Not" "just" "to" "im" -- "i" -- "tate" _ "Him;" "He" "wants" "a" "coun" -- "ter" -- "part," _ "One" "from" "His" "side." \set stanza = "(C)" "For" "this" "He" "came" "down" "to" _ _ "us," _ "He" "came" "to" "court," "to" "woo" _ _ "us," _ "A" -- "way" "from" "ev" -- "ery" -- _ "thing," "and" "un" -- "to" "Him." _ _ _ "Now" "we’re" "es" -- "poused" "un" -- "to" _ _ "Him," _ "Pledged" "and" "be" -- "trothed" "un" -- "to" _ _ "Him;" _ "Yes," "we" "are" "bound" "un" -- "to" _ "Him" "by" "His" "love."
 }
 
 \score {

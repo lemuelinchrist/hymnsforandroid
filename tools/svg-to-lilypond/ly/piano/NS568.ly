@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  cis'8[ b8] | gis'4 gis'4 gis'8[ fis'8 e'8 b8] | gis'4 gis'4 gis'8[ fis'8 e'8 b8] \break | e'8[ e'8~ e'8 b8] e'8[ e'8~ e'8 a'8~] | a'8[ gis'8~ gis'8 e'8~] e'4 cis'8[ b8] | gis'4 gis'4 gis'8[ fis'8 e'8 b8] \break | gis'4 gis'4 gis'8[ fis'8 e'8 b8] | e'8[ e'8~ e'8 b8] e'8[ e'8~ e'8 a'8~] | a'8[ gis'8~ gis'8 e'8~] e'4 r4 \break | b'2 b'8[ a'8 gis'8 e'8~] | e'2 r4 fis'8[ gis'8~] | gis'4 r8 e'8 b'8[ a'8 gis'8 e'8~] | e'2. r4 \break | b'2 b'8[ a'8 gis'8 e'8~] | e'2 r4 fis'8[ gis'8~] | gis'4 r8 e'8 b'8[ a'8 gis'8 e'8~] | e'2. r4 \bar "|."
+  cis'8[ b8] | gis'4 gis'4 gis'8[ fis'8 e'8 b8] | gis'4 gis'4 gis'8[ fis'8 e'8 b8] \break | e'8 e'4 b8 e'8 e'4 a'8~ | a'8 gis'4 e'8~ e'4 cis'8[ b8] | gis'4 gis'4 gis'8[ fis'8 e'8 b8] \break | gis'4 gis'4 gis'8[ fis'8 e'8 b8] | e'8 e'4 b8 e'8 e'4 a'8~ | a'8 gis'4 e'8~ e'4 r4 \break | b'2 b'8[ a'8 gis'8 e'8~] | e'2 r4 fis'8[ gis'8~] | gis'4 r8 e'8 b'8[ a'8 gis'8 e'8~] | e'2. r4 \break | b'2 b'8[ a'8 gis'8 e'8~] | e'2 r4 fis'8[ gis'8~] | gis'4 r8 e'8 b'8[ a'8 gis'8 e'8~] | e'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "And" "they" "called" "Re" -- "bek" -- "ah" "and" "said" "to" "her," "Will" "you" "go" "with" "this" "man?" _ "And" "she" "said," _ "I" _ "will" _ "go." _ "And" "they" "called" "Re" -- "bek" -- "ah" "and" "said" "to" "her," "Will" "you" "go" "with" "this" "man?" _ "And" "she" "said," _ "I" _ "will" _ "go." _ "Whom" "hav" -- "ing" "not" "seen," _ "you" "love;" _ "Be" -- "lieve" "and" "ex" -- "ult." _ "Whom" "hav" -- "ing" "not" "seen," _ "you" "love;" _ "Be" -- "lieve" "and" "ex" -- "ult." _
+  \set ignoreMelismata = ##t "And" "they" "called" "Re" -- "bek" -- "ah" "and" "said" "to" "her," "Will" "you" "go" "with" "this" "man?" "And" "she" "said," "I" _ "will" "go." _ "And" "they" "called" "Re" -- "bek" -- "ah" "and" "said" "to" "her," "Will" "you" "go" "with" "this" "man?" "And" "she" "said," "I" _ "will" "go." _ "Whom" "hav" -- "ing" "not" "seen," _ "you" "love;" _ "Be" -- "lieve" "and" "ex" -- "ult." _ "Whom" "hav" -- "ing" "not" "seen," _ "you" "love;" _ "Be" -- "lieve" "and" "ex" -- "ult." _
 }
 
 \score {

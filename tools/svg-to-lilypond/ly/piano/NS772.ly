@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  f'8[ f'8~ f'8 g'8] | a'8 a'4.~( a'2~ | a'4) r4 a'8[ bes'8] a'4 | g'1 \break | r8 e'8[ e'8 e'8] e'4 f'4 | g'1 | r4 a'8[ a'8] a'4 g'4 | f'1 \break | r2 f'8[ f'8~ f'8 g'8] | a'8 a'4.~( a'2~ | a'4) r4 c''4 d''4 | bes'1 \break | r4 e'8[ e'8] e'8[ e'8~ e'8 d'8] | c'8 bes'4.~ bes'2 | a'8[ f'8] g'4 a'4 g'8[ f'8~] | f'1 \break | r4 bes'8[ bes'8] bes'8[ bes'8 c''8 c''8] | d''8 g'4.~ g'2 | r4 g'8[ g'8] g'8[ g'8] c''4 | a'1 \break | r4 bes'8[ bes'8] bes'4 c''8[ c''8] | d''8[ g'8~ g'8 g'8~] g'4 g'8[ g'8] | g'2 f'4 c''4 | a'1 \break | r4 bes'8[ bes'8] bes'8[ bes'8 c''8 c''8] | d''8 g'4.~ g'2 | r4 g'8[ g'8] g'8[ g'8] c''4 | a'1 \break | r4 bes'8[ bes'8] bes'4 c''8[ c''8] | d''8[ g'8~ g'8 g'8~] g'4 g'8[ g'8] | a'2 a'8([ f'8)] a'4 | f'1 \bar "|."
+  f'8[ f'8~ f'8 g'8] | a'8 a'4.~( a'2~ | a'4) r4 a'8[ bes'8] a'4 | g'1 \break | r8 e'8[ e'8 e'8] e'4 f'4 | g'1 | r4 a'8[ a'8] a'4 g'4 | f'1 \break | r2 f'8 f'4 g'8 | a'8 a'4.~( a'2~ | a'4) r4 c''4 d''4 | bes'1 \break | r4 e'8[ e'8] e'8 e'4 d'8 | c'8 bes'4.~ bes'2 | a'8[ f'8] g'4 a'4 g'8[ f'8~] | f'1 \break | r4 bes'8[ bes'8] bes'8[ bes'8 c''8 c''8] | d''8 g'4.~ g'2 | r4 g'8[ g'8] g'8[ g'8] c''4 | a'1 \break | r4 bes'8[ bes'8] bes'4 c''8[ c''8] | d''8 g'4 g'8~ g'4 g'8[ g'8] | g'2 f'4 c''4 | a'1 \break | r4 bes'8[ bes'8] bes'8[ bes'8 c''8 c''8] | d''8 g'4.~ g'2 | r4 g'8[ g'8] g'8[ g'8] c''4 | a'1 \break | r4 bes'8[ bes'8] bes'4 c''8[ c''8] | d''8 g'4 g'8~ g'4 g'8[ g'8] | a'2 a'8([ f'8)] a'4 | f'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "It" "is" _ "Je" -- "ho" -- "vah’s" _ _ "lov" -- "ing" -- "kind" -- "ness" "That" "we" "are" "not" "con" -- "sumed," "We" "are" "not" "con" -- "sumed," "For" "His" _ "com" -- "pas" -- "sions" _ _ "do" "not" "fail;" "They" "are" "new" "ev" -- _ "ery" "morn" -- "ing;" _ "Great" "is" "Your" "faith" -- "ful" -- "ness." _ "Sat" -- "is" -- "fy" "us" "in" "the" "morn" -- "ing" _ "With" "Your" "lov" -- "ing" -- "kind" -- "ness" "That" "we" "may" "give" "a" "ring" -- "ing" _ _ "shout" "And" "re" -- "joice" "all" "our" "days." "Sat" -- "is" -- "fy" "us" "in" "the" "morn" -- "ing" _ "With" "Your" "lov" -- "ing" -- "kind" -- "ness" "That" "we" "may" "give" "a" "ring" -- "ing" _ _ "shout" "And" "re" -- "joice" "all" _ "our" "days."
+  \set ignoreMelismata = ##t "It" "is" _ "Je" -- "ho" -- "vah’s" _ _ "lov" -- "ing" -- "kind" -- "ness" "That" "we" "are" "not" "con" -- "sumed," "We" "are" "not" "con" -- "sumed," "For" "His" "com" -- "pas" -- "sions" _ _ "do" "not" "fail;" "They" "are" "new" "ev" -- "ery" "morn" -- "ing;" _ "Great" "is" "Your" "faith" -- "ful" -- "ness." _ "Sat" -- "is" -- "fy" "us" "in" "the" "morn" -- "ing" _ "With" "Your" "lov" -- "ing" -- "kind" -- "ness" "That" "we" "may" "give" "a" "ring" -- "ing" _ "shout" "And" "re" -- "joice" "all" "our" "days." "Sat" -- "is" -- "fy" "us" "in" "the" "morn" -- "ing" _ "With" "Your" "lov" -- "ing" -- "kind" -- "ness" "That" "we" "may" "give" "a" "ring" -- "ing" _ "shout" "And" "re" -- "joice" "all" _ "our" "days."
 }
 
 \score {

@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  e'8[ e'8] | e'8[ e'8 e'8 e'8] e'8[ e'8 a'8 gis'8] | fis'4 a'4~ a'8[ a'8 a'8 a'8] \break | a'8[ a'8 a'8 a'8] a'4 d'4 | cis'4 e'4~ e'8[ e'8 a'8 b'8] | cis''4 cis''4~ cis''8[ cis''8 d''8 cis''8] \break | cis''4 a'4~ a'4 cis''8[ cis''8] | b'8[ cis''8~ cis''8 b'8] a'4. d'8 | cis'4 e'4~ e'4 a'8[ a'8] \break | gis'2~ gis'8[ gis'8 a'8 gis'8] | fis'4 a'4~ a'4. b'8 | cis''8 b'4.~ b'4 fis'8[ a'8] \break | a'2. a'8[ b'8] | cis''2~ cis''8[ cis''8 d''8 cis''8] | cis''4 a'4~ a'4. d'8 \break | cis'8[ e'8~ e'8 cis''8~] cis''8 a'4. | fis'2. a'8[ b'8] | cis''2~ cis''8[ cis''8 d''8 cis''8] \break | cis''4 b'4~ b'4. e'8 | fis'8 a'4.~ a'4 a'8[ a'8] | a'1~ | a'2. r4 \bar "|."
+  e'8[ e'8] | e'8[ e'8 e'8 e'8] e'8[ e'8 a'8 gis'8] | fis'4 a'4~ a'8[ a'8 a'8 a'8] \break | a'8[ a'8 a'8 a'8] a'4 d'4 | cis'4 e'4~ e'8[ e'8 a'8 b'8] | cis''4 cis''4~ cis''8[ cis''8 d''8 cis''8] \break | cis''4 a'4~ a'4 cis''8[ cis''8] | b'8 cis''4 b'8 a'4. d'8 | cis'4 e'4~ e'4 a'8[ a'8] \break | gis'2~ gis'8[ gis'8 a'8 gis'8] | fis'4 a'4~ a'4. b'8 | cis''8 b'4.~ b'4 fis'8[ a'8] \break | a'2. a'8[ b'8] | cis''2~ cis''8[ cis''8 d''8 cis''8] | cis''4 a'4~ a'4. d'8 \break | cis'8 e'4 cis''8~ cis''8 a'4. | fis'2. a'8[ b'8] | cis''2~ cis''8[ cis''8 d''8 cis''8] \break | cis''4 b'4~ b'4. e'8 | fis'8 a'4.~ a'4 a'8[ a'8] | a'1~ | a'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "Put" "a" -- "way" "the" "for" -- "eign" "gods" "that" "are" "a" -- "mong" "you," _ "And" "pu" -- "ri" -- "fy" "your" -- "selves," "and" "change" "your" "gar" -- "ments." _ "And" "let" "us" "rise" "up" _ "and" "let" "us" "go" "up," _ "Up" "to" "Beth" -- "el" _ "and" "make" "an" "al" -- "tar" _ "To" "the" "God" _ "who" "has" "been" "with" "me" _ "wher" -- "ev" -- "er" _ "I" "have" "gone," "To" "the" "God" _ "who" "has" "been" "with" "me" _ "wher" -- "ev" -- "er" _ "I" _ "have" "gone," "To" "the" "God" _ "who" "has" "been" "with" "me" _ "wher" -- "ev" -- "er" _ "I" "have" "gone." _
+  \set ignoreMelismata = ##t "Put" "a" -- "way" "the" "for" -- "eign" "gods" "that" "are" "a" -- "mong" "you," _ "And" "pu" -- "ri" -- "fy" "your" -- "selves," "and" "change" "your" "gar" -- "ments." _ "And" "let" "us" "rise" "up" _ "and" "let" "us" "go" "up," _ "Up" "to" "Beth" -- "el" "and" "make" "an" "al" -- "tar" _ "To" "the" "God" _ "who" "has" "been" "with" "me" _ "wher" -- "ev" -- "er" _ "I" "have" "gone," "To" "the" "God" _ "who" "has" "been" "with" "me" _ "wher" -- "ev" -- "er" "I" _ "have" "gone," "To" "the" "God" _ "who" "has" "been" "with" "me" _ "wher" -- "ev" -- "er" _ "I" "have" "gone." _
 }
 
 \score {

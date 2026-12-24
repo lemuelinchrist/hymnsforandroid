@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  f'4 f'8[ f'8] g'8[ f'8] e'4 | d'2( e'4.) c'8 | a'4 a'8[ a'8] bes'8([ a'8) g'8( f'8)] | f'2( g'4.) c'8 | c''4 a'4 bes'8[ bes'8 g'8 g'8] \break | a'4 f'8[ f'8] g'4 c'4 | r4. f'8 e'8[ f'8 g'8 a'8] | g'8[ f'8~ f'8 f'8~] f'4. a'8 | bes'8[ a'8 g'8 f'8] e'4 f'8[ g'8] | g'8[ f'8] f'2. \break \bar ":|." | d'4 f'8[ g'8] f'4 c'8[ c'8] | d'4 f'8[ g'8] f'4 c'4 | d'4 f'8[ g'8] f'4 c'4 | f'4 g'4 a'2 \break | d'4 f'8[ g'8] f'4 c'8[ c'8] | d'4 f'8[ g'8] f'4 c'8[ c'8] | bes'4 a'4 g'4 f'8[ f'8] | a'8[ a'8 g'8 g'8] f'4 e'4 \bar "|."
+  f'4 f'8[ f'8] g'8[ f'8] e'4 | d'2( e'4.) c'8 | a'4 a'8[ a'8] bes'8([ a'8) g'8( f'8)] | f'2( g'4.) c'8 | c''4 a'4 bes'8[ bes'8 g'8 g'8] \break | a'4 f'8[ f'8] g'4 c'4 | r4. f'8 e'8[ f'8 g'8 a'8] | g'8 f'4 f'8~ f'4. a'8 | bes'8[ a'8 g'8 f'8] e'4 f'8[ g'8] | g'8[ f'8] f'2. \break \bar ":|." | d'4 f'8[ g'8] f'4 c'8[ c'8] | d'4 f'8[ g'8] f'4 c'4 | d'4 f'8[ g'8] f'4 c'4 | f'4 g'4 a'2 \break | d'4 f'8[ g'8] f'4 c'8[ c'8] | d'4 f'8[ g'8] f'4 c'8[ c'8] | bes'4 a'4 g'4 f'8[ f'8] | a'8[ a'8 g'8 g'8] f'4 e'4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,11 +58,11 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Christ" "is" "a" "gen" -- "u" -- "ine" "man," _ "The" "per" -- "fect" "and" "fin" -- _ "est" _ "man," _ "O" -- "be" -- "dient," "serv" -- "ing," "no" "ap" -- "pear" -- "ance" "of" "e" -- "vil," "The" "fin" -- "est" "per" -- "so" -- "nal" -- "i" -- _ "ty," _ "Di" -- "vin" -- "i" -- "ty" "ex" -- "pressed" "through" "hu" -- "man" -- "i" -- "ty." \set stanza = "2." "Christ" "is" "the" "pat" -- "tern" "for" "our" "hu" -- "man" "liv" -- "ing." "His" "per" -- "fect" "life" "is" "fill" -- "ing" "us." "Christ" "is" "the" "pat" -- "tern" "for" "our" "hu" -- "man" "liv" -- "ing," "The" "fine" "and" "bal" -- "anced" "hu" -- "man" -- "i" -- "ty" "of" "Je" -- "sus!"
+  \set ignoreMelismata = ##t \set stanza = "1." "Christ" "is" "a" "gen" -- "u" -- "ine" "man," _ "The" "per" -- "fect" "and" "fin" -- _ "est" _ "man," _ "O" -- "be" -- "dient," "serv" -- "ing," "no" "ap" -- "pear" -- "ance" "of" "e" -- "vil," "The" "fin" -- "est" "per" -- "so" -- "nal" -- "i" -- "ty," _ "Di" -- "vin" -- "i" -- "ty" "ex" -- "pressed" "through" "hu" -- "man" -- "i" -- "ty." \set stanza = "2." "Christ" "is" "the" "pat" -- "tern" "for" "our" "hu" -- "man" "liv" -- "ing." "His" "per" -- "fect" "life" "is" "fill" -- "ing" "us." "Christ" "is" "the" "pat" -- "tern" "for" "our" "hu" -- "man" "liv" -- "ing," "The" "fine" "and" "bal" -- "anced" "hu" -- "man" -- "i" -- "ty" "of" "Je" -- "sus!"
 }
 
 verseTwo = \lyricmode {
-  \set ignoreMelismata = ##t _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ "(Repeat" "st" "stanza)" _
+  \set ignoreMelismata = ##t _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ "(Repeat" "st" "stanza)" _
 }
 
 \score {

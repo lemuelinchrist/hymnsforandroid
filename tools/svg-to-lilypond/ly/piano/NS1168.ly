@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  d'8 fis'8[ a'8] | b'4. a'8 e'4. g'8 | fis'2. d'8[ cis'8] | b8[ b8] d'4 cis'4. a8 \break | fis'4 d'8[ d'8] \tuplet 3/2 { d'4 fis'4 a'4 } | b'4 b'8[ a'8] \tuplet 3/2 { e'4 e'4 g'4 } | fis'2. d'8[ cis'8] | b8[ b8] d'8[ d'8] cis'4. d'8 \break | d'2 r8 d'8^\markup { \box \bold "Verse 2" } fis'8[ a'8] | b'8[ b'8~] b'8[ a'8] e'4. g'8 | fis'2 r8 d'8 d'8[ cis'8] | b8[ b8] d'4 cis'4. a8 \break | fis'4. e'8 r8 d'8 fis'8[ a'8] | b'8[ b'8~] b'8[ a'8] e'4. g'8 | fis'2 r4 d'8[ cis'8] | b8[ b8] d'8[ d'8] cis'4 d'8[ e'8] | d'2 r2 \bar "|."
+  d'8 fis'8[ a'8] | b'4. a'8 e'4. g'8 | fis'2. d'8[ cis'8] | b8[ b8] d'4 cis'4. a8 \break | fis'4 d'8[ d'8] \tuplet 3/2 { d'4 fis'4 a'4 } | b'4 b'8[ a'8] \tuplet 3/2 { e'4 e'4 g'4 } | fis'2. d'8[ cis'8] | b8[ b8] d'8[ d'8] cis'4. d'8 \break | d'2 r8 d'8 ^\markup { \box \bold "Verse 2" } fis'8[ a'8] | b'8 b'4 a'8 e'4. g'8 | fis'2 r8 d'8 d'8[ cis'8] | b8[ b8] d'4 cis'4. a8 \break | fis'4. e'8 r8 d'8 fis'8[ a'8] | b'8 b'4 a'8 e'4. g'8 | fis'2 r4 d'8[ cis'8] | b8[ b8] d'8[ d'8] cis'4 d'8[ e'8] | d'2 r2 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "Speak" "what" "you" "see," "speak" "what" "you" "hear." "“Be" "My" "wit" -- "ness" -- "es,”" "says" "the" "Lord." "Does" -- "n’t" "have" "to" "be" "big," "does" -- "n’t" "have" "to" "be" "deep," "What" "you" "say" "can" "on" -- "ly" "come" "from" "you." "I" "don’t" "have" "sil" -- "ver," _ "I" "don’t" "have" "gold," "But" "what" "I" "have," "I" "give" "you," "says" "Pe" -- "ter." "We" "give" "our" "friend" -- "ship," _ "we" "give" "our" "time," "But" "the" "best" "thing" "we" "can" "give" "is" "the" "Lord."
+  \set ignoreMelismata = ##t "Speak" "what" "you" "see," "speak" "what" "you" "hear." "“Be" "My" "wit" -- "ness" -- "es,”" "says" "the" "Lord." "Does" -- "n’t" "have" "to" "be" "big," "does" -- "n’t" "have" "to" "be" "deep," "What" "you" "say" "can" "on" -- "ly" "come" "from" "you." "I" "don’t" "have" "sil" -- "ver," "I" "don’t" "have" "gold," "But" "what" "I" "have," "I" "give" "you," "says" "Pe" -- "ter." "We" "give" "our" "friend" -- "ship," "we" "give" "our" "time," "But" "the" "best" "thing" "we" "can" "give" "is" "the" "Lord."
 }
 
 \score {

@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 d'8[ d'8] d'8[ bes8~ bes8 ees'8~] | ees'1 | r4 c'8[ c'8] c'8[ f'8~ f'8 d'8~] | d'1 \break | r4 d'8[ d'8] d'8[ bes8~ bes8 g'8~] | g'1 | r8 c'8[ g'8 g'8] g'8[ f'8~ f'8 c'8~] | c'1 \break | r4 d'8[ d'8] d'8[ bes8~ bes8 ees'8~] | ees'1 | r4 c'8[ c'8] c'8[ f'8~ f'8 d'8~] | d'1 \break | r4 d'8[ d'8] d'8[ bes8~ bes8 g'8~] | g'1 | r8 c'8[ g'8 g'8] g'8[ g'8~ g'8 a'8~] | a'1~ | a'2. r4 \break | bes'2. a'8[ bes'8~] | bes'2. r8 f'8 | g'8 bes'4.~ bes'4 g'8[ f'8~] | f'2 f'4 g'4 \break | a'2. g'8[ bes'8~] | bes'2. r8 f'8 | g'8 bes'4.~ bes'4 d''8[ c''8~] | c''1 \break | bes'2. a'8[ bes'8~] | bes'2. r8 f'8 | g'8 bes'4.~ bes'4 g'8[ f'8~] | f'1 \break | a'2. g'8[ bes'8~] | bes'2. r4 | g'4. ees'8~ ees'4 d'8[ c'8~] | c'2 bes4 a8[ bes8(] | bes1~ | bes2.) r4 \bar "|."
+  r4 d'8[ d'8] d'8 bes4 ees'8~ | ees'1 | r4 c'8[ c'8] c'8 f'4 d'8~ | d'1 \break | r4 d'8[ d'8] d'8 bes4 g'8~ | g'1 | r8 c'8[ g'8 g'8] g'8 f'4 c'8~ | c'1 \break | r4 d'8[ d'8] d'8 bes4 ees'8~ | ees'1 | r4 c'8[ c'8] c'8 f'4 d'8~ | d'1 \break | r4 d'8[ d'8] d'8 bes4 g'8~ | g'1 | r8 c'8[ g'8 g'8] g'8 g'4 a'8~ | a'1~ | a'2. r4 \break | bes'2. a'8[ bes'8~] | bes'2. r8 f'8 | g'8 bes'4.~ bes'4 g'8[ f'8~] | f'2 f'4 g'4 \break | a'2. g'8[ bes'8~] | bes'2. r8 f'8 | g'8 bes'4.~ bes'4 d''8[ c''8~] | c''1 \break | bes'2. a'8[ bes'8~] | bes'2. r8 f'8 | g'8 bes'4.~ bes'4 g'8[ f'8~] | f'1 \break | a'2. g'8[ bes'8~] | bes'2. r4 | g'4. ees'8~ ees'4 d'8[ c'8~] | c'2 bes4 a8[ bes8(] | bes1~ | bes2.) r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "There" "was" "once" "a" _ "time" _ "where" -- "in" "just" "one" _ "man," _ "Could" "come" "close" "to" _ "God" _ "to" "be" "His" "com" -- "pan" -- _ "ion." _ "‘Twas" "by" "the" "shed" _ "blood" _ "he" "could" "come" "bold" -- _ "ly," _ "Draw" -- "ing" "nigh" "to" _ "God," _ "to" "be" -- "hold" "His" "glo" -- _ "ry!" _ _ "Face" "to" "face!" _ "He" "met" "with" _ "Him" "there!" _ "He" "be" -- "held" "God’s" "form!" -- _ "What" "sweet" -- "ness" _ "they" "shared!" _ "God" "and" "man" _ "spoke" "in" -- "ti" -- _ "mate" -- "ly." _ "God" "could" "speak" _ "with" "that" _ "one" "man" _ "o" -- "pen" -- "ly." _ _
+  \set ignoreMelismata = ##t \set stanza = "1." "There" "was" "once" "a" "time" _ "where" -- "in" "just" "one" "man," _ "Could" "come" "close" "to" "God" _ "to" "be" "His" "com" -- "pan" -- "ion." _ "‘Twas" "by" "the" "shed" "blood" _ "he" "could" "come" "bold" -- "ly," _ "Draw" -- "ing" "nigh" "to" "God," _ "to" "be" -- "hold" "His" "glo" -- "ry!" _ _ "Face" "to" "face!" _ "He" "met" "with" _ "Him" "there!" _ "He" "be" -- "held" "God’s" "form!" -- _ "What" "sweet" -- "ness" _ "they" "shared!" _ "God" "and" "man" _ "spoke" "in" -- "ti" -- _ "mate" -- "ly." _ "God" "could" "speak" _ "with" "that" _ "one" "man" _ "o" -- "pen" -- "ly." _ _
 }
 
 \score {

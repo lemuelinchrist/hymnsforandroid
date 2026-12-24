@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  fis'4 fis'4 fis'8[ e'8 d'8 g'8~] | g'2 g'4 fis'4 | e'2 e'8[ a'8~ a'8 fis'8~] | fis'1 \break | fis'4 fis'4 fis'8[ e'8 d'8 b'8~] | b'2 a'2 | e'1~ | e'2. b'8[ cis''8] \break | d''2 d''8[ cis''8 b'8 a'8~] | a'2 fis'4 a'4 | b'2 b'8[ a'8 g'8 fis'8~] | fis'2. fis'4 \break | g'4. fis'8~ fis'4 g'4 | \set Score.repeatCommands = #'((volta "1.")) e'2. d'8[ e'8] | cis'1 \bar ":|." | \set Score.repeatCommands = #'((volta #f) (volta "2.")) e'2. a'4 | a'1~ | a'1 \break | \set Score.repeatCommands = #'((volta #f)) d''2^\markup { \box \bold "Chorus" } cis''8[ a'8~ a'8 g'8~] | g'2. fis'8[ g'8] | a'4 a'4 fis'8[ e'8~ e'8 d'8~] | d'2 b8[ d'8~ d'8 fis'8~] \break | fis'2 g'8[ a'8~ a'8 e'8~] | e'1 | e'4 e'4 d'8 cis'4. | d''2 cis''8[ a'8~ a'8 g'8~] \break | g'2. fis'8[ g'8] | a'4 a'4 fis'8[ e'8~ e'8 d'8~] | d'2 b8[ d'8~ d'8 fis'8~] | fis'2 g'8[ a'8~ a'8 e'8~] \break | e'1 | e'4 e'4 d'8 cis'4. | d'1~ | d'1 \bar "|."
+  fis'4 fis'4 fis'8[ e'8 d'8 g'8~] | g'2 g'4 fis'4 | e'2 e'8 a'4 fis'8~ | fis'1 \break | fis'4 fis'4 fis'8[ e'8 d'8 b'8~] | b'2 a'2 | e'1~ | e'2. b'8[ cis''8] \break | d''2 d''8[ cis''8 b'8 a'8~] | a'2 fis'4 a'4 | b'2 b'8[ a'8 g'8 fis'8~] | fis'2. fis'4 \break | g'4. fis'8~ fis'4 g'4 | \set Score.repeatCommands = #'((volta "1.")) e'2. d'8[ e'8] | cis'1 \bar ":|." | \set Score.repeatCommands = #'((volta #f) (volta "2.")) e'2. a'4 | a'1~ | a'1 \break | \set Score.repeatCommands = #'((volta #f)) d''2 ^\markup { \box \bold "Chorus" } cis''8 a'4 g'8~ | g'2. fis'8[ g'8] | a'4 a'4 fis'8 e'4 d'8~ | d'2 b8 d'4 fis'8~ \break | fis'2 g'8 a'4 e'8~ | e'1 | e'4 e'4 d'8 cis'4. | d''2 cis''8 a'4 g'8~ \break | g'2. fis'8[ g'8] | a'4 a'4 fis'8 e'4 d'8~ | d'2 b8 d'4 fis'8~ | fis'2 g'8 a'4 e'8~ \break | e'1 | e'4 e'4 d'8 cis'4. | d'1~ | d'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,11 +58,11 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Ev" -- "ery" "day" "I" "would" "walk" _ "to" "this" "same," "same" "old" _ "well" _ "Hop" -- "ing" "all" "of" "my" "thirst" _ "it’d" "quell." _ "Yet" "each" "time" "I" "would" "still" "find" _ "My" -- "self" "sore," "want" -- "ing" "but" "more—" _ "This" "wa" -- "ter" _ "did" "not" "sat" -- "is" -- "fy." -- "⠀" "⠀" -- "⠀" -- _ \set stanza = "(C)" "Give" "me" "a" _ "drink!" _ "For" "this" "wa" -- "ter" "I" _ "would" "sing!" _ "I" "am" _ "filled," _ "my" _ "thirst’s" "stilled." _ "My" "heart" "sings" "a" -- "(gain:)" "me" "a" _ "drink!" _ "There’s" "a" "fount" "of" "life" "in" _ "me!" _ "All" "I" _ "know," _ "it" "just" _ "flows," _ "Flow" -- "ing" "deep" "with" -- "in." _
+  \set ignoreMelismata = ##t \set stanza = "1." "Ev" -- "ery" "day" "I" "would" "walk" _ "to" "this" "same," "same" "old" "well" _ "Hop" -- "ing" "all" "of" "my" "thirst" _ "it’d" "quell." _ "Yet" "each" "time" "I" "would" "still" "find" _ "My" -- "self" "sore," "want" -- "ing" "but" "more—" _ "This" "wa" -- "ter" _ "did" "not" "sat" -- "is" -- "fy." -- "⠀" "⠀" -- "⠀" -- _ \set stanza = "(C)" "Give" "me" "a" "drink!" _ "For" "this" "wa" -- "ter" "I" "would" "sing!" _ "I" "am" "filled," _ "my" "thirst’s" "stilled." _ "My" "heart" "sings" "a" -- "(gain:)" "me" "a" "drink!" _ "There’s" "a" "fount" "of" "life" "in" "me!" _ "All" "I" "know," _ "it" "just" "flows," _ "Flow" -- "ing" "deep" "with" -- "in." _
 }
 
 verseTwo = \lyricmode {
-  \set ignoreMelismata = ##t "Then" "I" "heard" "of" "a" "spring" _ "that" "would" "nev" -- "er" "run" _ "dry" _ "(For" "con" -- "tent" -- "ment" "my" "heart" _ "did" "cry!):" _ "“Who" -- "so" "drinks" "shall" "by" "no" "means" _ "Ev" -- "er" "thirst;" "in" "him" "will" "burst" _ "A" "foun" -- "tain" _ "of" -- "⠀" "⠀" -- "⠀" -- "⠀" -- "life" "di" -- "vine!”" -- _ "⠀" "⠀" "⠀" _ "⠀" _ "⠀" "⠀" "⠀" "⠀" "⠀" "⠀" _ "⠀" _ "⠀" "⠀" _ "⠀" _ "⠀" "⠀" _ "⠀" _ "⠀" "⠀" -- "⠀" -- "⠀" -- "Give" _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+  \set ignoreMelismata = ##t "Then" "I" "heard" "of" "a" "spring" _ "that" "would" "nev" -- "er" "run" "dry" _ "(For" "con" -- "tent" -- "ment" "my" "heart" _ "did" "cry!):" _ "“Who" -- "so" "drinks" "shall" "by" "no" "means" _ "Ev" -- "er" "thirst;" "in" "him" "will" "burst" _ "A" "foun" -- "tain" _ "of" -- "⠀" "⠀" -- "⠀" -- "⠀" -- "life" "di" -- "vine!”" -- _ "⠀" "⠀" "⠀" "⠀" _ "⠀" "⠀" "⠀" "⠀" "⠀" "⠀" "⠀" _ "⠀" "⠀" "⠀" _ "⠀" "⠀" "⠀" _ "⠀" "⠀" -- "⠀" -- "⠀" -- "Give" _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 }
 
 \score {

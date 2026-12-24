@@ -22,8 +22,11 @@
 <note xml:id="n6" pname="g" oct="4" dur="4">
 <verse n="1"><syl eol="1" wordpos="t">ers,</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">G</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
+                  <harm staff="1" tstamp="3" place="above">G/B</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">G</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">G/B</harm>
+               </measure>
 <measure n="2"><staff n="1"><layer n="1">
 <beam>
 <note xml:id="n7" pname="a" oct="4" dur="8">
@@ -40,9 +43,11 @@
 <note xml:id="n12" pname="d" oct="4" dur="4">
 <verse n="1"><syl eol="1" wordpos="t">ers,</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">Am</harm>
-<harm staff="1" tstamp="3" place="above">D</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">Am7</harm>
+                  <harm staff="1" tstamp="3" place="above">D7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">Am7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">D7</harm>
+               </measure>
 <sb/>
 <measure n="3"><staff n="1"><layer n="1">
 <beam>
@@ -60,9 +65,11 @@
 <note xml:id="n18" pname="g" oct="4" dur="4">
 <verse n="1"><syl eol="1" wordpos="t">ers,</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">G</harm>
-<harm staff="1" tstamp="3" place="above">Em</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
+                  <harm staff="1" tstamp="3" place="above">Em7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">Gadd9</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">Em7</harm>
+               </measure>
 <measure n="4" right="end"><staff n="1"><layer n="1">
 <note xml:id="n19" pname="c" oct="5" dur="4">
 <verse n="1"><syl>God</syl></verse></note>
@@ -71,9 +78,12 @@
 <note xml:id="n21" pname="g" oct="4" dur="2">
 <verse n="1"><syl eol="1">glad.</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">Am7</harm>
-<harm staff="1" tstamp="2" place="above">D7</harm>
-<harm staff="1" tstamp="3" place="above">G</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">Am7</harm>
+                  <harm staff="1" tstamp="2" place="above">D7</harm>
+                  <harm staff="1" tstamp="3" place="above">G</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">Am7</harm>
+                  <harm staff="1" tstamp="2" place="above" type="hard">D7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">G</harm>
+               </measure>
 </section></score></mdiv></body>
 </music></mei>

@@ -4,7 +4,7 @@
 <title type="subordinate">Gospel — God’s Creation</title>
 </titleStmt><pubStmt><identifier type="hymn">CH147</identifier><identifier type="number"></identifier></pubStmt></fileDesc></meiHead>
 <music><body><mdiv><score>
-<scoreDef key.sig="2f" meter.count="4" meter.unit="4" meter.sym="common" midi.bpm="110"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
+<scoreDef key.sig="2f" meter.count="4" meter.unit="4" meter.sym="common"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
 <section>
 <measure n="1" metcon="false"><staff n="1"><layer n="1">
 <beam>
@@ -14,8 +14,9 @@
 <verse n="1"><syl>the</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">B♭</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">B♭</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">B♭</harm>
+               </measure>
 <measure n="2"><staff n="1"><layer n="1">
 <beam>
 <note xml:id="n3" pname="f" oct="4" dur="8">
@@ -32,8 +33,9 @@
 <note xml:id="n8" pname="g" oct="4" dur="4">
 <verse n="1"><syl>just</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="3" place="above">E♭</harm>
-</measure>
+                  <harm staff="1" tstamp="3" place="above">E♭</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">E♭</harm>
+               </measure>
 <measure n="3"><staff n="1"><layer n="1">
 <note xml:id="n9" pname="g" oct="4" dur="8">
 <verse n="1"><syl wordpos="i" con="d">hap</syl></verse></note>
@@ -47,9 +49,10 @@
 <verse n="1"><syl>the</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">B♭</harm>
 <tie startid="#n10" endid="#n11"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">B♭</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">B♭add9</harm>
+               </measure>
 <sb/>
 <measure n="4"><staff n="1"><layer n="1">
 <note xml:id="n14" pname="d" oct="4" dur="8">
@@ -61,8 +64,9 @@
 <note xml:id="n17" pname="b" oct="3" dur="4" dots="1">
 <verse n="1"><syl wordpos="t">ways</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">B♭</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">B♭/D</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">B♭/D</harm>
+               </measure>
 <measure n="5"><staff n="1"><layer n="1">
 <note xml:id="n18" pname="f" oct="4" dur="2" dots="1">
 <verse n="1"><syl eol="1">there?</syl></verse></note>
@@ -73,8 +77,11 @@
 <verse n="1"><syl>the</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">F</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">Fsus4</harm>
+                  <harm staff="1" tstamp="3" place="above">F7/A</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">F7sus4</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">F7/A</harm>
+               </measure>
 <measure n="6"><staff n="1"><layer n="1">
 <note xml:id="n21" pname="f" oct="4" dur="4">
 <verse n="1"><syl>stars</syl></verse></note>
@@ -89,47 +96,50 @@
 <note xml:id="n25" pname="g" oct="4" dur="4">
 <verse n="1"><syl>up</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">B♭</harm>
-<harm staff="1" tstamp="3" place="above">E♭</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">B♭/D</harm>
+                  <harm staff="1" tstamp="3" place="above">E♭</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">B♭7/D</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">E♭maj7</harm>
+               </measure>
 <sb/>
 <measure n="7"><staff n="1"><layer n="1">
-<beam>
 <note xml:id="n26" pname="f" oct="4" dur="8">
 <verse n="1"><syl>in</syl></verse></note>
-<note xml:id="n27" pname="d" oct="4" dur="8">
+<note xml:id="n27" pname="d" oct="4" dur="4">
 <verse n="1"><syl>the</syl></verse></note>
-<note xml:id="n28" pname="d" oct="4" dur="8"/>
-<note xml:id="n29" pname="b" oct="4" dur="8">
+<note xml:id="n28" pname="b" oct="4" dur="8">
 <verse n="1"><syl>sky?</syl></verse></note>
-</beam>
-<note xml:id="n30" pname="b" oct="4" dur="4"/>
-<rest xml:id="r31" dur="4"/>
+<note xml:id="n29" pname="b" oct="4" dur="4"/>
+<rest xml:id="r30" dur="4"/>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">B♭</harm>
-<harm staff="1" tstamp="3" place="above">E♭</harm>
-<tie startid="#n27" endid="#n28"/>
-<tie startid="#n29" endid="#n30"/>
-<fermata startid="#r31" place="above"/>
-</measure>
+<tie startid="#n28" endid="#n29"/>
+<fermata startid="#r30" place="above"/>
+                  <harm staff="1" tstamp="1" place="above">B♭/D</harm>
+                  <harm staff="1" tstamp="3" place="above">E♭</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">B♭7/D</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">E♭maj7</harm>
+               </measure>
 <measure n="8"><staff n="1"><layer n="1">
-<note xml:id="n32" pname="d" oct="4" dur="2">
+<note xml:id="n31" pname="d" oct="4" dur="2">
 <verse n="1"><syl>God</syl></verse><verse n="2"><syl>⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀NO!</syl></verse></note>
-<note xml:id="n33" pname="c" oct="4" dur="8">
+<note xml:id="n32" pname="c" oct="4" dur="8">
 <verse n="1"><syl>put</syl></verse></note>
-<note xml:id="n34" pname="c" oct="4" dur="4" dots="1">
+<note xml:id="n33" pname="c" oct="4" dur="4" dots="1">
 <verse n="1"><syl>them</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">B♭/F</harm>
-<harm staff="1" tstamp="3" place="above">F7</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">B♭/F</harm>
+                  <harm staff="1" tstamp="3" place="above">F7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">B♭/F</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">F7</harm>
+               </measure>
 <measure n="9" right="end"><staff n="1"><layer n="1">
-<note xml:id="n35" pname="b" oct="3" dur="2" dots="1">
+<note xml:id="n34" pname="b" oct="3" dur="2" dots="1">
 <verse n="1"><syl eol="1">there!</syl></verse></note>
-<rest xml:id="r36" dur="4"/>
+<rest xml:id="r35" dur="4"/>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">B♭</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">B♭</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">B♭</harm>
+               </measure>
 </section></score></mdiv></body>
 <back><div type="verses">
 <lg label="2."><l>Did the lions and the bears just happen?</l><l>Were the birds always in the air?</l><l>Did the fish put themselves down in the sea? (NO!)</l><l>God put them there!</l></lg>

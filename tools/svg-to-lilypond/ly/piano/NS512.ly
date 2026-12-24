@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 c'8[ c'8] c'8[ des'8] ees'4 | g'4. aes'8~ aes'2 | r8 ees'8[ ees'8 ees'8] ees'8([ des'8)] c'4 | c'4. bes8~ bes2 \break | r4 c'8[ c'8] c'8[ des'8] ees'4 | g'4. aes'8~ aes'2 | c''4 bes'4 g'4 aes'4 | aes'1 \break | ees'4 f'4 aes'4 bes'8[ c''8~] | c''8 aes'4.~ aes'2 | ees'4 ees'4 f'4 aes'8[ bes'8~] | bes'1 \break | ees'4 f'4 aes'4 bes'8[ c''8~] | c''8 aes'4.~ aes'4 aes'4 | des''4 c''8[ bes'8~] bes'8[ aes'8~ aes'8 bes'8~] | bes'2. aes'4 \break | ees''4 des''4 des''4 c''8[ des''8~] | des''8 c''4.~ c''4 aes'4 | f'4 f'4 aes'4 c''4 | bes'2 aes'4 g'4 \break | f'4 f'4 aes'4 c''4 | bes'4. g'8 \tuplet 3/2 { g'4 aes'4 bes'4 } | bes'1 | c''2 aes'4 g'4 \break | f'4 f'4 aes'4 c''4 | bes'4. g'8 \tuplet 3/2 { g'4 aes'4 bes'4 } | bes'1 | aes'1 \bar "|."
+  r4 c'8[ c'8] c'8[ des'8] ees'4 | g'4. aes'8~ aes'2 | r8 ees'8[ ees'8 ees'8] ees'8([ des'8)] c'4 | c'4. bes8~ bes2 \break | r4 c'8[ c'8] c'8[ des'8] ees'4 | g'4. aes'8~ aes'2 | c''4 bes'4 g'4 aes'4 | aes'1 \break | ees'4 f'4 aes'4 bes'8[ c''8~] | c''8 aes'4.~ aes'2 | ees'4 ees'4 f'4 aes'8[ bes'8~] | bes'1 \break | ees'4 f'4 aes'4 bes'8[ c''8~] | c''8 aes'4.~ aes'4 aes'4 | des''4 c''8[ bes'8~] bes'8 aes'4 bes'8~ | bes'2. aes'4 \break | ees''4 des''4 des''4 c''8[ des''8~] | des''8 c''4.~ c''4 aes'4 | f'4 f'4 aes'4 c''4 | bes'2 aes'4 g'4 \break | f'4 f'4 aes'4 c''4 | bes'4. g'8 \tuplet 3/2 { g'4 aes'4 bes'4 } | bes'1 | c''2 aes'4 g'4 \break | f'4 f'4 aes'4 c''4 | bes'4. g'8 \tuplet 3/2 { g'4 aes'4 bes'4 } | bes'1 | aes'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "If" "I" "go" "to" "the" "meet" -- "ing," _ "But" "shy" "a" -- "way" _ "from" "speak" -- "ing," _ "There’s" "no" "life" "that’s" "re" -- "leas" -- "ing" _ "Of" "my" "lov" -- "ing" "Christ." "Let’s" "not" "quench" "the" "Spir" -- _ "it," _ "But" "take" "heed" "to" "say," _ "Let’s" "not" "quench" "the" "Spir" -- _ "it," _ "But" "fan" "it" "in" -- _ "to" _ "flame" _ "By" "call" -- "ing" "“Oh" "Lord" "Je" -- _ "sus“!" _ "Let’s" "speak" "your" "word" "to" -- "day!" "We" "can" "grow" "in" "life" "di" -- "vine" "With" -- "out" "fluc" -- "tu" -- "a" -- "tion!" "We" "can" "grow" "in" "life" "di" -- "vine," "Dis" -- "ci" -- "pling" "the" "na" -- "tion!"
+  \set ignoreMelismata = ##t \set stanza = "1." "If" "I" "go" "to" "the" "meet" -- "ing," _ "But" "shy" "a" -- "way" _ "from" "speak" -- "ing," _ "There’s" "no" "life" "that’s" "re" -- "leas" -- "ing" _ "Of" "my" "lov" -- "ing" "Christ." "Let’s" "not" "quench" "the" "Spir" -- _ "it," _ "But" "take" "heed" "to" "say," _ "Let’s" "not" "quench" "the" "Spir" -- _ "it," _ "But" "fan" "it" "in" -- _ "to" "flame" _ "By" "call" -- "ing" "“Oh" "Lord" "Je" -- _ "sus“!" _ "Let’s" "speak" "your" "word" "to" -- "day!" "We" "can" "grow" "in" "life" "di" -- "vine" "With" -- "out" "fluc" -- "tu" -- "a" -- "tion!" "We" "can" "grow" "in" "life" "di" -- "vine," "Dis" -- "ci" -- "pling" "the" "na" -- "tion!"
 }
 
 \score {

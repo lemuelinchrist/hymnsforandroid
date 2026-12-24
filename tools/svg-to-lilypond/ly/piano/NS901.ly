@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  g'4. g'8 g'2 | r2 \tuplet 3/2 { a'4( g'4 f'4) } | g'1 | f'2 \tuplet 3/2 { a'4( g'4) f'4 } \break | g'1 | b'4. b'8~ b'4 b'4 | a'2. c''4 | c''2 g'4 g'4 \break | g'4. g'8~ g'2 | r2 \tuplet 3/2 { a'4( g'4 f'4) } | g'1( | f'2) \tuplet 3/2 { a'4( g'4) f'4 } \break | g'4 g'4 g'2 | b'4 b'8[ b'8~] b'4 b'4 | a'2.( c''4) | c''4 c''4 c''4 c''4 \break | a'2. a'4 | b'4 b'8[ a'8~] a'4 b'4 | g'4. g'8~ g'2 | r2 g'4 g'4 \break | f'2. a'4 | g'4 g'8[ g'8~] g'8 a'4. | g'1 | r4 c''4~ c''4 c''4 \break | a'4 a'4 a'4 a'4 | b'2. b'4 | b'4. b'8~ b'4 b'4 | c''2 c''4 c''4 \break | a'8[ a'8~ a'8 a'8~] a'4 a'4 | b'4. a'8~ a'4 b'4 | c''1~ | c''2. r4 \bar "|."
+  g'4. g'8 g'2 | r2 \tuplet 3/2 { a'4( g'4 f'4) } | g'1 | f'2 \tuplet 3/2 { a'4( g'4) f'4 } \break | g'1 | b'4. b'8~ b'4 b'4 | a'2. c''4 | c''2 g'4 g'4 \break | g'4. g'8~ g'2 | r2 \tuplet 3/2 { a'4( g'4 f'4) } | g'1( | f'2) \tuplet 3/2 { a'4( g'4) f'4 } \break | g'4 g'4 g'2 | b'4 b'8[ b'8~] b'4 b'4 | a'2.( c''4) | c''4 c''4 c''4 c''4 \break | a'2. a'4 | b'4 b'8[ a'8~] a'4 b'4 | g'4. g'8~ g'2 | r2 g'4 g'4 \break | f'2. a'4 | g'4 g'8[ g'8~] g'8 a'4. | g'1 | r4 c''4~ c''4 c''4 \break | a'4 a'4 a'4 a'4 | b'2. b'4 | b'4. b'8~ b'4 b'4 | c''2 c''4 c''4 \break | a'8 a'4 a'8~ a'4 a'4 | b'4. a'8~ a'4 b'4 | c''1~ | c''2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "Fin" -- "ish" -- "er," "Com" -- _ _ "plet" -- "er." "Je" -- _ "sus" "is" "al" -- "so" _ "the" "Fin" -- "ish" -- "er," "The" "Com" -- "plet" -- "er," _ "of" _ _ "faith." _ "He" _ "will" "fin" -- "ish" "what" "He" "o" -- "rig" -- _ "i" -- "nat" -- _ "ed." "He" "will" "com" -- "plete" "what" "He" "in" -- "au" -- _ "gu" -- "rat" -- "ed." _ "If" "we" "look" "to" "Him" "cont" -- "in" -- _ "ual" -- "ly," "He" _ "will" "fin" -- "ish" "and" "com" -- "plete" "the" "faith" "that" _ "we" "need" "For" "the" "run" -- "ning" _ "of" _ "the" "heav" -- "en" -- _ "ly" "race." _
+  \set ignoreMelismata = ##t "Fin" -- "ish" -- "er," "Com" -- _ _ "plet" -- "er." "Je" -- _ "sus" "is" "al" -- "so" _ "the" "Fin" -- "ish" -- "er," "The" "Com" -- "plet" -- "er," _ "of" _ _ "faith." _ "He" _ "will" "fin" -- "ish" "what" "He" "o" -- "rig" -- _ "i" -- "nat" -- _ "ed." "He" "will" "com" -- "plete" "what" "He" "in" -- "au" -- _ "gu" -- "rat" -- "ed." _ "If" "we" "look" "to" "Him" "cont" -- "in" -- _ "ual" -- "ly," "He" _ "will" "fin" -- "ish" "and" "com" -- "plete" "the" "faith" "that" _ "we" "need" "For" "the" "run" -- "ning" "of" _ "the" "heav" -- "en" -- _ "ly" "race." _
 }
 
 \score {

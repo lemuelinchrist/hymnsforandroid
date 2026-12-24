@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r8 ees'8[ aes'8 bes'8] bes'2 | r8 ees'8[ g'8 aes'8] aes'2 | f'4 aes'4 ees'4. c'8 | des'4. aes'8 g'2 \break | r8 ees'8[ aes'8 bes'8] bes'2 | r8 c''8[ b'8 c''8] aes'4. ees'8 | f'4 des''8[ c''8] bes'8([ aes'8~ aes'8) g'8] \break | aes'2. aes'8[ g'8] | f'4. f'8 g'4. aes'8 | g'4.( ees'8) aes'4 f'8[ ees'8] | f'4 g'8([ aes'8)] bes'4 g'4 \break | ees'2. aes'8([ g'8)] | f'4 g'8([ aes'8)] bes'4 aes'8([ bes'8)] | c''4 g'4 aes'2 | f'4 g'8[ aes'8] bes'8[ aes'8~ aes'8 g'8] \break | aes'2. aes'8[^\markup { \box \bold "Chorus" } bes'8] | c''4 c''4 c''8[ des''8~ des''8 c''8] | bes'4 g'8[ ees'8~] ees'4 f'8[ g'8] \break | aes'4 aes'4 aes'8[ bes'8~ bes'8 aes'8] | g'4 f'8[ ees'8~] ees'2 | f'4 g'8[ aes'8] bes'4 aes'8[ bes'8] \break | c''4 des''8[ c''8] aes'4 f'8[ f'8] | des''4 c''4 bes'8[ aes'8~ aes'8 g'8] | aes'2. r4 \bar "|."
+  r8 ees'8[ aes'8 bes'8] bes'2 | r8 ees'8[ g'8 aes'8] aes'2 | f'4 aes'4 ees'4. c'8 | des'4. aes'8 g'2 \break | r8 ees'8[ aes'8 bes'8] bes'2 | r8 c''8[ b'8 c''8] aes'4. ees'8 | f'4 des''8[ c''8] bes'8( aes'4) g'8 \break | aes'2. aes'8[ g'8] | f'4. f'8 g'4. aes'8 | g'4.( ees'8) aes'4 f'8[ ees'8] | f'4 g'8([ aes'8)] bes'4 g'4 \break | ees'2. aes'8([ g'8)] | f'4 g'8([ aes'8)] bes'4 aes'8([ bes'8)] | c''4 g'4 aes'2 | f'4 g'8[ aes'8] bes'8 aes'4 g'8 \break | aes'2. aes'8[ ^\markup { \box \bold "Chorus" } bes'8] | c''4 c''4 c''8 des''4 c''8 | bes'4 g'8[ ees'8~] ees'4 f'8[ g'8] \break | aes'4 aes'4 aes'8 bes'4 aes'8 | g'4 f'8[ ees'8~] ees'2 | f'4 g'8[ aes'8] bes'4 aes'8[ bes'8] \break | c''4 des''8[ c''8] aes'4 f'8[ f'8] | des''4 c''4 bes'8 aes'4 g'8 | aes'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Lord," "Your" "voice" "calls;" "we" "just" "o" -- "bey;" "Our" "blest" "place" "has" "been" "pre" -- "pared;" "Though" "my" "young" "heart" "may" "shrink" "or" "stray," "Your" "res" -- "tor" -- "ing" "staff" _ _ "is" "there." "In" "green" "pas" -- "tures," "by" "still" "wa" -- _ "ters," "How" "Your" "pres" -- "ence" _ "com" -- "forts" "me." "God’s" _ "dwell" -- "ing" _ "place" "a" -- _ "bounds" "with" "grace;" "Flock" "fol" -- "low" "un" -- "swerv" -- _ "ing" -- "ly." \set stanza = "(C)" "You" "say," "“Close" -- "ly" "fol" -- "low" _ "the" "flock’s" "foot" -- _ "steps;”" "All" "the" "way," "dear" "Shep" -- "herd," _ "my" "foot" -- "steps" _ "guide;" "Shep" -- "herd" "me," "Lord," "and" "per" -- "fect," "all" "my" "life;" "Lord," "trans" -- "form," "ma" -- "ture" "me" _ "in" "life."
+  \set ignoreMelismata = ##t \set stanza = "1." "Lord," "Your" "voice" "calls;" "we" "just" "o" -- "bey;" "Our" "blest" "place" "has" "been" "pre" -- "pared;" "Though" "my" "young" "heart" "may" "shrink" "or" "stray," "Your" "res" -- "tor" -- "ing" "staff" _ "is" "there." "In" "green" "pas" -- "tures," "by" "still" "wa" -- _ "ters," "How" "Your" "pres" -- "ence" _ "com" -- "forts" "me." "God’s" _ "dwell" -- "ing" _ "place" "a" -- _ "bounds" "with" "grace;" "Flock" "fol" -- "low" "un" -- "swerv" -- "ing" -- "ly." \set stanza = "(C)" "You" "say," "“Close" -- "ly" "fol" -- "low" "the" "flock’s" "foot" -- _ "steps;”" "All" "the" "way," "dear" "Shep" -- "herd," "my" "foot" -- "steps" _ "guide;" "Shep" -- "herd" "me," "Lord," "and" "per" -- "fect," "all" "my" "life;" "Lord," "trans" -- "form," "ma" -- "ture" "me" "in" "life."
 }
 
 \score {

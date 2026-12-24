@@ -10,8 +10,9 @@
 <note xml:id="n1" pname="c" oct="4" dur="4">
 <verse n="1"><label>1.</label><syl>Our</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">F</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">F</harm>
+               </measure>
 <measure n="2"><staff n="1"><layer n="1">
 <tuplet num="3" numbase="2" num.visible="true" bracket.visible="true">
 <note xml:id="n2" pname="c" oct="4" dur="4">
@@ -30,8 +31,9 @@
 <verse n="1"><syl>the</syl></verse></note>
 </tuplet>
 </layer></staff>
-<harm staff="1" tstamp="3" place="above">B♭</harm>
-</measure>
+                  <harm staff="1" tstamp="3" place="above">B♭</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">B♭</harm>
+               </measure>
 <measure n="3"><staff n="1"><layer n="1">
 <tuplet num="3" numbase="2" num.visible="true" bracket.visible="true">
 <note xml:id="n8" pname="c" oct="4" dur="4">
@@ -44,9 +46,11 @@
 <note xml:id="n11" pname="g" oct="4" dur="2">
 <verse n="1"><syl>lives</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">F</harm>
-<harm staff="1" tstamp="3" place="above">C</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
+                  <harm staff="1" tstamp="3" place="above">C7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">F</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">C7</harm>
+               </measure>
 <measure n="4"><staff n="1"><layer n="1">
 <tuplet num="3" numbase="2" num.visible="true" bracket.visible="true">
 <note xml:id="n12" pname="a" oct="4" dur="4">
@@ -65,9 +69,11 @@
 <verse n="1"><syl wordpos="i" con="d">ex</syl></verse></note>
 </tuplet>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">F</harm>
-<harm staff="1" tstamp="3" place="above">B♭</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">F/A</harm>
+                  <harm staff="1" tstamp="3" place="above">B♭</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">F/A</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">B♭</harm>
+               </measure>
 <measure n="5"><staff n="1"><layer n="1">
 <tuplet num="3" numbase="2" num.visible="true" bracket.visible="true">
 <note xml:id="n18" pname="c" oct="5" dur="4">
@@ -82,9 +88,11 @@
 <note xml:id="n22" pname="f" oct="4" dur="8">
 <verse n="1"><syl>It’s</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">F</harm>
-<harm staff="1" tstamp="3" place="above">C</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
+                  <harm staff="1" tstamp="3" place="above">C</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">F</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">C</harm>
+               </measure>
 <sb/>
 <measure n="6"><staff n="1"><layer n="1">
 <tuplet num="3" numbase="2" num.visible="true" bracket.visible="true">
@@ -104,9 +112,11 @@
 <verse n="1"><syl>our</syl></verse></note>
 </tuplet>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">B♭</harm>
-<harm staff="1" tstamp="3" place="above">Dm</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">B♭</harm>
+                  <harm staff="1" tstamp="3" place="above">Dm7/C</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">B♭maj7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">Dm7/C</harm>
+               </measure>
 <measure n="7"><staff n="1"><layer n="1">
 <tuplet num="3" numbase="2" num.visible="true" bracket.visible="true">
 <note xml:id="n29" pname="d" oct="4" dur="4">
@@ -121,9 +131,11 @@
 <note xml:id="n33" pname="c" oct="4" dur="8">
 <verse n="1"><syl>A</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">B♭</harm>
-<harm staff="1" tstamp="3" place="above">F</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">B♭</harm>
+                  <harm staff="1" tstamp="3" place="above">F/A</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">B♭maj7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">F/A</harm>
+               </measure>
 <measure n="8"><staff n="1"><layer n="1">
 <tuplet num="3" numbase="2" num.visible="true" bracket.visible="true">
 <note xml:id="n34" pname="d" oct="4" dur="4">
@@ -142,9 +154,11 @@
 <verse n="1"><syl>oh</syl></verse></note>
 </tuplet>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">B♭</harm>
-<harm staff="1" tstamp="3" place="above">F</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">B♭</harm>
+                  <harm staff="1" tstamp="3" place="above">F</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">B♭maj7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">F</harm>
+               </measure>
 <measure n="9"><staff n="1"><layer n="1">
 <tuplet num="3" numbase="2" num.visible="true" bracket.visible="true">
 <note xml:id="n40" pname="g" oct="4" dur="4">
@@ -157,9 +171,11 @@
 <note xml:id="n43" pname="f" oct="4" dur="2">
 <verse n="1"><syl>way!</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">C7</harm>
-<harm staff="1" tstamp="3" place="above">F</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">C7</harm>
+                  <harm staff="1" tstamp="3" place="above">F/A</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">C7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">F7/A</harm>
+               </measure>
 <sb/>
 <measure n="10"><staff n="1"><layer n="1">
 <tuplet num="3" numbase="2" num.visible="true" bracket.visible="true">
@@ -175,10 +191,12 @@
 <note xml:id="n48" pname="g" oct="4" dur="4">
 <verse n="1"><syl wordpos="t">na!</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">B♭</harm>
-<harm staff="1" tstamp="3" place="above">C</harm>
 <dir startid="#n45" place="above" staff="1"><rend rend="box" fontweight="bold">Chorus</rend></dir>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">B♭</harm>
+                  <harm staff="1" tstamp="3" place="above">C7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">B♭maj7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">C7</harm>
+               </measure>
 <measure n="11"><staff n="1"><layer n="1">
 <tuplet num="3" numbase="2" num.visible="true" bracket.visible="true">
 <note xml:id="n49" pname="c" oct="5" dur="4">
@@ -191,9 +209,11 @@
 <note xml:id="n52" pname="a" oct="4" dur="2">
 <verse n="1"><syl>food!</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">F</harm>
-<harm staff="1" tstamp="3" place="above">Dm</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
+                  <harm staff="1" tstamp="3" place="above">Dm7/C</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">F</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">Dm7/C</harm>
+               </measure>
 <measure n="12"><staff n="1"><layer n="1">
 <tuplet num="3" numbase="2" num.visible="true" bracket.visible="true">
 <note xml:id="n53" pname="b" oct="4" dur="4">
@@ -208,9 +228,11 @@
 <note xml:id="n57" pname="f" oct="4" dur="4">
 <verse n="1"><syl wordpos="t">et!</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">B♭</harm>
-<harm staff="1" tstamp="3" place="above">F</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">B♭</harm>
+                  <harm staff="1" tstamp="3" place="above">F</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">B♭maj7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">F</harm>
+               </measure>
 <measure n="13"><staff n="1"><layer n="1">
 <tuplet num="3" numbase="2" num.visible="true" bracket.visible="true">
 <note xml:id="n58" pname="g" oct="4" dur="4">
@@ -225,9 +247,11 @@
 <note xml:id="n62" pname="a" oct="4" dur="4">
 <verse n="1"><syl>us!</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">C7</harm>
-<harm staff="1" tstamp="3" place="above">F</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">C7</harm>
+                  <harm staff="1" tstamp="3" place="above">F/A</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">C7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">F7/A</harm>
+               </measure>
 <sb/>
 <measure n="14"><staff n="1"><layer n="1">
 <tuplet num="3" numbase="2" num.visible="true" bracket.visible="true">
@@ -243,9 +267,11 @@
 <note xml:id="n67" pname="g" oct="4" dur="4">
 <verse n="1"><syl wordpos="t">na!</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">B♭</harm>
-<harm staff="1" tstamp="3" place="above">C</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">B♭</harm>
+                  <harm staff="1" tstamp="3" place="above">C7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">B♭maj7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">C7</harm>
+               </measure>
 <measure n="15"><staff n="1"><layer n="1">
 <tuplet num="3" numbase="2" num.visible="true" bracket.visible="true">
 <note xml:id="n68" pname="c" oct="5" dur="4">
@@ -258,9 +284,11 @@
 <note xml:id="n71" pname="a" oct="4" dur="2">
 <verse n="1"><syl>food!</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">F</harm>
-<harm staff="1" tstamp="3" place="above">Dm</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
+                  <harm staff="1" tstamp="3" place="above">Dm7/C</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">F</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">Dm7/C</harm>
+               </measure>
 <measure n="16"><staff n="1"><layer n="1">
 <tuplet num="3" numbase="2" num.visible="true" bracket.visible="true">
 <note xml:id="n72" pname="b" oct="4" dur="4">
@@ -275,9 +303,11 @@
 <note xml:id="n76" pname="f" oct="4" dur="4">
 <verse n="1"><syl wordpos="t">et!</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">B♭</harm>
-<harm staff="1" tstamp="3" place="above">F</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">B♭</harm>
+                  <harm staff="1" tstamp="3" place="above">F</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">B♭maj7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">F</harm>
+               </measure>
 <measure n="17" right="end"><staff n="1"><layer n="1">
 <tuplet num="3" numbase="2" num.visible="true" bracket.visible="true">
 <note xml:id="n77" pname="g" oct="4" dur="4">
@@ -290,9 +320,11 @@
 <note xml:id="n80" pname="f" oct="4" dur="2">
 <verse n="1"><syl wordpos="t">tute.</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">C7</harm>
-<harm staff="1" tstamp="3" place="above">F</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">C7</harm>
+                  <harm staff="1" tstamp="3" place="above">F</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">C7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">F</harm>
+               </measure>
 </section></score></mdiv></body>
 <back><div type="verses">
 <lg label="2."><l>The heavenly diet fulfills God’s great plan</l><l>Because it supplies and reconstitutes man</l><l>To build up the church, His unique dwelling place.</l><l>For this heavenly manna, Lord give us the taste!</l></lg>

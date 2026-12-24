@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  ees'8 c'4. r8 c'8[ des'8 ees'8] | c''4 c''4 aes'2 | ees'8 c'4. r8 c'8[ des'8 c'8] | ees'4 ees'4 des'2 \break | des'8 bes4. r8 f'8[ g'8 f'8] | aes'8 ees'4. r8 ees'8[ des'8 c'8] \break | bes8[ f'8~ f'8 f'8] g8[ ees'8~ ees'8 ees'8] | aes4 ees'8.[ f'16] ees'8[ des'8 c'8 bes8] \bar "|."
+  ees'8 c'4. r8 c'8[ des'8 ees'8] | c''4 c''4 aes'2 | ees'8 c'4. r8 c'8[ des'8 c'8] | ees'4 ees'4 des'2 \break | des'8 bes4. r8 f'8[ g'8 f'8] | aes'8 ees'4. r8 ees'8[ des'8 c'8] \break | bes8 f'4 f'8 g8 ees'4 ees'8 | aes4 ees'8.[ f'16] ees'8[ des'8 c'8 bes8] \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "God’s" "Word" -- "have" "I" "hid" "in" "my" "heart!" "God’s" "Word" -- "have" "I" "hid" "in" "my" "heart!" "Psalms" "One" "Nine" -- "teen:" "E" -- "lev" -- "en." "Oh," "I’m" "so" "hap" -- "py!" _ "God’s" "Word’s" "in" _ "my" "heart!" "Grow" -- "ing!" "Grow" -- "ing!" "Grow" -- "ing!"
+  \set ignoreMelismata = ##t \set stanza = "1." "God’s" "Word" -- "have" "I" "hid" "in" "my" "heart!" "God’s" "Word" -- "have" "I" "hid" "in" "my" "heart!" "Psalms" "One" "Nine" -- "teen:" "E" -- "lev" -- "en." "Oh," "I’m" "so" "hap" -- "py!" "God’s" "Word’s" "in" "my" "heart!" "Grow" -- "ing!" "Grow" -- "ing!" "Grow" -- "ing!"
 }
 
 \score {

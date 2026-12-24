@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  d'4 | a'1~ | a'4 b'8[ a'8~] a'8[ g'8~ g'8 fis'8~] | fis'8[ g'8~ g'8 d'8~] d'2 \break | r4 fis'8[ fis'8] e'8[ d'8] b4 | fis'2.( e'4 | b2) d'4 d'4 | fis'2 e'8[ d'8~ d'8 e'8~] \break | e'2. d'4 | a'1~ | a'4 b'8[ a'8~] a'8[ g'8~ g'8 fis'8~] | fis'8[ g'8~ g'8 d'8~] d'2 \break | r4 fis'8[ fis'8] e'8[ d'8] b4 | fis'2.( e'4 | b2) d'4 d'4 | fis'2 e'8[ d'8~ d'8 e'8~] | e'1~ \break | e'4 r4 d'4 d'4 | b'2 b'2 | cis''4 cis''8[ cis''8~] cis''8[ d''8~ d''8 a'8~] | a'1 \break | fis'4 fis'8[ g'8~] g'8[ a'8~ a'8 g'8~] | g'2. fis'4 | e'2. d'4 | fis'1~ \break | fis'2 d'4 d'4 | b'2 b'2 | cis''4 cis''8[ cis''8~] cis''8[ d''8~ d''8 a'8~] | a'1 \break | fis'4 fis'8[ g'8~] g'8[ a'8~ a'8 g'8~] | g'2. fis'4 | e'4. d'8~ d'4 cis'4 | d'1~ | d'2. r4 \bar "|."
+  d'4 | a'1~ | a'4 b'8[ a'8~] a'8 g'4 fis'8~ | fis'8 g'4 d'8~ d'2 \break | r4 fis'8[ fis'8] e'8[ d'8] b4 | fis'2.( e'4 | b2) d'4 d'4 | fis'2 e'8 d'4 e'8~ \break | e'2. d'4 | a'1~ | a'4 b'8[ a'8~] a'8 g'4 fis'8~ | fis'8 g'4 d'8~ d'2 \break | r4 fis'8[ fis'8] e'8[ d'8] b4 | fis'2.( e'4 | b2) d'4 d'4 | fis'2 e'8 d'4 e'8~ | e'1~ \break | e'4 r4 d'4 d'4 | b'2 b'2 | cis''4 cis''8[ cis''8~] cis''8 d''4 a'8~ | a'1 \break | fis'4 fis'8[ g'8~] g'8 a'4 g'8~ | g'2. fis'4 | e'2. d'4 | fis'1~ \break | fis'2 d'4 d'4 | b'2 b'2 | cis''4 cis''8[ cis''8~] cis''8 d''4 a'8~ | a'1 \break | fis'4 fis'8[ g'8~] g'8 a'4 g'8~ | g'2. fis'4 | e'4. d'8~ d'4 cis'4 | d'1~ | d'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "But" "I," _ "I" "will" _ "most" _ "glad" -- _ "ly" _ "spend" _ "and" "be" "ut" -- "ter" -- "ly" "spent" _ _ "on" "be" -- "half" "of" "your" _ "souls." _ "But" "I," _ "I" "will" _ "most" _ "glad" -- _ "ly" _ _ "spend" "and" "be" "ut" -- "ter" -- "ly" "spent" _ _ "on" "be" -- "half" "of" "your" _ "souls." _ _ "If" "I" "love" "you" "more" "a" -- "bun" -- _ "dant" -- _ "ly," _ "more" "a" -- "bun" -- _ "dant" -- _ "ly," _ "am" "I" "loved" "less?" _ "If" "I" "love" "you" "more" "a" -- "bun" -- _ "dant" -- _ "ly," _ "more" "a" -- "bun" -- _ "dant" -- _ "ly," _ "but" "let" "it" _ "be" "so!" _
+  \set ignoreMelismata = ##t "But" "I," _ "I" "will" _ "most" "glad" -- _ "ly" "spend" _ "and" "be" "ut" -- "ter" -- "ly" "spent" _ _ "on" "be" -- "half" "of" "your" "souls." _ "But" "I," _ "I" "will" _ "most" "glad" -- _ "ly" _ "spend" "and" "be" "ut" -- "ter" -- "ly" "spent" _ _ "on" "be" -- "half" "of" "your" "souls." _ _ "If" "I" "love" "you" "more" "a" -- "bun" -- _ "dant" -- "ly," _ "more" "a" -- "bun" -- _ "dant" -- "ly," _ "am" "I" "loved" "less?" _ "If" "I" "love" "you" "more" "a" -- "bun" -- _ "dant" -- "ly," _ "more" "a" -- "bun" -- _ "dant" -- "ly," _ "but" "let" "it" _ "be" "so!" _
 }
 
 \score {

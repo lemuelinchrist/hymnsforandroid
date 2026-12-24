@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  d'8[ ees'8] | f'4. f'8 f'4 ees'8[ d'8] | f'2. ees'8[ f'8] | g'2 g'4 g'8[ f'8] \break | g'2. g'8[ a'8] | bes'4. g'8 bes'4 a'8[ a'8] | a'4 f'4 d'4. d'8 | ees'4. f'8 g'4 e'4 \break | f'2. f'8[ ees'8] | d'4. d'8 fis'4 a'4 | bes'2. f'8[ f'8] | e'4 c'4 g'4 bes'4 \break | a'2. a'8[ g'8] | fis'4 d'4 d''4 c''4 | bes'8~[ bes'8 bes'8 c''8] bes'4. bes'8 | bes'4 g'4 a'4. bes'8 | bes'2. r4 \bar "|."
+  d'8[ ees'8] | f'4. f'8 f'4 ees'8[ d'8] | f'2. ees'8[ f'8] | g'2 g'4 g'8[ f'8] \break | g'2. g'8[ a'8] | bes'4. g'8 bes'4 a'8[ a'8] | a'4 f'4 d'4. d'8 | ees'4. f'8 g'4 e'4 \break | f'2. f'8[ ees'8] | d'4. d'8 fis'4 a'4 | bes'2. f'8[ f'8] | e'4 c'4 g'4 bes'4 \break | a'2. a'8[ g'8] | fis'4 d'4 d''4 c''4 | bes'4 bes'8 c''8 bes'4. bes'8 | bes'4 g'4 a'4. bes'8 | bes'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Je" -- "sus" "Lord," "I" "tru" -- "ly" "love" "You." "I" "must" "gain—" "gain" "on" -- "ly" "You." "Your" "great" "love" "has" "reached" "me," "trans" -- "form" -- "ing" "me" "E’en" "made" "me" "Thy" "Be" -- "loved." "Day" "by" "day," "un" -- "ceas" -- "ing" -- "ly," "Sweet" -- "ly" "whis" -- "per" -- "ing" "in" "me," "My" "whole" "heart" "You" "melt!" "My" "spir" -- _ "it" "with" "in" "Re" -- "joic" -- "es," "Lord," "with" "Thee!"
+  \set ignoreMelismata = ##t \set stanza = "1." "Je" -- "sus" "Lord," "I" "tru" -- "ly" "love" "You." "I" "must" "gain—" "gain" "on" -- "ly" "You." "Your" "great" "love" "has" "reached" "me," "trans" -- "form" -- "ing" "me" "E’en" "made" "me" "Thy" "Be" -- "loved." "Day" "by" "day," "un" -- "ceas" -- "ing" -- "ly," "Sweet" -- "ly" "whis" -- "per" -- "ing" "in" "me," "My" "whole" "heart" "You" "melt!" "My" "spir" -- "it" "with" "in" "Re" -- "joic" -- "es," "Lord," "with" "Thee!"
 }
 
 \score {

@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 g'4 f'4 ees'4 | ees'8([ c'16 bes16~] bes2.) | r4 ees'4 d'4 ees'4 | bes1 \break | r8 bes8 ees'4 d'4 ees'4 | f'1 | r4 bes4 ees'4 f'4 | g'1~ \break | g'2 r4 ees'4 | aes'4. bes'8~ bes'8 c''4. | bes'4.( g'8~ g'2) | f'2 bes'4. g'8~ \break | g'4 ees'4 f'4 g'4 | aes'4. g'8~ g'8[ f'8~ f'8 ees'8~] | ees'2 d'4 ees'4 | ees'1~ \break | ees'4 r4 ees'4 ees'4 | c''4 c''8[ d''8~] d''4 ees''4 | bes'4 g'2. | f'4 f'8[ ees'8~] ees'4 f'4 \break | g'4 r4 ees'4 ees'4 | c''4 c''8[ d''8~] d''4 ees''4 | bes'4 g'4 f'4 ees'4 | f'2 bes'4. g'8~ \break | g'2 ees'4 ees'4 | c''4 c''4 d''4 ees''8[ bes'8~] | bes'8 g'4. f'4 ees'4 | f'4 f'8[ ees'8~] ees'8[ f'8~ f'8 g'8~] \break | g'4. ees'8 f'4 g'8[ aes'8~] | aes'4 g'8[ f'8~] f'4 ees'8[ ees'8~] | ees'4 d'4 d'4 ees'4 | ees'1~ | ees'2. r4 \bar "|."
+  r4 g'4 f'4 ees'4 | ees'8([ c'16 bes16~] bes2.) | r4 ees'4 d'4 ees'4 | bes1 \break | r8 bes8 ees'4 d'4 ees'4 | f'1 | r4 bes4 ees'4 f'4 | g'1~ \break | g'2 r4 ees'4 | aes'4. bes'8~ bes'8 c''4. | bes'4.( g'8~ g'2) | f'2 bes'4. g'8~ \break | g'4 ees'4 f'4 g'4 | aes'4. g'8~ g'8 f'4 ees'8~ | ees'2 d'4 ees'4 | ees'1~ \break | ees'4 r4 ees'4 ees'4 | c''4 c''8[ d''8~] d''4 ees''4 | bes'4 g'2. | f'4 f'8[ ees'8~] ees'4 f'4 \break | g'4 r4 ees'4 ees'4 | c''4 c''8[ d''8~] d''4 ees''4 | bes'4 g'4 f'4 ees'4 | f'2 bes'4. g'8~ \break | g'2 ees'4 ees'4 | c''4 c''4 d''4 ees''8[ bes'8~] | bes'8 g'4. f'4 ees'4 | f'4 f'8[ ees'8~] ees'8 f'4 g'8~ \break | g'4. ees'8 f'4 g'8[ aes'8~] | aes'4 g'8[ f'8~] f'4 ees'8[ ees'8~] | ees'4 d'4 d'4 ees'4 | ees'1~ | ees'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "Your" "words" "were" _ "found," _ _ "And" "I" "ate" "them." "And" "Your" "words" "be" -- "came," "Be" -- "came" "to" "me," _ "The" "glad" -- "ness" _ "and" "joy" _ _ "Of" "my" "heart," _ "Be" -- "came" "the" "glad" -- "ness" _ "and" _ "joy" _ "Of" "my" "heart." _ "I" "will" "muse" "up" -- "on" _ "your" "pre" -- "cepts," "And" "re" -- "gard" _ "Your" "ways," "I" "will" "turn" "the" "Bi" -- _ "ble" "in" -- "to" "Both" "my" "prayer" "and" "praise." _ "I" "will" "sing" "it" "in" "the" "morn" -- _ "ing," "And" "I’ll" "pray" "it" "all" _ "day" _ "long," _ "Un" -- "til" "Je" -- "ho" -- _ "vah" "has" _ "be" -- "come" _ "My" "strength" "and" "song." _
+  \set ignoreMelismata = ##t "Your" "words" "were" _ "found," _ _ "And" "I" "ate" "them." "And" "Your" "words" "be" -- "came," "Be" -- "came" "to" "me," _ "The" "glad" -- "ness" _ "and" "joy" _ _ "Of" "my" "heart," _ "Be" -- "came" "the" "glad" -- "ness" _ "and" "joy" _ "Of" "my" "heart." _ "I" "will" "muse" "up" -- "on" _ "your" "pre" -- "cepts," "And" "re" -- "gard" _ "Your" "ways," "I" "will" "turn" "the" "Bi" -- _ "ble" "in" -- "to" "Both" "my" "prayer" "and" "praise." _ "I" "will" "sing" "it" "in" "the" "morn" -- _ "ing," "And" "I’ll" "pray" "it" "all" _ "day" "long," _ "Un" -- "til" "Je" -- "ho" -- _ "vah" "has" _ "be" -- "come" _ "My" "strength" "and" "song." _
 }
 
 \score {

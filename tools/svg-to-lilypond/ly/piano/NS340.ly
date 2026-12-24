@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  f'8[ f'8] | f'8[ d'8 d'8 d'8] d'4 f'8[ g'8] | f'8[ c'8~] c'2 r8 f'8 \break | a'4. g'8 f'8[ g'8 f'8 ees'8] | d'2. r8 f'8 \break | bes'4. bes'8 bes'8[ bes'8 c''8 d''8] | c''8[ bes'8~] bes'4. bes'8[ bes'8 g'8] | a'4. f'8 a'8[ a'8 bes'8 c''8] \break | bes'2. f'8[ g'8]^\markup { \box \bold "Chorus" } | g'8[ f'8~] f'4~ f'8[ f'8 a'8 bes'8] | bes'8[ a'8~] a'2 a'8[ bes'8] \break | c''4. c''8 d''8[ c''8 bes'8 c''8] | d''2. bes'8[ c''8] | d''8 d''4. d''8[ d''8 c''8 bes'8] \break | c''4 bes'4 g'4 g'8[ bes'8] | a'4 g'8[ f'8] a'8[ a'8 bes'8 c''8] | bes'2. r4 \bar "|."
+  f'8[ f'8] | f'8[ d'8 d'8 d'8] d'4 f'8[ g'8] | f'8 c'4.~ c'4 r8 f'8 \break | a'4. g'8 f'8[ g'8 f'8 ees'8] | d'2. r8 f'8 \break | bes'4. bes'8 bes'8[ bes'8 c''8 d''8] | c''8[ bes'8~] bes'4. bes'8[ bes'8 g'8] | a'4. f'8 a'8[ a'8 bes'8 c''8] \break | bes'2. f'8[ g'8] ^\markup { \box \bold "Chorus" } | g'8 f'4.~ f'8[ f'8 a'8 bes'8] | bes'8 a'4.~ a'4 a'8[ bes'8] \break | c''4. c''8 d''8[ c''8 bes'8 c''8] | d''2. bes'8[ c''8] | d''8 d''4. d''8[ d''8 c''8 bes'8] \break | c''4 bes'4 g'4 g'8[ bes'8] | a'4 g'8[ f'8] a'8[ a'8 bes'8 c''8] | bes'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Like" "the" "wo" -- "man" "at" "the" "well," "I" "was" "seek" -- "ing" _ "For" "things" "that" "could" "not" "sat" -- "is" -- "fy." "And" "then" "I" "heard" "my" "Sav" -- "ior" "speak" -- "ing—" _ "“Draw" "from" "My" "well" "that" "nev" -- "er" "shall" "run" "dry.”" \set stanza = "(C)" "Fill" "my" "cup" "Lord;" _ _ "I" "lift" "it" "up" "Lord;" _ "Come" "and" "quench" "this" "thirst" -- "ing" "of" "my" "soul." "Bread" "of" "Heav" -- "en," "feed" "me" "till" "I" "want" "no" "more." "Fill" "my" "cup," "fill" "it" "up" "and" "make" "me" "whole."
+  \set ignoreMelismata = ##t \set stanza = "1." "Like" "the" "wo" -- "man" "at" "the" "well," "I" "was" "seek" -- "ing" _ "For" "things" "that" "could" "not" "sat" -- "is" -- "fy." "And" "then" "I" "heard" "my" "Sav" -- "ior" "speak" -- "ing—" _ "“Draw" "from" "My" "well" "that" "nev" -- "er" "shall" "run" "dry.”" \set stanza = "(C)" "Fill" "my" "cup" "Lord;" _ "I" "lift" "it" "up" "Lord;" _ "Come" "and" "quench" "this" "thirst" -- "ing" "of" "my" "soul." "Bread" "of" "Heav" -- "en," "feed" "me" "till" "I" "want" "no" "more." "Fill" "my" "cup," "fill" "it" "up" "and" "make" "me" "whole."
 }
 
 \score {

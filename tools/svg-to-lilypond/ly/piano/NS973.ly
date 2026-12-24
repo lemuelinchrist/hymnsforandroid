@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  f'4 d'4 | ees'4 d'4 c'8[ d'8~ d'8 c'8~] | c'8 r8 f'4 f'4 d'4 | ees'4 d'4 c'8[ d'8~ d'8 bes8~] \break | bes8 r8 r4 bes4 d'4 | ees'4 d'4 c'8[ bes8~ bes8 c'8~] | c'8 r8 c'4 c'4 d'4 | ees'4 f'4 g'4 a'8[ bes'8~] \break | bes'8 r8 r4 bes'4^\markup { \box \bold "Chorus" } f'4 | g'4.( f'8~ f'2) | r2 a'4 f'4 | a'4. bes'8~ bes'2 \break | r2 g'4 bes'4 | d''4( c''4) bes'4 a'4 | r2 g'4 bes'4 | c''4. f'8~ f'2 \break | r2 bes'4( f'4) | g'4. f'8~ f'2 | r2 a'4 f'4 | a'4 bes'4 bes'2 \break | r2 g'4 bes'4 | d''4 c''4 bes'4 a'4 | g'1 | r4 f'4 a'4 bes'8[ bes'8~] | bes'1 \bar "|."
+  f'4 d'4 | ees'4 d'4 c'8 d'4 c'8~ | c'8 r8 f'4 f'4 d'4 | ees'4 d'4 c'8 d'4 bes8~ \break | bes8 r8 r4 bes4 d'4 | ees'4 d'4 c'8 bes4 c'8~ | c'8 r8 c'4 c'4 d'4 | ees'4 f'4 g'4 a'8[ bes'8~] \break | bes'8 r8 r4 bes'4 ^\markup { \box \bold "Chorus" } f'4 | g'4.( f'8~ f'2) | r2 a'4 f'4 | a'4. bes'8~ bes'2 \break | r2 g'4 bes'4 | d''4( c''4) bes'4 a'4 | r2 g'4 bes'4 | c''4. f'8~ f'2 \break | r2 bes'4( f'4) | g'4. f'8~ f'2 | r2 a'4 f'4 | a'4 bes'4 bes'2 \break | r2 g'4 bes'4 | d''4 c''4 bes'4 a'4 | g'1 | r4 f'4 a'4 bes'8[ bes'8~] | bes'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Did" "you" "ev" -- "er" "re" -- "al" -- _ "ize" _ "God’s" "word" "by" "love" "is" "sum" -- "ma" -- _ "rized?" _ "“Love" "God;" "love" "your" "neigh" -- "bor," _ "too.”" _ "May" "God’s" "love" "fill" "both" "me" "and" "you!" _ \set stanza = "(C)" "Love" "the" "Lord!" _ _ "Love" "each" "oth" -- "er—" _ "Love" "the" "sis" -- _ "ters" "and" "Love" "the" "broth" -- "ers!" _ "Love" _ "all" "men;" _ "Love" "both" "friend" "and" "foe—" "Then" "the" "world" "God’s" "love" "will" "know!" "Let" "love" "pre" -- "vail!" _
+  \set ignoreMelismata = ##t \set stanza = "1." "Did" "you" "ev" -- "er" "re" -- "al" -- "ize" _ "God’s" "word" "by" "love" "is" "sum" -- "ma" -- "rized?" _ "“Love" "God;" "love" "your" "neigh" -- "bor," "too.”" _ "May" "God’s" "love" "fill" "both" "me" "and" "you!" _ \set stanza = "(C)" "Love" "the" "Lord!" _ _ "Love" "each" "oth" -- "er—" _ "Love" "the" "sis" -- _ "ters" "and" "Love" "the" "broth" -- "ers!" _ "Love" _ "all" "men;" _ "Love" "both" "friend" "and" "foe—" "Then" "the" "world" "God’s" "love" "will" "know!" "Let" "love" "pre" -- "vail!" _
 }
 
 \score {

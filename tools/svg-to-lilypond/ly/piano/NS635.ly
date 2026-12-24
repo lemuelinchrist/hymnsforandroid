@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 f'4 f'8[ g'8~ g'8 a'8~] | a'2. r4 | d'2 f'4. e'8~ | e'2. r4 \break | r2 f'8[ g'8~ g'8 a'8~] | a'2 f'2 | bes'2 d''4. c''8~ | c''2. r4 \break | r2 f'8[ g'8~ g'8 a'8~] | a'2. f'4 | d'2 f'4. e'8~ | e'2. r4 \break | r4 f'4 f'8[ g'8~ g'8 a'8~] | a'2 f'2 | bes'2 d''4. c''8~ | c''2. r4 \break | r4^\markup { \box \bold "Chorus" } a'4 a'4. a'8 | a'8[ f'8~ f'8 g'8~] g'8 a'4. | r4 f'4 f'4. f'8 \break | e'8[ c'8~ c'8 d'8~] d'8 e'4. | r4 a'4 a'4. a'8 | a'8[ f'8~ f'8 g'8~] g'8 a'4. \break | f'4 f'4~ f'4 f'4 | g'4 f'4 e'4 g'4 | f'1~ | f'2. r4 \bar "|."
+  r4 f'4 f'8 g'4 a'8~ | a'2. r4 | d'2 f'4. e'8~ | e'2. r4 \break | r2 f'8 g'4 a'8~ | a'2 f'2 | bes'2 d''4. c''8~ | c''2. r4 \break | r2 f'8 g'4 a'8~ | a'2. f'4 | d'2 f'4. e'8~ | e'2. r4 \break | r4 f'4 f'8 g'4 a'8~ | a'2 f'2 | bes'2 d''4. c''8~ | c''2. r4 \break | r4 ^\markup { \box \bold "Chorus" } a'4 a'4. a'8 | a'8 f'4 g'8~ g'8 a'4. | r4 f'4 f'4. f'8 \break | e'8 c'4 d'8~ d'8 e'4. | r4 a'4 a'4. a'8 | a'8 f'4 g'8~ g'8 a'4. \break | f'4 f'4~ f'4 f'4 | g'4 f'4 e'4 g'4 | f'1~ | f'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Lord," "fill" "me" _ "up" _ "past" "the" "brim," _ "Pour" -- "ing" _ "in" _ "from" "limb" "to" "limb." _ "It’s" "Your" _ "love" _ "that" "com" -- "forts" "me" _ "Deep" -- "er" "and" _ "wid" -- _ "er" "than" "the" "sea." _ \set stanza = "(C)" "I" "am" "a" "Je" -- "sus" _ "Bot" -- _ "tle!" "I" "am" "an" "o" -- "pen" _ "ves" -- _ "sel!" "I" "am" "a" "gush" -- "ing" _ "foun" -- _ "tain" "Flow" -- "ing" _ "with" "Christ" "Je" -- "sus" "my" "Lord!" _
+  \set ignoreMelismata = ##t \set stanza = "1." "Lord," "fill" "me" "up" _ "past" "the" "brim," _ "Pour" -- "ing" "in" _ "from" "limb" "to" "limb." _ "It’s" "Your" "love" _ "that" "com" -- "forts" "me" _ "Deep" -- "er" "and" "wid" -- _ "er" "than" "the" "sea." _ \set stanza = "(C)" "I" "am" "a" "Je" -- "sus" "Bot" -- _ "tle!" "I" "am" "an" "o" -- "pen" "ves" -- _ "sel!" "I" "am" "a" "gush" -- "ing" "foun" -- _ "tain" "Flow" -- "ing" _ "with" "Christ" "Je" -- "sus" "my" "Lord!" _
 }
 
 \score {

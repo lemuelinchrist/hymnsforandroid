@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  g'8 g'8[ aes'8 bes'8 ees'8] | f'4. f'8~ f'4 ees'8[ d'8~] | d'4. f'8 f'8[ bes'8~ bes'8 aes'8] | aes'8( g'4.~ g'2) \break | r4 g'8[ g'8] g'8[ aes'8 bes'8 ees'8] | f'4 f'4 f'4 ees'4 | d'2~ d'8[ bes'8~ bes'8 aes'8] | aes'8( g'4.~ g'2) \break | r4 g'8[ g'8] aes'8[ aes'8] bes'4 | c''4 c''8[ c''8~] c''4 c''8[ f'8~] | f'4. f'8 g'4 g'8[ aes'8] | bes'4. aes'8 g'4 aes'4 \break | bes'4 ees'8[ ees'8] f'4 g'4 | r4 aes'8[ aes'8~] aes'8[ c'8 ees'8 d'8~] | d'2 d'8[ ees'8] f'4 | g'2.( aes'8[ bes'8] \break | bes'4) g'8[ g'8] aes'8[ aes'8] bes'4 | c''4 c''8[ c''8~] c''4 c''8[ f'8~] | f'4. f'8 g'4 g'8[ aes'8] | bes'4. aes'8 g'4 aes'4 \break | bes'4 ees'8[ ees'8] f'4 g'4 | r4 aes'8[ aes'8~] aes'8[ c'8 ees'8 d'8~] | d'2 d'8[ ees'8] f'4 | f'8( ees'4.~ ees'2~ | ees'4) r2. \bar "|."
+  g'8 g'8[ aes'8 bes'8 ees'8] | f'4. f'8~ f'4 ees'8[ d'8~] | d'4. f'8 f'8 bes'4 aes'8 | aes'8( g'4.~ g'2) \break | r4 g'8[ g'8] g'8[ aes'8 bes'8 ees'8] | f'4 f'4 f'4 ees'4 | d'2~ d'8 bes'4 aes'8 | aes'8( g'4.~ g'2) \break | r4 g'8[ g'8] aes'8[ aes'8] bes'4 | c''4 c''8[ c''8~] c''4 c''8[ f'8~] | f'4. f'8 g'4 g'8[ aes'8] | bes'4. aes'8 g'4 aes'4 \break | bes'4 ees'8[ ees'8] f'4 g'4 | r4 aes'8[ aes'8~] aes'8[ c'8 ees'8 d'8~] | d'2 d'8[ ees'8] f'4 | g'2.( aes'8[ bes'8] \break | bes'4) g'8[ g'8] aes'8[ aes'8] bes'4 | c''4 c''8[ c''8~] c''4 c''8[ f'8~] | f'4. f'8 g'4 g'8[ aes'8] | bes'4. aes'8 g'4 aes'4 \break | bes'4 ees'8[ ees'8] f'4 g'4 | r4 aes'8[ aes'8~] aes'8[ c'8 ees'8 d'8~] | d'2 d'8[ ees'8] f'4 | f'8( ees'4.~ ees'2~ | ees'4) r2. \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "Lord," "thank" "You" "for" "a" "new" "day" _ "for" "me" _ "to" "take" "You" _ "as" _ "Lord." _ "I" "sub" -- "ject" "my" -- "self" "un" -- "der" "Your" "head" -- "ship" "for" _ "the" _ "whole" "day." _ _ "Lord," "set" "up" "Your" "throne" "in" "my" "life," _ "Set" "up" _ "Your" "throne" "at" "the" "cen" -- "ter" "of" "my" "being." "Bring" "my" "whole" "day" "with" "my" _ "dai" -- "ly" "life" _ "Un" -- "der" "Your" "throne." _ _ _ "Lord," "set" "up" "Your" "throne" "in" "my" "life," _ "Set" "up" _ "Your" "throne" "at" "the" "cen" -- "ter" "of" "my" "being." "Bring" "my" "whole" "day" "with" "my" _ "dai" -- "ly" "life" _ "Un" -- "der" "Your" "throne." _ _ _
+  \set ignoreMelismata = ##t "Lord," "thank" "You" "for" "a" "new" "day" _ "for" "me" _ "to" "take" "You" "as" _ "Lord." _ "I" "sub" -- "ject" "my" -- "self" "un" -- "der" "Your" "head" -- "ship" "for" _ "the" "whole" "day." _ _ "Lord," "set" "up" "Your" "throne" "in" "my" "life," _ "Set" "up" _ "Your" "throne" "at" "the" "cen" -- "ter" "of" "my" "being." "Bring" "my" "whole" "day" "with" "my" _ "dai" -- "ly" "life" _ "Un" -- "der" "Your" "throne." _ _ _ "Lord," "set" "up" "Your" "throne" "in" "my" "life," _ "Set" "up" _ "Your" "throne" "at" "the" "cen" -- "ter" "of" "my" "being." "Bring" "my" "whole" "day" "with" "my" _ "dai" -- "ly" "life" _ "Un" -- "der" "Your" "throne." _ _ _
 }
 
 \score {

@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  a4 | d'8[ d'8] d'4 d'4 d'4 | r8 fis'8~[ fis'8 fis'8(] d'4) d'4 \break | e'8[ e'8] e'4 e'4 e'4 | r8 fis'8~[ fis'8 fis'8] d'4 a4 | d'8[ d'8] d'4 d'4 d'4 \break | r8 fis'8~[ fis'8 fis'8(] d'4) d'8[ d'8] | fis'4 fis'8[ fis'8] e'8[ e'8 e'8 d'8~] | d'2. r4 \bar "|."
+  a4 | d'8[ d'8] d'4 d'4 d'4 | r8 fis'4 fis'8( d'4) d'4 \break | e'8[ e'8] e'4 e'4 e'4 | r8 fis'4 fis'8 d'4 a4 | d'8[ d'8] d'4 d'4 d'4 \break | r8 fis'4 fis'8( d'4) d'8[ d'8] | fis'4 fis'8[ fis'8] e'8[ e'8 e'8 d'8~] | d'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "We’re" "nine" -- "ty-" "three" "mil" -- "lion" "miles" _ "from...." _ "(Not" "roast" -- "ed" "to" "toast" "or" "fro" -- _ "zen" "numb)" "We’re" "nine" -- "ty-" "three" "mil" -- "lion" "miles" _ "from" _ "Nine" -- "ty-" "three" "mil" -- "lion" "miles" "from" "the" "sun!" _
+  \set ignoreMelismata = ##t \set stanza = "1." "We’re" "nine" -- "ty-" "three" "mil" -- "lion" "miles" "from...." _ "(Not" "roast" -- "ed" "to" "toast" "or" "fro" -- "zen" "numb)" "We’re" "nine" -- "ty-" "three" "mil" -- "lion" "miles" "from" _ "Nine" -- "ty-" "three" "mil" -- "lion" "miles" "from" "the" "sun!" _
 }
 
 \score {

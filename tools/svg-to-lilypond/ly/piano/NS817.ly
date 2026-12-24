@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r8 f'8[ f'8 f'8] f'8[ ees'8 d'8 ees'8~] | ees'8 f'4. r8 bes'8[ a'8 f'8~] | f'4 f'4 ees'4 d'8[ bes8~] | bes1 \break | r4 f'8[ f'8] f'8[ ees'8 d'8 ees'8~] | ees'8 f'4. r8 bes'8[ a'8 f'8~] | f'4 f'4 bes'4 bes'8[ c''8~] | c''2 bes'4 a'4 \break | bes'4 f'4 ees'4 d'4 | d'8[ ees'8 f'8 bes8~] bes4 bes'8[ a'8] | bes'4 f'4 c''8[ c''8 d''8 d''8~] | d''2 r4 bes'8[ a'8] \break | bes'4 f'4 ees'4 d'4 | d'8[ ees'8 f'8 bes8~] bes4 c'8([ d'8)] | ees'4. ees'8~ ees'4 f'4 | f'2. r4 \break | g'2^\markup { \box \bold "Chorus" } a'2 | d''8[ c''8 bes'8 bes'8~] bes'8[ f'8~ f'8 f'8] | g'4 g'4 f'8[ ees'8 d'8 f'8~] | f'2. r4 \break | g'2 a'2 | d''8[ c''8 bes'8 bes'8~] bes'8[ f'8~ f'8 f'8] | g'4 bes'4 a'4 bes'8[ bes'8~] | bes'2. r4 \bar "|."
+  r8 f'8[ f'8 f'8] f'8[ ees'8 d'8 ees'8~] | ees'8 f'4. r8 bes'8[ a'8 f'8~] | f'4 f'4 ees'4 d'8[ bes8~] | bes1 \break | r4 f'8[ f'8] f'8[ ees'8 d'8 ees'8~] | ees'8 f'4. r8 bes'8[ a'8 f'8~] | f'4 f'4 bes'4 bes'8[ c''8~] | c''2 bes'4 a'4 \break | bes'4 f'4 ees'4 d'4 | d'8[ ees'8 f'8 bes8~] bes4 bes'8[ a'8] | bes'4 f'4 c''8[ c''8 d''8 d''8~] | d''2 r4 bes'8[ a'8] \break | bes'4 f'4 ees'4 d'4 | d'8[ ees'8 f'8 bes8~] bes4 c'8([ d'8)] | ees'4. ees'8~ ees'4 f'4 | f'2. r4 \break | g'2 ^\markup { \box \bold "Chorus" } a'2 | d''8[ c''8 bes'8 bes'8~] bes'8 f'4 f'8 | g'4 g'4 f'8[ ees'8 d'8 f'8~] | f'2. r4 \break | g'2 a'2 | d''8[ c''8 bes'8 bes'8~] bes'8 f'4 f'8 | g'4 bes'4 a'4 bes'8[ bes'8~] | bes'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "The" "Lord" "gave" "gifts" "to" "the" "church" -- _ "es," "Pre" -- "cious" "saints" _ "who" "love" "the" "Lord." _ "First" "a" -- "pos" -- "tles" "and" "proph" -- _ "ets," "Speak" -- "ing" "forth" _ "Christ" "as" "the" "word!" _ "Then" "He" "gave" "some" "gifts" "as" "e" -- "van" -- "gel" -- "ists," _ "Who" "pro" -- "claim" "the" "gos" -- "pel" "of" _ "Christ!" "There" "are" "shep" -- "herd" -- "teach" -- "ers," "feed" -- "ing" "the" _ "saints." "But" _ "Lord," "who" _ "am" "I?" \set stanza = "(C)" "Lord," "I’m" "read" -- "y" "and" "will" -- _ "ing" _ "to" "be" "per" -- "fect" -- "ed" "by" "You," _ "Through" "the" "saints" "all" "a" -- _ "round" "me," _ "to" "build" "Your" "Bod" -- "y" "too!" _
+  \set ignoreMelismata = ##t \set stanza = "1." "The" "Lord" "gave" "gifts" "to" "the" "church" -- _ "es," "Pre" -- "cious" "saints" _ "who" "love" "the" "Lord." _ "First" "a" -- "pos" -- "tles" "and" "proph" -- _ "ets," "Speak" -- "ing" "forth" _ "Christ" "as" "the" "word!" _ "Then" "He" "gave" "some" "gifts" "as" "e" -- "van" -- "gel" -- "ists," _ "Who" "pro" -- "claim" "the" "gos" -- "pel" "of" _ "Christ!" "There" "are" "shep" -- "herd" -- "teach" -- "ers," "feed" -- "ing" "the" _ "saints." "But" _ "Lord," "who" _ "am" "I?" \set stanza = "(C)" "Lord," "I’m" "read" -- "y" "and" "will" -- _ "ing" "to" "be" "per" -- "fect" -- "ed" "by" "You," _ "Through" "the" "saints" "all" "a" -- _ "round" "me," "to" "build" "Your" "Bod" -- "y" "too!" _
 }
 
 \score {

@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  e'8[ fis'8 gis'8] | a'4 a'4~ a'8[ a'8 e'8 fis'8] \break | gis'4 gis'4~ gis'8[ gis'8 e'8 gis'8] | fis'4 fis'4~ fis'8[ fis'8 e'8 fis'8] \break | gis'4 gis'4~ gis'8[ e'8 fis'8 gis'8] | a'4 a'4~ a'8[ a'8 e'8 fis'8] | gis'4 gis'2. \break | fis'8[ fis'8~ fis'8 e'8] dis'8.[ b16 dis'8 fis'8] | e'2 r2 \bar "|."
+  e'8[ fis'8 gis'8] | a'4 a'4~ a'8[ a'8 e'8 fis'8] \break | gis'4 gis'4~ gis'8[ gis'8 e'8 gis'8] | fis'4 fis'4~ fis'8[ fis'8 e'8 fis'8] \break | gis'4 gis'4~ gis'8[ e'8 fis'8 gis'8] | a'4 a'4~ a'8[ a'8 e'8 fis'8] | gis'4 gis'2. \break | fis'8 fis'4 e'8 dis'8.[ b16 dis'8 fis'8] | e'2 r2 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Our" "God" "is" "liv" -- "ing," _ "He’s" "not" "a" "stat" -- "ue," _ "Our" "God" "can" "see" "us," _ "our" "God" "can" "hear," "too." _ "He’s" "not" "an" "i" -- "dol" _ "of" "gold" "or" "sil" -- "ver," "We" "serve" _ "the" "God" "who’s" "real" "and" "true!"
+  \set ignoreMelismata = ##t \set stanza = "1." "Our" "God" "is" "liv" -- "ing," _ "He’s" "not" "a" "stat" -- "ue," _ "Our" "God" "can" "see" "us," _ "our" "God" "can" "hear," "too." _ "He’s" "not" "an" "i" -- "dol" _ "of" "gold" "or" "sil" -- "ver," "We" "serve" "the" "God" "who’s" "real" "and" "true!"
 }
 
 \score {

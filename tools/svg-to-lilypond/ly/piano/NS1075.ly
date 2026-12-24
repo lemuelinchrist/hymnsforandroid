@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  c'8[ d'8 c'8] | f'2 r8 f'8[ g'8 f'8] | a'2. a'4 | g'4. g'8 a'8[ g'8 f'8 e'8] \break | f'2 r8 c'8[ d'8 c'8] | f'2 r8 f'8[ g'8 f'8] | a'2. a'4 | g'4. g'8 a'8[ g'8 f'8 e'8] | f'1 \break | f'4 f'8[ f'8] g'8 f'4. | f'4 f'8[ f'8] g'8[ f'8~ f'8 c'8] | f'4. f'8 g'8[ f'8 e'8 f'8] | g'1 \break | g'4. g'8 e'8 c'4. | g'4. g'8 e'8[ c'8~ c'8 c'8] | g'8[ g'8~ g'8 g'8] a'8[ g'8 f'8 e'8] | f'2 r2 \bar "|."
+  c'8[ d'8 c'8] | f'2 r8 f'8[ g'8 f'8] | a'2. a'4 | g'4. g'8 a'8[ g'8 f'8 e'8] \break | f'2 r8 c'8[ d'8 c'8] | f'2 r8 f'8[ g'8 f'8] | a'2. a'4 | g'4. g'8 a'8[ g'8 f'8 e'8] | f'1 \break | f'4 f'8[ f'8] g'8 f'4. | f'4 f'8[ f'8] g'8 f'4 c'8 | f'4. f'8 g'8[ f'8 e'8 f'8] | g'1 \break | g'4. g'8 e'8 c'4. | g'4. g'8 e'8 c'4 c'8 | g'8 g'4 g'8 a'8[ g'8 f'8 e'8] | f'2 r2 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "The" "life" "of" "God" "is" "flow" -- "ing" "from" "The" "Lamb" "and" "God" "up" -- "on" "the" "throne." "It’s" "by" "this" "flow" "that" "we" "will" "grow" "And" "be" "trans" -- "formed" "to" "pre" -- "cious" "stones." "By" "trans" -- "for" -- "ma" -- "tion," "we" "will" "be" "build" -- "ed," _ "A" "Ci" -- "ty" "for" "our" "God" "a" -- "lone." "Just" "keep" "eat" -- "ing," "just" "keep" "drink" -- "ing," _ "And" "trea" -- "sure" _ "the" "flow" -- "ing" "from" "the" "throne."
+  \set ignoreMelismata = ##t "The" "life" "of" "God" "is" "flow" -- "ing" "from" "The" "Lamb" "and" "God" "up" -- "on" "the" "throne." "It’s" "by" "this" "flow" "that" "we" "will" "grow" "And" "be" "trans" -- "formed" "to" "pre" -- "cious" "stones." "By" "trans" -- "for" -- "ma" -- "tion," "we" "will" "be" "build" -- "ed," "A" "Ci" -- "ty" "for" "our" "God" "a" -- "lone." "Just" "keep" "eat" -- "ing," "just" "keep" "drink" -- "ing," "And" "trea" -- "sure" "the" "flow" -- "ing" "from" "the" "throne."
 }
 
 \score {

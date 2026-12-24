@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  e'8 cis'4.~ cis'8[ cis'8 d'8 e'8] | cis''4 cis''4 a'2 | e'8 cis'4.~ cis'8[ cis'8 d'8 cis'8] \break | e'4 e'4 d'2 | d'8 b4.~ b8[ fis'8 gis'8 fis'8] | a'8 e'4.~ e'8[ e'8 d'8 cis'8] \break | b8[ fis'8~ fis'8 fis'8] gis8[ e'8~ e'8 e'8] | a4 e'8.[ fis'16] e'8[ d'8 cis'8 b8] \break | e'8[ cis'8 e'8 cis'8] e'8[ cis'8 d'8 e'8] | a'4 e'4 a'2 | e'8[ cis'8 e'8 cis'8] e'8[ cis'8 d'8 cis'8] \break | cis'4 bis4 b2 | d'8[ b8 d'8 b8] d'8[ b8 d'8( fis'8)] | a'8[ e'8 a'8 e'8] a'8 e'4. \break | d'4 d'4 e'4 e'4 | a4 e'8.[ fis'16] e'8[ eis'8 fis'8 gis'8] | a'2 r2 \bar "|."
+  e'8 cis'4.~ cis'8[ cis'8 d'8 e'8] | cis''4 cis''4 a'2 | e'8 cis'4.~ cis'8[ cis'8 d'8 cis'8] \break | e'4 e'4 d'2 | d'8 b4.~ b8[ fis'8 gis'8 fis'8] | a'8 e'4.~ e'8[ e'8 d'8 cis'8] \break | b8 fis'4 fis'8 gis8 e'4 e'8 | a4 e'8.[ fis'16] e'8[ d'8 cis'8 b8] \break | e'8[ cis'8 e'8 cis'8] e'8[ cis'8 d'8 e'8] | a'4 e'4 a'2 | e'8[ cis'8 e'8 cis'8] e'8[ cis'8 d'8 cis'8] \break | cis'4 bis4 b2 | d'8[ b8 d'8 b8] d'8[ b8 d'8( fis'8)] | a'8[ e'8 a'8 e'8] a'8 e'4. \break | d'4 d'4 e'4 e'4 | a4 e'8.[ fis'16] e'8[ eis'8 fis'8 gis'8] | a'2 r2 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "My" "God," _ "He" "real" -- "ly" "cares" "for" "us!" "My" "God," _ "He" "made" "the" "cows" "for" "us." "So" "we" _ "have" "milk" "and" "ice" "cream," _ "Yo" -- "gurt" "and" "but" -- "ter" _ "and" "all" "kinds" _ "of" "cheese!" "(Moo," "moo," "moo," "moo," "moo" "moo!)" \set stanza = "2." "My" "God," "my" "God," "my" "God" "real" -- "ly" "cares" "for" "us!" "My" "God," "my" "God," "my" "God" "made" "the" "cows" "for" "us." "So" "we," "so" "we," "so" "we" "have" _ "milk" "and" "yum" -- "my" "yo" -- "gurt!" "But" -- "ter" "and" "some" "cheese!" "(And," "hoo" -- "ray," "there’s" "ice" "cream!)" "YUM!"
+  \set ignoreMelismata = ##t \set stanza = "1." "My" "God," _ "He" "real" -- "ly" "cares" "for" "us!" "My" "God," _ "He" "made" "the" "cows" "for" "us." "So" "we" _ "have" "milk" "and" "ice" "cream," _ "Yo" -- "gurt" "and" "but" -- "ter" "and" "all" "kinds" "of" "cheese!" "(Moo," "moo," "moo," "moo," "moo" "moo!)" \set stanza = "2." "My" "God," "my" "God," "my" "God" "real" -- "ly" "cares" "for" "us!" "My" "God," "my" "God," "my" "God" "made" "the" "cows" "for" "us." "So" "we," "so" "we," "so" "we" "have" _ "milk" "and" "yum" -- "my" "yo" -- "gurt!" "But" -- "ter" "and" "some" "cheese!" "(And," "hoo" -- "ray," "there’s" "ice" "cream!)" "YUM!"
 }
 
 \score {

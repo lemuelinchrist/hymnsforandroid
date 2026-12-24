@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  \slurDashed f'8([ g'8) \slurSolid] | a'4 f'4 c'4 | d'4 f'4 c'4 \break | d'4 f'4 c'4 | d'4 f'4 f'8[ g'8] | a'4 f'4 c'4 \break | d'4 f'4 \once \tieDashed c'8~[ c'8] | d'4 f'4 g'4 | f'2 r4 \bar "|."
+  \slurDashed f'8([ g'8) \slurSolid] | a'4 f'4 c'4 | d'4 f'4 c'4 \break | d'4 f'4 c'4 | d'4 f'4 f'8[ g'8] | a'4 f'4 c'4 \break | d'4 f'4 \once \tieDashed c'4 | d'4 f'4 g'4 | f'2 r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Two" _ "blind" "men" "cried," "Mer" -- "cy," "Cried," "Mer" -- "cy," "cried," "Mer" -- "cy!" "Je" -- "sus" "said" "do" "you" "think" "I" "am" _ "a" -- "ble" "to" "heal?"
+  \set ignoreMelismata = ##t \set stanza = "1." "Two" _ "blind" "men" "cried," "Mer" -- "cy," "Cried," "Mer" -- "cy," "cried," "Mer" -- "cy!" "Je" -- "sus" "said" "do" "you" "think" "I" "am" "a" -- "ble" "to" "heal?"
 }
 
 \score {

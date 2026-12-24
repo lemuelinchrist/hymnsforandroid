@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  g'8[ g'8~ g'8 g'8] e'4 c'4 | a'4 a'4 g'2 | g'4 g'4 e'4 c'4 | d'2 c'2 \break | g'8[ g'8~ g'8 g'8] e'4 c'4 | a'4 a'4 g'2 | g'4 g'4 e'4 c'4 | d'2 c'2 \break | c''8[ c''8~ c''8 c''8] c''4 g'4 | a'4 a'4 g'2 | c''8[ c''8~ c''8 c''8] c''4 g'4 | a'4 a'4 g'2^\fermata | r1 \break | c''2^\fermata b'2^\fermata | a'1^\fermata | g'4 g'4 e'4 c'4 | d'2 c'2 \bar "|."
+  g'8 g'4 g'8 e'4 c'4 | a'4 a'4 g'2 | g'4 g'4 e'4 c'4 | d'2 c'2 \break | g'8 g'4 g'8 e'4 c'4 | a'4 a'4 g'2 | g'4 g'4 e'4 c'4 | d'2 c'2 \break | c''8 c''4 c''8 c''4 g'4 | a'4 a'4 g'2 | c''8 c''4 c''8 c''4 g'4 | a'4 a'4 g'2^\fermata | r1 \break | c''2^\fermata b'2^\fermata | a'1^\fermata | g'4 g'4 e'4 c'4 | d'2 c'2 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,11 +58,11 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "Who" _ "made" "the" "world" "so" "big" "and" "round?" "God," "our" "great" "Cre" -- "a" -- "tor." "Who" "put" _ "the" "flow" -- "ers" "in" "the" "ground?" "God," "our" "great" "Cre" -- "a" -- "tor." "Who" "put" _ "the" "stars" "up" "in" "the" "sky?" "Who" _ "made" "the" "lit" -- "tle" "birds" "to" "fly?" "No," "not" "I!" "God," "our" "great" "Cre" -- "a" -- "tor."
+  \set ignoreMelismata = ##t "Who" "made" "the" "world" "so" "big" "and" "round?" "God," "our" "great" "Cre" -- "a" -- "tor." "Who" "put" "the" "flow" -- "ers" "in" "the" "ground?" "God," "our" "great" "Cre" -- "a" -- "tor." "Who" "put" "the" "stars" "up" "in" "the" "sky?" "Who" "made" "the" "lit" -- "tle" "birds" "to" "fly?" "No," "not" "I!" "God," "our" "great" "Cre" -- "a" -- "tor."
 }
 
 verseTwo = \lyricmode {
-  \set ignoreMelismata = ##t _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ "Did you do it?" _ _ _ _ _ _ _ _ _
+  \set ignoreMelismata = ##t _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ "Did you do it?" _ _ _ _ _ _ _ _ _
 }
 
 \score {

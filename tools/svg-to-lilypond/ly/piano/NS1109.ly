@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  aes'8[ g'8 f'8] ees'4 f'8 | f'4 ees'8 ees'4. | bes'8[ g'8 f'8] ees'4 g'8 | f'4 ees'8 ees'4. \break | e'8[ d'8 e'8] f'4 f'8 | g'8([ f'8) g'8] aes'4. | f'8[ g'8 aes'8] bes'4 g'8 | g'4 f'8 ees'4.^\fermata \break | aes'8[ g'8^\markup { \box \bold "Chorus" } f'8] ees'4 f'8 | f'4 ees'8 ees'4. | bes'8[ g'8 f'8] ees'4 g'8 | f'4 ees'8 ees'4. \break | c''8[ bes'8 aes'8] aes'4 aes'8 | bes'4 aes'8 f'4.^\fermata | ees'4. bes'4 aes'8 | aes'4.~ aes'4. \bar "|."
+  aes'8[ g'8 f'8] ees'4 f'8 | f'4 ees'8 ees'4. | bes'8[ g'8 f'8] ees'4 g'8 | f'4 ees'8 ees'4. \break | e'8[ d'8 e'8] f'4 f'8 | g'8([ f'8) g'8] aes'4. | f'8[ g'8 aes'8] bes'4 g'8 | g'4 f'8 ees'4.^\fermata \break | aes'8[ g'8 ^\markup { \box \bold "Chorus" } f'8] ees'4 f'8 | f'4 ees'8 ees'4. | bes'8[ g'8 f'8] ees'4 g'8 | f'4 ees'8 ees'4. \break | c''8[ bes'8 aes'8] aes'4 aes'8 | bes'4 aes'8 f'4.^\fermata | ees'4. bes'4 aes'8 | aes'2. \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "In" "the" "di" -- "vine" "e" -- "con" -- "o" -- "my" "Christ" "is" "the" "One" "I" "need" "to" "see;" "He" "is" "the" "Christ," "A" -- "noint" -- _ "ed" "One;" "To" "dis" -- "pense" "life," "He" "is" "God’s" "Son." \set stanza = "(C)" "Pray’r" -- "ful" -- "ly" "now" "I" "bow" "my" "knee" "For" "Your" "di" -- "vine" "e" -- "con" -- "o" -- "my;" "O" -- "pen" "my" "eyes," "re" -- "cov" -- "er" "me." "Spir" -- "it," "di" -- "vine!" _
+  \set ignoreMelismata = ##t \set stanza = "1." "In" "the" "di" -- "vine" "e" -- "con" -- "o" -- "my" "Christ" "is" "the" "One" "I" "need" "to" "see;" "He" "is" "the" "Christ," "A" -- "noint" -- _ "ed" "One;" "To" "dis" -- "pense" "life," "He" "is" "God’s" "Son." \set stanza = "(C)" "Pray’r" -- "ful" -- "ly" "now" "I" "bow" "my" "knee" "For" "Your" "di" -- "vine" "e" -- "con" -- "o" -- "my;" "O" -- "pen" "my" "eyes," "re" -- "cov" -- "er" "me." "Spir" -- "it," "di" -- "vine!"
 }
 
 \score {

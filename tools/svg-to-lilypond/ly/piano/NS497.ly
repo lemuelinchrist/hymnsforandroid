@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 a'4 a'4 a'4 | g'8[ f'8~ f'8 f'8~] f'4 c'4 | d'8[ f'8~ f'8 f'8~] f'4 d'4 | c'1 \break | r4 a'4 a'4 a'4 | g'8[ f'8~ f'8 f'8~] f'4 c'4 | d'4 c'8[ d'8~] d'4 f'4 | g'2. c'4 \break | a'2. a'4 | bes'2. a'4 | g'2 c''4 a'4~ | a'2 a'4 g'4 | f'4 f'4 f'4 d'8[ g'8~] | g'2. c'4 \break | a'2. a'4 | bes'2. a'4 | g'2 c''4 a'4~ | a'4 f'4 f'4 c'8[ d'8~] | d'4 f'4 f'4 c'4 | a'4( g'4) g'4( f'4) | f'1~ | f'1 \bar "|."
+  r4 a'4 a'4 a'4 | g'8 f'4 f'8~ f'4 c'4 | d'8 f'4 f'8~ f'4 d'4 | c'1 \break | r4 a'4 a'4 a'4 | g'8 f'4 f'8~ f'4 c'4 | d'4 c'8[ d'8~] d'4 f'4 | g'2. c'4 \break | a'2. a'4 | bes'2. a'4 | g'2 c''4 a'4~ | a'2 a'4 g'4 | f'4 f'4 f'4 d'8[ g'8~] | g'2. c'4 \break | a'2. a'4 | bes'2. a'4 | g'2 c''4 a'4~ | a'4 f'4 f'4 c'8[ d'8~] | d'4 f'4 f'4 c'4 | a'4( g'4) g'4( f'4) | f'1~ | f'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Be" -- "gin" "the" "day" "with" _ "God," _ "He" "real" -- "ly" _ _ "wants" "you" "to" "Hop" -- "ing" "you’ll" "let" "Him" _ _ "come" "and" "spend" "the" "day" _ "with" "you." "Rise" "up!" "Don’t" "wait!" "You’ll" "miss" "the" "Son." _ "It’s" "the" "best" "part" "of" "the" "day." _ "His" "taste" "is" "sweet," "to" "all" "who" "meet" _ "Him" "in" "the" _ "morn" -- "ing" "when" "He’s" _ "fresh" "and" _ "new." _
+  \set ignoreMelismata = ##t \set stanza = "1." "Be" -- "gin" "the" "day" "with" "God," _ "He" "real" -- "ly" _ "wants" "you" "to" "Hop" -- "ing" "you’ll" "let" "Him" _ "come" "and" "spend" "the" "day" _ "with" "you." "Rise" "up!" "Don’t" "wait!" "You’ll" "miss" "the" "Son." _ "It’s" "the" "best" "part" "of" "the" "day." _ "His" "taste" "is" "sweet," "to" "all" "who" "meet" _ "Him" "in" "the" _ "morn" -- "ing" "when" "He’s" _ "fresh" "and" _ "new." _
 }
 
 \score {

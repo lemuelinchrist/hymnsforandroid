@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  bes'8[ aes'8] | g'8[ g'8~ g'8 g'8] g'8[ g'8 g'8 g'8] | aes'4 g'4 f'4. f'8 | f'2 g'4 aes'4 \break | bes'2. bes'8[ aes'8] | g'8[ g'8~ g'8 g'8] g'8[ g'8 g'8 g'8] | aes'4 g'4 f'4. f'8 | f'2 ees'4 d'4 \break | ees'2. ees'4 | c''4. b'8 c''4 aes'4 | bes'8[ bes'8~ bes'8 a'8] bes'4 g'4 | f'4 g'4 aes'8[ g'8~ g'8 f'8] \break | g'4( aes'4 bes'4) ees'4 | bes'4. b'8 c''4 aes'8[ aes'8] | bes'8[ bes'8~ bes'8 a'8] bes'4 g'4 | f'8[ f'8 g'8 g'8] aes'4 d'4 | ees'2. r4 \bar "|."
+  bes'8[ aes'8] | g'8 g'4 g'8 g'8[ g'8 g'8 g'8] | aes'4 g'4 f'4. f'8 | f'2 g'4 aes'4 \break | bes'2. bes'8[ aes'8] | g'8 g'4 g'8 g'8[ g'8 g'8 g'8] | aes'4 g'4 f'4. f'8 | f'2 ees'4 d'4 \break | ees'2. ees'4 | c''4. b'8 c''4 aes'4 | bes'8 bes'4 a'8 bes'4 g'4 | f'4 g'4 aes'8 g'4 f'8 \break | g'4( aes'4 bes'4) ees'4 | bes'4. b'8 c''4 aes'8[ aes'8] | bes'8 bes'4 a'8 bes'4 g'4 | f'8[ f'8 g'8 g'8] aes'4 d'4 | ees'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,11 +58,11 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "For" -- "⠀" "what" -- "ev" -- _ "er" "prom" -- "is" -- "es" "of" "God" "there" "are," "In" "Him" "is" "the" "Yes;" "For" -- "⠀" "what" -- "ev" -- _ "er" "prom" -- "is" -- "es" "of" "God" "there" "are," "In" "Him" "is" "the" "Yes." "Christ" "is" "the" "Yes," "the" "in" -- "car" -- _ "nate" "an" -- "swer," "the" "ful" -- "fill" -- _ "ment" "of" "all;" _ _ "Christ" "is" "the" "Yes," "the" "ful" -- "fill" -- _ "ment" "of" "all" "the" "prom" -- "is" -- "es" "of" "God" "to" "us."
+  \set ignoreMelismata = ##t \set stanza = "1." "For" -- "⠀" "what" -- "ev" -- "er" "prom" -- "is" -- "es" "of" "God" "there" "are," "In" "Him" "is" "the" "Yes;" "For" -- "⠀" "what" -- "ev" -- "er" "prom" -- "is" -- "es" "of" "God" "there" "are," "In" "Him" "is" "the" "Yes." "Christ" "is" "the" "Yes," "the" "in" -- "car" -- "nate" "an" -- "swer," "the" "ful" -- "fill" -- "ment" "of" "all;" _ _ "Christ" "is" "the" "Yes," "the" "ful" -- "fill" -- "ment" "of" "all" "the" "prom" -- "is" -- "es" "of" "God" "to" "us."
 }
 
 verseTwo = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "2." "Where" -- "fore" "al" -- "so" _ "through" "Him" -- "⠀" "⠀" -- "is" "the" "A" -- "men," -- "⠀" "A" -- "men" "to" "God." "Where" -- "fore" "al" -- "so" _ "through" "Him" -- "⠀" "⠀" -- "is" "the" "A" -- "men," "For" "glo" -- "ry" "through" "us." "The" "A" -- "men" "giv" -- "en" "by" "us" _ "through" "Christ," "by" "us" "through" "Christ" -- "⠀" _ "to" "God." _ _ "Christ" "is" "the" "Yes," "and" -- "⠀" "we" "say" _ "A" -- "men" "to" "this" -- "⠀" "Yes" -- "⠀" "be" -- "fore" "God."
+  \set ignoreMelismata = ##t \set stanza = "2." "Where" -- "fore" "al" -- "so" "through" "Him" -- "⠀" "⠀" -- "is" "the" "A" -- "men," -- "⠀" "A" -- "men" "to" "God." "Where" -- "fore" "al" -- "so" "through" "Him" -- "⠀" "⠀" -- "is" "the" "A" -- "men," "For" "glo" -- "ry" "through" "us." "The" "A" -- "men" "giv" -- "en" "by" "us" "through" "Christ," "by" "us" "through" "Christ" -- "⠀" "to" "God." _ _ "Christ" "is" "the" "Yes," "and" -- "⠀" "we" "say" "A" -- "men" "to" "this" -- "⠀" "Yes" -- "⠀" "be" -- "fore" "God."
 }
 
 \score {

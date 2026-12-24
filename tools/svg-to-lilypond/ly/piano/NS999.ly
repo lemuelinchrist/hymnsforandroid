@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 a'8[ a'8] a'8[ bes'8 a'8 g'8~] | g'8[ f'8~ f'8 f'8] g'8[ f'8 e'8 d'8~] | d'2 r4 a'8[ a'8~] | a'8 g'4.~ g'2 \break | r4. a'8 a'8[ bes'8 a'8 g'8~] | g'8[ f'8~ f'8 f'8] g'8[ f'8 e'8 d'8~] | d'2 r4 a'8[ a'8~] | a'8 g'4. a'4 bes'4 \break | r4^\markup { \box \bold "Chorus" } c''4 f'4. f'8 | a'8[ bes'8 a'8 g'8~] g'8[ f'8 f'8 f'8] | c''4 f'4~ f'4 f'8[ f'8] \break | a'8[ bes'8 a'8 f'8~] f'2 | r4 c''4 f'4. f'8 | a'8[ bes'8 a'8 g'8~] g'8[ f'8 f'8 e'8] \break | d'4 e'8[ f'8~] f'4. c'8 | a'8[ bes'8 a'8 g'8~] g'8[ f'8 e'8 f'8~] | f'1~ | f'2. r4 \bar "|."
+  r4 a'8[ a'8] a'8[ bes'8 a'8 g'8~] | g'8 f'4 f'8 g'8[ f'8 e'8 d'8~] | d'2 r4 a'8[ a'8~] | a'8 g'4.~ g'2 \break | r4. a'8 a'8[ bes'8 a'8 g'8~] | g'8 f'4 f'8 g'8[ f'8 e'8 d'8~] | d'2 r4 a'8[ a'8~] | a'8 g'4. a'4 bes'4 \break | r4 ^\markup { \box \bold "Chorus" } c''4 f'4. f'8 | a'8[ bes'8 a'8 g'8~] g'8[ f'8 f'8 f'8] | c''4 f'4~ f'4 f'8[ f'8] \break | a'8[ bes'8 a'8 f'8~] f'2 | r4 c''4 f'4. f'8 | a'8[ bes'8 a'8 g'8~] g'8[ f'8 f'8 e'8] \break | d'4 e'8[ f'8~] f'4. c'8 | a'8[ bes'8 a'8 g'8~] g'8[ f'8 e'8 f'8~] | f'1~ | f'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Christ" "was" "seek" -- "ing" "for" "fine" _ _ "pearls," "for" "one" "of" "great" "worth" _ "And" "found" _ "it." _ "And" "just" "like" "a" "mer" -- _ _ "chant," "He" "sold" "all" "he" "had" _ "And" "bought" _ "it." "This" "was…" \set stanza = "(C)" "God’s" "choice:" "the" "pearl" "of" "great" "val" -- _ "ue!" "What" "is" "my" "choice?" _ "I" "will" "stand" "with" "the" "Lord!" _ "I" "choose," "the" "church" "of" "great" "val" -- _ "ue!" "I" "will" "make" "this" _ "choice," "to" "give" "all" "I" "have" _ "for" "the" "church!" _ _
+  \set ignoreMelismata = ##t \set stanza = "1." "Christ" "was" "seek" -- "ing" "for" "fine" _ "pearls," "for" "one" "of" "great" "worth" _ "And" "found" _ "it." _ "And" "just" "like" "a" "mer" -- _ "chant," "He" "sold" "all" "he" "had" _ "And" "bought" _ "it." "This" "was…" \set stanza = "(C)" "God’s" "choice:" "the" "pearl" "of" "great" "val" -- _ "ue!" "What" "is" "my" "choice?" _ "I" "will" "stand" "with" "the" "Lord!" _ "I" "choose," "the" "church" "of" "great" "val" -- _ "ue!" "I" "will" "make" "this" _ "choice," "to" "give" "all" "I" "have" _ "for" "the" "church!" _ _
 }
 
 \score {

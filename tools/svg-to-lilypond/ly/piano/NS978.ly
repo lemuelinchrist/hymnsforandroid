@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 bes'4~^\markup { \box \bold "Chorus" } bes'8[ bes'8~] bes'4 | bes'4 aes'4 g'2 | r4 g'4~ g'4 aes'8[ g'8~] | g'8[ ees'8~( ees'8 f'8~] f'4) g'4 \break | aes'4 g'8[ f'8~] f'8[ ees'8~( ees'8 f'8)] | f'2. r8 bes8 | g'8[ aes'8~ aes'8 g'8~] g'8 aes'4. | g'8[ ees'8~ ees'8 f'8~] f'8 g'4.( \break | aes'4) c'8[ aes'8~] aes'8[ g'8 f'8 ees'8~] | ees'8 f'4.~ f'4. bes8 | g'8[ aes'8~ aes'8 bes'8~] bes'8 g'4. | ees'2( f'8[ g'8~ g'8 aes'8] \break | aes'4.) aes'8~ aes'8[ g'8 f'8 ees'8] | f'1 | ees'2( f'4. g'8~ | g'4 ees'4 f'8[ g'8~ g'8 aes'8] \break | aes'2) aes'8[ g'8 f'8 ees'8~] | ees'8 f'4.~ f'2 | ees'1~ | ees'2. r4 \break | r4 aes'4~ aes'4 g'4 | aes'2 c''4. bes'8~ | bes'4 bes'4 bes'8[ aes'8~ aes'8 g'8~] | g'4 g'4 f'4 g'4 \break | aes'4 g'4 aes'4 g'8[ aes'8~] | aes'2. ees'8[ f'8~] | f'1~ | f'2. r4 \break | r4 aes'4~ aes'4 g'8[ aes'8~] | aes'8[ g'8~] g'4 aes'4 c''4 | bes'2. r8 g'8~ | g'4 g'4~ g'4. g'8 \break | aes'4 g'4 aes'2~ | aes'2 aes'4 c''4~ | c''4 bes'2.~ | bes'1 \bar "|."
+  r4 bes'4~ ^\markup { \box \bold "Chorus" } bes'8 bes'4. | bes'4 aes'4 g'2 | r4 g'4~ g'4 aes'8[ g'8~] | g'8 ees'4( f'8~ f'4) g'4 \break | aes'4 g'8[ f'8~] f'8 ees'4( f'8) | f'2. r8 bes8 | g'8 aes'4 g'8~ g'8 aes'4. | g'8 ees'4 f'8~ f'8 g'4.( \break | aes'4) c'8[ aes'8~] aes'8[ g'8 f'8 ees'8~] | ees'8 f'4.~ f'4. bes8 | g'8 aes'4 bes'8~ bes'8 g'4. | ees'2( f'8 g'4 aes'8 \break | aes'4.) aes'8~ aes'8[ g'8 f'8 ees'8] | f'1 | ees'2( f'4. g'8~ | g'4 ees'4 f'8 g'4 aes'8 \break | aes'2) aes'8[ g'8 f'8 ees'8~] | ees'8 f'4.~ f'2 | ees'1~ | ees'2. r4 \break | r4 aes'4~ aes'4 g'4 | aes'2 c''4. bes'8~ | bes'4 bes'4 bes'8 aes'4 g'8~ | g'4 g'4 f'4 g'4 \break | aes'4 g'4 aes'4 g'8[ aes'8~] | aes'2. ees'8[ f'8~] | f'1~ | f'2. r4 \break | r4 aes'4~ aes'4 g'8[ aes'8~] | aes'8 g'4. aes'4 c''4 | bes'2. r8 g'8~ | g'4 g'4~ g'4. g'8 \break | aes'4 g'4 aes'2~ | aes'2 aes'4 c''4~ | c''4 bes'2.~ | bes'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "(C)" "I" _ _ "count" "all" "things" "loss" "On" _ "ac" -- "count" _ "of" _ _ _ "the" "ex" -- "cel" -- "len" -- _ "cy" _ _ "of" "The" "knowl" -- "edge" _ "of" _ "Christ" "Je" -- "sus" _ "my" _ "Lord," _ "The" "ex" -- _ "cel" -- "len" -- "cy" _ "of" _ "the" "knowl" -- "edge" _ "of" _ "my" "Lord," _ _ _ _ _ "I" _ "just" "want" "to" "know" "Him," _ _ _ _ _ _ _ _ _ "I" "just" "want" "to" _ "know" _ "Him." _ \set stanza = "1." "And" _ "be" "found" "in" "Him," _ "Not" "hav" -- "ing" _ "my" _ "own" "righ" -- "teous" -- "ness" "Which" "would" "be" "of" _ "the" "law," _ _ "But" _ "the" "righ" -- _ _ "teous" -- "ness" "which" "is" "of" _ "God," _ "The" "righ" -- "teous" -- "ness" _ "based" "on" _ "faith." _
+  \set ignoreMelismata = ##t \set stanza = "(C)" "I" _ "count" "all" "things" "loss" "On" _ "ac" -- "count" _ "of" _ _ "the" "ex" -- "cel" -- "len" -- _ "cy" _ "of" "The" "knowl" -- "edge" "of" _ "Christ" "Je" -- "sus" "my" _ "Lord," _ "The" "ex" -- _ "cel" -- "len" -- "cy" _ "of" _ "the" "knowl" -- "edge" "of" _ "my" "Lord," _ _ _ _ "I" _ "just" "want" "to" "know" "Him," _ _ _ _ _ _ _ _ "I" "just" "want" "to" _ "know" _ "Him." _ \set stanza = "1." "And" _ "be" "found" "in" "Him," _ "Not" "hav" -- "ing" "my" _ "own" "righ" -- "teous" -- "ness" "Which" "would" "be" "of" _ "the" "law," _ _ "But" _ "the" "righ" -- _ "teous" -- "ness" "which" "is" "of" _ "God," _ "The" "righ" -- "teous" -- "ness" _ "based" "on" _ "faith." _
 }
 
 \score {

@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 c'4 c'4 d'4 | d'8[ e'8~ e'8 e'8~] e'2 | r4 d'4 d'4 e'4 | e'8[ f'8~ f'8 f'8~] f'2 \break | r4 d'4 d'4 e'4 | f'4. f'8 g'4. f'8 | f'8 e'4.~( e'2~ | e'1) \break | r4 c'4 c'4 d'4 | d'8[ e'8~ e'8 e'8~] e'2 | r4 d'4 d'4 e'4 | e'8[ f'8~ f'8 f'8~] f'2 \break | r4 d'4 d'4 e'4 | f'4. f'8 g'4. f'8 | f'8 e'4.~ e'2 \break | r4 c'4^\markup { \box \bold "Chorus" } c''4 b'4 | b'4 a'2. | b'2 c''2 | g'1 \break | r4 c'4 c''4 b'4 | a'1 | b'2 c''2 | g'1 \break | r4 c'4 c''4 b'4 | a'1 | b'2 c''2 | e''2( d''2 | c''1) \break | r4 c'4 g'8[ f'8~ f'8 e'8~] | e'4 c'4 g'8[ f'8~ f'8 e'8~] | e'4 c'8[ c'8] c'4 d'8[ d'8(] | c'1~ | c'2.) r4 \bar "|."
+  r4 c'4 c'4 d'4 | d'8 e'4 e'8~ e'2 | r4 d'4 d'4 e'4 | e'8 f'4 f'8~ f'2 \break | r4 d'4 d'4 e'4 | f'4. f'8 g'4. f'8 | f'8 e'4.~( e'2~ | e'1) \break | r4 c'4 c'4 d'4 | d'8 e'4 e'8~ e'2 | r4 d'4 d'4 e'4 | e'8 f'4 f'8~ f'2 \break | r4 d'4 d'4 e'4 | f'4. f'8 g'4. f'8 | f'8 e'4.~ e'2 \break | r4 c'4 ^\markup { \box \bold "Chorus" } c''4 b'4 | b'4 a'2. | b'2 c''2 | g'1 \break | r4 c'4 c''4 b'4 | a'1 | b'2 c''2 | g'1 \break | r4 c'4 c''4 b'4 | a'1 | b'2 c''2 | e''2( d''2 | c''1) \break | r4 c'4 g'8 f'4 e'8~ | e'4 c'4 g'8 f'4 e'8~ | e'4 c'8[ c'8] c'4 d'8[ d'8(] | c'1~ | c'2.) r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "What" "is" "the" "Ju" -- "bi" -- _ "lee?" _ "Call" "on" "His" "name" "and" _ "see;" _ "Christ" "is" "the" "life" "that" "tru" -- "ly" "frees" "us." _ _ "Is" "there" "some" "pain" "with" -- _ "in?" _ "Are" "you" "a" "slave" "of" _ "sin?" _ "Come" "now!" "Have" "rest!" "Re" -- "turn" "to" "Je" -- "sus!" _ \set stanza = "(C)" "Christ" "is" "our" "free" -- "dom" "ev" -- "ery" "day!" "All" "pain" "and" "sin," "Go" "a" -- "way!" "Yes" "feast" "on" "Him" "ev" -- "ery" "day...!" _ _ "This" "is" "the" _ "age!" _ "En" -- "joy" "His" _ "grace!" _ "In" "the" "Ju" -- "bi" -- "lee!" _ _
+  \set ignoreMelismata = ##t \set stanza = "1." "What" "is" "the" "Ju" -- "bi" -- "lee?" _ "Call" "on" "His" "name" "and" "see;" _ "Christ" "is" "the" "life" "that" "tru" -- "ly" "frees" "us." _ _ "Is" "there" "some" "pain" "with" -- "in?" _ "Are" "you" "a" "slave" "of" "sin?" _ "Come" "now!" "Have" "rest!" "Re" -- "turn" "to" "Je" -- "sus!" _ \set stanza = "(C)" "Christ" "is" "our" "free" -- "dom" "ev" -- "ery" "day!" "All" "pain" "and" "sin," "Go" "a" -- "way!" "Yes" "feast" "on" "Him" "ev" -- "ery" "day...!" _ _ "This" "is" "the" "age!" _ "En" -- "joy" "His" "grace!" _ "In" "the" "Ju" -- "bi" -- "lee!" _ _
 }
 
 \score {

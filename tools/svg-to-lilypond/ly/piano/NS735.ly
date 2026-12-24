@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  b8 | e'4 e'8[ e'8~] e'4 fis'8[ fis'8~(] | fis'8 e'4.) e'4 b8[ cis'8~] | cis'4. e'8~( e'2 \break | e'2.) r8 b8 | e'4 e'8[ e'8~] e'4 fis'8[ fis'8~(] | fis'8 e'4.) e'8( b4.) | cis'4.( b8~ b2~ | b2.) r4 \break | e'4 e'8[ e'8~] e'4 fis'8[ fis'8~] | fis'8 e'4. e'4 b'8[ b'8~] | b'1~ | b'2 a'4 gis'4 \break | fis'2 fis'4 gis'4 | fis'4 e'8[ e'8~] e'2 | fis'4.( e'8) fis'4 gis'8[ e'8~] | e'2 cis'4 e'8[ e'8(] \break | e'1~ | e'1~ | e'1~ | e'2.) r4 \break | b'2.^\markup { \box \bold "Chorus" } b'4 | b'4 a'4 gis'4 fis'8[ e'8~] | e'2. cis'8[ cis'8~] | cis'8[ e'8~ e'8 fis'8] fis'4 e'4 \break | b'2. b'4 | b'4 a'8[ gis'8~] gis'8[ fis'8~ fis'8 e'8~] | e'2 cis'4 e'8[ e'8~] | e'2. r8 b8 \break | b'2. b'8[ b'8~(] | b'8[ a'8~ a'8) gis'8~] gis'4 fis'8[ a'8~] | a'2. r4 | a'4 gis'4 fis'4 gis'8[ e'8(] \break | e'1~ | e'4) r8 cis'8 cis'4 e'8[ fis'8~(] | fis'2~ fis'8[ gis'8 fis'8 e'8~] | e'2) cis'4 e'8[ e'8(] \break | e'1~ | e'1~ | e'1~ | e'2) r2 \bar "|."
+  b8 | e'4 e'8[ e'8~] e'4 fis'8[ fis'8~(] | fis'8 e'4.) e'4 b8[ cis'8~] | cis'4. e'8~( e'2 \break | e'2.) r8 b8 | e'4 e'8[ e'8~] e'4 fis'8[ fis'8~(] | fis'8 e'4.) e'8( b4.) | cis'4.( b8~ b2~ | b2.) r4 \break | e'4 e'8[ e'8~] e'4 fis'8[ fis'8~] | fis'8 e'4. e'4 b'8[ b'8~] | b'1~ | b'2 a'4 gis'4 \break | fis'2 fis'4 gis'4 | fis'4 e'8[ e'8~] e'2 | fis'4.( e'8) fis'4 gis'8[ e'8~] | e'2 cis'4 e'8[ e'8(] \break | e'1~ | e'1~ | e'1~ | e'2.) r4 \break | b'2. ^\markup { \box \bold "Chorus" } b'4 | b'4 a'4 gis'4 fis'8[ e'8~] | e'2. cis'8[ cis'8~] | cis'8 e'4 fis'8 fis'4 e'4 \break | b'2. b'4 | b'4 a'8[ gis'8~] gis'8 fis'4 e'8~ | e'2 cis'4 e'8[ e'8~] | e'2. r8 b8 \break | b'2. b'8[ b'8~(] | b'8 a'4) gis'8~ gis'4 fis'8[ a'8~] | a'2. r4 | a'4 gis'4 fis'4 gis'8[ e'8(] \break | e'1~ | e'4) r8 cis'8 cis'4 e'8[ fis'8~(] | fis'2~ fis'8[ gis'8 fis'8 e'8~] | e'2) cis'4 e'8[ e'8(] \break | e'1~ | e'1~ | e'1~ | e'2) r2 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "The" "Spir" -- "it" "of" _ "the" "Lord" _ _ "is" "up" -- "on" _ "Me" _ _ "Be" -- "cause" "He" "has" _ "a" -- "noint" -- _ _ "ed" _ "Me," _ _ _ "To" "an" -- _ "nounce" "the" "gos" -- _ "pel" "to" "the" "poor," _ _ "To" "pro" -- "claim" "the" "ac" -- "cept" -- "a" -- "ble" _ "year" _ "of" "the" "Lord," _ "ju" -- "bi" -- "lee." _ _ _ _ \set stanza = "(C)" "He" "has" "sent" "Me" "to" "pro" -- "claim" _ "re" -- "lease" _ "to" _ "the" "cap" -- "tives," "And" "re" -- "cov" -- "er" -- "y" _ "of" _ "sight" _ "to" "the" "blind," _ "To" "send" "a" -- "way" _ _ _ "in" _ "re" -- "lease" _ "those" "who" "are" "op" -- "pressed," _ _ "Who" "are" "op" -- _ "pressed." _ _ _ _ _ "Ju" -- "bi" -- "lee!" _ _ _ _
+  \set ignoreMelismata = ##t "The" "Spir" -- "it" "of" _ "the" "Lord" _ _ "is" "up" -- "on" _ "Me" _ _ "Be" -- "cause" "He" "has" _ "a" -- "noint" -- _ _ "ed" _ "Me," _ _ _ "To" "an" -- _ "nounce" "the" "gos" -- _ "pel" "to" "the" "poor," _ _ "To" "pro" -- "claim" "the" "ac" -- "cept" -- "a" -- "ble" _ "year" _ "of" "the" "Lord," _ "ju" -- "bi" -- "lee." _ _ _ _ \set stanza = "(C)" "He" "has" "sent" "Me" "to" "pro" -- "claim" _ "re" -- "lease" _ "to" "the" "cap" -- "tives," "And" "re" -- "cov" -- "er" -- "y" _ "of" "sight" _ "to" "the" "blind," _ "To" "send" "a" -- "way" _ _ "in" _ "re" -- "lease" _ "those" "who" "are" "op" -- "pressed," _ _ "Who" "are" "op" -- _ "pressed." _ _ _ _ _ "Ju" -- "bi" -- "lee!" _ _ _ _
 }
 
 \score {

@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  a'8.[ bes'16] | c''2 d''8.[ c''16] | a'2 a'8.[ a'16] | g'4 f'4 g'4 \break | a'2 a'8.[ bes'16] | c''2 d''8.[ c''16] | a'2 a'8.[ a'16] | a'4 g'2~ \break | g'2 a'8.[ bes'16] | c''2 d''8.[ c''16] | a'2 a'8.[ a'16] | g'4 f'4 d'4 \break | c'2 f'8.[ e'16] | d'8[ f'8~] f'4 c'8.[ c'16] | a'8[ a'8~] a'4 g'4 | f'2.~ \break | f'4 r8.^\markup { \box \bold "Chorus" } f'16 a'8.[ c''16] | d''2. | bes'2 d''8.[ d''16] | c''2. \break | a'4~ a'8.[ c'16] a'8.[ bes'16] | c''4 c''4 c''4 | d''4 c''4 a'4 | g'2.~ \break | g'2 a'8.[ bes'16] | c''2 d''8.[ c''16] | a'2 a'8.[ a'16] | g'4 f'4 d'4 \break | c'2 f'8.[ e'16] | d'8[ f'8~] f'4 c'8[ c'8] | a'8[ a'8~] a'4 g'4 | f'2.~ | f'2 r4 \bar "|."
+  a'8.[ bes'16] | c''2 d''8.[ c''16] | a'2 a'8.[ a'16] | g'4 f'4 g'4 \break | a'2 a'8.[ bes'16] | c''2 d''8.[ c''16] | a'2 a'8.[ a'16] | a'4 g'2~ \break | g'2 a'8.[ bes'16] | c''2 d''8.[ c''16] | a'2 a'8.[ a'16] | g'4 f'4 d'4 \break | c'2 f'8.[ e'16] | d'8 f'4. c'8.[ c'16] | a'8 a'4. g'4 | f'2.~ \break | f'4 r8. ^\markup { \box \bold "Chorus" } f'16 a'8.[ c''16] | d''2. | bes'2 d''8.[ d''16] | c''2. \break | a'4~ a'8.[ c'16] a'8.[ bes'16] | c''4 c''4 c''4 | d''4 c''4 a'4 | g'2.~ \break | g'2 a'8.[ bes'16] | c''2 d''8.[ c''16] | a'2 a'8.[ a'16] | g'4 f'4 d'4 \break | c'2 f'8.[ e'16] | d'8 f'4. c'8[ c'8] | a'8 a'4. g'4 | f'2.~ | f'2 r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Don’t" "you" "know?" "Don’t" "you" "know?" "Je" -- "sus" "Christ" "is" "in" "you." "He" "is" "near," "He" "is" "here—" "He" "is" "in" "you!" _ "He’s" "with" -- "in," "speak" "to" "Him," "Pour" "out" "your" "love" "on" "Him." "He" "is" "wait" -- "ing" _ "for" "you" "to" "speak" _ "to" "Him..." _ \set stanza = "(C)" "Tell" "Him" "you" "love" "Him!" "Oh," "just" "love" "Him!" _ "He" "is" "this" "won" -- "der" -- "ful" "Per" -- "son" "in" "you!" _ "Don’t" "for" -- "get," "don’t" "for" -- "get," "That" "you" "are" "not" "a" -- "lone," "And" "then" "through" "you," _ "His" "life" "will" "be" _ "made" "known." _
+  \set ignoreMelismata = ##t \set stanza = "1." "Don’t" "you" "know?" "Don’t" "you" "know?" "Je" -- "sus" "Christ" "is" "in" "you." "He" "is" "near," "He" "is" "here—" "He" "is" "in" "you!" _ "He’s" "with" -- "in," "speak" "to" "Him," "Pour" "out" "your" "love" "on" "Him." "He" "is" "wait" -- "ing" "for" "you" "to" "speak" "to" "Him..." _ \set stanza = "(C)" "Tell" "Him" "you" "love" "Him!" "Oh," "just" "love" "Him!" _ "He" "is" "this" "won" -- "der" -- "ful" "Per" -- "son" "in" "you!" _ "Don’t" "for" -- "get," "don’t" "for" -- "get," "That" "you" "are" "not" "a" -- "lone," "And" "then" "through" "you," "His" "life" "will" "be" "made" "known." _
 }
 
 \score {

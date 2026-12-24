@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  fis'4 g'4 a'4 | d''4 cis''8[ b'8~] b'4 | b'4 cis''4 a'4 | fis'2. | fis'4 g'4 a'4 | d''2 fis'4 | a'2.~ | a'2. \break | g'4 a'4 b'4 | a'4 e'8[ e'8~] e'4 | g'4 a'4 b'4 | e'2. | g'4 a'4 b'4 | a'2 cis'4 | d'2.~ | d'4 r4 r4 \break | b'2.^\markup { \box \bold "Chorus" } | d''2~ d''8[ b'8] | a'4 b'4. a'8 | fis'2. | a'4 cis''4. b'8 | a'2 e'4 | fis'2.~ | fis'4 r4 r4 \break | b'2. | d''4 cis''8[ b'8~] b'4 | a'2. | d''4 cis''8[ b'8~] b'4 | a'2 cis''4 | a'2 cis'4 | d'2.~ | d'4 r4 r4 \bar "|."
+  fis'4 g'4 a'4 | d''4 cis''8 b'4. | b'4 cis''4 a'4 | fis'2. | fis'4 g'4 a'4 | d''2 fis'4 | a'2.~ | a'2. \break | g'4 a'4 b'4 | a'4 e'8 e'4. | g'4 a'4 b'4 | e'2. | g'4 a'4 b'4 | a'2 cis'4 | d'2.~ | d'4 r4 r4 \break | b'2. ^\markup { \box \bold "Chorus" } | d''2~ d''8[ b'8] | a'4 b'4. a'8 | fis'2. | a'4 cis''4. b'8 | a'2 e'4 | fis'2.~ | fis'4 r4 r4 \break | b'2. | d''4 cis''8 b'4. | a'2. | d''4 cis''8 b'4. | a'2 cis''4 | a'2 cis'4 | d'2.~ | d'4 r4 r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Grace" "is" "Christ" "mul" -- "ti" -- _ "plied" "and" "Christ" "en" -- "joyed" "Un" -- "der" "God’s" "lov" -- "ing" "care;" _ "The" "more" "the" "suf" -- "fer" -- _ "ings," "bur" -- "dens," "and" "trials," "The" "more" "the" "grace" "will" "bear." _ \set stanza = "(C)" "Grace," "grace!" _ "A" -- "bun" -- "dance" "of" "grace!" "Su" -- "per" -- "a" -- "bound" -- "ing" "grace!" _ "Grace" "mul" -- "ti" -- _ "plied," "grace" "proph" -- "e" -- _ "sied," "Grace," "all" "grace," "and" "true." _
+  \set ignoreMelismata = ##t \set stanza = "1." "Grace" "is" "Christ" "mul" -- "ti" -- "plied" "and" "Christ" "en" -- "joyed" "Un" -- "der" "God’s" "lov" -- "ing" "care;" _ "The" "more" "the" "suf" -- "fer" -- "ings," "bur" -- "dens," "and" "trials," "The" "more" "the" "grace" "will" "bear." _ \set stanza = "(C)" "Grace," "grace!" _ "A" -- "bun" -- "dance" "of" "grace!" "Su" -- "per" -- "a" -- "bound" -- "ing" "grace!" _ "Grace" "mul" -- "ti" -- "plied," "grace" "proph" -- "e" -- "sied," "Grace," "all" "grace," "and" "true." _
 }
 
 \score {

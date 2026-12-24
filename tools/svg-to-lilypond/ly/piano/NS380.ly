@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 a'4 g'4 f'8[ g'8~] | g'8[ f'8] f'2. | r4 d'8[ d'8] d'4 f'4 | e'4 e'8[ f'8~] f'8 g'4 f'8~ \break | f'8 r8 a'4 g'4 g'8[ f'8] | g'8[ f'8~ f'8 f'8~(] f'2~ | f'2) r4 f'8[ g'8~] | g'4. e'8~ e'2 \break | r4. d'8 d'4 f'8[ g'8~] | g'2. r8 c'8 | a'2 g'4( f'8)[ g'8~] | g'8[ f'8~] f'2. \break | r4. d'8 d'4 f'8[ g'8~] | g'8[ g'8~] g'2 r8 c'8 | a'4( bes'8)[ c''8~] c''8[ a'8~ a'8 f'8~] | f'1 \break | r4. d'8 d'4 f'8[ g'8~] | g'4. e'8~ e'2 | g'8[ f'8~(] f'2.~ | f'2.) r4 \break | r4 a'4 g'4 a'8[ f'8~] | f'1 | r4. d'8 d'4 f'4 | e'4 e'8[ f'8~] f'8 g'4. \break | r4 a'4 c''8[ a'8~ a'8 f'8~] | f'1 | r4. d'8 d'8[ f'8 a'8 g'8~] | g'1 \break | r4. d'8 d'4 f'8[ g'8~] | g'2. r8 c'8 | a'2 g'4( f'8)[ g'8~] | g'8[ f'8~] f'2. \break | r4 d'8[ d'8] d'8[ f'8~ f'8 g'8~] | g'1 | r4 c'8[ c'8] c'8[ c'16 d'16~ d'8 e'8] | f'1~ | f'2. r4 \bar "|."
+  r4 a'4 g'4 f'8[ g'8~] | g'8[ f'8] f'2. | r4 d'8[ d'8] d'4 f'4 | e'4 e'8[ f'8~] f'8 g'4 f'8~ \break | f'8 r8 a'4 g'4 g'8[ f'8] | g'8 f'4 f'8~( f'2~ | f'2) r4 f'8[ g'8~] | g'4. e'8~ e'2 \break | r4. d'8 d'4 f'8[ g'8~] | g'2. r8 c'8 | a'2 g'4( f'8)[ g'8~] | g'8[ f'8~] f'2. \break | r4. d'8 d'4 f'8[ g'8~] | g'8 g'4.~ g'4 r8 c'8 | a'4( bes'8)[ c''8~] c''8 a'4 f'8~ | f'1 \break | r4. d'8 d'4 f'8[ g'8~] | g'4. e'8~ e'2 | g'8[ f'8~(] f'2.~ | f'2.) r4 \break | r4 a'4 g'4 a'8[ f'8~] | f'1 | r4. d'8 d'4 f'4 | e'4 e'8[ f'8~] f'8 g'4. \break | r4 a'4 c''8 a'4 f'8~ | f'1 | r4. d'8 d'8[ f'8 a'8 g'8~] | g'1 \break | r4. d'8 d'4 f'8[ g'8~] | g'2. r8 c'8 | a'2 g'4( f'8)[ g'8~] | g'8[ f'8~] f'2. \break | r4 d'8[ d'8] d'8 f'4 g'8~ | g'1 | r4 c'8[ c'8] c'8[ c'16 d'16~ d'8 e'8] | f'1~ | f'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "And" "to" "the" "mes" -- _ "sen" -- "ger" "of" "the" "church" "in" "Phi" -- "la" -- "del" -- _ "phia" "write:" _ "these" "things" "says" "the" "Ho" -- "ly" _ "One," _ _ "the" "true" _ "One," _ "the" "One" "who" "has" _ "the" "key" "of" _ "Da" -- _ "vid," _ "the" "One" "who" "o" -- _ "pens" _ "and" "no" _ "one" _ "will" _ "shut," _ "and" "shuts" "and" "no" _ "one" _ "o" -- "pens:" _ _ "I" "know" "your" "works;" _ "be" -- "hold," "I’ve" "put" "be" -- "fore" _ "you" "an" "o" -- "pened" _ "door" _ "which" "no" "one" "can" "shut," _ "be" -- "cause" "you" "have" _ "a" "lit" -- "tle" _ "pow" -- _ "er" _ "and" "have" "kept" "My" _ "word" _ "and" "have" "not" "de" -- _ "nied" "My" "name." _
+  \set ignoreMelismata = ##t "And" "to" "the" "mes" -- _ "sen" -- "ger" "of" "the" "church" "in" "Phi" -- "la" -- "del" -- _ "phia" "write:" _ "these" "things" "says" "the" "Ho" -- "ly" "One," _ _ "the" "true" _ "One," _ "the" "One" "who" "has" _ "the" "key" "of" _ "Da" -- _ "vid," _ "the" "One" "who" "o" -- _ "pens" _ "and" "no" _ "one" _ "will" "shut," _ "and" "shuts" "and" "no" _ "one" _ "o" -- "pens:" _ _ "I" "know" "your" "works;" _ "be" -- "hold," "I’ve" "put" "be" -- "fore" _ "you" "an" "o" -- "pened" "door" _ "which" "no" "one" "can" "shut," _ "be" -- "cause" "you" "have" _ "a" "lit" -- "tle" _ "pow" -- _ "er" _ "and" "have" "kept" "My" "word" _ "and" "have" "not" "de" -- _ "nied" "My" "name." _
 }
 
 \score {

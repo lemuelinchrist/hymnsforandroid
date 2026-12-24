@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  e'4 e'8[ fis'8] g'4 fis'8[ e'8] | d'4 e'4 b2 | e'8[ e'8~ e'8 fis'8] g'4 a'4 | b'1 \break | e'4 e'8[ fis'8] g'4 fis'8[ e'8] | d'4 e'4 b2 | e'8[ b'8 a'8 g'8] fis'4 d'4 | e'1 \break | e'8 e'4. gis'8 gis'4. | c''4 b'8[ c''8] a'2 | d'8 d'4. fis'8 fis'4. | c''4 b'8[ a'8] b'2 \break | a'4 a'8[ b'8] g'4 e'4 | fis'4 fis'4 g'4 a'4 | b'4 a'8[ g'8] fis'8~[ fis'8] d'4 | e'1 \break | e'4.^\markup { \box \bold "Chorus" } e'8 e''4. e''8 | d''4 e''8[ d''8] c''2 | a'4 a'4 g'4 a'4 | b'1 \break | b'4. b'8 e''4. e''8 | d''4 e''8[ d''8] c''2 | a'4 a'4 g'4 d''4 | b'1 \break | a'4 a'8[ b'8] g'4 e'4 | fis'4 g'4 a'2 | b'4 a'8[ g'8] fis'4 d'4 | e'1 \bar "|."
+  e'4 e'8[ fis'8] g'4 fis'8[ e'8] | d'4 e'4 b2 | e'8 e'4 fis'8 g'4 a'4 | b'1 \break | e'4 e'8[ fis'8] g'4 fis'8[ e'8] | d'4 e'4 b2 | e'8[ b'8 a'8 g'8] fis'4 d'4 | e'1 \break | e'8 e'4. gis'8 gis'4. | c''4 b'8[ c''8] a'2 | d'8 d'4. fis'8 fis'4. | c''4 b'8[ a'8] b'2 \break | a'4 a'8[ b'8] g'4 e'4 | fis'4 fis'4 g'4 a'4 | b'4 a'8[ g'8] fis'4 d'4 | e'1 \break | e'4. ^\markup { \box \bold "Chorus" } e'8 e''4. e''8 | d''4 e''8[ d''8] c''2 | a'4 a'4 g'4 a'4 | b'1 \break | b'4. b'8 e''4. e''8 | d''4 e''8[ d''8] c''2 | a'4 a'4 g'4 d''4 | b'1 \break | a'4 a'8[ b'8] g'4 e'4 | fis'4 g'4 a'2 | b'4 a'8[ g'8] fis'4 d'4 | e'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Wheth" -- "er" "or" "not" "God" "now" "has" "a" "way" "de" -- _ "pends" "on" "us" "to" -- "day," "Wheth" -- "er" "or" "not" "we’ll" "be" "ab" -- "so" -- "lute," "trad" -- "ing" "for" "Him" "right" "a" -- "way." "“In" "a" "few" "things”" "serve" "faith" -- "ful" -- "ly," "our" "“one" "ta" -- "lent”" "not" "bur" -- "y" -- "ing," "Ul" -- "ti" -- "mate" "move" "of" "God" "par" -- "tak" -- "ing," "for" "Him" "to" "turn" _ "this" "age." \set stanza = "(C)" "We" "give" "all," "learn" "how" "to" "per" -- "fect," "vi" -- "tal" "groups" "to" "form;" "As" "all" "serve," "the" "Bod" -- "y" "we" "build," "man" -- "child" "to" "bring" "forth;" "This" "ul" -- "ti" -- "mate" "com" -- "mis" -- "sion" "bear," "ush" -- "er" -- "ing" "back" "the" "Lord!"
+  \set ignoreMelismata = ##t \set stanza = "1." "Wheth" -- "er" "or" "not" "God" "now" "has" "a" "way" "de" -- "pends" "on" "us" "to" -- "day," "Wheth" -- "er" "or" "not" "we’ll" "be" "ab" -- "so" -- "lute," "trad" -- "ing" "for" "Him" "right" "a" -- "way." "“In" "a" "few" "things”" "serve" "faith" -- "ful" -- "ly," "our" "“one" "ta" -- "lent”" "not" "bur" -- "y" -- "ing," "Ul" -- "ti" -- "mate" "move" "of" "God" "par" -- "tak" -- "ing," "for" "Him" "to" "turn" "this" "age." \set stanza = "(C)" "We" "give" "all," "learn" "how" "to" "per" -- "fect," "vi" -- "tal" "groups" "to" "form;" "As" "all" "serve," "the" "Bod" -- "y" "we" "build," "man" -- "child" "to" "bring" "forth;" "This" "ul" -- "ti" -- "mate" "com" -- "mis" -- "sion" "bear," "ush" -- "er" -- "ing" "back" "the" "Lord!"
 }
 
 \score {

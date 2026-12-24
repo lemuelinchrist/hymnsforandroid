@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  c'8[ f'8 g'8] | a'8[ a'8 a'8 c''8] a'4 g'8[ f'8] | g'8[ a'8 g'8 f'8] d'4 c'8[ c'8] | f'8[ f'8 f'8 g'8] a'8[ c''8 c''8 a'8] \break | g'2 r8 c'8[ f'8 g'8] | a'8[ a'8 a'8 c''8] a'4 g'8[ f'8] | g'8[ a'8 g'8 f'8] d'4 c'8[ c'8] | f'8[ f'8 f'8 g'8] a'8[ f'8 e'8 g'8] \break | f'2 c''2^\markup { \box \bold "Chorus" } | a'8 a'4 f'8 g'8[ f'8 f'8 d'8] | c'8[ f'8~] f'2. | f'8 f'4 g'8 a'8[ c''8 c''8 a'8] | g'1 \break | a'8 a'4 f'8 g'8[ f'8 f'8 d'8] | c'8[ f'8~] f'4 r8 c'8[ f'8 g'8] | a'8[ a'8 a'8 f'8] g'8[ f'8 e'8 g'8] | f'2 r2 \bar "|."
+  c'8[ f'8 g'8] | a'8[ a'8 a'8 c''8] a'4 g'8[ f'8] | g'8[ a'8 g'8 f'8] d'4 c'8[ c'8] | f'8[ f'8 f'8 g'8] a'8[ c''8 c''8 a'8] \break | g'2 r8 c'8[ f'8 g'8] | a'8[ a'8 a'8 c''8] a'4 g'8[ f'8] | g'8[ a'8 g'8 f'8] d'4 c'8[ c'8] | f'8[ f'8 f'8 g'8] a'8[ f'8 e'8 g'8] \break | f'2 c''2 ^\markup { \box \bold "Chorus" } | a'8 a'4 f'8 g'8[ f'8 f'8 d'8] | c'8[ f'8~] f'2. | f'8 f'4 g'8 a'8[ c''8 c''8 a'8] | g'1 \break | a'8 a'4 f'8 g'8[ f'8 f'8 d'8] | c'8 f'4. r8 c'8[ f'8 g'8] | a'8[ a'8 a'8 f'8] g'8[ f'8 e'8 g'8] | f'2 r2 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Oh," "there’s" "a" "place" "for" "you," "my" "friend" "Where" "the" "earth" -- "ly" "sor" -- "rows" "end," "And" "the" "joy" "is" "flow" -- "ing" "like" "a" "riv" -- "er," "free;" "Where" "ev" -- "ery" -- "one" "is" "sat" -- "is" -- "fied," "As" "we" "mu" -- "tual" -- "ly" "a" -- "bide" "In" "the" "One" "who" "gave" "His" "life" "for" "you" "and" "me." \set stanza = "(C)" "Oh," "Je" -- "sus" "is" "blend" -- "ing" "us" "to" -- "geth" -- "er;" _ "He" "is" "the" "rea" -- "son" "why" "we’re" "here." "We" "will" "be" "one" "in" "Him" "for" -- "ev" -- "er," _ "And" "we" "will" "build" "ac" -- "cord" -- "ing" "to" "this" "vi" -- "sion" "clear."
+  \set ignoreMelismata = ##t \set stanza = "1." "Oh," "there’s" "a" "place" "for" "you," "my" "friend" "Where" "the" "earth" -- "ly" "sor" -- "rows" "end," "And" "the" "joy" "is" "flow" -- "ing" "like" "a" "riv" -- "er," "free;" "Where" "ev" -- "ery" -- "one" "is" "sat" -- "is" -- "fied," "As" "we" "mu" -- "tual" -- "ly" "a" -- "bide" "In" "the" "One" "who" "gave" "His" "life" "for" "you" "and" "me." \set stanza = "(C)" "Oh," "Je" -- "sus" "is" "blend" -- "ing" "us" "to" -- "geth" -- "er;" _ "He" "is" "the" "rea" -- "son" "why" "we’re" "here." "We" "will" "be" "one" "in" "Him" "for" -- "ev" -- "er," "And" "we" "will" "build" "ac" -- "cord" -- "ing" "to" "this" "vi" -- "sion" "clear."
 }
 
 \score {

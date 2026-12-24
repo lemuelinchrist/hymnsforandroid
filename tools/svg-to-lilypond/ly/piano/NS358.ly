@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  a'4. f'8~^\markup { \box \bold "Chorus" } f'4 c'4 | d'4 f'8[ g'8~] g'8[ f'8] e'4 | a'4. f'8~ f'4 a'4 | bes'4 a'8[ g'8~] g'2 | a'4. f'8~ f'4 c'4 \break | d'4 f'8[ g'8~] g'8[ f'8] e'4 | a'4. f'8~ f'4 a'4 | bes'4 a'8[ g'8~] g'8[ f'8] e'4 | f'1~ \break | f'2. r8 c'8 | f'4. f'8 e'8[ c'8~ c'8 e'8] | d'8([ c'8~ c'8) d'8] c'4. c'8 | f'4. f'8 e'8([ c'8~ c'8) e'8] \break | bes'4 a'8[ g'8~] g'2 | f'4. f'8 e'8[ c'8~ c'8 e'8] | d'8([ c'8~ c'8) d'8] c'4. c'8 | f'4. f'8 e'8([ c'8~ c'8) e'8] | \tuplet 3/2 { bes'4( a'4) g'4 } f'2 \bar "|."
+  a'4. f'8~ ^\markup { \box \bold "Chorus" } f'4 c'4 | d'4 f'8[ g'8~] g'8[ f'8] e'4 | a'4. f'8~ f'4 a'4 | bes'4 a'8[ g'8~] g'2 | a'4. f'8~ f'4 c'4 \break | d'4 f'8[ g'8~] g'8[ f'8] e'4 | a'4. f'8~ f'4 a'4 | bes'4 a'8[ g'8~] g'8[ f'8] e'4 | f'1~ \break | f'2. r8 c'8 | f'4. f'8 e'8 c'4 e'8 | d'8( c'4) d'8 c'4. c'8 | f'4. f'8 e'8( c'4) e'8 \break | bes'4 a'8[ g'8~] g'2 | f'4. f'8 e'8 c'4 e'8 | d'8( c'4) d'8 c'4. c'8 | f'4. f'8 e'8( c'4) e'8 | \tuplet 3/2 { bes'4( a'4) g'4 } f'2 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "(C)" "Lord," "You" _ "re" -- "vealed" "Your" -- "self" _ "to" "me," "You" _ "showed" "me" "Your" "pur" -- _ "pose," "To" _ "have" "the" "church" "as" "Your" _ "bod" -- "y" "So" "You" _ "can" "min" -- "gle" "all" _ "that" "You" "are." _ \set stanza = "1." "Though" "I" "am" "blind" -- "ed" _ "by" "self" _ _ "and" "flesh" "But" "You," "dear" _ "Lord," _ "have" "cho" -- "sen" "me" _ "As" "a" "ves" -- "sel" _ "to" "con" -- _ _ "tain" "You" "And" "ex" -- "press" "You" _ _ "’til" "You" _ "come" "back."
+  \set ignoreMelismata = ##t \set stanza = "(C)" "Lord," "You" _ "re" -- "vealed" "Your" -- "self" _ "to" "me," "You" _ "showed" "me" "Your" "pur" -- _ "pose," "To" _ "have" "the" "church" "as" "Your" _ "bod" -- "y" "So" "You" _ "can" "min" -- "gle" "all" _ "that" "You" "are." _ \set stanza = "1." "Though" "I" "am" "blind" -- "ed" "by" "self" _ "and" "flesh" "But" "You," "dear" _ "Lord," "have" "cho" -- "sen" "me" _ "As" "a" "ves" -- "sel" "to" "con" -- _ "tain" "You" "And" "ex" -- "press" "You" _ "’til" "You" _ "come" "back."
 }
 
 \score {

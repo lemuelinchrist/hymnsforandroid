@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 d'4 fis'8[ a'8~ a'8 b'8~] | b'1 | r2 g'4 e'8[ g'8~] | g'8 fis'4.~ fis'2 | r4 d'4 fis'8[ a'8~ a'8 b'8~] | b'2. d''8[ cis''8~] | cis''2 b'4 a'8[ fis'8~] | fis'1 \break | r4 d'4 fis'8[ a'8~ a'8 b'8~] | b'1 | r2 g'4 e'8[ g'8~] | g'8 fis'4.~ fis'2 | r4 d'4 fis'8[ a'8~ a'8 g'8~] | g'1 | r4 cis'4 d'8[ e'8~ e'8 d'8~] | d'1 \bar "|."
+  r4 d'4 fis'8 a'4 b'8~ | b'1 | r2 g'4 e'8[ g'8~] | g'8 fis'4.~ fis'2 | r4 d'4 fis'8 a'4 b'8~ | b'2. d''8[ cis''8~] | cis''2 b'4 a'8[ fis'8~] | fis'1 \break | r4 d'4 fis'8 a'4 b'8~ | b'1 | r2 g'4 e'8[ g'8~] | g'8 fis'4.~ fis'2 | r4 d'4 fis'8 a'4 g'8~ | g'1 | r4 cis'4 d'8 e'4 d'8~ | d'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Draw" "me," _ "dear" "Lord," _ "with" "Your" _ "beau" -- "ty," _ "Cap" -- "ture" "my" _ _ "heart" "till" _ "earth" "fades" "a" -- "way." _ "I" "need" _ "Your" "love" _ "to" "at" -- _ "tract" "me" _ "So" "I" _ "can" "love" _ "You" "more" "to" -- _ "day." _
+  \set ignoreMelismata = ##t \set stanza = "1." "Draw" "me," "dear" "Lord," _ "with" "Your" _ "beau" -- "ty," _ "Cap" -- "ture" "my" _ "heart" "till" _ "earth" "fades" "a" -- "way." _ "I" "need" "Your" "love" _ "to" "at" -- _ "tract" "me" _ "So" "I" "can" "love" _ "You" "more" "to" -- "day." _
 }
 
 \score {

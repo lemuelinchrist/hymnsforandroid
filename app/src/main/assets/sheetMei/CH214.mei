@@ -18,9 +18,11 @@
 <note xml:id="n4" pname="f" oct="4" dur="2">
 <verse n="1"><syl eol="1">fall,</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">C</harm>
-<harm staff="1" tstamp="3" place="above">F</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">C/E</harm>
+                  <harm staff="1" tstamp="3" place="above">F</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">C/E</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">F</harm>
+               </measure>
 <measure n="2"><staff n="1"><layer n="1">
 <note xml:id="n5" pname="d" oct="4" dur="4">
 <verse n="1"><syl wordpos="i" con="d">Win</syl></verse></note>
@@ -33,9 +35,11 @@
 <note xml:id="n8" pname="e" oct="4" dur="2">
 <verse n="1"><syl eol="1">spring,</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">G7</harm>
-<harm staff="1" tstamp="3" place="above">C</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">G7</harm>
+                  <harm staff="1" tstamp="3" place="above">C</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">G7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">C</harm>
+               </measure>
 <sb/>
 <measure n="3"><staff n="1"><layer n="1">
 <note xml:id="n9" pname="c" oct="4" dur="4">
@@ -49,9 +53,11 @@
 <note xml:id="n12" pname="f" oct="4" dur="2">
 <verse n="1"><syl eol="1">by,</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">C</harm>
-<harm staff="1" tstamp="3" place="above">F</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">C/E</harm>
+                  <harm staff="1" tstamp="3" place="above">F</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">C7/E</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">F</harm>
+               </measure>
 <measure n="4" right="end"><staff n="1"><layer n="1">
 <note xml:id="n13" pname="d" oct="4" dur="4">
 <verse n="1"><syl>God</syl></verse></note>
@@ -64,9 +70,11 @@
 <note xml:id="n16" pname="c" oct="4" dur="2">
 <verse n="1"><syl eol="1">so.</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">G</harm>
-<harm staff="1" tstamp="3" place="above">C</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
+                  <harm staff="1" tstamp="3" place="above">C</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">G</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">C</harm>
+               </measure>
 </section></score></mdiv></body>
 <back><div type="verses">
 <lg label="2."><l>Sunshine and rain,</l><l>Ice, fog, and snow,</l><l>Come from above,</l><l>God made it so.</l></lg>

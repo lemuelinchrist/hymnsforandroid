@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  a8 | fis'8[ fis'8~ fis'8 fis'8~] fis'8[ e'8 fis'8 g'8~] | g'4 a'8[ fis'8~] fis'8[ e'8~ e'8 fis'8~] | fis'8 d'4.~( d'2 \break | d'2) fis'8[ g'8~ g'8 a'8~] | a'4 a'8[ a'8~] a'8[ g'8 fis'8 g'8~] | g'4. fis'8~ fis'8[ d'8~ d'8 e'8(] \break | e'1~ | e'4) r4 e'8[ fis'8~ fis'8 g'8~] | g'4 a'8[ fis'8~] fis'8[ e'8~ e'8 fis'8~] \break | fis'2 e'8[ d'8~ d'8 b8~] | b4. cis'8~ cis'8[ d'8~ d'8 fis'8~] | fis'4 d'8[ d'8] cis'8[ d'8~ d'8 d'8(] \break | d'2.~ d'8[ e'8~] | e'4) e'8[ e'8] d'8[ cis'8~ cis'8 d'8~] | d'1~ \break | d'4 r4 fis'4 a'4 | b'2 a'2 | d''2( fis'8 a'4) a'8~ | a'1~ \break | a'4 r4 fis'4 a'4 | b'2 a'4 a'4 | d''4. fis'8 g'8[ a'8~ a'8 a'8~(] | a'2. b'8[ cis''8)] \break | r2 d''4( cis''4) | b'4. a'8~ a'8[ g'8~ g'8 fis'8~] | fis'2. d'4 | e'4 e'8[ d'8~] d'8[ e'8~ e'8 fis'8~] \break | fis'2 e'8([ fis'8~ fis'8) g'8~] | g'4 fis'8[ e'8~] e'8[ d'8~ d'8 d'8~] | d'2 cis'4 cis'8([ d'8)] | d'1~ \break | d'2 fis'4 a'4 | b'4. cis''8~ cis''4 d''4 | d''1~ | d''2. r4 \bar "|."
+  a8 | fis'8 fis'4 fis'8~ fis'8[ e'8 fis'8 g'8~] | g'4 a'8[ fis'8~] fis'8 e'4 fis'8~ | fis'8 d'4.~( d'2 \break | d'2) fis'8 g'4 a'8~ | a'4 a'8[ a'8~] a'8[ g'8 fis'8 g'8~] | g'4. fis'8~ fis'8 d'4 e'8( \break | e'1~ | e'4) r4 e'8 fis'4 g'8~ | g'4 a'8[ fis'8~] fis'8 e'4 fis'8~ \break | fis'2 e'8 d'4 b8~ | b4. cis'8~ cis'8 d'4 fis'8~ | fis'4 d'8[ d'8] cis'8 d'4 d'8( \break | d'2.~ d'8[ e'8~] | e'4) e'8[ e'8] d'8 cis'4 d'8~ | d'1~ \break | d'4 r4 fis'4 a'4 | b'2 a'2 | d''2( fis'8 a'4) a'8~ | a'1~ \break | a'4 r4 fis'4 a'4 | b'2 a'4 a'4 | d''4. fis'8 g'8 a'4 a'8~( | a'2. b'8[ cis''8)] \break | r2 d''4( cis''4) | b'4. a'8~ a'8 g'4 fis'8~ | fis'2. d'4 | e'4 e'8[ d'8~] d'8 e'4 fis'8~ \break | fis'2 e'8( fis'4) g'8~ | g'4 fis'8[ e'8~] e'8 d'4 d'8~ | d'2 cis'4 cis'8([ d'8)] | d'1~ \break | d'2 fis'4 a'4 | b'4. cis''8~ cis''4 d''4 | d''1~ | d''2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "But" "you" "are" _ "not" _ "in" "the" "flesh," _ "but" "in" _ "the" _ "spir" -- _ "it," _ _ "If" "in" -- _ "deed" _ "the" "Spir" -- _ "it" "of" "God" _ _ "dwells" "in" _ "you." _ _ "Yet" "if" _ "an" -- _ "y" -- "one" _ "does" _ "not" _ "have" "the" _ "Spir" -- _ "it" _ "of" _ "Christ," _ "He" "is" "not" "of" _ "Him," _ _ _ _ "he" "is" "not" "of" _ "Him." _ _ "But" "if" "Christ" "is" "in" _ _ "you," _ _ "Though" "the" "bod" -- "y" "is" "dead" "be" -- "cause" "of" _ "sin," _ _ _ "The" _ "spir" -- "it" _ "is" _ "life" _ "be" -- "cause" "of" "righ" -- _ _ "teous" -- "ness." _ "The" _ _ "Tri" -- _ "une" "God" _ "in" _ "your" _ "spir" -- "it" _ "lives." _ "(Ro" -- "mans" "eight," "nine" _ "and" "ten)" _
+  \set ignoreMelismata = ##t "But" "you" "are" "not" _ "in" "the" "flesh," _ "but" "in" _ "the" "spir" -- _ "it," _ _ "If" "in" -- "deed" _ "the" "Spir" -- _ "it" "of" "God" _ _ "dwells" "in" "you." _ _ "Yet" "if" "an" -- _ "y" -- "one" _ "does" "not" _ "have" "the" "Spir" -- _ "it" _ "of" "Christ," _ "He" "is" "not" "of" "Him," _ _ _ _ "he" "is" "not" "of" "Him." _ _ "But" "if" "Christ" "is" "in" _ _ "you," _ _ "Though" "the" "bod" -- "y" "is" "dead" "be" -- "cause" "of" "sin," _ _ _ "The" _ "spir" -- "it" _ "is" "life" _ "be" -- "cause" "of" "righ" -- _ "teous" -- "ness." _ "The" _ "Tri" -- _ "une" "God" _ "in" "your" _ "spir" -- "it" _ "lives." _ "(Ro" -- "mans" "eight," "nine" _ "and" "ten)" _
 }
 
 \score {

@@ -14,7 +14,6 @@
 <verse n="1"><syl>you</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">C</harm>
 </measure>
 <measure n="2"><staff n="1"><layer n="1">
 <beam>
@@ -36,7 +35,9 @@
 <verse n="1"><syl wordpos="i" con="d">for</syl></verse></note>
 </beam>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">C</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">C</harm>
+               </measure>
 <measure n="3"><staff n="1"><layer n="1">
 <note xml:id="n10" pname="g" oct="4" dur="4">
 <verse n="1"><syl wordpos="t">give,</syl></verse></note>
@@ -55,7 +56,9 @@
 <verse n="1"><syl>you</syl></verse></note>
 </beam>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">C</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">Cmaj7</harm>
+               </measure>
 <sb/>
 <measure n="4"><staff n="1"><layer n="1">
 <beam>
@@ -77,8 +80,9 @@
 <verse n="1"><syl wordpos="i" con="d">for</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">C</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">C</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">C</harm>
+               </measure>
 <measure n="5"><staff n="1"><layer n="1">
 <note xml:id="n23" pname="e" oct="4" dur="8">
 <verse n="1"><syl eol="1" wordpos="t">give,</syl></verse></note>
@@ -91,10 +95,11 @@
 <verse n="1"><syl>the</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">G</harm>
 <tie startid="#n24" endid="#n25"/>
 <slur startid="#n23" endid="#n25"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">G</harm>
+               </measure>
 <sb/>
 <measure n="6"><staff n="1"><layer n="1">
 <beam>
@@ -116,9 +121,11 @@
 <verse n="1"><syl>“I’m</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">F</harm>
-<harm staff="1" tstamp="3" place="above">G7</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
+                  <harm staff="1" tstamp="3" place="above">G7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">Fmaj7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">G7</harm>
+               </measure>
 <measure n="7"><staff n="1"><layer n="1">
 <beam>
 <note xml:id="n35" pname="e" oct="4" dur="16">
@@ -141,9 +148,11 @@
 <verse n="1"><syl>you</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">C</harm>
-<harm staff="1" tstamp="3" place="above">Am</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">C</harm>
+                  <harm staff="1" tstamp="3" place="above">Am7/G</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">Cadd9</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">Am7/G</harm>
+               </measure>
 <sb/>
 <measure n="8"><staff n="1"><layer n="1">
 <beam>
@@ -165,15 +174,18 @@
 <verse n="1"><syl wordpos="i" con="d">for</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">F</harm>
-<harm staff="1" tstamp="3" place="above">G7</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">Fmaj7</harm>
+                  <harm staff="1" tstamp="3" place="above">G7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">Fmaj7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">G13</harm>
+               </measure>
 <measure n="9" right="end"><staff n="1"><layer n="1">
 <note xml:id="n50" pname="c" oct="4" dur="2" dots="1">
 <verse n="1"><syl eol="1" wordpos="t">give?</syl></verse></note>
 <rest xml:id="r51" dur="4"/>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">C</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">C</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">C</harm>
+               </measure>
 </section></score></mdiv></body>
 </music></mei>

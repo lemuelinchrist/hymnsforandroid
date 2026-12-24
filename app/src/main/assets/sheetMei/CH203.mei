@@ -16,7 +16,6 @@
 <verse n="1"><syl>be</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">E♭</harm>
 </measure>
 <measure n="2"><staff n="1"><layer n="1">
 <beam>
@@ -40,7 +39,9 @@
 <verse n="1"><syl wordpos="t">ing</syl></verse></note>
 </beam>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">E♭</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">E♭</harm>
+               </measure>
 <measure n="3"><staff n="1"><layer n="1">
 <beam>
 <note xml:id="n12" pname="f" oct="4" dur="8">
@@ -63,8 +64,9 @@
 <verse n="1"><syl>a</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">B♭</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">B♭</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">B♭</harm>
+               </measure>
 <sb/>
 <measure n="4"><staff n="1"><layer n="1">
 <beam>
@@ -88,8 +90,9 @@
 <verse n="1"><syl>won’t</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">B♭</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">B♭7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">B♭9</harm>
+               </measure>
 <measure n="5" right="end"><staff n="1"><layer n="1">
 <beam>
 <note xml:id="n28" pname="b" oct="3" dur="8">
@@ -104,9 +107,11 @@
 <note xml:id="n32" pname="e" oct="4" dur="2">
 <verse n="1"><syl eol="1">done.</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">B♭7</harm>
-<harm staff="1" tstamp="3" place="above">E♭</harm>
 <fermata startid="#n32" place="above"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">B♭7</harm>
+                  <harm staff="1" tstamp="3" place="above">E♭</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">B♭7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">E♭</harm>
+               </measure>
 </section></score></mdiv></body>
 </music></mei>

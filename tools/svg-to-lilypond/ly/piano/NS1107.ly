@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  ees'8[ f'8] | g'8[ ees'8] bes4 c'4. bes8 | c'8 ees'4.~ ees'8[ bes8 ees'8 f'8] | g'8[ ees'16 bes16~ bes8 g'8] aes'8[ g'8 f'8( ees'8)] \break | f'2. f'8[ g'8] | aes'8[ g'8 f'8 ees'8] ees'4 d'4 | c'2. ees'8[ f'8] | aes'8[ g'8 f'8( ees'8)] f'4. g'8 \break | f'8 ees'4. r8 ees'8[ g'8 bes'8] | c''8[ c''8 c''8 ees''8] c''8[ bes'8 bes'8 g'8] | aes'8[ g'8 f'8 aes'8] g'8[ ees'8~ ees'8 bes8] | c'8[ ees'16 ees'16~] ees'4 r8 bes8[ ees'8 f'8] \break | f'2 r8 ees'8[ g'8 bes'8] | r8 c''8[ c''8 ees''8] c''8[ bes'8 bes'8( g'8)] | f'2 r8 ees'8[ g'8 bes'8] | c''8[ c''8 c''8( ees''8)] c''8[ bes'8 bes'8( g'8)] \break | bes'2 r4 bes'8[ g'8] | f'8[ ees'16 ees'16~] ees'4 r4 ees'8[ f'8] | f'8 ees'4.~ ees'4 r4 \bar "|."
+  ees'8[ f'8] | g'8[ ees'8] bes4 c'4. bes8 | c'8 ees'4.~ ees'8[ bes8 ees'8 f'8] | g'8[ ees'16 bes16~ bes8 g'8] aes'8[ g'8 f'8( ees'8)] \break | f'2. f'8[ g'8] | aes'8[ g'8 f'8 ees'8] ees'4 d'4 | c'2. ees'8[ f'8] | aes'8[ g'8 f'8( ees'8)] f'4. g'8 \break | f'8 ees'4. r8 ees'8[ g'8 bes'8] | c''8[ c''8 c''8 ees''8] c''8[ bes'8 bes'8 g'8] | aes'8[ g'8 f'8 aes'8] g'8 ees'4 bes8 | c'8[ ees'16 ees'16~] ees'4 r8 bes8[ ees'8 f'8] \break | f'2 r8 ees'8[ g'8 bes'8] | r8 c''8[ c''8 ees''8] c''8[ bes'8 bes'8( g'8)] | f'2 r8 ees'8[ g'8 bes'8] | c''8[ c''8 c''8( ees''8)] c''8[ bes'8 bes'8( g'8)] \break | bes'2 r4 bes'8[ g'8] | f'8[ ees'16 ees'16~] ees'4 r4 ees'8[ f'8] | f'8 ees'4.~ ees'4 r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "And" "Je" -- "ho" -- "vah" "will" "roar" "from" "Zi" -- "on," _ "And" "from" "Je" -- "ru" -- "sa" -- "lem" _ "He’ll" "ut" -- "ter" "His" _ "voice," "And" "the" "heav" -- "ens" "and" "the" "earth" "will" "shake." "But" "Je" -- "ho" -- "vah" "will" _ "be" "a" "shel" -- "ter," "Will" "be" "a" "shel" -- "ter" "to" "His" "peo" -- "ple" "And" "a" "strong" -- "hold" "to" "the" "chil" -- _ "dren" "of" "Is" -- "ra" -- "el." _ "Thus" "you" "will" "know" "Will" "know" "that" "I" "am" "Je" -- "ho" -- "vah" "your" _ "God," "Dwell" -- "ing" "in" "Zi" -- "on," "My" _ "ho" -- "ly" _ "moun" -- "tain." "And" "Je" -- "ru" -- "sa" -- "lem" _ "will" "be" "ho" -- "ly." _
+  \set ignoreMelismata = ##t "And" "Je" -- "ho" -- "vah" "will" "roar" "from" "Zi" -- "on," _ "And" "from" "Je" -- "ru" -- "sa" -- "lem" _ "He’ll" "ut" -- "ter" "His" _ "voice," "And" "the" "heav" -- "ens" "and" "the" "earth" "will" "shake." "But" "Je" -- "ho" -- "vah" "will" _ "be" "a" "shel" -- "ter," "Will" "be" "a" "shel" -- "ter" "to" "His" "peo" -- "ple" "And" "a" "strong" -- "hold" "to" "the" "chil" -- "dren" "of" "Is" -- "ra" -- "el." _ "Thus" "you" "will" "know" "Will" "know" "that" "I" "am" "Je" -- "ho" -- "vah" "your" _ "God," "Dwell" -- "ing" "in" "Zi" -- "on," "My" _ "ho" -- "ly" _ "moun" -- "tain." "And" "Je" -- "ru" -- "sa" -- "lem" _ "will" "be" "ho" -- "ly." _
 }
 
 \score {

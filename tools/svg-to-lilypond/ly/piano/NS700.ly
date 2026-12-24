@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  f'4 f'4 g'8[ g'8 g'8 g'8] | a'4 f'4 g'2 | bes'4 bes'4 a'4 a'4 | g'2. c'4 \break | f'4 f'4 g'2 | bes'4 a'4 f'4 g'4 | g'4 f'2.~ | f'2. r4 \break | f'4 f'4 g'8[ g'8 g'8 g'8] | a'4 f'4 g'2 | bes'4 bes'4 a'4 a'4 | g'2. c'4 \break | f'4 f'4 g'2 | bes'4 a'4 f'4 g'4 | g'4 f'2.~ | f'2. r4 \break | f'4. f'8 f'8[ g'8~ g'8 f'8~] | f'8 e'4. f'4 g'4 | a'2. g'4 | f'4.( g'8~ g'8[ a'8~ a'8) bes'8~] \break | bes'4 r4 bes'8([ a'8~ a'8) g'8~] | g'2 f'8([ g'8~ g'8) a'8~(] | a'2~ a'8[ g'8 a'8 g'8] | f'1) \break | r2 bes'8([ a'8~ a'8) g'8~] | g'2 f'8([ e'8~ e'8) f'8~] | f'4 f'8[ f'8] g'8[ g'8 g'8 g'8] | a'4 g'4 f'2 \bar "|."
+  f'4 f'4 g'8[ g'8 g'8 g'8] | a'4 f'4 g'2 | bes'4 bes'4 a'4 a'4 | g'2. c'4 \break | f'4 f'4 g'2 | bes'4 a'4 f'4 g'4 | g'4 f'2.~ | f'2. r4 \break | f'4 f'4 g'8[ g'8 g'8 g'8] | a'4 f'4 g'2 | bes'4 bes'4 a'4 a'4 | g'2. c'4 \break | f'4 f'4 g'2 | bes'4 a'4 f'4 g'4 | g'4 f'2.~ | f'2. r4 \break | f'4. f'8 f'8 g'4 f'8~ | f'8 e'4. f'4 g'4 | a'2. g'4 | f'4.( g'8~ g'8 a'4) bes'8~ \break | bes'4 r4 bes'8( a'4) g'8~ | g'2 f'8( g'4) a'8~( | a'2~ a'8[ g'8 a'8 g'8] | f'1) \break | r2 bes'8( a'4) g'8~ | g'2 f'8( e'4) f'8~ | f'4 f'8[ f'8] g'8[ g'8 g'8 g'8] | a'4 g'4 f'2 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "Hold" "a" "pat" -- "tern" "of" "the" "health" -- "y" "words" "that" "you’ve" "heard" "from" "me," "in" "faith" "and" "love" "which" "are" "in" "Christ" "Je" -- "sus." _ "Hold" "a" "pat" -- "tern" "of" "the" "health" -- "y" "words" "that" "you’ve" "heard" "from" "me," "in" "faith" "and" "love" "which" "are" "in" "Christ" "Je" -- "sus." _ "Guard" "the" "good" "de" -- _ "pos" -- _ "it" "through" "the" "Ho" -- "ly" "Spir" -- _ _ _ _ "it" _ "who" _ _ "dwells" _ "in" _ _ "us," _ _ _ _ _ _ "who" _ _ "dwells" _ "in" _ _ "us." _ "Hold" "a" "pat" -- "tern" "of" "the" "health" -- "y" "words!"
+  \set ignoreMelismata = ##t "Hold" "a" "pat" -- "tern" "of" "the" "health" -- "y" "words" "that" "you’ve" "heard" "from" "me," "in" "faith" "and" "love" "which" "are" "in" "Christ" "Je" -- "sus." _ "Hold" "a" "pat" -- "tern" "of" "the" "health" -- "y" "words" "that" "you’ve" "heard" "from" "me," "in" "faith" "and" "love" "which" "are" "in" "Christ" "Je" -- "sus." _ "Guard" "the" "good" "de" -- "pos" -- _ "it" "through" "the" "Ho" -- "ly" "Spir" -- _ _ _ "it" _ "who" _ "dwells" _ "in" _ "us," _ _ _ _ _ _ "who" _ "dwells" _ "in" _ "us." _ "Hold" "a" "pat" -- "tern" "of" "the" "health" -- "y" "words!"
 }
 
 \score {

@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  g'2 fis'4 g'8[ d'8~] | d'2. b4 | c'4 d'4 e'4 c'4 | d'4 e'8[ d'8~] d'2 \break | g'2 fis'4 g'8[ d'8~] | d'2. b4 | c'4 d'4 e'4 g'4 | g'4. a'8 a'2 \break | e'2 e'4 g'8[ a'8~] | a'4 g'4 fis'4 e'4 | d'2 fis'2 | g'2. d'4 \break | e'2 fis'2 | g'2 a'4 b'4 | b'4. c''8~ c''4 b'4 | a'2. d'4^\markup { \box \bold "Chorus" } \break | a'4. b'8~ b'2 | a'4. fis'8~ fis'2 | g'2 fis'4 g'4 | b'2. e'4 \break | c''4. c''8~ c''4 c''4 | b'8[ a'8~ a'8 g'8~] g'2 | c''4. c''8~ c''4 d''4 | d''8 r8 e''4 d''4 c''4 \break | b'2 \tuplet 3/2 { b'4 c''4 b'4 } | a'2 d''2 | dis''4. b'8~ b'4 a'4 | g'2. e'4 \break | c''4. c''8~ c''4 c''4 | b'8[ a'8~ a'8 g'8~] g'2 | c''4. c''8~ c''4 c''4 | r4 d''4 g'4 fis'4 | g'1 \bar "|."
+  g'2 fis'4 g'8[ d'8~] | d'2. b4 | c'4 d'4 e'4 c'4 | d'4 e'8[ d'8~] d'2 \break | g'2 fis'4 g'8[ d'8~] | d'2. b4 | c'4 d'4 e'4 g'4 | g'4. a'8 a'2 \break | e'2 e'4 g'8[ a'8~] | a'4 g'4 fis'4 e'4 | d'2 fis'2 | g'2. d'4 \break | e'2 fis'2 | g'2 a'4 b'4 | b'4. c''8~ c''4 b'4 | a'2. d'4 ^\markup { \box \bold "Chorus" } \break | a'4. b'8~ b'2 | a'4. fis'8~ fis'2 | g'2 fis'4 g'4 | b'2. e'4 \break | c''4. c''8~ c''4 c''4 | b'8 a'4 g'8~ g'2 | c''4. c''8~ c''4 d''4 | d''8 r8 e''4 d''4 c''4 \break | b'2 \tuplet 3/2 { b'4 c''4 b'4 } | a'2 d''2 | dis''4. b'8~ b'4 a'4 | g'2. e'4 \break | c''4. c''8~ c''4 c''4 | b'8 a'4 g'8~ g'2 | c''4. c''8~ c''4 c''4 | r4 d''4 g'4 fis'4 | g'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "As" -- "tound" -- "ing" "fact!" _ "God" "formed" "a" "spir" -- "it" "deep" "in" "man!" _ "God" "came" "as" "man—" _ "a" "lad" -- "der" "join" -- "ing" "earth" "and" "heav’n!" "Now" "He" "as" "Spir" -- _ "it" "comes," "my" "life" "to" "be," "God" "blent" "with" "man—" "thus" "His" "im" -- "age" _ "is" "seen!" \set stanza = "(C)" "The" "u" -- "ni" -- _ "verse’s" -- "⠀" _ "mys" -- "t’ry’s" "re" -- "vealed!" "This" "is" "my" _ "life’s" "mean" -- "ing" _ "true," _ "no" "more" _ "con" -- "cealed!" "Rise" "up," "re" -- "spond—" "this" "vain" "world" "flee," "and" "shine" "forth" _ "with" "might!" "Christ’s" "young" "o" -- _ "ver" -- "com" -- "ers" _ "be," _ "to" "all" _ "earth" "bring" "Christ" "as" "light!"
+  \set ignoreMelismata = ##t \set stanza = "1." "As" -- "tound" -- "ing" "fact!" _ "God" "formed" "a" "spir" -- "it" "deep" "in" "man!" _ "God" "came" "as" "man—" _ "a" "lad" -- "der" "join" -- "ing" "earth" "and" "heav’n!" "Now" "He" "as" "Spir" -- _ "it" "comes," "my" "life" "to" "be," "God" "blent" "with" "man—" "thus" "His" "im" -- "age" _ "is" "seen!" \set stanza = "(C)" "The" "u" -- "ni" -- _ "verse’s" -- "⠀" _ "mys" -- "t’ry’s" "re" -- "vealed!" "This" "is" "my" _ "life’s" "mean" -- "ing" "true," _ "no" "more" _ "con" -- "cealed!" "Rise" "up," "re" -- "spond—" "this" "vain" "world" "flee," "and" "shine" "forth" _ "with" "might!" "Christ’s" "young" "o" -- _ "ver" -- "com" -- "ers" "be," _ "to" "all" _ "earth" "bring" "Christ" "as" "light!"
 }
 
 \score {

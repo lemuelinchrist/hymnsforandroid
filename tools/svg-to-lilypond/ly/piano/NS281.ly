@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  g'8 g'8[ bes'8~ bes'8 ees'8] | f'4. f'8 f'8 f'4. | r4 f'8[ f'8] bes'8~[ bes'8 aes'8] aes'8([ | \set Timing.measureLength = #(ly:make-moment 9 8) g'8~] g'2.) r4 | \set Timing.measureLength = #(ly:make-moment 7 8) g'8[ g'8] g'8[ g'8 aes'8 bes'8] ees'8 \break | \set Timing.measureLength = #(ly:make-moment 1 1) f'4. f'8 f'2 | r4 f'8[ f'8] f'8([ bes'8~ bes'8) aes'8] | aes'8[ g'8~] g'2. \break | r4 g'8[^\markup { \box \bold "Chorus" } g'8] aes'4 bes'4 | c''4 c''4 c''4 c''4 | f'4 f'4 g'4 aes'4 | bes'4.( aes'8 g'4. aes'8) \break | bes'4 ees'8[ ees'8] f'8[ f'8] g'4 | aes'4.( g'8) f'2 | r4 f'8[ f'8] ees'4 d'4 | ees'1~ | ees'4 r2. \bar "|."
+  g'8 g'8[ bes'8~ bes'8 ees'8] | f'4. f'8 f'8 f'4. | r4 f'8[ f'8] bes'4 aes'8 aes'8( | \set Timing.measureLength = #(ly:make-moment 9 8) g'8~ g'2.) r4 | \set Timing.measureLength = #(ly:make-moment 7 8) g'8[ g'8] g'8[ g'8 aes'8 bes'8] ees'8 \break | \set Timing.measureLength = #(ly:make-moment 1 1) f'4. f'8 f'2 | r4 f'8[ f'8] f'8( bes'4) aes'8 | aes'8[ g'8~] g'2. \break | r4 g'8[ ^\markup { \box \bold "Chorus" } g'8] aes'4 bes'4 | c''4 c''4 c''4 c''4 | f'4 f'4 g'4 aes'4 | bes'4.( aes'8 g'4. aes'8) \break | bes'4 ees'8[ ees'8] f'8[ f'8] g'4 | aes'4.( g'8) f'2 | r4 f'8[ f'8] ees'4 d'4 | ees'1~ | ees'4 r2. \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "The" "law" "of" _ "the" "Lord" "is" "per" -- "fect," "Con" -- "vert" -- "ing" _ "the" "soul;" _ _ "The" "tes" -- "ti" -- "mo" -- "ny" "of" "the" "Lord" "is" "sure," "Mak" -- "ing" "wise" _ _ "the" "sim" -- "ple." _ \set stanza = "(C)" "More" "to" "be" "de" -- "sired" "are" "they" "than" "gold." "Yea," "than" "much" "fine" _ _ _ "gold:" "Sweet" -- "er" "al" -- "so" "than" "hon" -- _ "ey" "And" "the" "hon" -- "ey" -- "comb." _
+  \set ignoreMelismata = ##t \set stanza = "1." "The" "law" "of" _ "the" "Lord" "is" "per" -- "fect," "Con" -- "vert" -- "ing" "the" "soul;" _ _ "The" "tes" -- "ti" -- "mo" -- "ny" "of" "the" "Lord" "is" "sure," "Mak" -- "ing" "wise" _ "the" "sim" -- "ple." _ \set stanza = "(C)" "More" "to" "be" "de" -- "sired" "are" "they" "than" "gold." "Yea," "than" "much" "fine" _ _ _ "gold:" "Sweet" -- "er" "al" -- "so" "than" "hon" -- _ "ey" "And" "the" "hon" -- "ey" -- "comb." _
 }
 
 \score {

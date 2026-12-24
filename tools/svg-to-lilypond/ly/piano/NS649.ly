@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  g'4. e'8~ e'2 | g'4. e'8~ e'2 | f'8[ f'8~ f'8 g'8~] g'8[ g'8~ g'8 g'8~] | g'1 \break | g'4. e'8~ e'2 | g'4. e'8~ e'2 | f'8[ f'8~ f'8 d'8~] d'8[ g'8~ g'8 c'8~] | c'1 \break | c''8[ c''8~ c''8 g'8~] g'8[ g'8~ g'8 b'8~] | b'8[ a'8~ a'8 g'8~] g'2 | c''8[ c''8~ c''8 g'8~] g'8[ g'8~ g'8 d''8~] | d''4 r2. \break | c''8[ c''8~ c''8 g'8~] g'8[ g'8~ g'8 b'8~] | b'8[ a'8~ a'8 g'8~] g'2 | e'8[ e'8~ e'8 f'8~] f'8[ d'8~ d'8 c'8~] | c'1 \bar "|."
+  g'4. e'8~ e'2 | g'4. e'8~ e'2 | f'8 f'4 g'8~ g'8 g'4 g'8~ | g'1 \break | g'4. e'8~ e'2 | g'4. e'8~ e'2 | f'8 f'4 d'8~ d'8 g'4 c'8~ | c'1 \break | c''8 c''4 g'8~ g'8 g'4 b'8~ | b'8 a'4 g'8~ g'2 | c''8 c''4 g'8~ g'8 g'4 d''8~ | d''4 r2. \break | c''8 c''4 g'8~ g'8 g'4 b'8~ | b'8 a'4 g'8~ g'2 | e'8 e'4 f'8~ f'8 d'4 c'8~ | c'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "New" "day," _ "new" _ "start—" "Oh," "I" _ "love" _ "the" _ "Lord." _ "His" "way," _ "my" _ "heart—" "Yes," "I" _ "love" _ "the" _ "Lord." _ "Rise" "up" _ "spir" -- _ "it," _ "soul," _ "bod" -- _ "y" _ "so" "the" _ "day" _ "can" _ "start" _ "God" "is" _ "mov" -- _ "ing" _ "on" _ "to" -- _ "day" _ "and" "I" _ "have" _ "a" _ "heart." _
+  \set ignoreMelismata = ##t "New" "day," _ "new" _ "start—" "Oh," "I" "love" _ "the" "Lord." _ "His" "way," _ "my" _ "heart—" "Yes," "I" "love" _ "the" "Lord." _ "Rise" "up" "spir" -- _ "it," "soul," _ "bod" -- "y" _ "so" "the" "day" _ "can" "start" _ "God" "is" "mov" -- _ "ing" "on" _ "to" -- "day" _ "and" "I" "have" _ "a" "heart." _
 }
 
 \score {

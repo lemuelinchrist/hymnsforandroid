@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  d'2 cis'8[ d'8~ d'8 d'8] | b'8[ b'16 b'8.~( b'8] a'8)[ fis'8( e'8) e'8] \break | g'8[ g'16 g'8. fis'8] e'4. e'8 | fis'4 fis'8.[ e'16] e'8 d'4. \break | d'2 a'4. d'8 | b'8.[ b'16~ b'8 a'8] fis'8[ e'8~ e'8 e'8] | g'8.[ g'16~ g'8 fis'8] e'8.[ a'16~ a'8 g'8] \break | fis'2 r4 fis'8[ a'8] | b'8[ b'8 b'8 d''8] cis''4 b'8([ a'8)] \break | a'2 r4 fis'8[ fis'8] | e'4. e'8 g'4 a'8([ b'8)] \break | a'2 r4 fis'8[ a'8] | b'4 b'8[ b'8] cis''8[ cis''16 b'16~ b'8 a'8] \break | fis'8[ g'8] fis'4 fis'8[ g'16 fis'16~( fis'16 e'16) d'8] | d'2 e'4 fis'8([ e'8)] | d'2 r2 \bar "|."
+  d'2 cis'8 d'4 d'8 | b'8[ b'16 b'8.~( b'8] a'8)[ fis'8( e'8) e'8] \break | g'8[ g'16 g'8. fis'8] e'4. e'8 | fis'4 fis'8.[ e'16] e'8 d'4. \break | d'2 a'4. d'8 | b'8.[ b'16~ b'8 a'8] fis'8 e'4 e'8 | g'8.[ g'16~ g'8 fis'8] e'8.[ a'16~ a'8 g'8] \break | fis'2 r4 fis'8[ a'8] | b'8[ b'8 b'8 d''8] cis''4 b'8([ a'8)] \break | a'2 r4 fis'8[ fis'8] | e'4. e'8 g'4 a'8([ b'8)] \break | a'2 r4 fis'8[ a'8] | b'4 b'8[ b'8] cis''8[ cis''16 b'16~ b'8 a'8] \break | fis'8[ g'8] fis'4 fis'8[ g'16 fis'16~( fis'16 e'16) d'8] | d'2 e'4 fis'8([ e'8)] | d'2 r2 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "I" "Je" -- "sus" _ "have" "sent" "My" "an" -- _ _ "gel" _ "to" "tes" -- "ti" -- "fy" "to" "you" "these" "things" "for" "the" "church" -- "es." "I" "am" "the" "Root" "and" _ "the" "Off" -- "spring" _ "of" "Da" -- "vid," _ "the" "bright" _ "morn" -- "ing" "star." "And" "the" "Spir" -- "it" "and" "the" "bride" "say," _ "Come!" "And" "let" "him" "who" "hears" "say," _ "Come!" "And" "let" "him" "who" "is" "thirst" -- "y" "come;" _ "let" "him" "who" "wills" "take" "the" "wa" -- _ _ "ter" "of" "life" "free" -- _ "ly."
+  \set ignoreMelismata = ##t "I" "Je" -- "sus" "have" "sent" "My" "an" -- _ _ "gel" _ "to" "tes" -- "ti" -- "fy" "to" "you" "these" "things" "for" "the" "church" -- "es." "I" "am" "the" "Root" "and" _ "the" "Off" -- "spring" "of" "Da" -- "vid," _ "the" "bright" _ "morn" -- "ing" "star." "And" "the" "Spir" -- "it" "and" "the" "bride" "say," _ "Come!" "And" "let" "him" "who" "hears" "say," _ "Come!" "And" "let" "him" "who" "is" "thirst" -- "y" "come;" _ "let" "him" "who" "wills" "take" "the" "wa" -- _ _ "ter" "of" "life" "free" -- _ "ly."
 }
 
 \score {

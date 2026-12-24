@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  fis'2 e'2 | d'4 b8[ a8~] a2 | b4 d'4 d'4 d'4 | e'8[ fis'8~ fis'8 e'8~] e'2 \break | fis'4 fis'4 e'8[ d'8] e'4 | d'8[ b8~ b8 a8~] a4 a4 | b4 d'4~ d'8[ cis'8~ cis'8 e'8] | d'1 \break | g'4 g'4 g'4 g'4 | g'8[ a'8~ a'8 b'8~] b'4 r8 d'8 | fis'8[ eis'8] fis'4 fis'4 fis'4 | fis'8([ e'8~ e'8) d'8~] d'2 \break | g'4 g'4 g'4 g'4 | g'8[ a'8~ a'8 b'8~] b'2 | r8 a8[ e'8 d'8] e'4 e'8[ d'8] | e'8([ d'8~ d'8) cis'8~(] cis'2~ | cis'1) \break | fis'2 e'2 | d'4 b8[ a8~] a2 | b4 d'4 d'4 d'4 | e'8[ fis'8~ fis'8 e'8~] e'2 \break | fis'4 fis'4 e'8[ d'8] e'4 | d'8[ b8~ b8 a8~] a4 a4 | b4 d'4~ d'8[ cis'8~ cis'8 e'8] | d'1 \bar "|."
+  fis'2 e'2 | d'4 b8[ a8~] a2 | b4 d'4 d'4 d'4 | e'8 fis'4 e'8~ e'2 \break | fis'4 fis'4 e'8[ d'8] e'4 | d'8 b4 a8~ a4 a4 | b4 d'4~ d'8 cis'4 e'8 | d'1 \break | g'4 g'4 g'4 g'4 | g'8 a'4 b'8~ b'4 r8 d'8 | fis'8[ eis'8] fis'4 fis'4 fis'4 | fis'8( e'4) d'8~ d'2 \break | g'4 g'4 g'4 g'4 | g'8 a'4 b'8~ b'2 | r8 a8[ e'8 d'8] e'4 e'8[ d'8] | e'8( d'4) cis'8~( cis'2~ | cis'1) \break | fis'2 e'2 | d'4 b8[ a8~] a2 | b4 d'4 d'4 d'4 | e'8 fis'4 e'8~ e'2 \break | fis'4 fis'4 e'8[ d'8] e'4 | d'8 b4 a8~ a4 a4 | b4 d'4~ d'8 cis'4 e'8 | d'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "F" -- "A" -- "I" -- "T" -- "H" -- _ "F" -- "U" -- "L" -- "N" -- "E" -- "S" -- _ "S" _ "In" "our" "char" -- "ac" -- "ter" "we" "be" -- _ "come" _ "Faith" -- "ful" "for" _ _ "God’s" "king" -- "dom." "In" "our" "per" -- "son" "we" _ "must" "be" _ "Re" -- "li" -- "a" -- "ble" "and" "trust" -- "wor" -- _ _ "thy" _ "Loy" -- "al" "and" "de" -- "pend" -- "a" -- _ _ "ble—" "That’s" "what" "it" "means" "to" "be" _ "FAITH" -- _ _ "FUL!" _ "F" -- "A" -- "I" -- "T" -- "H" -- _ "F" -- "U" -- "L" -- "N" -- "E" -- "S" -- _ "S" _ "In" "our" "char" -- "ac" -- "ter" "we" "be" -- _ "come" _ "Faith" -- "ful" "for" _ _ "God’s" "king" -- "dom."
+  \set ignoreMelismata = ##t "F" -- "A" -- "I" -- "T" -- "H" -- _ "F" -- "U" -- "L" -- "N" -- "E" -- "S" -- "S" _ "In" "our" "char" -- "ac" -- "ter" "we" "be" -- "come" _ "Faith" -- "ful" "for" _ "God’s" "king" -- "dom." "In" "our" "per" -- "son" "we" "must" "be" _ "Re" -- "li" -- "a" -- "ble" "and" "trust" -- "wor" -- _ "thy" _ "Loy" -- "al" "and" "de" -- "pend" -- "a" -- _ "ble—" "That’s" "what" "it" "means" "to" "be" _ "FAITH" -- _ "FUL!" _ "F" -- "A" -- "I" -- "T" -- "H" -- _ "F" -- "U" -- "L" -- "N" -- "E" -- "S" -- "S" _ "In" "our" "char" -- "ac" -- "ter" "we" "be" -- "come" _ "Faith" -- "ful" "for" _ "God’s" "king" -- "dom."
 }
 
 \score {

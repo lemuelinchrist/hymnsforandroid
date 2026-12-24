@@ -16,8 +16,9 @@
 <note xml:id="n4" pname="e" oct="4" dur="4">
 <verse n="1"><syl>to</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">D</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">D</harm>
+               </measure>
 <measure n="2"><staff n="1"><layer n="1">
 <note xml:id="n5" pname="f" oct="4" dur="4">
 <verse n="1"><syl>be</syl></verse></note>
@@ -28,7 +29,9 @@
 <note xml:id="n8" pname="f" oct="4" dur="8">
 <verse n="1"><syl>Be</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">Dmaj7</harm>
+               </measure>
 <measure n="3"><staff n="1"><layer n="1">
 <beam>
 <note xml:id="n9" pname="d" oct="4" dur="8">
@@ -51,16 +54,20 @@
 <verse n="1"><syl wordpos="i" con="d">an</syl></verse></note>
 </beam>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">D/F♯</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">D/F♯</harm>
+               </measure>
 <measure n="4"><staff n="1"><layer n="1">
 <note xml:id="n17" pname="e" oct="4" dur="2">
 <verse n="1"><syl wordpos="m" con="d">oth</syl></verse></note>
 <note xml:id="n18" pname="d" oct="4" dur="2">
 <verse n="1"><syl eol="1" wordpos="t">er.</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">A7</harm>
-<harm staff="1" tstamp="3" place="above">D</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">A7</harm>
+                  <harm staff="1" tstamp="3" place="above">D</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">A7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">D</harm>
+               </measure>
 <sb/>
 <measure n="5"><staff n="1"><layer n="1">
 <note xml:id="n19" pname="d" oct="4" dur="4">
@@ -72,7 +79,6 @@
 <note xml:id="n22" pname="e" oct="4" dur="4">
 <verse n="1"><syl wordpos="t">ly</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">D</harm>
 </measure>
 <measure n="6"><staff n="1"><layer n="1">
 <note xml:id="n23" pname="f" oct="4" dur="4">
@@ -84,7 +90,9 @@
 <note xml:id="n26" pname="f" oct="4" dur="8">
 <verse n="1"><syl>Be</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">Dmaj7</harm>
+               </measure>
 <measure n="7"><staff n="1"><layer n="1">
 <beam>
 <note xml:id="n27" pname="d" oct="4" dur="8">
@@ -107,16 +115,20 @@
 <verse n="1"><syl wordpos="i" con="d">an</syl></verse></note>
 </beam>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">D/F♯</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">D/F♯</harm>
+               </measure>
 <measure n="8"><staff n="1"><layer n="1">
 <note xml:id="n35" pname="e" oct="4" dur="2">
 <verse n="1"><syl wordpos="m" con="d">oth</syl></verse></note>
 <note xml:id="n36" pname="d" oct="4" dur="2">
 <verse n="1"><syl eol="1" wordpos="t">er.</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">A7</harm>
-<harm staff="1" tstamp="3" place="above">D</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">A7</harm>
+                  <harm staff="1" tstamp="3" place="above">D</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">A7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">D</harm>
+               </measure>
 <sb/>
 <measure n="9"><staff n="1"><layer n="1">
 <note xml:id="n37" pname="a" oct="4" dur="2">
@@ -126,7 +138,6 @@
 <note xml:id="n39" pname="e" oct="4" dur="4">
 <verse n="1"><syl>or</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">D</harm>
 </measure>
 <measure n="10"><staff n="1"><layer n="1">
 <note xml:id="n40" pname="f" oct="4" dur="4">
@@ -136,7 +147,9 @@
 <note xml:id="n42" pname="f" oct="4" dur="2">
 <verse n="1"><syl eol="1" wordpos="t">way</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">D/F♯</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">D/F♯</harm>
+               </measure>
 <measure n="11"><staff n="1"><layer n="1">
 <note xml:id="n43" pname="e" oct="4" dur="2">
 <verse n="1"><syl>When</syl></verse></note>
@@ -145,8 +158,11 @@
 <note xml:id="n45" pname="d" oct="4" dur="4">
 <verse n="1"><syl wordpos="t">one</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">Em</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">Em7</harm>
+                  <harm staff="1" tstamp="3" place="above">Em7/D</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">Em7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">Em7/D</harm>
+               </measure>
 <measure n="12"><staff n="1"><layer n="1">
 <note xml:id="n46" pname="e" oct="4" dur="4">
 <verse n="1"><syl>comes</syl></verse></note>
@@ -156,10 +172,12 @@
 <verse n="1"><syl eol="1">play,</syl></verse></note>
 <note xml:id="n49" pname="a" oct="4" dur="4"/>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">A7</harm>
-<harm staff="1" tstamp="3" place="above">D</harm>
 <slur startid="#n48" endid="#n49"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">A7</harm>
+                  <harm staff="1" tstamp="3" place="above">D</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">A7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">D</harm>
+               </measure>
 <sb/>
 <measure n="13"><staff n="1"><layer n="1">
 <note xml:id="n50" pname="a" oct="4" dur="2">
@@ -169,7 +187,6 @@
 <note xml:id="n52" pname="e" oct="4" dur="4">
 <verse n="1"><syl>for</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">D</harm>
 </measure>
 <measure n="14"><staff n="1"><layer n="1">
 <note xml:id="n53" pname="f" oct="4" dur="4">
@@ -181,7 +198,9 @@
 <note xml:id="n56" pname="f" oct="4" dur="8">
 <verse n="1"><syl>Be</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">Dmaj7</harm>
+               </measure>
 <measure n="15"><staff n="1"><layer n="1">
 <beam>
 <note xml:id="n57" pname="d" oct="4" dur="8">
@@ -204,16 +223,20 @@
 <verse n="1"><syl wordpos="i" con="d">an</syl></verse></note>
 </beam>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">D/F♯</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">D/F♯</harm>
+               </measure>
 <measure n="16" right="end"><staff n="1"><layer n="1">
 <note xml:id="n65" pname="e" oct="4" dur="2">
 <verse n="1"><syl wordpos="m" con="d">oth</syl></verse></note>
 <note xml:id="n66" pname="d" oct="4" dur="2">
 <verse n="1"><syl eol="1" wordpos="t">er.</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">A7</harm>
-<harm staff="1" tstamp="3" place="above">D</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">A7</harm>
+                  <harm staff="1" tstamp="3" place="above">D</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">A7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">D</harm>
+               </measure>
 </section></score></mdiv></body>
 <back><div type="verses">
 <lg label="2."><l>Greet a new friend with a grin!</l><l>Be tenderhearted, kind to one another.</l><l>“Join with us and come right in!”</l><l>Be tenderhearted, kind to one another.</l><l>This game has just begun!</l><l>We have space for every one;</l><l>Including more is fun.</l><l>Be tenderhearted, kind to one another.</l></lg>

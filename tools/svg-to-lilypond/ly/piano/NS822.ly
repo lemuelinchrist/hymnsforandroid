@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 c'4 d'4 e'8[ f'8~] | f'4 r8 f'8 \tuplet 3/2 { f'4 e'4 d'4 } | e'4 r8 a'8 g'2~ | g'2 r2 \break | r4 c'4 d'4 e'4 | f'4 f'8[ f'8~] f'8[ e'8] r8 d'8 | e'1 | r1 \break | r4 c'4 d'4 e'8[ f'8~] | f'4 r8 f'8 \tuplet 3/2 { f'4 e'4 d'4 } | e'4 r8 a'8 g'2~ | g'2 r2 \break | r4 c'4 d'4 e'4 | f'4 f'8[ f'8~(] f'8[ e'8)] d'4 | e'8[ e'8 e'8 e'8~] e'4. g'8 \break | f'8[ f'8 f'8 e'8] d'8[ c'8 b8 b8] | c'1 | r1 \break \bar ":|." | r4. a'8 a'4 a'4 | g'4 g'8[ g'8~] g'8 f'4. | r4. e'8 e'8[ d'8] e'4 | e'1 \break | r4 a'8[ a'8] a'4 a'8[ g'8~] | g'8[ g'8~ g'8 g'8] g'4 f'4 | f'4 e'2. | r1 \break | r4 a'8[ a'8] a'4 a'4 | b'4 b'8[ b'8~] b'8[ a'8] b'4 | c''1~ | c''2. r4 \break | r4 g'4~( g'8[ f'8 e'8 f'8~] | f'8)[ e'8~ e'8 c'8~] c'2 | r4 c'4 c'4 e'8[ d'8~] | d'1 \break | r4 g'4~( g'8[ f'8 e'8 f'8~] | f'8)[ e'8~ e'8 c'8~] c'2 | r4 c'4 f'8([ e'8~ e'8) d'8] | c'1 \bar "|."
+  r4 c'4 d'4 e'8[ f'8~] | f'4 r8 f'8 \tuplet 3/2 { f'4 e'4 d'4 } | e'4 r8 a'8 g'2~ | g'2 r2 \break | r4 c'4 d'4 e'4 | f'4 f'8[ f'8~] f'8[ e'8] r8 d'8 | e'1 | r1 \break | r4 c'4 d'4 e'8[ f'8~] | f'4 r8 f'8 \tuplet 3/2 { f'4 e'4 d'4 } | e'4 r8 a'8 g'2~ | g'2 r2 \break | r4 c'4 d'4 e'4 | f'4 f'8[ f'8~(] f'8[ e'8)] d'4 | e'8[ e'8 e'8 e'8~] e'4. g'8 \break | f'8[ f'8 f'8 e'8] d'8[ c'8 b8 b8] | c'1 | r1 \break \bar ":|." | r4. a'8 a'4 a'4 | g'4 g'8[ g'8~] g'8 f'4. | r4. e'8 e'8[ d'8] e'4 | e'1 \break | r4 a'8[ a'8] a'4 a'8[ g'8~] | g'8 g'4 g'8 g'4 f'4 | f'4 e'2. | r1 \break | r4 a'8[ a'8] a'4 a'4 | b'4 b'8[ b'8~] b'8[ a'8] b'4 | c''1~ | c''2. r4 \break | r4 g'4~( g'8[ f'8 e'8 f'8~] | f'8) e'4 c'8~ c'2 | r4 c'4 c'4 e'8[ d'8~] | d'1 \break | r4 g'4~( g'8[ f'8 e'8 f'8~] | f'8) e'4 c'8~ c'2 | r4 c'4 f'8( e'4) d'8 | c'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "Christ" "loved" "the" _ "church," "and" "gave" "Him" -- "self" "up" "for" "her," _ "He" "gave" "His" "per" -- "fect" "life" _ "up" "for" "her;" "Christ" "loved" "the" _ "church," "and" "gave" "Him" -- "self" "up" "for" "her" _ "That" "He" "might" "sanc" -- "ti" -- "fy" _ _ "her," "Cleans" -- "ing" "her" "by" _ "the" "wash" -- "ing" "of" "the" "wa" -- "ter" "in" "the" "Word." "Not" "hav" -- "ing" "spot" "or" "wrin" -- _ "kle—" "Or" "an" -- "y" "such" "things," "That" "she" "might" "be" "ho" -- _ "ly" _ "and" "with" -- "out" "blem" -- "ish," "That" "He" "might" "pre" -- "sent" "the" _ "church" "to" "Him" -- "self" _ "Glo" -- _ _ _ _ _ "ri" -- _ "ous," _ "Christ" "and" "the" "church," _ "Glo" -- _ _ _ _ _ "ri" -- _ "ous," _ "Christ" "and" _ _ "the" "church."
+  \set ignoreMelismata = ##t "Christ" "loved" "the" _ "church," "and" "gave" "Him" -- "self" "up" "for" "her," _ "He" "gave" "His" "per" -- "fect" "life" _ "up" "for" "her;" "Christ" "loved" "the" _ "church," "and" "gave" "Him" -- "self" "up" "for" "her" _ "That" "He" "might" "sanc" -- "ti" -- "fy" _ _ "her," "Cleans" -- "ing" "her" "by" _ "the" "wash" -- "ing" "of" "the" "wa" -- "ter" "in" "the" "Word." "Not" "hav" -- "ing" "spot" "or" "wrin" -- _ "kle—" "Or" "an" -- "y" "such" "things," "That" "she" "might" "be" "ho" -- _ "ly" "and" "with" -- "out" "blem" -- "ish," "That" "He" "might" "pre" -- "sent" "the" _ "church" "to" "Him" -- "self" _ "Glo" -- _ _ _ _ _ "ri" -- "ous," _ "Christ" "and" "the" "church," _ "Glo" -- _ _ _ _ _ "ri" -- "ous," _ "Christ" "and" _ "the" "church."
 }
 
 \score {

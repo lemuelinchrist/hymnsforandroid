@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 b'8[ b'8~] b'4 b'8[ a'8~] | a'8 g'4. g'8[ a'8~ a'8 g'8~] | g'4. e'8~( e'2~ | e'1 \break | d'2) r4 b'4 | a'8[ g'8~ g'8 g'8~] g'4 a'4 | g'1~ | g'1~ \break | g'8 r8 d'8[ d'8~] d'8[ e'8~ e'8 g'8~] | g'8 e'4. d'8[ c'8~ c'8 d'8~] | d'1~ | d'2 r2 \break | r2 b'8 b'4. | a'8( g'4.) g'4 a'8[ g'8~] | g'8 e'4.~( e'2~ | e'1 \break | d'2) r4 fis'8[ fis'8~] | fis'8[ g'8~ g'8 fis'8~] fis'4 d'4 | e'2~( e'8[ d'8] c'4) | d'1 \break | r4 fis'8[ fis'8~] fis'8[ fis'8~ fis'8 g'8~(] | g'8[ e'8~ e'8 d'8~] d'4) e'4 | d'1~ | d'2 r2 \break | r2 a'8 a'4. | a'4 b'8[ c''8~] c''4 a'4 | b'2. a'8([ g'8~] | g'4) g'2.~ \break | g'2 r4 b'4 | a'8( g'4.~ g'4) a'4~ | a'4 g'2.~ | g'2 r2 \bar "|."
+  r4 b'8[ b'8~] b'4 b'8[ a'8~] | a'8 g'4. g'8 a'4 g'8~ | g'4. e'8~( e'2~ | e'1 \break | d'2) r4 b'4 | a'8 g'4 g'8~ g'4 a'4 | g'1~ | g'1~ \break | g'8 r8 d'8[ d'8~] d'8 e'4 g'8~ | g'8 e'4. d'8 c'4 d'8~ | d'1~ | d'2 r2 \break | r2 b'8 b'4. | a'8( g'4.) g'4 a'8[ g'8~] | g'8 e'4.~( e'2~ | e'1 \break | d'2) r4 fis'8[ fis'8~] | fis'8 g'4 fis'8~ fis'4 d'4 | e'2~( e'8[ d'8] c'4) | d'1 \break | r4 fis'8[ fis'8~] fis'8 fis'4 g'8~( | g'8 e'4 d'8~ d'4) e'4 | d'1~ | d'2 r2 \break | r2 a'8 a'4. | a'4 b'8[ c''8~] c''4 a'4 | b'2. a'8([ g'8~] | g'4) g'2.~ \break | g'2 r4 b'4 | a'8( g'4.~ g'4) a'4~ | a'4 g'2.~ | g'2 r2 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "It" "is" _ "Je" -- "ho" -- _ "vah’s" "lov" -- "ing" -- _ "kind" -- _ "ness" _ _ _ "That" "we" "are" _ "not" _ "con" -- "sumed," _ _ "For" "His" _ "com" -- _ "pas" -- _ "sions" "do" "not" _ "fail;" _ _ "They" "are" "new" _ "ev" -- "ery" "morn" -- _ "ing." _ _ _ "Je" -- "ho" -- _ "vah" _ "is" _ "my" "por" -- _ _ _ "tion;" "there" -- "fore" _ "I" _ "hope" _ _ _ _ _ "in" "Him." _ "He" "is" "good" "to" "those" _ "who" "wait" "on" _ _ "Him," _ "who" "wait" _ _ "on" _ "Him." _
+  \set ignoreMelismata = ##t "It" "is" _ "Je" -- "ho" -- _ "vah’s" "lov" -- "ing" -- "kind" -- _ "ness" _ _ _ "That" "we" "are" "not" _ "con" -- "sumed," _ _ "For" "His" _ "com" -- "pas" -- _ "sions" "do" "not" "fail;" _ _ "They" "are" "new" _ "ev" -- "ery" "morn" -- _ "ing." _ _ _ "Je" -- "ho" -- _ "vah" "is" _ "my" "por" -- _ _ _ "tion;" "there" -- "fore" _ "I" "hope" _ _ _ _ "in" "Him." _ "He" "is" "good" "to" "those" _ "who" "wait" "on" _ _ "Him," _ "who" "wait" _ _ "on" _ "Him." _
 }
 
 \score {

@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  g'4 f'4 | g'2. bes'4 | bes'4. aes'8~ aes'4 g'4 | f'4. ees'8~ ees'4 c'4 | ees'2 g'4 f'4 | g'2. bes'4 | c''4.( bes'8~ bes'4 g'4) | f'1~ \break | f'2 g'4 bes'4 | c''4. c''8~ c''4 c''4 | bes'4~ bes'4 g'4 f'4 | g'4. g'8~ g'4 f'4 | ees'2 ees'4 f'4 | g'4 g'4 g'4 g'4 | f'4 f'4 g'4 f'4 | ees'1~ \break | ees'2 g'4 bes'4^\markup { \box \bold "Chorus" } | bes'2. bes'4 | c''2 c''2 | bes'2. g'4 | f'2 g'4 bes'4 | bes'2. bes'4 | c''2 bes'2 | ees''4. ees''8~ ees''4 c''4 \break | bes'2 g'4 f'4 | g'2. bes'4 | bes'2 aes'2 | g'4. g'8~ g'4 f'4 | ees'2 ees'4 f'4 | g'1 | f'2 g'4 f'4 | ees'1~ | ees'2 r2 \bar "|."
+  g'4 f'4 | g'2. bes'4 | bes'4. aes'8~ aes'4 g'4 | f'4. ees'8~ ees'4 c'4 | ees'2 g'4 f'4 | g'2. bes'4 | c''4.( bes'8~ bes'4 g'4) | f'1~ \break | f'2 g'4 bes'4 | c''4. c''8~ c''4 c''4 | bes'2 g'4 f'4 | g'4. g'8~ g'4 f'4 | ees'2 ees'4 f'4 | g'4 g'4 g'4 g'4 | f'4 f'4 g'4 f'4 | ees'1~ \break | ees'2 g'4 bes'4 ^\markup { \box \bold "Chorus" } | bes'2. bes'4 | c''2 c''2 | bes'2. g'4 | f'2 g'4 bes'4 | bes'2. bes'4 | c''2 bes'2 | ees''4. ees''8~ ees''4 c''4 \break | bes'2 g'4 f'4 | g'2. bes'4 | bes'2 aes'2 | g'4. g'8~ g'4 f'4 | ees'2 ees'4 f'4 | g'1 | f'2 g'4 f'4 | ees'1~ | ees'2 r2 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "There" "is" "now" "then" "no" "con" -- _ "dem" -- "na" -- _ "tion" "to" "those" "Who" "are" "in" "Christ" "Je" -- _ _ _ "sus." _ "For" "the" "law" "of" _ "the" _ "Spir" -- "it" "of" "life" "has" _ "freed" "me" "In" "Christ" "Je" -- "sus" "from" "the" "law" "of" "sin" "and" "death." _ \set stanza = "(C)" "For" "the" "mind" "set" "on" "the" "flesh" "is" "death," "But" "the" "mind" "set" "on" "the" "spir" -- "it" _ "is" "life." "So" "I" "will" "walk" "in" "the" "Spir" -- "it" _ "to" -- "day," "Be" -- "ing" "filled" "with" "life" "and" "peace!" _
+  \set ignoreMelismata = ##t \set stanza = "1." "There" "is" "now" "then" "no" "con" -- _ "dem" -- "na" -- _ "tion" "to" "those" "Who" "are" "in" "Christ" "Je" -- _ _ _ "sus." _ "For" "the" "law" "of" _ "the" "Spir" -- "it" "of" "life" "has" _ "freed" "me" "In" "Christ" "Je" -- "sus" "from" "the" "law" "of" "sin" "and" "death." _ \set stanza = "(C)" "For" "the" "mind" "set" "on" "the" "flesh" "is" "death," "But" "the" "mind" "set" "on" "the" "spir" -- "it" _ "is" "life." "So" "I" "will" "walk" "in" "the" "Spir" -- "it" _ "to" -- "day," "Be" -- "ing" "filled" "with" "life" "and" "peace!" _
 }
 
 \score {

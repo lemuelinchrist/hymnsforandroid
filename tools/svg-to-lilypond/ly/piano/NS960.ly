@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  c''8[ bes'8 aes'8] c'4 aes'8 | aes'4.( g'4.) | des''8[ c''8 bes'8] ees'4 bes'8 | bes'4.( aes'4.) \break | c''8[ bes'8 aes'8] c'4 bes'8 | aes'4.( g'4) aes'8 | bes'4 des''8 c''4 bes'8 | aes'4. r4 aes'8 \break | g'4 aes'8 bes'4 b'8 | c''4.( aes'4) c''8 | ees''4 c''8 bes'4 f'8 | bes'4.~ bes'4 ees'8 \break | f'4 g'8 aes'4 des''8 | c''4.( aes'4) c''8 | bes'4 f'8 g'4 bes'8 \break | aes'4.~ aes'4 aes'8^\markup { \box \bold "Chorus" } | g'4 g'8 g'8[ aes'8 bes'8] | bes'8 aes'4~ aes'4 c''8 \break | ees''4 c''8 bes'4 f'8 | g'4( aes'8 bes'4)^\fermata ees'8 | c''4 c''8 aes'8([ bes'8) c''8] \break | des''4 d''8 ees''4^\fermata des''8 | c''8[ aes'8 ees'8] f'4 bes'8 | aes'4.~ aes'4. \bar "|."
+  c''8[ bes'8 aes'8] c'4 aes'8 | aes'4.( g'4.) | des''8[ c''8 bes'8] ees'4 bes'8 | bes'4.( aes'4.) \break | c''8[ bes'8 aes'8] c'4 bes'8 | aes'4.( g'4) aes'8 | bes'4 des''8 c''4 bes'8 | aes'4. r4 aes'8 \break | g'4 aes'8 bes'4 b'8 | c''4.( aes'4) c''8 | ees''4 c''8 bes'4 f'8 | bes'4.~ bes'4 ees'8 \break | f'4 g'8 aes'4 des''8 | c''4.( aes'4) c''8 | bes'4 f'8 g'4 bes'8 \break | aes'4.~ aes'4 aes'8 ^\markup { \box \bold "Chorus" } | g'4 g'8 g'8[ aes'8 bes'8] | bes'8 aes'4~ aes'4 c''8 \break | ees''4 c''8 bes'4 f'8 | g'4( aes'8 bes'4)^\fermata ees'8 | c''4 c''8 aes'8([ bes'8) c''8] \break | des''4 d''8 ees''4^\fermata des''8 | c''8[ aes'8 ees'8] f'4 bes'8 | aes'2. \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "If" "Thou" "wouldst" "deal" "with" "me," _ "How" "could" "my" "hands" "con" -- "tend?" _ "If" "Thou" "re" -- "sist" "with" "might," _ "What" "heart" "could" "e’er" "with" -- "stand?" "Shall" "he" "who’s" "mold" -- "ed" "say:" _ "Why" "didst" "Thou" "thus" "make" "me?" _ "Though" "Ja" -- "cob" "strive" "and" "wrest," _ "E" -- "ven" -- "tual" -- "ly" "he’ll" "see:" _ \set stanza = "(C)" "What" "depth" "of" "wis" -- "dom" "and" "knowl" -- "edge," _ "His" "ways" "un" -- "trace" -- "a" -- "ble!" _ _ "I" "rest" "my" -- "self" _ "in" "Thy" "wise" "hand," "Most" "sov’" -- "reign" "and" "most" "faith" -- "ful!" _
+  \set ignoreMelismata = ##t \set stanza = "1." "If" "Thou" "wouldst" "deal" "with" "me," _ "How" "could" "my" "hands" "con" -- "tend?" _ "If" "Thou" "re" -- "sist" "with" "might," _ "What" "heart" "could" "e’er" "with" -- "stand?" "Shall" "he" "who’s" "mold" -- "ed" "say:" _ "Why" "didst" "Thou" "thus" "make" "me?" _ "Though" "Ja" -- "cob" "strive" "and" "wrest," _ "E" -- "ven" -- "tual" -- "ly" "he’ll" "see:" _ \set stanza = "(C)" "What" "depth" "of" "wis" -- "dom" "and" "knowl" -- "edge," _ "His" "ways" "un" -- "trace" -- "a" -- "ble!" _ _ "I" "rest" "my" -- "self" _ "in" "Thy" "wise" "hand," "Most" "sov’" -- "reign" "and" "most" "faith" -- "ful!"
 }
 
 \score {

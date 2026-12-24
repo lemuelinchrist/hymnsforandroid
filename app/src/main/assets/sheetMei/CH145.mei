@@ -4,7 +4,7 @@
 <title type="subordinate">Scriptures for Singing</title>
 </titleStmt><pubStmt><identifier type="hymn">CH145</identifier><identifier type="number"></identifier></pubStmt></fileDesc></meiHead>
 <music><body><mdiv><score>
-<scoreDef key.sig="4f" meter.count="4" meter.unit="4" meter.sym="common" midi.bpm="110"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
+<scoreDef key.sig="4f" meter.count="4" meter.unit="4" meter.sym="common"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
 <section>
 <measure n="1"><staff n="1"><layer n="1">
 <note xml:id="n1" pname="e" oct="4" dur="8">
@@ -21,8 +21,9 @@
 <verse n="1"><syl>hid</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">A♭</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">A♭</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">A♭</harm>
+               </measure>
 <measure n="2"><staff n="1"><layer n="1">
 <note xml:id="n7" pname="c" oct="5" dur="4">
 <verse n="1"><syl>in</syl></verse></note>
@@ -31,7 +32,9 @@
 <note xml:id="n9" pname="a" oct="4" dur="2">
 <verse n="1"><syl eol="1">heart!</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">A♭/C</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">A♭/C</harm>
+               </measure>
 <measure n="3"><staff n="1"><layer n="1">
 <note xml:id="n10" pname="e" oct="4" dur="8">
 <verse n="1"><syl>God’s</syl></verse></note>
@@ -47,7 +50,9 @@
 <verse n="1"><syl>hid</syl></verse></note>
 </beam>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">A♭</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">A♭maj7</harm>
+               </measure>
 <measure n="4"><staff n="1"><layer n="1">
 <note xml:id="n16" pname="e" oct="4" dur="4">
 <verse n="1"><syl>in</syl></verse></note>
@@ -56,8 +61,11 @@
 <note xml:id="n18" pname="d" oct="4" dur="2">
 <verse n="1"><syl eol="1">heart!</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">E♭</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">E♭sus4</harm>
+                  <harm staff="1" tstamp="3" place="above">E♭7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">E♭7sus4</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">E♭7</harm>
+               </measure>
 <sb/>
 <measure n="5"><staff n="1"><layer n="1">
 <note xml:id="n19" pname="d" oct="4" dur="8">
@@ -74,8 +82,11 @@
 <verse n="1"><syl wordpos="i" con="d">E</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">E♭7</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">E♭sus4</harm>
+                  <harm staff="1" tstamp="3" place="above">E♭7/G</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">E♭7sus4</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">E♭7/G</harm>
+               </measure>
 <measure n="6"><staff n="1"><layer n="1">
 <note xml:id="n25" pname="a" oct="4" dur="8">
 <verse n="1"><syl wordpos="m" con="d">lev</syl></verse></note>
@@ -91,58 +102,56 @@
 <verse n="1"><syl>so</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">A♭</harm>
-<harm staff="1" tstamp="3" place="above">Fm</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">A♭</harm>
+                  <harm staff="1" tstamp="3" place="above">Fm7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">A♭</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">Fm7</harm>
+               </measure>
 <sb/>
 <measure n="7"><staff n="1"><layer n="1">
-<beam>
 <note xml:id="n31" pname="b" oct="3" dur="8">
 <verse n="1"><syl wordpos="i" con="d">hap</syl></verse></note>
-<note xml:id="n32" pname="f" oct="4" dur="8">
+<note xml:id="n32" pname="f" oct="4" dur="4">
 <verse n="1"><syl eol="1" wordpos="t">py!</syl></verse></note>
-<note xml:id="n33" pname="f" oct="4" dur="8"/>
-<note xml:id="n34" pname="f" oct="4" dur="8">
+<note xml:id="n33" pname="f" oct="4" dur="8">
 <verse n="1"><syl>God’s</syl></verse></note>
-</beam>
-<beam>
-<note xml:id="n35" pname="g" oct="3" dur="8">
+<note xml:id="n34" pname="g" oct="3" dur="8">
 <verse n="1"><syl>Word’s</syl></verse></note>
-<note xml:id="n36" pname="e" oct="4" dur="8">
+<note xml:id="n35" pname="e" oct="4" dur="4">
 <verse n="1"><syl>in</syl></verse></note>
-<note xml:id="n37" pname="e" oct="4" dur="8"/>
-<note xml:id="n38" pname="e" oct="4" dur="8">
+<note xml:id="n36" pname="e" oct="4" dur="8">
 <verse n="1"><syl>my</syl></verse></note>
-</beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">B♭m</harm>
-<harm staff="1" tstamp="3" place="above">E♭</harm>
-<tie startid="#n32" endid="#n33"/>
-<tie startid="#n36" endid="#n37"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">B♭m7</harm>
+                  <harm staff="1" tstamp="3" place="above">E♭7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">B♭m7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">E♭7</harm>
+               </measure>
 <measure n="8" right="end"><staff n="1"><layer n="1">
-<note xml:id="n39" pname="a" oct="3" dur="4">
+<note xml:id="n37" pname="a" oct="3" dur="4">
 <verse n="1"><syl eol="1">heart!</syl></verse></note>
 <beam>
-<note xml:id="n40" pname="e" oct="4" dur="8" dots="1">
+<note xml:id="n38" pname="e" oct="4" dur="8" dots="1">
 <verse n="1"><syl wordpos="i" con="d">Grow</syl></verse></note>
-<note xml:id="n41" pname="f" oct="4" dur="16">
+<note xml:id="n39" pname="f" oct="4" dur="16">
 <verse n="1"><syl wordpos="t">ing!</syl></verse></note>
 </beam>
 <beam>
-<note xml:id="n42" pname="e" oct="4" dur="8">
+<note xml:id="n40" pname="e" oct="4" dur="8">
 <verse n="1"><syl wordpos="i" con="d">Grow</syl></verse></note>
-<note xml:id="n43" pname="d" oct="4" dur="8">
+<note xml:id="n41" pname="d" oct="4" dur="8">
 <verse n="1"><syl wordpos="t">ing!</syl></verse></note>
-<note xml:id="n44" pname="c" oct="4" dur="8">
+<note xml:id="n42" pname="c" oct="4" dur="8">
 <verse n="1"><syl wordpos="i" con="d">Grow</syl></verse></note>
-<note xml:id="n45" pname="b" oct="3" dur="8">
+<note xml:id="n43" pname="b" oct="3" dur="8">
 <verse n="1"><syl eol="1" wordpos="t">ing!</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">A♭</harm>
-<harm staff="1" tstamp="3" place="above">E♭7</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">A♭</harm>
+                  <harm staff="1" tstamp="3" place="above">E♭7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">A♭</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">E♭7</harm>
+               </measure>
 </section></score></mdiv></body>
 <back><div type="verses">
 <lg label="2."><l>God’s Word is hidden in my heart!</l><l>God’s Word is hidden in my heart!</l><l>My heart is the good ground so</l><l>The Word of God can grow in me.</l><l>Growing! Growing! Growing!</l></lg>

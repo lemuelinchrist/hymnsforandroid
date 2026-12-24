@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  ees'4. bes8 ees'4 f'8[ g'8~] | g'8 ees'4.~ ees'4 r8 bes8 | c'8[ ees'8~ ees'8 f'8~] f'4 ees'8[ bes8~] | bes2 r2 \break | ees'4. bes8 ees'4 f'8[ g'8~] | g'2. ees'8[ ees'8] | aes'2~ aes'8[ g'8 aes'8 bes'8] | f'1 \break | ees'4. bes8 ees'4 f'8[ g'8~] | g'8 ees'4.~ ees'4 r8 bes8 | c'8[ ees'8~ ees'8 f'8~] f'4 ees'8[ bes8~] | bes2 r2 \break | ees'4. bes8 ees'4 f'8[ g'8~] | g'2. ees'8[ ees'8] | aes'2~ aes'8[ g'8 aes'8 bes'8] | bes'2. bes'4 \break | c''2. ees''4 | d''4.( c''8~ c''4) bes'8[ aes'8] | g'2 aes'8[ bes'8~ bes'8 ees'8~] | ees'1 \break | aes'2. aes'8[ g'8] | f'4. d'8~ d'4 aes'4 | aes'4. g'8~ g'4 f'4 \break | g'4. bes'8~ bes'4 aes'8[ bes'8] | c''2. bes'8[ aes'8] | g'2 aes'8[ bes'8~ bes'8 ees'8~] | ees'1 \break | aes'2. aes'8[ g'8] | f'4. bes8~ bes4 aes'4 | aes'4. g'8~ g'4 f'4 | f'4. ees'8~ ees'2~ | ees'2. r4 \bar "|."
+  ees'4. bes8 ees'4 f'8[ g'8~] | g'8 ees'4.~ ees'4 r8 bes8 | c'8 ees'4 f'8~ f'4 ees'8[ bes8~] | bes2 r2 \break | ees'4. bes8 ees'4 f'8[ g'8~] | g'2. ees'8[ ees'8] | aes'2~ aes'8[ g'8 aes'8 bes'8] | f'1 \break | ees'4. bes8 ees'4 f'8[ g'8~] | g'8 ees'4.~ ees'4 r8 bes8 | c'8 ees'4 f'8~ f'4 ees'8[ bes8~] | bes2 r2 \break | ees'4. bes8 ees'4 f'8[ g'8~] | g'2. ees'8[ ees'8] | aes'2~ aes'8[ g'8 aes'8 bes'8] | bes'2. bes'4 \break | c''2. ees''4 | d''4.( c''8~ c''4) bes'8[ aes'8] | g'2 aes'8 bes'4 ees'8~ | ees'1 \break | aes'2. aes'8[ g'8] | f'4. d'8~ d'4 aes'4 | aes'4. g'8~ g'4 f'4 \break | g'4. bes'8~ bes'4 aes'8[ bes'8] | c''2. bes'8[ aes'8] | g'2 aes'8 bes'4 ees'8~ | ees'1 \break | aes'2. aes'8[ g'8] | f'4. bes8~ bes4 aes'4 | aes'4. g'8~ g'4 f'4 | f'4. ees'8~ ees'2~ | ees'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "And" "do" "not" "be" "fash" -- _ "ioned" _ "ac" -- "cord" -- "ing" _ "to" _ "this" "age," _ "but" "be" "trans" -- "formed" "by" _ "the" "re" -- "new" -- _ "ing" "of" "the" "mind," "And" "do" "not" "be" "fash" -- _ "ioned" _ "ac" -- "cord" -- "ing" _ "to" _ "this" "age," _ "but" "be" "trans" -- "formed" "by" _ "the" "re" -- "new" -- _ "ing" "of" "the" "mind" "that" "you" "may" "prove" _ _ "what" "the" "will" "of" "God" _ "is," _ "that" "which" "is" "good" "and" _ "well" "pleas" -- "ing" _ "and" "per" -- "fect." _ "You" "may" "prove" "what" "the" "will" "of" "God" _ "is," _ "that" "which" "is" "good" "and" _ "well" "pleas" -- "ing" _ "and" "per" -- "fect." _ _
+  \set ignoreMelismata = ##t "And" "do" "not" "be" "fash" -- _ "ioned" _ "ac" -- "cord" -- "ing" "to" _ "this" "age," _ "but" "be" "trans" -- "formed" "by" _ "the" "re" -- "new" -- _ "ing" "of" "the" "mind," "And" "do" "not" "be" "fash" -- _ "ioned" _ "ac" -- "cord" -- "ing" "to" _ "this" "age," _ "but" "be" "trans" -- "formed" "by" _ "the" "re" -- "new" -- _ "ing" "of" "the" "mind" "that" "you" "may" "prove" _ _ "what" "the" "will" "of" "God" "is," _ "that" "which" "is" "good" "and" _ "well" "pleas" -- "ing" _ "and" "per" -- "fect." _ "You" "may" "prove" "what" "the" "will" "of" "God" "is," _ "that" "which" "is" "good" "and" _ "well" "pleas" -- "ing" _ "and" "per" -- "fect." _ _
 }
 
 \score {

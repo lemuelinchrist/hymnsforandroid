@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  d'8[ c'8] | bes4. bes8 bes'4. a'8 | a'4 g'4~ g'4 g'8[ g'8] | f'4. d'8 d'4 c'8([ bes8)] | c'2. d'8[ c'8] \break | bes4. bes8 bes'4. a'8 | a'4 g'4~ g'4 g'8[ g'8] | f'4. d'8 c'4 bes8[ c'8] | d'2. g'4 | f'4. d'8 c'4. bes8 \break | bes2. f'8[ f'8]^\markup { \box \bold "Chorus" } | bes'4. bes'8 c''4. c''8 | d''2. f'4 | bes'4. bes'8 c''2 | d''2. d''8([ c''8)] \break | bes'4. a'8 g'4 bes'8[ g'8] | f'4.( d'8) d'4 d'8[ c'8] | bes8[ bes'8~ bes'8 d'8] c'4. bes8 | bes2. r4 \bar "|."
+  d'8[ c'8] | bes4. bes8 bes'4. a'8 | a'4 g'4~ g'4 g'8[ g'8] | f'4. d'8 d'4 c'8([ bes8)] | c'2. d'8[ c'8] \break | bes4. bes8 bes'4. a'8 | a'4 g'4~ g'4 g'8[ g'8] | f'4. d'8 c'4 bes8[ c'8] | d'2. g'4 | f'4. d'8 c'4. bes8 \break | bes2. f'8[ f'8] ^\markup { \box \bold "Chorus" } | bes'4. bes'8 c''4. c''8 | d''2. f'4 | bes'4. bes'8 c''2 | d''2. d''8([ c''8)] \break | bes'4. a'8 g'4 bes'8[ g'8] | f'4.( d'8) d'4 d'8[ c'8] | bes8 bes'4 d'8 c'4. bes8 | bes2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Great" -- "ly" "I" "re" -- "joiced" "in" "the" "Lord," _ "Be" -- "cause" "your" "think" -- "ing" "for" _ "me" "Now" "at" "length" "a" -- "new" "has" "blos" -- "somed," _ "Which" "you" "had" "in" -- "deed" "tak" -- "en" "thought," "But" "lacked" "oppor" -- "tu" -- "ni" -- "ty." \set stanza = "(C)" "Not" "by" "lack" "so" "that" "I" "speak," "But" "Christ" "my" "se" -- "cret," "For" _ "I" "have" "learned" "in" "what" -- "ev" -- _ "er" "cir" -- "cum" -- "stanc" -- "es" _ "To" "be" "con" -- "tent."
+  \set ignoreMelismata = ##t \set stanza = "1." "Great" -- "ly" "I" "re" -- "joiced" "in" "the" "Lord," _ "Be" -- "cause" "your" "think" -- "ing" "for" _ "me" "Now" "at" "length" "a" -- "new" "has" "blos" -- "somed," _ "Which" "you" "had" "in" -- "deed" "tak" -- "en" "thought," "But" "lacked" "oppor" -- "tu" -- "ni" -- "ty." \set stanza = "(C)" "Not" "by" "lack" "so" "that" "I" "speak," "But" "Christ" "my" "se" -- "cret," "For" _ "I" "have" "learned" "in" "what" -- "ev" -- _ "er" "cir" -- "cum" -- "stanc" -- "es" "To" "be" "con" -- "tent."
 }
 
 \score {

@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  ees'2 ees'2 | ees'2. d'8[ ees'8~] | ees'4 c'2.~ | c'1 | aes'2 g'2 | f'2 ees'4 g'8[ f'8~] | f'1~ | f'1 \break | ees'2 ees'2 | ees'2. d'8[ ees'8~] | ees'4 c'2.~ | c'1 | aes'2 g'2 | f'2( ees'4) g'8[ f'8~] | f'1~ | f'1 \break | r4 bes'4~( bes'8 g'4.) | ees'2 ees'4 ees'4 | aes'4. aes'8~ aes'8 c''4. | bes'4. g'8 g'4 aes'8([ bes'8)] \break | bes'2 g'8([ f'8~ f'8) ees'8~] | ees'2 f'4 g'8[ aes'8~] | aes'4 g'8[ f'8~] f'8[ ees'8~ ees'8 f'8~] | f'4 f'4 g'8[ aes'8~ aes'8 bes'8~] \break | bes'8[ bes'8~ bes'8 g'8~] g'8[ f'8~ f'8 ees'8~] | ees'2. ees'4 | aes'4. aes'8~ aes'8[ c''8~ c''8 bes'8~] | bes'4. g'8 g'4 aes'4 \break | bes'2( d''4.) c''8~ | c''2 bes'4 d''4~ | d''4 c''4~( c''8[ aes'8~ aes'8 f'8~] | f'2) d'4 f'8[ f'8~] | f'4 ees'2.~ | ees'2. r4 \bar "|."
+  ees'2 ees'2 | ees'2. d'8[ ees'8~] | ees'4 c'2.~ | c'1 | aes'2 g'2 | f'2 ees'4 g'8[ f'8~] | f'1~ | f'1 \break | ees'2 ees'2 | ees'2. d'8[ ees'8~] | ees'4 c'2.~ | c'1 | aes'2 g'2 | f'2( ees'4) g'8[ f'8~] | f'1~ | f'1 \break | r4 bes'4~( bes'8 g'4.) | ees'2 ees'4 ees'4 | aes'4. aes'8~ aes'8 c''4. | bes'4. g'8 g'4 aes'8([ bes'8)] \break | bes'2 g'8( f'4) ees'8~ | ees'2 f'4 g'8[ aes'8~] | aes'4 g'8[ f'8~] f'8 ees'4 f'8~ | f'4 f'4 g'8 aes'4 bes'8~ \break | bes'8 bes'4 g'8~ g'8 f'4 ees'8~ | ees'2. ees'4 | aes'4. aes'8~ aes'8 c''4 bes'8~ | bes'4. g'8 g'4 aes'4 \break | bes'2( d''4.) c''8~ | c''2 bes'4 d''4~ | d''4 c''4~( c''8 aes'4 f'8~ | f'2) d'4 f'8[ f'8~] | f'4 ees'2.~ | ees'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "I" "have" "fought" "the" "good" _ "fight;" _ "I" "have" "fin" -- "ished" "the" _ "course;" _ "I" "have" "fought" "the" "good" _ "fight;" _ "I" "have" "kept" _ "the" "faith." _ _ \set stanza = "2." "Hence" -- _ _ "forth" "there" "is" "laid" "up" _ "for" "me" "The" "crown" "of" _ "righ" -- _ "teous" -- _ "ness," _ "Which" "the" "Lord," _ "the" "Righ" -- _ _ "teous" "Judge," _ "Will" "re" -- "com" -- _ "pense" _ "me" _ "in" _ "that" _ "day," _ "And" "not" "on" -- _ "ly" _ "me" _ "But" "al" -- "so" "all" _ "those" _ "who" "have" _ "loved" _ _ _ _ _ "His" "ap" -- "pear" -- _ "ing." _
+  \set ignoreMelismata = ##t \set stanza = "1." "I" "have" "fought" "the" "good" _ "fight;" _ "I" "have" "fin" -- "ished" "the" _ "course;" _ "I" "have" "fought" "the" "good" _ "fight;" _ "I" "have" "kept" _ "the" "faith." _ _ \set stanza = "2." "Hence" -- _ _ "forth" "there" "is" "laid" "up" _ "for" "me" "The" "crown" "of" _ "righ" -- _ "teous" -- "ness," _ "Which" "the" "Lord," _ "the" "Righ" -- _ "teous" "Judge," _ "Will" "re" -- "com" -- "pense" _ "me" "in" _ "that" "day," _ "And" "not" "on" -- _ "ly" "me" _ "But" "al" -- "so" "all" _ "those" _ "who" "have" _ "loved" _ _ _ _ "His" "ap" -- "pear" -- _ "ing." _
 }
 
 \score {

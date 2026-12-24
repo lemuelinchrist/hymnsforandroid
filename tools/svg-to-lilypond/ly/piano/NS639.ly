@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  a'8 a'8[ g'8 fis'8 e'8(] | e'2.~ e'8)[ a8] | b4 d'8[ b8] d'4 fis'8[ fis'8~] | fis'8 e'4.~ e'2 \break | r4. a'8 a'8[ g'8 fis'8 e'8~(] | e'2.~ e'8)[ fis'8] | g'8[ g'8~ g'8 d'8] g'4 b'8[ b'8~] | b'8 a'4.~ a'2 \break | r4. b'8 b'8[ cis''8 d''8 cis''8~] | cis''8 a'4.~ a'4 fis'8[ g'8] | a'4. b'8 a'4 fis'4 | b'1 \break | r4. g'8 g'8[ fis'8 e'8 cis'8~] | cis'1 | r4. g'8 g'8[ fis'8 e'8 cis'8~] | cis'1 \break | r4. g'8 g'8[ fis'8 e'8 cis'8~] | cis'2. e'8[ d'8~] | d'1~ | d'1 \bar "|."
+  a'8 a'8[ g'8 fis'8 e'8(] | e'2.~ e'8)[ a8] | b4 d'8[ b8] d'4 fis'8[ fis'8~] | fis'8 e'4.~ e'2 \break | r4. a'8 a'8[ g'8 fis'8 e'8~(] | e'2.~ e'8)[ fis'8] | g'8 g'4 d'8 g'4 b'8[ b'8~] | b'8 a'4.~ a'2 \break | r4. b'8 b'8[ cis''8 d''8 cis''8~] | cis''8 a'4.~ a'4 fis'8[ g'8] | a'4. b'8 a'4 fis'4 | b'1 \break | r4. g'8 g'8[ fis'8 e'8 cis'8~] | cis'1 | r4. g'8 g'8[ fis'8 e'8 cis'8~] | cis'1 \break | r4. g'8 g'8[ fis'8 e'8 cis'8~] | cis'2. e'8[ d'8~] | d'1~ | d'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "I" "need" "a" "new" "heart" _ _ "So" "God" "gave" "His" "Spir" -- "it" "to" _ "me," _ "I" "need" "a" "new" "start" _ _ "Each" "morn" -- "ing," _ "dear" "Lord," "re" -- "new" _ "me;" _ "He" "saves" "and" "re" -- "vives" _ "me," _ "Mak" -- "ing" "home" "in" "all" "our" "hearts," "I" "need" "a" "new" "heart...." _ "I" "need" "a" "new" "start...." _ "I" "need" "a" "new" "heart," _ "to" -- "day!" _ _
+  \set ignoreMelismata = ##t \set stanza = "1." "I" "need" "a" "new" "heart" _ _ "So" "God" "gave" "His" "Spir" -- "it" "to" _ "me," _ "I" "need" "a" "new" "start" _ _ "Each" "morn" -- "ing," "dear" "Lord," "re" -- "new" _ "me;" _ "He" "saves" "and" "re" -- "vives" _ "me," _ "Mak" -- "ing" "home" "in" "all" "our" "hearts," "I" "need" "a" "new" "heart...." _ "I" "need" "a" "new" "start...." _ "I" "need" "a" "new" "heart," _ "to" -- "day!" _ _
 }
 
 \score {

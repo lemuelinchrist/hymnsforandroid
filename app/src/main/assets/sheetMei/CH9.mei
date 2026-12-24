@@ -16,8 +16,9 @@
 <verse n="1"><syl>to</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">D</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">D</harm>
+               </measure>
 <measure n="2"><staff n="1"><layer n="1">
 <note xml:id="n4" pname="f" oct="4" dur="2">
 <verse n="1"><syl>me</syl></verse></note>
@@ -35,9 +36,10 @@
 <verse n="1"><syl>a</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="4" place="above">A7</harm>
 <tie startid="#n4" endid="#n5"/>
-</measure>
+                  <harm staff="1" tstamp="4" place="above">A7</harm>
+                  <harm staff="1" tstamp="4" place="above" type="hard">A13</harm>
+               </measure>
 <measure n="3"><staff n="1"><layer n="1">
 <note xml:id="n11" pname="d" oct="4" dur="2">
 <verse n="1"><syl eol="1">spear,</syl></verse></note>
@@ -53,10 +55,12 @@
 <verse n="1"><syl>to</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">D</harm>
-<harm staff="1" tstamp="4" place="above">D/F♯</harm>
 <tie startid="#n11" endid="#n12"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="4" place="above">D/F♯</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">D</harm>
+                  <harm staff="1" tstamp="4" place="above" type="hard">D/F♯</harm>
+               </measure>
 <sb/>
 <measure n="4"><staff n="1"><layer n="1">
 <beam>
@@ -86,9 +90,11 @@
 <verse n="1"><syl>of</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">Em7</harm>
-<harm staff="1" tstamp="3" place="above">A7</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">Em7</harm>
+                  <harm staff="1" tstamp="3" place="above">A7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">Em7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">A7</harm>
+               </measure>
 <measure n="5"><staff n="1"><layer n="1">
 <rest xml:id="r28" dur="8"/>
 <note xml:id="n29" pname="f" oct="4" dur="4">
@@ -106,10 +112,13 @@
 <verse n="1"><syl wordpos="i" con="d">de</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">D</harm>
-<harm staff="1" tstamp="2" place="above">A7</harm>
-<harm staff="1" tstamp="3" place="above">D</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="2" place="above">A7</harm>
+                  <harm staff="1" tstamp="3" place="above">D</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">D</harm>
+                  <harm staff="1" tstamp="2" place="above" type="hard">A13</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">Dadd9</harm>
+               </measure>
 <sb/>
 <measure n="6"><staff n="1"><layer n="1">
 <note xml:id="n35" pname="f" oct="4" dur="2">
@@ -124,10 +133,12 @@
 <verse n="1"><syl>this</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">D</harm>
-<harm staff="1" tstamp="4" place="above">A7</harm>
 <tie startid="#n35" endid="#n36"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="4" place="above">A7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">D</harm>
+                  <harm staff="1" tstamp="4" place="above" type="hard">A13</harm>
+               </measure>
 <measure n="7"><staff n="1"><layer n="1">
 <note xml:id="n40" pname="d" oct="4" dur="2">
 <verse n="1"><syl eol="1">day</syl></verse></note>
@@ -141,10 +152,12 @@
 <verse n="1"><syl wordpos="t">vah</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">D</harm>
-<harm staff="1" tstamp="3" place="above">Bm</harm>
 <tie startid="#n40" endid="#n41"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="3" place="above">Bm7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">D</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">Bm7</harm>
+               </measure>
 <sb/>
 <measure n="8"><staff n="1"><layer n="1">
 <beam>
@@ -168,9 +181,11 @@
 <verse n="1"><syl>my</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">Em7</harm>
-<harm staff="1" tstamp="3" place="above">A7</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">Em7</harm>
+                  <harm staff="1" tstamp="3" place="above">A7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">Em7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">A13</harm>
+               </measure>
 <measure n="9" right="end"><staff n="1"><layer n="1">
 <note xml:id="n53" pname="d" oct="4" dur="2">
 <verse n="1"><syl eol="1">hand!</syl></verse></note>
@@ -178,11 +193,14 @@
 <rest xml:id="r55" dur="8"/>
 <rest xml:id="r56" dur="4"/>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">D</harm>
-<harm staff="1" tstamp="2" place="above">G/D</harm>
-<harm staff="1" tstamp="3" place="above">D</harm>
 <tie startid="#n53" endid="#n54"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="2" place="above">G/D</harm>
+                  <harm staff="1" tstamp="3" place="above">D</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">D</harm>
+                  <harm staff="1" tstamp="2" place="above" type="hard">G/D</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">D</harm>
+               </measure>
 </section></score></mdiv></body>
 <back><div type="verses">
 <lg label="2."><l>It’s not by sword (or shield) that Jehovah saves,</l><l>For the battle is the Lord’s, He will prevail!</l><l>Then all our shame will be turned away;</l><l>And all the earth will know there’s a God in Israel!</l></lg>

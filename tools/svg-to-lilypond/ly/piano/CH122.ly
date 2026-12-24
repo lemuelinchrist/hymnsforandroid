@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  d'8 | c'4 d'4 f'4. d'8 | c'4 d'4 f'4. f'8 | g'4 a'4 g'4 a'4 \break | g'2. r8 a'8 | g'4 a'4 c''4. a'8 | g'4 a'4 c''4. a'8 | f'4 g'4 f'4 d'4 \break | c'2. r8 d'8 | c'4 d'4 f'4. d'8 | c'4 d'4 f'4. f'8 | g'4 a'4 g'4 a'4 \break | g'2. r8 a'8 | g'4 a'4 c''4. a'8 | g'4 a'4 c''4. a'8 | f'4 g'4 f'4 d'4 \break | f'4 a'8[ a'8]^\markup { \box \bold "Chorus" } bes'8 a'4. | f'1~ | f'4 f'8[ f'8] f'8[ e'8~ e'8 f'8] | g'1~ \break | g'4 f'8[ f'8] f'8([ e'8~ e'8) f'8] | g'1~ | g'4 g'8[ g'8] bes'4 a'4 | f'1~ | f'2. r4 \bar "|."
+  d'8 | c'4 d'4 f'4. d'8 | c'4 d'4 f'4. f'8 | g'4 a'4 g'4 a'4 \break | g'2. r8 a'8 | g'4 a'4 c''4. a'8 | g'4 a'4 c''4. a'8 | f'4 g'4 f'4 d'4 \break | c'2. r8 d'8 | c'4 d'4 f'4. d'8 | c'4 d'4 f'4. f'8 | g'4 a'4 g'4 a'4 \break | g'2. r8 a'8 | g'4 a'4 c''4. a'8 | g'4 a'4 c''4. a'8 | f'4 g'4 f'4 d'4 \break | f'4 a'8[ a'8] ^\markup { \box \bold "Chorus" } bes'8 a'4. | f'1~ | f'4 f'8[ f'8] f'8 e'4 f'8 | g'1~ \break | g'4 f'8[ f'8] f'8( e'4) f'8 | g'1~ | g'4 g'8[ g'8] bes'4 a'4 | f'1~ | f'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "I’d" "like" "to" "be" "found" "faith" -- "ful" "in" "All" "of" "the" "lit" -- "tle" "things," "My" "shoes" "and" "socks," "my" "toys" "and" "blocks" "En" -- "trust" -- "ed" "un" -- "to" "me." "Then" "when" "I’m" "grown," "the" "seeds" "I’ve" "sown" "Will" "sprout" "for" "all" "to" "see." "I’ve" "faith" -- "ful" "been" "with" "what" "was" "giv’n," "You" "can" "give" "more" "to" "me!" \set stanza = "(C)" "Be" "the" "faith" -- "ful" "ones" _ "In" "the" "lit" -- "tl" -- _ "est" "things," _ "In" "the" "big" -- _ _ "gest" "things!" _ "Be" "the" "faith" -- "ful" "ones." _
+  \set ignoreMelismata = ##t "I’d" "like" "to" "be" "found" "faith" -- "ful" "in" "All" "of" "the" "lit" -- "tle" "things," "My" "shoes" "and" "socks," "my" "toys" "and" "blocks" "En" -- "trust" -- "ed" "un" -- "to" "me." "Then" "when" "I’m" "grown," "the" "seeds" "I’ve" "sown" "Will" "sprout" "for" "all" "to" "see." "I’ve" "faith" -- "ful" "been" "with" "what" "was" "giv’n," "You" "can" "give" "more" "to" "me!" \set stanza = "(C)" "Be" "the" "faith" -- "ful" "ones" _ "In" "the" "lit" -- "tl" -- "est" "things," _ "In" "the" "big" -- _ "gest" "things!" _ "Be" "the" "faith" -- "ful" "ones." _
 }
 
 \score {

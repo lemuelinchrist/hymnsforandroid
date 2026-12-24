@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  g'4 g'4 f'4 ees'4 | f'8[ bes8~ bes8 bes8~] bes4 bes8[ bes8] | c'8[ c'8 c'8 c'8] d'4 d'4 | ees'1 \break | g'4 g'4 f'4 ees'4 | f'8[ bes8~ bes8 bes8~] bes4 bes8[ bes8] | c'8[ c'8 c'8 c'8] d'4 d'4 | ees'2. bes'4 \break | c''2. c''4 | bes'4 bes'4 bes'4 g'4 | aes'2( g'4.) f'8~ | f'2. g'4 | aes'4 aes'4 aes'4 g'4 | f'4. ees'8~ ees'8 d'4. | ees'1~ \break | ees'2 g'4 bes'4 | c''4. c''8~ c''8[ c''8~ c''8 c''8~] | c''4 c''4 bes'4 aes'4 | r4 bes'4~ bes'4 aes'4 | g'4 bes'2. \break | c''2. c''4 | c''4 c''4 bes'8[ aes'8~ aes'8 bes'8~] | bes'1~ \break | bes'2 ees'4 ees'4 | c''2 c''4 c''4 | d''2 c''2 | bes'2 g'8 f'4. \break | ees'2 g'4 g'4 | aes'4 aes'4 aes'4 g'4 | f'2 d'4 f'4 | f'4 ees'2.~ | ees'1 \bar "|."
+  g'4 g'4 f'4 ees'4 | f'8 bes4 bes8~ bes4 bes8[ bes8] | c'8[ c'8 c'8 c'8] d'4 d'4 | ees'1 \break | g'4 g'4 f'4 ees'4 | f'8 bes4 bes8~ bes4 bes8[ bes8] | c'8[ c'8 c'8 c'8] d'4 d'4 | ees'2. bes'4 \break | c''2. c''4 | bes'4 bes'4 bes'4 g'4 | aes'2( g'4.) f'8~ | f'2. g'4 | aes'4 aes'4 aes'4 g'4 | f'4. ees'8~ ees'8 d'4. | ees'1~ \break | ees'2 g'4 bes'4 | c''4. c''8~ c''8 c''4 c''8~ | c''4 c''4 bes'4 aes'4 | r4 bes'4~ bes'4 aes'4 | g'4 bes'2. \break | c''2. c''4 | c''4 c''4 bes'8 aes'4 bes'8~ | bes'1~ \break | bes'2 ees'4 ees'4 | c''2 c''4 c''4 | d''2 c''2 | bes'2 g'8 f'4. \break | ees'2 g'4 g'4 | aes'4 aes'4 aes'4 g'4 | f'2 d'4 f'4 | f'4 ees'2.~ | ees'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "There" -- "fore" "do" "not" "be" "a" -- _ _ "shamed" "of" "the" "tes" -- "ti" -- "mo" -- "ny" "of" "our" "Lord," "Nor" "of" "me" "His" "pri" -- "son" -- _ "er," _ "for" "the" "tes" -- "ti" -- "mo" -- "ny" "of" "our" "Lord;" "But" "suf" -- "fer" "e" -- "vil" "with" "the" "gos" -- _ "pel" _ "Ac" -- "cord" -- "ing" "to" "the" "pow" -- "er" _ "of" "God;" _ "Who" "has" "saved" "us" _ "and" _ "called" _ "us" "with" "a" "ho" -- _ "ly" "call" -- "ing," "Not" "ac" -- "cord" -- "ing" "to" "our" _ "works" _ _ "But" "ac" -- "cord" -- "ing" "to" "His" "own" "pur" -- "pose" "and" "grace," "Which" "was" "giv" -- "en" "un" -- "to" "us" "in" "Christ" "Je" -- "sus." _
+  \set ignoreMelismata = ##t "There" -- "fore" "do" "not" "be" "a" -- _ "shamed" "of" "the" "tes" -- "ti" -- "mo" -- "ny" "of" "our" "Lord," "Nor" "of" "me" "His" "pri" -- "son" -- "er," _ "for" "the" "tes" -- "ti" -- "mo" -- "ny" "of" "our" "Lord;" "But" "suf" -- "fer" "e" -- "vil" "with" "the" "gos" -- _ "pel" _ "Ac" -- "cord" -- "ing" "to" "the" "pow" -- "er" _ "of" "God;" _ "Who" "has" "saved" "us" _ "and" "called" _ "us" "with" "a" "ho" -- _ "ly" "call" -- "ing," "Not" "ac" -- "cord" -- "ing" "to" "our" "works" _ _ "But" "ac" -- "cord" -- "ing" "to" "His" "own" "pur" -- "pose" "and" "grace," "Which" "was" "giv" -- "en" "un" -- "to" "us" "in" "Christ" "Je" -- "sus." _
 }
 
 \score {

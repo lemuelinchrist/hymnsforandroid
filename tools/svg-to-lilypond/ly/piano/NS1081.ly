@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  ees'8([ f'8)] | g'4. g'8 g'4. bes'8 | bes'4. f'8 ees'4. ees'8 | c'4 g'4 f'8([ ees'8)] c'4 \break | bes2. ees'8([ f'8)] | g'4. bes'8 bes'4. bes'8 | c''4. g'8( f'8)[ ees'8~ ees'8 ees'8] | aes'4 g'4 f'4 ees'8([ f'8)] \break | f'2. ees''8([ d''8)] | c''4. c''8 d''4 ees''4 | bes'4 g'8([ f'8)] ees'4. bes'8 | c''4. bes'8 bes'4. g'8 \break | bes'1 | aes'8[ aes'8~ aes'8 g'8] aes'4 bes'8([ c''8)] | bes'4 g'8([ f'8)] ees'4. ees'8 | aes'4. g'8 f'4. ees'8 | ees'1 \bar "|."
+  ees'8([ f'8)] | g'4. g'8 g'4. bes'8 | bes'4. f'8 ees'4. ees'8 | c'4 g'4 f'8([ ees'8)] c'4 \break | bes2. ees'8([ f'8)] | g'4. bes'8 bes'4. bes'8 | c''4. g'8( f'8) ees'4 ees'8 | aes'4 g'4 f'4 ees'8([ f'8)] \break | f'2. ees''8([ d''8)] | c''4. c''8 d''4 ees''4 | bes'4 g'8([ f'8)] ees'4. bes'8 | c''4. bes'8 bes'4. g'8 \break | bes'1 | aes'8 aes'4 g'8 aes'4 bes'8([ c''8)] | bes'4 g'8([ f'8)] ees'4. ees'8 | aes'4. g'8 f'4. ees'8 | ees'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "O" _ "Light" "of" "life," "O" "Beam" "di" -- "vine," "Trace" "us" "till" "we" _ "are" "whole." "Ef" -- _ "ful" -- "gent" "Ray," "on" "us" "now" _ _ "shine;" "Trans" -- "form" "our" "bit" -- "ter" _ "souls." "No" _ "more" "in" "right" "and" "wrong" "we’ll" _ "stay." "That" "tree," "in" "us" "up" -- "root!" "E" -- "vil" _ "and" "good" "no" _ "more" "our" _ "way," "Life" "flows!" "We" "bear" "light’s" "fruit!"
+  \set ignoreMelismata = ##t \set stanza = "1." "O" _ "Light" "of" "life," "O" "Beam" "di" -- "vine," "Trace" "us" "till" "we" _ "are" "whole." "Ef" -- _ "ful" -- "gent" "Ray," "on" "us" "now" _ "shine;" "Trans" -- "form" "our" "bit" -- "ter" _ "souls." "No" _ "more" "in" "right" "and" "wrong" "we’ll" _ "stay." "That" "tree," "in" "us" "up" -- "root!" "E" -- "vil" "and" "good" "no" _ "more" "our" _ "way," "Life" "flows!" "We" "bear" "light’s" "fruit!"
 }
 
 \score {

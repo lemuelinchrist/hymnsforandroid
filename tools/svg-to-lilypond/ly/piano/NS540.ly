@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  b16 \bar ".|:" | cis'8[ e'8 e'8 fis'16 e'16~] e'4.~ e'16[ a'16] | b'8[ a'8 a'8 b'16 a'16~] a'2 | b'8[ a'8 gis'8 a'8] b'8[ a'8~ a'8 a'8] \break | cis''8[ b'8 a'8 cis''16 b'16~] b'2 | cis''8[ cis''8] cis''4 d''8[ cis''16 b'16~ b'8 a'8] | fis'8[ a'8] a'4 d''8[ d''8 cis''8 b'8] \break | \set Score.repeatCommands = #'((volta "1.")) b'8[ a'8 a'8 a'8] b'8[ a'8 gis'8 b'16 a'16~(] | a'2.~ a'8.)[ b16] \bar ":|." | \set Score.repeatCommands = #'((volta #f) (volta "2.")) b'8[ a'8 a'8 a'8] b'8[ a'8 gis'8 b'16 a'16~] | a'1 \break | \set Score.repeatCommands = #'((volta #f)) gis'4 gis'4 cis''4 gis'8([ fis'8)] | gis'8( fis'4.~ fis'4) fis'16[ e'16 cis'8] | e'2. fis'8[ a'8] | b'2.~ b'8[ gis'8] \break | gis'4 gis'4 cis''4 gis'8[ fis'8] | gis'8( fis'4.~ fis'4) fis'16([ e'16) cis'8] | e'1 | b'8.[ cis''16] b'4~ b'4 r4 \bar "|."
+  b16 \bar ".|:" | cis'8[ e'8 e'8 fis'16 e'16~] e'4.~ e'16[ a'16] | b'8[ a'8 a'8 b'16 a'16~] a'2 | b'8[ a'8 gis'8 a'8] b'8 a'4 a'8 \break | cis''8[ b'8 a'8 cis''16 b'16~] b'2 | cis''8[ cis''8] cis''4 d''8[ cis''16 b'16~ b'8 a'8] | fis'8[ a'8] a'4 d''8[ d''8 cis''8 b'8] \break | \set Score.repeatCommands = #'((volta "1.")) b'8[ a'8 a'8 a'8] b'8[ a'8 gis'8 b'16 a'16~(] | a'2.~ a'8.)[ b16] \bar ":|." | \set Score.repeatCommands = #'((volta #f) (volta "2.")) b'8[ a'8 a'8 a'8] b'8[ a'8 gis'8 b'16 a'16~] | a'1 \break | \set Score.repeatCommands = #'((volta #f)) gis'4 gis'4 cis''4 gis'8([ fis'8)] | gis'8( fis'4.~ fis'4) fis'16[ e'16 cis'8] | e'2. fis'8[ a'8] | b'2.~ b'8[ gis'8] \break | gis'4 gis'4 cis''4 gis'8[ fis'8] | gis'8( fis'4.~ fis'4) fis'16([ e'16) cis'8] | e'1 | b'8.[ cis''16] b'4~ b'4 r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "The" "wa" -- "ter" "in" "the" _ "word," _ "the" "wa" -- "ter" "in" "the" _ "word," "Wash" -- "ing" "by" "the" "wa" -- "ter," _ "the" "wa" -- "ter" "in" "the" _ "word," "That" "He" "might" "sanc" -- "ti" -- "fy" _ "her," "cleans" -- "ing" "her," "Cleans" -- "ing" "by" "the" "wash" -- "ing" "of" "the" "wa" -- "ter" "in" "the" _ "word." _ "The" "wash" -- "ing" "of" "the" "wa" -- "ter" "in" "the" "word." _ "Hus" -- "bands," "love" "your" _ "wives" _ _ "E" -- "ven" "as" "Christ" "loved" "the" "church" _ "And" "gave" "Him" -- "self" "up" "for" "her," _ _ "Gave" _ "Him" -- "self" "up" "for" "her." _
+  \set ignoreMelismata = ##t "The" "wa" -- "ter" "in" "the" _ "word," _ "the" "wa" -- "ter" "in" "the" _ "word," "Wash" -- "ing" "by" "the" "wa" -- "ter," "the" "wa" -- "ter" "in" "the" _ "word," "That" "He" "might" "sanc" -- "ti" -- "fy" _ "her," "cleans" -- "ing" "her," "Cleans" -- "ing" "by" "the" "wash" -- "ing" "of" "the" "wa" -- "ter" "in" "the" _ "word." _ "The" "wash" -- "ing" "of" "the" "wa" -- "ter" "in" "the" "word." _ "Hus" -- "bands," "love" "your" _ "wives" _ _ "E" -- "ven" "as" "Christ" "loved" "the" "church" _ "And" "gave" "Him" -- "self" "up" "for" "her," _ _ "Gave" _ "Him" -- "self" "up" "for" "her." _
 }
 
 \score {

@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  bes4 | g'8[ g'8~ g'8 f'8] ees'8[ ees'8] bes4 | aes'8[ aes'8~ aes'8 g'8] f'4 bes4 \break | aes'8[ aes'8~ aes'8 g'8] f'4 bes8[ bes8] | bes'8[ bes'8 bes'8. aes'16] g'8[ g'8 ees'8 ees'8] | c''8[ c''8 c''8 bes'8] aes'8[ aes'8~ aes'8 c''8] \break | bes'8[ bes'8 bes'8 aes'8] g'8 g'4. | aes'8[ aes'8~ aes'8 f'8] d'4 f'4 | ees'2. ees'4 \break | c''4 bes'4 aes'4. c''8 | bes'8[ bes'8~ bes'8 aes'8] g'4. bes'8 | aes'8[ aes'8~ aes'8 g'8] f'4 aes'4 \break | g'4( aes'4 bes'4) ees'4 | c''4 bes'4 aes'4. c''8 | bes'8[ bes'8~ bes'8 aes'8] g'4. bes'8 \break | aes'8[ aes'8~ aes'8 f'8] d'4 f'4 | ees'2. r4 \bar "|."
+  bes4 | g'8 g'4 f'8 ees'8[ ees'8] bes4 | aes'8 aes'4 g'8 f'4 bes4 \break | aes'8 aes'4 g'8 f'4 bes8[ bes8] | bes'8[ bes'8 bes'8. aes'16] g'8[ g'8 ees'8 ees'8] | c''8[ c''8 c''8 bes'8] aes'8 aes'4 c''8 \break | bes'8[ bes'8 bes'8 aes'8] g'8 g'4. | aes'8 aes'4 f'8 d'4 f'4 | ees'2. ees'4 \break | c''4 bes'4 aes'4. c''8 | bes'8 bes'4 aes'8 g'4. bes'8 | aes'8 aes'4 g'8 f'4 aes'4 \break | g'4( aes'4 bes'4) ees'4 | c''4 bes'4 aes'4. c''8 | bes'8 bes'4 aes'8 g'4. bes'8 \break | aes'8 aes'4 f'8 d'4 f'4 | ees'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "For" "this" "cause" _ "I" "bow" "my" "knees" "un" -- "to" _ "the" "Fa" -- "ther," "That" "He" _ "would" "grant" "you," "ac" -- "cord" -- "ing" "to" "the" "rich" -- "es" "of" "His" "glo" -- "ry," "to" "be" "strength" -- "ened" _ "with" "pow" -- "er" "through" "His" "Spir" -- "it" "in" -- "to" _ "the" "in" -- "ner" "man," "That" "Christ" "may" "make" "His" "home" "in" _ "your" "hearts," "His" "home" "in" _ "your" "hearts," "through" "faith," _ _ "That" "Christ" "may" "make" "His" "home" "in" _ "your" "hearts," "His" "home" "in" _ "your" "hearts," "through" "faith."
+  \set ignoreMelismata = ##t "For" "this" "cause" "I" "bow" "my" "knees" "un" -- "to" "the" "Fa" -- "ther," "That" "He" "would" "grant" "you," "ac" -- "cord" -- "ing" "to" "the" "rich" -- "es" "of" "His" "glo" -- "ry," "to" "be" "strength" -- "ened" "with" "pow" -- "er" "through" "His" "Spir" -- "it" "in" -- "to" "the" "in" -- "ner" "man," "That" "Christ" "may" "make" "His" "home" "in" "your" "hearts," "His" "home" "in" "your" "hearts," "through" "faith," _ _ "That" "Christ" "may" "make" "His" "home" "in" "your" "hearts," "His" "home" "in" "your" "hearts," "through" "faith."
 }
 
 \score {

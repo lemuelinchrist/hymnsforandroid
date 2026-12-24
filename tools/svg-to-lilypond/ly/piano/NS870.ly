@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  fis'4 fis'4 | fis'4 e'8[ d'8~] d'8[ d'8] fis'4 | e'2 b2 | d'1 \break | r2 b4 d'4 | e'2 e'4 d'4 | d'1 | r1 \break | r2 fis'4 fis'4 | fis'4( e'8)[ d'8~] d'4 fis'4 | e'2 b2 | d'2. d'4 \break | g'4 g'4 g'4 g'4 | fis'2( e'2) | d'1 | r2 a4 a'4 \break | r4 a'8.[ a'16] a'4 fis'4 | e'4. d'8~ d'2 | r4 b'8.[ b'16] b'4 g'4 | fis'4( e'4) fis'8( g'4.) \break | r2 g'4 g'4 | fis'2 e'2 | r4 a'4 a'4 a'4 | a'4 a'4 b'4 a'4 \break | r4 a'2 fis'4 | e'4 d'8[ d'8~] d'2 | r4 b'8.[ b'16] b'4 g'4 | fis'4 e'4 fis'8[ g'8~ g'8 a'8~] \break | a'2 a'4 a'4 | g'4 fis'4 e'2 | r4 a'4 a'4 a'4 | g'4( fis'4) e'2 \break | r4 d''8.[ d''16] d''4 a'4 | g'4 fis'4 e'8([ d'8~ d'8 d''8~] | d''2) d''4 a'4 | g'4( fis'4) e'8[ fis'8~ fis'8 d'8~] \break | d'2 r4 a'4 | g'4 fis'4 e'4 d'4 | a'1~ | a'4 a'4 b'4 a'4 | d'1~ | d'2 r2 \bar "|."
+  fis'4 fis'4 | fis'4 e'8[ d'8~] d'8[ d'8] fis'4 | e'2 b2 | d'1 \break | r2 b4 d'4 | e'2 e'4 d'4 | d'1 | r1 \break | r2 fis'4 fis'4 | fis'4( e'8)[ d'8~] d'4 fis'4 | e'2 b2 | d'2. d'4 \break | g'4 g'4 g'4 g'4 | fis'2( e'2) | d'1 | r2 a4 a'4 \break | r4 a'8.[ a'16] a'4 fis'4 | e'4. d'8~ d'2 | r4 b'8.[ b'16] b'4 g'4 | fis'4( e'4) fis'8( g'4.) \break | r2 g'4 g'4 | fis'2 e'2 | r4 a'4 a'4 a'4 | a'4 a'4 b'4 a'4 \break | r4 a'2 fis'4 | e'4 d'8[ d'8~] d'2 | r4 b'8.[ b'16] b'4 g'4 | fis'4 e'4 fis'8 g'4 a'8~ \break | a'2 a'4 a'4 | g'4 fis'4 e'2 | r4 a'4 a'4 a'4 | g'4( fis'4) e'2 \break | r4 d''8.[ d''16] d''4 a'4 | g'4 fis'4 e'8( d'4 d''8~ | d''2) d''4 a'4 | g'4( fis'4) e'8 fis'4 d'8~ \break | d'2 r4 a'4 | g'4 fis'4 e'4 d'4 | a'1~ | a'4 a'4 b'4 a'4 | d'1~ | d'2 r2 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "God’s" "e" -- "con" -- "o" -- "my" _ "is" "to" "work" "Him" -- "self," "work" "Him" -- "self" "in" -- "to" "us" "so" "that" "we" _ "may" _ "ex" -- "pe" -- "ri" -- "ence" "a" "met" -- "a" -- "bol" -- "ic" "pro" -- _ "cess" "of" _ "spir" -- "i" -- "tual" "di" -- "ges" -- "tion" _ "and" "as" "sim" -- "i" -- "la" -- _ "tion" _ "that" "pro" -- "duc" -- "es," "pro" -- "duc" -- "es" "trans" -- "for" -- "ma" -- "tion" "as" "a" "grad" -- "u" -- "al" _ "and" "in" -- "trin" -- "sic" "met" -- "a" -- "bol" -- "ic" _ "change" _ "in" "our" "na" -- "tural" "life" "with" "the" "di" -- "vine" _ "life;" "this" "is" "for" "the" "build" -- "ing" "up" _ _ _ _ "of" "the" "Bod" -- _ "y" "of" _ "Christ" _ "to" "con" -- "sum" -- "mate" "the" "New" _ "Je" -- "ru" -- "sa" -- "lem." _
+  \set ignoreMelismata = ##t "God’s" "e" -- "con" -- "o" -- "my" _ "is" "to" "work" "Him" -- "self," "work" "Him" -- "self" "in" -- "to" "us" "so" "that" "we" _ "may" _ "ex" -- "pe" -- "ri" -- "ence" "a" "met" -- "a" -- "bol" -- "ic" "pro" -- _ "cess" "of" _ "spir" -- "i" -- "tual" "di" -- "ges" -- "tion" _ "and" "as" "sim" -- "i" -- "la" -- _ "tion" _ "that" "pro" -- "duc" -- "es," "pro" -- "duc" -- "es" "trans" -- "for" -- "ma" -- "tion" "as" "a" "grad" -- "u" -- "al" _ "and" "in" -- "trin" -- "sic" "met" -- "a" -- "bol" -- "ic" "change" _ "in" "our" "na" -- "tural" "life" "with" "the" "di" -- "vine" _ "life;" "this" "is" "for" "the" "build" -- "ing" "up" _ _ _ "of" "the" "Bod" -- _ "y" "of" "Christ" _ "to" "con" -- "sum" -- "mate" "the" "New" _ "Je" -- "ru" -- "sa" -- "lem." _
 }
 
 \score {

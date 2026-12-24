@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 fis'8[ a'8~] a'8[ a'8~ a'8 g'8~] | g'8[ g'8~ g'8 b'8] a'8[ b'8] a'4 | r4 fis'8[ a'8~] a'8[ a'8~ a'8 d'8~(] | d'4. e'8~ e'2) \break | r4 fis'8[ a'8~] a'8[ a'8~ a'8 d'8~] | d'8[ d'8~ d'8 fis'8] e'8[ d'8] cis'4 | d'1~ | d'2. r4 \bar "|."
+  r4 fis'8[ a'8~] a'8 a'4 g'8~ | g'8 g'4 b'8 a'8[ b'8] a'4 | r4 fis'8[ a'8~] a'8 a'4 d'8~( | d'4. e'8~ e'2) \break | r4 fis'8[ a'8~] a'8 a'4 d'8~ | d'8 d'4 fis'8 e'8[ d'8] cis'4 | d'1~ | d'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Pur" -- "sue" _ _ "Christ," "Gain" _ _ "Christ," "Be" "found" "in" "Christ." "Mag" -- "ni" -- _ "fy" _ _ "Christ;" _ _ "This" "is" _ "the" _ "way" _ "to" _ "ex" -- "pe" -- "ri" -- "ence" "Christ." _
+  \set ignoreMelismata = ##t \set stanza = "1." "Pur" -- "sue" _ "Christ," "Gain" _ "Christ," "Be" "found" "in" "Christ." "Mag" -- "ni" -- _ "fy" _ "Christ;" _ _ "This" "is" _ "the" "way" _ "to" "ex" -- "pe" -- "ri" -- "ence" "Christ." _
 }
 
 \score {

@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  a4 | d'4 a'4 fis'4 d'8[ e'8~] | e'8[ g'8~] g'2 r8 a8 | d'4 a'4 fis'4 d'8[ a'8~] \break | a'2. a'8[ d''8] | b'4 g'4 e'4 a'8[ fis'8~] | fis'8[ d'8~] d'2 a'8[ d''8] | b'4 g'4 e'4 a'8[ fis'8~] \break | fis'8[ d'8~] d'2 a'8[ d''8] | b'4 g'4 e'4 a'4 | d''4 b'8[ fis'8~] fis'4. d''8 | b'4 g'4 e'4 cis'4 | d'2. r4 \break \bar ":|." | g'8[ g'8^\markup { \box \bold "Chorus" } g'8 a'8~] a'4 b'4 | fis'4 e'8[ d'8~] d'8[ e'8] fis'4 | g'8[ g'8 g'8 a'8~] a'4 b'4 | fis'1 \break | g'8[ g'8 g'8 a'8~] a'4 b'4 | fis'4 e'8[ d'8~] d'2 | e'8[ e'8 e'8 e'8] gis'8[ gis'8] b'4 | a'2. r4 \bar "|."
+  a4 | d'4 a'4 fis'4 d'8[ e'8~] | e'8 g'4.~ g'4 r8 a8 | d'4 a'4 fis'4 d'8[ a'8~] \break | a'2. a'8[ d''8] | b'4 g'4 e'4 a'8[ fis'8~] | fis'8 d'4.~ d'4 a'8[ d''8] | b'4 g'4 e'4 a'8[ fis'8~] \break | fis'8 d'4.~ d'4 a'8[ d''8] | b'4 g'4 e'4 a'4 | d''4 b'8[ fis'8~] fis'4. d''8 | b'4 g'4 e'4 cis'4 | d'2. r4 \break \bar ":|." | g'8[ g'8 ^\markup { \box \bold "Chorus" } g'8 a'8~] a'4 b'4 | fis'4 e'8[ d'8~] d'8[ e'8] fis'4 | g'8[ g'8 g'8 a'8~] a'4 b'4 | fis'1 \break | g'8[ g'8 g'8 a'8~] a'4 b'4 | fis'4 e'8[ d'8~] d'2 | e'8[ e'8 e'8 e'8] gis'8[ gis'8] b'4 | a'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {

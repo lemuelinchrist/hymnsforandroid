@@ -14,7 +14,6 @@
 <verse n="1"><syl>man</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">F</harm>
 </measure>
 <measure n="2"><staff n="1"><layer n="1">
 <note xml:id="n3" pname="c" oct="4" dur="4">
@@ -28,7 +27,9 @@
 <verse n="1"><syl>like</syl></verse></note>
 </beam>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">F</harm>
+               </measure>
 <measure n="3"><staff n="1"><layer n="1">
 <note xml:id="n7" pname="f" oct="4" dur="4">
 <verse n="1"><syl wordpos="i" con="d">Je</syl></verse></note>
@@ -41,7 +42,9 @@
 <verse n="1"><syl>man</syl></verse></note>
 </beam>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">Dm7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">Dm7</harm>
+               </measure>
 <measure n="4"><staff n="1"><layer n="1">
 <note xml:id="n11" pname="c" oct="4" dur="4">
 <verse n="1"><syl wordpos="i" con="d">ev</syl></verse></note>
@@ -54,8 +57,9 @@
 <verse n="1"><syl>man</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">C7</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">C7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">C9</harm>
+               </measure>
 <measure n="5"><staff n="1"><layer n="1">
 <note xml:id="n15" pname="c" oct="4" dur="4">
 <verse n="1"><syl wordpos="i" con="d">ev</syl></verse></note>
@@ -68,8 +72,9 @@
 <verse n="1"><syl>man</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">F</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">F</harm>
+               </measure>
 <measure n="6"><staff n="1"><layer n="1">
 <note xml:id="n19" pname="c" oct="4" dur="4">
 <verse n="1"><syl wordpos="i" con="d">ev</syl></verse></note>
@@ -95,7 +100,9 @@
 </beam>
 </layer></staff>
 <slur startid="#n25" endid="#n26"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">Dm7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">Dm7</harm>
+               </measure>
 <measure n="8"><staff n="1"><layer n="1">
 <note xml:id="n27" pname="c" oct="4" dur="4">
 <verse n="1"><syl wordpos="i" con="d">se</syl></verse></note>
@@ -108,17 +115,21 @@
 <verse n="1"><syl wordpos="t">ty-</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">C7</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">C7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">C9</harm>
+               </measure>
 <measure n="9" right="end"><staff n="1"><layer n="1">
 <note xml:id="n31" pname="f" oct="4" dur="2" dots="1">
 <verse n="1"><syl>six.</syl></verse></note>
 <rest xml:id="r32" dur="4"/>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">F</harm>
-<harm staff="1" tstamp="2" place="above">B♭/F</harm>
-<harm staff="1" tstamp="4" place="above">F</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
+                  <harm staff="1" tstamp="2" place="above">B♭/F</harm>
+                  <harm staff="1" tstamp="4" place="above">F</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">F</harm>
+                  <harm staff="1" tstamp="2" place="above" type="hard">B♭/F</harm>
+                  <harm staff="1" tstamp="4" place="above" type="hard">F</harm>
+               </measure>
 </section></score></mdiv></body>
 <back><div type="verses">
 <lg label="2."><l>Jesus said, I’m the Bread!</l><l>Peace, be still! Bring the children.</l><l>He declared, I’m the Shepherd,</l><l>Stretch your hand out! You’re forgiv’n!</l></lg>

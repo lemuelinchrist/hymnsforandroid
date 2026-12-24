@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  fis'4 fis'4 | e'2 d'4 b8[ d'8~] | d'1~ | d'1 \break | r2 fis'4 fis'4 | e'4 d'8[ d'8~] d'8[ b8~ b8 d'8~] | d'1~ | d'1 \break | r4. fis'8 fis'4 fis'4 | g'2. fis'8[ fis'8~] | fis'1 | b'4. a'8~ a'8[ g'8~ g'8 fis'8~] | fis'1~ | fis'1 \break | r4 d'4 d'4 fis'4 | e'2 d'4 cis'8[ d'8~] | d'1~ | d'1 \break | r2^\markup { \box \bold "Chorus" } d''4( cis''4) | b'1 | a'1 | b'4.( a'8~ a'2~ | a'1) \break | d'4 d'8[ d'8~] d'4 d'4 | e'4 e'8[ e'8~] e'4. d'8 | fis'4 fis'8[ fis'8~] fis'4 fis'4 | g'4 g'8[ g'8~] g'2 \break | a'4. a'8~ a'4. fis'8 | a'4 fis'8[ a'8~] a'8[ b'8~ b'8 d'8~] | d'1~ | d'1 \break | r4 d'4 d'4 fis'4 | e'2. d'8[ d'8~] | d'1~ | d'1 \bar "|."
+  fis'4 fis'4 | e'2 d'4 b8[ d'8~] | d'1~ | d'1 \break | r2 fis'4 fis'4 | e'4 d'8[ d'8~] d'8 b4 d'8~ | d'1~ | d'1 \break | r4. fis'8 fis'4 fis'4 | g'2. fis'8[ fis'8~] | fis'1 | b'4. a'8~ a'8 g'4 fis'8~ | fis'1~ | fis'1 \break | r4 d'4 d'4 fis'4 | e'2 d'4 cis'8[ d'8~] | d'1~ | d'1 \break | r2 ^\markup { \box \bold "Chorus" } d''4( cis''4) | b'1 | a'1 | b'4.( a'8~ a'2~ | a'1) \break | d'4 d'8[ d'8~] d'4 d'4 | e'4 e'8[ e'8~] e'4. d'8 | fis'4 fis'8[ fis'8~] fis'4 fis'4 | g'4 g'8[ g'8~] g'2 \break | a'4. a'8~ a'4. fis'8 | a'4 fis'8[ a'8~] a'8 b'4 d'8~ | d'1~ | d'1 \break | r4 d'4 d'4 fis'4 | e'2. d'8[ d'8~] | d'1~ | d'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Lord," "I" "need" "You" "to" -- "day," _ _ "I" "am" "yet" "to" "see" _ "Your" _ "face." _ _ "My" "heart" "I" "o" -- "pen" "wide," _ "(I" "o" -- _ "pen" _ "wide)" _ _ "So" "that" "my" "first" "love" "a" -- "wakes." _ _ \set stanza = "(C)" "O" _ "Lord," "Lord," "Lord," _ _ _ "As" "we" "see" _ "You" "face" "to" "face" _ "We" "flee," "pur" -- "sue," _ "and" "run" "the" _ "race!" "We" "are" _ "the" "New" "Je" -- "ru" -- _ "sa" -- _ "lem," _ _ "God’s" "dwell" -- "ing" "place" "on" "earth." _ _
+  \set ignoreMelismata = ##t \set stanza = "1." "Lord," "I" "need" "You" "to" -- "day," _ _ "I" "am" "yet" "to" "see" _ "Your" "face." _ _ "My" "heart" "I" "o" -- "pen" "wide," _ "(I" "o" -- _ "pen" "wide)" _ _ "So" "that" "my" "first" "love" "a" -- "wakes." _ _ \set stanza = "(C)" "O" _ "Lord," "Lord," "Lord," _ _ _ "As" "we" "see" _ "You" "face" "to" "face" _ "We" "flee," "pur" -- "sue," _ "and" "run" "the" _ "race!" "We" "are" _ "the" "New" "Je" -- "ru" -- _ "sa" -- "lem," _ _ "God’s" "dwell" -- "ing" "place" "on" "earth." _ _
 }
 
 \score {

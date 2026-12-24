@@ -10,8 +10,9 @@
 <note xml:id="n1" pname="d" oct="4" dur="4">
 <verse n="1"><label>1.</label><syl>A</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">D7</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">D7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">D7</harm>
+               </measure>
 <measure n="2"><staff n="1"><layer n="1">
 <note xml:id="n2" pname="g" oct="4" dur="4">
 <verse n="1"><syl>place</syl></verse></note>
@@ -22,8 +23,9 @@
 <note xml:id="n5" pname="d" oct="4" dur="4">
 <verse n="1"><syl wordpos="m" con="d">ery</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">G</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">G6</harm>
+               </measure>
 <measure n="3"><staff n="1"><layer n="1">
 <note xml:id="n6" pname="b" oct="3" dur="4">
 <verse n="1"><syl wordpos="t">thing,</syl></verse></note>
@@ -32,10 +34,11 @@
 <note xml:id="n9" pname="d" oct="4" dur="4">
 <verse n="1"><syl>for</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="4" place="above">D7</harm>
 <tie startid="#n7" endid="#n8"/>
 <slur startid="#n6" endid="#n8"/>
-</measure>
+                  <harm staff="1" tstamp="4" place="above">D7</harm>
+                  <harm staff="1" tstamp="4" place="above" type="hard">D7</harm>
+               </measure>
 <measure n="4"><staff n="1"><layer n="1">
 <note xml:id="n10" pname="g" oct="4" dur="4">
 <verse n="1"><syl wordpos="i" con="d">ev</syl></verse></note>
@@ -46,8 +49,9 @@
 <note xml:id="n13" pname="e" oct="4" dur="4" accid="s" accid.ges="s">
 <verse n="1"><syl>a</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">G</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">G6</harm>
+               </measure>
 <sb/>
 <measure n="5"><staff n="1"><layer n="1">
 <note xml:id="n14" pname="f" oct="4" dur="2" dots="1">
@@ -55,8 +59,9 @@
 <note xml:id="n15" pname="d" oct="4" dur="4">
 <verse n="1"><syl>Our</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">D7</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">D7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">D7</harm>
+               </measure>
 <measure n="6"><staff n="1"><layer n="1">
 <note xml:id="n16" pname="f" oct="4" dur="4">
 <verse n="1"><syl>shoes!</syl></verse></note>
@@ -90,15 +95,17 @@
 <note xml:id="n27" pname="f" oct="4" dur="4">
 <verse n="1"><syl>its</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">D7</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">D7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">D9</harm>
+               </measure>
 <measure n="9" right="end"><staff n="1"><layer n="1">
 <note xml:id="n28" pname="g" oct="4" dur="2" dots="1">
 <verse n="1"><syl eol="1">place!</syl></verse></note>
 <rest xml:id="r29" dur="4"/>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">G</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">G</harm>
+               </measure>
 </section></score></mdiv></body>
 <back><div type="verses">
 <lg label="2."><l>A place for everything, for everything a place.</l><l>My bat and bike, my skates and trike</l><l>Put each thing in its place!</l></lg>

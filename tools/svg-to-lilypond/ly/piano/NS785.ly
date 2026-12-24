@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  c'8[ d'8] | e'4 e'4 e'8[ e'8 d'8 c'8] | d'4. e'8 d'4 d'8[ e'8] \break | f'4 f'4 \once \tieDashed f'8~[ f'8 e'8 d'8] | c'4 e'4 d'4 e'8[ f'8] | a'4 a'4 b'8[ b'8 a'8 b'8] \break | c''4 g'4 a'4 e'8[ g'8] | a'8[ a'16 a'16~ a'8 a'8] a'8[ a'8 b'8 c''8] \break | d''2. c''8[ b'8]^\markup { \box \bold "Chorus" } | a'4 c''4 g'8[ e'8 e'8 c'8] | d'4 d'16 e'8. d'4 c''8([ b'8)] \break | a'4 c''4 g'8([ e'8) e'8 c'8] | d'4 d'16 e'8. e'4. c'8 | a'8[ a'8~ a'8 a'8] g'4 c''4 \break | b'4 d''4 c''4 g'8[ g'8] | a'8[ a'8~ a'8 c''8] c''2 \break | b'2. d''8[ b'8~] | b'8 c''4.~ c''2~ | c''2. r4 \bar "|."
+  c'8[ d'8] | e'4 e'4 e'8[ e'8 d'8 c'8] | d'4. e'8 d'4 d'8[ e'8] \break | f'4 f'4 \once \tieDashed f'4 e'8 d'8 | c'4 e'4 d'4 e'8[ f'8] | a'4 a'4 b'8[ b'8 a'8 b'8] \break | c''4 g'4 a'4 e'8[ g'8] | a'8[ a'16 a'16~ a'8 a'8] a'8[ a'8 b'8 c''8] \break | d''2. c''8[ b'8] ^\markup { \box \bold "Chorus" } | a'4 c''4 g'8[ e'8 e'8 c'8] | d'4 d'16 e'8. d'4 c''8([ b'8)] \break | a'4 c''4 g'8([ e'8) e'8 c'8] | d'4 d'16 e'8. e'4. c'8 | a'8 a'4 a'8 g'4 c''4 \break | b'4 d''4 c''4 g'8[ g'8] | a'8 a'4 c''8 c''2 \break | b'2. d''8[ b'8~] | b'8 c''4.~ c''2~ | c''2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "God" "is" "seek" -- "ing" "some" "to" -- "day" "to" "turn" "the" "age," "Some" "who’ve" "dis" -- "pen" -- "sa" -- _ "tion" -- "al" "val" -- "ue" "gained;" "He" "is" "call" -- "ing" "us" "to" "be" "His" "Naz" -- "a" -- "rites." "Oh," "will" "you" "be" "one" _ "who" "ful" -- "ly" "pays" "the" "price?" \set stanza = "(C)" "And" "they" "o" -- "ver" -- "came" "him" "by" "the" "blood" "of" "the" "Lamb" "And" _ "by" "the" "word" _ "of" "their" "tes" -- "ti" -- "mo" -- "ny;" "They" "loved" "not" _ "their" "soul" "life" "un" -- "to" "death;" "They" "did" "not" "love" _ "their" "soul" "life" "Un" -- "to" _ "death." _ _
+  \set ignoreMelismata = ##t \set stanza = "1." "God" "is" "seek" -- "ing" "some" "to" -- "day" "to" "turn" "the" "age," "Some" "who’ve" "dis" -- "pen" -- "sa" -- "tion" -- "al" "val" -- "ue" "gained;" "He" "is" "call" -- "ing" "us" "to" "be" "His" "Naz" -- "a" -- "rites." "Oh," "will" "you" "be" "one" _ "who" "ful" -- "ly" "pays" "the" "price?" \set stanza = "(C)" "And" "they" "o" -- "ver" -- "came" "him" "by" "the" "blood" "of" "the" "Lamb" "And" _ "by" "the" "word" _ "of" "their" "tes" -- "ti" -- "mo" -- "ny;" "They" "loved" "not" "their" "soul" "life" "un" -- "to" "death;" "They" "did" "not" "love" "their" "soul" "life" "Un" -- "to" _ "death." _ _
 }
 
 \score {

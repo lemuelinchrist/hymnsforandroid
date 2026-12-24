@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  fis'8 fis'8[ g'8 a'8 d'8] | b'4 g'4 g'8[ fis'8~ fis'8 e'8~] | e'4. e'8 e'8[ fis'8 g'8 e'8] \break | a'4 fis'4 e'8[ fis'8~ fis'8 d'8~] | d'4. d'8 d'8[ e'8 fis'8 d'8] | g'4 e'4 e'8[ d'8~ d'8 cis'8~] \break | cis'4 cis'4 d'4 e'8[ fis'8~] | fis'1 \break | r4. fis'8 fis'8[ g'8 a'8 d'8] | b'4 g'4 g'8[ fis'8~ fis'8 e'8~] | e'4. e'8 e'8[ fis'8 g'8 e'8] \break | a'4 fis'4 e'8[ fis'8~ fis'8 d'8~] | d'4. d'8 d'8[ e'8 fis'8 d'8] | g'4 e'4 e'8[ d'8~ d'8 cis'8~] \break | cis'4 cis'4 d'4 e'8[ d'8~] | d'1~ | d'4. r8 r2 \bar "|."
+  fis'8 fis'8[ g'8 a'8 d'8] | b'4 g'4 g'8 fis'4 e'8~ | e'4. e'8 e'8[ fis'8 g'8 e'8] \break | a'4 fis'4 e'8 fis'4 d'8~ | d'4. d'8 d'8[ e'8 fis'8 d'8] | g'4 e'4 e'8 d'4 cis'8~ \break | cis'4 cis'4 d'4 e'8[ fis'8~] | fis'1 \break | r4. fis'8 fis'8[ g'8 a'8 d'8] | b'4 g'4 g'8 fis'4 e'8~ | e'4. e'8 e'8[ fis'8 g'8 e'8] \break | a'4 fis'4 e'8 fis'4 d'8~ | d'4. d'8 d'8[ e'8 fis'8 d'8] | g'4 e'4 e'8 d'4 cis'8~ \break | cis'4 cis'4 d'4 e'8[ d'8~] | d'1~ | d'4. r8 r2 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "I’m" "learn" -- "ing" "how" "to" "spend" "time" "with" "the" _ "Lord." _ "Be" -- "gin" -- "ning" "to" "be" -- "lieve" "not" "how" "I" _ "feel." _ "But" "trust" -- "ing" "in" "the" "Lord’s" "ac" -- "com" -- "plish" -- _ "ments," _ "His" "sov" -- "ereign" -- "ty." _ "Why" "are" "you" "still" "de" -- "feat" -- "ed," "lit" -- "tle" _ "one?" _ "As" "if" "I’m" "not" "the" "all" -- "in" -- "clu" -- "sive" _ "One." _ "Be" -- "liev" -- "ing" "that" "I" "am," "just" "look" "a" -- _ "way," _ "A" -- "way" "to" "Me." _ _
+  \set ignoreMelismata = ##t \set stanza = "1." "I’m" "learn" -- "ing" "how" "to" "spend" "time" "with" "the" "Lord." _ "Be" -- "gin" -- "ning" "to" "be" -- "lieve" "not" "how" "I" "feel." _ "But" "trust" -- "ing" "in" "the" "Lord’s" "ac" -- "com" -- "plish" -- "ments," _ "His" "sov" -- "ereign" -- "ty." _ "Why" "are" "you" "still" "de" -- "feat" -- "ed," "lit" -- "tle" "one?" _ "As" "if" "I’m" "not" "the" "all" -- "in" -- "clu" -- "sive" "One." _ "Be" -- "liev" -- "ing" "that" "I" "am," "just" "look" "a" -- "way," _ "A" -- "way" "to" "Me." _ _
 }
 
 \score {

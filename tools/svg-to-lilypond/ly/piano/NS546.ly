@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  f'4 g'4 \bar ".|:" | a'4. c''8 b'4. a'8~ | a'8 g'4.~ g'2 | f'4. a'8 g'4 f'4 \break | f'4 e'4~ e'4. c'8 | a'4 c''4 b'8[ b'8] a'4 | g'4 c'4 d'4 e'4 | f'4. a'8 g'4. e'8 | f'8[ f'8] a'4 g'4 d'8[ e'8] \break | \set Score.repeatCommands = #'((volta "1.")) f'8[ f'8 f'8 e'8] d'4 c'8[ b8~] | b8 c'4.~( c'2~ | c'2) f'4 g'4 \bar ":|." | \set Score.repeatCommands = #'((volta #f) (volta "2.")) f'8[ f'8 f'8 e'8] d'4 c'8[ b8~] | b8 c'4.~ c'4 r4 \break | \set Score.repeatCommands = #'((volta #f)) b'4 b'8[ c''8] d''4 g'4 | a'4.( g'8) g'4 e'4 | f'4. e'8~ e'4 d'4 | a'4 g'2. \break | b'4 b'8[ c''8] d''4 g'4 | a'4.( g'8) g'4 c''4 | d''4. c''8~ c''4 b'4 | d''4 c''4~ c''4. c''8 \break | a'4 c''4 g'4 e'4 | f'4 d'4 e'2 | a'4 c''4 g'4 c''4 | b'8[ c''8] c''4 c''4 c''8[ c''8] \break | a'4 c''4 g'4 e'4 | f'4 d'4 e'4 e'8[ g'8] | f'4 e'4 d'8[ c'8~ c'8 b8~] | b8 c'4.~ c'2~ | c'2 r2 \bar "|."
+  f'4 g'4 \bar ".|:" | a'4. c''8 b'4. a'8~ | a'8 g'4.~ g'2 | f'4. a'8 g'4 f'4 \break | f'4 e'4~ e'4. c'8 | a'4 c''4 b'8[ b'8] a'4 | g'4 c'4 d'4 e'4 | f'4. a'8 g'4. e'8 | f'8[ f'8] a'4 g'4 d'8[ e'8] \break | \set Score.repeatCommands = #'((volta "1.")) f'8[ f'8 f'8 e'8] d'4 c'8[ b8~] | b8 c'4.~( c'2~ | c'2) f'4 g'4 \bar ":|." | \set Score.repeatCommands = #'((volta #f) (volta "2.")) f'8[ f'8 f'8 e'8] d'4 c'8[ b8~] | b8 c'4.~ c'4 r4 \break | \set Score.repeatCommands = #'((volta #f)) b'4 b'8[ c''8] d''4 g'4 | a'4.( g'8) g'4 e'4 | f'4. e'8~ e'4 d'4 | a'4 g'2. \break | b'4 b'8[ c''8] d''4 g'4 | a'4.( g'8) g'4 c''4 | d''4. c''8~ c''4 b'4 | d''4 c''4~ c''4. c''8 \break | a'4 c''4 g'4 e'4 | f'4 d'4 e'2 | a'4 c''4 g'4 c''4 | b'8[ c''8] c''4 c''4 c''8[ c''8] \break | a'4 c''4 g'4 e'4 | f'4 d'4 e'4 e'8[ g'8] | f'4 e'4 d'8 c'4 b8~ | b8 c'4.~ c'2~ | c'2 r2 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "And" "the" "God" "of" "peace" "Him" -- _ "self" _ "sanc" -- "ti" -- "fy" "you" "whol" -- "ly," _ "And" "may" "your" "spir" -- "it" "and" "soul" "and" "bod" -- "y" "Be" "pre" -- "served" "com" -- "plete," "with" -- "out" "blame," "At" "the" "com" -- "ing" "of" "our" "Lord" "Je" -- "sus" _ _ "Christ." _ "And" "the" "com" -- "ing" "of" "our" "Lord" "Je" -- "sus" _ _ "Christ." "Faith" -- "ful" "is" "He" "who" "calls" _ "you," "who" "al" -- "so" _ "will" "do" "it." "Faith" -- "ful" "is" "He" "who" "calls" _ "you," "who" "al" -- "so" _ "will" "do" "it." _ "The" "faith" -- "ful" "God" "who" "has" "called" "us," "He" "will" "al" -- "so" "sanc" -- "ti" -- "fy" "us," "Sanc" -- "ti" -- "fy" "us" "whol" -- "ly," "and" "pre" -- "serve" "Our" "en" -- "tir" -- "e" "be" -- "ing" _ "com" -- _ "plete." _ _
+  \set ignoreMelismata = ##t "And" "the" "God" "of" "peace" "Him" -- _ "self" _ "sanc" -- "ti" -- "fy" "you" "whol" -- "ly," _ "And" "may" "your" "spir" -- "it" "and" "soul" "and" "bod" -- "y" "Be" "pre" -- "served" "com" -- "plete," "with" -- "out" "blame," "At" "the" "com" -- "ing" "of" "our" "Lord" "Je" -- "sus" _ _ "Christ." _ "And" "the" "com" -- "ing" "of" "our" "Lord" "Je" -- "sus" _ _ "Christ." "Faith" -- "ful" "is" "He" "who" "calls" _ "you," "who" "al" -- "so" _ "will" "do" "it." "Faith" -- "ful" "is" "He" "who" "calls" _ "you," "who" "al" -- "so" _ "will" "do" "it." _ "The" "faith" -- "ful" "God" "who" "has" "called" "us," "He" "will" "al" -- "so" "sanc" -- "ti" -- "fy" "us," "Sanc" -- "ti" -- "fy" "us" "whol" -- "ly," "and" "pre" -- "serve" "Our" "en" -- "tir" -- "e" "be" -- "ing" "com" -- _ "plete." _ _
 }
 
 \score {

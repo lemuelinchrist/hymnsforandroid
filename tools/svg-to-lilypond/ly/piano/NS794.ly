@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  fis'8([ e'8)] | d'4 fis'4 a'2 | b'8[ b'8~( b'8 cis''8)] b'4 a'4 | fis'4 d'8[ d'8] fis'4 d'4 \break | e'8[ e'8~ e'8 fis'8] e'4 fis'8([ e'8)] | d'4 fis'4 a'2 | b'8[ b'8~( b'8 cis''8)] b'4 a'4 | fis'4 d'8[ d'8] fis'4 d'4 \break | e'8[ e'8~ e'8 fis'8] e'4 d'8[ d'8] | d'1~ | d'2 fis'8([ e'8) d'8( e'8~] | e'8) e'4.~( e'2~ | e'2.) r4 \break | d'4 fis'4 a'2 | b'8[ b'8~ b'8 cis''8] b'4 a'4 | fis'4 d'4 fis'4 d'4 | e'8[ e'8~ e'8 fis'8] e'2 \break | d'4 fis'4 a'2 | b'8[ b'8~ b'8 cis''8] b'4 a'4 | fis'4 d'4 fis'4 d'4 | e'8[ e'8~ e'8 fis'8] e'4 fis'8([ e'8)] \break | d'4 b4~ b4 d'4 | fis'16[ fis'16 fis'8~] fis'4 fis'4 fis'8([ a'8)] | e'1~ | e'2. fis'8([ e'8)] \break | d'4 b4~ b4 d'4 | fis'16[ fis'16 fis'8~] fis'4 fis'4 fis'8([ a'8)] | a'1~ | a'2. r4 \bar "|."
+  fis'8([ e'8)] | d'4 fis'4 a'2 | b'8 b'4( cis''8) b'4 a'4 | fis'4 d'8[ d'8] fis'4 d'4 \break | e'8 e'4 fis'8 e'4 fis'8([ e'8)] | d'4 fis'4 a'2 | b'8 b'4( cis''8) b'4 a'4 | fis'4 d'8[ d'8] fis'4 d'4 \break | e'8 e'4 fis'8 e'4 d'8[ d'8] | d'1~ | d'2 fis'8([ e'8) d'8( e'8~] | e'8) e'4.~( e'2~ | e'2.) r4 \break | d'4 fis'4 a'2 | b'8 b'4 cis''8 b'4 a'4 | fis'4 d'4 fis'4 d'4 | e'8 e'4 fis'8 e'2 \break | d'4 fis'4 a'2 | b'8 b'4 cis''8 b'4 a'4 | fis'4 d'4 fis'4 d'4 | e'8 e'4 fis'8 e'4 fis'8([ e'8)] \break | d'4 b4~ b4 d'4 | fis'16 fis'16 fis'4. fis'4 fis'8([ a'8)] | e'1~ | e'2. fis'8([ e'8)] \break | d'4 b4~ b4 d'4 | fis'16 fis'16 fis'4. fis'4 fis'8([ a'8)] | a'1~ | a'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "We" _ "need" "to" "be" "in" "our" _ _ "spir" -- "it" "so" "that" "we" "can" "be" "men" "on" _ "the" "earth," "We" _ "need" "to" "be" "in" "our" _ _ "spir" -- "it" "so" "that" "we" "can" "be" "men" "on" _ "the" "earth" "with" "God’s" "heart," _ "with" _ _ "God’s" _ "heart," _ _ \set stanza = "2." "Men" "to" "whom" "heav" -- "en" _ "can" "be" "o" -- "pened" "to" "see" "the" "vi" -- "sion" _ "of" "God," "Men" "to" "whom" "heav" -- "en" _ "can" "be" "o" -- "pened" "to" "see" "the" "vi" -- "sion" _ "of" "God" "con" -- _ "cern" -- "ing" _ "the" "des" -- "ti" -- "ny" _ "of" "the" _ "world," _ "con" -- _ "cern" -- "ing" _ "the" "des" -- "ti" -- "ny" _ "of" "the" _ "world." _
+  \set ignoreMelismata = ##t \set stanza = "1." "We" _ "need" "to" "be" "in" "our" _ "spir" -- "it" "so" "that" "we" "can" "be" "men" "on" "the" "earth," "We" _ "need" "to" "be" "in" "our" _ "spir" -- "it" "so" "that" "we" "can" "be" "men" "on" "the" "earth" "with" "God’s" "heart," _ "with" _ _ "God’s" _ "heart," _ _ \set stanza = "2." "Men" "to" "whom" "heav" -- "en" "can" "be" "o" -- "pened" "to" "see" "the" "vi" -- "sion" "of" "God," "Men" "to" "whom" "heav" -- "en" "can" "be" "o" -- "pened" "to" "see" "the" "vi" -- "sion" "of" "God" "con" -- _ "cern" -- "ing" _ "the" "des" -- "ti" -- "ny" "of" "the" _ "world," _ "con" -- _ "cern" -- "ing" _ "the" "des" -- "ti" -- "ny" "of" "the" _ "world." _
 }
 
 \score {

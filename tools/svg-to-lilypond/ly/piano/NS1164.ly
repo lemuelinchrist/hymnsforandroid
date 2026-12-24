@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  fis'8[ a'8~ a'8 b'8] fis'8 d'4. | b8[ d'8~ d'8 fis'8] e'8 d'4. \break | fis'8[ a'8 a'8 fis'8] b'8[ a'8 g'8 fis'16 fis'16] | d'2. r4 \break | fis'8[ a'8~ a'8 b'8] fis'8( d'4.) | b8[ d'8~ d'8 fis'8] e'8( d'4.) \break | fis'8[ a'16 a'16 a'8 fis'16 fis'16] b'8[ a'8 g'8( fis'8)] | d'2. r4 \break | b'8[ b'8 b'8 b'8] b'4 b'8.[ b'16] | cis''8 cis''4.~ cis''4. cis''8 \break | d''8[ d''8 a'8 fis'8] b'4 b'8.[ b'16] | b'8( a'4.~ a'2) \break | fis'8[ a'8 a'8 b'8] fis'8( d'4.) | b8[ d'8 d'8 fis'8] e'8( d'4.) \break | fis'8[ a'8 a'8 fis'8] b'8([ a'8) g'8( fis'8)] | d'4. d'8 fis'8([ e'8) d'8( e'8)] | d'2. r4 \bar "|."
+  fis'8 a'4 b'8 fis'8 d'4. | b8 d'4 fis'8 e'8 d'4. \break | fis'8[ a'8 a'8 fis'8] b'8[ a'8 g'8 fis'16 fis'16] | d'2. r4 \break | fis'8 a'4 b'8 fis'8( d'4.) | b8 d'4 fis'8 e'8( d'4.) \break | fis'8[ a'16 a'16 a'8 fis'16 fis'16] b'8[ a'8 g'8( fis'8)] | d'2. r4 \break | b'8[ b'8 b'8 b'8] b'4 b'8.[ b'16] | cis''8 cis''4.~ cis''4. cis''8 \break | d''8[ d''8 a'8 fis'8] b'4 b'8.[ b'16] | b'8( a'4.~ a'2) \break | fis'8[ a'8 a'8 b'8] fis'8( d'4.) | b8[ d'8 d'8 fis'8] e'8( d'4.) \break | fis'8[ a'8 a'8 fis'8] b'8([ a'8) g'8( fis'8)] | d'4. d'8 fis'8([ e'8) d'8( e'8)] | d'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "So" "then" _ "my" "broth" -- "ers," "So" "then" _ "my" "broth" -- "ers," "You" "al" -- "so" "have" "been" "made" "dead" "to" "the" "law," "Have" "been" _ "made" "dead," _ "Have" "been" _ "made" "dead," _ "Dead" "to" "the" "law" "through" "the" "bod" -- "y" "of" _ "Christ" "That" "you" "might" "be" "joined" "to" "an" -- "oth" -- "er," _ "To" "Him" "who" "has" "been" "raised" "from" "the" "dead," _ _ "That" "we" "might" "bear" "fruit," _ "That" "we" "might" "bear" "fruit," _ "That" "we" "might" "bear" "fruit" _ "to" _ "God," "bear" "fruit" _ "to" _ "God."
+  \set ignoreMelismata = ##t "So" "then" "my" "broth" -- "ers," "So" "then" "my" "broth" -- "ers," "You" "al" -- "so" "have" "been" "made" "dead" "to" "the" "law," "Have" "been" "made" "dead," _ "Have" "been" "made" "dead," _ "Dead" "to" "the" "law" "through" "the" "bod" -- "y" "of" _ "Christ" "That" "you" "might" "be" "joined" "to" "an" -- "oth" -- "er," _ "To" "Him" "who" "has" "been" "raised" "from" "the" "dead," _ _ "That" "we" "might" "bear" "fruit," _ "That" "we" "might" "bear" "fruit," _ "That" "we" "might" "bear" "fruit" _ "to" _ "God," "bear" "fruit" _ "to" _ "God."
 }
 
 \score {

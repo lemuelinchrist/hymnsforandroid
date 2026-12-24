@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  b'4 a'4 g'4 e'4 | b'4 c''4 b'4 e'4 | g'4 g'8.[ g'16] fis'8[ e'8 d'8 fis'8] | e'1 \break | b'4 a'4 g'4 e'4 | b'4 c''4 b'4 e'8[ e'16 e'16] | g'8[ g'8~ g'8 g'8] fis'8([ e'8) d'8 fis'8] \break | e'2. e'8[ e'8] | a'16[ a'16 a'8~ a'8 g'8] a'8[ a'8~ a'8 g'8] | b'4 b'8[ a'8] g'2 \break | a'8[ a'8~ a'8 a'8] a'8[ a'16 a'16~ a'16 a'16 g'8] | b'1 | b'4 a'4 g'4 e'4 \break | b'4 c''4 b'4 e'4 | g'4 g'8.[ g'16] fis'8[ e'8 d'8 fis'8] | e'1 \bar "|."
+  b'4 a'4 g'4 e'4 | b'4 c''4 b'4 e'4 | g'4 g'8.[ g'16] fis'8[ e'8 d'8 fis'8] | e'1 \break | b'4 a'4 g'4 e'4 | b'4 c''4 b'4 e'8[ e'16 e'16] | g'8 g'4 g'8 fis'8([ e'8) d'8 fis'8] \break | e'2. e'8[ e'8] | a'16 a'16 a'4 g'8 a'8 a'4 g'8 | b'4 b'8[ a'8] g'2 \break | a'8 a'4 a'8 a'8[ a'16 a'16~ a'16 a'16 g'8] | b'1 | b'4 a'4 g'4 e'4 \break | b'4 c''4 b'4 e'4 | g'4 g'8.[ g'16] fis'8[ e'8 d'8 fis'8] | e'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "I" "be" -- "seech" "you," "I" "be" -- "seech" "you," "I," "Paul," "the" "pris’n" -- "er" "in" "the" "Lord," "To" "walk" "worth’" -- "ly," "to" "walk" "worth’" -- "ly" "Of" "the" "call" -- "ing" _ "with" "which" _ "you" "were" "called," "With" "all" "low" -- "li" -- "ness" _ "and" "meek" -- "ness," _ "With" "long" -- "suf" -- "fer" -- "ing," "Bear" -- "ing" _ "with" "one" "an" -- "oth" -- _ "er" "in" "love," "I" "be" -- "seech" "you," "I" "be" -- "seech" "you," "I," "Paul," "the" "pris’n" -- "er" "in" "the" "Lord."
+  \set ignoreMelismata = ##t \set stanza = "1." "I" "be" -- "seech" "you," "I" "be" -- "seech" "you," "I," "Paul," "the" "pris’n" -- "er" "in" "the" "Lord," "To" "walk" "worth’" -- "ly," "to" "walk" "worth’" -- "ly" "Of" "the" "call" -- "ing" "with" "which" _ "you" "were" "called," "With" "all" "low" -- "li" -- "ness" "and" "meek" -- "ness," "With" "long" -- "suf" -- "fer" -- "ing," "Bear" -- "ing" "with" "one" "an" -- "oth" -- _ "er" "in" "love," "I" "be" -- "seech" "you," "I" "be" -- "seech" "you," "I," "Paul," "the" "pris’n" -- "er" "in" "the" "Lord."
 }
 
 \score {

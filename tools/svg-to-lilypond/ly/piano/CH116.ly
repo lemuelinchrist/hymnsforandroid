@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  g'4. a'8 g'8[ f'8~ f'8 f'8] | e'8 g'4.~ g'4 g'4 | c'2 d'4 d'4 | e'1 \break | g'4. a'8 g'8[ f'8~ f'8 f'8] | e'8 g'4.~ g'4 c'4 | e'2 d'4 d'4 \break | c'2~ c'8[ c'8 d'8 e'8] | f'8[ a'8 a'8. a'16] a'8[ a'8~ a'8 a'8] | a'8([ g'8) g'8 e'8] g'2 \break | d'4. d'8 e'4 fis'8[ fis'8] | g'4 g'8.[ a'16] g'8[ f'8 e'8 d'8] \break | g'4. a'8 g'8[ f'8~ f'8 f'8] | e'8 g'4.~ g'4 c'4 | e'2 d'4 d'4 \break | c'2~ c'8[ c'8 d'8 e'8] | f'8([ a'8) a'8. a'16] a'8[ a'8~ a'8 a'8] | a'8[ g'8 g'8 e'8] g'2 \break | d'4. d'8 e'4 fis'8[ fis'8] | g'4 g'8.[ a'16] g'8[ f'8 e'8 d'8] \break | g'4. a'8 g'8[ f'8~ f'8 f'8] | e'8 g'4.~ g'4 c'4 | e'8[ e'8] e'4 d'4 d'4 | c'1 \bar "|."
+  g'4. a'8 g'8 f'4 f'8 | e'8 g'4.~ g'4 g'4 | c'2 d'4 d'4 | e'1 \break | g'4. a'8 g'8 f'4 f'8 | e'8 g'4.~ g'4 c'4 | e'2 d'4 d'4 \break | c'2~ c'8[ c'8 d'8 e'8] | f'8[ a'8 a'8. a'16] a'8 a'4 a'8 | a'8([ g'8) g'8 e'8] g'2 \break | d'4. d'8 e'4 fis'8[ fis'8] | g'4 g'8.[ a'16] g'8[ f'8 e'8 d'8] \break | g'4. a'8 g'8 f'4 f'8 | e'8 g'4.~ g'4 c'4 | e'2 d'4 d'4 \break | c'2~ c'8[ c'8 d'8 e'8] | f'8([ a'8) a'8. a'16] a'8 a'4 a'8 | a'8[ g'8 g'8 e'8] g'2 \break | d'4. d'8 e'4 fis'8[ fis'8] | g'4 g'8.[ a'16] g'8[ f'8 e'8 d'8] \break | g'4. a'8 g'8 f'4 f'8 | e'8 g'4.~ g'4 c'4 | e'8[ e'8] e'4 d'4 d'4 | c'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "By" "the" "word" "of" _ "Je" -- "ho" -- "vah" _ "the" "heav" -- "ens" "were" "made!" "By" "the" "word" "of" _ "Je" -- "ho" -- "vah" _ "the" "heav" -- "ens" "were" "made!" _ "The" "heav’n" -- "ly" "hosts" "made" "by" "the" "breath" "of," _ "the" _ "breath" "of" "His" "mouth;" "by" "the" "breath" "of" "His" "mouth!" "(B" -- "R" -- "E" -- "A" -- "T" -- "H!)" "By" "the" "word" "of" _ "Je" -- "ho" -- "vah" _ "the" "heav" -- "ens" "were" "made!" _ \set stanza = "2." "For" "when" "He" "spoke," _ "then" "it" "was," "He" _ "com" -- "mand" -- "ed" "and" "it" "stood:" "By" "the" "breath" "of" "His" "mouth!" "(on" -- "ly" "God" "could" "speak" "it!)" "By" "the" "word" "of" _ "Je" -- "ho" -- "vah!" _ "Psalm" "thir" -- "ty" "three" "six" "and" "nine."
+  \set ignoreMelismata = ##t \set stanza = "1." "By" "the" "word" "of" "Je" -- "ho" -- "vah" _ "the" "heav" -- "ens" "were" "made!" "By" "the" "word" "of" "Je" -- "ho" -- "vah" _ "the" "heav" -- "ens" "were" "made!" _ "The" "heav’n" -- "ly" "hosts" "made" "by" "the" "breath" "of," "the" _ "breath" "of" "His" "mouth;" "by" "the" "breath" "of" "His" "mouth!" "(B" -- "R" -- "E" -- "A" -- "T" -- "H!)" "By" "the" "word" "of" "Je" -- "ho" -- "vah" _ "the" "heav" -- "ens" "were" "made!" _ \set stanza = "2." "For" "when" "He" "spoke," _ "then" "it" "was," "He" "com" -- "mand" -- "ed" "and" "it" "stood:" "By" "the" "breath" "of" "His" "mouth!" "(on" -- "ly" "God" "could" "speak" "it!)" "By" "the" "word" "of" "Je" -- "ho" -- "vah!" _ "Psalm" "thir" -- "ty" "three" "six" "and" "nine."
 }
 
 \score {

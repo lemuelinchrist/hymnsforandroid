@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  c'8[ d'8 e'8] | f'4 f'4 r8 f'16[ f'16 e'8 f'8] | a'8[ g'8] g'4 r8 c'8[ e'8 f'8] \break | g'4 g'4~ g'4 a'8[ bes'8] | bes'4 a'4 r8 f'8[ a'8 bes'8] \break | c''4 c''4 r8 c''8[ bes'8 c''8] | d''4 c''4 bes'4 g'4 \break | a'8[ a'8~ a'8 f'8] g'8[ g'8~ g'8 e'8] | f'2 r2 \bar "|."
+  c'8[ d'8 e'8] | f'4 f'4 r8 f'16[ f'16 e'8 f'8] | a'8[ g'8] g'4 r8 c'8[ e'8 f'8] \break | g'4 g'4~ g'4 a'8[ bes'8] | bes'4 a'4 r8 f'8[ a'8 bes'8] \break | c''4 c''4 r8 c''8[ bes'8 c''8] | d''4 c''4 bes'4 g'4 \break | a'8 a'4 f'8 g'8 g'4 e'8 | f'2 r2 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "The" "Pro" -- "pa" -- "ga" -- "tion" "of" "the" "Re" -- "sur" -- "rect" -- "ed" "Christ" "in" "His" "As" -- "cen" -- "sion," _ "by" "the" "Spir" -- "it," "through" "the" "Dis" -- "ci" -- "ples," "for" "the" "Pro" -- "duc" -- "ing" "of" "the" "Church" -- "es—" _ "The" "King" -- "dom" _ "of" "God."
+  \set ignoreMelismata = ##t "The" "Pro" -- "pa" -- "ga" -- "tion" "of" "the" "Re" -- "sur" -- "rect" -- "ed" "Christ" "in" "His" "As" -- "cen" -- "sion," _ "by" "the" "Spir" -- "it," "through" "the" "Dis" -- "ci" -- "ples," "for" "the" "Pro" -- "duc" -- "ing" "of" "the" "Church" -- "es—" "The" "King" -- "dom" "of" "God."
 }
 
 \score {

@@ -12,7 +12,7 @@
 //   Medium   light touch-ups: the same chords at the same places, in a simple shape (a triad or a plain seventh) with their
 //            slash bass; a chord equal to the one before it is not written again. (Until 2026-11-28 a bar had at most three
 //            changes; no more.) A sheet with its four voices has hand-made Medium chords and does not use this (sheet.js levelOf).
-//   Easy     plain triads in root position, no slash bass; a colour chord becomes the main chord that shares most of its notes
+//   Easy     plain triads and simple dominant sevenths in root position, no slash bass; a colour chord becomes the main chord that shares most of its notes
 //            and holds the melody best. Since 2026-12-20 also a chord a guitar can strum (the guitar sheet opens on Easy): at most
 //            one chord a bar where the bar has three beats (3/4, 3/2, 9/8) or two short ones (2/4), at most two in a bar of four
 //            (4/4, 2/2, 4/2, 6/8, 6/4, 12/8), changing only on the bar's first beat or its middle (beat 3 in 4/4, 4 in 6/8). Each
@@ -149,10 +149,10 @@ export function simplifyBars(bars, level, skip) {
   if (level === 'easy') {
     const flat = [];
     kept.forEach((k) => { if (k) k.res.forEach((x) => flat.push(x)); else flat.push({unknown: true}); });
-    // each chord as a plain triad; a colour chord as the main chord nearest to it
+    // each chord as a plain triad or simple dominant seventh (no slash bass); a colour chord as the main chord nearest to it
     flat.forEach((x) => {
       if (x.unknown) return;
-      let c = {pc: x.c.pc, type: x.c.type === '7' ? 'M' : x.c.type};
+      let c = {pc: x.c.pc, type: x.c.type};
       if (x.role === 'colour') {
         const own = tones(x.c), notes = melody(x);
         let best = null;
@@ -285,13 +285,14 @@ function easyBars(bars, flat, key, skip, out) {
   const own = [];
   bars.forEach((b, i) => {
     if (!barred(i)) return;
-    b.chords.forEach(([t, text]) => { const c = shapeOf(text); own.push({from: start[i] + (t - 1) * 4 / b.unit, pc: c ? c.pc : null, own: true}); });
+    b.chords.forEach(([t, text]) => { const c = shapeOf(text); own.push({from: start[i] + (t - 1) * 4 / b.unit, pc: c ? c.pc : null, type: c ? c.type : null, own: true}); });
   });
   own.sort((p, q) => p.from - q.from);
 
   const last = line[line.length - 1];
   const lastBar = barAt(last.from);
-  const ends = !own.some((c) => c.from > last.from && c.pc !== last.pc);   // it is the hymn's last chord, not one before a last bar left as it is
+  const lastType = (shapeOf(last.out) || {}).type;
+  const ends = !own.some((c) => c.from > last.from && (c.pc !== last.pc || c.type !== lastType));   // it is the hymn's last chord, not one before a later bar left as it is
 
   // V to I (2026-12-20: the classic hymns' cadence, and an easy change to strum): where the I comes on a slot's first beat (a
   // bar's first beat or its middle), the V before it is shown on its own beat even where the slot did not keep it. An I that
@@ -306,7 +307,8 @@ function easyBars(bars, flat, key, skip, out) {
     if (ib < 0 || vb < 0 || !chosen[vb] || (!one.own && !chosen[ib]) || ib - vb > 1) continue;
     const arrives = one.own ? k === line.length - 1 && one === own[own.length - 1] : one === last && ends;
     if (!arrives && !slotsOf(bars[ib]).some((s0) => Math.abs(start[ib] + s0 - one.from) < 1e-6)) continue;   // the I on a weak beat (the hymn's last chord is always an arrival)
-    if (one.own ? shownBefore(ib) === v.out : shownAt(one.from) !== one.out || shownAt(one.from - 1e-3) === v.out) continue;   // the slot chose another chord there, or the V is shown
+    const pcOf = (s) => { const c = shapeOf(s); return c ? c.pc : null; };
+    if (one.own ? pcOf(shownBefore(ib)) === v.pc : pcOf(shownAt(one.from)) !== one.pc || pcOf(shownAt(one.from - 1e-3)) === v.pc) continue;   // the slot chose another chord there, or the V is shown
     if (ib === vb && shownAt(v.from - 1e-3) === one.out) continue;   // I V I in one bar: the V is a neighbour, not a cadence
     const pq = pulseQ(bars[vb]), q = Math.floor((v.from - start[vb]) / pq + 1e-6) * pq, at = start[vb] + q;   // on its beat, where a guitar strums
     if (at >= one.from - 1e-6) continue;

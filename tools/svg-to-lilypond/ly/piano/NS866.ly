@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  c'8^\markup { \box \bold "Chorus" } \bar ".|:" | f'4 g'4 a'4 f'4 | d'8[ d'8 g'8 f'8] e'8[ e'8] r8 c'8 | f'4 g'4 a'4 f'4 \break | g'2. r8 c'8 | f'4 g'4 a'4 f'4 | d'4 g'8[ f'8] e'8[ e'8] r8 c'8 | f'4 g'4 a'8[ a'8~ a'8 g'8] \break | f'2. c''8([ bes'8)] | a'4 bes'8[ a'8] g'4 a'8([ g'8)] | f'4 g'8([ f'8)] e'8[ e'8 e'8 c'8] \break | f'4 f'8[ f'8] g'4 g'4 | a'4 bes'8([ a'8)] g'8[ g'8 c''8( bes'8)] | a'4 bes'8[ a'8] g'4 a'8([ g'8)] \break | f'4 g'8([ f'8)] e'8[ e'8 e'8 c'8] | f'4 f'8[ f'8] g'4 g'4 \break | \set Score.repeatCommands = #'((volta "1.–2.")) a'4 g'4 f'4 e'8[ c'8] \bar ":|." | \set Score.repeatCommands = #'((volta #f) (volta "3.")) a'4 g'8[ g'8] f'2 \bar "|." \set Score.repeatCommands = #'((volta #f))
+  c'8 ^\markup { \box \bold "Chorus" } \bar ".|:" | f'4 g'4 a'4 f'4 | d'8[ d'8 g'8 f'8] e'8[ e'8] r8 c'8 | f'4 g'4 a'4 f'4 \break | g'2. r8 c'8 | f'4 g'4 a'4 f'4 | d'4 g'8[ f'8] e'8[ e'8] r8 c'8 | f'4 g'4 a'8 a'4 g'8 \break | f'2. c''8([ bes'8)] | a'4 bes'8[ a'8] g'4 a'8([ g'8)] | f'4 g'8([ f'8)] e'8[ e'8 e'8 c'8] \break | f'4 f'8[ f'8] g'4 g'4 | a'4 bes'8([ a'8)] g'8[ g'8 c''8( bes'8)] | a'4 bes'8[ a'8] g'4 a'8([ g'8)] \break | f'4 g'8([ f'8)] e'8[ e'8 e'8 c'8] | f'4 f'8[ f'8] g'4 g'4 \break | \set Score.repeatCommands = #'((volta "1.–2.")) a'4 g'4 f'4 e'8[ c'8] \bar ":|." | \set Score.repeatCommands = #'((volta #f) (volta "3.")) a'4 g'8[ g'8] f'2 \bar "|." \set Score.repeatCommands = #'((volta #f))
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "(C)" "And" "there" "he" "built" "an" "al" -- "tar" "to" "Je" -- "ho" -- "vah" "Who" "had" "ap" -- "peared" "to" "him," "And" "called" "up" -- "on" "the" "name" "of" "Je" -- "ho" -- "vah" "And" "built" "an" "al" -- "tar" _ "to" "Him." \set stanza = "1." "Come" _ "out" "from" "your" "land" "and" _ "from" "your" _ "re" -- "la" -- "tives," "And" "come" "to" "the" "land" "which" "I" "will" _ "show" "you." "Come" _ "out" "from" "your" "land" "and" _ "from" "your" _ "re" -- "la" -- "tives," "And" "come" "to" "the" "land" "which" "I" "will" "show" "you." \set stanza = "2." "And" "al" -- "ways" "with" "you."
+  \set ignoreMelismata = ##t \set stanza = "(C)" "And" "there" "he" "built" "an" "al" -- "tar" "to" "Je" -- "ho" -- "vah" "Who" "had" "ap" -- "peared" "to" "him," "And" "called" "up" -- "on" "the" "name" "of" "Je" -- "ho" -- "vah" "And" "built" "an" "al" -- "tar" "to" "Him." \set stanza = "1." "Come" _ "out" "from" "your" "land" "and" _ "from" "your" _ "re" -- "la" -- "tives," "And" "come" "to" "the" "land" "which" "I" "will" _ "show" "you." "Come" _ "out" "from" "your" "land" "and" _ "from" "your" _ "re" -- "la" -- "tives," "And" "come" "to" "the" "land" "which" "I" "will" "show" "you." \set stanza = "2." "And" "al" -- "ways" "with" "you."
 }
 
 \score {

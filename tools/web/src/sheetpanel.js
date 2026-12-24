@@ -53,7 +53,7 @@ export function createSheetPanel(pane, o) {
     scale: Math.max(MIN_SCALE, Math.min(MAX_SCALE, parseInt(p.get('z') || '', 10) || prefs.scale)),
     hands: !!prefs.hands,
     melody: !!prefs.melody,   // playing the melody alone (the dock's Melody): apart from Both hands, which only shows the left hand on the sheet
-    simplify: ['medium', 'easy'].includes(prefs.simplify) ? prefs.simplify : '',   // Medium (the default, ''), Easy; Original is for this hymn only (sheet.js levelOf)
+    simplify: ['hard', 'medium', 'easy'].includes(prefs.simplify) ? prefs.simplify : '',   // Hard (lead sheets), Medium (default, ''), Easy; Original is for this hymn only (sheet.js levelOf)
     guitarLevel: prefs.guitarLevel === 'medium' ? 'medium' : '',   // the guitar sheet's own: Easy (the default, ''), or Medium
     jianpu: p.has('j') ? (JIANPU.includes(p.get('j')) ? p.get('j') : '') : (JIANPU.includes(prefs.jianpu) ? prefs.jianpu : ''),
   };
@@ -77,12 +77,23 @@ export function createSheetPanel(pane, o) {
   // "Chords only": the staff hidden, the chords over the words; lit while it is on
   // (just "Chords" under 400 px, where there is no room for more: sheet.css)
   const bStaff = btn([h('span', {class: 'full'}, tr('Chords only')), h('span', {class: 'short'}, tr('Chords'))], tr('Show or hide the staff (H)'), () => set({staff: !state.staff}), 'toggle');
-  // "Simplify" (piano sheet; the guitar sheet keeps Chords only and has Simplify in ⋯): simpler chords on the sheet, a choice of
-  // Original, Medium and Easy (simplify.js); the guitar sheet has its own choice of Medium and Easy (its default), kept apart
-  const simplifyMenu = (anchor) => popupMenu(anchor, [['original', tr('Original')], ['medium', tr('Medium')], ['easy', tr('Easy')]]
-    .filter(([level]) => !(state.guitar && level === 'original')).map(([level, label]) =>
-      ({icon: 'edit', label, checked: levelOf(state) === level, disabled: level === 'original' && !view.voiced,
-        run: () => set(state.guitar ? {guitarLevel: level === 'medium' ? 'medium' : ''} : {simplify: level})})), 'sheet-menu');
+  // "Simplify" (piano sheet; the guitar sheet keeps Chords only and has Simplify in ⋯): chord levels — Original/Medium/Easy
+  // on voiced sheets, Hard/Medium/Easy on lead sheets with Hard chords; guitar has Medium/Easy kept apart
+  const effectiveLevel = () => {
+    const lv = levelOf(state);
+    if (lv === 'original' && !view.voiced) return 'medium';
+    if (lv === 'hard' && !view.hard) return 'medium';
+    return lv;
+  };
+  const simplifyMenu = (anchor) => {
+    const top = view.hard ? ['hard', tr('Hard')] : ['original', tr('Original')];
+    const cur = effectiveLevel();
+    return popupMenu(anchor, [top, ['medium', tr('Medium')], ['easy', tr('Easy')]]
+      .filter(([level]) => !(state.guitar && (level === 'original' || level === 'hard'))).map(([level, label]) =>
+        ({icon: 'edit', label, checked: cur === level,
+          disabled: (level === 'original' && !view.voiced) || (level === 'hard' && !view.hard),
+          run: () => set(state.guitar ? {guitarLevel: level === 'medium' ? 'medium' : ''} : {simplify: level})})), 'sheet-menu');
+  };
   const bSimple = btn(tr('Simplify'), tr('Simpler chords on the sheet'), () => simplifyMenu(bSimple), 'toggle');
   bSimple.setAttribute('aria-haspopup', 'menu');
   // Jianpu (簡譜, numbered notation, jianpu.js): the staff alone, the digits under the chords above it, or the digits alone; the choice
@@ -117,7 +128,7 @@ export function createSheetPanel(pane, o) {
       if (state.scale < MAX_SCALE) items.push({icon: 'zoomIn', label: tr('Bigger'), run: () => set({scale: state.scale + 5})});
     }
     if (!view.chordsOnly) items.push({icon: 'edit', label: view.editing ? tr('Stop editing chords') : tr('Edit chords'), run: () => setEdit(!view.editing)});
-    if (view.chorale && !view.chordsOnly && !view.editing && (state.guitar || fit >= 5)) items.push({icon: 'edit', label: tr('Simplify chords'), checked: levelOf(state) !== 'original', run: () => simplifyMenu(bMore)});
+    if ((view.chorale || view.hard) && !view.chordsOnly && !view.editing && (state.guitar || fit >= 5)) items.push({icon: 'edit', label: tr('Simplify chords'), checked: view.hard ? effectiveLevel() !== 'medium' : effectiveLevel() !== 'original', run: () => simplifyMenu(bMore)});
     if (view.hasEdits()) items.push({icon: 'original', label: tr('Original chords'), checked: !!state.original, run: () => set({original: !state.original})});
     if (state.shift || state.scale !== DEFAULT_SCALE) items.push({icon: 'reset', label: tr('Original key and size'), run: () => set({shift: 0, scale: DEFAULT_SCALE})});
     // dark theme only: the sheet on light paper (black on white); remembered like the zoom
@@ -317,7 +328,7 @@ export function createSheetPanel(pane, o) {
     if (on && dock) dock.show('hidden');
     if (on) {
       // a sheet with its four voices is edited at its Medium level: those are the chords that are changed (Original is named from the voices)
-      const level = view.voiced && levelOf({...state, guitar: false}) !== 'medium' ? {simplify: 'medium'} : {};   // (the piano's level: editing leaves the guitar sheet)
+      const level = (view.voiced || view.hard) && levelOf({...state, guitar: false}) !== 'medium' ? {simplify: 'medium'} : {};   // (the piano's level: editing leaves the guitar sheet)
       if (level.simplify) levelForced = true;
       Object.assign(state, {guitar: false, staff: true, original: false}, level);
       if (!editor) {
@@ -336,7 +347,7 @@ export function createSheetPanel(pane, o) {
   }
 
   function set(changes) {
-    if (view.editing && (changes.guitar || changes.staff === false || changes.original || changes.jianpu || ('simplify' in changes && view.voiced && levelOf(changes) !== 'medium'))) setEdit(false);
+    if (view.editing && (changes.guitar || changes.staff === false || changes.original || changes.jianpu || ('simplify' in changes && (view.voiced || view.hard) && levelOf(changes) !== 'medium'))) setEdit(false);
     const handsOn = changes.hands === true && !state.hands;
     if ('simplify' in changes) levelForced = false;   // the reader chose a level
     Object.assign(state, changes);
@@ -353,11 +364,12 @@ export function createSheetPanel(pane, o) {
     bPiano.setAttribute('aria-pressed', String(!state.guitar));
     bGuitar.setAttribute('aria-pressed', String(state.guitar));
     bStaff.setAttribute('aria-pressed', String(!state.staff));
-    // a Chorale sheet (the complex chords) has Simplify here on the piano sheet, and Chords only is in ⋯; any other has Chords only
-    const simple = !!view.chorale && !view.chordsOnly;
+    // a Chorale sheet or a lead sheet with Hard chords has Simplify here on the piano sheet, and Chords only is in ⋯; any other has Chords only
+    const hasLevels = !!(view.chorale || view.hard);
+    const simple = hasLevels && !view.chordsOnly;
     bStaff.hidden = !!view.chordsOnly || (simple && !state.guitar);
     bSimple.hidden = !simple || state.guitar;
-    bSimple.setAttribute('aria-pressed', String(levelOf(state) !== 'original'));
+    bSimple.setAttribute('aria-pressed', String(view.hard ? effectiveLevel() !== 'medium' : effectiveLevel() !== 'original'));
     bPlay.hidden = !full || !!view.chordsOnly;   // a sheet of chords over the words has no notes to play
     if (sp) {
       bPlay.replaceChildren(icon(sp.playing ? 'pause' : 'play'));
@@ -368,7 +380,7 @@ export function createSheetPanel(pane, o) {
     bJianpu.hidden = !!view.chordsOnly;   // a sheet of chords over the words has no melody
     bJianpu.setAttribute('aria-pressed', String(state.staff && !!state.jianpu));
     bHands.setAttribute('aria-pressed', String(!!state.hands));
-    bMore.classList.toggle('dot', !!state.original || (levelOf(state) !== (state.guitar ? 'easy' : 'medium') && !!view.chorale));   // not the sheet's usual chords: a mark on ⋯, where to turn it off
+    bMore.classList.toggle('dot', !!state.original || (effectiveLevel() !== (state.guitar ? 'easy' : 'medium') && hasLevels));   // not the sheet's usual chords: a mark on ⋯, where to turn it off
     bDown.disabled = state.shift <= -MAX_SHIFT;
     bUp.disabled = state.shift >= MAX_SHIFT;
     bZoomOut.disabled = state.scale <= MIN_SCALE;

@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  f'4 | f'2. d'4 | bes'2. f'4 | ees'4. d'8~( d'2~ | d'2.) d'4 | ees'2. d'4 | f'2. d'4 | c'4. bes8~( bes2 \break | bes2.) bes4 | c'4 d'4 c'4 bes4 | c'4 d'4 c'4 bes4 | f'2 c'2~ | c'2. f'4 | g'4 a'4 g'4 f'4 | g'4 a'4 c''4 a'4 | g'4. f'8~( f'2 \break | f'2.) f'4 | g'2. f'4 | bes'2. f'4 | ees'2 d'2~ | d'2. d'4 | ees'2. d'4 | fis'4 a'4 d''4 c''4 | bes'1~ \break | bes'2. bes'4 | c''4 d''4 c''4 bes'4 | c''4 d''4 c''4 bes'4 | g'4. f'8~( f'2~ | f'2.) f'4 | g'2. f'4 | c''2 d''2 | d''8([ c''8~ c''8) bes'8~] bes'2~ | bes'2. r4 \bar "|."
+  f'4 | f'2. d'4 | bes'2. f'4 | ees'4. d'8~( d'2~ | d'2.) d'4 | ees'2. d'4 | f'2. d'4 | c'4. bes8~( bes2 \break | bes2.) bes4 | c'4 d'4 c'4 bes4 | c'4 d'4 c'4 bes4 | f'2 c'2~ | c'2. f'4 | g'4 a'4 g'4 f'4 | g'4 a'4 c''4 a'4 | g'4. f'8~( f'2 \break | f'2.) f'4 | g'2. f'4 | bes'2. f'4 | ees'2 d'2~ | d'2. d'4 | ees'2. d'4 | fis'4 a'4 d''4 c''4 | bes'1~ \break | bes'2. bes'4 | c''4 d''4 c''4 bes'4 | c''4 d''4 c''4 bes'4 | g'4. f'8~( f'2~ | f'2.) f'4 | g'2. f'4 | c''2 d''2 | d''8( c''4) bes'8~ bes'2~ | bes'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Oh," "Je" -- "sus" "Lord" "I" "love" "You," _ _ "I’m" "al" -- "ways" "call" -- "ing" "on" "You." _ _ "The" "world" "would" "try" "and" "mould" "me" "to" "its" "mea" -- "sure," _ "But" "I" "am" "just" "a" "ves" -- "sel" "for" "Your" "trea" -- _ "sure." _ "The" "world" "may" "say" "I’m" "cra" -- "zy," _ "But" "I" "just" "give" "my" "love" "to" "You;" _ "That" "I" "may" "know" "this" "trea" -- "sure" "in" "my" "ves" -- "sel," _ _ "Oh," "Je" -- "sus" "Lord" "I" _ "love" _ "You!" _ _
+  \set ignoreMelismata = ##t \set stanza = "1." "Oh," "Je" -- "sus" "Lord" "I" "love" "You," _ _ "I’m" "al" -- "ways" "call" -- "ing" "on" "You." _ _ "The" "world" "would" "try" "and" "mould" "me" "to" "its" "mea" -- "sure," _ "But" "I" "am" "just" "a" "ves" -- "sel" "for" "Your" "trea" -- _ "sure." _ "The" "world" "may" "say" "I’m" "cra" -- "zy," _ "But" "I" "just" "give" "my" "love" "to" "You;" _ "That" "I" "may" "know" "this" "trea" -- "sure" "in" "my" "ves" -- "sel," _ _ "Oh," "Je" -- "sus" "Lord" "I" _ "love" "You!" _ _
 }
 
 \score {

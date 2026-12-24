@@ -10,8 +10,9 @@
 <note xml:id="n1" pname="a" oct="3" dur="8">
 <verse n="1"><label>1.</label><syl>Our</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">D</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">D</harm>
+               </measure>
 <measure n="2"><staff n="1"><layer n="1">
 <note xml:id="n2" pname="d" oct="4" dur="4">
 <verse n="1"><syl>God</syl></verse></note>
@@ -24,8 +25,9 @@
 <note xml:id="n5" pname="e" oct="4" dur="2">
 <verse n="1"><syl>good!</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="3" place="above">A7</harm>
-</measure>
+                  <harm staff="1" tstamp="3" place="above">A7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">A7</harm>
+               </measure>
 <measure n="3"><staff n="1"><layer n="1">
 <note xml:id="n6" pname="e" oct="4" dur="4">
 <verse n="1"><syl>God</syl></verse></note>
@@ -38,8 +40,9 @@
 <note xml:id="n9" pname="f" oct="4" dur="2">
 <verse n="1"><syl eol="1">good!</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="3" place="above">D</harm>
-</measure>
+                  <harm staff="1" tstamp="3" place="above">D</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">D</harm>
+               </measure>
 <sb/>
 <measure n="4"><staff n="1"><layer n="1">
 <note xml:id="n10" pname="f" oct="4" dur="4">
@@ -59,9 +62,11 @@
 <verse n="1"><syl>so</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">D7</harm>
-<harm staff="1" tstamp="3" place="above">G</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">D7/F♯</harm>
+                  <harm staff="1" tstamp="3" place="above">G</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">D7/F♯</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">G</harm>
+               </measure>
 <measure n="5" right="end"><staff n="1"><layer n="1">
 <note xml:id="n16" pname="f" oct="4" dur="4">
 <verse n="1"><syl>good</syl></verse></note>
@@ -71,10 +76,13 @@
 <verse n="1"><syl eol="1">me!</syl></verse></note>
 <rest xml:id="r19" dur="8"/>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">D/A</harm>
-<harm staff="1" tstamp="2" place="above">A7</harm>
-<harm staff="1" tstamp="3" place="above">D</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">D/A</harm>
+                  <harm staff="1" tstamp="2" place="above">A7</harm>
+                  <harm staff="1" tstamp="3" place="above">D</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">D/A</harm>
+                  <harm staff="1" tstamp="2" place="above" type="hard">A7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">D</harm>
+               </measure>
 </section></score></mdiv></body>
 <back><div type="verses">
 <lg label="2."><l>The sun gives us light, warms us just right.</l></lg>

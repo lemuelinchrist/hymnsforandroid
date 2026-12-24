@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  f'8[ g'8 a'8 g'8~] | g'8 f'4.~ f'8[ c'8 f'8 ees'8(] | e'2.) f'8[ d'8~] \break | d'8 bes4.~ bes8[ bes8 d'8 c'8~] | c'1~ | c'1 \break | r2 f'8[ g'8 a'8 g'8~] | g'8[ f'8~ f'8 c'8~] c'8[ f'8~ f'8 g'8~] | g'2. a'8[ g'8~] \break | g'8 f'4.~ f'8[ d'8 f'8 f'8~] | f'1~ | f'1 \break | r2^\markup { \box \bold "Chorus" } g'8[ a'8 bes'8 bes'8~] | bes'8 f'4.~ f'8[ f'8 d''8 c''8~] | c''4 d''8[ c''8~] c''4 d''8[ c''8~] \break | c''4 d''8[ c''8~] c''8[ bes'8 a'8( bes'8~] | bes'2) g'8[ a'8 bes'8 bes'8~] | bes'2 r8 f'8[ d''8 c''8~] | c''1~ | c''1 \bar "|."
+  f'8[ g'8 a'8 g'8~] | g'8 f'4.~ f'8[ c'8 f'8 ees'8(] | e'2.) f'8[ d'8~] \break | d'8 bes4.~ bes8[ bes8 d'8 c'8~] | c'1~ | c'1 \break | r2 f'8[ g'8 a'8 g'8~] | g'8 f'4 c'8~ c'8 f'4 g'8~ | g'2. a'8[ g'8~] \break | g'8 f'4.~ f'8[ d'8 f'8 f'8~] | f'1~ | f'1 \break | r2 ^\markup { \box \bold "Chorus" } g'8[ a'8 bes'8 bes'8~] | bes'8 f'4.~ f'8[ f'8 d''8 c''8~] | c''4 d''8[ c''8~] c''4 d''8[ c''8~] \break | c''4 d''8[ c''8~] c''8[ bes'8 a'8( bes'8~] | bes'2) g'8[ a'8 bes'8 bes'8~] | bes'2 r8 f'8[ d''8 c''8~] | c''1~ | c''1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "God’s" "lov" -- "ing" "seek" -- _ "ers" _ "will" "re" -- "ceive," _ "God’s" "bless" -- _ "ing" _ "of" "the" "light;" _ _ "When" "in" "God’s" "Word" _ "we" _ "are" _ "im" -- _ "mersed," _ "Light" "shines" _ "and" _ "life" "sup" -- "plies." _ _ \set stanza = "(C)" "God’s" "lov" -- "ing" "seek" -- _ "ers" _ "in" "the" "Word," _ "En" -- "ter" _ "a" "realm" _ "of" "light" _ "and" "life," _ _ "And" "they" "will" "walk" _ "in" "this" "light!" _ _
+  \set ignoreMelismata = ##t \set stanza = "1." "God’s" "lov" -- "ing" "seek" -- _ "ers" _ "will" "re" -- "ceive," _ "God’s" "bless" -- _ "ing" _ "of" "the" "light;" _ _ "When" "in" "God’s" "Word" _ "we" "are" _ "im" -- "mersed," _ "Light" "shines" _ "and" _ "life" "sup" -- "plies." _ _ \set stanza = "(C)" "God’s" "lov" -- "ing" "seek" -- _ "ers" _ "in" "the" "Word," _ "En" -- "ter" _ "a" "realm" _ "of" "light" _ "and" "life," _ _ "And" "they" "will" "walk" _ "in" "this" "light!" _ _
 }
 
 \score {

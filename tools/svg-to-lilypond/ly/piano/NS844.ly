@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  fis'8[ e'8] | d'2. b8[ cis'8] | d'8[ b8~ b8 d'8] cis'4 d'8[ e'8] | fis'4 a'4 a'4. g'8 \break | fis'4. g'8 e'4 fis'8[ g'8]^\markup { \box \bold "Brothers:" } | a'2. d''8[ cis''8]^\markup { \box \bold "Sisters:" } | a'2. fis'8[^\markup { \box \bold "All:" } g'8] \break | a'4 fis'4 d'4. fis'8 | e'4 d'4 b4. d'8 | d'1~ | d'2 r2 \bar "|."
+  fis'8[ e'8] | d'2. b8[ cis'8] | d'8 b4 d'8 cis'4 d'8[ e'8] | fis'4 a'4 a'4. g'8 \break | fis'4. g'8 e'4 fis'8[ g'8] ^\markup { \box \bold "Brothers:" } | a'2. d''8[ cis''8] ^\markup { \box \bold "Sisters:" } | a'2. fis'8[ ^\markup { \box \bold "All:" } g'8] \break | a'4 fis'4 d'4. fis'8 | e'4 d'4 b4. d'8 | d'1~ | d'2 r2 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "In" "the" "Church" "we" "are" "liv" -- "ing" _ "as" "one" "To" "ex" -- "press" "the" "love" "of" "Christ" "the" "Son!" "We" "are" "one!" "We" "are" "one!" "In" "the" "Bod" -- "y" "and" "in" "spir" -- "it" "we" "are" "one!" _
+  \set ignoreMelismata = ##t \set stanza = "1." "In" "the" "Church" "we" "are" "liv" -- "ing" "as" "one" "To" "ex" -- "press" "the" "love" "of" "Christ" "the" "Son!" "We" "are" "one!" "We" "are" "one!" "In" "the" "Bod" -- "y" "and" "in" "spir" -- "it" "we" "are" "one!" _
 }
 
 \score {

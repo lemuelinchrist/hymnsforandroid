@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 c''4 c''4 d''4 | c''2.( e'4 | f'4) f'8[ f'8] f'4 e'4 | d'1 \break | r4 e'4 e'4 g'4 | c'1( | d'4) d'8[ d'8] d'4 c'4 | e'1 \break | r4 c''4 c''4 d''4 | c''2.( e'4 | f'4) f'8[ f'8] f'4 e'4 | d'1 \break | r4 e'4 e'4 g'4 | f'2.( e'4 | d'4) \once \tieDashed d'8~[ d'8] c'4 b4 | c'1 \break \bar ":|." | r4 e'8[^\markup { \box \bold "Counter Melody" } e'8] e'8[ c'8~ c'8 g'8~] | g'8[ e'8~] e'2. | r4 a'8[ a'8] a'8 f'4. | b'4 c''8[ d''8~] d''2 \break | r4 e''4 e''8 c''4. | d''4 c''8[ a'8~] a'2 | r4 b'8[ b'8] b'8 b'4 c''8~ | c''1 \break | r4 e'8[ e'8] e'8[ c'8~ c'8 g'8~] | g'8[ e'8~] e'2. | r4 a'8[ a'8] a'8 f'4. | b'4 a'8[ g'8~] g'2 \break | r4 e'8[ e'8] e'8 c'4. | f'4 g'8[ a'8~] a'2 | r4 g'8[ g'8] a'4 b'4 | c''1 \bar "|."
+  r4 c''4 c''4 d''4 | c''2.( e'4 | f'4) f'8[ f'8] f'4 e'4 | d'1 \break | r4 e'4 e'4 g'4 | c'1( | d'4) d'8[ d'8] d'4 c'4 | e'1 \break | r4 c''4 c''4 d''4 | c''2.( e'4 | f'4) f'8[ f'8] f'4 e'4 | d'1 \break | r4 e'4 e'4 g'4 | f'2.( e'4 | d'4) \once \tieDashed d'8~[ d'8] c'4 b4 | c'1 \break \bar ":|." | r4 e'8[ ^\markup { \box \bold "Counter Melody" } e'8] e'8 c'4 g'8~ | g'8[ e'8~] e'2. | r4 a'8[ a'8] a'8 f'4. | b'4 c''8[ d''8~] d''2 \break | r4 e''4 e''8 c''4. | d''4 c''8[ a'8~] a'2 | r4 b'8[ b'8] b'8 b'4 c''8~ | c''1 \break | r4 e'8[ e'8] e'8 c'4 g'8~ | g'8[ e'8~] e'2. | r4 a'8[ a'8] a'8 f'4. | b'4 a'8[ g'8~] g'2 \break | r4 e'8[ e'8] e'8 c'4. | f'4 g'8[ a'8~] a'2 | r4 g'8[ g'8] a'4 b'4 | c''1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,11 +58,11 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "The" "liv" -- "ing" "vine," _ _ "a" -- "re" -- "al" -- "i" -- "ty" "Of" "God" "and" "man," _ "one" "or" -- "gan" -- "i" -- "c’lly" "Mu" -- "tual" "a" -- "bode," _ _ "or" -- "gan" -- "i" -- "sm" "sweet." "Ex" -- "pres" -- "sion" "full," _ _ "min" -- _ "gling" "com" -- "plete." "Fa" -- "ther," "Cul" -- "ti" -- _ "va" -- _ _ "tor—" "Hus" -- "band" -- "man," "The" "source" "is" "He." _ "Soil," "sun" -- "shine" "and" "the" "air—" _ "Nu" -- "tri" -- "ents" "com" -- "plete." _ "Son," "the" "liv" -- "ing" _ "vine" _ "is—" _ "The" "em" -- "bod" -- "i" -- "ment" "of" "God." _ "And" "the" "Spir" -- "it" "makes" "Him" _ "real—" "As" "the" "life" "juice" "sweet!"
+  \set ignoreMelismata = ##t \set stanza = "1." "The" "liv" -- "ing" "vine," _ _ "a" -- "re" -- "al" -- "i" -- "ty" "Of" "God" "and" "man," _ "one" "or" -- "gan" -- "i" -- "c’lly" "Mu" -- "tual" "a" -- "bode," _ _ "or" -- "gan" -- "i" -- "sm" "sweet." "Ex" -- "pres" -- "sion" "full," _ _ "min" -- _ "gling" "com" -- "plete." "Fa" -- "ther," "Cul" -- "ti" -- "va" -- _ _ "tor—" "Hus" -- "band" -- "man," "The" "source" "is" "He." _ "Soil," "sun" -- "shine" "and" "the" "air—" _ "Nu" -- "tri" -- "ents" "com" -- "plete." _ "Son," "the" "liv" -- "ing" "vine" _ "is—" _ "The" "em" -- "bod" -- "i" -- "ment" "of" "God." _ "And" "the" "Spir" -- "it" "makes" "Him" _ "real—" "As" "the" "life" "juice" "sweet!"
 }
 
 verseTwo = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "2." "When" "we" "a" -- "bide," _ _ "there’s" "a" "flow" "with" -- "in." "As" "branch" -- "es" "we—" _ "are" "ex" -- "press" -- "ing" "Him." "Our" "God" "needs" "us," _ _ "we" "de" -- "pend" "on" "Him." "To" "bear" "much" "fruit," _ _ "to" "bring" "oth" -- "ers" "in." _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+  \set ignoreMelismata = ##t \set stanza = "2." "When" "we" "a" -- "bide," _ _ "there’s" "a" "flow" "with" -- "in." "As" "branch" -- "es" "we—" _ "are" "ex" -- "press" -- "ing" "Him." "Our" "God" "needs" "us," _ _ "we" "de" -- "pend" "on" "Him." "To" "bear" "much" "fruit," _ _ "to" "bring" "oth" -- "ers" "in." _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 }
 
 \score {

@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  aes'8[ bes'8] | c''8[ c''8 c''8 c''8~] c''8[ bes'8~ bes'8 aes'8] | bes'8[ aes'8 f'8 aes'8~] aes'4 aes'8[ aes'8] \break | c''4 c''4 c''8[ bes'8 aes'8 bes'8~] | bes'2. aes'8[ bes'8] | c''4 c''4 c''4. aes'8 \break | bes'8[ aes'8 f'8 aes'8~] aes'4 aes'8[ f'8] | ees'4 aes'4 g'8[ aes'8 bes'8 aes'8~] \break | aes'2. aes8[ bes8] | c'8[ ees'8 ees'8 ees'8~] ees'4 des'8[ c'8] | des'8[ des'8 ees'8 f'8~] f'4 aes'8[ f'8] \break | ees'8[ ees'8] aes'4 g'8[ aes'8~ aes'8 bes'8~] | bes'2. c''8([ bes'8)] | aes'8[ aes'8 aes'8 aes'8~] aes'4 c'4 \break | des'8[ des'8 ees'8 f'8~] f'4 aes'8([ f'8)] | ees'4 c'8[ c'8] bes8[ bes8 bes8 aes8~] | aes2. r4 \bar "|."
+  aes'8[ bes'8] | c''8[ c''8 c''8 c''8~] c''8 bes'4 aes'8 | bes'8[ aes'8 f'8 aes'8~] aes'4 aes'8[ aes'8] \break | c''4 c''4 c''8[ bes'8 aes'8 bes'8~] | bes'2. aes'8[ bes'8] | c''4 c''4 c''4. aes'8 \break | bes'8[ aes'8 f'8 aes'8~] aes'4 aes'8[ f'8] | ees'4 aes'4 g'8[ aes'8 bes'8 aes'8~] \break | aes'2. aes8[ bes8] | c'8[ ees'8 ees'8 ees'8~] ees'4 des'8[ c'8] | des'8[ des'8 ees'8 f'8~] f'4 aes'8[ f'8] \break | ees'8[ ees'8] aes'4 g'8 aes'4 bes'8~ | bes'2. c''8([ bes'8)] | aes'8[ aes'8 aes'8 aes'8~] aes'4 c'4 \break | des'8[ des'8 ees'8 f'8~] f'4 aes'8([ f'8)] | ees'4 c'8[ c'8] bes8[ bes8 bes8 aes8~] | aes2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "(C)" "Oh," "the" "heav" -- "ens" "de" -- "clare," _ "yes," _ "the" "heav" -- "ens" "de" -- "clare." _ "When" "we" "look—" "God’s" "glo" -- "ry" "is" "there!" _ "The" "ex" -- "panse" "shows" "forth" "the" "work" "of" "His" "hands" _ "And" "de" -- "clares" "God’s" "glo" -- "ry" "to" "man." _ "Day" "by" "day" "there" "is" _ "speech," "Night" "by" "night" "knowl" -- "edge" "tells," _ "But" "no" "lan" -- "guage" "or" "voice" "is" _ "heard;" _ "Their" _ "line" "has" "gone" "forth" _ "to" "all" "of" "the" "earth" _ "Their" _ "words" "to" "the" "end" "of" "the" "world!" _
+  \set ignoreMelismata = ##t \set stanza = "(C)" "Oh," "the" "heav" -- "ens" "de" -- "clare," _ "yes," "the" "heav" -- "ens" "de" -- "clare." _ "When" "we" "look—" "God’s" "glo" -- "ry" "is" "there!" _ "The" "ex" -- "panse" "shows" "forth" "the" "work" "of" "His" "hands" _ "And" "de" -- "clares" "God’s" "glo" -- "ry" "to" "man." _ "Day" "by" "day" "there" "is" _ "speech," "Night" "by" "night" "knowl" -- "edge" "tells," _ "But" "no" "lan" -- "guage" "or" "voice" "is" "heard;" _ "Their" _ "line" "has" "gone" "forth" _ "to" "all" "of" "the" "earth" _ "Their" _ "words" "to" "the" "end" "of" "the" "world!" _
 }
 
 \score {

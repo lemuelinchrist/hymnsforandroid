@@ -4,7 +4,7 @@
 <title type="subordinate">Encouragement — For Fellowship with the Lord</title>
 </titleStmt><pubStmt><identifier type="hymn">CH18</identifier><identifier type="number"></identifier></pubStmt></fileDesc></meiHead>
 <music><body><mdiv><score>
-<scoreDef key.sig="3f" meter.count="4" meter.unit="4" meter.sym="common" midi.bpm="125"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
+<scoreDef key.sig="3f" meter.count="4" meter.unit="4" meter.sym="common"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
 <section>
 <measure n="1"><staff n="1"><layer n="1">
 <rest xml:id="r1" dur="4"/>
@@ -15,8 +15,9 @@
 <note xml:id="n4" pname="e" oct="4" dur="4">
 <verse n="1"><syl wordpos="t">ing</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">E♭</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">E♭</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">E♭6</harm>
+               </measure>
 <measure n="2"><staff n="1"><layer n="1">
 <note xml:id="n5" pname="b" oct="4" dur="2">
 <verse n="1"><syl>time</syl></verse></note>
@@ -24,7 +25,10 @@
 <verse n="1"><syl>now,</syl></verse></note>
 </layer></staff>
 <tie startid="#n6" endid="#n7"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">E♭</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">E♭maj7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">C7/E</harm>
+               </measure>
 <measure n="3"><staff n="1"><layer n="1">
 <note xml:id="n7" pname="b" oct="4" dur="4"/>
 <beam>
@@ -41,17 +45,22 @@
 <note xml:id="n12" pname="f" oct="4" dur="4" accid="s" accid.ges="s">
 <verse n="1"><syl>my</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">Fm</harm>
-<harm staff="1" tstamp="3" place="above">B♭7</harm>
 <tie startid="#n9" endid="#n10"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">Fm7</harm>
+                  <harm staff="1" tstamp="3" place="above">B♭7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">Fm7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">B♭13</harm>
+               </measure>
 <measure n="4"><staff n="1"><layer n="1">
 <note xml:id="n13" pname="g" oct="4" dur="1">
 <verse n="1"><syl>God!</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">E♭</harm>
 <tie startid="#n13" endid="#n14"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">E♭</harm>
+                  <harm staff="1" tstamp="3" place="above">E♭/D</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">E♭</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">E♭maj7/D</harm>
+               </measure>
 <sb/>
 <measure n="5"><staff n="1"><layer n="1">
 <note xml:id="n14" pname="g" oct="4" dur="4"/>
@@ -62,17 +71,21 @@
 <note xml:id="n17" pname="e" oct="4" dur="4">
 <verse n="1"><syl wordpos="t">ing</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">E♭</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">Cm7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">Cm7</harm>
+               </measure>
 <measure n="6"><staff n="1"><layer n="1">
 <note xml:id="n18" pname="a" oct="4" dur="2">
 <verse n="1"><syl wordpos="i" con="d">long</syl></verse></note>
 <note xml:id="n19" pname="a" oct="4" dur="2">
 <verse n="1"><syl wordpos="t">er;</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">Fm</harm>
 <tie startid="#n19" endid="#n20"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">Fm7</harm>
+                  <harm staff="1" tstamp="3" place="above">Fm7/E♭</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">Fm7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">Fm7/E♭</harm>
+               </measure>
 <measure n="7"><staff n="1"><layer n="1">
 <note xml:id="n20" pname="a" oct="4" dur="4"/>
 <beam>
@@ -89,16 +102,18 @@
 <note xml:id="n25" pname="f" oct="4" dur="4" accid="s" accid.ges="s">
 <verse n="1"><syl>my</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">B♭7</harm>
 <tie startid="#n22" endid="#n23"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">B♭7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">B♭9</harm>
+               </measure>
 <measure n="8"><staff n="1"><layer n="1">
 <note xml:id="n26" pname="g" oct="4" dur="1">
 <verse n="1"><syl>God!</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">E♭</harm>
 <tie startid="#n26" endid="#n27"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">E♭</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">E♭</harm>
+               </measure>
 <sb/>
 <measure n="9"><staff n="1"><layer n="1">
 <note xml:id="n27" pname="g" oct="4" dur="4"/>
@@ -113,17 +128,19 @@
 <note xml:id="n31" pname="e" oct="4" dur="4">
 <verse n="1"><syl>a’</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">E♭</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">E♭/G</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">E♭/G</harm>
+               </measure>
 <measure n="10"><staff n="1"><layer n="1">
 <note xml:id="n32" pname="d" oct="4" dur="2">
 <verse n="1"><syl wordpos="i" con="d">snor</syl></verse></note>
 <note xml:id="n33" pname="g" oct="4" dur="2">
 <verse n="1"><syl wordpos="t">ing!</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">G</harm>
 <tie startid="#n33" endid="#n34"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">G</harm>
+               </measure>
 <measure n="11"><staff n="1"><layer n="1">
 <note xml:id="n34" pname="g" oct="4" dur="4"/>
 <note xml:id="n35" pname="g" oct="4" dur="4">
@@ -137,17 +154,19 @@
 <note xml:id="n38" pname="d" oct="4" dur="4">
 <verse n="1"><syl>and</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">G7</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">G7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">G7</harm>
+               </measure>
 <measure n="12"><staff n="1"><layer n="1">
 <note xml:id="n39" pname="e" oct="4" dur="2">
 <verse n="1"><syl wordpos="i" con="d">psalm</syl></verse></note>
 <note xml:id="n40" pname="g" oct="4" dur="2">
 <verse n="1"><syl wordpos="t">ing!</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">Cm</harm>
 <tie startid="#n40" endid="#n41"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">Cm7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">Cm7</harm>
+               </measure>
 <sb/>
 <measure n="13"><staff n="1"><layer n="1">
 <note xml:id="n41" pname="g" oct="4" dur="4"/>
@@ -162,17 +181,19 @@
 <note xml:id="n45" pname="e" oct="4" dur="4">
 <verse n="1"><syl>a</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">Cm</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">Cm7/E♭</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">Cm7/E♭</harm>
+               </measure>
 <measure n="14"><staff n="1"><layer n="1">
 <note xml:id="n46" pname="a" oct="3" dur="2" accid="n" accid.ges="n">
 <verse n="1"><syl>harp</syl></verse></note>
 <note xml:id="n47" pname="f" oct="4" dur="2">
 <verse n="1"><syl>sing</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">F</harm>
 <tie startid="#n47" endid="#n48"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">F</harm>
+               </measure>
 <measure n="15"><staff n="1"><layer n="1">
 <note xml:id="n48" pname="f" oct="4" dur="4"/>
 <beam>
@@ -188,17 +209,19 @@
 <note xml:id="n53" pname="g" oct="4" dur="4">
 <verse n="1"><syl>my</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">F7</harm>
 <slur startid="#n49" endid="#n50"/>
 <slur startid="#n51" endid="#n52"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">F7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">F9</harm>
+               </measure>
 <measure n="16"><staff n="1"><layer n="1">
 <note xml:id="n54" pname="b" oct="4" dur="1">
 <verse n="1"><syl>God!</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">B♭sus4</harm>
 <tie startid="#n54" endid="#n55"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">B♭sus4</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">B♭sus4</harm>
+               </measure>
 <sb/>
 <measure n="17"><staff n="1"><layer n="1">
 <note xml:id="n55" pname="b" oct="4" dur="4"/>
@@ -209,17 +232,20 @@
 <note xml:id="n58" pname="e" oct="4" dur="4">
 <verse n="1"><syl wordpos="t">ing</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">B♭</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">B♭</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">B♭</harm>
+               </measure>
 <measure n="18"><staff n="1"><layer n="1">
 <note xml:id="n59" pname="b" oct="4" dur="2">
 <verse n="1"><syl>time</syl></verse></note>
 <note xml:id="n60" pname="b" oct="4" dur="2">
 <verse n="1"><syl>now,</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">E♭</harm>
 <tie startid="#n60" endid="#n61"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">E♭</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">E♭</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">C7/E</harm>
+               </measure>
 <measure n="19"><staff n="1"><layer n="1">
 <note xml:id="n61" pname="b" oct="4" dur="4"/>
 <beam>
@@ -236,17 +262,22 @@
 <note xml:id="n66" pname="f" oct="4" dur="4" accid="s" accid.ges="s">
 <verse n="1"><syl>my</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">Fm</harm>
-<harm staff="1" tstamp="3" place="above">B♭7</harm>
 <tie startid="#n63" endid="#n64"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">Fm7</harm>
+                  <harm staff="1" tstamp="3" place="above">B♭7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">Fm7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">B♭13</harm>
+               </measure>
 <measure n="20"><staff n="1"><layer n="1">
 <note xml:id="n67" pname="g" oct="4" dur="1">
 <verse n="1"><syl>God!</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">E♭</harm>
 <tie startid="#n67" endid="#n68"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">E♭</harm>
+                  <harm staff="1" tstamp="3" place="above">E♭/D</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">E♭</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">E♭maj7/D</harm>
+               </measure>
 <sb/>
 <measure n="21"><staff n="1"><layer n="1">
 <note xml:id="n68" pname="g" oct="4" dur="4"/>
@@ -257,17 +288,21 @@
 <note xml:id="n71" pname="e" oct="4" dur="4">
 <verse n="1"><syl wordpos="t">ing</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">E♭</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">Cm7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">Cm7</harm>
+               </measure>
 <measure n="22"><staff n="1"><layer n="1">
 <note xml:id="n72" pname="a" oct="4" dur="2">
 <verse n="1"><syl wordpos="i" con="d">long</syl></verse></note>
 <note xml:id="n73" pname="a" oct="4" dur="2">
 <verse n="1"><syl wordpos="t">er;</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">Fm</harm>
 <tie startid="#n73" endid="#n74"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">Fm7</harm>
+                  <harm staff="1" tstamp="3" place="above">Fm7/E♭</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">Fm7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">Fm7/E♭</harm>
+               </measure>
 <measure n="23"><staff n="1"><layer n="1">
 <note xml:id="n74" pname="a" oct="4" dur="4"/>
 <beam>
@@ -284,15 +319,17 @@
 <note xml:id="n79" pname="f" oct="4" dur="4" accid="s" accid.ges="s">
 <verse n="1"><syl>my</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">B♭7</harm>
 <tie startid="#n76" endid="#n77"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">B♭7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">B♭9</harm>
+               </measure>
 <measure n="24"><staff n="1"><layer n="1">
 <note xml:id="n80" pname="g" oct="4" dur="1">
 <verse n="1"><syl>God!</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">E♭</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">E♭</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">E♭</harm>
+               </measure>
 <sb/>
 <measure n="25"><staff n="1"><layer n="1">
 <rest xml:id="r81" dur="4"/>
@@ -303,7 +340,6 @@
 <note xml:id="n84" pname="a" oct="4" dur="4" accid="n" accid.ges="n">
 <verse n="1"><syl>are</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">E♭</harm>
 </measure>
 <measure n="26"><staff n="1"><layer n="1">
 <rest xml:id="r85" dur="4"/>
@@ -322,93 +358,105 @@
 <note xml:id="n90" pname="g" oct="4" dur="4">
 <verse n="1"><syl wordpos="i" con="d">un</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">E♭</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">E♭maj7</harm>
+               </measure>
 <measure n="27"><staff n="1"><layer n="1">
-<beam>
 <note xml:id="n91" pname="f" oct="4" dur="8">
 <verse n="1"><syl wordpos="t">to</syl></verse></note>
-<note xml:id="n92" pname="e" oct="4" dur="8">
+<note xml:id="n92" pname="e" oct="4" dur="4">
 <verse n="1"><syl>my</syl></verse></note>
 <note xml:id="n93" pname="e" oct="4" dur="8"/>
-<note xml:id="n94" pname="e" oct="4" dur="8"/>
-</beam>
-<note xml:id="n95" pname="e" oct="4" dur="4">
+<note xml:id="n94" pname="e" oct="4" dur="4">
 <verse n="1"><syl>taste,</syl></verse></note>
 <beam>
-<note xml:id="n96" pname="g" oct="4" dur="8" dots="1">
+<note xml:id="n95" pname="g" oct="4" dur="8" dots="1">
 <verse n="1"><syl>And</syl></verse></note>
-<note xml:id="n97" pname="e" oct="4" dur="16">
+<note xml:id="n96" pname="e" oct="4" dur="16">
 <verse n="1"><syl>a</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">E♭7</harm>
-<tie startid="#n92" endid="#n93"/>
-<tie startid="#n94" endid="#n95"/>
-</measure>
+<tie startid="#n93" endid="#n94"/>
+                  <harm staff="1" tstamp="1" place="above">E♭7</harm>
+                  <harm staff="1" tstamp="3" place="above">E♭7/G</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">E♭7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">E♭7/G</harm>
+               </measure>
 <measure n="28"><staff n="1"><layer n="1">
-<note xml:id="n98" pname="f" oct="4" dur="4">
+<note xml:id="n97" pname="f" oct="4" dur="4">
 <verse n="1"><syl>light</syl></verse></note>
-<note xml:id="n99" pname="e" oct="4" dur="4">
+<note xml:id="n98" pname="e" oct="4" dur="4">
 <verse n="1"><syl wordpos="i" con="d">un</syl></verse></note>
-<note xml:id="n100" pname="e" oct="4" dur="8">
+<note xml:id="n99" pname="e" oct="4" dur="8">
 <verse n="1"><syl wordpos="t">to</syl></verse></note>
-<note xml:id="n101" pname="f" oct="4" dur="4" dots="1">
+<note xml:id="n100" pname="f" oct="4" dur="4" dots="1">
 <verse n="1"><syl>my</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">A♭</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">A♭</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">A♭6</harm>
+               </measure>
 <sb/>
 <measure n="29"><staff n="1"><layer n="1">
-<note xml:id="n102" pname="g" oct="4" dur="2" dots="1" accid="f" accid.ges="f">
+<note xml:id="n101" pname="g" oct="4" dur="2" dots="1" accid="f" accid.ges="f">
 <verse n="1"><syl>path;</syl></verse></note>
-<note xml:id="n103" pname="g" oct="4" dur="4" accid="n">
+<note xml:id="n102" pname="g" oct="4" dur="4" accid="n">
 <verse n="1"><syl>I’m</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">A♭7</harm>
-<harm staff="1" tstamp="4" place="above">B♭7</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">A♭7</harm>
+                  <harm staff="1" tstamp="4" place="above">B♭7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">A♭7</harm>
+                  <harm staff="1" tstamp="4" place="above" type="hard">B♭13</harm>
+               </measure>
 <measure n="30"><staff n="1"><layer n="1">
-<note xml:id="n104" pname="b" oct="4" dur="2">
+<note xml:id="n103" pname="b" oct="4" dur="2">
 <verse n="1"><syl wordpos="i" con="d">ling’r</syl></verse></note>
-<note xml:id="n105" pname="b" oct="4" dur="2">
+<note xml:id="n104" pname="b" oct="4" dur="2">
 <verse n="1"><syl wordpos="t">ing,</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">E♭</harm>
-<tie startid="#n105" endid="#n106"/>
-</measure>
+<tie startid="#n104" endid="#n105"/>
+                  <harm staff="1" tstamp="1" place="above">E♭</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">E♭</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">C7/E</harm>
+               </measure>
 <measure n="31"><staff n="1"><layer n="1">
-<note xml:id="n106" pname="b" oct="4" dur="4"/>
+<note xml:id="n105" pname="b" oct="4" dur="4"/>
 <beam>
-<note xml:id="n107" pname="b" oct="4" dur="8">
+<note xml:id="n106" pname="b" oct="4" dur="8">
 <verse n="1"><syl>Just</syl></verse></note>
-<note xml:id="n108" pname="a" oct="4" dur="8">
+<note xml:id="n107" pname="a" oct="4" dur="8">
 <verse n="1"><syl>me</syl></verse></note>
 </beam>
 <beam>
-<note xml:id="n109" pname="a" oct="4" dur="8"/>
-<note xml:id="n110" pname="g" oct="4" dur="8">
+<note xml:id="n108" pname="a" oct="4" dur="8"/>
+<note xml:id="n109" pname="g" oct="4" dur="8">
 <verse n="1"><syl>and</syl></verse></note>
 </beam>
-<note xml:id="n111" pname="f" oct="4" dur="4">
+<note xml:id="n110" pname="f" oct="4" dur="4">
 <verse n="1"><syl>my</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">Fm7</harm>
-<harm staff="1" tstamp="3" place="above">B♭7</harm>
-<tie startid="#n108" endid="#n109"/>
-</measure>
+<tie startid="#n107" endid="#n108"/>
+                  <harm staff="1" tstamp="1" place="above">Fm7</harm>
+                  <harm staff="1" tstamp="3" place="above">B♭7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">Fm7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">B♭13</harm>
+               </measure>
 <measure n="32"><staff n="1"><layer n="1">
-<note xml:id="n112" pname="e" oct="4" dur="1">
+<note xml:id="n111" pname="e" oct="4" dur="1">
 <verse n="1"><syl>God!</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">E♭</harm>
-<harm staff="1" tstamp="3" place="above">A♭/E♭</harm>
-<tie startid="#n112" endid="#n113"/>
-</measure>
+<tie startid="#n111" endid="#n112"/>
+                  <harm staff="1" tstamp="1" place="above">E♭</harm>
+                  <harm staff="1" tstamp="3" place="above">A♭/E♭</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">E♭</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">A♭/E♭</harm>
+                  <harm staff="1" tstamp="4" place="above" type="hard">A♭m/E♭</harm>
+               </measure>
 <measure n="33" right="end"><staff n="1"><layer n="1">
-<note xml:id="n113" pname="e" oct="4" dur="4"/>
-<rest xml:id="r114" dur="2" dots="1"/>
+<note xml:id="n112" pname="e" oct="4" dur="4"/>
+<rest xml:id="r113" dur="2" dots="1"/>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">E♭</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">E♭</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">E♭</harm>
+               </measure>
 </section></score></mdiv></body>
 </music></mei>

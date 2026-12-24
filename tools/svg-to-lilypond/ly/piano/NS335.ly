@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 c'4 d'4 e'4 | f'8[ f'8 f'8 f'8] f'4 f'8[ g'8] | a'4 a'8[ a'8] a'8[ a'8 a'8 a'8] \break | g'8[ f'8 f'8( d'8)] f'8[ g'8~ g'8 a'8~] | a'2. a'8[ g'8] | a'4 a'8[ g'8] a'8[ a'8~ a'8 g'8] \break | a'8[ g'8 a'8 g'8] a'8[ g'8] a'4 | a'4 g'8[ f'8] g'8[ g'8] a'4 | g'2. a'8[ gis'8] \break | a'4 a'8([ gis'8)] a'4 a'8([ gis'8)] | a'8[ gis'8 a'8 gis'8] a'4 a'4 \break | g'8[ f'8] f'4 f'4 g'8[ a'8~] | a'1 \break | bes'8[ bes'8 bes'8 bes'8] bes'8[ bes'8 bes'8 bes'8] | c''8[ c''8 c''8 c''8] d''8[ d''8 d''8 d''8] \break | a'8[ g'8] f'4 g'8[ g'8~ g'8 f'8~] | f'1 \bar "|."
+  r4 c'4 d'4 e'4 | f'8[ f'8 f'8 f'8] f'4 f'8[ g'8] | a'4 a'8[ a'8] a'8[ a'8 a'8 a'8] \break | g'8[ f'8 f'8( d'8)] f'8 g'4 a'8~ | a'2. a'8[ g'8] | a'4 a'8[ g'8] a'8 a'4 g'8 \break | a'8[ g'8 a'8 g'8] a'8[ g'8] a'4 | a'4 g'8[ f'8] g'8[ g'8] a'4 | g'2. a'8[ gis'8] \break | a'4 a'8([ gis'8)] a'4 a'8([ gis'8)] | a'8[ gis'8 a'8 gis'8] a'4 a'4 \break | g'8[ f'8] f'4 f'4 g'8[ a'8~] | a'1 \break | bes'8[ bes'8 bes'8 bes'8] bes'8[ bes'8 bes'8 bes'8] | c''8[ c''8 c''8 c''8] d''8[ d''8 d''8 d''8] \break | a'8[ g'8] f'4 g'8 g'4 f'8~ | f'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "For" "I’m" "per" -- "suad" -- "ed" "to" "be" -- "lieve" "Noth" -- "ing" "can" "sep" -- "a" -- "rate" "us" "From" "the" "won" -- "der" -- "ful" _ "love" "of" _ "God;" _ "For" "the" "Lord" "who" "has" "called" "us" _ "Ac" -- "cord" -- "ing" "to" "His" "pur" -- "pose" "Works" "all" "things" "to" -- "geth" -- "er" "for" "good;" "Nei" -- "ther" "height," "nor" _ "depth," "Nor" _ "prin" -- "ci" -- "pal" -- "i" -- "ties," "Things" "pre" -- "sent," "nor" "things" "to" "come," _ "Though" "the" "dev" -- "il" "hates" "us," "He" "can" "nev" -- "er" "sep" -- "a" -- "rate" "us" "From" "the" "won" -- "der" -- "ful" "love" "of" _ "God." _
+  \set ignoreMelismata = ##t "For" "I’m" "per" -- "suad" -- "ed" "to" "be" -- "lieve" "Noth" -- "ing" "can" "sep" -- "a" -- "rate" "us" "From" "the" "won" -- "der" -- "ful" _ "love" "of" "God;" _ "For" "the" "Lord" "who" "has" "called" "us" "Ac" -- "cord" -- "ing" "to" "His" "pur" -- "pose" "Works" "all" "things" "to" -- "geth" -- "er" "for" "good;" "Nei" -- "ther" "height," "nor" _ "depth," "Nor" _ "prin" -- "ci" -- "pal" -- "i" -- "ties," "Things" "pre" -- "sent," "nor" "things" "to" "come," _ "Though" "the" "dev" -- "il" "hates" "us," "He" "can" "nev" -- "er" "sep" -- "a" -- "rate" "us" "From" "the" "won" -- "der" -- "ful" "love" "of" "God." _
 }
 
 \score {

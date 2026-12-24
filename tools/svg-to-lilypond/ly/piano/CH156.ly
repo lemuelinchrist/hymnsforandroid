@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  a'4 | a'4 g'8[ fis'8] fis'4 eis'8[ fis'8] | fis'2. eis'8([ fis'8)] \break | fis'4 eis'8[ fis'8] a'4 fis'8[ a'8] | g'2 e'4 e'8[ e'8] | e'4 dis'8[ e'8] e'4 dis'8[ e'8] \break | g'2. fis'8[ e'8] | fis'8[ a'8~ a'8 a'8] b'4 b'4 | e'2. a'4 \break | a'4 g'8[ fis'8] fis'4 eis'8[ fis'8] | fis'2. eis'8[ fis'8] | fis'4 eis'8([ fis'8)] g'8[ fis'8 e'8 cis'8] \break | e'2( d'4) d'8[ d'8] | d'4 cis'8[ d'8] f'4 e'8[ d'8] | d''2~ d''8[ d'8 e'8 fis'8] \break | a'8[ d'8 e'8 fis'8] a'8[ a8 b8 fis'8] | e'2( d'4) r4 \bar "|."
+  a'4 | a'4 g'8[ fis'8] fis'4 eis'8[ fis'8] | fis'2. eis'8([ fis'8)] \break | fis'4 eis'8[ fis'8] a'4 fis'8[ a'8] | g'2 e'4 e'8[ e'8] | e'4 dis'8[ e'8] e'4 dis'8[ e'8] \break | g'2. fis'8[ e'8] | fis'8 a'4 a'8 b'4 b'4 | e'2. a'4 \break | a'4 g'8[ fis'8] fis'4 eis'8[ fis'8] | fis'2. eis'8[ fis'8] | fis'4 eis'8([ fis'8)] g'8[ fis'8 e'8 cis'8] \break | e'2( d'4) d'8[ d'8] | d'4 cis'8[ d'8] f'4 e'8[ d'8] | d''2~ d''8[ d'8 e'8 fis'8] \break | a'8[ d'8 e'8 fis'8] a'8[ a8 b8 fis'8] | e'2( d'4) r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "Learn" "how" "to" "be" "faith" -- "ful" "to" -- "day," "Be" _ "faith" -- "ful" "in" "all" "that" "you’re" "giv" -- "en." "In" "the" "small" "things," "the" "lit" -- "tle," "the" "least," "And" "your" "mea" -- "sure" _ "will" "be" "in" -- "creased!" "Take" "care" "of" "the" "things" "in" "your" "room," "Look" "and" "see" "what" _ "must" "be" "put" "a" -- "way." _ "Pick" "it" "up," "stand" "it" "straight," "make" "it" "neat!" _ "You’ll" "feel" "so" "good" "your" "room" "is" "clean," "You’ll" "feel" "so" "sweet!" _
+  \set ignoreMelismata = ##t "Learn" "how" "to" "be" "faith" -- "ful" "to" -- "day," "Be" _ "faith" -- "ful" "in" "all" "that" "you’re" "giv" -- "en." "In" "the" "small" "things," "the" "lit" -- "tle," "the" "least," "And" "your" "mea" -- "sure" "will" "be" "in" -- "creased!" "Take" "care" "of" "the" "things" "in" "your" "room," "Look" "and" "see" "what" _ "must" "be" "put" "a" -- "way." _ "Pick" "it" "up," "stand" "it" "straight," "make" "it" "neat!" _ "You’ll" "feel" "so" "good" "your" "room" "is" "clean," "You’ll" "feel" "so" "sweet!" _
 }
 
 \score {

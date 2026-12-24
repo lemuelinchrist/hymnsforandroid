@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  g'8[ g'8~] g'4 g'4 g'4 | g'8 g'4.~ g'2 | r4 g'4 g'4 g'4 | g'4. f'8 e'4 d'4 \break | r4 e'4 e'4 e'4 | f'4. f'8 c'4. c'8 | d'4 d'4 a4 c'4 | b1 \break | r4 g'4 g'4 g'4 | g'4 g'2. | r4 g'4 g'4 g'4 | g'4. f'8 e'4 d'4 \break | r4 e'4 e'4 e'4 | f'4 f'8[ c'8~] c'4. c'8 | d'4 d'4 a4 c'4 | b2. c'8[ d'8] | c'1~ | c'1 \break | r4 a'4^\markup { \box \bold "Chorus" } a'4 b'8[ c''8~] | c''1 | r4 a'4 a'4 b'4 | c''4 b'4 c''4 d''4 | b'8([ a'8)] g'2.~ | g'1 \break | r4 a'4 a'4 b'8[ c''8~] | c''1 | r4 a'4 a'4 b'4 | c''4 a'4 b'4 c''4 | d''1 | r4 a'4 b'4 c''4 | b'8([ a'8)] g'2.~ | g'2. r4 \bar "|."
+  g'8 g'4. g'4 g'4 | g'8 g'4.~ g'2 | r4 g'4 g'4 g'4 | g'4. f'8 e'4 d'4 \break | r4 e'4 e'4 e'4 | f'4. f'8 c'4. c'8 | d'4 d'4 a4 c'4 | b1 \break | r4 g'4 g'4 g'4 | g'4 g'2. | r4 g'4 g'4 g'4 | g'4. f'8 e'4 d'4 \break | r4 e'4 e'4 e'4 | f'4 f'8[ c'8~] c'4. c'8 | d'4 d'4 a4 c'4 | b2. c'8[ d'8] | c'1~ | c'1 \break | r4 a'4 ^\markup { \box \bold "Chorus" } a'4 b'8[ c''8~] | c''1 | r4 a'4 a'4 b'4 | c''4 b'4 c''4 d''4 | b'8([ a'8)] g'2.~ | g'1 \break | r4 a'4 a'4 b'8[ c''8~] | c''1 | r4 a'4 a'4 b'4 | c''4 a'4 b'4 c''4 | d''1 | r4 a'4 b'4 c''4 | b'8([ a'8)] g'2.~ | g'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Noth" -- "ing’s" _ "quite" "so" "pre" -- "cious" _ "As" "Je" -- "sus" "in" "my" "spir" -- "it." "He" "takes" "a" -- "way" "the" "care" "And" "fills" "me" "with" "His" "peace." "He" "nev" -- "er" "leaves" "me," "E’en" "as" "the" "days" "grow" "wea" -- "ry." "His" "pres" -- "ence" "goes" "with" "me." _ "My" "soul" "de" -- "lights" "to" "hide" "in" "His" "arms." _ \set stanza = "(C)" "I" "call" "His" "name," _ "“Lord" "Je" -- "sus," "Help" "me" "in" "my" _ "weak" -- "ness.”" _ "So" "faith" -- "ful" -- "ly" _ "each" "day" "in" "me" "He" "proves" "His" "life" "is" "so" "suf" -- "fi" -- _ "cient." _
+  \set ignoreMelismata = ##t \set stanza = "1." "Noth" -- "ing’s" "quite" "so" "pre" -- "cious" _ "As" "Je" -- "sus" "in" "my" "spir" -- "it." "He" "takes" "a" -- "way" "the" "care" "And" "fills" "me" "with" "His" "peace." "He" "nev" -- "er" "leaves" "me," "E’en" "as" "the" "days" "grow" "wea" -- "ry." "His" "pres" -- "ence" "goes" "with" "me." _ "My" "soul" "de" -- "lights" "to" "hide" "in" "His" "arms." _ \set stanza = "(C)" "I" "call" "His" "name," _ "“Lord" "Je" -- "sus," "Help" "me" "in" "my" _ "weak" -- "ness.”" _ "So" "faith" -- "ful" -- "ly" _ "each" "day" "in" "me" "He" "proves" "His" "life" "is" "so" "suf" -- "fi" -- _ "cient." _
 }
 
 \score {

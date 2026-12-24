@@ -14,7 +14,6 @@
 <verse n="1"><syl>the</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">D</harm>
 </measure>
 <measure n="2"><staff n="1"><layer n="1">
 <note xml:id="n3" pname="d" oct="4" dur="4">
@@ -32,7 +31,9 @@
 <verse n="1"><syl>the</syl></verse></note>
 </beam>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">D</harm>
+               </measure>
 <measure n="3"><staff n="1"><layer n="1">
 <beam>
 <note xml:id="n9" pname="a" oct="4" dur="8" dots="1">
@@ -53,7 +54,9 @@
 </beam>
 </layer></staff>
 <tie startid="#n13" endid="#n14"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">D/F♯</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">D/F♯</harm>
+               </measure>
 <sb/>
 <measure n="4"><staff n="1"><layer n="1">
 <beam>
@@ -74,10 +77,12 @@
 <verse n="1"><syl>The</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">Em7</harm>
-<harm staff="1" tstamp="3" place="above">A7</harm>
 <tie startid="#n20" endid="#n21"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">Em7</harm>
+                  <harm staff="1" tstamp="3" place="above">A7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">Em7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">A7</harm>
+               </measure>
 <measure n="5"><staff n="1"><layer n="1">
 <beam>
 <note xml:id="n23" pname="f" oct="4" dur="8" dots="1">
@@ -98,9 +103,11 @@
 <verse n="1"><syl>the</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">D</harm>
-<harm staff="1" tstamp="4" place="above">A7</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="4" place="above">A7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">Dadd9</harm>
+                  <harm staff="1" tstamp="4" place="above" type="hard">A7</harm>
+               </measure>
 <measure n="6"><staff n="1"><layer n="1">
 <note xml:id="n30" pname="d" oct="4" dur="4">
 <verse n="1"><syl>waves</syl></verse></note>
@@ -117,8 +124,9 @@
 <verse n="1"><syl>the</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">D</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">D</harm>
+               </measure>
 <sb/>
 <measure n="7"><staff n="1"><layer n="1">
 <beam>
@@ -140,9 +148,11 @@
 <verse n="1"><syl>the</syl></verse></note>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">F♯m</harm>
-<harm staff="1" tstamp="3" place="above">Bm</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">F♯m7</harm>
+                  <harm staff="1" tstamp="3" place="above">Bm7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">F♯m7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">Bm7</harm>
+               </measure>
 <measure n="8"><staff n="1"><layer n="1">
 <note xml:id="n43" pname="g" oct="4" dur="4">
 <verse n="1"><syl>Lord</syl></verse></note>
@@ -153,16 +163,19 @@
 <note xml:id="n46" pname="c" oct="4" dur="4">
 <verse n="1"><syl wordpos="i" con="d">a</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">Em7</harm>
-<harm staff="1" tstamp="3" place="above">A7</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">Em7</harm>
+                  <harm staff="1" tstamp="3" place="above">A7</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">Em7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">A9</harm>
+               </measure>
 <measure n="9" right="end"><staff n="1"><layer n="1">
 <note xml:id="n47" pname="d" oct="4" dur="2" dots="1">
 <verse n="1"><syl eol="1" wordpos="t">sleep.</syl></verse></note>
 <rest xml:id="r48" dur="4"/>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">D</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">D</harm>
+               </measure>
 </section></score></mdiv></body>
 <back><div type="verses">
 <lg label="2."><l>The disciples woke Him,</l><l>They were scared as they could be,</l><l>They were scared as they could be,</l><l>They were scared as they could be.</l><l>The disciples woke Him,</l><l>They were scared as they could be,</l><l>On the rocking, rolling boat.</l></lg>

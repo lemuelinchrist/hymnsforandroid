@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  e'8[ f'8] | g'4 g'8[ g'8~] g'4 e'8[ f'8] | g'4 c''8[ g'8~] g'4 g'8[ e'8] | f'8[ e'8~ e'8 d'8~] d'8[ e'8~ e'8 c'8~] \break | c'2 r4 f'8[ g'8] | a'4 a'8[ a'8~] a'4 f'8[ g'8] | a'4 d''8[ b'8~] b'8[ c''8~ c''8 b'8] | a'8 g'4. g'4 e'8[ g'8~] \break | g'2 r4 a'8[ b'8] | c''4 b'8[ c''8~] c''4 a'8[ b'8] | c''4 b'8[ c''8~] c''8[ c''8~ c''8 d''8] | b'8[ a'8~ a'8 g'8~(] g'2 \break | g'4) r8 a'8~ a'8[ g'8~ g'8 a'8] | c'1( | d'4) r8 f'8~ f'8[ f'8~ f'8 g'8] | e'1~ | e'2. r4 \break | r4. e'8~^\markup { \box \bold "Bridge after 2" } e'8[ f'8~ f'8 g'8] | a'4 a'8[ a'8~] a'4 f'8[ g'8] | b'4 b'8[ b'8~] b'4 g'8[ a'8] \break | b'4 b'8[ b'8~] b'8[ gis'8~ gis'8 e'8] | b'4( a'8)[ e'8~] e'8[ d'8~( d'8 c'8)] | d'8[ e'8~ e'8 e'8~] e'4 c'4 \break | e'4. d'8~ d'4 c'4 | e'1~ | e'2. r4 \bar "|."
+  e'8[ f'8] | g'4 g'8[ g'8~] g'4 e'8[ f'8] | g'4 c''8[ g'8~] g'4 g'8[ e'8] | f'8 e'4 d'8~ d'8 e'4 c'8~ \break | c'2 r4 f'8[ g'8] | a'4 a'8[ a'8~] a'4 f'8[ g'8] | a'4 d''8[ b'8~] b'8 c''4 b'8 | a'8 g'4. g'4 e'8[ g'8~] \break | g'2 r4 a'8[ b'8] | c''4 b'8[ c''8~] c''4 a'8[ b'8] | c''4 b'8[ c''8~] c''8 c''4 d''8 | b'8 a'4 g'8~( g'2 \break | g'4) r8 a'8~ a'8 g'4 a'8 | c'1( | d'4) r8 f'8~ f'8 f'4 g'8 | e'1~ | e'2. r4 \break | r4. e'8~ ^\markup { \box \bold "Bridge after 2" } e'8 f'4 g'8 | a'4 a'8[ a'8~] a'4 f'8[ g'8] | b'4 b'8[ b'8~] b'4 g'8[ a'8] \break | b'4 b'8[ b'8~] b'8 gis'4 e'8 | b'4( a'8)[ e'8~] e'8 d'4( c'8) | d'8 e'4 e'8~ e'4 c'4 \break | e'4. d'8~ d'4 c'4 | e'1~ | e'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "In" "my" "love" "for" "You," _ "Through" "Your" "love" "for" "me," _ "O" -- "ver" -- "flow" -- "ing" _ "from" _ "with" -- _ "in," _ "In" "my" "touch" "with" "You," _ "Be" -- "ing" "touched" "by" _ "Thee," "I’m" _ "a" -- "bid" -- "ing," "graft" -- "ed" "in;" _ "Now" "Your" "life" "bears" _ "fruit;" "It’s" "sur" -- "pass" -- "ing" "all" _ "I" _ "could" "say" "or" _ "do;" _ _ "Keep" _ _ "spread" -- "ing," "Lord." _ "Keep" _ _ "spread" -- "ing," "Lord." _ "Keep" _ "spread" -- _ "ing" "through" "my" "mind," _ "My" "e" -- "mo" -- "tion," "will," _ "Ev" -- "ery" "day" "re" -- "new" -- _ "ing" _ "My" "being" _ "till" _ "I’m" _ _ "ful" -- "ly" _ "sat" -- _ "u" -- "rat" -- "ed" _ "with" "You." _
+  \set ignoreMelismata = ##t \set stanza = "1." "In" "my" "love" "for" "You," _ "Through" "Your" "love" "for" "me," _ "O" -- "ver" -- "flow" -- "ing" "from" _ "with" -- "in," _ "In" "my" "touch" "with" "You," _ "Be" -- "ing" "touched" "by" _ "Thee," "I’m" "a" -- "bid" -- "ing," "graft" -- "ed" "in;" _ "Now" "Your" "life" "bears" _ "fruit;" "It’s" "sur" -- "pass" -- "ing" "all" _ "I" "could" "say" "or" "do;" _ _ "Keep" _ "spread" -- "ing," "Lord." _ "Keep" _ "spread" -- "ing," "Lord." _ "Keep" _ "spread" -- "ing" "through" "my" "mind," _ "My" "e" -- "mo" -- "tion," "will," _ "Ev" -- "ery" "day" "re" -- "new" -- _ "ing" "My" "being" _ "till" _ "I’m" _ "ful" -- "ly" "sat" -- _ "u" -- "rat" -- "ed" _ "with" "You." _
 }
 
 \score {

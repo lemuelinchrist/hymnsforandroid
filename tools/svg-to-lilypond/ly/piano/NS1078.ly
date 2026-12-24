@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  a'4. b'8~ b'8[ a'8~ a'8 g'8~] | g'8[ g'8~ g'8 g'8] a'8( g'4.) | cis'4. a'8~ a'8[ g'8~ g'8 g'8(] | fis'1) \break | a'8[ a'8 a'8 a'8] b'8~[ b'8 a'8 g'8~] | g'8[ g'8~ g'8 a'8~] a'8[ g'8] g'4 | cis'4. a'8~ a'8[ g'8~ g'8 g'8(] | fis'1) \break | g'4. g'8~ g'8 g'4. | cis''4. b'8~( b'8 a'4.) | fis'4 fis'8[ a'8~] a'8[ a'8] a'4 | b'4( a'2.) \break | g'4. g'8~ g'8 g'4. | cis''4. b'8~( b'8 a'4.) | fis'4 fis'8[ a'8~] a'8[ a'8] a'4 | b'2. b'4 \break | b'4 b'8[ b'8~] b'8 d''4. | cis''4. b'8~ b'4 a'4 | fis'1^\markup { \box \bold "Chorus" } | g'2~( g'8[ fis'8)] g'4 \break | e'2. fis'4 | fis'4. fis'8~ fis'4 e'4 | fis'4.( a'8~ a'2 | b'4. a'8~ a'4 g'4 \break | a'2.) a'4 | a'4. a'8~ a'4 g'4 | fis'1( | g'2~ g'8[ fis'8] g'4 \break | e'2.) a'4 | a'4. a'8~ a'4 g'4 | fis'4.( a'8~ a'2 | b'4. a'8~ a'4 g'4 | a'2. g'4 | fis'1) \bar "|."
+  a'4. b'8~ b'8 a'4 g'8~ | g'8 g'4 g'8 a'8( g'4.) | cis'4. a'8~ a'8 g'4 g'8( | fis'1) \break | a'8[ a'8 a'8 a'8] b'4 a'8 g'8~ | g'8 g'4 a'8~ a'8[ g'8] g'4 | cis'4. a'8~ a'8 g'4 g'8( | fis'1) \break | g'4. g'8~ g'8 g'4. | cis''4. b'8~( b'8 a'4.) | fis'4 fis'8[ a'8~] a'8[ a'8] a'4 | b'4( a'2.) \break | g'4. g'8~ g'8 g'4. | cis''4. b'8~( b'8 a'4.) | fis'4 fis'8[ a'8~] a'8[ a'8] a'4 | b'2. b'4 \break | b'4 b'8[ b'8~] b'8 d''4. | cis''4. b'8~ b'4 a'4 | fis'1 ^\markup { \box \bold "Chorus" } | g'2~( g'8[ fis'8)] g'4 \break | e'2. fis'4 | fis'4. fis'8~ fis'4 e'4 | fis'4.( a'8~ a'2 | b'4. a'8~ a'4 g'4 \break | a'2.) a'4 | a'4. a'8~ a'4 g'4 | fis'1( | g'2~ g'8[ fis'8] g'4 \break | e'2.) a'4 | a'4. a'8~ a'4 g'4 | fis'4.( a'8~ a'2 | b'4. a'8~ a'4 g'4 | a'2. g'4 | fis'1) \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Draw" "me" _ "with" _ "cords" _ "of" _ "a" "man," _ "With" _ "bands" "of" _ "love." _ "Car" -- "ry" "me" "a" -- "way" _ "till" "I" _ "can’t" _ _ "stand" "in" "the" "Waves" "of" _ "Your" _ "flood." _ "Sub" -- _ "merged" "com" -- "plete" -- "ly" _ _ "By" "the" _ "sound" "of" "Your" "voice;" _ "Your" "flood" _ "en" -- "gulfs" "me" _ _ "Un" -- "til" "I" _ "have" "no" "choice." "I’m" "to" -- "tal" -- "ly" _ "con" -- "strained" "by" _ "the" \set stanza = "(C)" "Bands" "of" _ _ "Your" "love," "The" "bands" "of" _ "Your" "love," _ _ _ _ _ _ _ "The" "bands" "of" _ "Your" "love," _ _ _ _ _ "The" "bands" "of" _ "Your" "love." _ _ _ _ _ _ _ _ _
+  \set ignoreMelismata = ##t \set stanza = "1." "Draw" "me" _ "with" "cords" _ "of" "a" "man," _ "With" _ "bands" "of" "love." _ "Car" -- "ry" "me" "a" -- "way" "till" "I" _ "can’t" _ "stand" "in" "the" "Waves" "of" _ "Your" "flood." _ "Sub" -- _ "merged" "com" -- "plete" -- "ly" _ _ "By" "the" _ "sound" "of" "Your" "voice;" _ "Your" "flood" _ "en" -- "gulfs" "me" _ _ "Un" -- "til" "I" _ "have" "no" "choice." "I’m" "to" -- "tal" -- "ly" _ "con" -- "strained" "by" _ "the" \set stanza = "(C)" "Bands" "of" _ _ "Your" "love," "The" "bands" "of" _ "Your" "love," _ _ _ _ _ _ _ "The" "bands" "of" _ "Your" "love," _ _ _ _ _ "The" "bands" "of" _ "Your" "love." _ _ _ _ _ _ _ _ _
 }
 
 \score {

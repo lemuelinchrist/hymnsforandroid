@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  g'4 bes'4 f'4 d'8[ ees'8~] | ees'4. ees'8 g'8[ f'8 d'8 ees'8~] | ees'4. ees'8 c'8[ ees'8~ ees'8 d'8~] | d'1 \break | g'4 bes'4 b'4 b'8[ c''8~] | c''4. ees'8 c''8[ c''8 c''8 c''8~] | c''4. c''8 bes'8[ g'8~ g'8 f'8~] | f'1 \break | r4.^\markup { \box \bold "Chorus" } ees'8 ees''8[ d''8 c''8 g'8~] | g'4. bes'8~ bes'2 | r4. ees'8 ees''8[ d''8 c''8 g'8~] | g'8[ g'8 aes'8 f'8~] f'8[ ees'8 d'8 ees'8~] \break | ees'4. ees'8 ees''8[ d''8 c''8 g'8~] | g'4. bes'8~ bes'2 | r4. ees'8 ees''8[ d''8 c''8 g'8~] | g'8[ g'8 aes'8 f'8~] f'8[ ees'8 d'8 ees'8~] | ees'1~ | ees'2. r4 \bar "|."
+  g'4 bes'4 f'4 d'8[ ees'8~] | ees'4. ees'8 g'8[ f'8 d'8 ees'8~] | ees'4. ees'8 c'8 ees'4 d'8~ | d'1 \break | g'4 bes'4 b'4 b'8[ c''8~] | c''4. ees'8 c''8[ c''8 c''8 c''8~] | c''4. c''8 bes'8 g'4 f'8~ | f'1 \break | r4. ^\markup { \box \bold "Chorus" } ees'8 ees''8[ d''8 c''8 g'8~] | g'4. bes'8~ bes'2 | r4. ees'8 ees''8[ d''8 c''8 g'8~] | g'8[ g'8 aes'8 f'8~] f'8[ ees'8 d'8 ees'8~] \break | ees'4. ees'8 ees''8[ d''8 c''8 g'8~] | g'4. bes'8~ bes'2 | r4. ees'8 ees''8[ d''8 c''8 g'8~] | g'8[ g'8 aes'8 f'8~] f'8[ ees'8 d'8 ees'8~] | ees'1~ | ees'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,11 +58,11 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "I" "was" "go" -- "ing" "down" _ "From" "Je" -- "ru" -- "sa" -- "lem" _ "to" "Jer" -- "i" -- _ "cho," _ "To" -- "wards" "that" "cursed" "town," _ "Ex" -- "chang" -- "ing" "peace" "for" _ "pain" "and" "sor" -- _ "row." _ \set stanza = "(C)" "Can" "some" -- "bod" -- "y" "help" _ "me?" _ "I’m" "hurt" -- "ing!" "I’m" "dy" -- _ "ing!" "Does" "an" -- _ "y" -- "one" "care?" _ "I" "have" "an" "ur" -- "gent" _ _ "need!" "But" "sad" -- "ly" "it" "seems" _ "that" "no" "one" _ "is" "a" -- "ware." _ _
+  \set ignoreMelismata = ##t \set stanza = "1." "I" "was" "go" -- "ing" "down" _ "From" "Je" -- "ru" -- "sa" -- "lem" _ "to" "Jer" -- "i" -- "cho," _ "To" -- "wards" "that" "cursed" "town," _ "Ex" -- "chang" -- "ing" "peace" "for" _ "pain" "and" "sor" -- "row." _ \set stanza = "(C)" "Can" "some" -- "bod" -- "y" "help" _ "me?" _ "I’m" "hurt" -- "ing!" "I’m" "dy" -- _ "ing!" "Does" "an" -- _ "y" -- "one" "care?" _ "I" "have" "an" "ur" -- "gent" _ _ "need!" "But" "sad" -- "ly" "it" "seems" _ "that" "no" "one" _ "is" "a" -- "ware." _ _
 }
 
 verseTwo = \lyricmode {
-  \set ignoreMelismata = ##t "Then" "the" "rob" -- "bers" "came" _ "Stripped" "me" "and" "beat" "me," _ "left" "me" "half" _ "dead." _ "Stuck" "here," "bruised" "and" "lame" _ "Will" "this" "wretch" -- "ed" "road" _ "be" "my" "death" -- _ "bed?" _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+  \set ignoreMelismata = ##t "Then" "the" "rob" -- "bers" "came" _ "Stripped" "me" "and" "beat" "me," _ "left" "me" "half" "dead." _ "Stuck" "here," "bruised" "and" "lame" _ "Will" "this" "wretch" -- "ed" "road" _ "be" "my" "death" -- "bed?" _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 }
 
 \score {

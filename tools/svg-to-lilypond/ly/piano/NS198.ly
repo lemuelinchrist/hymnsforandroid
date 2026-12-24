@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  a'8[ bes'8] | c''4 c''8[ c''8~] c''4. c''8 | c''4 bes'8[ a'8~] a'2 | r4 bes'8[ bes'8] bes'2 | bes'8[ a'8~ a'8 g'8~] g'2 \break | r4 a'8[ a'8] a'4. a'8 | a'4 g'8[ f'8~] f'4 c'4 | g'1~ | g'2. a'8[ bes'8] \break | c''4 c''8[ c''8~] c''4. c''8 | c''4 bes'8[ a'8~] a'2 | r4 bes'8[ bes'8] bes'4. c''8 | bes'4 a'8[ g'8~] g'4 a'8[ bes'8] \break | a'1 | a'4 g'8[ f'8~] f'2 | r2 g'2 | f'2 e'2 | f'1~ | f'2. r4 \bar "|."
+  a'8[ bes'8] | c''4 c''8[ c''8~] c''4. c''8 | c''4 bes'8[ a'8~] a'2 | r4 bes'8[ bes'8] bes'2 | bes'8 a'4 g'8~ g'2 \break | r4 a'8[ a'8] a'4. a'8 | a'4 g'8[ f'8~] f'4 c'4 | g'1~ | g'2. a'8[ bes'8] \break | c''4 c''8[ c''8~] c''4. c''8 | c''4 bes'8[ a'8~] a'2 | r4 bes'8[ bes'8] bes'4. c''8 | bes'4 a'8[ g'8~] g'4 a'8[ bes'8] \break | a'1 | a'4 g'8[ f'8~] f'2 | r2 g'2 | f'2 e'2 | f'1~ | f'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "It" "is" "not" "a" "mes" -- _ "sage" "that" "I’ve" _ "heard," "Not" "some" "points" "that" "I’ve" _ _ "learned," "Not" "a" "song" "or" "verse" "I" "know" _ "by" "heart," _ "That" "can" "meet" "your" _ "need," "or" "wash" "your" "feet," _ "Touch" "your" "heart," "or" "fill" "the" "void," _ "But" "it’s" "Christ," "just" "the" _ "Christ," "That" "I’ve" "en" -- "joyed." _
+  \set ignoreMelismata = ##t \set stanza = "1." "It" "is" "not" "a" "mes" -- _ "sage" "that" "I’ve" _ "heard," "Not" "some" "points" "that" "I’ve" _ "learned," "Not" "a" "song" "or" "verse" "I" "know" _ "by" "heart," _ "That" "can" "meet" "your" _ "need," "or" "wash" "your" "feet," _ "Touch" "your" "heart," "or" "fill" "the" "void," _ "But" "it’s" "Christ," "just" "the" _ "Christ," "That" "I’ve" "en" -- "joyed." _
 }
 
 \score {

@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  fis'4. fis'8~ fis'4 fis'8[ g'8~] | g'4 g'8[ g'8~] g'8[ fis'8 fis'8 fis'8~] | fis'8 d'4.~ d'2~ | d'2 r8 fis'8[ e'8 d'8~] \break | d'2. fis'8[ e'8~] | e'2. d'8[ d'8~] | d'1~ | d'1 \break | fis'4. fis'8~ fis'2 | g'4 g'8[ g'8~] g'4 fis'8[ fis'8~] | fis'8 d'4.~ d'2~ | d'2 r8 fis'8([ e'8) d'8~] \break | d'2. fis'8[ e'8~] | e'2. d'8[ d'8~] | d'1~ \break | d'2 r8 fis'8[ a'8^\markup { \box \bold "Chorus" } b'8~] | b'8[ b'8~ b'8 b'8~] b'8[ b'8 b'8 b'8~] | b'8[ a'8~ a'8 a'8~] a'8[ g'8~ g'8 fis'8~] | fis'1~ \break | fis'2 r8 fis'8[ a'8 b'8~] | b'8[ b'8~ b'8 b'8~] b'8[ b'8 b'8 b'8~(] | b'8[ a'8~ a'8) a'8~] a'8[ g'8~ g'8 fis'8~] | fis'1~ \break | fis'2 r8 fis'8[ a'8 b'8~] | b'4. b'8~ b'8[ d''8~ d''8 cis''8~] | cis''8[ b'8~ b'8 a'8~] a'2 | d''4 d''8[ d''8~] d''8[ cis''8~ cis''8 b'8~] \break | b'2 fis'8[ a'8~ a'8 g'8~] | g'2. r8 e'8~ | e'8[ e'8~ e'8 e'8] d'8[ cis'8~ cis'8 d'8~] | d'1~ | d'2. r4 \bar "|."
+  fis'4. fis'8~ fis'4 fis'8[ g'8~] | g'4 g'8[ g'8~] g'8[ fis'8 fis'8 fis'8~] | fis'8 d'4.~ d'2~ | d'2 r8 fis'8[ e'8 d'8~] \break | d'2. fis'8[ e'8~] | e'2. d'8[ d'8~] | d'1~ | d'1 \break | fis'4. fis'8~ fis'2 | g'4 g'8[ g'8~] g'4 fis'8[ fis'8~] | fis'8 d'4.~ d'2~ | d'2 r8 fis'8([ e'8) d'8~] \break | d'2. fis'8[ e'8~] | e'2. d'8[ d'8~] | d'1~ \break | d'2 r8 fis'8[ a'8 ^\markup { \box \bold "Chorus" } b'8~] | b'8 b'4 b'8~ b'8[ b'8 b'8 b'8~] | b'8 a'4 a'8~ a'8 g'4 fis'8~ | fis'1~ \break | fis'2 r8 fis'8[ a'8 b'8~] | b'8 b'4 b'8~ b'8[ b'8 b'8 b'8~(] | b'8 a'4) a'8~ a'8 g'4 fis'8~ | fis'1~ \break | fis'2 r8 fis'8[ a'8 b'8~] | b'4. b'8~ b'8 d''4 cis''8~ | cis''8 b'4 a'8~ a'2 | d''4 d''8[ d''8~] d''8 cis''4 b'8~ \break | b'2 fis'8 a'4 g'8~ | g'2. r8 e'8~ | e'8 e'4 e'8 d'8 cis'4 d'8~ | d'1~ | d'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "These" "are" _ "the" "gen" -- _ "er" -- "a" -- _ "tions" "of" "No" -- _ "ah," _ _ "No" -- "ah" "was" _ "a" "righ" -- _ "teous" "man," _ _ "Blame" -- "less" _ "in" "his" "gen" -- _ "er" -- "a" -- _ "tions;" _ _ "And" _ "No" -- _ "ah" "walked" _ "with" "God." _ _ \set stanza = "(C)" "No" -- "ah" "walked" _ "with" _ "God" _ "and" "found" "fa" -- _ "vor" _ "in" _ "His" _ "sight," _ _ "No" -- "ah" "walked" _ "with" _ "God" _ "and" "found" "grace" _ _ _ "in" _ "His" _ "eyes," _ _ "Now" "to" -- "day" _ "we" _ "can" _ "al" -- _ "so" _ "find" _ "fa" -- "vor" "in" _ "His" _ "sight," _ "Let" "us" _ "find" _ "grace" _ "in" _ "Je" -- "ho" -- "vah’s" _ "eyes." _ _
+  \set ignoreMelismata = ##t \set stanza = "1." "These" "are" _ "the" "gen" -- _ "er" -- "a" -- _ "tions" "of" "No" -- _ "ah," _ _ "No" -- "ah" "was" _ "a" "righ" -- _ "teous" "man," _ _ "Blame" -- "less" _ "in" "his" "gen" -- _ "er" -- "a" -- _ "tions;" _ _ "And" _ "No" -- _ "ah" "walked" _ "with" "God." _ _ \set stanza = "(C)" "No" -- "ah" "walked" _ "with" "God" _ "and" "found" "fa" -- _ "vor" "in" _ "His" "sight," _ _ "No" -- "ah" "walked" _ "with" "God" _ "and" "found" "grace" _ _ "in" _ "His" "eyes," _ _ "Now" "to" -- "day" _ "we" _ "can" "al" -- _ "so" "find" _ "fa" -- "vor" "in" _ "His" "sight," _ "Let" "us" "find" _ "grace" _ "in" "Je" -- "ho" -- "vah’s" "eyes." _ _
 }
 
 \score {

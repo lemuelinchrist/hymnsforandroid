@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  c'2 g'4. a'8 | e'2. c'4 | a'4 a'4 g'4. f'8 | g'2. r8 c'8 \break | a'4 a'8[ c''8] b'8[ g'8~ g'8 e'8] | g'4. a'8 e'4. c'8 \break | f'4 f'8[ e'8] d'4. c'8 | f'4 f'8[ e'8] d'8[ c'8 b8 d'8] | c'2. r4 \bar "|."
+  c'2 g'4. a'8 | e'2. c'4 | a'4 a'4 g'4. f'8 | g'2. r8 c'8 \break | a'4 a'8[ c''8] b'8 g'4 e'8 | g'4. a'8 e'4. c'8 \break | f'4 f'8[ e'8] d'4. c'8 | f'4 f'8[ e'8] d'8[ c'8 b8 d'8] | c'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "Lord," "I" "love" "You," "I" "just" "want" "to" "love" "You." "You" "are" "my" "dear" -- "est" "One," _ "my" "on" -- "ly" "love." "O" "Lord," "I" "love" "You," "O" "Lord," "I" "love" "You" "with" "all" "my" "heart."
+  \set ignoreMelismata = ##t "Lord," "I" "love" "You," "I" "just" "want" "to" "love" "You." "You" "are" "my" "dear" -- "est" "One," "my" "on" -- "ly" "love." "O" "Lord," "I" "love" "You," "O" "Lord," "I" "love" "You" "with" "all" "my" "heart."
 }
 
 \score {

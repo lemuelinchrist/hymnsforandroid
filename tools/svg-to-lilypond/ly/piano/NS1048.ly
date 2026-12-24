@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  c''2 g'4 c''4 | b'8[ a'8~ a'8 g'8~] g'2 | a'2 e'4 a'4 | g'8[ f'8~ f'8 e'8~] e'2 \break | f'2 c'4 f'4 | e'4 f'8[ g'8~] g'4 e'4 | d'2. c'4 | d'1 \break | c''2 g'4 c''4 | b'8[ a'8~ a'8 g'8~] g'2 | a'2 e'4 a'4 | g'8[ f'8~ f'8 e'8~] e'2 \break | f'2 c'4 f'4 | e'4 f'8[ g'8~] g'4 e'4 | d'2. c'4 | d'1 \break | f'4 f'8[ g'8~] g'4 a'4 | g'2 c'4. c'8 | f'4 f'8[ e'8~] e'4 d'4 | e'2.~ e'8[ c'8] \break | f'4 f'8[ g'8~] g'4 a'4 | g'2 c''4. g'8 | a'4 a'8[ b'8~] b'4 c''4 | b'2. c'4 \break | a'4 a'8[ g'8~] g'4 f'4 | g'2 c'4. c'8 | e'4 f'8[ e'8~] e'4 d'4 | c'2. c'4 \break | d'4 e'8[ f'8~] f'4 c'4 | d'4 e'8[ f'8~] f'4 c'4 | d'4. d'8 c'4 b4 | c'1 \bar "|."
+  c''2 g'4 c''4 | b'8 a'4 g'8~ g'2 | a'2 e'4 a'4 | g'8 f'4 e'8~ e'2 \break | f'2 c'4 f'4 | e'4 f'8[ g'8~] g'4 e'4 | d'2. c'4 | d'1 \break | c''2 g'4 c''4 | b'8 a'4 g'8~ g'2 | a'2 e'4 a'4 | g'8 f'4 e'8~ e'2 \break | f'2 c'4 f'4 | e'4 f'8[ g'8~] g'4 e'4 | d'2. c'4 | d'1 \break | f'4 f'8[ g'8~] g'4 a'4 | g'2 c'4. c'8 | f'4 f'8[ e'8~] e'4 d'4 | e'2.~ e'8[ c'8] \break | f'4 f'8[ g'8~] g'4 a'4 | g'2 c''4. g'8 | a'4 a'8[ b'8~] b'4 c''4 | b'2. c'4 \break | a'4 a'8[ g'8~] g'4 f'4 | g'2 c'4. c'8 | e'4 f'8[ e'8~] e'4 d'4 | c'2. c'4 \break | d'4 e'8[ f'8~] f'4 c'4 | d'4 e'8[ f'8~] f'4 c'4 | d'4. d'8 c'4 b4 | c'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Your" "gen" -- "tle" "pum" -- "pum" -- _ "pum" _ "Now" "whis" -- "pers" "ten" -- "der" -- _ "ly," _ "Tell" -- "ing" "me" "what" "You" "want" _ "to" "be" "to" "me." "Rhe" -- "ma," "in" "clear" "re" -- _ "lief," _ "Full" "col" -- "or," "does" "be" -- _ _ "seech," "Not" "black" "and" "white," "but" "with" _ "my" "name" "in" -- "side:" "“Meet" "Me" "in" _ "the" "Word," "child," "It’s" "how" "I’ll" _ "make" "you" "smile," _ "A" -- "midst" "the" _ "crush" -- "ing" "pres" -- "sures," "And" "for" "the" "end" -- _ "less" "trials," "I’ve" "ther" -- "a" -- "py" _ "to" "tar" -- "get" "The" "ail" -- "ments" "that" _ "be" -- "set" "Your" "hurt" -- "ing" "soul;" _ "dear" "one," "I" _ "know," "Which" "med" -- "i" -- "cine" "cures" "woe.”"
+  \set ignoreMelismata = ##t \set stanza = "1." "Your" "gen" -- "tle" "pum" -- "pum" -- "pum" _ "Now" "whis" -- "pers" "ten" -- "der" -- "ly," _ "Tell" -- "ing" "me" "what" "You" "want" _ "to" "be" "to" "me." "Rhe" -- "ma," "in" "clear" "re" -- "lief," _ "Full" "col" -- "or," "does" "be" -- _ "seech," "Not" "black" "and" "white," "but" "with" _ "my" "name" "in" -- "side:" "“Meet" "Me" "in" _ "the" "Word," "child," "It’s" "how" "I’ll" _ "make" "you" "smile," _ "A" -- "midst" "the" _ "crush" -- "ing" "pres" -- "sures," "And" "for" "the" "end" -- _ "less" "trials," "I’ve" "ther" -- "a" -- "py" _ "to" "tar" -- "get" "The" "ail" -- "ments" "that" _ "be" -- "set" "Your" "hurt" -- "ing" "soul;" _ "dear" "one," "I" _ "know," "Which" "med" -- "i" -- "cine" "cures" "woe.”"
 }
 
 \score {

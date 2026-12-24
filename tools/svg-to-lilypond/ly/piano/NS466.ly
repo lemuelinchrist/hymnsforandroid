@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  d'8[ e'8] | fis'4. a8~ a4 fis'4 | e'4. d'8~ d'4 cis'4 | d'1~ | d'2. e'8[ fis'8] | g'4. b8~ b4 g'4 | fis'4. e'8~ e'4 d'4 | e'1~ \break | e'2 e'4 fis'4 | g'4. b8~ b4 g'4 | e'2. d'8[ e'8] | fis'4. cis'8~ cis'4 e'4 | d'2. fis'4 | g'4. g'8~ g'4 g'4 \break | g'4. g'8~ g'4 a'4 | a'1~ | a'2 e'4 fis'4 | g'4. g'8~ g'4 fis'4 | e'4. d'8~ d'4 cis'4 | d'1~ | d'2. r4 \break | r4^\markup { \box \bold "Chorus" } d''4 d''8[ cis''8~ cis''8 b'8] | a'4 a'8[ b'8] a'4 fis'4 | a'2. fis'4 | e'1 \break | r4 d''4 d''8[ cis''8~ cis''8 b'8] | a'8[ a'8~ a'8 b'8] a'8[ g'8~ g'8 fis'8] | a'4. b'8 a'4 fis'4 | e'2. e'8([ fis'8)] \break | g'4. g'8~( g'2~ | g'4) r4 g'4 a'4 | a'1~ | a'2 e'4 fis'4 | g'4. g'8~ g'4 fis'4 | e'2 d'8 cis'4. | d'1~ | d'4 r2. \bar "|."
+  d'8[ e'8] | fis'4. a8~ a4 fis'4 | e'4. d'8~ d'4 cis'4 | d'1~ | d'2. e'8[ fis'8] | g'4. b8~ b4 g'4 | fis'4. e'8~ e'4 d'4 | e'1~ \break | e'2 e'4 fis'4 | g'4. b8~ b4 g'4 | e'2. d'8[ e'8] | fis'4. cis'8~ cis'4 e'4 | d'2. fis'4 | g'4. g'8~ g'4 g'4 \break | g'4. g'8~ g'4 a'4 | a'1~ | a'2 e'4 fis'4 | g'4. g'8~ g'4 fis'4 | e'4. d'8~ d'4 cis'4 | d'1~ | d'2. r4 \break | r4 ^\markup { \box \bold "Chorus" } d''4 d''8 cis''4 b'8 | a'4 a'8[ b'8] a'4 fis'4 | a'2. fis'4 | e'1 \break | r4 d''4 d''8 cis''4 b'8 | a'8 a'4 b'8 a'8 g'4 fis'8 | a'4. b'8 a'4 fis'4 | e'2. e'8([ fis'8)] \break | g'4. g'8~( g'2~ | g'4) r4 g'4 a'4 | a'1~ | a'2 e'4 fis'4 | g'4. g'8~ g'4 fis'4 | e'2 d'8 cis'4. | d'1~ | d'4 r2. \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "I" "was" "drawn" "to" _ "the" "world" _ "and" "it’s" "sin," _ "I" "was" "seek" -- "ing" _ "but" "emp" -- "ty" _ "with" -- "in;" _ "Then" "this" "man" _ "crossed" "my" "path," "And" "in" -- "stead" "of" _ "God’s" "wrath" "He" "loved" "me" _ "and" "o" -- _ "pened" "God’s" "heart!" _ "Je" -- "sus" "loves" "me" _ "and" "wa" -- "ters" _ "my" "heart." _ \set stanza = "(C)" "He" "drew" "me" _ "with" "cords" "of" "a" "man," "With" "bands" "of" "love;" "Christ’s" "com" -- "ing" _ "His" "liv" -- "ing," _ "His" "dy" -- "ing," _ "His" "ris" -- "ing" "far" "a" -- "bove," "Des" -- _ "cend" -- _ "ing..." _ "like" "a" "dove;" _ "Reach" -- "ing" "me," "e" -- _ "ven" "me," "With" "God’s" "love." _
+  \set ignoreMelismata = ##t \set stanza = "1." "I" "was" "drawn" "to" _ "the" "world" _ "and" "it’s" "sin," _ "I" "was" "seek" -- "ing" _ "but" "emp" -- "ty" _ "with" -- "in;" _ "Then" "this" "man" _ "crossed" "my" "path," "And" "in" -- "stead" "of" _ "God’s" "wrath" "He" "loved" "me" _ "and" "o" -- _ "pened" "God’s" "heart!" _ "Je" -- "sus" "loves" "me" _ "and" "wa" -- "ters" _ "my" "heart." _ \set stanza = "(C)" "He" "drew" "me" "with" "cords" "of" "a" "man," "With" "bands" "of" "love;" "Christ’s" "com" -- "ing" "His" "liv" -- "ing," "His" "dy" -- "ing," "His" "ris" -- "ing" "far" "a" -- "bove," "Des" -- _ "cend" -- _ "ing..." _ "like" "a" "dove;" _ "Reach" -- "ing" "me," "e" -- _ "ven" "me," "With" "God’s" "love." _
 }
 
 \score {

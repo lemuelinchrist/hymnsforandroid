@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  fis'8[ g'8] | a'4 a'8[ g'8~] g'8[ a'8 g'8 fis'8~] | fis'2. d'8[ cis'8] | b8[ g'8 fis'8 e'8~] e'8[ d'8 e'8 fis'8~] \break | fis'2. fis'8[ g'8] | a'4 a'8[ g'8~] g'8[ a'8 g'8 fis'8~] | fis'2. d'8[ cis'8] | b8[ g'8 fis'8 e'8~] e'8[ d'8~ d'8 cis'8] \break | d'2. d'8[ d'8] | b'8[ b'8 b'8 a'8~] a'8[ d'8~ d'8 d'8] | \tuplet 3/2 { g'4 a'4 g'4 } fis'4. d'8 | b'8[ b'8 b'8 a'8~] a'8[ a'8~ a'8 a'8] \break | \tuplet 3/2 { d''4 a'4 g'4 } fis'4. a'8 | b'8[ a'8 g'8 a'8~] a'8[ fis'8~ fis'8 fis'8] | \tuplet 3/2 { g'4 fis'4 e'4 } d'4^\fermata d'8[ cis'8] | b8[ g'8 fis'8 e'8~] e'8[ d'8 cis'8 d'8~] | d'2. r4 \bar "|."
+  fis'8[ g'8] | a'4 a'8[ g'8~] g'8[ a'8 g'8 fis'8~] | fis'2. d'8[ cis'8] | b8[ g'8 fis'8 e'8~] e'8[ d'8 e'8 fis'8~] \break | fis'2. fis'8[ g'8] | a'4 a'8[ g'8~] g'8[ a'8 g'8 fis'8~] | fis'2. d'8[ cis'8] | b8[ g'8 fis'8 e'8~] e'8 d'4 cis'8 \break | d'2. d'8[ d'8] | b'8[ b'8 b'8 a'8~] a'8 d'4 d'8 | \tuplet 3/2 { g'4 a'4 g'4 } fis'4. d'8 | b'8[ b'8 b'8 a'8~] a'8 a'4 a'8 \break | \tuplet 3/2 { d''4 a'4 g'4 } fis'4. a'8 | b'8[ a'8 g'8 a'8~] a'8 fis'4 fis'8 | \tuplet 3/2 { g'4 fis'4 e'4 } d'4^\fermata d'8[ cis'8] | b8[ g'8 fis'8 e'8~] e'8[ d'8 cis'8 d'8~] | d'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Though" "the" "world" "may" "prom" -- _ "ise" "me" "more," _ "I’m" "just" "made" "to" "be" "filled" _ "with" "the" "Lord." _ "Nor" "it’s" "life" "worth" "liv" -- _ "ing" "a" "day," _ "For" "the" "things" "that" "will" "soon" _ "pass" _ "a" -- "way." "Does" -- "n’t" "mat" -- "ter" "how" "rich" _ "or" _ "suc" -- "cess" -- "ful" "I’d" "be," "Or" "how" "man" -- "y" "plea" -- _ _ "sures" "be" "of" -- "fered" "to" "me." "There’s" "noth" -- "ing" "that" _ "com" -- _ "pares" "to" "my" "des" -- "ti" -- "ny—" "To" "be" "tho" -- "rough" -- "ly" _ "filled" "with" "the" _ "Lord."
+  \set ignoreMelismata = ##t \set stanza = "1." "Though" "the" "world" "may" "prom" -- _ "ise" "me" "more," _ "I’m" "just" "made" "to" "be" "filled" _ "with" "the" "Lord." _ "Nor" "it’s" "life" "worth" "liv" -- _ "ing" "a" "day," _ "For" "the" "things" "that" "will" "soon" _ "pass" "a" -- "way." "Does" -- "n’t" "mat" -- "ter" "how" "rich" _ "or" "suc" -- "cess" -- "ful" "I’d" "be," "Or" "how" "man" -- "y" "plea" -- _ "sures" "be" "of" -- "fered" "to" "me." "There’s" "noth" -- "ing" "that" _ "com" -- "pares" "to" "my" "des" -- "ti" -- "ny—" "To" "be" "tho" -- "rough" -- "ly" _ "filled" "with" "the" _ "Lord."
 }
 
 \score {

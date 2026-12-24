@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 d'4~ d'4 d'4 | e'2. g'4 | b'2~ b'8[ a'8] g'4 | c'2 d'4 e'4 | d'4. d'8~ d'4 d'4 | e'4. d'8 c'4 e'4 | d'1~ | d'1 \break | r4 d'4~ d'4 d'4 | e'2. g'4 | b'2~( b'8[ a'8)] g'4 | c'4. c'8 d'4 e'4 | d'2. d'4 | e'4. d'8 c'4 e'4 | d'1~ | d'1 \break | r4. b'8 b'4 d''4 | d''8([ c''8~ c''8) c''8~] c''2 | b'4. a'8 g'4 b'4 | a'2 b'4 a'4 | g'2. r8 g'8 | g'4. g'8 e'4 g'8([ a'8)] | a'1~ | a'1 \break | r4. b'8 b'4 d''4 | d''8([ c''8~ c''8) c''8~] c''2 | b'4. a'8 g'4 b'4 | a'2 b'4 a'4 | g'2. r8 g'8 | g'4. g'8 e'4 c'8([ d'8)] | d'1~ | d'1 \bar "|."
+  r4 d'4~ d'4 d'4 | e'2. g'4 | b'2~ b'8[ a'8] g'4 | c'2 d'4 e'4 | d'4. d'8~ d'4 d'4 | e'4. d'8 c'4 e'4 | d'1~ | d'1 \break | r4 d'4~ d'4 d'4 | e'2. g'4 | b'2~( b'8[ a'8)] g'4 | c'4. c'8 d'4 e'4 | d'2. d'4 | e'4. d'8 c'4 e'4 | d'1~ | d'1 \break | r4. b'8 b'4 d''4 | d''8( c''4) c''8~ c''2 | b'4. a'8 g'4 b'4 | a'2 b'4 a'4 | g'2. r8 g'8 | g'4. g'8 e'4 g'8([ a'8)] | a'1~ | a'1 \break | r4. b'8 b'4 d''4 | d''8( c''4) c''8~ c''2 | b'4. a'8 g'4 b'4 | a'2 b'4 a'4 | g'2. r8 g'8 | g'4. g'8 e'4 c'8([ d'8)] | d'1~ | d'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "I" _ "have" "lived" "my" "life" _ "by" "my" -- "self," "Nev" -- "er" "let" -- _ "ting" "You" "get" "too" "close" "to" "me," _ "Kept" _ "my" "heart" "pre" -- "oc" -- _ _ "cu" -- "pied" "with" "emp" -- "ty" "things;" "My" "eyes" "have" "failed" "to" "see." _ "But" "You" "had" _ "called" _ _ "me," "How" "could" "I" "ex" -- "plain," "All" "the" "things" "I" "thought" "were" "real" _ "were" "vain." _ "But" "You" "had" _ "called" _ _ "me," "How" "could" "I" "ex" -- "plain," "All" "the" "things" "I" "thought" "were" "real" _ "were" "vain." _
+  \set ignoreMelismata = ##t \set stanza = "1." "I" _ "have" "lived" "my" "life" _ "by" "my" -- "self," "Nev" -- "er" "let" -- _ "ting" "You" "get" "too" "close" "to" "me," _ "Kept" _ "my" "heart" "pre" -- "oc" -- _ _ "cu" -- "pied" "with" "emp" -- "ty" "things;" "My" "eyes" "have" "failed" "to" "see." _ "But" "You" "had" _ "called" _ "me," "How" "could" "I" "ex" -- "plain," "All" "the" "things" "I" "thought" "were" "real" _ "were" "vain." _ "But" "You" "had" _ "called" _ "me," "How" "could" "I" "ex" -- "plain," "All" "the" "things" "I" "thought" "were" "real" _ "were" "vain." _
 }
 
 \score {

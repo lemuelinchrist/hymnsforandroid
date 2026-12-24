@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  f'4( g'4) | a'2. f'4 | d'1 | g'2. a'4 \break | a'2 a'4 g'8[ g'8~] | g'8 f'4.~( f'2~ | f'2) f'4 a'8[ a'8~] | a'4 g'2.~ \break | g'2 a'4 bes'4 | c''2. a'8[ g'8~] | g'4 f'4~ f'8[ c'8 c'8 c'8] | bes'2. a'8[ a'8~] \break | a'8[ g'8~ g'8 g'8] a'4 g'8[ g'8~(] | g'8 f'4.~ f'2) | r4 c'4 c'4 a'4 | g'1~ \break | g'2 a'4 bes'8[ c''8~] | c''2 a'8[ bes'8~ bes'8 c''8~] | c''2. a'4 | c''4 a'8[ a'8] a'8[ g'8~ g'8 g'8(] \break | f'4.) c'8 bes'4 a'8[ bes'8~] | bes'8 a'4.~ a'2 | g'2. f'8[ f'8~] | f'1 \break | r4 f'4 e'4 e'4 | f'1~ | f'2 r2 \bar "|."
+  f'4( g'4) | a'2. f'4 | d'1 | g'2. a'4 \break | a'2 a'4 g'8[ g'8~] | g'8 f'4.~( f'2~ | f'2) f'4 a'8[ a'8~] | a'4 g'2.~ \break | g'2 a'4 bes'4 | c''2. a'8[ g'8~] | g'4 f'4~ f'8[ c'8 c'8 c'8] | bes'2. a'8[ a'8~] \break | a'8 g'4 g'8 a'4 g'8[ g'8~(] | g'8 f'4.~ f'2) | r4 c'4 c'4 a'4 | g'1~ \break | g'2 a'4 bes'8[ c''8~] | c''2 a'8 bes'4 c''8~ | c''2. a'4 | c''4 a'8[ a'8] a'8 g'4 g'8( \break | f'4.) c'8 bes'4 a'8[ bes'8~] | bes'8 a'4.~ a'2 | g'2. f'8[ f'8~] | f'1 \break | r4 f'4 e'4 e'4 | f'1~ | f'2 r2 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "Send" _ "forth" "Your" "light" "and" "Your" "truth;" "They" "will" "lead" _ "me;" _ _ "They" "will" "bring" _ "me" _ "to" "Your" "ho" -- "ly" "moun" -- _ "tain" _ "And" "to" "Your" "tab" -- "er" -- "na" -- _ "cles." _ "And" "I" "will" "go," _ _ _ "Yes" "I" "will" "go," _ "to" "the" "al" -- _ "tar" "of" _ "God," _ "To" "God" "my" "ex" -- "ceed" -- "ing" _ "joy;" _ "And" "I" "will" "praise" _ "You" _ "with" "the" "harp," _ "O" "God," "my" "God." _
+  \set ignoreMelismata = ##t "Send" _ "forth" "Your" "light" "and" "Your" "truth;" "They" "will" "lead" _ "me;" _ _ "They" "will" "bring" _ "me" _ "to" "Your" "ho" -- "ly" "moun" -- _ "tain" _ "And" "to" "Your" "tab" -- "er" -- "na" -- _ "cles." "And" "I" "will" "go," _ _ _ "Yes" "I" "will" "go," _ "to" "the" "al" -- _ "tar" "of" "God," _ "To" "God" "my" "ex" -- "ceed" -- "ing" "joy;" _ "And" "I" "will" "praise" _ "You" _ "with" "the" "harp," _ "O" "God," "my" "God." _
 }
 
 \score {

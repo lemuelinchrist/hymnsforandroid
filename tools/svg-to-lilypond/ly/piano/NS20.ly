@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  c'2. c'4 | d'2. f'4 | a'1~ | a'2. a'8[ a'8] | bes'1 | a'8[ f'8~] f'2 f'8[ a'8] | g'1~ \break | g'2 r8 g'8[ g'8 g'8] | a'2 r8 a'8[ a'8 c''8] | c''2. c''4 | d''4. d''8 a'4 d''4 | c''4( a'4) g'4 f'4 | g'1~ \break | g'2. g'4 | g'4 f'2.^\fermata | d'2 f'2 | f'1~ | f'2. r4 \bar "|."
+  c'2. c'4 | d'2. f'4 | a'1~ | a'2. a'8[ a'8] | bes'1 | a'8 f'4.~ f'4 f'8[ a'8] | g'1~ \break | g'2 r8 g'8[ g'8 g'8] | a'2 r8 a'8[ a'8 c''8] | c''2. c''4 | d''4. d''8 a'4 d''4 | c''4( a'4) g'4 f'4 | g'1~ \break | g'2. g'4 | g'4 f'2.^\fermata | d'2 f'2 | f'1~ | f'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {

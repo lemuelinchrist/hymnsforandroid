@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  a'4 e'4 cis'8( a4.) | b8[ cis'8~ cis'8 d'8~] d'2 | gis'4 gis'8[ gis'8] gis'8[ fis'8 e'8 e'8] | fis'8[ fis'8 e'8 cis'8~] cis'4. e'8 \break | a'4 a'8[ b'8] cis''4 a'8[ a'8] | fis'8[ fis'8 fis'8 gis'8] a'4 fis'4 | e'8[ e'8 e'8 e'8] e'8[ e'8 fis'8 gis'8] | a'1 \break | a'4 e'4 cis'8 a4. | b8[ cis'8~ cis'8 d'8~] d'2 | gis'4 gis'8[ gis'8] gis'8([ fis'8)] e'4 | fis'8[ fis'8 e'8 cis'8~] cis'2 \break | a'8[ a'8 a'8 b'8] cis''4 a'4 | \tuplet 3/2 { fis'8[ fis'8 fis'8] } gis'4 a'2 | gis'8[ gis'8 gis'8 gis'8] a'4( b'4) | a'1 \bar "|."
+  a'4 e'4 cis'8( a4.) | b8 cis'4 d'8~ d'2 | gis'4 gis'8[ gis'8] gis'8[ fis'8 e'8 e'8] | fis'8[ fis'8 e'8 cis'8~] cis'4. e'8 \break | a'4 a'8[ b'8] cis''4 a'8[ a'8] | fis'8[ fis'8 fis'8 gis'8] a'4 fis'4 | e'8[ e'8 e'8 e'8] e'8[ e'8 fis'8 gis'8] | a'1 \break | a'4 e'4 cis'8 a4. | b8 cis'4 d'8~ d'2 | gis'4 gis'8[ gis'8] gis'8([ fis'8)] e'4 | fis'8[ fis'8 e'8 cis'8~] cis'2 \break | a'8[ a'8 a'8 b'8] cis''4 a'4 | \tuplet 3/2 { fis'8[ fis'8 fis'8] } gis'4 a'2 | gis'8[ gis'8 gis'8 gis'8] a'4( b'4) | a'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "Mat" -- "thew," _ "Mark," "Luke" "and" _ _ "John," "Acts," "Ro" -- "mans," "First" "and" "Sec" -- "ond" "Co" -- "rin" -- "thi" -- "ans," _ "Ga" -- "la" -- "tians," "E" -- "phe" -- "sians," "Phi" -- "lip" -- "pi" -- "ans," "Co" -- "los" -- "sians," "First" "and" "Sec" -- "ond" "Thes" -- "sa" -- "lo" -- "ni" -- "ans," "First" "and" "Sec" -- "ond" "Tim" -- "o" -- _ "thy," _ "Ti" -- "tus," "Phi" -- "le" -- _ "mon," "He" -- "brews" "and" _ "James," "First" "and" "Sec" -- "ond" "Pe" -- "ter," "First," "Sec" -- "ond," "Third" "John," "Jude" "and" "Rev" -- "e" -- "la" -- _ "tion."
+  \set ignoreMelismata = ##t "Mat" -- "thew," _ "Mark," "Luke" "and" _ "John," "Acts," "Ro" -- "mans," "First" "and" "Sec" -- "ond" "Co" -- "rin" -- "thi" -- "ans," _ "Ga" -- "la" -- "tians," "E" -- "phe" -- "sians," "Phi" -- "lip" -- "pi" -- "ans," "Co" -- "los" -- "sians," "First" "and" "Sec" -- "ond" "Thes" -- "sa" -- "lo" -- "ni" -- "ans," "First" "and" "Sec" -- "ond" "Tim" -- "o" -- "thy," _ "Ti" -- "tus," "Phi" -- "le" -- _ "mon," "He" -- "brews" "and" _ "James," "First" "and" "Sec" -- "ond" "Pe" -- "ter," "First," "Sec" -- "ond," "Third" "John," "Jude" "and" "Rev" -- "e" -- "la" -- _ "tion."
 }
 
 \score {

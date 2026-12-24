@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  c'8[ d'8] \bar ".|:" | e'4 d'8[ e'8] f'4 e'8[ f'8] | g'2. d'8[ e'8] | f'4 f'8[ e'8] f'8[ g'8~ g'8 e'8] \break | d'2. e'8[ f'8] | g'4. g'8 e'4. d'8 | c'2. c'4 | f'4. a8 b4. c'8 \break | c'2. c''8[ b'8]^\markup { \box \bold "Chorus" } | g'4. e'8 \tuplet 3/2 { e'4 f'4 g'4 } | a'2. c''8[ b'8] | g'4. e'8 \tuplet 3/2 { e'4 d'4 c'4 } \break | d'2. e'8[ f'8] | g'4. e'8 \tuplet 3/2 { e'4 f'4 g'4 } | \set Score.repeatCommands = #'((volta "1.")) a'2 c''4. a'8 | \tuplet 3/2 { g'4 g'4 e'4 } \tuplet 3/2 { f'4 e'4 d'4 } | c'2. c'8[ d'8] \break \bar ":|." | \set Score.repeatCommands = #'((volta #f) (volta "2.")) a'2 c''4. g'8 | \tuplet 3/2 { e''4 d''4 c''4 } \tuplet 3/2 { b'4 c''4 d''4 } | c''2. r4 | \set Score.repeatCommands = #'((volta #f))
+  c'8[ d'8] \bar ".|:" | e'4 d'8[ e'8] f'4 e'8[ f'8] | g'2. d'8[ e'8] | f'4 f'8[ e'8] f'8 g'4 e'8 \break | d'2. e'8[ f'8] | g'4. g'8 e'4. d'8 | c'2. c'4 | f'4. a8 b4. c'8 \break | c'2. c''8[ b'8] ^\markup { \box \bold "Chorus" } | g'4. e'8 \tuplet 3/2 { e'4 f'4 g'4 } | a'2. c''8[ b'8] | g'4. e'8 \tuplet 3/2 { e'4 d'4 c'4 } \break | d'2. e'8[ f'8] | g'4. e'8 \tuplet 3/2 { e'4 f'4 g'4 } | \set Score.repeatCommands = #'((volta "1.")) a'2 c''4. a'8 | \tuplet 3/2 { g'4 g'4 e'4 } \tuplet 3/2 { f'4 e'4 d'4 } | c'2. c'8[ d'8] \break \bar ":|." | \set Score.repeatCommands = #'((volta #f) (volta "2.")) a'2 c''4. g'8 | \tuplet 3/2 { e''4 d''4 c''4 } \tuplet 3/2 { b'4 c''4 d''4 } | c''2. r4 | \set Score.repeatCommands = #'((volta #f))
 }
 
 harmonies = \chordmode {
@@ -58,11 +58,11 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Lord," "Your" "beau" -- "ty" "and" "love" "have" "drawn" "me," "To" "pur" -- "sue" "af" -- "ter" "You" _ "speed" -- "i" -- "ly." "In" "Your" "cham" -- "bers" "I" "am" "brought," "And" "nour" -- "ished" "here" "by" "Thee." \set stanza = "(C)" "My" "Be" -- "lov’d," "I" "be" -- "long" "to" "You." "O" "my" "Love," "You’re" "so" "beau" -- "ti" -- "ful." "We’re" "the" "same" "in" "life" "and" "in" "na" -- "ture," "In" "love" "ev" -- "er" "in" -- "sep" -- "’ra" -- "ble." \set stanza = "2." "By" "Your..." "long" -- "ing," "Come" "quick" -- "ly" "up" -- "on" "Spic" -- "e’s" "Mount!"
+  \set ignoreMelismata = ##t \set stanza = "1." "Lord," "Your" "beau" -- "ty" "and" "love" "have" "drawn" "me," "To" "pur" -- "sue" "af" -- "ter" "You" "speed" -- "i" -- "ly." "In" "Your" "cham" -- "bers" "I" "am" "brought," "And" "nour" -- "ished" "here" "by" "Thee." \set stanza = "(C)" "My" "Be" -- "lov’d," "I" "be" -- "long" "to" "You." "O" "my" "Love," "You’re" "so" "beau" -- "ti" -- "ful." "We’re" "the" "same" "in" "life" "and" "in" "na" -- "ture," "In" "love" "ev" -- "er" "in" -- "sep" -- "’ra" -- "ble." \set stanza = "2." "By" "Your..." "long" -- "ing," "Come" "quick" -- "ly" "up" -- "on" "Spic" -- "e’s" "Mount!"
 }
 
 verseTwo = \lyricmode {
-  \set ignoreMelismata = ##t _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ "O" "set" "me" "a" "seal" "on" "Thy" "heart," "Your" "love" "strong" "as" "death" "doth" "a" -- "bound." "King," "Be" -- "lov’d," "for" "You" "I" "am" _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+  \set ignoreMelismata = ##t _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ "O" "set" "me" "a" "seal" "on" "Thy" "heart," "Your" "love" "strong" "as" "death" "doth" "a" -- "bound." "King," "Be" -- "lov’d," "for" "You" "I" "am" _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 }
 
 \score {

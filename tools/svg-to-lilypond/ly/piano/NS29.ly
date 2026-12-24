@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  d'2 a'4( fis'8[ a'8)] | b'2. g'8[ a'8] | b'2~ b'8[ b'8 a'8 g'8] | a'2. r4 \break | d'2 a'4 fis'8([ a'8)] | b'2. g'8([ a'8)] | b'2 b'8([ cis''8~ cis''8) d''8] | a'2. a'8[ a'8] \break | b'2 \tuplet 3/2 { b'4( cis''4) d''4 } | cis''2. b'8[ a'8] | a'2 g'4 a'4 | fis'2. e'8([ fis'8)] | g'2. g'4 | g'2. d'4 | d'1~ | d'2. r4 \bar "|."
+  d'2 a'4( fis'8[ a'8)] | b'2. g'8[ a'8] | b'2~ b'8[ b'8 a'8 g'8] | a'2. r4 \break | d'2 a'4 fis'8([ a'8)] | b'2. g'8([ a'8)] | b'2 b'8( cis''4) d''8 | a'2. a'8[ a'8] \break | b'2 \tuplet 3/2 { b'4( cis''4) d''4 } | cis''2. b'8[ a'8] | a'2 g'4 a'4 | fis'2. e'8([ fis'8)] | g'2. g'4 | g'2. d'4 | d'1~ | d'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "Set" "your" _ _ "mind" "on" "the" "things" _ "which" "are" "a" -- "bove," "Not" "on" "the" _ "things" _ "which" "are" "on" _ _ "the" "earth." "For" "I" "died," "for" _ "I" "died," "And" "my" "life" "is" "hid" -- "den" _ "With" "Christ," "with" "Christ" "in" "God." _
+  \set ignoreMelismata = ##t "Set" "your" _ _ "mind" "on" "the" "things" _ "which" "are" "a" -- "bove," "Not" "on" "the" _ "things" _ "which" "are" "on" _ "the" "earth." "For" "I" "died," "for" _ "I" "died," "And" "my" "life" "is" "hid" -- "den" _ "With" "Christ," "with" "Christ" "in" "God." _
 }
 
 \score {

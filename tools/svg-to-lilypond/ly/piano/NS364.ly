@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 a'2 a'4 | gis'4 fis'8[ e'8~] e'4 e'4 | fis'2. a'8[ fis'8~] | fis'8[ e'8~] e'2. | r4 a'2 a'4 | gis'4 fis'8[ e'8~] e'4 e'4 | fis'1~ | fis'1 \break | r4 a'2 a'4 | gis'4 fis'8[ e'8~] e'4 e'4 | fis'4 a'8[ a'8~] a'4 cis''4 | b'4. a'8~ a'2 | r4 a'2 cis''4 | b'4 a'8[ a'8~] a'4 gis'4 | a'1~ | a'1 \break | r4 fis'2 a'4 | a'4. e'8~ e'2 | b'4 b'8[ b'8~] b'8[ cis''8~ cis''8 b'8~] | b'8[ a'8~] a'2. | r4 fis'2 a'4 | a'4. e'8~ e'4 cis''4 | b'1~ | b'1 \break | r4 fis'2 a'4 | a'4. e'8~ e'2 | b'4 b'8[ b'8~] b'8[ cis''8~ cis''8 b'8~] | b'8[ a'8~] a'2. | r4 a'2 cis''4 | b'4 a'8[ a'8~] a'4 gis'4 | a'1~ | a'1 \bar "|."
+  r4 a'2 a'4 | gis'4 fis'8[ e'8~] e'4 e'4 | fis'2. a'8[ fis'8~] | fis'8[ e'8~] e'2. | r4 a'2 a'4 | gis'4 fis'8[ e'8~] e'4 e'4 | fis'1~ | fis'1 \break | r4 a'2 a'4 | gis'4 fis'8[ e'8~] e'4 e'4 | fis'4 a'8[ a'8~] a'4 cis''4 | b'4. a'8~ a'2 | r4 a'2 cis''4 | b'4 a'8[ a'8~] a'4 gis'4 | a'1~ | a'1 \break | r4 fis'2 a'4 | a'4. e'8~ e'2 | b'4 b'8[ b'8~] b'8 cis''4 b'8~ | b'8[ a'8~] a'2. | r4 fis'2 a'4 | a'4. e'8~ e'4 cis''4 | b'1~ | b'1 \break | r4 fis'2 a'4 | a'4. e'8~ e'2 | b'4 b'8[ b'8~] b'8 cis''4 b'8~ | b'8[ a'8~] a'2. | r4 a'2 cis''4 | b'4 a'8[ a'8~] a'4 gis'4 | a'1~ | a'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Our" "con" -- "di" -- "tion" _ "was" "dead" "in" "of" -- "fens" -- _ "es," _ "To" "the" "flesh" "we" _ "were" "en" -- "slaved." _ "But" "to" -- "geth" -- "er" _ "with" "Christ" "Je" -- "sus" "He" _ "has" "raised" "us," _ "By" "His" "grace" "we" _ "have" "been" "saved." _ "God," "Your" "mer" -- "cy" _ "and" "Your" _ "love" _ "have" _ "reached" "us," _ "You" "have" "made" "us" _ "a" -- "live." _ "By" "Your" "Spir" -- "it" _ "en" -- "ter" -- "ing" _ "our" _ "spir" -- _ "it," _ "In" "Your" "life" "we’ve" _ "been" "re" -- "vived." _
+  \set ignoreMelismata = ##t \set stanza = "1." "Our" "con" -- "di" -- "tion" _ "was" "dead" "in" "of" -- "fens" -- _ "es," _ "To" "the" "flesh" "we" _ "were" "en" -- "slaved." _ "But" "to" -- "geth" -- "er" _ "with" "Christ" "Je" -- "sus" "He" _ "has" "raised" "us," _ "By" "His" "grace" "we" _ "have" "been" "saved." _ "God," "Your" "mer" -- "cy" _ "and" "Your" _ "love" "have" _ "reached" "us," _ "You" "have" "made" "us" _ "a" -- "live." _ "By" "Your" "Spir" -- "it" _ "en" -- "ter" -- "ing" _ "our" "spir" -- _ "it," _ "In" "Your" "life" "we’ve" _ "been" "re" -- "vived." _
 }
 
 \score {

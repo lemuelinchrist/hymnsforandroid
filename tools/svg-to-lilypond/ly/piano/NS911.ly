@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 a'8[ g'8] a'2 | r4 g'8[ f'8] c'4 g'4 | r4 d'8[ e'8] f'4 f'4 \break | c'8[ a'8~ a'8 a'8~] a'2 | r4 a'8[ g'8] a'2 | r4 g'8[ f'8] c'4 g'4 \break | r4 d'8[ e'8] f'4 f'8[ f'8] | c'8[ a'8~ a'8 a'8~] a'4 a'8[ g'8] | a'1 \break | a'8[ g'8 g'8 f'8] e'4 g'8[ f'8~(] | f'1 | g'2.) a'8[ g'8] \break | a'1 | a'8[ g'8 g'8 f'8] e'4 g'8[ f'8~] | f'2. f'8[ g'8~] | g'1 \break | r4^\markup { \box \bold "Chorus" } a'8[ c''8~] c''4. a'8 | d''8[ c''8 c''8 a'8] a'8([ g'8) g'8( f'8)] | g'8[ a'8~ a'8 g'8~] g'8[ a'8~ a'8 g'8(] \break | g'8 f'4.~ f'4) a'8[ c''8~] | c''2. r8 a'8 | d''8[ c''8 c''8 a'8] a'8([ g'8) g'8( f'8)] \break | g'8[ a'8~ a'8 g'8~] g'8[ a'8~ a'8 g'8~(] | g'8 f'4.~ f'4) d'8[ f'8~] | f'1~ | f'2. r4 \bar "|."
+  r4 a'8[ g'8] a'2 | r4 g'8[ f'8] c'4 g'4 | r4 d'8[ e'8] f'4 f'4 \break | c'8 a'4 a'8~ a'2 | r4 a'8[ g'8] a'2 | r4 g'8[ f'8] c'4 g'4 \break | r4 d'8[ e'8] f'4 f'8[ f'8] | c'8 a'4 a'8~ a'4 a'8[ g'8] | a'1 \break | a'8[ g'8 g'8 f'8] e'4 g'8[ f'8~(] | f'1 | g'2.) a'8[ g'8] \break | a'1 | a'8[ g'8 g'8 f'8] e'4 g'8[ f'8~] | f'2. f'8[ g'8~] | g'1 \break | r4 ^\markup { \box \bold "Chorus" } a'8[ c''8~] c''4. a'8 | d''8[ c''8 c''8 a'8] a'8([ g'8) g'8( f'8)] | g'8 a'4 g'8~ g'8 a'4 g'8( \break | g'8 f'4.~ f'4) a'8[ c''8~] | c''2. r8 a'8 | d''8[ c''8 c''8 a'8] a'8([ g'8) g'8( f'8)] \break | g'8 a'4 g'8~ g'8 a'4 g'8~( | g'8 f'4.~ f'4) d'8[ f'8~] | f'1~ | f'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Keep" "my" "heart" "al" -- "ways" "burn" -- "ing" "with" "my" "best" "love" "to" "love" _ "You," _ "Keep" "my" "eyes" "pure" "and" "sim" -- "ple" "with" "a" "view" "to" "see" "on" -- "ly" _ "You," _ "Lov" -- "ing" "You," "sure" -- "ly" "there’s" "no" "bet" -- "ter" "way," _ _ "Drink" -- "ing" "You," "sat" -- "u" -- "rate" "me" "tho" -- "rough" -- "ly" _ "to" -- "day." _ \set stanza = "(C)" "How" "long!" _ "How" "ver" -- "y" "long" "You’ve" "wait" -- _ "ed" _ "pa" -- "tient" -- _ "ly" _ "for" _ "me," _ _ _ "How" "long!" _ "How" "ver" -- "y" "long" "You’ve" "wait" -- _ "ed" _ "for" "Your" _ "bride" _ "to" _ "be." _ _ _ "(How" "long)" _ _
+  \set ignoreMelismata = ##t \set stanza = "1." "Keep" "my" "heart" "al" -- "ways" "burn" -- "ing" "with" "my" "best" "love" "to" "love" "You," _ "Keep" "my" "eyes" "pure" "and" "sim" -- "ple" "with" "a" "view" "to" "see" "on" -- "ly" "You," _ "Lov" -- "ing" "You," "sure" -- "ly" "there’s" "no" "bet" -- "ter" "way," _ _ "Drink" -- "ing" "You," "sat" -- "u" -- "rate" "me" "tho" -- "rough" -- "ly" _ "to" -- "day." _ \set stanza = "(C)" "How" "long!" _ "How" "ver" -- "y" "long" "You’ve" "wait" -- _ "ed" _ "pa" -- "tient" -- "ly" _ "for" "me," _ _ _ "How" "long!" _ "How" "ver" -- "y" "long" "You’ve" "wait" -- _ "ed" _ "for" "Your" "bride" _ "to" "be." _ _ _ "(How" "long)" _ _
 }
 
 \score {

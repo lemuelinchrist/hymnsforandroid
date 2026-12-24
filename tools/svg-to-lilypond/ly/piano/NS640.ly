@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  g'8[ ees'8] | f'8([ bes8~ bes8) bes'8~] bes'8[ aes'8~ aes'8 g'8~] | g'2. c''8[ bes'8] \break | c''2.( bes'4) | g'2~( g'8[ aes'8] g'4 | f'2.) r4 \break | r2. g'8([ ees'8)] | f'8[ bes8~ bes8 bes'8~] bes'8[ aes'8~ aes'8 g'8~] | g'2. c''8[ bes'8] \break | c''2. bes'4 | g'2~ g'8[ aes'8~ aes'8 g'8] | f'2. r4 \break | r4. c''8 c''4 d''4 | ees''4 d''8[ c''8~(] c''2 | bes'4) r8 bes'8 bes'8[ aes'8 g'8( aes'8)] | bes'1 \break | r2 \tuplet 3/2 { f'4 f'4 g'4 } | aes'4. aes'8~ aes'8[ bes'8~ bes'8 aes'8] | g'4. bes'8~ bes'4. aes'8 | g'4. bes'8~( bes'2 \break | aes'4) r4 c''8[ c''8] d''4 | ees''4 d''8[ c''8~(] c''2 | bes'4) r8 bes'8 bes'8([ aes'8) g'8( aes'8)] | bes'1 \break | r2 f'4( g'4) | aes'2 g'4. f'8 | ees'1 | ees'1 \bar "|."
+  g'8[ ees'8] | f'8( bes4) bes'8~ bes'8 aes'4 g'8~ | g'2. c''8[ bes'8] \break | c''2.( bes'4) | g'2~( g'8[ aes'8] g'4 | f'2.) r4 \break | r2. g'8([ ees'8)] | f'8 bes4 bes'8~ bes'8 aes'4 g'8~ | g'2. c''8[ bes'8] \break | c''2. bes'4 | g'2~ g'8 aes'4 g'8 | f'2. r4 \break | r4. c''8 c''4 d''4 | ees''4 d''8[ c''8~(] c''2 | bes'4) r8 bes'8 bes'8[ aes'8 g'8( aes'8)] | bes'1 \break | r2 \tuplet 3/2 { f'4 f'4 g'4 } | aes'4. aes'8~ aes'8 bes'4 aes'8 | g'4. bes'8~ bes'4. aes'8 | g'4. bes'8~( bes'2 \break | aes'4) r4 c''8[ c''8] d''4 | ees''4 d''8[ c''8~(] c''2 | bes'4) r8 bes'8 bes'8([ aes'8) g'8( aes'8)] | bes'1 \break | r2 f'4( g'4) | aes'2 g'4. f'8 | ees'1 | ees'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "But" "we" "all," _ _ "but" _ "we" _ "all" _ "with" "un" -- "veiled" _ "face," _ _ _ _ "Be" -- _ "hold" -- "ing," _ "be" -- _ "hold" -- _ "ing" _ "and" "re" -- "flect" -- "ing" "like" _ "a" _ "mir" -- "ror" "The" "glo" -- "ry" "of" "the" _ "Lord," _ "are" "be" -- "ing" "trans" -- _ "formed" "In" -- "to" "the" "same" "im" -- _ "age" _ "from" "glo" -- "ry" _ "to" "glo" -- "ry," _ _ "E" -- "ven" "as" "from" "the" _ "Lord," _ "the" "Lord" _ "Spir" -- _ "it." "From" _ "glo" -- "ry" "to" "glo" -- "ry."
+  \set ignoreMelismata = ##t "But" "we" "all," _ "but" _ "we" "all" _ "with" "un" -- "veiled" _ "face," _ _ _ _ "Be" -- _ "hold" -- "ing," "be" -- _ "hold" -- "ing" _ "and" "re" -- "flect" -- "ing" "like" _ "a" "mir" -- "ror" "The" "glo" -- "ry" "of" "the" _ "Lord," _ "are" "be" -- "ing" "trans" -- _ "formed" "In" -- "to" "the" "same" "im" -- _ "age" "from" "glo" -- "ry" _ "to" "glo" -- "ry," _ _ "E" -- "ven" "as" "from" "the" _ "Lord," _ "the" "Lord" _ "Spir" -- _ "it." "From" _ "glo" -- "ry" "to" "glo" -- "ry."
 }
 
 \score {

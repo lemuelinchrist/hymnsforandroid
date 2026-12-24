@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  bes'4 bes'4 bes'4 bes'4 | bes'4.( c''8) bes'2 | f'4 f'4 ees'4( f'4) | g'1 \break | ees'4( g'4) bes'4 ees''4 | ees''2 d''2 | c''4 c''4 g'4 a'4 | bes'1 \break | f'4~ f'4 bes'4 f'4 | g'4. aes'8 g'2 | bes'4~ bes'4 ees''4( bes'4) | c''1 \break | c''4 bes'4 aes'4 bes'4 | c''4( bes'4) aes'4 bes'4 | c''4 bes'4 aes'4 g'4 | f'1 \break | ees'4^\markup { \box \bold "Chorus" } ees'4 ees'4 ees'4 | ees'4( d'8[ c'8)] d'4( ees'4) | f'4 f'4 f'4( ees'8[ f'8)] | g'1 \break | bes'4 bes'4 ees''4 d''4 | ees''2 bes'2 | aes'4 g'4 f'4. ees'8 | ees'1^\fermata \bar "|."
+  bes'4 bes'4 bes'4 bes'4 | bes'4.( c''8) bes'2 | f'4 f'4 ees'4( f'4) | g'1 \break | ees'4( g'4) bes'4 ees''4 | ees''2 d''2 | c''4 c''4 g'4 a'4 | bes'1 \break | f'2 bes'4 f'4 | g'4. aes'8 g'2 | bes'2 ees''4( bes'4) | c''1 \break | c''4 bes'4 aes'4 bes'4 | c''4( bes'4) aes'4 bes'4 | c''4 bes'4 aes'4 g'4 | f'1 \break | ees'4 ^\markup { \box \bold "Chorus" } ees'4 ees'4 ees'4 | ees'4( d'8[ c'8)] d'4( ees'4) | f'4 f'4 f'4( ees'8[ f'8)] | g'1 \break | bes'4 bes'4 ees''4 d''4 | ees''2 bes'2 | aes'4 g'4 f'4. ees'8 | ees'1^\fermata \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "But" "thanks" "be" "to" "God" _ "who" "al" -- "ways" "leads" _ "us," "Leads" _ "us" "in" "tri" -- "umph," "tri" -- "umph" "in" "the" "Christ," "And" _ "man" -- "i" -- "fests" "through" "us" "the" _ "sa" -- _ "vor," "Sa" -- "vor" "of" "the" "knowl" -- _ "edge" "of" "Him" "in" "ev" -- "ery" "place." \set stanza = "(C)" "But" "thanks" "be" "to" "God" _ _ "Who" _ "al" -- "ways" "leads" _ _ "us," "Leads" "us" "in" "the" "tri" -- "umph," "Tri" -- "umph" "in" "the" "Christ."
+  \set ignoreMelismata = ##t \set stanza = "1." "But" "thanks" "be" "to" "God" _ "who" "al" -- "ways" "leads" _ "us," "Leads" _ "us" "in" "tri" -- "umph," "tri" -- "umph" "in" "the" "Christ," "And" "man" -- "i" -- "fests" "through" "us" "the" "sa" -- _ "vor," "Sa" -- "vor" "of" "the" "knowl" -- _ "edge" "of" "Him" "in" "ev" -- "ery" "place." \set stanza = "(C)" "But" "thanks" "be" "to" "God" _ _ "Who" _ "al" -- "ways" "leads" _ _ "us," "Leads" "us" "in" "the" "tri" -- "umph," "Tri" -- "umph" "in" "the" "Christ."
 }
 
 \score {

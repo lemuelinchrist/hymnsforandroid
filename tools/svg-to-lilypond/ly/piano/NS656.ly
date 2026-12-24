@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  gis'4 e'4 cis'4 e'4 | b2. r8 b8 | cis'4 e'4 e'4 fis'4 \break | fis'2. e'8([ fis'8)] | gis'4 e'4 cis'4. b8 | cis'2 cis'16 e'8.[ e'8 fis'8] | gis'4 e'4 fis'4 e'4 \break | e'2 r8 e'8[ gis'8 b'16 b'16] | cis''8[ cis''16 cis''16~( cis''8 b'8)] b'4 a'8([ gis'8)] | fis'8[ fis'16 fis'8. gis'8] gis'4. e'8 \break | a'8.[ a'16~ a'8 a'8] gis'8([ fis'8)] e'4 | fis'2. r8 e'8 \break | cis''8.[ dis''16~ dis''8 e''8] b'16[ a'16~ a'16 gis'16~ gis'8 e'8] | fis'8.[ fis'16~ fis'8 gis'8] gis'4 e'4 | e'2. e'8([ fis'8)] \break | \set Score.repeatCommands = #'((volta "1.")) fis'2. r4 \bar ":|." | \set Score.repeatCommands = #'((volta #f) (volta "2.")) fis'2. e'8([ dis'8)] | e'1 \bar "|." \set Score.repeatCommands = #'((volta #f))
+  gis'4 e'4 cis'4 e'4 | b2. r8 b8 | cis'4 e'4 e'4 fis'4 \break | fis'2. e'8([ fis'8)] | gis'4 e'4 cis'4. b8 | cis'2 cis'16 e'8.[ e'8 fis'8] | gis'4 e'4 fis'4 e'4 \break | e'2 r8 e'8[ gis'8 b'16 b'16] | cis''8[ cis''16 cis''16~( cis''8 b'8)] b'4 a'8([ gis'8)] | fis'8[ fis'16 fis'8. gis'8] gis'4. e'8 \break | a'8.[ a'16~ a'8 a'8] gis'8([ fis'8)] e'4 | fis'2. r8 e'8 \break | cis''8.[ dis''16~ dis''8 e''8] b'16[ a'8 gis'16~ gis'8 e'8] | fis'8.[ fis'16~ fis'8 gis'8] gis'4 e'4 | e'2. e'8([ fis'8)] \break | \set Score.repeatCommands = #'((volta "1.")) fis'2. r4 \bar ":|." | \set Score.repeatCommands = #'((volta #f) (volta "2.")) fis'2. e'8([ dis'8)] | e'1 \bar "|." \set Score.repeatCommands = #'((volta #f))
 }
 
 harmonies = \chordmode {
@@ -58,11 +58,11 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "Mak" -- "ing" "known" "to" "us" "The" "mys" -- "tery" "of" "His" "will" "Ac" -- _ "cord" -- "ing" "to" "His" "good" "plea" -- "sure," "Which" "He" "pur" -- "posed" "in" "Him" -- "self," "Un" -- "to" "the" "e" -- "con" -- "o" -- "my" _ _ "of" "the" _ "full" -- "ness" "of" "the" "times," "To" "head" "up" _ "all" "things" _ "in" "Christ," "The" "things" "in" _ "the" "heav" -- "ens" _ "And" _ "the" "things" "on" _ "the" "earth," "In" "Him," "in" _ "Him," "Him," _ _ _
+  \set ignoreMelismata = ##t "Mak" -- "ing" "known" "to" "us" "The" "mys" -- "tery" "of" "His" "will" "Ac" -- _ "cord" -- "ing" "to" "His" "good" "plea" -- "sure," "Which" "He" "pur" -- "posed" "in" "Him" -- "self," "Un" -- "to" "the" "e" -- "con" -- "o" -- "my" _ _ "of" "the" _ "full" -- "ness" "of" "the" "times," "To" "head" "up" _ "all" "things" _ "in" "Christ," "The" "things" "in" _ "the" "heav" -- "ens" "And" _ "the" "things" "on" _ "the" "earth," "In" "Him," "in" _ "Him," "Him," _ _ _
 }
 
 verseTwo = \lyricmode {
-  \set ignoreMelismata = ##t _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ "in" _ "Him."
+  \set ignoreMelismata = ##t _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ "in" _ "Him."
 }
 
 \score {

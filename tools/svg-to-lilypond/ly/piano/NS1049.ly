@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  a8 a'8[ g'8] | fis'4. d'8 e'8[ d'8] | b4. d'8 d'8[ e'8] | fis'8[ a'8] fis'4~ fis'8[ e'8] \break | e'4. a8 a'8[ g'8] | fis'4. fis'8 a'8[ fis'8] | b'4. d'8 d'8[ e'8] | fis'8[ a'8] fis'4~ fis'8[ e'8] \break | d'4 r8 a'8 d''8[ cis''8] | b'4. a'8 fis'8[ e'8] | fis'4. a'8 d''8[ cis''8] | b'4. a'8 fis'8.[ e'16] \break | e'4. a'8 d''8[ cis''8] | b'4. a'8 b'8[ cis''8] | d''4.^\fermata d'8 d'8[ e'8] | fis'8[ a'8] fis'4~ fis'8[ e'8] | d'4. r4. \bar "|."
+  a8 a'8[ g'8] | fis'4. d'8 e'8[ d'8] | b4. d'8 d'8[ e'8] | fis'8[ a'8] fis'4. e'8 \break | e'4. a8 a'8[ g'8] | fis'4. fis'8 a'8[ fis'8] | b'4. d'8 d'8[ e'8] | fis'8[ a'8] fis'4. e'8 \break | d'4 r8 a'8 d''8[ cis''8] | b'4. a'8 fis'8[ e'8] | fis'4. a'8 d''8[ cis''8] | b'4. a'8 fis'8.[ e'16] \break | e'4. a'8 d''8[ cis''8] | b'4. a'8 b'8[ cis''8] | d''4.^\fermata d'8 d'8[ e'8] | fis'8[ a'8] fis'4. e'8 | d'4. r4. \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "The" "Chris" -- "tian" "life," "a" "Christ" -- "filled" "life," "A" "life" "of" "liv" -- "ing" "Christ" _ "as" "life," "Is" "Christ" "my" "per" -- "son" "and" "my" "grace," "A" "life" "of" "liv" -- "ing" "face" _ "to" "face." "The" "Chris" -- "tian" "life," "a" "lov" -- "ing" "life," "A" "life" "of" "lov" -- "ing" "freed" "from" "strife," "Is" "God" "in" "Christ" "as" "love" "poured" "out," "En" -- "joyed" "with" -- "in," "ex" -- "pressed" _ "with" -- "out."
+  \set ignoreMelismata = ##t \set stanza = "1." "The" "Chris" -- "tian" "life," "a" "Christ" -- "filled" "life," "A" "life" "of" "liv" -- "ing" "Christ" "as" "life," "Is" "Christ" "my" "per" -- "son" "and" "my" "grace," "A" "life" "of" "liv" -- "ing" "face" "to" "face." "The" "Chris" -- "tian" "life," "a" "lov" -- "ing" "life," "A" "life" "of" "lov" -- "ing" "freed" "from" "strife," "Is" "God" "in" "Christ" "as" "love" "poured" "out," "En" -- "joyed" "with" -- "in," "ex" -- "pressed" "with" -- "out."
 }
 
 \score {

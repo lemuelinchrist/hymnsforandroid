@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  e'4 | e'8[ e'8 e'8 a'8~] a'8[ a'8~ a'8 a'8] | gis'4 gis'8[ fis'8~] fis'4 gis'4 | e'4. e'8~( e'2~ | e'2.) e'4 \break | e'4 e'8[ a'8~] a'8[ a'8~ a'8 a'8] | gis'4 gis'8[ fis'8~] fis'4 gis'4 | e'4. a'8~( a'2~ | a'2.) a'4 \break | b'4 a'8[ gis'8~] gis'4 gis'4 | a'4 gis'8[ fis'8~] fis'2 | a'4. a'8~ a'2 | gis'4. a'8~ a'4 a'4 \break | b'4. gis'8~ gis'8 gis'4. | a'4 gis'8[ fis'8~] fis'4 fis'4 | e'4. a'8~ a'2 | gis'4( a'8)[ a'8~] a'2 \break | e'4. a'8~ a'4 a'4 | gis'4. fis'8~ fis'4 gis'4 | e'4. e'8~( e'2~ | e'2.) r4 \break | e'4 e'8[ a'8~] a'4 a'4 | gis'4 gis'8[ fis'8~] fis'4 gis'4 | e'4 a'8[ a'8~(] a'2~ | a'2.) a'4 \break | b'4. gis'8~ gis'2 | a'8[ a'8 gis'8 fis'8~] fis'4 fis'4 | e'4. a'8~ a'4 a'4 | gis'4 gis'8[ a'8~] a'8 a'4. \break | b'4. gis'8~ gis'4 gis'4 | a'4 gis'8[ fis'8~] fis'4 fis'4 | e'4. a'8~ a'8[ a'8] a'4 \break | gis'4 a'8[ a'8~] a'2 | b'4.( gis'4.) gis'4 | a'1 \bar "|."
+  e'4 | e'8[ e'8 e'8 a'8~] a'8 a'4 a'8 | gis'4 gis'8[ fis'8~] fis'4 gis'4 | e'4. e'8~( e'2~ | e'2.) e'4 \break | e'4 e'8[ a'8~] a'8 a'4 a'8 | gis'4 gis'8[ fis'8~] fis'4 gis'4 | e'4. a'8~( a'2~ | a'2.) a'4 \break | b'4 a'8[ gis'8~] gis'4 gis'4 | a'4 gis'8[ fis'8~] fis'2 | a'4. a'8~ a'2 | gis'4. a'8~ a'4 a'4 \break | b'4. gis'8~ gis'8 gis'4. | a'4 gis'8[ fis'8~] fis'4 fis'4 | e'4. a'8~ a'2 | gis'4( a'8)[ a'8~] a'2 \break | e'4. a'8~ a'4 a'4 | gis'4. fis'8~ fis'4 gis'4 | e'4. e'8~( e'2~ | e'2.) r4 \break | e'4 e'8[ a'8~] a'4 a'4 | gis'4 gis'8[ fis'8~] fis'4 gis'4 | e'4 a'8[ a'8~(] a'2~ | a'2.) a'4 \break | b'4. gis'8~ gis'2 | a'8[ a'8 gis'8 fis'8~] fis'4 fis'4 | e'4. a'8~ a'4 a'4 | gis'4 gis'8[ a'8~] a'8 a'4. \break | b'4. gis'8~ gis'4 gis'4 | a'4 gis'8[ fis'8~] fis'4 fis'4 | e'4. a'8~ a'8[ a'8] a'4 \break | gis'4 a'8[ a'8~] a'2 | b'4.( gis'4.) gis'4 | a'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "The" "won" -- "der" -- "ful" "Je" -- _ "sus," _ "who" "is" "en" -- _ "throned" "in" "heav" -- "en," _ _ "And" "crowned" "with" "glo" -- _ "ry" _ "and" "hon" -- "or," "is" _ "the" "great" -- "est" _ _ "At" -- "trac" -- "tion" "in" _ "the" "u" -- "ni" -- _ "verse." "He" "is" _ "like" "an" _ "im" -- "mense" "mag" -- _ "net," "draw" -- "ing" "all" _ "His" "Seek" -- "ers" _ "to" _ "Him." _ "It" "is" _ "by" "be" -- "ing" _ "at" -- "tract" -- "ed" _ _ "By" "His" _ "charm" -- "ing" "beau" -- "ty" "that" _ "we" "look" "a" -- "way," _ _ "From" "all" _ "things" "oth" -- "er" "than" "Him." _ "With" -- "out" "such" _ "a" "charm" -- "ing" "ob" -- _ "ject," "how" "could" _ "we" "look" "a" -- "way" _ "From" "so" "man" -- _ "y" "dis" -- "tract" -- "ing" "things" _ "On" _ "this" "earth?"
+  \set ignoreMelismata = ##t "The" "won" -- "der" -- "ful" "Je" -- _ "sus," "who" "is" "en" -- _ "throned" "in" "heav" -- "en," _ _ "And" "crowned" "with" "glo" -- _ "ry" "and" "hon" -- "or," "is" _ "the" "great" -- "est" _ _ "At" -- "trac" -- "tion" "in" _ "the" "u" -- "ni" -- _ "verse." "He" "is" _ "like" "an" _ "im" -- "mense" "mag" -- _ "net," "draw" -- "ing" "all" _ "His" "Seek" -- "ers" _ "to" _ "Him." _ "It" "is" _ "by" "be" -- "ing" _ "at" -- "tract" -- "ed" _ _ "By" "His" _ "charm" -- "ing" "beau" -- "ty" "that" _ "we" "look" "a" -- "way," _ _ "From" "all" _ "things" "oth" -- "er" "than" "Him." _ "With" -- "out" "such" _ "a" "charm" -- "ing" "ob" -- _ "ject," "how" "could" _ "we" "look" "a" -- "way" _ "From" "so" "man" -- _ "y" "dis" -- "tract" -- "ing" "things" _ "On" _ "this" "earth?"
 }
 
 \score {

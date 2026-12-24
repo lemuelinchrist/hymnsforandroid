@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  a'8[ a'8 a'8 a'8~] a'8[ g'8 f'8 g'8~] | g'2. r4 | g'8[ g'8 g'8 g'8] g'8[ f'8 e'8 f'8~] | f'2. r4 \break | c''8[ c''8 c''8 c''8~] c''8[ c''8~ c''8 c''8] | c''4 bes'8[ c''8~] c''8 bes'4. | a'8[ a'8 a'8 a'8~] a'8[ g'8 f'8 g'8~] \break | g'2. c'4^\markup { \box \bold "Chorus" } | d'4 f'8[ f'8] f'8[ f'8 f'8 g'8~] | g'8 g'4.~ g'2 | g'8[ g'8 g'8 g'8] g'8[ f'8 g'8 a'8~] | a'2. r4 \break | c''4 c''4 c''4 c''4 | c''4 bes'8[ c''8~] c''8 bes'4. | a'8[ a'8 a'8 a'8] g'8[ f'8 g'8 f'8~] | f'2. r4 \bar "|."
+  a'8[ a'8 a'8 a'8~] a'8[ g'8 f'8 g'8~] | g'2. r4 | g'8[ g'8 g'8 g'8] g'8[ f'8 e'8 f'8~] | f'2. r4 \break | c''8[ c''8 c''8 c''8~] c''8 c''4 c''8 | c''4 bes'8[ c''8~] c''8 bes'4. | a'8[ a'8 a'8 a'8~] a'8[ g'8 f'8 g'8~] \break | g'2. c'4 ^\markup { \box \bold "Chorus" } | d'4 f'8[ f'8] f'8[ f'8 f'8 g'8~] | g'8 g'4.~ g'2 | g'8[ g'8 g'8 g'8] g'8[ f'8 g'8 a'8~] | a'2. r4 \break | c''4 c''4 c''4 c''4 | c''4 bes'8[ c''8~] c''8 bes'4. | a'8[ a'8 a'8 a'8] g'8[ f'8 g'8 f'8~] | f'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Ev" -- "ery" "new" "day’s" _ "a" "new" "start." _ "Lord," "a" -- "gain" "we’re" "com" -- "ing" "to" "You." _ "Lord," "could" "You" "ev" -- _ "er" _ "break" "through" "with" -- "in" _ "us" "If," "Lord," "we" "gave" _ "You" "a" "part?" _ \set stanza = "(C)" "O" "Lord," "we" "can’t" "do" "it" "on" "our" _ "own." _ "O" "Lord" "Je" -- "sus," "how" "we" "need" "You!" _ "Win" "us," "woo" "us," "to" "Thy" -- "self," _ "Lord," "That" "we’d" "ev" -- "er" "stay," "Lord," "with" "You." _
+  \set ignoreMelismata = ##t \set stanza = "1." "Ev" -- "ery" "new" "day’s" _ "a" "new" "start." _ "Lord," "a" -- "gain" "we’re" "com" -- "ing" "to" "You." _ "Lord," "could" "You" "ev" -- _ "er" "break" "through" "with" -- "in" _ "us" "If," "Lord," "we" "gave" _ "You" "a" "part?" _ \set stanza = "(C)" "O" "Lord," "we" "can’t" "do" "it" "on" "our" _ "own." _ "O" "Lord" "Je" -- "sus," "how" "we" "need" "You!" _ "Win" "us," "woo" "us," "to" "Thy" -- "self," _ "Lord," "That" "we’d" "ev" -- "er" "stay," "Lord," "with" "You." _
 }
 
 \score {

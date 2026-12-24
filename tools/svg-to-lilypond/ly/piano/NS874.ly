@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  d'8[ d'8 d'8] d'8[ d'8 d'8] | d'8[ g'8 a'8] b'4. | a'8[ a'8 a'8] a'8[ g'8 a'8] | b'8[ b'8 a'8] g'4. \break | d'8[ d'8 d'8] d'8[ d'8 d'8] | d'8[ g'8 a'8] b'4. | a'8[ a'8 a'8] a'8[ g'8 a'8] | b'8[ b'8 a'8] g'4. \break | d''8[ d''8^\markup { \box \bold "Chorus" } d''8] d''4 b'8 | a'8[ g'8 e'8] e'4. | d'8[ d'8 d'8] a'4. | d'8[ g'8 a'8] b'4. \break | d''8[ d''8 d''8] d''4 b'8 | a'8[ g'8 e'8] e'4. | d'8[ d'8 d'8] a'4 b'8 | g'4.~ g'4. \bar "|."
+  d'8[ d'8 d'8] d'8[ d'8 d'8] | d'8[ g'8 a'8] b'4. | a'8[ a'8 a'8] a'8[ g'8 a'8] | b'8[ b'8 a'8] g'4. \break | d'8[ d'8 d'8] d'8[ d'8 d'8] | d'8[ g'8 a'8] b'4. | a'8[ a'8 a'8] a'8[ g'8 a'8] | b'8[ b'8 a'8] g'4. \break | d''8[ d''8 ^\markup { \box \bold "Chorus" } d''8] d''4 b'8 | a'8[ g'8 e'8] e'4. | d'8[ d'8 d'8] a'4. | d'8[ g'8 a'8] b'4. \break | d''8[ d''8 d''8] d''4 b'8 | a'8[ g'8 e'8] e'4. | d'8[ d'8 d'8] a'4 b'8 | g'2. \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Je" -- "sus" "my" "Shep" -- "herd" "in" "ten" -- "der" -- "ness" "came," "Seek" -- "ing" "my" "soul," "one" "lost" "sheep" "to" "re" -- "claim!" "Laid" "down" "His" "life" "when" "He" "died" "on" "the" "tree," "Now" "He’s" "the" "ris" -- "en" "One" "liv" -- "ing" "in" "me!" \set stanza = "(C)" "I" "am" "so" "glad" "that" "God" "dwells" "in" "me," "The" "Tri" -- "une" "God—" "now" "dwells" "in" "me!" "Oh" "what" "a" "day," "the" "Tri" -- "une" "God" "came—" "And" "now" "He" "lives" "in" "me!" _
+  \set ignoreMelismata = ##t \set stanza = "1." "Je" -- "sus" "my" "Shep" -- "herd" "in" "ten" -- "der" -- "ness" "came," "Seek" -- "ing" "my" "soul," "one" "lost" "sheep" "to" "re" -- "claim!" "Laid" "down" "His" "life" "when" "He" "died" "on" "the" "tree," "Now" "He’s" "the" "ris" -- "en" "One" "liv" -- "ing" "in" "me!" \set stanza = "(C)" "I" "am" "so" "glad" "that" "God" "dwells" "in" "me," "The" "Tri" -- "une" "God—" "now" "dwells" "in" "me!" "Oh" "what" "a" "day," "the" "Tri" -- "une" "God" "came—" "And" "now" "He" "lives" "in" "me!"
 }
 
 \score {

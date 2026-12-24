@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  c'8 | c'8[ a'8] a'4. f'8 | c'8[ f'8~] f'4 a'4 | g'2.~ \break | g'2 f'8[ e'8] | d'2 d'4 | f'2 c'4 | a'4.( g'8 f'4) | g'2.~ \break | g'2 a'8[ bes'8] | c''2. | c''4( a'4 g'4) | f'2.~ \break | f'2 f'8[ g'8] | a'2. | a'4( g'4 f'4) | c'2.~ \break | c'2 c'4 | c'4 f'4. c'8 | c'4 g'4. f'8 | g'4 a'2~ \break | a'2 f'4 | bes'2. | a'4.( g'8 f'4) | g'2.~ \break | g'2 a'4 | c''4 c''4. a'8 | c''4 a'4. g'8 | g'4 f'2~ \break | f'2 f'8[ f'8] | a'2. | a'4.( g'8) f'4 | g'2.~ \break | g'2 g'8[ g'8] | bes'2 r8 bes'8 | c''4 a'4 g'8[ g'8] | g'4 f'2~ \break | f'2 r8 f'8 | bes'8[ a'8] f'2 | f'2 g'4 | g'4 f'2~ \break | f'2 f'8[ f'8] | bes'2 r8 bes'8 | c''4 a'4 g'8[ g'8] | g'4 f'2~ \break | f'2 r8 f'8 | bes'8[ a'8] f'2 | f'2 g'4 | g'4 f'2~ | f'2 r4 \bar "|."
+  c'8 | c'8[ a'8] a'4. f'8 | c'8 f'4. a'4 | g'2.~ \break | g'2 f'8[ e'8] | d'2 d'4 | f'2 c'4 | a'4.( g'8 f'4) | g'2.~ \break | g'2 a'8[ bes'8] | c''2. | c''4( a'4 g'4) | f'2.~ \break | f'2 f'8[ g'8] | a'2. | a'4( g'4 f'4) | c'2.~ \break | c'2 c'4 | c'4 f'4. c'8 | c'4 g'4. f'8 | g'4 a'2~ \break | a'2 f'4 | bes'2. | a'4.( g'8 f'4) | g'2.~ \break | g'2 a'4 | c''4 c''4. a'8 | c''4 a'4. g'8 | g'4 f'2~ \break | f'2 f'8[ f'8] | a'2. | a'4.( g'8) f'4 | g'2.~ \break | g'2 g'8[ g'8] | bes'2 r8 bes'8 | c''4 a'4 g'8[ g'8] | g'4 f'2~ \break | f'2 r8 f'8 | bes'8[ a'8] f'2 | f'2 g'4 | g'4 f'2~ \break | f'2 f'8[ f'8] | bes'2 r8 bes'8 | c''4 a'4 g'8[ g'8] | g'4 f'2~ \break | f'2 r8 f'8 | bes'8[ a'8] f'2 | f'2 g'4 | g'4 f'2~ | f'2 r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "Whom" "do" "I" "have" "in" "heav" -- "en" _ "but" "You?" _ "And" "be" -- "sides" "You" "there" "is" "noth" -- _ _ "ing" _ "I" "de" -- "sire" "on" _ _ "earth," _ "I" "de" -- "sire" "on" _ _ "earth." _ "One" "thing" "I" "have" "asked" "from" "Je" -- "ho" -- "vah;" _ "That" "do" "I" _ _ "seek:" _ "To" "dwell" "in" "the" "house" "of" "Je" -- "ho" -- "vah" _ "All" "the" "days" "of" _ "my" "life," _ "To" "be" -- "hold" "the" "beau" -- "ty" "of" "Je" -- "ho" -- "vah," _ "And" "to" "in" -- "quire" "in" "His" "tem" -- "ple." _ "To" "be" -- "hold" "the" "beau" -- "ty" "of" "Je" -- "ho" -- "vah," _ "And" "to" "in" -- "quire" "in" "His" "tem" -- "ple." _
+  \set ignoreMelismata = ##t "Whom" "do" "I" "have" "in" "heav" -- "en" "but" "You?" _ "And" "be" -- "sides" "You" "there" "is" "noth" -- _ _ "ing" _ "I" "de" -- "sire" "on" _ _ "earth," _ "I" "de" -- "sire" "on" _ _ "earth." _ "One" "thing" "I" "have" "asked" "from" "Je" -- "ho" -- "vah;" _ "That" "do" "I" _ _ "seek:" _ "To" "dwell" "in" "the" "house" "of" "Je" -- "ho" -- "vah" _ "All" "the" "days" "of" _ "my" "life," _ "To" "be" -- "hold" "the" "beau" -- "ty" "of" "Je" -- "ho" -- "vah," _ "And" "to" "in" -- "quire" "in" "His" "tem" -- "ple." _ "To" "be" -- "hold" "the" "beau" -- "ty" "of" "Je" -- "ho" -- "vah," _ "And" "to" "in" -- "quire" "in" "His" "tem" -- "ple." _
 }
 
 \score {

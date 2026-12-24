@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 a4 d'4 b'4 | a'4.( fis'8~ fis'2~ | fis'4) r8 d'8 e'8([ d'8)] e'4 | d'1 \break | r4 a4 d'4 b'4 | a'4.( fis'8~ fis'2~ | fis'4) r8 d'8 d'8([ e'8)] fis'4 | e'1 \break | r2 fis'4 e'4 | d'4 d'8[ d'8~] d'8[ d'8~ d'8 d'8] | d'4 d'8[ d'8~] d'8 d'4. | d'8[ d'8] d'4 d'4 fis'4 \break | d'2 r8 d'8[ fis'8 g'8] | a'4. fis'8~( fis'2~ | fis'4) d'8[ d'8] d'8[ e'8] fis'4 | e'1 \break | r4 a'4 b'4 d''4 | d''4. a'8~ a'2 | r4 b'4 a'4 g'4 | a'4. fis'8~( fis'2~ \break | fis'4) r4 fis'4 g'4 | a'4.( fis'8~ fis'2~ | fis'4) r8 d'8 d'8([ e'8)] fis'4 | e'1 \break | r4 a'4 \tuplet 3/2 { a'4 b'4 d''4 } | d''1~ | d''4 r4 \tuplet 3/2 { a'4 b'4 d''4 } | d''1 \break | r4 d''4 cis''4 b'4 | a'4. fis'8~( fis'2~ | fis'4) r8 fis'8 e'8[ d'8] e'4 | d'1~ | d'4 r2. \bar "|."
+  r4 a4 d'4 b'4 | a'4.( fis'8~ fis'2~ | fis'4) r8 d'8 e'8([ d'8)] e'4 | d'1 \break | r4 a4 d'4 b'4 | a'4.( fis'8~ fis'2~ | fis'4) r8 d'8 d'8([ e'8)] fis'4 | e'1 \break | r2 fis'4 e'4 | d'4 d'8[ d'8~] d'8 d'4 d'8 | d'4 d'8[ d'8~] d'8 d'4. | d'8[ d'8] d'4 d'4 fis'4 \break | d'2 r8 d'8[ fis'8 g'8] | a'4. fis'8~( fis'2~ | fis'4) d'8[ d'8] d'8[ e'8] fis'4 | e'1 \break | r4 a'4 b'4 d''4 | d''4. a'8~ a'2 | r4 b'4 a'4 g'4 | a'4. fis'8~( fis'2~ \break | fis'4) r4 fis'4 g'4 | a'4.( fis'8~ fis'2~ | fis'4) r8 d'8 d'8([ e'8)] fis'4 | e'1 \break | r4 a'4 \tuplet 3/2 { a'4 b'4 d''4 } | d''1~ | d''4 r4 \tuplet 3/2 { a'4 b'4 d''4 } | d''1 \break | r4 d''4 cis''4 b'4 | a'4. fis'8~( fis'2~ | fis'4) r8 fis'8 e'8[ d'8] e'4 | d'1~ | d'4 r2. \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "Be" -- "cause" "of" "God’s" _ _ _ "un" -- _ "chang" -- "ing" "love," "Be" -- "cause" "of" "God’s" _ _ _ "un" -- _ "chang" -- "ing" "love," "Nei" -- "ther" "trib" -- "u" -- "la" -- _ "tion," _ "nor" "per" -- "se" -- "cu" -- _ "tion," "Suf" -- "fer" -- "ing" "or" "dis" -- "tress," "Can" "sep" -- "a" -- "rate" "us" _ _ "from" "this" "won" -- "der" -- "ful" "One." "It" "is" "a" "fact" "that" _ "Christ" "has" "ac" -- "com" -- _ "plished" _ "Ev" -- "ery" -- "thing" _ _ _ "on" "our" _ "be" -- "half," "So" "we" "o" -- "ver" -- "come," _ "More" "than" "con" -- "quer" "Through" "our" "Lord" "Je" -- "sus," _ _ "This" "won" -- "der" -- "ful" "One." _
+  \set ignoreMelismata = ##t "Be" -- "cause" "of" "God’s" _ _ _ "un" -- _ "chang" -- "ing" "love," "Be" -- "cause" "of" "God’s" _ _ _ "un" -- _ "chang" -- "ing" "love," "Nei" -- "ther" "trib" -- "u" -- "la" -- _ "tion," "nor" "per" -- "se" -- "cu" -- _ "tion," "Suf" -- "fer" -- "ing" "or" "dis" -- "tress," "Can" "sep" -- "a" -- "rate" "us" _ _ "from" "this" "won" -- "der" -- "ful" "One." "It" "is" "a" "fact" "that" _ "Christ" "has" "ac" -- "com" -- _ "plished" _ "Ev" -- "ery" -- "thing" _ _ _ "on" "our" _ "be" -- "half," "So" "we" "o" -- "ver" -- "come," _ "More" "than" "con" -- "quer" "Through" "our" "Lord" "Je" -- "sus," _ _ "This" "won" -- "der" -- "ful" "One." _
 }
 
 \score {

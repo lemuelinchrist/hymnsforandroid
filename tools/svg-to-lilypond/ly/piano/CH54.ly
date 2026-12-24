@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  a'8[ a'8~ a'8 gis'8] a'2 | fis'4 e'4 cis'8[ d'8] e'4 \break | fis'8[ fis'8~ fis'8 fis'8] e'4 d'8[ cis'8] | b4 d'4 e'2 \break | cis'8[ b8] cis'4 d'8[ d'16 cis'16] d'4 | e'8[ e'8 e'8 e'8] fis'2 \break | e'8[ e'8] e'4 d'8[ d'8 e'8 d'8] | e'4 gis'4 a'2 \bar "|."
+  a'8 a'4 gis'8 a'2 | fis'4 e'4 cis'8[ d'8] e'4 \break | fis'8 fis'4 fis'8 e'4 d'8[ cis'8] | b4 d'4 e'2 \break | cis'8[ b8] cis'4 d'8[ d'16 cis'16] d'4 | e'8[ e'8 e'8 e'8] fis'2 \break | e'8[ e'8] e'4 d'8[ d'8 e'8 d'8] | e'4 gis'4 a'2 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "Hold" "out" _ "your" "hands!" "Aren’t" "they" "won" -- "der" -- "ful," "So" "man" -- _ "y" "things" "that" "your" "hands" "can" "do—" "Catch" "a" "ball," "o" -- "pen" "a" "can," "peel" "an" "or" -- "ange" "too—" "Throw" "and" "clap," "zip" "and" "snap," "and" "wave" "to" "you."
+  \set ignoreMelismata = ##t "Hold" "out" "your" "hands!" "Aren’t" "they" "won" -- "der" -- "ful," "So" "man" -- "y" "things" "that" "your" "hands" "can" "do—" "Catch" "a" "ball," "o" -- "pen" "a" "can," "peel" "an" "or" -- "ange" "too—" "Throw" "and" "clap," "zip" "and" "snap," "and" "wave" "to" "you."
 }
 
 \score {

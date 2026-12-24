@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  bes'2 g'2~ | g'2. r4 | c''4.( bes'8~ bes'8) g'4.~ | g'2. r4 | c'8 ees'4.~ ees'4 f'4 | g'4.( f'8) ees'4 f'4~ | f'8[ g'8~(] g'2.~ | g'2.) r4 \break | bes'2 g'2~ | g'2. r4 | c''4.( bes'8~ bes'8) g'4.~ | g'2. r4 | c'8 ees'4.~ ees'4 f'4 | g'4.( f'8 ees'4) f'4~ | f'8[ ees'8~(] ees'2.~ | ees'2.) r4 \break | r8 c''8[ c''8 d''8] ees''8 c''4. | r8 bes'8~[ bes'8 g'8~] g'8 bes'4. | r4 bes'4 f'4 bes'4 | r8 bes'8~ bes'2. \break | r8 c''8[ c''8 d''8] ees''8 c''4. | r8 bes'8~[ bes'8 g'8~] g'8 bes'4. | r4 bes'4 f'4 g'4 | r8 ees'8~( ees'2.~ | ees'2.) r4 \break | r8 g'8[ aes'8 bes'8] c''8[ bes'8 aes'8 g'8~] | g'8[ bes'8~] bes'2. | r8 g'8[ aes'8 bes'8] c''8[ bes'8 g'8 ees'8] | g'1 \break | c'8 ees'4.~ ees'4 f'4 | g'4. f'8 ees'4 f'4~ | f'8[ ees'8~] ees'2.~ | ees'2. r4 \bar "|."
+  bes'2 g'2~ | g'2. r4 | c''4.( bes'8~ bes'8) g'4.~ | g'2. r4 | c'8 ees'4.~ ees'4 f'4 | g'4.( f'8) ees'4 f'4~ | f'8[ g'8~(] g'2.~ | g'2.) r4 \break | bes'2 g'2~ | g'2. r4 | c''4.( bes'8~ bes'8) g'4.~ | g'2. r4 | c'8 ees'4.~ ees'4 f'4 | g'4.( f'8 ees'4) f'4~ | f'8[ ees'8~(] ees'2.~ | ees'2.) r4 \break | r8 c''8[ c''8 d''8] ees''8 c''4. | r8 bes'4 g'8~ g'8 bes'4. | r4 bes'4 f'4 bes'4 | r8 bes'8~ bes'2. \break | r8 c''8[ c''8 d''8] ees''8 c''4. | r8 bes'4 g'8~ g'8 bes'4. | r4 bes'4 f'4 g'4 | r8 ees'8~( ees'2.~ | ees'2.) r4 \break | r8 g'8[ aes'8 bes'8] c''8[ bes'8 aes'8 g'8~] | g'8[ bes'8~] bes'2. | r8 g'8[ aes'8 bes'8] c''8[ bes'8 g'8 ees'8] | g'1 \break | c'8 ees'4.~ ees'4 f'4 | g'4. f'8 ees'4 f'4~ | f'8[ ees'8~] ees'2.~ | ees'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Je" -- "sus," _ "Je" -- _ _ "sus," _ "Je" -- "sus," _ "There’s" "no" _ "one" "like" _ _ "You." _ "Je" -- "sus," _ "Je" -- _ _ "sus," _ "Je" -- "sus," _ "I" "just" _ _ "love" _ _ "You." _ "I" "love" "You," "Je" -- "sus," "pre" -- _ "cious" _ "Lord," "No" "one’s" "like" "You." _ "I" "love" "You," "Je" -- "sus," _ "Won" -- "der" -- _ "ful," "No" "one’s" "like" _ "You." _ "No" "one" "is" "like" "You," "dear" -- "est" _ _ "One." "You" "are" "the" "most" "pre" -- "cious" "Per" -- "son." "Je" -- "sus," _ "the" "most" "de" -- "sir" -- "ed" _ "One!" _ _
+  \set ignoreMelismata = ##t \set stanza = "1." "Je" -- "sus," _ "Je" -- _ _ "sus," _ "Je" -- "sus," _ "There’s" "no" _ "one" "like" _ _ "You." _ "Je" -- "sus," _ "Je" -- _ _ "sus," _ "Je" -- "sus," _ "I" "just" _ _ "love" _ _ "You." _ "I" "love" "You," "Je" -- "sus," "pre" -- "cious" _ "Lord," "No" "one’s" "like" "You." _ "I" "love" "You," "Je" -- "sus," "Won" -- "der" -- _ "ful," "No" "one’s" "like" _ "You." _ "No" "one" "is" "like" "You," "dear" -- "est" _ _ "One." "You" "are" "the" "most" "pre" -- "cious" "Per" -- "son." "Je" -- "sus," _ "the" "most" "de" -- "sir" -- "ed" _ "One!" _ _
 }
 
 \score {

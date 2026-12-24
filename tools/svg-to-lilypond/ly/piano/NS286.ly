@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  g'8[ g'8 g'8 g'8~] | g'8[ a'8~] a'4 r4 g'8([ f'8)] | e'4. e'8 e'8([ d'8) c'8 d'8~] | d'8[ g'8~ g'8 g'8~(] g'2~ | g'2) r2 \break | r4. g'8 g'8[ g'8 g'8 g'8~(] | g'8[ a'8~] a'4) r4 g'8[ f'8] | e'4. e'8 e'8([ d'8) c'8 d'8~] | d'8[ g'8~ g'8 g'8~(] g'2~ | g'2) r2 \break | r4 a'8[ a'8] a'8([ c''8) a'8 d''8~] | d''2 r4 b'8[ a'8] | g'8[ g'8 g'8 g'8~(] g'8[ e'8)] d'4 | c'1 \break | f'8[ f'8 f'8 f'8~] f'8[ e'8] d'4 | c'2. b4 | c'2.( d'4 | e'4. f'8~ f'8 g'4) r8 \break | r4 a'8[ a'8] a'8[ c''8 a'8 d''8~] | d''2 r4 b'8[ a'8] | g'4 g'8[ g'8~] g'8[ e'8] d'4 | c'1 \break | f'8[ f'8 f'8 f'8~] f'8[ e'8] d'4 | c'2. b4 | c'1~ | c'2. r4 \bar "|."
+  g'8[ g'8 g'8 g'8~] | g'8 a'4. r4 g'8([ f'8)] | e'4. e'8 e'8([ d'8) c'8 d'8~] | d'8 g'4 g'8~( g'2~ | g'2) r2 \break | r4. g'8 g'8[ g'8 g'8 g'8~(] | g'8 a'4.) r4 g'8[ f'8] | e'4. e'8 e'8([ d'8) c'8 d'8~] | d'8 g'4 g'8~( g'2~ | g'2) r2 \break | r4 a'8[ a'8] a'8([ c''8) a'8 d''8~] | d''2 r4 b'8[ a'8] | g'8[ g'8 g'8 g'8~(] g'8[ e'8)] d'4 | c'1 \break | f'8[ f'8 f'8 f'8~] f'8[ e'8] d'4 | c'2. b4 | c'2.( d'4 | e'4. f'8~ f'8 g'4) r8 \break | r4 a'8[ a'8] a'8[ c''8 a'8 d''8~] | d''2 r4 b'8[ a'8] | g'4 g'8[ g'8~] g'8[ e'8] d'4 | c'1 \break | f'8[ f'8 f'8 f'8~] f'8[ e'8] d'4 | c'2. b4 | c'1~ | c'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "We" "have" "a" "Fa" -- _ "ther" _ _ "Whose" "heart" "is" "full" _ "of" "love" _ _ "toward" "us." _ _ "His" "heart" "is" "so" "great" _ _ _ "And" "His" "love" "is" "so" _ "un" -- "lim" -- _ "it" -- _ "ed." _ _ "E" -- "ven" "when" _ "we" "sin," _ "We" "can" "al" -- "ways" "come" "back" _ _ "to" "Him;" "This" "is" "our" "Fa" -- _ "ther’s" "great" "love" "toward" "us." _ _ _ _ _ "We" "just" "need" "to" "re" -- "pent," _ "In" "His" "lov" -- "ing" "arms" _ "we" "were" "meant;" "This" "is" "our" "Fa" -- _ "ther’s" "great" "love" "toward" "us." _
+  \set ignoreMelismata = ##t "We" "have" "a" "Fa" -- _ "ther" _ "Whose" "heart" "is" "full" _ "of" "love" _ "toward" "us." _ _ "His" "heart" "is" "so" "great" _ _ "And" "His" "love" "is" "so" _ "un" -- "lim" -- _ "it" -- "ed." _ _ "E" -- "ven" "when" _ "we" "sin," _ "We" "can" "al" -- "ways" "come" "back" _ _ "to" "Him;" "This" "is" "our" "Fa" -- _ "ther’s" "great" "love" "toward" "us." _ _ _ _ _ "We" "just" "need" "to" "re" -- "pent," _ "In" "His" "lov" -- "ing" "arms" _ "we" "were" "meant;" "This" "is" "our" "Fa" -- _ "ther’s" "great" "love" "toward" "us." _
 }
 
 \score {

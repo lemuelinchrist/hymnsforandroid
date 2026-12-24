@@ -239,8 +239,10 @@ function el(tag, cls, text) {
 // Original set is named from the voices as they sound and is never edited. Any other sheet (or one with its types already stripped
 // by chordLevel) has one set: all its harms.
 const MEDIUM = /^medium/;
+const HARD = /^hard/;
+const hasHard = (doc) => !isVoiced(doc) && Array.from(mei(doc, 'harm')).some((h) => HARD.test(h.getAttribute('type') || ''));
 const editsMedium = (doc) => isVoiced(doc) && Array.from(mei(doc, 'harm')).some((h) => MEDIUM.test(h.getAttribute('type') || ''));
-const isEditable = (h, only) => h.localName === 'harm' && (!only || MEDIUM.test(h.getAttribute('type') || ''));
+const isEditable = (h, only) => h.localName === 'harm' && !HARD.test(h.getAttribute('type') || '') && (!only || MEDIUM.test(h.getAttribute('type') || ''));
 
 function scanBars(doc) {
   const bars = [];
@@ -353,17 +355,15 @@ function applyEdits(doc, bars, edits) {
   }
 }
 
-// ---- the three levels (2026-11-28) ----
-// Original, Medium, Easy: state.simplify 'original', 'medium' or 'easy' ('' is the default: Medium). A sheet with its four voices
-// (isVoiced) has two sets of chords: the Original ones, named from the voices as they sound (<harm> with no type), and the Medium
-// ones, hand-made (<harm type="medium">). Original shows the four parts with their chords; Medium and Easy show the melody with
-// the Medium chords (Easy simplified from them by simplify.js). Any other sheet has one set: Medium and Easy are worked out from it.
-// The guitar sheet has its own choice, state.guitarLevel: Easy (the default, '': a chord a bar or half bar, to strum) or Medium;
-// never Original (2026-12-20). What plays is the Medium chords at every level.
+// ---- the three levels (2026-11-28; Hard for lead sheets 2026-12-24) ----
+// Voiced (four-part) sheets: Original (four parts + voice chords), Medium (<harm type="medium">), Easy (simplify.js).
+// Lead sheets with Hard chords (<harm type="hard">): Hard (enriched harmony, also played when selected), Medium (default <harm>),
+// Easy (simplify.js: no bass walks, simple 7ths). Any other sheet has one set.
+// The guitar sheet has its own choice, state.guitarLevel: Easy (default) or Medium.
 export function levelOf(state) {
   if (state && state.guitar) return state.guitarLevel === 'medium' ? 'medium' : 'easy';
   const v = state && state.simplify;
-  return v === 'original' || v === 'easy' ? v : 'medium';
+  return v === 'original' || v === 'hard' || v === 'easy' ? v : 'medium';
 }
 
 // the chords of a level kept, the other set taken out (a voiced sheet; Easy keeps the Medium chords to simplify them)
@@ -372,12 +372,21 @@ export function levelOf(state) {
 export function handMedium(doc) { return Array.from(mei(doc, 'harm')).some(h => h.getAttribute('type') === 'medium'); }
 
 export function chordLevel(doc, level) {
-  if (!isVoiced(doc)) return doc;
-  const original = level === 'original';
+  if (isVoiced(doc)) {
+    const original = level === 'original';
+    for (const h of Array.from(mei(doc, 'harm'))) {
+      const medium = /^medium/.test(h.getAttribute('type') || '');
+      if (original === medium) h.parentNode.removeChild(h);
+      else if (medium) { if (h.getAttribute('type') === 'medium-edit') h.setAttribute('type', 'edit'); else h.removeAttribute('type'); }
+    }
+    return doc;
+  }
+  if (!hasHard(doc)) return doc;
+  const hard = level === 'hard';
   for (const h of Array.from(mei(doc, 'harm'))) {
-    const medium = /^medium/.test(h.getAttribute('type') || '');
-    if (original === medium) h.parentNode.removeChild(h);
-    else if (medium) { if (h.getAttribute('type') === 'medium-edit') h.setAttribute('type', 'edit'); else h.removeAttribute('type'); }
+    const isH = HARD.test(h.getAttribute('type') || '');
+    if (hard !== isH) h.parentNode.removeChild(h);
+    else if (isH) h.removeAttribute('type');
   }
   return doc;
 }
@@ -618,16 +627,17 @@ export class SheetView {
       if (t.getAttribute('type') === 'main') this.title.textContent = t.textContent;
       if (t.getAttribute('type') === 'subordinate') this.subtitle.textContent = t.textContent;
     }
-    // a sheet made for this app (transcribed from a recording) names itself; all others came from hymnal.net
-    let credit = 'www.hymnal.net';
+    this.voiced = isVoiced(doc);
+    this.hard = hasHard(doc);
+    this.hand = this.voiced && handMedium(doc);
     // a sheet of chords over the words, with no melody yet (kind "chords"): its notes only carry the words and chords,
     // so it is always drawn with the staff hidden and its chords cannot be edited
     this.chordsOnly = false;
     for (const id of mei(doc, 'identifier')) {
-      if (id.getAttribute('type') === 'source' && id.textContent) credit = id.textContent;
       if (id.getAttribute('type') === 'kind' && id.textContent === 'chords') this.chordsOnly = true;
     }
-    this.credit.textContent = credit;
+    this.credit.textContent = '';
+    this.credit.hidden = true;
     // the hymn ID (the printed number is missing on NS and CH sheets); the hidden copy keeps the title centred
     const shownNo = this.shownId.replace(/_[an]\d+$/, '');   // a second tune's sheet (E501_a1) is numbered as its hymn
     this.number.textContent = shownNo;
@@ -649,11 +659,14 @@ export class SheetView {
     }
     const back = mei(doc, 'back')[0];
     if (back) back.parentNode.removeChild(back);
+    // Drop redundant "(C)" verse labels when the sheet already has a boxed Chorus marker
+    // (keep <label>(C)</label> in the MEI file for sheet-lyrics align.py)
+    if (Array.from(mei(doc, 'dir')).some((d) => /\bchorus\b|副/i.test(d.textContent || ''))) {
+      for (const l of Array.from(mei(doc, 'label'))) if (l.textContent.trim() === '(C)') l.parentNode.removeChild(l);
+    }
     this.baseFifths = keyFifths(doc);
     this.baseBpm = bpmOf(doc);
     this.baseHands = handsOf(doc);
-    this.voiced = isVoiced(doc);
-    this.hand = this.voiced && handMedium(doc);
     if (this.onSheet) this.onSheet();
     this.baseXml = new XMLSerializer().serializeToString(doc);
     this.spelledXml = null;
@@ -672,12 +685,16 @@ export class SheetView {
       xml = tk.getMEI();
       tk.setOptions({transpose: ''});
     }
-    const voiced = this.voiced, level = levelOf(state);   // (the guitar sheet: Easy or Medium, never Original)
-    // what sounds always has the Medium chords: a style made from the Original chords sounds crude. The level only decides whether the
-    // written voices play (sheetplayer.js: Original plays them, Medium and Easy play the melody with the Medium chords or a style)
-    this.soundXml = voiced ? new XMLSerializer().serializeToString(chordLevel(parseXml(xml), 'medium')) : xml;
+    const voiced = this.voiced, hard = this.hard, rawLevel = levelOf(state);
+    const level = (rawLevel === 'original' && !voiced) || (rawLevel === 'hard' && !hard) ? 'medium' : rawLevel;
+    // Voiced sheets always play Medium chords (Original plays written voices); lead sheets with Hard chords play Hard when Hard is chosen.
+    this.soundXml = voiced
+      ? new XMLSerializer().serializeToString(chordLevel(parseXml(xml), 'medium'))
+      : hard
+        ? new XMLSerializer().serializeToString(chordLevel(parseXml(xml), level === 'hard' ? 'hard' : 'medium'))
+        : xml;
     let doc = parseXml(xml);
-    if (voiced) { chordLevel(doc, level); xml = new XMLSerializer().serializeToString(doc); }
+    if (voiced || hard) { chordLevel(doc, level); xml = new XMLSerializer().serializeToString(doc); }
     this.level = level;
     // chord symbols that never sound (two on one beat: only the one nearest the beat is played) are marked here and not drawn (taken out
     // below, once the piano part and the capo are made from all the chords); what plays (soundXml) is untouched, and while the chords
@@ -692,7 +709,7 @@ export class SheetView {
     // Simplify: the chords worked out on the sheet as it is (before the guitar's capo and the piano part)
     // (a voiced sheet's Medium chords are its own, hand-made: only Easy is worked out, from them)
     // Medium is the sheet's own chords (hymnal.net's arrangement, or hand-made on a voiced sheet): nothing is worked out; only Easy is
-    const simplifyTo = !this.chorale || this.editing || this.chordsOnly || level !== 'easy' ? '' : level;
+    const simplifyTo = !(this.chorale || this.hard) || this.editing || this.chordsOnly || level !== 'easy' ? '' : level;
     const plan = simplifyTo ? simplifyPlan(doc, simplifyTo) : null;
     if (voiced && level !== 'original') melodyOnly(doc);   // Medium and Easy: the melody, Original: the four parts
     this.steps = LETTERS.indexOf(tonic[0]) - LETTERS.indexOf(TONIC[this.baseFifths + 7][0]);

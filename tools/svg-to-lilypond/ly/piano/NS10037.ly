@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  c'8 | e'4 g'8[ g'8~] g'2 | a'8([ g'8) f'8 g'8~] g'4. c'8 | e'4 g'8[ g'8~] g'2 | a'8[ g'8 f'8 g'8~] g'4. g'8 | c''2 b'8[ g'8~ g'8 g'8] | a'4 a'8[ a'8] g'8[ e'8] c'4 | d'1 \break | c'2. r8 c'8 | e'4 g'8[ g'8~] g'2 | a'8([ g'8) f'8 g'8~] g'4. c'8 | e'4 g'8[ g'8~] g'2 | a'8[ g'8 f'8 g'8~] g'4. g'8 | c''2 b'8[ g'8~ g'8 g'8] | a'4 a'8[ a'8] g'8[ e'8] c'4 | d'1 | c'1 \break | r4 a'8[ a'8] a'8[ a'8] a'4 | c''4 c''4 b'4. a'8 | a'4 g'2.~ | g'2. g'4 | g'4 d'4~ d'4 g'4 | a'4 a'4 a'8[ d''8~ d''8 c''8] | b'1~ | b'2. r4 \bar "|."
+  c'8 | e'4 g'8[ g'8~] g'2 | a'8([ g'8) f'8 g'8~] g'4. c'8 | e'4 g'8[ g'8~] g'2 | a'8[ g'8 f'8 g'8~] g'4. g'8 | c''2 b'8 g'4 g'8 | a'4 a'8[ a'8] g'8[ e'8] c'4 | d'1 \break | c'2. r8 c'8 | e'4 g'8[ g'8~] g'2 | a'8([ g'8) f'8 g'8~] g'4. c'8 | e'4 g'8[ g'8~] g'2 | a'8[ g'8 f'8 g'8~] g'4. g'8 | c''2 b'8 g'4 g'8 | a'4 a'8[ a'8] g'8[ e'8] c'4 | d'1 | c'1 \break | r4 a'8[ a'8] a'8[ a'8] a'4 | c''4 c''4 b'4. a'8 | a'4 g'2.~ | g'2. g'4 | g'4 d'4~ d'4 g'4 | a'4 a'4 a'8 d''4 c''8 | b'1~ | b'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "A" -- "wake," "a" -- _ "wake," "De" -- _ "bo" -- _ "rah!" "A" -- "wake," "a" -- _ "wake," "ut" -- "ter" "a" _ "song!" "A" -- "rise," "Ba" -- _ "rak," "and" "lead" "Your" "cap" -- "tiv" -- "i" -- "ty" "cap" -- "tive!" "A" -- "wake," "a" -- _ "wake," "De" -- _ "bo" -- _ "rah!" "A" -- "wake," "a" -- _ "wake," "ut" -- "ter" "a" _ "song!" "A" -- "rise," "Ba" -- _ "rak," "and" "lead" "Your" "cap" -- "tiv" -- "i" -- "ty" "cap" -- "tive!" "Let" "your" "e" -- "ne" -- "mies" "pe" -- "rish," "oh" "Je" -- "ho" -- "vah." _ "But" "let" _ "them" "that" "love" "Him" "be" "as" _ "the" "sun!" _
+  \set ignoreMelismata = ##t \set stanza = "1." "A" -- "wake," "a" -- _ "wake," "De" -- _ "bo" -- _ "rah!" "A" -- "wake," "a" -- _ "wake," "ut" -- "ter" "a" _ "song!" "A" -- "rise," "Ba" -- "rak," "and" "lead" "Your" "cap" -- "tiv" -- "i" -- "ty" "cap" -- "tive!" "A" -- "wake," "a" -- _ "wake," "De" -- _ "bo" -- _ "rah!" "A" -- "wake," "a" -- _ "wake," "ut" -- "ter" "a" _ "song!" "A" -- "rise," "Ba" -- "rak," "and" "lead" "Your" "cap" -- "tiv" -- "i" -- "ty" "cap" -- "tive!" "Let" "your" "e" -- "ne" -- "mies" "pe" -- "rish," "oh" "Je" -- "ho" -- "vah." _ "But" "let" _ "them" "that" "love" "Him" "be" "as" "the" "sun!" _
 }
 
 \score {

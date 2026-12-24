@@ -4,7 +4,7 @@
 <title type="subordinate">Scriptures for Singing</title>
 </titleStmt><pubStmt><identifier type="hymn">CH135</identifier><identifier type="number"></identifier></pubStmt></fileDesc></meiHead>
 <music><body><mdiv><score>
-<scoreDef key.sig="1f" meter.count="3" meter.unit="4" midi.bpm="120"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
+<scoreDef key.sig="1f" meter.count="3" meter.unit="4"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
 <section>
 <measure n="1" metcon="false"><staff n="1"><layer n="1">
 <beam>
@@ -13,7 +13,6 @@
 <note xml:id="n2" pname="g" oct="4" dur="8"/>
 </beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">F</harm>
 <slur startid="#n1" endid="#n2" lform="dashed"/>
 </measure>
 <measure n="2"><staff n="1"><layer n="1">
@@ -24,7 +23,9 @@
 <note xml:id="n5" pname="c" oct="4" dur="4">
 <verse n="1"><syl>cried,</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">F/A</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">F/A</harm>
+               </measure>
 <measure n="3"><staff n="1"><layer n="1">
 <note xml:id="n6" pname="d" oct="4" dur="4">
 <verse n="1"><syl wordpos="i" con="d">Mer</syl></verse></note>
@@ -33,8 +34,9 @@
 <note xml:id="n8" pname="c" oct="4" dur="4">
 <verse n="1"><syl>Cried,</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">B♭</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">B♭</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">B♭add9</harm>
+               </measure>
 <sb/>
 <measure n="4"><staff n="1"><layer n="1">
 <note xml:id="n9" pname="d" oct="4" dur="4">
@@ -44,7 +46,6 @@
 <note xml:id="n11" pname="c" oct="4" dur="4">
 <verse n="1"><syl>cried,</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">B♭</harm>
 </measure>
 <measure n="5"><staff n="1"><layer n="1">
 <note xml:id="n12" pname="d" oct="4" dur="4">
@@ -58,7 +59,9 @@
 <verse n="1"><syl wordpos="t">sus</syl></verse></note>
 </beam>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">B♭</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">B♭maj7</harm>
+               </measure>
 <measure n="6"><staff n="1"><layer n="1">
 <note xml:id="n16" pname="a" oct="4" dur="4">
 <verse n="1"><syl>said</syl></verse></note>
@@ -67,40 +70,40 @@
 <note xml:id="n18" pname="c" oct="4" dur="4">
 <verse n="1"><syl>you</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">F</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">F/A</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">F7/A</harm>
+               </measure>
 <sb/>
 <measure n="7"><staff n="1"><layer n="1">
 <note xml:id="n19" pname="d" oct="4" dur="4">
 <verse n="1"><syl eol="1">think</syl></verse></note>
 <note xml:id="n20" pname="f" oct="4" dur="4">
 <verse n="1"><syl>I</syl></verse></note>
-<beam>
-<note xml:id="n21" pname="c" oct="4" dur="8">
+<note xml:id="n21" pname="c" oct="4" dur="4">
 <verse n="1"><syl>am</syl></verse></note>
-<note xml:id="n22" pname="c" oct="4" dur="8"/>
-</beam>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">B♭</harm>
-<tie startid="#n21" endid="#n22" lform="dashed"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">B♭</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">B♭add9</harm>
+               </measure>
 <measure n="8"><staff n="1"><layer n="1">
-<note xml:id="n23" pname="d" oct="4" dur="4">
+<note xml:id="n22" pname="d" oct="4" dur="4">
 <verse n="1"><syl wordpos="i" con="d">a</syl></verse></note>
-<note xml:id="n24" pname="f" oct="4" dur="4">
+<note xml:id="n23" pname="f" oct="4" dur="4">
 <verse n="1"><syl wordpos="t">ble</syl></verse></note>
-<note xml:id="n25" pname="g" oct="4" dur="4">
+<note xml:id="n24" pname="g" oct="4" dur="4">
 <verse n="1"><syl>to</syl></verse></note>
 </layer></staff>
-<harm staff="1" tstamp="3" place="above">C7</harm>
-</measure>
+                  <harm staff="1" tstamp="3" place="above">C7</harm>
+                  <harm staff="1" tstamp="3" place="above" type="hard">C7</harm>
+               </measure>
 <measure n="9" right="end"><staff n="1"><layer n="1">
-<note xml:id="n26" pname="f" oct="4" dur="2">
+<note xml:id="n25" pname="f" oct="4" dur="2">
 <verse n="1"><syl eol="1">heal?</syl></verse></note>
-<rest xml:id="r27" dur="4"/>
+<rest xml:id="r26" dur="4"/>
 </layer></staff>
-<harm staff="1" tstamp="1" place="above">F</harm>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
+                  <harm staff="1" tstamp="1" place="above" type="hard">F</harm>
+               </measure>
 </section></score></mdiv></body>
 <back><div type="verses">
 <lg label="2."><l>They said to Him, Yes, Lord!</l><l>Oh, Yes! Lord, oh, Yes, Lord!</l><l>Son of David, oh, Yes, Lord,</l><l>We think You can heal!</l></lg>

@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  g'8^\markup { \box \bold "Chorus" } g'8([ e'8) f'8 g'8~] | g'4 g'8[ g'8~] g'8[ e'8~ e'8 c'8~] | c'2 c'4 a'4 \break | g'2 c'2 | e'4. g'8 g'8[ e'8 f'8 g'8~] | g'4. g'8~ g'8[ e'8~ e'8 c'8~] \break | c'4. c'8 c'4 c'4 | f'2 c'2 | d'1~ | d'2. r4 \break | r4. a'8 a'8[ b'8 c''8 b'8~] | b'4 b'8[ a'8~] a'8[ g'8~ g'8 e'8~] | e'4. e'8 e'8[ g'8 g'8 g'8~] \break | g'4 e'8[ d'8~] d'8[ c'8~ c'8 c'8~] | c'2 a'8[ b'8 c''8 b'8~] | b'4. a'8~ a'8[ g'8~ g'8 e'8~] \break | e'4. e'8 e'8[ g'8 g'8 g'8~] | g'4 e'4 d'4 c'4 | f'2~ f'8[ e'8~ e'8 c'8~] | c'1 \bar "|."
+  g'8 ^\markup { \box \bold "Chorus" } g'8([ e'8) f'8 g'8~] | g'4 g'8[ g'8~] g'8 e'4 c'8~ | c'2 c'4 a'4 \break | g'2 c'2 | e'4. g'8 g'8[ e'8 f'8 g'8~] | g'4. g'8~ g'8 e'4 c'8~ \break | c'4. c'8 c'4 c'4 | f'2 c'2 | d'1~ | d'2. r4 \break | r4. a'8 a'8[ b'8 c''8 b'8~] | b'4 b'8[ a'8~] a'8 g'4 e'8~ | e'4. e'8 e'8[ g'8 g'8 g'8~] \break | g'4 e'8[ d'8~] d'8 c'4 c'8~ | c'2 a'8[ b'8 c''8 b'8~] | b'4. a'8~ a'8 g'4 e'8~ \break | e'4. e'8 e'8[ g'8 g'8 g'8~] | g'4 e'4 d'4 c'4 | f'2~ f'8 e'4 c'8~ | c'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "(C)" "Lord" "I" _ "am" "will" -- _ "ing" "to" _ "let" _ "You" _ "love" "me" "more" "to" -- "day," "Your" "life" "op" -- "er" -- "at" -- _ "ing" _ "in" _ "me," _ "and" "You" "can" "have" "Your" "way." _ \set stanza = "1." "Lord" "I" "o" -- "pen" "up" _ "for" "You" _ "to" _ "make" _ "Your" "home" "in" "my" "heart" _ "li’l" "more" _ "to" -- _ "day;" _ "Make" "me" "a" "part" _ "of" _ "Your" _ "move" _ "to" "build" "up" "Your" "church" _ "and" "bring" "the" "com" -- _ "ing" _ "age." _
+  \set ignoreMelismata = ##t \set stanza = "(C)" "Lord" "I" _ "am" "will" -- _ "ing" "to" _ "let" "You" _ "love" "me" "more" "to" -- "day," "Your" "life" "op" -- "er" -- "at" -- _ "ing" _ "in" "me," _ "and" "You" "can" "have" "Your" "way." _ \set stanza = "1." "Lord" "I" "o" -- "pen" "up" _ "for" "You" _ "to" "make" _ "Your" "home" "in" "my" "heart" _ "li’l" "more" _ "to" -- "day;" _ "Make" "me" "a" "part" _ "of" _ "Your" "move" _ "to" "build" "up" "Your" "church" _ "and" "bring" "the" "com" -- _ "ing" "age." _
 }
 
 \score {

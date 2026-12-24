@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  a'8[ bes'8] | c''8[ c''8 d''8 c''8] c''8 a'4 f'8 | g'8[ f'8 f'8 d'8] c'4 f'8[ g'8] | a'8[ a'8 a'8 a'8] d''8[ c''8 c''8 a'8] \break | g'2. a'8[ bes'8] | c''8[ c''8 d''8 c''8] c''8[ a'8~ a'8 f'8] | g'8[ f'8 f'8 d'8] c'4 f'8[ g'8] | a'8[ c''8 a'8 f'8] g'8[ bes'8 a'8 g'8] \break | f'2. f'4 | bes'8[ bes'8 bes'8 bes'8] bes'8 d''4 d''8 | d''8[ c''8 c''8 a'8] c''4 a'8[ g'8] | f'8[ f'8 f'8 f'8] d''8[ c''8 c''8 a'8] \break | g'2. a'8[ bes'8] | c''8[ c''8 d''8 c''8] c''8[ a'8~ a'8 f'8] | g'8[ f'8 f'8 d'8] c'4 f'8[ g'8] | a'8[ c''8 a'8 f'8] g'8[ bes'8 a'8 g'8] | f'2. r4 \bar "|."
+  a'8[ bes'8] | c''8[ c''8 d''8 c''8] c''8 a'4 f'8 | g'8[ f'8 f'8 d'8] c'4 f'8[ g'8] | a'8[ a'8 a'8 a'8] d''8[ c''8 c''8 a'8] \break | g'2. a'8[ bes'8] | c''8[ c''8 d''8 c''8] c''8 a'4 f'8 | g'8[ f'8 f'8 d'8] c'4 f'8[ g'8] | a'8[ c''8 a'8 f'8] g'8[ bes'8 a'8 g'8] \break | f'2. f'4 | bes'8[ bes'8 bes'8 bes'8] bes'8 d''4 d''8 | d''8[ c''8 c''8 a'8] c''4 a'8[ g'8] | f'8[ f'8 f'8 f'8] d''8[ c''8 c''8 a'8] \break | g'2. a'8[ bes'8] | c''8[ c''8 d''8 c''8] c''8 a'4 f'8 | g'8[ f'8 f'8 d'8] c'4 f'8[ g'8] | a'8[ c''8 a'8 f'8] g'8[ bes'8 a'8 g'8] | f'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Christ" "is" "the" "life" -- "giv" -- "ing" "Spir" -- "it," "He" "lives" "in" -- "side" "of" "me;" "What" "a" "glo" -- "rious" "fact;" "two" "spir" -- "its" "one" "are" "we!" "As" "a" "ves" -- "sel" "I’m" "cre" -- "at" -- "ed," _ "for" "God’s" "e" -- "con" -- "o" -- "my" "And" "through" "His" "dis" -- "pens" -- "ing" "He" "flows" "in" -- "to" "me." "He" "is" "so" "all" "in" -- "clu" -- "sive," "He" "is" "my" "all" "in" "all;" "He" "is" "rich" "to" "me" "when" "on" "His" "name" "I" "call;" "I" "can" "wor" -- "ship" "Him" "in" "spir" -- "it," _ "and" "in" "re" -- "al" -- "i" -- "ty;" "He’s" "my" "full" "sup" -- "ply," "so" "dear" "and" "near" "to" "me."
+  \set ignoreMelismata = ##t \set stanza = "1." "Christ" "is" "the" "life" -- "giv" -- "ing" "Spir" -- "it," "He" "lives" "in" -- "side" "of" "me;" "What" "a" "glo" -- "rious" "fact;" "two" "spir" -- "its" "one" "are" "we!" "As" "a" "ves" -- "sel" "I’m" "cre" -- "at" -- "ed," "for" "God’s" "e" -- "con" -- "o" -- "my" "And" "through" "His" "dis" -- "pens" -- "ing" "He" "flows" "in" -- "to" "me." "He" "is" "so" "all" "in" -- "clu" -- "sive," "He" "is" "my" "all" "in" "all;" "He" "is" "rich" "to" "me" "when" "on" "His" "name" "I" "call;" "I" "can" "wor" -- "ship" "Him" "in" "spir" -- "it," "and" "in" "re" -- "al" -- "i" -- "ty;" "He’s" "my" "full" "sup" -- "ply," "so" "dear" "and" "near" "to" "me."
 }
 
 \score {

@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  c'2 e'4 | g'2~ g'4 | a'4( g'4) f'4 | g'2. \break | f'4 e'4 d'4 | e'4 d'4 c'4 | d'4 e'4 fis'4 | g'2. \break | c'2 e'4 | g'2~ g'4 | a'4( g'4) f'4 | g'2~ g'4 \break | f'4 e'4 d'4 | e'4 d'4 c'4 | d'4 c'4 b4 | c'2. \bar "|."
+  c'2 e'4 | g'2. | a'4( g'4) f'4 | g'2. \break | f'4 e'4 d'4 | e'4 d'4 c'4 | d'4 e'4 fis'4 | g'2. \break | c'2 e'4 | g'2. | a'4( g'4) f'4 | g'2. \break | f'4 e'4 d'4 | e'4 d'4 c'4 | d'4 c'4 b4 | c'2. \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "God’s" "de" -- "sign," _ "God’s" _ "de" -- "sign;" "Look" "all" "a" -- "round" "us," "it’s" "eas" -- "y" "to" "find!" "God’s" "de" -- "sign," _ "God’s" _ "de" -- "sign;" _ "Fills" "us" "with" "won" -- "der," "we’re" "wowed" "ev" -- "ery" "time!"
+  \set ignoreMelismata = ##t \set stanza = "1." "God’s" "de" -- "sign," "God’s" _ "de" -- "sign;" "Look" "all" "a" -- "round" "us," "it’s" "eas" -- "y" "to" "find!" "God’s" "de" -- "sign," "God’s" _ "de" -- "sign;" "Fills" "us" "with" "won" -- "der," "we’re" "wowed" "ev" -- "ery" "time!"
 }
 
 \score {

@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  fis'8[ fis'8~ fis'8 g'8~] | g'1 | r2 d'4 e'8[ fis'8~] | fis'8 d'4.~ d'2 \break | r2 fis'8[ fis'8~ fis'8 g'8~] | g'4 fis'8[ e'8~] e'4 d'4 | e'4. a'8~ a'4 fis'4~ | fis'1 \break | r2 fis'4 fis'8[ g'8~] | g'1 | r4 d'4 d'4 e'8[ fis'8~] | fis'8[ d'8~ d'8 d'8~] d'8 cis'4. \break | b4. d'8~ d'4 d'4~ | d'2. r4 | cis'4. cis'8~ cis'4 d'4~ \break | d'4 r4 d''4 cis''4 | b'4 a'8[ a'8~] a'2 | g'4 fis'8[ e'8~] e'4 d'4 | e'4 e'8[ d'8~] d'8[ e'8~ e'8 fis'8~] \break | fis'4 d'4 d''4( cis''4) | b'4 a'8[ a'8~] a'2 | g'8([ fis'8~ fis'8) e'8~] e'4 d'4 | e'4. a'8~ a'4 fis'4~ \break | fis'4 r4 d''4( cis''4) | b'4 a'8[ a'8~(] a'2~ | a'2) g'4( fis'4) | e'4. d'8~ d'8[ e'8~ e'8 fis'8~] \break | fis'2 d'4( cis'4) | b4. d'8~ d'8 fis'4. | e'2 d'4 cis'4 | d'1~ | d'2. r4 \bar "|."
+  fis'8[ fis'8~ fis'8 g'8~] | g'1 | r2 d'4 e'8[ fis'8~] | fis'8 d'4.~ d'2 \break | r2 fis'8 fis'4 g'8~ | g'4 fis'8[ e'8~] e'4 d'4 | e'4. a'8~ a'4 fis'4~ | fis'1 \break | r2 fis'4 fis'8[ g'8~] | g'1 | r4 d'4 d'4 e'8[ fis'8~] | fis'8 d'4 d'8~ d'8 cis'4. \break | b4. d'8~ d'4 d'4~ | d'2. r4 | cis'4. cis'8~ cis'4 d'4~ \break | d'4 r4 d''4 cis''4 | b'4 a'8[ a'8~] a'2 | g'4 fis'8[ e'8~] e'4 d'4 | e'4 e'8[ d'8~] d'8 e'4 fis'8~ \break | fis'4 d'4 d''4( cis''4) | b'4 a'8[ a'8~] a'2 | g'8( fis'4) e'8~ e'4 d'4 | e'4. a'8~ a'4 fis'4~ \break | fis'4 r4 d''4( cis''4) | b'4 a'8[ a'8~(] a'2~ | a'2) g'4( fis'4) | e'4. d'8~ d'8 e'4 fis'8~ \break | fis'2 d'4( cis'4) | b4. d'8~ d'8 fis'4. | e'2 d'4 cis'4 | d'1~ | d'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "Giv" -- "ing" _ "thanks" _ "to" "the" "Fa" -- _ "ther," _ "who" "has" _ "qual" -- _ "i" -- "fied" _ "you" "for" "a" _ "share," _ "for" "a" "share" _ "of" "the" "al" -- "lot" -- _ "ted" _ "por" -- _ "tion" "of" "the" _ "saints" _ "In" "the" _ "light;" _ "Who" "de" -- "liv" -- "ered" "us" _ "out" "of" "the" _ "au" -- "thor" -- "i" -- "ty" _ "of" _ "dark" -- _ "ness," "And" _ "trans" -- "ferred" "us" _ "in" -- _ _ "to" _ "the" "king" -- "dom" _ "of," _ "The" _ "king" -- "dom" "of" _ _ "the" _ "Son" "of" _ "His" _ "love," _ "A" _ "realm" "full" _ "of" "light," "life," "and" "love." _
+  \set ignoreMelismata = ##t "Giv" -- "ing" _ "thanks" _ "to" "the" "Fa" -- _ "ther," _ "who" "has" "qual" -- _ "i" -- "fied" _ "you" "for" "a" _ "share," _ "for" "a" "share" _ "of" "the" "al" -- "lot" -- _ "ted" "por" -- _ "tion" "of" "the" _ "saints" _ "In" "the" _ "light;" _ "Who" "de" -- "liv" -- "ered" "us" _ "out" "of" "the" _ "au" -- "thor" -- "i" -- "ty" _ "of" "dark" -- _ "ness," "And" _ "trans" -- "ferred" "us" _ "in" -- _ "to" _ "the" "king" -- "dom" _ "of," _ "The" _ "king" -- "dom" "of" _ _ "the" _ "Son" "of" _ "His" "love," _ "A" _ "realm" "full" _ "of" "light," "life," "and" "love." _
 }
 
 \score {

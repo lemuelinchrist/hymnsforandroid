@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 a4 bes4 c'4 | d'1 | r4 d'4 e'4 f'4 \break | g'4 f'8[ f'8~] f'4 e'4 | e'4 d'8[ d'8~] d'4 c'4 | c'1 \break | r4 a4 bes4 c'4 | d'1 | r4 d'4 e'4 f'4 \break | g'4 f'8[ f'8~] f'4 e'4 | e'4 d'8[ d'8~] d'4 c'4 | c'8[ a'8~ a'8 a'8~] a'2 \break | r4 a'4 bes'4 a'4 | a'8[ g'8~ g'8 g'8~] g'2 | r4 g'4 a'4 bes'4 \break | bes'4 a'8[ a'8~] a'2 | r4 a'4 bes'4 a'4 | a'4 g'8[ g'8~] g'2 \break | r4 g'4 a'4 bes'4 | bes'4 a'8[ a'8~] a'2 | r4 a'4 bes'4 c''4 \break | d''1 | d''4 c''2. | r4 d''4 bes'8[ g'8~ g'8 f'8~] | f'1 \bar "|."
+  r4 a4 bes4 c'4 | d'1 | r4 d'4 e'4 f'4 \break | g'4 f'8[ f'8~] f'4 e'4 | e'4 d'8[ d'8~] d'4 c'4 | c'1 \break | r4 a4 bes4 c'4 | d'1 | r4 d'4 e'4 f'4 \break | g'4 f'8[ f'8~] f'4 e'4 | e'4 d'8[ d'8~] d'4 c'4 | c'8 a'4 a'8~ a'2 \break | r4 a'4 bes'4 a'4 | a'8 g'4 g'8~ g'2 | r4 g'4 a'4 bes'4 \break | bes'4 a'8[ a'8~] a'2 | r4 a'4 bes'4 a'4 | a'4 g'8[ g'8~] g'2 \break | r4 g'4 a'4 bes'4 | bes'4 a'8[ a'8~] a'2 | r4 a'4 bes'4 c''4 \break | d''1 | d''4 c''2. | r4 d''4 bes'8 g'4 f'8~ | f'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "When" "you" "say" "“Lord!”" "You" "say" "a" "lot" "of" "things" _ "no" -- "bod" -- "y" "else" _ "can" "say;" "When" "you" "say" "“Lord!”" "You" "say" "you" "care" "e" -- "nough" _ "to" "on" -- "ly" "want" _ "the" "King" "of" _ _ "Kings!" "For" "there" "is" "noth" -- "ing" _ "more;" _ "There’s" "on" -- "ly" "some" -- "thing" "less!" _ "Je" -- "sus" "is" "all" "in" "all;" _ "He" "is" "the" "ver" -- "y" "best." _ "When" "you" "say," "“Lord" "Je" -- "sus!”" "You’ve" "said" "it" _ "all." _
+  \set ignoreMelismata = ##t "When" "you" "say" "“Lord!”" "You" "say" "a" "lot" "of" "things" _ "no" -- "bod" -- "y" "else" _ "can" "say;" "When" "you" "say" "“Lord!”" "You" "say" "you" "care" "e" -- "nough" _ "to" "on" -- "ly" "want" _ "the" "King" "of" _ "Kings!" "For" "there" "is" "noth" -- "ing" "more;" _ "There’s" "on" -- "ly" "some" -- "thing" "less!" _ "Je" -- "sus" "is" "all" "in" "all;" _ "He" "is" "the" "ver" -- "y" "best." _ "When" "you" "say," "“Lord" "Je" -- "sus!”" "You’ve" "said" "it" "all." _
 }
 
 \score {

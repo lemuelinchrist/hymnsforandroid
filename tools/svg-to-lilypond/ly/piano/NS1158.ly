@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 f'4 f'4 g'8[ f'8~] | f'8 c'4.~ c'4 c'8[ c'8] | d'4. e'8 f'4 d'8[ c'8~] | c'2. c'8[ c'8] \break | d'4 e'4 f'4 d'8[ c'8~] | c'8[ f'8~ f'8 c'8~] c'4 c'8[ c'8] | d'4. e'8 f'4 a'8[ g'8~] | g'1~ | g'2. r4 \break | r4 bes'8[ a'8] g'4. bes'8 | a'8[ g'8~ g'8 f'8~] f'4. c'8 | g'4 f'4 e'4 d'8[ c'8~] | c'2. d'8[ f'8] \break | bes'8[ a'8~ a'8 g'8~] g'4. bes'8 | a'8[ g'8~ g'8 f'8~] f'4. c'8 | g'4. f'8 e'4 d'8[ c'8~] | c'1 \break | r4 d'4 e'8[ f'8~ f'8 a'8~] | a'8 g'4. f'4 g'4 | a'4. c''8 g'4 a'8[ f'8~(] | f'4. d'8~ d'2~ | d'2.) r4 \break | r4 d'4 e'8[ f'8~ f'8 a'8~] | a'8 g'4. f'4 e'8[ f'8~] | f'1~ | f'2. r4 \break | r4 d'4 e'8[ f'8~ f'8 c'8~] | c'8 f'4.~ f'2 | r4 d'4 e'8[ f'8~ f'8 c'8~] | c'8 f'4.~ f'2 \break | r4 d'4 e'8[ f'8~ f'8 a'8~] | a'8 g'4. f'4 e'8[ f'8~] | f'1~ | f'2. r4 \bar "|."
+  r4 f'4 f'4 g'8[ f'8~] | f'8 c'4.~ c'4 c'8[ c'8] | d'4. e'8 f'4 d'8[ c'8~] | c'2. c'8[ c'8] \break | d'4 e'4 f'4 d'8[ c'8~] | c'8 f'4 c'8~ c'4 c'8[ c'8] | d'4. e'8 f'4 a'8[ g'8~] | g'1~ | g'2. r4 \break | r4 bes'8[ a'8] g'4. bes'8 | a'8 g'4 f'8~ f'4. c'8 | g'4 f'4 e'4 d'8[ c'8~] | c'2. d'8[ f'8] \break | bes'8 a'4 g'8~ g'4. bes'8 | a'8 g'4 f'8~ f'4. c'8 | g'4. f'8 e'4 d'8[ c'8~] | c'1 \break | r4 d'4 e'8 f'4 a'8~ | a'8 g'4. f'4 g'4 | a'4. c''8 g'4 a'8[ f'8~(] | f'4. d'8~ d'2~ | d'2.) r4 \break | r4 d'4 e'8 f'4 a'8~ | a'8 g'4. f'4 e'8[ f'8~] | f'1~ | f'2. r4 \break | r4 d'4 e'8 f'4 c'8~ | c'8 f'4.~ f'2 | r4 d'4 e'8 f'4 c'8~ | c'8 f'4.~ f'2 \break | r4 d'4 e'8 f'4 a'8~ | a'8 g'4. f'4 e'8[ f'8~] | f'1~ | f'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "Ab" -- "ba," "our" "Fa" -- _ "ther," _ "how" "we" "love" "to" "call" "Your" "name!" _ "Since" "we" "learned" "it" "from" "Your" "first" -- _ "born" _ "Son" _ "On" "the" "day" "that" "He" "was" "raised." _ _ "Now" "He" "leads" "the" "man" -- "y" _ "sons" _ "To" "sing" "Your" "wor" -- "thy" "praise." _ "You" "can" "hear" "His" _ "voice" _ "With" -- "in" "our" _ _ "midst;" "When" -- "’ere" "this" "song" "is" "raised." _ "Ab" -- "ba," "our" _ "Fa" -- _ "ther," "how" "we" "love" "to" "call" "Your" "name!" _ _ _ _ "Ab" -- "ba," "our" _ "Fa" -- _ "ther," "praise" "Your" "name!" _ _ "Ab" -- "ba," "our" _ "Fa" -- _ "ther!" _ "Ab" -- "ba," "our" _ "Fa" -- _ "ther!" _ "Ab" -- "ba," "our" _ "Fa" -- _ "ther," "praise" "Your" "name!" _ _
+  \set ignoreMelismata = ##t "Ab" -- "ba," "our" "Fa" -- _ "ther," _ "how" "we" "love" "to" "call" "Your" "name!" _ "Since" "we" "learned" "it" "from" "Your" "first" -- _ "born" "Son" _ "On" "the" "day" "that" "He" "was" "raised." _ _ "Now" "He" "leads" "the" "man" -- "y" "sons" _ "To" "sing" "Your" "wor" -- "thy" "praise." _ "You" "can" "hear" "His" "voice" _ "With" -- "in" "our" _ "midst;" "When" -- "’ere" "this" "song" "is" "raised." _ "Ab" -- "ba," "our" "Fa" -- _ "ther," "how" "we" "love" "to" "call" "Your" "name!" _ _ _ _ "Ab" -- "ba," "our" "Fa" -- _ "ther," "praise" "Your" "name!" _ _ "Ab" -- "ba," "our" "Fa" -- _ "ther!" _ "Ab" -- "ba," "our" "Fa" -- _ "ther!" _ "Ab" -- "ba," "our" "Fa" -- _ "ther," "praise" "Your" "name!" _ _
 }
 
 \score {

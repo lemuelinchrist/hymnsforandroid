@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  ees'4 bes4 ees'2 | r8 ees'8[ ees'8 ees'8] ees'8[ g'8~ g'8 bes'8] | c''4.( bes'8~ bes'2) \break | r8 bes8[ bes8 bes8] bes8[ ees'8~ ees'8 bes'8] | aes'4~( aes'8[ g'8~] g'2) \break | r4 bes8[ bes8] bes8[ d'8~ d'8 f'8] | ees'2 f'2 | g'4.( f'8~ f'2) \bar "|."
+  ees'4 bes4 ees'2 | r8 ees'8[ ees'8 ees'8] ees'8 g'4 bes'8 | c''4.( bes'8~ bes'2) \break | r8 bes8[ bes8 bes8] bes8 ees'4 bes'8 | aes'4.( g'8~ g'2) \break | r4 bes8[ bes8] bes8 d'4 f'8 | ees'2 f'2 | g'4.( f'8~ f'2) \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "I" "love" "God!" "He" "put" "the" "fish" "in" _ "the" "sea," _ _ "He" "put" "the" "leaves" "on" _ "the" "trees," _ _ _ "And" "the" "birds" "in" _ "the" "air," "so" "free!" _ _
+  \set ignoreMelismata = ##t "I" "love" "God!" "He" "put" "the" "fish" "in" "the" "sea," _ _ "He" "put" "the" "leaves" "on" "the" "trees," _ _ "And" "the" "birds" "in" "the" "air," "so" "free!" _ _
 }
 
 \score {

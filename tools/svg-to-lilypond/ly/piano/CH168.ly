@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  e'2 | fis'2 gis'2 | a'8[ a'8 gis'8 gis'8] fis'8[ fis'8 \once \tieDashed e'8~ e'8] \break | cis'8[ cis'8~ cis'8 b8] a2 | b'8[ b'8~ b'8 gis'8] e'2 | cis''8[ cis''8~ cis''8 a'8] e'8[ e'8 fis'8 gis'8] \break | a'8[ a'8 gis'8 gis'8] fis'8[ fis'8 \once \tieDashed e'8~ e'8] | cis'8[ cis'8~ cis'8 b8] a2 | b'8[ b'8~ b'8 gis'8] e'4 b'4 \break | a'2~ a'8[ a'8 a'8 a'8] | a'4 fis'4~ fis'8[ a'8 a'8 a'8] | a'4 e'4~ e'4 a'4 \break | gis'8.[ gis'16 gis'8 fis'8] e'8[ e'8 fis'8 e'8] | e'8[ a'8 gis'8 fis'8] e'8[ a'8 a'8 a'8] | a'4 fis'4~ fis'8[ a'8 a'8 a'8] \break | a'4 cis''4~ cis''4 a'4 | gis'8.[ gis'16 gis'8 fis'8] e'8[ e'8 fis'8 gis'8] | a'2 r2 \bar "|."
+  e'2 | fis'2 gis'2 | a'8[ a'8 gis'8 gis'8] fis'8[ fis'8 \once \tieDashed e'8~ e'8] \break | cis'8 cis'4 b8 a2 | b'8 b'4 gis'8 e'2 | cis''8 cis''4 a'8 e'8[ e'8 fis'8 gis'8] \break | a'8[ a'8 gis'8 gis'8] fis'8[ fis'8 \once \tieDashed e'8~ e'8] | cis'8 cis'4 b8 a2 | b'8 b'4 gis'8 e'4 b'4 \break | a'2~ a'8[ a'8 a'8 a'8] | a'4 fis'4~ fis'8[ a'8 a'8 a'8] | a'4 e'4~ e'4 a'4 \break | gis'8.[ gis'16 gis'8 fis'8] e'8[ e'8 fis'8 e'8] | e'8[ a'8 gis'8 fis'8] e'8[ a'8 a'8 a'8] | a'4 fis'4~ fis'8[ a'8 a'8 a'8] \break | a'4 cis''4~ cis''4 a'4 | gis'8.[ gis'16 gis'8 fis'8] e'8[ e'8 fis'8 gis'8] | a'2 r2 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "I’ve" "got" "the" "liv" -- "ing" "word," "the" "liv" -- "ing" "seed," _ "down" "in" _ "my" "heart!" "Down" "in" _ "my" "heart!" "Down" "in" _ "my" "heart!" "I’ve" "got" "the" "liv" -- "ing" "word," "the" "liv" -- "ing" "seed," _ "down" "in" _ "my" "heart!" "Down" "in" _ "my" "heart" "to" "stay!" _ "And" "it" "is" "grow" -- "ing," _ "and" "op" -- "er" -- "at" -- "ing!" _ "I’ve" "got" "the" "liv" -- "ing" "Word" "down" "in" "my" "heart:" "Down" "in" "my" "heart!" "And" "it" "is" "grow" -- "ing," _ "and" "op" -- "er" -- "at" -- "ing!" _ "I’ve" "got" "the" "liv" -- "ing" "Word" "down" "in" "my" "heart!"
+  \set ignoreMelismata = ##t \set stanza = "1." "I’ve" "got" "the" "liv" -- "ing" "word," "the" "liv" -- "ing" "seed," _ "down" "in" "my" "heart!" "Down" "in" "my" "heart!" "Down" "in" "my" "heart!" "I’ve" "got" "the" "liv" -- "ing" "word," "the" "liv" -- "ing" "seed," _ "down" "in" "my" "heart!" "Down" "in" "my" "heart" "to" "stay!" _ "And" "it" "is" "grow" -- "ing," _ "and" "op" -- "er" -- "at" -- "ing!" _ "I’ve" "got" "the" "liv" -- "ing" "Word" "down" "in" "my" "heart:" "Down" "in" "my" "heart!" "And" "it" "is" "grow" -- "ing," _ "and" "op" -- "er" -- "at" -- "ing!" _ "I’ve" "got" "the" "liv" -- "ing" "Word" "down" "in" "my" "heart!"
 }
 
 \score {

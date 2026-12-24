@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 a'8[ a'8] a'4 c''4 | bes'2 a'8[ g'8~ g'8 f'8~] | f'2 \tuplet 3/2 { f'4 ees'4 d'4 } | c'1 \break | r2 a'8 c''4. | bes'2 a'8[ g'8~ g'8 f'8~] | f'2 \tuplet 3/2 { f'4 a'4 c''4 } | c''1~ \break | c''2. bes'8[ bes'8~] | bes'2 r8 bes'4. | bes'2. g'8[ a'8] \break | bes'2 d''2 | c''2. bes'8[ bes'8~] | bes'1~ | bes'2. r4 \break | r2^\markup { \box \bold "Chorus" } g'8[ a'8~ a'8 bes'8~] | bes'2 ees'8[ f'8~ f'8 f'8~] | f'2 ees'8[ d'8~ d'8 c'8~] | c'1 \break | r2 g'8[ a'8~ a'8 bes'8~] | bes'2 g'8[ a'8~ a'8 bes'8~] | bes'2. c''8[ c''8~] | c''1 \break | r2 g'8[ a'8~ a'8 bes'8~] | bes'2 ees'8[ f'8~ f'8 f'8~] | f'2 ees'8([ d'8~ d'8) c'8~] | c'1 \break | r2 g'8[ a'8~ a'8 bes'8~] | bes'2. bes'4 | bes'2. d''4 | c''2.( bes'4) | bes'1~ | bes'2. r4 \bar "|."
+  r4 a'8[ a'8] a'4 c''4 | bes'2 a'8 g'4 f'8~ | f'2 \tuplet 3/2 { f'4 ees'4 d'4 } | c'1 \break | r2 a'8 c''4. | bes'2 a'8 g'4 f'8~ | f'2 \tuplet 3/2 { f'4 a'4 c''4 } | c''1~ \break | c''2. bes'8[ bes'8~] | bes'2 r8 bes'4. | bes'2. g'8[ a'8] \break | bes'2 d''2 | c''2. bes'8[ bes'8~] | bes'1~ | bes'2. r4 \break | r2 ^\markup { \box \bold "Chorus" } g'8 a'4 bes'8~ | bes'2 ees'8 f'4 f'8~ | f'2 ees'8 d'4 c'8~ | c'1 \break | r2 g'8 a'4 bes'8~ | bes'2 g'8 a'4 bes'8~ | bes'2. c''8[ c''8~] | c''1 \break | r2 g'8 a'4 bes'8~ | bes'2 ees'8 f'4 f'8~ | f'2 ees'8( d'4) c'8~ | c'1 \break | r2 g'8 a'4 bes'8~ | bes'2. bes'4 | bes'2. d''4 | c''2.( bes'4) | bes'1~ | bes'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Then" "He" "said" "to" "me," "Son" "of" _ "man," _ "eat" "what" "you" "find;" "Eat" "this" "scroll," "Son" "of" _ "man," _ "Eat" "what" "you" "find;" _ "And" "go!" _ "Go" "speak" "To" "the" "house" "of" "Is" -- "ra" -- "el." _ _ \set stanza = "(C)" "So" "I" _ "o" -- _ "pened," "I" _ "o" -- _ "pened" "my" _ "mouth," _ "And" "He" _ "gave" _ "me" "that" _ "scroll" _ "to" "eat." _ "And" "I" _ "ate" _ "it," "just" _ "like" _ "hon" -- _ _ "ey" _ "In" "my" _ _ "mouth," "like" "hon" -- "ey," "so" _ "sweet!" _
+  \set ignoreMelismata = ##t \set stanza = "1." "Then" "He" "said" "to" "me," "Son" "of" "man," _ "eat" "what" "you" "find;" "Eat" "this" "scroll," "Son" "of" "man," _ "Eat" "what" "you" "find;" _ "And" "go!" _ "Go" "speak" "To" "the" "house" "of" "Is" -- "ra" -- "el." _ _ \set stanza = "(C)" "So" "I" "o" -- _ "pened," "I" "o" -- _ "pened" "my" "mouth," _ "And" "He" "gave" _ "me" "that" "scroll" _ "to" "eat." _ "And" "I" "ate" _ "it," "just" "like" _ "hon" -- _ "ey" _ "In" "my" _ "mouth," "like" "hon" -- "ey," "so" _ "sweet!" _
 }
 
 \score {

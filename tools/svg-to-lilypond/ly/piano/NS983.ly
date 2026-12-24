@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 b'8[ b'8] b'8[ g'8~ g'8 a'8~] | a'2. g'8[ a'8] | b'8[ a'8~ a'8 g'8~(] g'4 fis'8)[ e'8~] | e'8 c'4.~ c'2 \break | r4 g'8[ g'8] g'8[ g'8( a'8) fis'8~] | fis'2. r8 g'8~ | g'8 e'4.~( e'2~ | e'1) \break | r4 b'8[ b'8] b'8[ g'8~ g'8 a'8~] | a'2. g'8([ a'8)] | b'8[ a'8~ a'8 g'8~] g'8[ fis'8~ fis'8 e'8~] | e'1 \break | r4. g'8~( g'4 a'8)[ fis'8~] | fis'2. fis'8[ g'8~] | g'8 e'4.~( e'2~ | e'1) \break | r4 g'8[ g'8] g'8[ g'8 g'8 g'8] | a'8 fis'4.~ fis'4 a'8[ b'8~] | b'8[ g'8~ g'8 g'8~] g'8[ a'8 b'8 c''8~] | c''8[ g'8] g'4~ g'2 \break | r4 d''4~ d''4 b'8[ a'8~] | a'2 a'8[ g'8 fis'8 g'8~] | g'1~ \break | g'2. r8 d''8~ | d''8 b'4. b'8[ a'8 g'8 d''8~] | d''8[ b'8~( b'8 a'8~] a'8[ g'8) a'8 g'8~] | g'1 \break | c''8[ c''8 c''8 c''8~] c''8[ b'8~ b'8 b'8] | a'8 g'4. g'8[ a'8 b'8 a'8] | g'8 fis'4. fis'8[ g'8 a'8 g'8] \break | fis'8 e'4.~ e'2 | e'2 fis'2 | g'1~ | g'2. r4 \bar "|."
+  r4 b'8[ b'8] b'8 g'4 a'8~ | a'2. g'8[ a'8] | b'8 a'4 g'8~( g'4 fis'8)[ e'8~] | e'8 c'4.~ c'2 \break | r4 g'8[ g'8] g'8[ g'8( a'8) fis'8~] | fis'2. r8 g'8~ | g'8 e'4.~( e'2~ | e'1) \break | r4 b'8[ b'8] b'8 g'4 a'8~ | a'2. g'8([ a'8)] | b'8 a'4 g'8~ g'8 fis'4 e'8~ | e'1 \break | r4. g'8~( g'4 a'8)[ fis'8~] | fis'2. fis'8[ g'8~] | g'8 e'4.~( e'2~ | e'1) \break | r4 g'8[ g'8] g'8[ g'8 g'8 g'8] | a'8 fis'4.~ fis'4 a'8[ b'8~] | b'8 g'4 g'8~ g'8[ a'8 b'8 c''8~] | c''8[ g'8] g'4~ g'2 \break | r4 d''4~ d''4 b'8[ a'8~] | a'2 a'8[ g'8 fis'8 g'8~] | g'1~ \break | g'2. r8 d''8~ | d''8 b'4. b'8[ a'8 g'8 d''8~] | d''8 b'4( a'8~ a'8[ g'8) a'8 g'8~] | g'1 \break | c''8[ c''8 c''8 c''8~] c''8 b'4 b'8 | a'8 g'4. g'8[ a'8 b'8 a'8] | g'8 fis'4. fis'8[ g'8 a'8 g'8] \break | fis'8 e'4.~ e'2 | e'2 fis'2 | g'1~ | g'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "He" "was" "in" "the" _ "world," _ "And" "the" "world" "was" _ _ "made" _ _ "through" "Him," _ "Yet" "the" "world" "did" _ "not" _ "know" _ "Him." _ _ "He" "came" "to" "His" _ "own," _ "Yet" _ "those" "who" _ "were" _ "His" _ "own" _ "Did" _ _ "not" _ "re" -- "ceive" _ "Him." _ _ "But" "as" "man" -- "y" "as" "re" -- "ceived" "Him," _ "To" "them" _ "He" _ "gave" _ "the" "au" -- "thor" -- _ "i" -- "ty" _ "To" _ "be" -- "come" _ "chil" -- "dren" "of" "God," _ _ "To" _ "those" "who" "be" -- "lieve" "in" -- _ "to" _ _ _ _ "His" "name," _ "Who" "were" "be" -- "got" -- _ "ten" _ "not" "of" "blood," "Nor" "of" "the" "will" "of" "flesh," "Nor" "of" "the" "will" "of" "man," _ "But" "of" "God." _
+  \set ignoreMelismata = ##t "He" "was" "in" "the" "world," _ "And" "the" "world" "was" _ "made" _ _ "through" "Him," _ "Yet" "the" "world" "did" _ "not" _ "know" _ "Him." _ _ "He" "came" "to" "His" "own," _ "Yet" _ "those" "who" "were" _ "His" "own" _ "Did" _ _ "not" _ "re" -- "ceive" _ "Him." _ _ "But" "as" "man" -- "y" "as" "re" -- "ceived" "Him," _ "To" "them" _ "He" "gave" _ "the" "au" -- "thor" -- _ "i" -- "ty" _ "To" _ "be" -- "come" _ "chil" -- "dren" "of" "God," _ _ "To" _ "those" "who" "be" -- "lieve" "in" -- _ "to" _ _ _ "His" "name," _ "Who" "were" "be" -- "got" -- _ "ten" "not" "of" "blood," "Nor" "of" "the" "will" "of" "flesh," "Nor" "of" "the" "will" "of" "man," _ "But" "of" "God." _
 }
 
 \score {

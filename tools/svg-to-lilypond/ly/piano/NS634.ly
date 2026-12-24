@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 e'8[ e'8] e'8[ d'8 c'8 d'8~(] | d'8 g'4.~ g'2) | r4 e'8[ d'8] e'8[ d'8 e'8 c'8~] | c'1 \break | r4 e'8[ e'8] e'8[ d'8 c'8 d'8~(] | d'8 b4.~ b2) | r4 e'8[ d'8] e'8[ d'8 c'8 f'8~] | f'1 \break | g'4 e'8([ d'8)] c'4. g'8~ | g'4 e'8([ d'8)] b4 d'8[ d'8~(] | d'8 c'4.~ c'4) g'8[ g'8] \break | g'8([ f'8) e'8 c'8~] c'8[ d'8~ d'8 c'8] | g'4 e'8([ d'8)] c'4 c'8[ g'8~] \break | g'4 e'8([ d'8)] b2~ | b2 r8 g'8[ g'8 g'8] | g'8[ f'8( e'8) c'8~] c'2 \break | r4. g'8 g'8[ c''8~ c''8 b'8~(] | b'2.~ b'8[ a'8)] | a'4. a'8 a'8[ c''8~ c''8 c''8~] | c''1 \break | r4. g'8 g'8[ c''8~ c''8 b'8~(] | b'2.~ b'8[ a'8)] | a'4. a'8 a'8[ c''8~ c''8 c''8~] | c''1 \bar "|."
+  r4 e'8[ e'8] e'8[ d'8 c'8 d'8~(] | d'8 g'4.~ g'2) | r4 e'8[ d'8] e'8[ d'8 e'8 c'8~] | c'1 \break | r4 e'8[ e'8] e'8[ d'8 c'8 d'8~(] | d'8 b4.~ b2) | r4 e'8[ d'8] e'8[ d'8 c'8 f'8~] | f'1 \break | g'4 e'8([ d'8)] c'4. g'8~ | g'4 e'8([ d'8)] b4 d'8[ d'8~(] | d'8 c'4.~ c'4) g'8[ g'8] \break | g'8([ f'8) e'8 c'8~] c'8 d'4 c'8 | g'4 e'8([ d'8)] c'4 c'8[ g'8~] \break | g'4 e'8([ d'8)] b2~ | b2 r8 g'8[ g'8 g'8] | g'8[ f'8( e'8) c'8~] c'2 \break | r4. g'8 g'8 c''4 b'8~( | b'2.~ b'8[ a'8)] | a'4. a'8 a'8 c''4 c''8~ | c''1 \break | r4. g'8 g'8 c''4 b'8~( | b'2.~ b'8[ a'8)] | a'4. a'8 a'8 c''4 c''8~ | c''1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "I" "have" "trea" -- "sured" "Your" "word" _ _ _ "More" "than" "my" "dai" -- "ly" "bread," _ "I" "have" "trea" -- "sured" "Your" "word" _ _ _ "More" "than" "my" "dai" -- "ly" "bread." _ "Man" "shall" _ "not" "live" _ "on" _ "bread" "a" -- "lone," _ _ _ "But" "on" "ev" -- _ "ery" "word" _ "that" _ "Pro" -- "ceeds" "out" _ "through" "the" "mouth" _ "of" _ "God," _ "Out" "through" "the" "mouth" "of" _ "God." _ "Your" "word" "en" -- _ "liv" -- _ _ _ "ens," "Your" "word" "re" -- _ "vives," _ "Your" "words" "are" _ "Spir" -- _ _ _ "it," "Your" "words" "are" _ "life." _
+  \set ignoreMelismata = ##t "I" "have" "trea" -- "sured" "Your" "word" _ _ _ "More" "than" "my" "dai" -- "ly" "bread," _ "I" "have" "trea" -- "sured" "Your" "word" _ _ _ "More" "than" "my" "dai" -- "ly" "bread." _ "Man" "shall" _ "not" "live" _ "on" _ "bread" "a" -- "lone," _ _ _ "But" "on" "ev" -- _ "ery" "word" _ "that" "Pro" -- "ceeds" "out" _ "through" "the" "mouth" _ "of" _ "God," _ "Out" "through" "the" "mouth" "of" _ "God." _ "Your" "word" "en" -- "liv" -- _ _ _ "ens," "Your" "word" "re" -- "vives," _ "Your" "words" "are" "Spir" -- _ _ _ "it," "Your" "words" "are" "life." _
 }
 
 \score {

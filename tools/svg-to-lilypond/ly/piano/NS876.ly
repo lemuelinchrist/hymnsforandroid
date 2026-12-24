@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  b8 | e'8[ e'16 e'8. b8] b4. b8 | fis'8[ fis'8 fis'8 e'8] gis'4 fis'4 \break | r8 gis'8[ gis'8 gis'8] gis'8[ fis'8 e'8 dis'8] | cis'4 b4 e'4 r8 b8 | e'4 b4 b2 \break | r8 fis'8[ fis'8 e'8] gis'4 fis'4 | r8 gis'8~[ gis'8 gis'8] gis'4 gis'8([ a'8~] | a'2.) r8 e'8 \break | b'8[ b'8~ b'8 e'8] e'2 | b'8[ b'16 b'8. gis'8] gis'8([ fis'8)] fis'4 | r8 gis'8[ gis'8 gis'8] gis'8[ fis'8 e'8( dis'8)] \break | cis'4 e'4 e'4 fis'4 | r8 b'8~[ b'8 gis'8] gis'8[ fis'8] e'4 | r8 b'8~[ b'8 gis'8] gis'8([ fis'8)] e'4 \break | gis'2.~( gis'8[ a'8~] | a'4) r8 e'8 a'8([ gis'8) fis'8 gis'8] | e'2. r8 e'8 \break | dis'4 b8[ fis'8~] fis'8[ gis'8 fis'8( e'8)] | e'1 | r1 \bar "|."
+  b8 | e'8[ e'16 e'8. b8] b4. b8 | fis'8[ fis'8 fis'8 e'8] gis'4 fis'4 \break | r8 gis'8[ gis'8 gis'8] gis'8[ fis'8 e'8 dis'8] | cis'4 b4 e'4 r8 b8 | e'4 b4 b2 \break | r8 fis'8[ fis'8 e'8] gis'4 fis'4 | r8 gis'4 gis'8 gis'4 gis'8([ a'8~] | a'2.) r8 e'8 \break | b'8 b'4 e'8 e'2 | b'8[ b'16 b'8. gis'8] gis'8([ fis'8)] fis'4 | r8 gis'8[ gis'8 gis'8] gis'8[ fis'8 e'8( dis'8)] \break | cis'4 e'4 e'4 fis'4 | r8 b'4 gis'8 gis'8[ fis'8] e'4 | r8 b'4 gis'8 gis'8([ fis'8)] e'4 \break | gis'2.~( gis'8[ a'8~] | a'4) r8 e'8 a'8([ gis'8) fis'8 gis'8] | e'2. r8 e'8 \break | dis'4 b8[ fis'8~] fis'8[ gis'8 fis'8( e'8)] | e'1 | r1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "The" "Spir" -- "it" "of" "the" "Lord" "Je" -- "ho" -- "vah" "is" "up" -- "on" "Me," "Be" -- "cause" "Je" -- "ho" -- "vah" "has" "a" -- "noint" -- "ed" "Me" "To" "bring" "good" "news" "to" "the" "af" -- "flict" -- "ed;" "He" _ "has" "sent" "Me" _ _ "to" "bind" "up" _ "the" "wounds" "of" "the" "bro" -- "ken" -- "heart" -- _ "ed," "To" "pro" -- "claim" "lib" -- "er" -- "ty" _ "to" "the" "cap" -- "tives," "And" _ "the" "o" -- "pen" -- "ing" "of" _ "the" "eyes" _ "to" "those," _ _ _ "to" "those" _ "who" "are" "bound;" "I" -- "sa" -- "iah" "six" -- _ "ty" -- "one" _ "one."
+  \set ignoreMelismata = ##t \set stanza = "1." "The" "Spir" -- "it" "of" "the" "Lord" "Je" -- "ho" -- "vah" "is" "up" -- "on" "Me," "Be" -- "cause" "Je" -- "ho" -- "vah" "has" "a" -- "noint" -- "ed" "Me" "To" "bring" "good" "news" "to" "the" "af" -- "flict" -- "ed;" "He" "has" "sent" "Me" _ _ "to" "bind" "up" "the" "wounds" "of" "the" "bro" -- "ken" -- "heart" -- _ "ed," "To" "pro" -- "claim" "lib" -- "er" -- "ty" _ "to" "the" "cap" -- "tives," "And" "the" "o" -- "pen" -- "ing" "of" "the" "eyes" _ "to" "those," _ _ _ "to" "those" _ "who" "are" "bound;" "I" -- "sa" -- "iah" "six" -- _ "ty" -- "one" _ "one."
 }
 
 \score {

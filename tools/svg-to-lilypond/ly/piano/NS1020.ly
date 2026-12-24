@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  fis'8[ g'8 fis'16 g'16~] | g'8 d'4.~ d'4 g'8[ fis'16 g'16~] | g'2. g'8[ fis'8] \break | g'4 e'4~ e'4 e'16[ d'16 c'8] | d'2 r8 fis'8[ g'8 fis'16 g'16~] | g'8 d'4.~ d'8[ g'8 g'8 fis'16 g'16~] \break | g'2. g'8([ fis'8)] | g'4( e'4~ e'4) e'16[ d'16 c'8] | d'2. b'8[ a'8] \break | g'2 r8 b'8[ b'8 a'8] | g'4 e'16[ fis'16~ fis'16 g'16~] g'8.[ e'16 b'8 a'8] | g'2 r8 g'8[ g'8 b'8] \break | a'4 a'16([ g'16~ g'16) a'16~] a'4 b'8[ a'8] | g'2 r8 b'8[ b'8 a'8] \break | g'4 e'16[ fis'16~ fis'16 g'16~] g'4 b'8[ a'8] | g'2. g'8[ b'8] | a'2 r2 \bar "|."
+  fis'8[ g'8 fis'16 g'16~] | g'8 d'4.~ d'4 g'8[ fis'16 g'16~] | g'2. g'8[ fis'8] \break | g'4 e'4~ e'4 e'16[ d'16 c'8] | d'2 r8 fis'8[ g'8 fis'16 g'16~] | g'8 d'4.~ d'8[ g'8 g'8 fis'16 g'16~] \break | g'2. g'8([ fis'8)] | g'4( e'4~ e'4) e'16[ d'16 c'8] | d'2. b'8[ a'8] \break | g'2 r8 b'8[ b'8 a'8] | g'4 e'16[ fis'8 g'16~] g'8.[ e'16 b'8 a'8] | g'2 r8 g'8[ g'8 b'8] \break | a'4 a'16([ g'8) a'16~] a'4 b'8[ a'8] | g'2 r8 b'8[ b'8 a'8] \break | g'4 e'16[ fis'8 g'16~] g'4 b'8[ a'8] | g'2. g'8[ b'8] | a'2 r2 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Un" -- "less" "Je" -- "ho" -- _ "vah" _ "builds" "the" "house," _ "Those" "who" "build" "it" _ "la" -- "bor" "in" "vain." "Un" -- "less" "Je" -- "ho" -- _ "vah" _ "keeps" "the" "ci" -- "ty," _ "The" _ "guard" _ _ "watch" -- "es" "in" "vain." \set stanza = "2." "It" "is" "vain" "for" "you" "to" "raise" "up" "ear" -- _ "ly," _ "To" "stay" "up" "late," "to" "eat" "the" "bread" "of" _ _ "toil;" _ "All" "the" "same," "He" "gives" "to" "His" "be" -- "lov" -- _ "ed" _ "While" "they" "sleep," "while" "they" "sleep."
+  \set ignoreMelismata = ##t \set stanza = "1." "Un" -- "less" "Je" -- "ho" -- _ "vah" _ "builds" "the" "house," _ "Those" "who" "build" "it" _ "la" -- "bor" "in" "vain." "Un" -- "less" "Je" -- "ho" -- _ "vah" _ "keeps" "the" "ci" -- "ty," _ "The" _ "guard" _ _ "watch" -- "es" "in" "vain." \set stanza = "2." "It" "is" "vain" "for" "you" "to" "raise" "up" "ear" -- "ly," _ "To" "stay" "up" "late," "to" "eat" "the" "bread" "of" _ "toil;" _ "All" "the" "same," "He" "gives" "to" "His" "be" -- "lov" -- "ed" _ "While" "they" "sleep," "while" "they" "sleep."
 }
 
 \score {

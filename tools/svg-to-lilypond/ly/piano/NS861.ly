@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  fis'4. e'8 fis'4. e'8 | d'2 fis'8[ fis'8 e'8 d'8] | cis'4. a'8 a'2~ | a'2. r8 a8 \break | e'4. fis'8 e'4. fis'8 | a'4. a8 a'8[ fis'8 e'8 d'8] | e'4. a'8 fis'2~ | fis'2. r8 fis'8 \break | b'4 cis''4 b'4 a'4 | fis'2 \tuplet 3/2 { b'4 a'4 d'4 } | d'4. a'8 fis'2~ | fis'2. r8 a8 \break | \tuplet 3/2 { e'4 fis'4 e'4~ } e'4 r8 a8 | \tuplet 3/2 { e'4 fis'4 a'4~ } a'8[ a8] a'8[ fis'8] | e'4. d'8 d'2~ | d'2. r4 \break | d''4^\markup { \box \bold "Chorus" } cis''4 d''4 fis'8([ a'8)] | a'2. r8 a'8 | b'4 a'4 d'4 a'4 | fis'2. r4 \break | e'8[ fis'8~ fis'8 a'8~] a'2 | e'8[ fis'8~ fis'8 a'8~] a'8[ a8 a'8 fis'8] | e'4. d'8 d'2~ | d'2. r4 \bar "|."
+  fis'4. e'8 fis'4. e'8 | d'2 fis'8[ fis'8 e'8 d'8] | cis'4. a'8 a'2~ | a'2. r8 a8 \break | e'4. fis'8 e'4. fis'8 | a'4. a8 a'8[ fis'8 e'8 d'8] | e'4. a'8 fis'2~ | fis'2. r8 fis'8 \break | b'4 cis''4 b'4 a'4 | fis'2 \tuplet 3/2 { b'4 a'4 d'4 } | d'4. a'8 fis'2~ | fis'2. r8 a8 \break | \tuplet 3/2 { e'4 fis'4 e'4~ } e'4 r8 a8 | \tuplet 3/2 { e'4 fis'4 a'4~ } a'8[ a8] a'8[ fis'8] | e'4. d'8 d'2~ | d'2. r4 \break | d''4 ^\markup { \box \bold "Chorus" } cis''4 d''4 fis'8([ a'8)] | a'2. r8 a'8 | b'4 a'4 d'4 a'4 | fis'2. r4 \break | e'8 fis'4 a'8~ a'2 | e'8 fis'4 a'8~ a'8[ a8 a'8 fis'8] | e'4. d'8 d'2~ | d'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Days" "grew" "dark," "O" "God," "Cords" "of" "Sheol" "sur" -- "round" -- "ed" "me;" _ "The" "snares" "of" "death" "came" "forth," "De" -- "struc" -- "tion" "had" "as" -- "sailed" "on" "me;" _ "And" "in" "my" "deep" "dis" -- "tress" "I" "called" "up" -- "on" "His" "name." _ "He" "heard" "my" "voice," _ "de" -- "scend" -- "ed" "down" _ "And" "saved" "me" "by" "His" "hand." _ \set stanza = "(C)" "I" "will" "call" "on" _ "You," "For" "You" "will" "an" -- "swer" "me." "God" "hears" _ "me," _ "speak" "to" _ "Thee," _ "My" "ref" -- "uge’s" "in" "Your" "love." _
+  \set ignoreMelismata = ##t \set stanza = "1." "Days" "grew" "dark," "O" "God," "Cords" "of" "Sheol" "sur" -- "round" -- "ed" "me;" _ "The" "snares" "of" "death" "came" "forth," "De" -- "struc" -- "tion" "had" "as" -- "sailed" "on" "me;" _ "And" "in" "my" "deep" "dis" -- "tress" "I" "called" "up" -- "on" "His" "name." _ "He" "heard" "my" "voice," _ "de" -- "scend" -- "ed" "down" _ "And" "saved" "me" "by" "His" "hand." _ \set stanza = "(C)" "I" "will" "call" "on" _ "You," "For" "You" "will" "an" -- "swer" "me." "God" "hears" "me," _ "speak" "to" "Thee," _ "My" "ref" -- "uge’s" "in" "Your" "love." _
 }
 
 \score {

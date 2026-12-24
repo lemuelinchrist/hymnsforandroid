@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  c'8 | e'4 g'8[ g'8~] g'2 | a'8([ g'8) f'8 g'8~] g'4. c'8 \break | e'4 g'8[ g'8~] g'4. g'8 | a'8[ g'8 f'8 g'8~] g'4. g'8 | c''4 c''4 b'8[ g'8~ g'8 g'8] \break | a'4 a'8[ g'8~] g'8[ e'8] c'4 | d'1 | c'2. r4 \bar "|."
+  c'8 | e'4 g'8[ g'8~] g'2 | a'8([ g'8) f'8 g'8~] g'4. c'8 \break | e'4 g'8[ g'8~] g'4. g'8 | a'8[ g'8 f'8 g'8~] g'4. g'8 | c''4 c''4 b'8 g'4 g'8 \break | a'4 a'8[ g'8~] g'8[ e'8] c'4 | d'1 | c'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "For" -- "give," "for" -- "give," _ "from" _ "your" "heart." _ "For" -- "give," "for" -- "give" _ "and" "have" "a" "new" "start," _ "They’ve" "said" "they’re" "sor" -- "ry," _ "And" "now" "it’s" "time" _ "to" "for" -- "give" "them."
+  \set ignoreMelismata = ##t "For" -- "give," "for" -- "give," _ "from" _ "your" "heart." _ "For" -- "give," "for" -- "give" _ "and" "have" "a" "new" "start," _ "They’ve" "said" "they’re" "sor" -- "ry," "And" "now" "it’s" "time" _ "to" "for" -- "give" "them."
 }
 
 \score {

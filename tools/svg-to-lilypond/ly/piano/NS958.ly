@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  f'4^\markup { \box \bold "Chorus" } c'8[ c'8~] c'8 f'4. | g'8[ g'8 a'8 g'8~] g'8 r8 f'8[ g'8] | a'2. g'8[ a'8] | d'1 \break | f'4 c'8[ c'8~] c'8 f'4. | g'4 a'8[ g'8~] g'8 r8 f'8[ g'8] | a'2. g'8[ a'8] | d'1 \break | bes'2. c''4 | a'2. g'4 | a'2 g'2 | f'1~ | f'4 r4 r8 f'8[ f'16 f'8.] | f'2 r2 \break | r2. r8 c'8 | d'4 f'8[ f'8~] f'8[ g'8~ g'8 f'8~] | f'8[ d'8~ d'8 c'8~] c'4 r8 c'8 \break | e'4 e'8[ e'8~] e'8[ c'8~ c'8 d'8~] | d'2. r8 c'8 | d'4 f'8[ f'8~] f'8[ g'8~ g'8 f'8~] \break | f'8[ d'8~ d'8 c'8~] c'4 c'8[ c'8] | d'8[ f'8] f'4 f'8[ f'8~ f'8 g'8~] | g'1~ | g'1 \bar "|."
+  f'4 ^\markup { \box \bold "Chorus" } c'8[ c'8~] c'8 f'4. | g'8[ g'8 a'8 g'8~] g'8 r8 f'8[ g'8] | a'2. g'8[ a'8] | d'1 \break | f'4 c'8[ c'8~] c'8 f'4. | g'4 a'8[ g'8~] g'8 r8 f'8[ g'8] | a'2. g'8[ a'8] | d'1 \break | bes'2. c''4 | a'2. g'4 | a'2 g'2 | f'1~ | f'4 r4 r8 f'8[ f'16 f'8.] | f'2 r2 \break | r2. r8 c'8 | d'4 f'8[ f'8~] f'8 g'4 f'8~ | f'8 d'4 c'8~ c'4 r8 c'8 \break | e'4 e'8[ e'8~] e'8 c'4 d'8~ | d'2. r8 c'8 | d'4 f'8[ f'8~] f'8 g'4 f'8~ \break | f'8 d'4 c'8~ c'4 c'8[ c'8] | d'8[ f'8] f'4 f'8 f'4 g'8~ | g'1~ | g'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,11 +58,11 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "(C)" "Love" "is" "the" _ "most" "ex" -- "cel" -- "lent" "way," _ "Love" "pre" -- "vails!" "Nev" -- "er" "fails!" "More" "than" "what" _ "we" "do" "or" "say," _ "Love" "pre" -- "vails!" "Nev" -- "er" "fails!" "Love" "pre" -- "vails" "when" "all" "else" "fails;" _ "Love" "nev" -- "er" "fails!" \set stanza = "1." "The" "love" "de" -- _ "scribed" "by" _ "God’s" _ "own" _ "word" _ "Ex" -- "press" -- "es" "God" _ "as" _ "life;" _ "The" "life," "a" "law," _ "with" -- _ "in" _ "God’s" _ "heart" _ "Is" "the" "Spir" -- "it" "of" "Je" -- "sus" _ "Christ." _ _
+  \set ignoreMelismata = ##t \set stanza = "(C)" "Love" "is" "the" _ "most" "ex" -- "cel" -- "lent" "way," _ "Love" "pre" -- "vails!" "Nev" -- "er" "fails!" "More" "than" "what" _ "we" "do" "or" "say," _ "Love" "pre" -- "vails!" "Nev" -- "er" "fails!" "Love" "pre" -- "vails" "when" "all" "else" "fails;" _ "Love" "nev" -- "er" "fails!" \set stanza = "1." "The" "love" "de" -- _ "scribed" "by" "God’s" _ "own" "word" _ "Ex" -- "press" -- "es" "God" _ "as" "life;" _ "The" "life," "a" "law," _ "with" -- "in" _ "God’s" "heart" _ "Is" "the" "Spir" -- "it" "of" "Je" -- "sus" "Christ." _ _
 }
 
 verseTwo = \lyricmode {
-  \set ignoreMelismata = ##t _ _ _ _ _ _ _ _ _ _ _ _ "(Love" "pre" -- _ "vails!)" _ _ _ _ _ _ _ _ _ _ _ "(Love" "pre" -- _ "vails!)" _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+  \set ignoreMelismata = ##t _ _ _ _ _ _ _ _ _ _ _ _ "(Love" "pre" -- _ "vails!)" _ _ _ _ _ _ _ _ _ _ _ "(Love" "pre" -- _ "vails!)" _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 }
 
 \score {

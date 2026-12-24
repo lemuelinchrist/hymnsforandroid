@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  fis'4. g'8 a'8[ d''8 a'8 d'8] | b'2 a'2 | d'4 d'8[ d'8] d'8[ b8 cis'8 d'8] | e'4.( fis'8) e'2 \break | fis'4 fis'8[ fis'8] fis'4 fis'8[ fis'8] | fis'8([ dis'8) e'8( fis'8)] g'4 r4 | a'8[ b'8 a'8 d'8] fis'4 e'4 \break | d'2. r8 d'8^\markup { \box \bold "Chorus" } | b'8[ b'8~ b'8 a'8~] a'4 g'8[ fis'8] | e'8[ a'8~ a'8 fis'8~] fis'4. d'8 \break | b'8[ a'8 g'8 a'8~] a'8[ g'8 fis'8 d'8] | e'4 a'8[ a'8~] a'4 r8 d'8 | g'8[ g'8 g'8 a'8~] a'8[ a'8~ a'8 b'8~] \break | b'8[ fis'8~ fis'8 d'8~] d'8 b4. | b'8[ a'8 g'8 fis'8~] fis'8[ d'8~ d'8 d'8~] | d'2. r4 \bar "|."
+  fis'4. g'8 a'8[ d''8 a'8 d'8] | b'2 a'2 | d'4 d'8[ d'8] d'8[ b8 cis'8 d'8] | e'4.( fis'8) e'2 \break | fis'4 fis'8[ fis'8] fis'4 fis'8[ fis'8] | fis'8([ dis'8) e'8( fis'8)] g'4 r4 | a'8[ b'8 a'8 d'8] fis'4 e'4 \break | d'2. r8 d'8 ^\markup { \box \bold "Chorus" } | b'8 b'4 a'8~ a'4 g'8[ fis'8] | e'8 a'4 fis'8~ fis'4. d'8 \break | b'8[ a'8 g'8 a'8~] a'8[ g'8 fis'8 d'8] | e'4 a'8[ a'8~] a'4 r8 d'8 | g'8[ g'8 g'8 a'8~] a'8 a'4 b'8~ \break | b'8 fis'4 d'8~ d'8 b4. | b'8[ a'8 g'8 fis'8~] fis'8 d'4 d'8~ | d'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "God" "the" "Fa" -- "ther," "the" "Cre" -- "a" -- "tor," "Made" "man" "a" "ves" -- "sel" "for" "His" "fill" -- _ "ing" "With" "His" "di" -- "vine" "na" -- "ture—" "love" _ "and" _ "life," "Righ" -- "teous" -- "ness" "and" "ho" -- "li" -- "ness." \set stanza = "(C)" "The" "mys" -- "ter" -- _ "y" _ "of" "the" "Tri" -- "une" _ "God" _ "Made" "real" "and" "a" -- "vail" -- _ "a" -- "ble" "for" "us" "to" -- "day!" _ "This" "di" -- "vine" "and" "hu" -- _ "man" _ "in" -- _ "cor" -- _ "p’ra" -- _ "tion" "Min" -- "gled" "to" "meet" _ "God’s" _ "goal!" _
+  \set ignoreMelismata = ##t \set stanza = "1." "God" "the" "Fa" -- "ther," "the" "Cre" -- "a" -- "tor," "Made" "man" "a" "ves" -- "sel" "for" "His" "fill" -- _ "ing" "With" "His" "di" -- "vine" "na" -- "ture—" "love" _ "and" _ "life," "Righ" -- "teous" -- "ness" "and" "ho" -- "li" -- "ness." \set stanza = "(C)" "The" "mys" -- "ter" -- "y" _ "of" "the" "Tri" -- "une" "God" _ "Made" "real" "and" "a" -- "vail" -- _ "a" -- "ble" "for" "us" "to" -- "day!" _ "This" "di" -- "vine" "and" "hu" -- _ "man" "in" -- _ "cor" -- "p’ra" -- _ "tion" "Min" -- "gled" "to" "meet" _ "God’s" "goal!" _
 }
 
 \score {

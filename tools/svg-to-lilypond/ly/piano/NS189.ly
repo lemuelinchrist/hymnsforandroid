@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  c'8([ d'8)] | e'4 e'8[ f'8~] f'8[ e'8] d'4 | e'8([ dis'8) e'8 c'8~] c'4 e'8[ f'8] | g'4 g'8[ a'8~] a'8[ g'8 f'8 a'8] | a'8[ g'8~] g'2 g'4 \break | g'4 c''8[ a'8~] a'4 g'8[ f'8] | g'4 g'8[ d'8~] d'4 r8 e'8 | d'8[ c'8 e'8 g'8~] g'8[ g'8~ g'8 e'8] | g'8[ g'8 a'8 a'8~] a'8 g'4.~ | g'1 \break | g'2 g'8[ g'8 a'8 a'8~] | a'8 g'4.~ g'2 | e'4 g'8[ f'8~] f'8[ f'8~ f'8 e'8] | d'2. e'8[ f'8] | g'4 c''8[ a'8~] a'8[ g'8 f'8 a'8] \break | a'8([ g'8~] g'2.) | e'4 g'8[ g'8] f'4 e'8[ e'8~] | e'8 d'4.~ d'4 e'4 | c'4 e'8[ d'8~] d'8[ c'8] b4 | c'1 \bar "|."
+  c'8([ d'8)] | e'4 e'8[ f'8~] f'8[ e'8] d'4 | e'8([ dis'8) e'8 c'8~] c'4 e'8[ f'8] | g'4 g'8[ a'8~] a'8[ g'8 f'8 a'8] | a'8 g'4.~ g'4 g'4 \break | g'4 c''8[ a'8~] a'4 g'8[ f'8] | g'4 g'8[ d'8~] d'4 r8 e'8 | d'8[ c'8 e'8 g'8~] g'8 g'4 e'8 | g'8[ g'8 a'8 a'8~] a'8 g'4.~ | g'1 \break | g'2 g'8[ g'8 a'8 a'8~] | a'8 g'4.~ g'2 | e'4 g'8[ f'8~] f'8 f'4 e'8 | d'2. e'8[ f'8] | g'4 c''8[ a'8~] a'8[ g'8 f'8 a'8] \break | a'8([ g'8~] g'2.) | e'4 g'8[ g'8] f'4 e'8[ e'8~] | e'8 d'4.~ d'4 e'4 | c'4 e'8[ d'8~] d'8[ c'8] b4 | c'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "The" _ "is" -- "sue" "of" _ "the" "third" "fall" _ "of" _ "man," "The" "with" -- "draw" -- "ing" "of" _ "the" "Ho" -- "ly" "Spir" -- "it;" _ "The" "com" -- "ing" _ "flood" "to" "de" -- "stroy" "man" -- _ "kind," "But" "No" -- "ah" "found" _ "grace" "in" _ "the" "eyes" "of" "Je" -- "ho" -- _ "vah:" _ "Lord," "make" "me" "like" "No" -- _ "ah," _ "Find" -- "ing" _ "grace" "ev" -- _ "ery" "day." "Grace" "is" "God" "Him" -- "self" _ "en" -- "joyed" "by" "us" _ _ "Through" "our" "co" -- "op" -- "er" -- "a" -- _ "tion" _ "By" "call" -- "ing," "“Oh" _ "Lord" "Je" -- "sus.”"
+  \set ignoreMelismata = ##t \set stanza = "1." "The" _ "is" -- "sue" "of" _ "the" "third" "fall" _ "of" _ "man," "The" "with" -- "draw" -- "ing" "of" _ "the" "Ho" -- "ly" "Spir" -- "it;" _ "The" "com" -- "ing" _ "flood" "to" "de" -- "stroy" "man" -- _ "kind," "But" "No" -- "ah" "found" _ "grace" "in" "the" "eyes" "of" "Je" -- "ho" -- _ "vah:" _ "Lord," "make" "me" "like" "No" -- _ "ah," _ "Find" -- "ing" _ "grace" "ev" -- "ery" "day." "Grace" "is" "God" "Him" -- "self" _ "en" -- "joyed" "by" "us" _ _ "Through" "our" "co" -- "op" -- "er" -- "a" -- _ "tion" _ "By" "call" -- "ing," "“Oh" _ "Lord" "Je" -- "sus.”"
 }
 
 \score {

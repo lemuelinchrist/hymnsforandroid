@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  c'8 \tuplet 3/2 { c'4 d'4 e'4 } | g'1~ | g'2 a'4.( g'8) | e'1~ \break | e'4 c'8[ c'8] \tuplet 3/2 { c'4( d'4) e'4 } | a'4 g'4 e'8([ d'8~ d'8) c'8] | d'4.( e'8) d'2~ \break | d'4. c'8 \tuplet 3/2 { c'4( d'4) e'4 } | g'1~ | g'4 c''4 b'4. c''8 | c''1~ \break | c''4 r4 \tuplet 3/2 { c'4 d'4 e'4 } | f'4 e'4 d'2 | c'2 b4. c'8 | c'1~ \break | c'2. r8 c'8^\markup { \box \bold "Chorus" } | a'4. g'8 g'4 e'4 | d'4.( e'8) e'4.^\fermata c'8 | a'4. g'8 g'4 e'4 \break | d'4. c'8 c'4^\fermata c'8[ c'8] | a'4. g'8 g'4 e'8([ g'8)] | b'4. c''8 c''4.^\fermata c'8 \break | f'4 e'4 d'4 c'4 | b4. c'8 c'2~ | c'2 r2 \bar "|."
+  c'8 \tuplet 3/2 { c'4 d'4 e'4 } | g'1~ | g'2 a'4.( g'8) | e'1~ \break | e'4 c'8[ c'8] \tuplet 3/2 { c'4( d'4) e'4 } | a'4 g'4 e'8( d'4) c'8 | d'4.( e'8) d'2~ \break | d'4. c'8 \tuplet 3/2 { c'4( d'4) e'4 } | g'1~ | g'4 c''4 b'4. c''8 | c''1~ \break | c''4 r4 \tuplet 3/2 { c'4 d'4 e'4 } | f'4 e'4 d'2 | c'2 b4. c'8 | c'1~ \break | c'2. r8 c'8 ^\markup { \box \bold "Chorus" } | a'4. g'8 g'4 e'4 | d'4.( e'8) e'4.^\fermata c'8 | a'4. g'8 g'4 e'4 \break | d'4. c'8 c'4^\fermata c'8[ c'8] | a'4. g'8 g'4 e'8([ g'8)] | b'4. c''8 c''4.^\fermata c'8 \break | f'4 e'4 d'4 c'4 | b4. c'8 c'2~ | c'2 r2 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "But" "you" "shall" "re" -- "ceive" _ "pow" -- _ "er" _ "When" "the" "Ho" -- _ "ly" "Spir" -- "it" "comes" _ _ "up" -- "on" _ "you," _ "And" "you" _ "shall" "be" _ "My" "wit" -- "ness" -- "es" _ "Un" -- "to" "the" "ut" -- "ter" -- "most" "part" "of" "the" "earth." _ \set stanza = "(C)" "The" "bless" -- "ing" "of" "the" "Spir" -- _ "it," "To" "build" "the" "church" "and" "fill" "the" "earth" "With" "the" "bless" -- "ing" "of" "the" _ "Tri" -- "une" "God," "Is" "poured" "out" "on" "the" "one" "ac" -- "cord." _
+  \set ignoreMelismata = ##t "But" "you" "shall" "re" -- "ceive" _ "pow" -- _ "er" _ "When" "the" "Ho" -- _ "ly" "Spir" -- "it" "comes" _ "up" -- "on" _ "you," _ "And" "you" _ "shall" "be" _ "My" "wit" -- "ness" -- "es" _ "Un" -- "to" "the" "ut" -- "ter" -- "most" "part" "of" "the" "earth." _ \set stanza = "(C)" "The" "bless" -- "ing" "of" "the" "Spir" -- _ "it," "To" "build" "the" "church" "and" "fill" "the" "earth" "With" "the" "bless" -- "ing" "of" "the" _ "Tri" -- "une" "God," "Is" "poured" "out" "on" "the" "one" "ac" -- "cord." _
 }
 
 \score {

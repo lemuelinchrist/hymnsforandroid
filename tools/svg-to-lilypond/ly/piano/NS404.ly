@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  a'4 d''4 a'4 | b'8[ a'8~] a'4 g'4 | fis'2 a'4 | d'2 cis'4 | b2 d'4 | e'4 d'4 d'8[ e'8] | fis'4 g'4 a'4 | a'2. \break | a'4 d''4 a'4 | b'4 a'4 g'4 | fis'8[ g'8~] g'8[ a'8~] a'4 | fis'8[ g'8~] g'8[ a'8~] a'4 | d'4 e'4 fis'4 | e'4 d'4 cis'8[ d'8] | d'2.~ | d'2 r4 \break | b'2. | cis''2. | d''2 a'4 | b'4 a'4 g'4 | fis'8[ g'8~] g'8[ a'8~] a'8[ g'8] | fis'4 g'8[ a'8~] a'8[ g'8] | fis'8[ g'8] a'2~ | a'2 r4 \break | b'2. | cis''2. | d''2 a'4 | b'4 a'4 g'4 | fis'2. | e'2. | d'2.( | e'2.) \break | b'2. | cis''2. | d''2 a'4 | b'4 cis''4 d''4 | a'2( d''4) | cis''2. | d''2.~ | d''2 r4 \bar "|."
+  a'4 d''4 a'4 | b'8 a'4. g'4 | fis'2 a'4 | d'2 cis'4 | b2 d'4 | e'4 d'4 d'8[ e'8] | fis'4 g'4 a'4 | a'2. \break | a'4 d''4 a'4 | b'4 a'4 g'4 | fis'8 g'4 a'4. | fis'8 g'4 a'4. | d'4 e'4 fis'4 | e'4 d'4 cis'8[ d'8] | d'2.~ | d'2 r4 \break | b'2. | cis''2. | d''2 a'4 | b'4 a'4 g'4 | fis'8 g'4 a'4 g'8 | fis'4 g'8 a'4 g'8 | fis'8[ g'8] a'2~ | a'2 r4 \break | b'2. | cis''2. | d''2 a'4 | b'4 a'4 g'4 | fis'2. | e'2. | d'2.( | e'2.) \break | b'2. | cis''2. | d''2 a'4 | b'4 cis''4 d''4 | a'2( d''4) | cis''2. | d''2.~ | d''2 r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "Peace" "to" "the" "broth" -- "ers" _ "and" "love" "with" "faith" "from" "God" "the" "Fa" -- "ther" "and" "the" "Lord" "Je" -- "sus" "Christ." "Grace" "be" "with" "all" "those" "who" "love" "our" _ _ "Lord" "Je" -- "sus" _ _ "Christ" "in" "in" -- "cor" -- "rupt" -- "i" -- "bil" -- "i" -- "ty." _ "Grace" "with" "those" "who" "love" "our" "Lord" "Je" -- "sus" _ _ "Christ" "in" "in" -- "cor" -- _ "rupt" -- "i" -- "bil" -- "i" -- "ty." _ "Grace" "with" "those" "who" "love" "our" "Lord" "Je" -- "sus" "Christ." _ "Grace" "with" "those" "who" "love" "our" "Lord" "Je" -- _ "sus" "Christ." _
+  \set ignoreMelismata = ##t "Peace" "to" "the" "broth" -- "ers" "and" "love" "with" "faith" "from" "God" "the" "Fa" -- "ther" "and" "the" "Lord" "Je" -- "sus" "Christ." "Grace" "be" "with" "all" "those" "who" "love" "our" "Lord" "Je" -- "sus" "Christ" "in" "in" -- "cor" -- "rupt" -- "i" -- "bil" -- "i" -- "ty." _ "Grace" "with" "those" "who" "love" "our" "Lord" "Je" -- "sus" "Christ" "in" "in" -- "cor" -- "rupt" -- "i" -- "bil" -- "i" -- "ty." _ "Grace" "with" "those" "who" "love" "our" "Lord" "Je" -- "sus" "Christ." _ "Grace" "with" "those" "who" "love" "our" "Lord" "Je" -- _ "sus" "Christ." _
 }
 
 \score {

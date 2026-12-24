@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 e'8[ f'8~] f'8[ g'8~ g'8 a'8~] | a'4 g'8[ d'8~] d'8[ g'8~] g'4 | r4. a'8 g'8[ g'8 f'8 e'8~] | e'4 f'8[ c'8~] c'2 \break | r4 d'8[ e'8] f'8[ g'8~] g'4 | a'4 g'8[ a'8~] a'8[ b'8~ b'8 b'8] | c''4 b'4 a'4 g'8[ a'8~] | a'1 \break | r4 c''8[ a'8~] a'8 f'4. | e'4 d'8[ e'8~] e'8 f'4. | r4 g'8[ g'8~] g'8[ g'8~ g'8 gis'8(] | g'8)[ gis'8~ gis'8 a'8~] a'8 b'4. \break | c''8[ c''8^\markup { \box \bold "Chorus" } c''8 c''8~] c''8[ a'8 e'8 g'8~] | g'8[ f'8~] f'2. | b'8[ b'8 b'8 b'8~] b'8[ g'8 d'8 e'8~] | e'1 \break | e'8[ e'8 e'8 e'8~] e'8[ a'8 c''8 b'8(] | bes'8)[ a'8~] a'4 d''8[ d''8 c''8 c''8~] | c''8[ b'8~] b'4~ b'8[ g'8 b'8 a'8~] \break | a'2 a'8[ a'8 c''8 a'8~] | a'8[ g'8~] g'4~ g'8[ c'8 g'8 f'8~] | f'2 f'8[ f'8 f'8 e'8~] | e'8[ d'8~(] d'2.~ | d'2) d'8 d'4. | e'1~ | e'2. r4 \bar "|."
+  r4 e'8[ f'8~] f'8 g'4 a'8~ | a'4 g'8[ d'8~] d'8 g'4. | r4. a'8 g'8[ g'8 f'8 e'8~] | e'4 f'8[ c'8~] c'2 \break | r4 d'8[ e'8] f'8 g'4. | a'4 g'8[ a'8~] a'8 b'4 b'8 | c''4 b'4 a'4 g'8[ a'8~] | a'1 \break | r4 c''8[ a'8~] a'8 f'4. | e'4 d'8[ e'8~] e'8 f'4. | r4 g'8[ g'8~] g'8 g'4 gis'8( | g'8) gis'4 a'8~ a'8 b'4. \break | c''8[ c''8 ^\markup { \box \bold "Chorus" } c''8 c''8~] c''8[ a'8 e'8 g'8~] | g'8[ f'8~] f'2. | b'8[ b'8 b'8 b'8~] b'8[ g'8 d'8 e'8~] | e'1 \break | e'8[ e'8 e'8 e'8~] e'8[ a'8 c''8 b'8(] | bes'8) a'4. d''8[ d''8 c''8 c''8~] | c''8 b'4.~ b'8[ g'8 b'8 a'8~] \break | a'2 a'8[ a'8 c''8 a'8~] | a'8 g'4.~ g'8[ c'8 g'8 f'8~] | f'2 f'8[ f'8 f'8 e'8~] | e'8[ d'8~(] d'2.~ | d'2) d'8 d'4. | e'1~ | e'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "I" "just" _ "ex" -- _ "ist" -- _ "ed" "emp" -- _ "ty," _ "not" "know" -- "ing" "what" "life" _ "was" "for;" _ "Un" -- "til" "one" "day" _ "some" -- "one" "told" _ "me" _ "that" "there" "was" "some" -- "thing" "more;" _ "At" "first" _ "I" "would" -- "n’t" "take" _ "it—" "it" _ "seemed" "too" _ "sim" -- _ "ple" _ "to" _ "me!" \set stanza = "(C)" "Call" -- "ing" "His" "name," _ "“O" "Lord" "Je" -- _ _ "sus!”" "Say" -- "ing," "“A" -- "men,”" _ "when" "He" "speaks." _ "Fill" -- "ing" "my" "spir" -- _ "it" "with" "His" _ "life." _ "Fill" -- "ing" "my" "whole" _ "life" _ _ "with" "His" "life." _ "Flood" -- "ing" "my" "liv" -- _ "ing" _ _ "with" "His" "life." _ "Fill" -- "ing" "my" _ "whole" "life" _ _ "with" "His" "life!" _
+  \set ignoreMelismata = ##t \set stanza = "1." "I" "just" _ "ex" -- "ist" -- _ "ed" "emp" -- _ "ty," "not" "know" -- "ing" "what" "life" _ "was" "for;" _ "Un" -- "til" "one" "day" "some" -- "one" "told" _ "me" "that" "there" "was" "some" -- "thing" "more;" _ "At" "first" _ "I" "would" -- "n’t" "take" _ "it—" "it" _ "seemed" "too" "sim" -- _ "ple" "to" _ "me!" \set stanza = "(C)" "Call" -- "ing" "His" "name," _ "“O" "Lord" "Je" -- _ _ "sus!”" "Say" -- "ing," "“A" -- "men,”" _ "when" "He" "speaks." _ "Fill" -- "ing" "my" "spir" -- _ "it" "with" "His" _ "life." "Fill" -- "ing" "my" "whole" _ "life" _ "with" "His" "life." _ "Flood" -- "ing" "my" "liv" -- _ "ing" _ "with" "His" "life." _ "Fill" -- "ing" "my" _ "whole" "life" _ _ "with" "His" "life!" _
 }
 
 \score {

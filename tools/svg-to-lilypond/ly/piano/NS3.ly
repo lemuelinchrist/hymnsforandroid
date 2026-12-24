@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  d'8[ b'8 a'8] | d'1~ | d'4 r8 g'8 \tuplet 3/2 { g'4 fis'4 e'4 } | g'4.( e'8) c'2~ | c'2 r8 c'8[ c''8 b'8] | e'1( | fis'4) r8 fis'8 fis'8[ fis'8 e'8 d'8] | b1~ \break | b2 r8 d'8[ b'8 a'8] | d'1~ | d'4 r8 g'8 \tuplet 3/2 { g'4 a'4 b'4 } | a'2. g'4 | e'2 r8 c''8[ b'8 a'8] | b'4.( a'8 g'4. e'8 | d'8)[ d'8 d'8 d'8] b'8([ a'8~ a'8) g'8] | g'1~ | g'2. r4 \break | d''2~ \tuplet 3/2 { d''4 b'4 a'4 } | g'2 \tuplet 3/2 { g'4 a'4 b'4 } | a'2. g'4 | e'2 fis'4 e'4 | d'4. d'8 g'4 a'4 | b'4. b'8 c''4 b'4 | a'1~ | a'2. r4 \break | d''2~ \tuplet 3/2 { d''4 b'4 a'4 } | g'4. g'8 \tuplet 3/2 { g'4 a'4 b'4 } | a'2. g'4 | e'2 r8 c''8[ b'8 a'8] | b'4.( a'8 g'4. e'8 | d'8)[ d'8 d'8 d'8] b'8([ a'8~ a'8) g'8] | g'1~ | g'2. r4 \bar "|."
+  d'8[ b'8 a'8] | d'1~ | d'4 r8 g'8 \tuplet 3/2 { g'4 fis'4 e'4 } | g'4.( e'8) c'2~ | c'2 r8 c'8[ c''8 b'8] | e'1( | fis'4) r8 fis'8 fis'8[ fis'8 e'8 d'8] | b1~ \break | b2 r8 d'8[ b'8 a'8] | d'1~ | d'4 r8 g'8 \tuplet 3/2 { g'4 a'4 b'4 } | a'2. g'4 | e'2 r8 c''8[ b'8 a'8] | b'4.( a'8 g'4. e'8 | d'8)[ d'8 d'8 d'8] b'8( a'4) g'8 | g'1~ | g'2. r4 \break | d''2~ \tuplet 3/2 { d''4 b'4 a'4 } | g'2 \tuplet 3/2 { g'4 a'4 b'4 } | a'2. g'4 | e'2 fis'4 e'4 | d'4. d'8 g'4 a'4 | b'4. b'8 c''4 b'4 | a'1~ | a'2. r4 \break | d''2~ \tuplet 3/2 { d''4 b'4 a'4 } | g'4. g'8 \tuplet 3/2 { g'4 a'4 b'4 } | a'2. g'4 | e'2 r8 c''8[ b'8 a'8] | b'4.( a'8 g'4. e'8 | d'8)[ d'8 d'8 d'8] b'8( a'4) g'8 | g'1~ | g'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "God" "has" "a" "dream," _ "this" "is" "what" "He’s" "want" -- _ "ing." _ "God" "has" "a" "dream," _ "and" "we" "are" "part" "of" "it." _ "God" "has" "a" _ "dream..." -- "that" "we" "may" "be" "one" "with" "Him." "God" "has" "a" _ "dream..." -- _ _ _ "real" -- "ized" "in" _ "you" _ "and" "me!" _ "God," _ "you" "and" "me..." "a" "dwell" -- "ing" "place" "to" "be." "God" "in" "man," "and" "man" "in" "God:" "one" "en" -- "ti" -- "ty." _ "Now," _ "it’s" "my" "dream..." "my" "vi" -- "sion" "and" "life" "to" "be!" "God" "has" "a" _ "dream..." -- _ _ _ "real" -- "ised" "in" _ "you" _ "and" "me!" _
+  \set ignoreMelismata = ##t "God" "has" "a" "dream," _ "this" "is" "what" "He’s" "want" -- _ "ing." _ "God" "has" "a" "dream," _ "and" "we" "are" "part" "of" "it." _ "God" "has" "a" _ "dream..." -- "that" "we" "may" "be" "one" "with" "Him." "God" "has" "a" _ "dream..." -- _ _ _ "real" -- "ized" "in" _ "you" "and" "me!" _ "God," _ "you" "and" "me..." "a" "dwell" -- "ing" "place" "to" "be." "God" "in" "man," "and" "man" "in" "God:" "one" "en" -- "ti" -- "ty." _ "Now," _ "it’s" "my" "dream..." "my" "vi" -- "sion" "and" "life" "to" "be!" "God" "has" "a" _ "dream..." -- _ _ _ "real" -- "ised" "in" _ "you" "and" "me!" _
 }
 
 \score {

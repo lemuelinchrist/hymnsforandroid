@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  ees'8[ f'8 ees'8 f'8] ees'8[ f'8~ f'8 ees'8] | d'2 ees'2 | ees'8[ f'8 ees'8 f'8] ees'8[ f'8~ f'8 ees'8] | d'2 ees'2 \break | bes'2 c''2 | bes'4 g'4 bes'2 | bes'2 c''4 bes'4 | bes'4( g'4) f'4 g'8([ f'8)] \break | ees'4. ees'8 f'4 ees'8([ d'8)] | ees'2( f'4) g'8([ f'8)] | ees'4. ees'8 f'4 ees'8([ d'8)] | ees'2. r4 \bar "|."
+  ees'8[ f'8 ees'8 f'8] ees'8 f'4 ees'8 | d'2 ees'2 | ees'8[ f'8 ees'8 f'8] ees'8 f'4 ees'8 | d'2 ees'2 \break | bes'2 c''2 | bes'4 g'4 bes'2 | bes'2 c''4 bes'4 | bes'4( g'4) f'4 g'8([ f'8)] \break | ees'4. ees'8 f'4 ees'8([ d'8)] | ees'2( f'4) g'8([ f'8)] | ees'4. ees'8 f'4 ees'8([ d'8)] | ees'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "As" "the" "liv" -- "ing" "Fa" -- "ther" _ "has" "sent" "Me" "And" "I" "live" "be" -- "cause" "of" _ "the" "Fa" -- "ther," "So" "he" "who" "eats" "Me," "He" "al" -- "so" "shall" _ "live," "Shall" _ "live" "be" -- "cause" "of" _ "Me," _ _ "Shall" "live" "be" -- "cause" "of" _ "Me."
+  \set ignoreMelismata = ##t "As" "the" "liv" -- "ing" "Fa" -- "ther" "has" "sent" "Me" "And" "I" "live" "be" -- "cause" "of" "the" "Fa" -- "ther," "So" "he" "who" "eats" "Me," "He" "al" -- "so" "shall" _ "live," "Shall" _ "live" "be" -- "cause" "of" _ "Me," _ _ "Shall" "live" "be" -- "cause" "of" _ "Me."
 }
 
 \score {

@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  c''1 | a'2. c'4 | c''1 | a'1 | r4 g'8[ f'8] g'4. f'8 | d'8([ c'8~] c'2.) \break | r4 g'8[ f'8] g'4. f'8 | d'8([ c'8~] c'4) r8 f'8[ g'8 a'8] | bes'2~ bes'8[ bes'8] c''4 | g'1 \break | c''1 | a'2. c'4 | c''1 | a'1 | r4 g'8[ f'8] g'4. f'8 | d'8([ c'8~ c'8) c'8~] c'2 \break | r4 g'8[ f'8] g'4. f'8 | d'8([ c'8) c'8 c'8] r8 f'8[ g'8 a'8] | bes'1 | a'1 | f'1~ | f'1 \break | d''4^\markup { \box \bold "Chorus" } e''8[ c''8~] c''4. g'8 | bes'4 f'8[ a'8~] a'2 | bes'4 a'4 g'4 f'4 | g'4 d'8[ e'8~] e'2 \break | d'8[ f'8~] f'2 d'4 | c'8[ f'8~] f'4 a'4 d''4 | c''2. g'4 | f'2. r4 \bar "|."
+  c''1 | a'2. c'4 | c''1 | a'1 | r4 g'8[ f'8] g'4. f'8 | d'8([ c'8~] c'2.) \break | r4 g'8[ f'8] g'4. f'8 | d'8( c'4.) r8 f'8[ g'8 a'8] | bes'2~ bes'8[ bes'8] c''4 | g'1 \break | c''1 | a'2. c'4 | c''1 | a'1 | r4 g'8[ f'8] g'4. f'8 | d'8( c'4) c'8~ c'2 \break | r4 g'8[ f'8] g'4. f'8 | d'8([ c'8) c'8 c'8] r8 f'8[ g'8 a'8] | bes'1 | a'1 | f'1~ | f'1 \break | d''4 ^\markup { \box \bold "Chorus" } e''8[ c''8~] c''4. g'8 | bes'4 f'8[ a'8~] a'2 | bes'4 a'4 g'4 f'4 | g'4 d'8[ e'8~] e'2 \break | d'8 f'4.~ f'4 d'4 | c'8 f'4. a'4 d''4 | c''2. g'4 | f'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Je" -- "sus," "Lord" "Je" -- "sus!" "Lord," "You’re" "rich" "to" "all," _ _ "Un" -- "to" "those" "who" "call" _ _ "Your" "high" -- "est" "name" _ "a" -- "bove" "all." "Je" -- "sus," "Lord" "Je" -- "sus!" "Oh," "Your" "name" "most" "pre" -- _ _ _ "cious!" "Lord," "You" "are" "so" "glo" -- _ "ri" -- "ous!" "Lord," "You’re" "so" "mar" -- "vel" -- "ous!" _ \set stanza = "(C)" "High" -- "est" _ "name" "a" -- "bove" "all" _ "names!" "Call" "on" "Him" "and" "He" "will" "save." _ "Je" -- "sus," _ "Lord" "Je" -- "sus," _ "Oh" "most" "pre" -- "cious" "name!"
+  \set ignoreMelismata = ##t \set stanza = "1." "Je" -- "sus," "Lord" "Je" -- "sus!" "Lord," "You’re" "rich" "to" "all," _ _ "Un" -- "to" "those" "who" "call" _ "Your" "high" -- "est" "name" _ "a" -- "bove" "all." "Je" -- "sus," "Lord" "Je" -- "sus!" "Oh," "Your" "name" "most" "pre" -- _ _ "cious!" "Lord," "You" "are" "so" "glo" -- _ "ri" -- "ous!" "Lord," "You’re" "so" "mar" -- "vel" -- "ous!" _ \set stanza = "(C)" "High" -- "est" _ "name" "a" -- "bove" "all" _ "names!" "Call" "on" "Him" "and" "He" "will" "save." _ "Je" -- "sus," _ "Lord" "Je" -- "sus," "Oh" "most" "pre" -- "cious" "name!"
 }
 
 \score {

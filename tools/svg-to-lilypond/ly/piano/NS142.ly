@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 a'8[ a'8~] a'8[ g'8] f'4 | d'4 g'2. | r4 a'8[ a'8] a'8([ g'8)] f'4 | g'1 | r4 a'8[ a'8~] a'8[ g'8] f'4 | d'4 g'2. | r4 f'8[ f'8~(] f'8[ g'8)] a'4 | g'1 \break | r4 a'8[ a'8~] a'8[ g'8] f'4 | r4 bes'8[ bes'8~] bes'8[ a'8] g'4 | r4 a'8[ a'8] g'8([ f'8)] g'4 | \set Score.repeatCommands = #'((volta "1.")) f'1 \break \bar ":|." | \set Score.repeatCommands = #'((volta #f) (volta "2.")) f'2. f'8[ f'8] | \set Score.repeatCommands = #'((volta #f)) bes'4 bes'8[ bes'8~] bes'4. c''8 | bes'8[ a'8~ a'8 a'8~] a'2 | g'8[ g'8] g'4 f'4 g'4 \break | a'8([ g'8~ g'8) f'8~] f'4. f'8 | bes'4 bes'8[ bes'8~] bes'4. c''8 | bes'4 a'8[ a'8~] a'2 | r4 g'4 g'8([ f'8)] e'4 | f'1 \bar "|."
+  r4 a'8[ a'8~] a'8[ g'8] f'4 | d'4 g'2. | r4 a'8[ a'8] a'8([ g'8)] f'4 | g'1 | r4 a'8[ a'8~] a'8[ g'8] f'4 | d'4 g'2. | r4 f'8[ f'8~(] f'8[ g'8)] a'4 | g'1 \break | r4 a'8[ a'8~] a'8[ g'8] f'4 | r4 bes'8[ bes'8~] bes'8[ a'8] g'4 | r4 a'8[ a'8] g'8([ f'8)] g'4 | \set Score.repeatCommands = #'((volta "1.")) f'1 \break \bar ":|." | \set Score.repeatCommands = #'((volta #f) (volta "2.")) f'2. f'8[ f'8] | \set Score.repeatCommands = #'((volta #f)) bes'4 bes'8[ bes'8~] bes'4. c''8 | bes'8 a'4 a'8~ a'2 | g'8[ g'8] g'4 f'4 g'4 \break | a'8( g'4) f'8~ f'4. f'8 | bes'4 bes'8[ bes'8~] bes'4. c''8 | bes'4 a'8[ a'8~] a'2 | r4 g'4 g'8([ f'8)] e'4 | f'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "In" _ "noth" -- "ing" "be" "anx" -- "ious," "But" "in" "ev" -- _ "ery" -- "thing," "By" _ "prayer" "and" "pe" -- "ti" -- "tion" "With" _ "thanks" -- _ "giv" -- "ing," "Let" "your" _ "re" -- "quests," "let" "your" _ "re" -- "quests" "Be" "made" _ "known" "to" "God;" "God;" "And" "the" "peace" "of" "God," _ "Which" "sur" -- "pass" -- _ "es" _ "Ev" -- "ery" "man’s" "un" -- "der" -- _ "stand" -- _ "ing," _ "Will" "guard" "your" _ "hearts" "Will" "guard" "your" _ "thoughts" "In" _ "Christ" "Je" -- "sus."
+  \set ignoreMelismata = ##t \set stanza = "1." "In" _ "noth" -- "ing" "be" "anx" -- "ious," "But" "in" "ev" -- _ "ery" -- "thing," "By" _ "prayer" "and" "pe" -- "ti" -- "tion" "With" _ "thanks" -- _ "giv" -- "ing," "Let" "your" _ "re" -- "quests," "let" "your" _ "re" -- "quests" "Be" "made" _ "known" "to" "God;" "God;" "And" "the" "peace" "of" "God," _ "Which" "sur" -- "pass" -- "es" _ "Ev" -- "ery" "man’s" "un" -- "der" -- _ "stand" -- "ing," _ "Will" "guard" "your" _ "hearts" "Will" "guard" "your" _ "thoughts" "In" _ "Christ" "Je" -- "sus."
 }
 
 \score {

@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  fis'4 fis'4 fis'4. eis'16([ fis'16)] | g'8[ fis'8 eis'8 g'8] d'8[ a8 b8 d'8] \break | a'4 a'4 a'4. gis'16[ a'16] | b'8[ a'8 gis'8 a'8] fis'8[ a8 b8 d'8] \break | fis'4 fis'4 fis'4. eis'16([ fis'16)] | g'8[ fis'8 eis'8 fis'8] d'8[ d'8 cis'8 d'8] \break | fis'8([ e'8~ e'8) a8] fis'8([ e'8~ e'8) a8] | \set Score.repeatCommands = #'((volta "1.")) d'4 a4 b4 d'4 \bar ":|." | \set Score.repeatCommands = #'((volta #f) (volta "2.")) d'2. r4 \bar "|." \set Score.repeatCommands = #'((volta #f))
+  fis'4 fis'4 fis'4. eis'16([ fis'16)] | g'8[ fis'8 eis'8 g'8] d'8[ a8 b8 d'8] \break | a'4 a'4 a'4. gis'16[ a'16] | b'8[ a'8 gis'8 a'8] fis'8[ a8 b8 d'8] \break | fis'4 fis'4 fis'4. eis'16([ fis'16)] | g'8[ fis'8 eis'8 fis'8] d'8[ d'8 cis'8 d'8] \break | fis'8( e'4) a8 fis'8( e'4) a8 | \set Score.repeatCommands = #'((volta "1.")) d'4 a4 b4 d'4 \bar ":|." | \set Score.repeatCommands = #'((volta #f) (volta "2.")) d'2. r4 \bar "|." \set Score.repeatCommands = #'((volta #f))
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "Lives" "a" -- "gain!" "Our" _ "Je" -- "sus" "lives" "a" -- "gain." "(Oh," "yes," "He)" "Lives" "a" -- "gain!" "He" "as" -- "cend" -- "ed" "in" -- "to" "heav’n." "(A" -- "men," "He)" "Lives" "a" -- "gain!" "Our" _ "Je" -- "sus" "lives" "a" -- "gain," "So" "we" "must" "go" _ _ "and" "tell" _ _ "all" "men." "(tell" "them" "He...)" "men."
+  \set ignoreMelismata = ##t "Lives" "a" -- "gain!" "Our" _ "Je" -- "sus" "lives" "a" -- "gain." "(Oh," "yes," "He)" "Lives" "a" -- "gain!" "He" "as" -- "cend" -- "ed" "in" -- "to" "heav’n." "(A" -- "men," "He)" "Lives" "a" -- "gain!" "Our" _ "Je" -- "sus" "lives" "a" -- "gain," "So" "we" "must" "go" _ "and" "tell" _ "all" "men." "(tell" "them" "He...)" "men."
 }
 
 \score {

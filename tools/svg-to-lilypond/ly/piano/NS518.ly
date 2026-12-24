@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  gis'8 b'4.~ b'4 gis'8[ b'8] | b'2. gis'8[ b'8] | cis''2.~( cis''8[ b'8)] | b'2. r8 gis'8 \break | a'8[ gis'8] e'2 cis'8([ b8)] | b2. r8 b8 | cis'8 e'4. gis'4 fis'8([ e'8)] | fis'2. r8 e'8 \break | gis'8 b'4.~ b'4. cis''8 | cis''8 b'4.~ b'4. gis'8 | a'8[ gis'8~ gis'8 e'8~] e'4 cis'4 | b2. r8 b8 \break | cis'8[ e'8] e'2. | cis'8 e'4. e'4( dis'4) | e'1~ | e'2. r4 \bar "|."
+  gis'8 b'4.~ b'4 gis'8[ b'8] | b'2. gis'8[ b'8] | cis''2.~( cis''8[ b'8)] | b'2. r8 gis'8 \break | a'8[ gis'8] e'2 cis'8([ b8)] | b2. r8 b8 | cis'8 e'4. gis'4 fis'8([ e'8)] | fis'2. r8 e'8 \break | gis'8 b'4.~ b'4. cis''8 | cis''8 b'4.~ b'4. gis'8 | a'8 gis'4 e'8~ e'4 cis'4 | b2. r8 b8 \break | cis'8[ e'8] e'2. | cis'8 e'4. e'4( dis'4) | e'1~ | e'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "Si" -- "mon," _ "son" "of" "John," "Do" "you" "love" _ _ "me?" "He" "said" "to" "Him," "Yes" _ "Lord," "You" "know" "that" "I" "love" _ "You." "I" "love" "You," _ "I" "love" "You," _ "You" "know" "that" _ "I" _ "love" "You." "He" "said" "to" "him," "shep" -- "herd" "My" _ "sheep." _
+  \set ignoreMelismata = ##t "Si" -- "mon," _ "son" "of" "John," "Do" "you" "love" _ _ "me?" "He" "said" "to" "Him," "Yes" _ "Lord," "You" "know" "that" "I" "love" _ "You." "I" "love" "You," _ "I" "love" "You," _ "You" "know" "that" "I" _ "love" "You." "He" "said" "to" "him," "shep" -- "herd" "My" _ "sheep." _
 }
 
 \score {

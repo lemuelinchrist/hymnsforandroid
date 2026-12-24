@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  e'2 dis'8[ dis'8 cis'8 b8] | cis'4 e'4 dis'2~ | dis'2. r8 b8 \break | e'4 e'4 fis'4. fis'8 | gis'2. fis'8([ gis'8)] | a'4 gis'8([ fis'8)] gis'4. e'8 \break | a'4 gis'8([ fis'8)] \tuplet 3/2 { gis'4 fis'4 e'8([ gis'8)] } | fis'2. r8 b8 | e'4 e'4 fis'4. fis'8 \break | gis'2. fis'8([ gis'8)] | a'4 gis'8([ fis'8)] gis'4. e'8 | a'4 gis'8([ fis'8)] \tuplet 3/2 { gis'4 fis'4 e'8([ gis'8)] } \break | fis'2. r4 | e'2 fis'2 | gis'4.( a'16[ gis'16] fis'2 \break | fis'2) r8 e'8[ gis'8 b'8] | cis''4. cis''8 dis''4( cis''4) | b'4. a'8 a'8[ gis'8~ gis'8 e'8] \break | a'4. gis'8 \tuplet 3/2 { fis'4 e'4 fis'4 } | gis'4.( a'16[ gis'16)] fis'4 gis'8[ b'8] | cis''4. cis''8 dis''4( cis''4) \break | b'4. a'8 a'8[ gis'8~ gis'8 e'8] | a'4. gis'8 \tuplet 3/2 { fis'4 e'4 dis'4 } | e'2. r4 \bar "|."
+  e'2 dis'8[ dis'8 cis'8 b8] | cis'4 e'4 dis'2~ | dis'2. r8 b8 \break | e'4 e'4 fis'4. fis'8 | gis'2. fis'8([ gis'8)] | a'4 gis'8([ fis'8)] gis'4. e'8 \break | a'4 gis'8([ fis'8)] \tuplet 3/2 { gis'4 fis'4 e'8([ gis'8)] } | fis'2. r8 b8 | e'4 e'4 fis'4. fis'8 \break | gis'2. fis'8([ gis'8)] | a'4 gis'8([ fis'8)] gis'4. e'8 | a'4 gis'8([ fis'8)] \tuplet 3/2 { gis'4 fis'4 e'8([ gis'8)] } \break | fis'2. r4 | e'2 fis'2 | gis'4.( a'16[ gis'16] fis'2 \break | fis'2) r8 e'8[ gis'8 b'8] | cis''4. cis''8 dis''4( cis''4) | b'4. a'8 a'8 gis'4 e'8 \break | a'4. gis'8 \tuplet 3/2 { fis'4 e'4 fis'4 } | gis'4.( a'16[ gis'16)] fis'4 gis'8[ b'8] | cis''4. cis''8 dis''4( cis''4) \break | b'4. a'8 a'8 gis'4 e'8 | a'4. gis'8 \tuplet 3/2 { fis'4 e'4 dis'4 } | e'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "First" "Thes" -- "sa" -- "lo" -- "ni" -- "ans" "One:" -- "Nine:" _ "For" "they" "them" -- "selves" "re" -- "port" "con" -- _ "cern" -- "ing" _ "us" "what" "kind" "of" _ "en" -- "trance" "we" _ "had," "For" "they" "them" -- "selves" "re" -- "port" "con" -- _ "cern" -- "ing" _ "us" "what" "kind" "of" _ "en" -- "trance" "we" _ "had" "to" -- "ward" "you" _ _ _ _ "and" "how" "you" "turned" "to" "God" _ "from" "the" "i" -- "dols" _ "to" "serve" "a" "liv" -- "ing" "and" "true" _ _ "God," "how" "you" "turned" "to" "God" _ "from" "the" "i" -- "dols" _ "to" "serve" "a" "liv" -- "ing," "true" "God."
+  \set ignoreMelismata = ##t "First" "Thes" -- "sa" -- "lo" -- "ni" -- "ans" "One:" -- "Nine:" _ "For" "they" "them" -- "selves" "re" -- "port" "con" -- _ "cern" -- "ing" _ "us" "what" "kind" "of" _ "en" -- "trance" "we" _ "had," "For" "they" "them" -- "selves" "re" -- "port" "con" -- _ "cern" -- "ing" _ "us" "what" "kind" "of" _ "en" -- "trance" "we" _ "had" "to" -- "ward" "you" _ _ _ _ "and" "how" "you" "turned" "to" "God" _ "from" "the" "i" -- "dols" "to" "serve" "a" "liv" -- "ing" "and" "true" _ _ "God," "how" "you" "turned" "to" "God" _ "from" "the" "i" -- "dols" "to" "serve" "a" "liv" -- "ing," "true" "God."
 }
 
 \score {

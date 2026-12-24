@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  c'4 d'4 | ees'2 ees'4. f'8 | g'4 bes'4 c'4 d'4 | ees'4. d'8 ees'8[ f'8~ f'8 g'8~] \break | g'2 g'4 bes'4 | c''2 c''4. bes'8 | c''8 bes'4. g'4 f'4 | g'4 g'4 g'8[ f'8~ f'8 g'8~] \break | g'2 g'4 g'4 | c''2 c''4. bes'8 | g'4 g'4 f'4 g'4 | aes'4. g'8 f'4 ees'4 \break | c'2 c'4 ees'4 | f'2 f'4. ees'8 | f'8 g'4. f'4 ees'4 | c'4 c'4 c'8[ bes8~ bes8 c'8~] | c'1 \break | r4^\markup { \box \bold "Chorus" } c'4 c'4 c''4 | c''2. c''4 | bes'4 aes'8[ g'8~] g'4 f'4 | f'4 g'8[ g'8~] g'2 \break | r2 c'4 c''4 | c''4 c''8[ c''8~] c''4 c''4 | d''4 c''8[ bes'8~] bes'4 c''4 | c''1 \break | r2 c''4 c''4 | c''2 c''4. c''8 | bes'4 aes'4 g'4 f'4 | f'4. g'8 g'2 \break | r2 g'4 g'4 | g'4 f'8[ ees'8~] ees'4 d'4 | g'4 f'4 ees'4 d'4 | c'1 \bar "|."
+  c'4 d'4 | ees'2 ees'4. f'8 | g'4 bes'4 c'4 d'4 | ees'4. d'8 ees'8 f'4 g'8~ \break | g'2 g'4 bes'4 | c''2 c''4. bes'8 | c''8 bes'4. g'4 f'4 | g'4 g'4 g'8 f'4 g'8~ \break | g'2 g'4 g'4 | c''2 c''4. bes'8 | g'4 g'4 f'4 g'4 | aes'4. g'8 f'4 ees'4 \break | c'2 c'4 ees'4 | f'2 f'4. ees'8 | f'8 g'4. f'4 ees'4 | c'4 c'4 c'8 bes4 c'8~ | c'1 \break | r4 ^\markup { \box \bold "Chorus" } c'4 c'4 c''4 | c''2. c''4 | bes'4 aes'8[ g'8~] g'4 f'4 | f'4 g'8[ g'8~] g'2 \break | r2 c'4 c''4 | c''4 c''8[ c''8~] c''4 c''4 | d''4 c''8[ bes'8~] bes'4 c''4 | c''1 \break | r2 c''4 c''4 | c''2 c''4. c''8 | bes'4 aes'4 g'4 f'4 | f'4. g'8 g'2 \break | r2 g'4 g'4 | g'4 f'8[ ees'8~] ees'4 d'4 | g'4 f'4 ees'4 d'4 | c'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "In" "the" "womb" "of" "the" "morn" -- "ing," "I" "will" "come" "to" "You," "O" _ "Lord;" _ "I’ll" "be" "dew," "so" "re" -- "fresh" -- "ing," "as" "I" "eat" "You" "in" "Your" _ "Word." _ "And" "my" "praise" "and" "my" "call" -- "ing," "fruit" "of" "lips," "will" "strength" -- "en" "You;" "Drink" -- "ing" "you," "liv" -- "ing" "wa" -- "ter," "You," "my" "Lord," "are" "wa" -- _ "tered," "too." _ \set stanza = "(C)" "Lift" "up" "Your" "head," "as" -- "cend" -- "ed" _ "Christ," "in" "vic" -- "to" -- "ry!" _ "I’m" "a" "vol" -- "un" -- "teer" _ "come" "un" -- "to" "You" _ "to" "eat!" "From" "the" "womb" "of" "the" "morn" -- "ing" "I’m" "re" -- "born" "to" "be" "One" "who" "o" -- "ver" -- _ "comes" "in" "You" "tri" -- "um" -- "phant" -- "ly!"
+  \set ignoreMelismata = ##t \set stanza = "1." "In" "the" "womb" "of" "the" "morn" -- "ing," "I" "will" "come" "to" "You," "O" "Lord;" _ "I’ll" "be" "dew," "so" "re" -- "fresh" -- "ing," "as" "I" "eat" "You" "in" "Your" "Word." _ "And" "my" "praise" "and" "my" "call" -- "ing," "fruit" "of" "lips," "will" "strength" -- "en" "You;" "Drink" -- "ing" "you," "liv" -- "ing" "wa" -- "ter," "You," "my" "Lord," "are" "wa" -- "tered," "too." _ \set stanza = "(C)" "Lift" "up" "Your" "head," "as" -- "cend" -- "ed" _ "Christ," "in" "vic" -- "to" -- "ry!" _ "I’m" "a" "vol" -- "un" -- "teer" _ "come" "un" -- "to" "You" _ "to" "eat!" "From" "the" "womb" "of" "the" "morn" -- "ing" "I’m" "re" -- "born" "to" "be" "One" "who" "o" -- "ver" -- _ "comes" "in" "You" "tri" -- "um" -- "phant" -- "ly!"
 }
 
 \score {

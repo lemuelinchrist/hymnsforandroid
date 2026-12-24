@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  b8 | d'8[ d'8 d'8 g'8~] g'8[ d'8~ d'8 d'8] | e'8[ d'8 c'8 d'8~] d'4. g'8 \break | a'8[ a'8 b'8 c''8~] c''8[ b'8~ b'8 a'8] | g'8[ g'8 fis'8 g'8~] g'4. r8 | r1 \break | d'4 d'4 e'4 fis'4 | a'8 g'4.~ g'4 r4 \bar "|."
+  b8 | d'8[ d'8 d'8 g'8~] g'8 d'4 d'8 | e'8[ d'8 c'8 d'8~] d'4. g'8 \break | a'8[ a'8 b'8 c''8~] c''8 b'4 a'8 | g'8[ g'8 fis'8 g'8~] g'4. r8 | r1 \break | d'4 d'4 e'4 fis'4 | a'8 g'4.~ g'4 r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,11 +58,11 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "We" "rush" "through" "the" "door" _ "and" _ "there’s" "so" "much" "to" "say," _ "But" "Mom’s" "on" "the" "bed" _ "and" _ "she" "looks" "kind" "of" "gray." _ "This" "is" "when" "we’re" "qui" -- "et." _
+  \set ignoreMelismata = ##t \set stanza = "1." "We" "rush" "through" "the" "door" _ "and" "there’s" "so" "much" "to" "say," _ "But" "Mom’s" "on" "the" "bed" _ "and" "she" "looks" "kind" "of" "gray." _ "This" "is" "when" "we’re" "qui" -- "et." _
 }
 
 verseTwo = \lyricmode {
-  \set ignoreMelismata = ##t _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ "Shhhhh..." _ _ _ _ _ _ _
+  \set ignoreMelismata = ##t _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ "Shhhhh..." _ _ _ _ _ _ _
 }
 
 \score {

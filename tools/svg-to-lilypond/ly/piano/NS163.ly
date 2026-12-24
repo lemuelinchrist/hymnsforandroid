@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  g'4 g'4 | b'4. b'8 a'4 g'4 | b'2 a'4 g'4 | a'4. b'8 a'4 g'4 \break | e'2 e'4 g'4 | a'4. b'8 a'4 g'4 | e'8([ d'8~ d'8) d'8] e'4 g'4 | a'1~ \break | a'4 r8 g'8 g'4 g'4 | b'4. b'8 a'4 g'4 | b'4. b'8 a'4 g'4 | a'4. b'8 a'4 g'4 \break | e'2 e'4 g'4 | a'4. b'8 a'4 g'4 | e'8([ d'8~ d'8) d'8] e'4 g'4 | g'1~ | g'2 r2 \bar "|."
+  g'4 g'4 | b'4. b'8 a'4 g'4 | b'2 a'4 g'4 | a'4. b'8 a'4 g'4 \break | e'2 e'4 g'4 | a'4. b'8 a'4 g'4 | e'8( d'4) d'8 e'4 g'4 | a'1~ \break | a'4 r8 g'8 g'4 g'4 | b'4. b'8 a'4 g'4 | b'4. b'8 a'4 g'4 | a'4. b'8 a'4 g'4 \break | e'2 e'4 g'4 | a'4. b'8 a'4 g'4 | e'8( d'4) d'8 e'4 g'4 | g'1~ | g'2 r2 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "If" "you" "wish" "to" "find" "the" "Lord," "Do" "not" "seek" "Him" "in" "the" "world," "For" "the" "world" "is" "not" "the" "place" _ _ "in" "which" "He" "dwells." _ "In" "which" "He" "dwells," "in" "which" "He" "dwells," "In" "which" "He" "dwells," "in" "which" "He" "dwells," "For" "the" "world" "is" "not" "the" _ "place" _ "in" "which" "He" "dwells." _
+  \set ignoreMelismata = ##t \set stanza = "1." "If" "you" "wish" "to" "find" "the" "Lord," "Do" "not" "seek" "Him" "in" "the" "world," "For" "the" "world" "is" "not" "the" "place" _ "in" "which" "He" "dwells." _ "In" "which" "He" "dwells," "in" "which" "He" "dwells," "In" "which" "He" "dwells," "in" "which" "He" "dwells," "For" "the" "world" "is" "not" "the" _ "place" "in" "which" "He" "dwells." _
 }
 
 \score {

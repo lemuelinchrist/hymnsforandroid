@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  ees'8 | g'8[ bes'8~ bes'8 bes'8~] bes'4 r8 ees'8 | f'8[ bes'8~ bes'8 g'8~] g'4 r8 ees'8 \break | aes'4 bes'8[ g'8~] g'4 ees'8[ g'8] | f'8[ ees'8~ ees'8 ees'8~] ees'4 r8 ees'8 | c''8[ ees''8~ ees''8 bes'8~] bes'4 g'4 \break | f'4 bes'8[ g'8~] g'4 r8 ees'8 | aes'8[ g'8~ g'8 g'8~] g'4 ees'8([ g'8)] \break | f'8[ ees'8~ ees'8 ees'8~] ees'8 r8 ees'4^\markup { \box \bold "Chorus" } | c''4. bes'8~ bes'4 g'8[ f'8~] \break | f'2. r8 ees'8 | aes'4 bes'8[ g'8~] g'4 bes'4 | d''8[ ees''8~ ees''8 bes'8~] bes'8 r8 ees'4 \break | c''4. bes'8~ bes'4 g'8[ f'8~] | f'2. r8 ees'8 | aes'8[ g'8~ g'8 g'8~] g'4 r8 ees'8 | f'8[ ees'8~ ees'8 ees'8~] ees'2 \bar "|."
+  ees'8 | g'8 bes'4 bes'8~ bes'4 r8 ees'8 | f'8 bes'4 g'8~ g'4 r8 ees'8 \break | aes'4 bes'8[ g'8~] g'4 ees'8[ g'8] | f'8 ees'4 ees'8~ ees'4 r8 ees'8 | c''8 ees''4 bes'8~ bes'4 g'4 \break | f'4 bes'8[ g'8~] g'4 r8 ees'8 | aes'8 g'4 g'8~ g'4 ees'8([ g'8)] \break | f'8 ees'4 ees'8~ ees'8 r8 ees'4 ^\markup { \box \bold "Chorus" } | c''4. bes'8~ bes'4 g'8[ f'8~] \break | f'2. r8 ees'8 | aes'4 bes'8[ g'8~] g'4 bes'4 | d''8 ees''4 bes'8~ bes'8 r8 ees'4 \break | c''4. bes'8~ bes'4 g'8[ f'8~] | f'2. r8 ees'8 | aes'8 g'4 g'8~ g'4 r8 ees'8 | f'8 ees'4 ees'8~ ees'2 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "A" "stand" -- "ing" _ "sheaf," _ "A" "shin" -- "ing" _ "star." _ "My" "dream" "re" -- "veals" _ "Who" "God’s" "peo" -- "ple" _ "are." _ "We’re" "full" "of" _ "light," _ "And" "life" "di" -- "vine," _ "We" "live" "in" _ "Christ," _ "In" _ "us" "He" _ "shines." _ \set stanza = "(C)" "A" "“mas" -- "ter" _ "of" "dreams,”" _ "I" "choose" "to" "live" _ "in" "what" "I’ve" _ "seen." _ "For" "Christ" "in" _ "me" _ "beams," "A" "shin" -- "ing" _ "star," _ "a" "liv" -- "ing" _ "sheaf." _
+  \set ignoreMelismata = ##t \set stanza = "1." "A" "stand" -- "ing" "sheaf," _ "A" "shin" -- "ing" "star." _ "My" "dream" "re" -- "veals" _ "Who" "God’s" "peo" -- "ple" "are." _ "We’re" "full" "of" "light," _ "And" "life" "di" -- "vine," _ "We" "live" "in" "Christ," _ "In" _ "us" "He" "shines." _ \set stanza = "(C)" "A" "“mas" -- "ter" _ "of" "dreams,”" _ "I" "choose" "to" "live" _ "in" "what" "I’ve" "seen." _ "For" "Christ" "in" _ "me" _ "beams," "A" "shin" -- "ing" "star," _ "a" "liv" -- "ing" "sheaf." _
 }
 
 \score {

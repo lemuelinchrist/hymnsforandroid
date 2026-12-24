@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 e'8[ e'8] e'4 g'4 | d'1 | r4 a'4 a'4. g'8 | g'8[ e'8~ e'8 d'8~] d'2 \break | r4 e'4 e'4 g'4 | g'4. f'8~ f'8[ e'8~ e'8 e'8] | e'8[ f'8~ f'8 c'8~(] c'2~ | c'1) \break | r4 e'8[ e'8] e'4 g'4 | d'1 | r4 a'4 a'4. g'8 | g'8[ e'8~ e'8 d'8~] d'2 \break | r4 e'4 e'4 g'4 | g'4. f'8~ f'8[ e'8~ e'8 e'8] | e'8[ f'8~ f'8 c'8~(] c'2~ | c'1) \break | r4 a'8[ a'8] a'4 c''8[ b'8~(] | b'8 g'4.~ g'2) | r4 a'8[ a'8] a'4 g'8[ g'8~] | g'1 \break | r4 f'8[ f'8] f'4 e'8[ d'8~] | d'2. c'4 | e'8 g'4.~( g'2~ | g'1) \break | r4 f'8[ f'8] f'4. e'8 | e'8[ d'8~ d'8 d'8~] d'2 | r4 e'8[ e'8] e'4. d'8 | d'8[ c'8~ c'8 c'8~] c'2 \break | r4 c'8[ c'8] c'4 e'4 | d'4. d'8 d'4 c'4 | c'1~ | c'1 \bar "|."
+  r4 e'8[ e'8] e'4 g'4 | d'1 | r4 a'4 a'4. g'8 | g'8 e'4 d'8~ d'2 \break | r4 e'4 e'4 g'4 | g'4. f'8~ f'8 e'4 e'8 | e'8 f'4 c'8~( c'2~ | c'1) \break | r4 e'8[ e'8] e'4 g'4 | d'1 | r4 a'4 a'4. g'8 | g'8 e'4 d'8~ d'2 \break | r4 e'4 e'4 g'4 | g'4. f'8~ f'8 e'4 e'8 | e'8 f'4 c'8~( c'2~ | c'1) \break | r4 a'8[ a'8] a'4 c''8[ b'8~(] | b'8 g'4.~ g'2) | r4 a'8[ a'8] a'4 g'8[ g'8~] | g'1 \break | r4 f'8[ f'8] f'4 e'8[ d'8~] | d'2. c'4 | e'8 g'4.~( g'2~ | g'1) \break | r4 f'8[ f'8] f'4. e'8 | e'8 d'4 d'8~ d'2 | r4 e'8[ e'8] e'4. d'8 | d'8 c'4 c'8~ c'2 \break | r4 c'8[ c'8] c'4 e'4 | d'4. d'8 d'4 c'4 | c'1~ | c'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "Peace" "I" "leave" "with" "you;" "My" "peace" "I" "give" "to" _ "you;" _ "Not" "as" "the" "world" "gives" _ "do" _ "I" "give" "to" _ "you." _ _ "Peace" "I" "leave" "with" "you;" "My" "peace" "I" "give" "to" _ "you;" _ "Not" "as" "the" "world" "gives" _ "do" _ "I" "give" "to" _ "you." _ _ "Do" "not" "let" "your" "heart," _ _ _ "Do" "not" "let" "your" "heart," _ "Do" "not" "let" "your" "heart" _ "be" "trou" -- "bled," _ _ "Nei" -- "ther" "let" "it" "be" "a" -- _ _ "fraid," "Nei" -- "ther" "let" "it" "be" "a" -- _ _ "fraid." "Peace" "I" "leave" "with" "you," "I" "give" "to" "you." _
+  \set ignoreMelismata = ##t "Peace" "I" "leave" "with" "you;" "My" "peace" "I" "give" "to" "you;" _ "Not" "as" "the" "world" "gives" _ "do" "I" "give" "to" "you." _ _ "Peace" "I" "leave" "with" "you;" "My" "peace" "I" "give" "to" "you;" _ "Not" "as" "the" "world" "gives" _ "do" "I" "give" "to" "you." _ _ "Do" "not" "let" "your" "heart," _ _ _ "Do" "not" "let" "your" "heart," _ "Do" "not" "let" "your" "heart" _ "be" "trou" -- "bled," _ _ "Nei" -- "ther" "let" "it" "be" "a" -- _ "fraid," "Nei" -- "ther" "let" "it" "be" "a" -- _ "fraid." "Peace" "I" "leave" "with" "you," "I" "give" "to" "you." _
 }
 
 \score {

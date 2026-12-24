@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  d'8 \bar ".|:" | g'4. g'8[ a'8 b'8] | e'8 e'4 r8 fis'8[ g'8] \break | c'8 c'4 r8 d'8[ e'8] | e'8 d'4~ d'4 d'8 | g'4. g'8[ a'8 b'8] \break | e'8 e'4 r8 fis'8[ g'8] | c'8 c'4 r8 d'8[ e'8] \break | e'8 d'4~ d'4 d'8^\markup { \box \bold "Chorus" } | b'4. b'8[ c''8 d''8] | g'8[ g'8 g'8~] g'8[ a'8 b'8] \break | e'8[ e'8 e'8] e'8([ a'8) g'8] | fis'8[ fis'8 fis'8~] fis'4 d'8 | b'4. b'8[ c''8 d''8] \break | g'8[ g'8 g'8~] g'8[ a'8 b'8] | e'8[ e'8 e'8~] e'8[ a'8 g'8] | \set Score.repeatCommands = #'((volta "1.")) fis'8[ fis'8 fis'8~] fis'4 d'8 \break \bar ":|." | \set Score.repeatCommands = #'((volta #f) (volta "2.")) fis'8[ fis'8 fis'8~] fis'4 fis'8 | e'2. | fis'4. fis'4. | g'2.~ | g'4. r4 r8 \bar "|." \set Score.repeatCommands = #'((volta #f))
+  d'8 \bar ".|:" | g'4. g'8[ a'8 b'8] | e'8 e'4 r8 fis'8[ g'8] \break | c'8 c'4 r8 d'8[ e'8] | e'8 d'4~ d'4 d'8 | g'4. g'8[ a'8 b'8] \break | e'8 e'4 r8 fis'8[ g'8] | c'8 c'4 r8 d'8[ e'8] \break | e'8 d'4~ d'4 d'8 ^\markup { \box \bold "Chorus" } | b'4. b'8[ c''8 d''8] | g'8[ g'8 g'8~] g'8[ a'8 b'8] \break | e'8[ e'8 e'8] e'8([ a'8) g'8] | fis'8[ fis'8 fis'8~] fis'4 d'8 | b'4. b'8[ c''8 d''8] \break | g'8[ g'8 g'8~] g'8[ a'8 b'8] | e'8[ e'8 e'8~] e'8[ a'8 g'8] | \set Score.repeatCommands = #'((volta "1.")) fis'8[ fis'8 fis'8~] fis'4 d'8 \break \bar ":|." | \set Score.repeatCommands = #'((volta #f) (volta "2.")) fis'8[ fis'8 fis'8~] fis'4 fis'8 | e'2. | fis'4. fis'4. | g'2.~ | g'4. r4. \bar "|." \set Score.repeatCommands = #'((volta #f))
 }
 
 harmonies = \chordmode {

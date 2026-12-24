@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  e'4. f'8 g'4 c''4 | g'4 f'4 e'4 c'4 | a'4. a'8 b'4 b'8[ b'8] | c''4 c''4 d''4 g'4 \break | r4 c''8[ b'8] a'8[ g'8] g'4 | e'4 d'4 c'4 r8 c'8 | c'4. e'8 d'4. c'8 \break | c'2. r8 c'8^\markup { \box \bold "Chorus" } | a'8[ a'8~ a'8 g'8~] g'4 f'8[ e'8] | d'8[ g'8~ g'8 e'8~] e'4. c'8 | a'8[ g'8 f'8 g'8~] g'8[ f'8 e'8 c'8] \break | d'4 g'8[ g'8~] g'4. c'8 | f'8[ f'8 f'8 g'8~] g'8[ g'8~ g'8 a'8~] | a'8[ e'8~ e'8 c'8~] c'8 a4. \break | a8[ b8 c'8 d'8~] d'8[ d'8~ d'8 c'8~] | c'1 \bar "|."
+  e'4. f'8 g'4 c''4 | g'4 f'4 e'4 c'4 | a'4. a'8 b'4 b'8[ b'8] | c''4 c''4 d''4 g'4 \break | r4 c''8[ b'8] a'8[ g'8] g'4 | e'4 d'4 c'4 r8 c'8 | c'4. e'8 d'4. c'8 \break | c'2. r8 c'8 ^\markup { \box \bold "Chorus" } | a'8 a'4 g'8~ g'4 f'8[ e'8] | d'8 g'4 e'8~ e'4. c'8 | a'8[ g'8 f'8 g'8~] g'8[ f'8 e'8 c'8] \break | d'4 g'8[ g'8~] g'4. c'8 | f'8[ f'8 f'8 g'8~] g'8 g'4 a'8~ | a'8 e'4 c'8~ c'8 a4. \break | a8[ b8 c'8 d'8~] d'8 d'4 c'8~ | c'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Lord," "You" "made" "a" "spir" -- "it" "in" "us" "To" "ful" -- "fill" "Your" "e" -- "ter" -- "nal" "pur" -- "pose!" "Lord," "Your" "Spir" -- "it" "now" "lives" "in" "us," "Dis" -- "pens" -- "ing" "life" "to" "us!" \set stanza = "(C)" "The" "Spir" -- "it" _ "has" _ "ev" -- "ery" -- "thing" "we" _ _ "need," "Es" -- "sen" -- "tial" "and" "al" -- _ "so" "e" -- "co" -- "nom" -- "i" -- "cal!" _ "Who" -- "ev" -- "er" "be" -- "lieves" _ "can" _ "go" _ "to" _ "Him" _ "And" "drink" "of" "the" "one" _ "Spir" -- _ "it!" _
+  \set ignoreMelismata = ##t \set stanza = "1." "Lord," "You" "made" "a" "spir" -- "it" "in" "us" "To" "ful" -- "fill" "Your" "e" -- "ter" -- "nal" "pur" -- "pose!" "Lord," "Your" "Spir" -- "it" "now" "lives" "in" "us," "Dis" -- "pens" -- "ing" "life" "to" "us!" \set stanza = "(C)" "The" "Spir" -- "it" "has" _ "ev" -- "ery" -- "thing" "we" _ "need," "Es" -- "sen" -- "tial" "and" "al" -- _ "so" "e" -- "co" -- "nom" -- "i" -- "cal!" _ "Who" -- "ev" -- "er" "be" -- "lieves" _ "can" "go" _ "to" "Him" _ "And" "drink" "of" "the" "one" _ "Spir" -- "it!" _
 }
 
 \score {

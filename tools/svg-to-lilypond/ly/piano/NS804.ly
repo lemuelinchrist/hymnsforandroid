@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 g'4 g'4 a'8[ g'8~] | g'8[ e'8~ e'8 d'8~] d'8[ c'8~ c'8 d'8~] | d'1~ | d'1 \break | r4 f'4 f'4 g'8[ f'8~] | f'8[ d'8~ d'8 c'8~] c'8[ d'8~ d'8 e'8~] | e'1~ | e'1 \break | r4 g'4 g'4 a'8[ g'8~] | g'8[ e'8~ e'8 d'8~] d'8[ c'8~ c'8 d'8~] | d'2 e'2 \break | f'4 f'4 e'4 d'8[ b8~] | b1~ | b8 r8 d'4 c'4 b8[ c'8~] | c'1~ | c'1 \break | r4 c''4 c''4 d''8[ c''8~] | c''8[ b'8~ b'8 a'8~] a'8[ c''8~ c''8 c''8~(] | c''1~ | c''2~ c''8[ b'8 a'8 g'8] \break | g'4) g'4 g'4 a'8[ g'8~] | g'8[ f'8~ f'8 e'8~] e'8[ g'8~ g'8 g'8~] | g'1~ | g'1 \break | r4 c''4 c''4 d''8[ c''8~] | c''8[ b'8~ b'8 a'8~] a'8[ c''8~ c''8 c''8~] | c''2 b'2 \break | a'4 a'4 g'4 f'8[ e'8~] | e'1 | \set Score.repeatCommands = #'((volta "1.")) r4 c'8[ c'8~] c'8[ e'8~ e'8 d'8~] | d'1~ | d'1 \break \bar ":|." | \set Score.repeatCommands = #'((volta #f) (volta "2.")) r4 c'8[ c'8~] c'8[ e'8~ e'8 d'8~] | d'1 | r4 d'4 c'4 b8[ c'8~] | c'1~ | c'1 \bar "|." \set Score.repeatCommands = #'((volta #f))
+  r4 g'4 g'4 a'8[ g'8~] | g'8 e'4 d'8~ d'8 c'4 d'8~ | d'1~ | d'1 \break | r4 f'4 f'4 g'8[ f'8~] | f'8 d'4 c'8~ c'8 d'4 e'8~ | e'1~ | e'1 \break | r4 g'4 g'4 a'8[ g'8~] | g'8 e'4 d'8~ d'8 c'4 d'8~ | d'2 e'2 \break | f'4 f'4 e'4 d'8[ b8~] | b1~ | b8 r8 d'4 c'4 b8[ c'8~] | c'1~ | c'1 \break | r4 c''4 c''4 d''8[ c''8~] | c''8 b'4 a'8~ a'8 c''4 c''8~( | c''1~ | c''2~ c''8[ b'8 a'8 g'8] \break | g'4) g'4 g'4 a'8[ g'8~] | g'8 f'4 e'8~ e'8 g'4 g'8~ | g'1~ | g'1 \break | r4 c''4 c''4 d''8[ c''8~] | c''8 b'4 a'8~ a'8 c''4 c''8~ | c''2 b'2 \break | a'4 a'4 g'4 f'8[ e'8~] | e'1 | \set Score.repeatCommands = #'((volta "1.")) r4 c'8[ c'8~] c'8 e'4 d'8~ | d'1~ | d'1 \break \bar ":|." | \set Score.repeatCommands = #'((volta #f) (volta "2.")) r4 c'8[ c'8~] c'8 e'4 d'8~ | d'1 | r4 d'4 c'4 b8[ c'8~] | c'1~ | c'1 \bar "|." \set Score.repeatCommands = #'((volta #f))
 }
 
 harmonies = \chordmode {
@@ -58,11 +58,11 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "I" "love" "the" "Lord," _ "He" _ "is" _ "my" _ _ "strength," _ "I" "love" "the" "Lord," _ "Je" -- _ "sus," _ "my" _ "drink;" _ _ "I" "love" "the" "Lord" _ "what" -- _ "ev" -- _ "er" _ "oth" -- _ "ers" "think," "I" "love" "the" "Lord," _ _ "He" "is" "my" _ "strength." _ "I" "love" "the" "Lord" _ "be" -- _ _ "cause" "He" _ "hears," _ _ _ _ _ _ _ "I" "love" "the" "Lord," _ "I" _ "know" _ "He" _ "cares;" _ _ "I" "love" "the" "Lord" _ "e" -- _ "ven" _ _ "through" "man" -- _ "y" "tears," "I" "love" "the" "Lord," _ "be" -- _ "cause" "He" _ "hears." _ _ "so" "ver" -- _ "y" _ "much!" _ "I" "love" "You," "Lord." _ _
+  \set ignoreMelismata = ##t \set stanza = "1." "I" "love" "the" "Lord," _ "He" "is" _ "my" _ "strength," _ "I" "love" "the" "Lord," _ "Je" -- "sus," _ "my" "drink;" _ _ "I" "love" "the" "Lord" _ "what" -- "ev" -- _ "er" "oth" -- _ "ers" "think," "I" "love" "the" "Lord," _ _ "He" "is" "my" _ "strength." _ "I" "love" "the" "Lord" _ "be" -- _ "cause" "He" "hears," _ _ _ _ _ _ _ "I" "love" "the" "Lord," _ "I" "know" _ "He" "cares;" _ _ "I" "love" "the" "Lord" _ "e" -- "ven" _ "through" "man" -- _ "y" "tears," "I" "love" "the" "Lord," _ "be" -- _ "cause" "He" "hears." _ _ "so" "ver" -- _ "y" "much!" _ "I" "love" "You," "Lord." _ _
 }
 
 verseTwo = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "2." "I" "love," "You" "Lord," _ "I" _ "love" _ "Your" _ "words," _ _ "Your" "words," "the" "sweet" -- _ "est" _ "ev" -- _ "er" _ "heard;" _ _ "To" "turn" "a" -- "way" _ "from" _ "You" _ "would" _ "be" _ "ab" -- "surd," "I" "love" "You" "Lord," _ _ "I" "love" "Your" "words." _ _ "I" "love" "You," "Lord," _ "so" _ "ver" -- _ "y" _ "much," _ _ _ _ _ _ _ "I" "love" "You," "Lord," _ "I" _ "love" _ "Your" _ "touch;" _ _ "All" "oth" -- "er" "loves," _ "Your" _ "love" _ "will" _ "sure" -- _ "ly" "crush," "I" "love" "You," "Lord," _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+  \set ignoreMelismata = ##t \set stanza = "2." "I" "love," "You" "Lord," _ "I" "love" _ "Your" "words," _ _ "Your" "words," "the" "sweet" -- _ "est" "ev" -- _ "er" "heard;" _ _ "To" "turn" "a" -- "way" _ "from" "You" _ "would" "be" _ "ab" -- "surd," "I" "love" "You" "Lord," _ _ "I" "love" "Your" "words." _ _ "I" "love" "You," "Lord," _ "so" "ver" -- _ "y" "much," _ _ _ _ _ _ _ "I" "love" "You," "Lord," _ "I" "love" _ "Your" "touch;" _ _ "All" "oth" -- "er" "loves," _ "Your" "love" _ "will" "sure" -- _ "ly" "crush," "I" "love" "You," "Lord," _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 }
 
 \score {

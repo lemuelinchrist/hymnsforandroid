@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  g'8[ d'8] r8 g'8 a'8[ g'8] r8 fis'8 | g'8[ g'8] r8 g'8 e'4 fis'4 \break | g'8[ g'8] r8 g'8 a'8[ g'8] r8 fis'8 | g'8[ g'8] r8 g'8 b'4 d''4 | c''8[ c''8 b'8 b'8] a'8[ a'8 g'8 g'8] \break | fis'8[ g'8 a'8 g'8] fis'8[ e'8 fis'8 d'8] | e'2 g'4 r4 | fis'4 g'4 a'8[ d''8~ d''8 d'8] \break | g'8[ d'8] r8 g'8 a'8[ g'8] r8 fis'8 | g'8[ g'8] r8 g'8 e'4 fis'4 | g'8[ g'8] r8 g'8 a'8[ g'8] r8 fis'8 \break | g'8[ g'8] r8 g'8 b'4 d''4 | b'8[ b'8 g'8 a'8] b'8[ a'8 g'8 a'8] \break | b'8[ b'8 g'8 b'8] d''8[ c''8 b'8 d''8] | r4 c''8[ b'8] a'8 d''4. | g'2. r4 \bar "|."
+  g'8[ d'8] r8 g'8 a'8[ g'8] r8 fis'8 | g'8[ g'8] r8 g'8 e'4 fis'4 \break | g'8[ g'8] r8 g'8 a'8[ g'8] r8 fis'8 | g'8[ g'8] r8 g'8 b'4 d''4 | c''8[ c''8 b'8 b'8] a'8[ a'8 g'8 g'8] \break | fis'8[ g'8 a'8 g'8] fis'8[ e'8 fis'8 d'8] | e'2 g'4 r4 | fis'4 g'4 a'8 d''4 d'8 \break | g'8[ d'8] r8 g'8 a'8[ g'8] r8 fis'8 | g'8[ g'8] r8 g'8 e'4 fis'4 | g'8[ g'8] r8 g'8 a'8[ g'8] r8 fis'8 \break | g'8[ g'8] r8 g'8 b'4 d''4 | b'8[ b'8 g'8 a'8] b'8[ a'8 g'8 a'8] \break | b'8[ b'8 g'8 b'8] d''8[ c''8 b'8 d''8] | r4 c''8[ b'8] a'8 d''4. | g'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Mat" -- "thew," "the" "gos" -- "pel" "of" "Je" -- "sus," "the" "Christ," "who" "came" "as" "the" "King" "to" "es" -- "tab" -- "lish" "His" "king" -- "dom." "Re" -- "com" -- "mend" -- "ed" "and" "a" -- "noint" -- "ed," "test" -- "ed," "tried," "and" "still" "re" -- "ject" -- "ed," "Je" -- "sus," "king" -- "ly" "Sav" -- "ior!" _ "His" "min" -- "is" -- "try," "par" -- "a" -- "bles," "Heal" -- "ing," "au" -- "thor" -- "i" -- "ty," "Cru" -- "ci" -- "fix" -- "ion," "then" "ris" -- "ing" "in" "vic" -- "t’ry:" "Sowed" "He" "forth" "the" "king" -- "dom" "seed," "He’s" "com" -- "ing" "back" "some" "day" "to" "reap" "it!" "Je" -- "sus," "King" "of" "Kings!"
+  \set ignoreMelismata = ##t \set stanza = "1." "Mat" -- "thew," "the" "gos" -- "pel" "of" "Je" -- "sus," "the" "Christ," "who" "came" "as" "the" "King" "to" "es" -- "tab" -- "lish" "His" "king" -- "dom." "Re" -- "com" -- "mend" -- "ed" "and" "a" -- "noint" -- "ed," "test" -- "ed," "tried," "and" "still" "re" -- "ject" -- "ed," "Je" -- "sus," "king" -- "ly" "Sav" -- "ior!" "His" "min" -- "is" -- "try," "par" -- "a" -- "bles," "Heal" -- "ing," "au" -- "thor" -- "i" -- "ty," "Cru" -- "ci" -- "fix" -- "ion," "then" "ris" -- "ing" "in" "vic" -- "t’ry:" "Sowed" "He" "forth" "the" "king" -- "dom" "seed," "He’s" "com" -- "ing" "back" "some" "day" "to" "reap" "it!" "Je" -- "sus," "King" "of" "Kings!"
 }
 
 \score {

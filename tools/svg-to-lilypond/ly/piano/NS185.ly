@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  c'8 | f'8[ f'8 f'8 f'8] f'8[ g'8 g'8 a'8~] | a'8[ a'8 a'8 a'8] g'8[ f'8~ f'8 f'8] | e'4 e'4 e'8[ f'8~ f'8 g'8~] | g'1 \break | g'8[ g'8 g'8 g'8] g'8[ a'8~ a'8 a'8] | bes'4 bes'8[ a'8~] a'8[ g'8~ g'8 g'8] | f'8[ f'8] f'4 f'8[ f'8 g'8 a'8~] | a'1 \break | c''8[ c''8 c''8 c''8] c''4 c''8[ c''8~] | c''8[ c''8 c''8 c''8] bes'8[ a'8~ a'8 a'8] | g'4 g'8[ g'8] g'8[ a'8~ a'8 bes'8~] \break | bes'2. bes'8[ bes'8] | a'4( g'2) bes'8[ bes'8] | a'4( g'2) a'4 | g'4.( f'8) f'2~ | f'2. r4 \bar "|."
+  c'8 | f'8[ f'8 f'8 f'8] f'8[ g'8 g'8 a'8~] | a'8[ a'8 a'8 a'8] g'8 f'4 f'8 | e'4 e'4 e'8 f'4 g'8~ | g'1 \break | g'8[ g'8 g'8 g'8] g'8 a'4 a'8 | bes'4 bes'8[ a'8~] a'8 g'4 g'8 | f'8[ f'8] f'4 f'8[ f'8 g'8 a'8~] | a'1 \break | c''8[ c''8 c''8 c''8] c''4 c''8[ c''8~] | c''8[ c''8 c''8 c''8] bes'8 a'4 a'8 | g'4 g'8[ g'8] g'8 a'4 bes'8~ \break | bes'2. bes'8[ bes'8] | a'4( g'2) bes'8[ bes'8] | a'4( g'2) a'4 | g'4.( f'8) f'2~ | f'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "The" "spir" -- "it" "of" "the" "pro" -- "phet" "Is" "sub" -- _ "ject" "to" "the" "pro" -- "phet;" _ "The" "word" "de" -- "clares" "it" _ "so." _ "I" "don’t" "have" "to" "wait" "for" _ "an" "in" -- "spir" -- "a" -- _ "tion," _ "My" "spir" -- "it" "is" "rea" -- "dy" "to" "go." _ "I" "don’t" "have" "to" "live" "ac" -- "cord" -- _ "ing" "to" "my" "feel" -- "ings," _ "Or" "wait" "for" "a" "bet" -- "ter" _ "day." _ "I" "can" "turn," _ "I" "can" "call," _ "“Lord" "Je" -- _ "sus!”" _
+  \set ignoreMelismata = ##t \set stanza = "1." "The" "spir" -- "it" "of" "the" "pro" -- "phet" "Is" "sub" -- _ "ject" "to" "the" "pro" -- "phet;" "The" "word" "de" -- "clares" "it" "so." _ "I" "don’t" "have" "to" "wait" "for" "an" "in" -- "spir" -- "a" -- _ "tion," "My" "spir" -- "it" "is" "rea" -- "dy" "to" "go." _ "I" "don’t" "have" "to" "live" "ac" -- "cord" -- _ "ing" "to" "my" "feel" -- "ings," "Or" "wait" "for" "a" "bet" -- "ter" "day." _ "I" "can" "turn," _ "I" "can" "call," _ "“Lord" "Je" -- _ "sus!”" _
 }
 
 \score {

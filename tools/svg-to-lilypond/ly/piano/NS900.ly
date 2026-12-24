@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  ees'8[ f'8] | g'4 g'8[ g'8~] g'8[ g'8] aes'4~ | aes'2. aes'8[ g'8] | f'8[ f'8~ f'8 bes'8~] bes'8[ f'8] g'4~ \break | g'2. g'8[ f'8] | ees'2 c'4( g'4) | f'2 ees'4 f'4 | g'8[ bes'8] g'2.~ \break | g'2. ees'8[ f'8] | g'4 g'8[ g'8~] g'8[ g'8] aes'4~ | aes'2. aes'8([ g'8)] | f'4. bes'8~( bes'8[ f'8)] g'4~ \break | g'2. g'8([ f'8)] | ees'2 c'4 g'4 | f'4. f'8 ees'4 d'4 | ees'1~ \break | ees'2 ees''4 d''4 | c''4. c''8 d''4 ees''8[ bes'8~] | bes'2. g'4 | g'4 aes'8[ g'8~] g'8[ f'8~ f'8 f'8~] \break | f'8 ees'4. ees'4 g'4 | aes'2 bes'4 c''4 | bes'2 g'4( ees'4) | f'1~ \break | f'2 ees''4 d''4 | c''2 d''4 ees''8[ bes'8~] | bes'1 | g'2 g'4( f'8)[ f'8~] \break | f'8 ees'4.~ ees'2 | aes'2 bes'4( c''4) | bes'2 g'4( ees'4) | f'1 | ees'2. r4 \bar "|."
+  ees'8[ f'8] | g'4 g'8[ g'8~] g'8[ g'8] aes'4~ | aes'2. aes'8[ g'8] | f'8 f'4 bes'8~ bes'8[ f'8] g'4~ \break | g'2. g'8[ f'8] | ees'2 c'4( g'4) | f'2 ees'4 f'4 | g'8[ bes'8] g'2.~ \break | g'2. ees'8[ f'8] | g'4 g'8[ g'8~] g'8[ g'8] aes'4~ | aes'2. aes'8([ g'8)] | f'4. bes'8~( bes'8[ f'8)] g'4~ \break | g'2. g'8([ f'8)] | ees'2 c'4 g'4 | f'4. f'8 ees'4 d'4 | ees'1~ \break | ees'2 ees''4 d''4 | c''4. c''8 d''4 ees''8[ bes'8~] | bes'2. g'4 | g'4 aes'8[ g'8~] g'8 f'4 f'8~ \break | f'8 ees'4. ees'4 g'4 | aes'2 bes'4 c''4 | bes'2 g'4( ees'4) | f'1~ \break | f'2 ees''4 d''4 | c''2 d''4 ees''8[ bes'8~] | bes'1 | g'2 g'4( f'8)[ f'8~] \break | f'8 ees'4.~ ees'2 | aes'2 bes'4( c''4) | bes'2 g'4( ees'4) | f'1 | ees'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "Now" "when" "Dan" -- "iel" "came" _ "to" "know" _ "that" "the" "writ" -- "ing" _ "had" _ "been" "signed," _ "he" "went" "to" "his" _ "house" "in" "his" "up" -- "per" "room" _ "with" "his" "win" -- "dows" "o" -- _ "pen" "t’ward" _ "Je" -- _ "ru" -- "sa" -- _ _ "lem," _ "three" _ "times" "dai" -- "ly" "he" "knelt" "down" "and" "prayed." _ "He" "gave" "thanks" "be" -- "fore" "his" "God" _ "as" "he" "had" "al" -- _ "ways" _ "done" _ "so," "he" "had" "al" -- "ways" "knelt" "down" "and" _ "prayed." _ "Dan" -- "iel" "prayed" "to" "the" "Lord" _ "for" "His" _ "gui" -- _ "dance," _ "and" "for" _ "God’s" "own" _ "pur" -- "pose."
+  \set ignoreMelismata = ##t "Now" "when" "Dan" -- "iel" "came" _ "to" "know" _ "that" "the" "writ" -- "ing" "had" _ "been" "signed," _ "he" "went" "to" "his" _ "house" "in" "his" "up" -- "per" "room" _ "with" "his" "win" -- "dows" "o" -- _ "pen" "t’ward" _ "Je" -- _ "ru" -- "sa" -- _ _ "lem," _ "three" _ "times" "dai" -- "ly" "he" "knelt" "down" "and" "prayed." _ "He" "gave" "thanks" "be" -- "fore" "his" "God" _ "as" "he" "had" "al" -- _ "ways" "done" _ "so," "he" "had" "al" -- "ways" "knelt" "down" "and" _ "prayed." _ "Dan" -- "iel" "prayed" "to" "the" "Lord" _ "for" "His" _ "gui" -- _ "dance," _ "and" "for" _ "God’s" "own" _ "pur" -- "pose."
 }
 
 \score {

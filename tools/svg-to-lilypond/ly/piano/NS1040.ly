@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  bes8[ c'8 d'8 f'8] c'2 | bes8[ c'8 d'8 f'8] bes4. bes8 | g'4 a'8[ bes'8] f'2 \break | d'8[ c'8 bes8 c'8] c'2 | bes8[ c'8 d'8 f'8] f'8 c'4. | bes4 c'8[ bes8] a4. bes8 \break | g'4 a'8[ bes'8] \tuplet 3/2 { f'4 d'4 bes4 } | d'8.[ c'16 c'8 bes8] bes4. f'8 | g'8[ d''8 c''8 bes'8] a'8.[ g'16 f'8 d'8] \break | f'8[ d'8 f'8 c''8] c''8[ bes'8~ bes'8 f'8] | g'8[ d''8 c''8 bes'8] c''8.[ bes'16 a'8 f'8] | d''4 c''8[ d''16( c''16)] bes'4. f'8 \break | g'8[ d''8 c''8 bes'8] a'8.[ g'16 f'8 d'8] | f'8[ d'8 f'8. c''16] bes'4. f'8 | \set Score.repeatCommands = #'((volta "1.")) g'4 d''4 c''4. bes'8 \break | bes'1 \bar ":|." | \set Score.repeatCommands = #'((volta #f) (volta "2.")) g'4 d''4 c''4. bes'8 | bes'2. r8 f'8 | g'4 d''4 c''4. bes'8 | bes'1 \bar "|." \set Score.repeatCommands = #'((volta #f))
+  bes8[ c'8 d'8 f'8] c'2 | bes8[ c'8 d'8 f'8] bes4. bes8 | g'4 a'8[ bes'8] f'2 \break | d'8[ c'8 bes8 c'8] c'2 | bes8[ c'8 d'8 f'8] f'8 c'4. | bes4 c'8[ bes8] a4. bes8 \break | g'4 a'8[ bes'8] \tuplet 3/2 { f'4 d'4 bes4 } | d'8.[ c'16 c'8 bes8] bes4. f'8 | g'8[ d''8 c''8 bes'8] a'8.[ g'16 f'8 d'8] \break | f'8[ d'8 f'8 c''8] c''8 bes'4 f'8 | g'8[ d''8 c''8 bes'8] c''8.[ bes'16 a'8 f'8] | d''4 c''8[ d''16( c''16)] bes'4. f'8 \break | g'8[ d''8 c''8 bes'8] a'8.[ g'16 f'8 d'8] | f'8[ d'8 f'8. c''16] bes'4. f'8 | \set Score.repeatCommands = #'((volta "1.")) g'4 d''4 c''4. bes'8 \break | bes'1 \bar ":|." | \set Score.repeatCommands = #'((volta #f) (volta "2.")) g'4 d''4 c''4. bes'8 | bes'2. r8 f'8 | g'4 d''4 c''4. bes'8 | bes'1 \bar "|." \set Score.repeatCommands = #'((volta #f))
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "Whith" -- "er" "shall" "I" "go" "from" "Thy" "Spir" -- "it," "Lord?" "Or" "where" "shall" "I" "flee" "from" "Thy" "pres" -- "ence," "Lord?" "If" "I" "rise" "to" "heav" -- "en," "lo," "Thou" "art" "there." "If" "I" "lie" "in" "She" -- "ol’s" "depths," "Thou" "art" "al" -- "so" "there." "If" "I" "should" "take" "dawn’s" "wings," "to" "dwell" "at" "sea’s" "re" -- "mot" -- "est" "bound" -- "’ries," _ "E’en" "there" "Thy" "hand" "shall" "lead" "me" "still," "Thy" "hand" "shall" "lead" _ "me;" "Thy" "right" "hand" "shall" "take" "hold" "of" "me;" "it" "shall" "take" "hold" "of" "me;" "Lord," "Thou" "art" "ev" -- "ery" -- "where." "Thou" "art" "ev" -- "ery" -- "where." "Lord," "Thou" "art" "al" -- "ways" "there."
+  \set ignoreMelismata = ##t "Whith" -- "er" "shall" "I" "go" "from" "Thy" "Spir" -- "it," "Lord?" "Or" "where" "shall" "I" "flee" "from" "Thy" "pres" -- "ence," "Lord?" "If" "I" "rise" "to" "heav" -- "en," "lo," "Thou" "art" "there." "If" "I" "lie" "in" "She" -- "ol’s" "depths," "Thou" "art" "al" -- "so" "there." "If" "I" "should" "take" "dawn’s" "wings," "to" "dwell" "at" "sea’s" "re" -- "mot" -- "est" "bound" -- "’ries," "E’en" "there" "Thy" "hand" "shall" "lead" "me" "still," "Thy" "hand" "shall" "lead" _ "me;" "Thy" "right" "hand" "shall" "take" "hold" "of" "me;" "it" "shall" "take" "hold" "of" "me;" "Lord," "Thou" "art" "ev" -- "ery" -- "where." "Thou" "art" "ev" -- "ery" -- "where." "Lord," "Thou" "art" "al" -- "ways" "there."
 }
 
 \score {

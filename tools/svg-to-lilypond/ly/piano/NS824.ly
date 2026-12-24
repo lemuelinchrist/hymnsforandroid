@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  c'8 | f'4 f'4 a'4. g'8 | f'4 a'4 g'4. c'8 \break | f'4 f'4 a'8[ g'8~ g'8 f'8] | f'4 a'4 g'4. f'8 | bes'16[ bes'16 bes'8 bes'8 a'8] g'4 g'8[ f'8] \break | a'4 a'8[ f'8] bes'8[ a'8 g'8 f'8] | f'4. a'8 g'4. f'8 | f'2. r4 \bar "|."
+  c'8 | f'4 f'4 a'4. g'8 | f'4 a'4 g'4. c'8 \break | f'4 f'4 a'8 g'4 f'8 | f'4 a'4 g'4. f'8 | bes'16[ bes'16 bes'8 bes'8 a'8] g'4 g'8[ f'8] \break | a'4 a'8[ f'8] bes'8[ a'8 g'8 f'8] | f'4. a'8 g'4. f'8 | f'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "For" "God" "so" "loved" "the" "world" "that" "He," "He" "gave" "His" "on" -- "ly" _ "be" -- "got" -- "ten" "Son," "That" "ev" -- "ery" -- "one" "who" "be" -- "lieves" "in" -- "to" "Him" "would" "not" "per" -- "ish," "but" "would" "have" "e" -- "ter" -- "nal" "life."
+  \set ignoreMelismata = ##t \set stanza = "1." "For" "God" "so" "loved" "the" "world" "that" "He," "He" "gave" "His" "on" -- "ly" "be" -- "got" -- "ten" "Son," "That" "ev" -- "ery" -- "one" "who" "be" -- "lieves" "in" -- "to" "Him" "would" "not" "per" -- "ish," "but" "would" "have" "e" -- "ter" -- "nal" "life."
 }
 
 \score {

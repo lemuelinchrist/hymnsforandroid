@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  a'4 g'8[ fis'8~] | fis'2. g'4~ | g'8[ fis'8~ fis'8 e'8] e'2~ | e'2. fis'4 | e'4. fis'8~ fis'2 | g'2. g'4 | g'4 d'8[ d'8~(] d'2~ | d'1) \break | r2 a'4 g'8[ fis'8~] | fis'2. g'4~ | g'8[ fis'8~ fis'8 e'8] e'2~ | e'2. fis'4 | e'4. fis'8~ fis'2 | g'4.( fis'8~ fis'4.) g'8 | a'1~ | a'1 \break | r2 d''4 cis''8[ b'8~] | b'2. cis''4~ | cis''8[ a'8~ a'8 fis'8] fis'2~ | fis'1 \break | r2 d''4 cis''8[ b'8~] | b'2. b'4 | a'4.( b'8~ b'4 cis''4~ | cis''2) b'8 cis''4. | d''2. cis''8[ b'8~] | b'2. cis''4~ | cis''8[ a'8~ a'8 fis'8] fis'2~ \break | fis'1 | r2 d''4 cis''8[ b'8~] | b'2 b'8 b'4. | a'1~ | a'1 \bar "|."
+  a'4 g'8[ fis'8~] | fis'2. g'4~ | g'8 fis'4 e'8 e'2~ | e'2. fis'4 | e'4. fis'8~ fis'2 | g'2. g'4 | g'4 d'8[ d'8~(] d'2~ | d'1) \break | r2 a'4 g'8[ fis'8~] | fis'2. g'4~ | g'8 fis'4 e'8 e'2~ | e'2. fis'4 | e'4. fis'8~ fis'2 | g'4.( fis'8~ fis'4.) g'8 | a'1~ | a'1 \break | r2 d''4 cis''8[ b'8~] | b'2. cis''4~ | cis''8 a'4 fis'8 fis'2~ | fis'1 \break | r2 d''4 cis''8[ b'8~] | b'2. b'4 | a'4.( b'8~ b'4 cis''4~ | cis''2) b'8 cis''4. | d''2. cis''8[ b'8~] | b'2. cis''4~ | cis''8 a'4 fis'8 fis'2~ \break | fis'1 | r2 d''4 cis''8[ b'8~] | b'2 b'8 b'4. | a'1~ | a'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Thank" "You," _ "Lord," "You" _ "died" _ "for" "me." _ "You" "took" "my" _ "place" "u" -- "pon" "the" _ "tree." _ "All" "my" "sins" _ "were" _ "laid" _ "on" "Thee;" _ "You" "bore" _ "them" "all" _ _ "a" -- "way..." _ "I" "was" "just" _ "an" _ "e" -- _ "ne" -- "my," _ "Lost" "and" "sold" _ "to" "sin." _ _ _ _ "But" "You" "came" "to" "shed" _ "Your" _ _ "blood" "for" "me," _ "You" "the" "One" _ "with" "no" "sin!" _
+  \set ignoreMelismata = ##t \set stanza = "1." "Thank" "You," _ "Lord," "You" _ "died" "for" "me." _ "You" "took" "my" _ "place" "u" -- "pon" "the" _ "tree." _ "All" "my" "sins" _ "were" _ "laid" "on" "Thee;" _ "You" "bore" _ "them" "all" _ _ "a" -- "way..." _ "I" "was" "just" _ "an" _ "e" -- "ne" -- "my," _ "Lost" "and" "sold" _ "to" "sin." _ _ _ _ "But" "You" "came" "to" "shed" _ "Your" _ "blood" "for" "me," _ "You" "the" "One" _ "with" "no" "sin!" _
 }
 
 \score {

@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  d'4 d'4 d'4 | e'2. | e'4 e'4 e'4 | d'2. \break | fis'4 g'4 a'4 | a'8[ g'8] fis'8 g'4. | g'4. a'8~ a'4 | fis'2. \break | fis'4. fis'8~ fis'4 | g'2. | g'4. g'8~ g'4 | fis'2. \break | fis'2. | fis'4 e'4 d'4 | e'2.~ | e'2 r4 \break | a'2^\markup { \box \bold "Chorus" } a'4 | a'8[ g'8] fis'4 fis'4 | g'4. fis'8~ fis'4 | fis'4.( e'8 d'4) \break | r4 fis'2 | fis'8[ e'8] d'4 d'4 | e'4. g'8~ g'4 | fis'2. \break | r4 a'4 a'4 | a'8[ g'8] fis'4 fis'4 | g'4. fis'8~ fis'4 | fis'2 e'8[ e'8] \break | d'2 e'4 | fis'4 e'4 d'8[ d'8] | cis'4. e'8~ e'4 | d'2. \bar "|."
+  d'4 d'4 d'4 | e'2. | e'4 e'4 e'4 | d'2. \break | fis'4 g'4 a'4 | a'8[ g'8] fis'8 g'4. | g'4. a'4. | fis'2. \break | fis'4. fis'4. | g'2. | g'4. g'4. | fis'2. \break | fis'2. | fis'4 e'4 d'4 | e'2.~ | e'2 r4 \break | a'2 ^\markup { \box \bold "Chorus" } a'4 | a'8[ g'8] fis'4 fis'4 | g'4. fis'4. | fis'4.( e'8 d'4) \break | r4 fis'2 | fis'8[ e'8] d'4 d'4 | e'4. g'4. | fis'2. \break | r4 a'4 a'4 | a'8[ g'8] fis'4 fis'4 | g'4. fis'4. | fis'2 e'8[ e'8] \break | d'2 e'4 | fis'4 e'4 d'8[ d'8] | cis'4. e'4. | d'2. \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Long" "be" -- "fore" "His" "e" -- "ter" -- "nal" "plan," "Long" "be" -- "fore" "an" -- "y" -- "thing" "else," "God" "loved" _ "man." "Love" "to" _ "us," "He" "im" -- _ "parts." "This" "love" "is" "His" "heart." _ \set stanza = "(C)" "Who" "shall" "sep" -- "a" -- "rate" "us" "from" "His" _ "love?" _ _ "Shall" "an" -- "y" -- "thing" "God’s" "love" "de" -- _ "ter?" "I’m" "per" -- "suad" -- "ed" "none" "can" "sev" -- "er" _ "us" "From" "the" "love" "that" "makes" "us" "more" "than" "con" -- "quer" -- _ "ors."
+  \set ignoreMelismata = ##t \set stanza = "1." "Long" "be" -- "fore" "His" "e" -- "ter" -- "nal" "plan," "Long" "be" -- "fore" "an" -- "y" -- "thing" "else," "God" "loved" "man." "Love" "to" "us," "He" "im" -- "parts." "This" "love" "is" "His" "heart." _ \set stanza = "(C)" "Who" "shall" "sep" -- "a" -- "rate" "us" "from" "His" "love?" _ _ "Shall" "an" -- "y" -- "thing" "God’s" "love" "de" -- "ter?" "I’m" "per" -- "suad" -- "ed" "none" "can" "sev" -- "er" "us" "From" "the" "love" "that" "makes" "us" "more" "than" "con" -- "quer" -- "ors."
 }
 
 \score {

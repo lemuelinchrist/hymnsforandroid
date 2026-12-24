@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  d'4 b8.[ c'16] e'8[ d'8~ d'8 c'8] | b4 d'8.[ e'16] d'2 \break | e'8[ fis'8 g'8 e'8] d'8[ fis'8 g'8 g'8] | a'8[ a'8 a'8 b'8] a'2 \break | d'4 b8.[ c'16] e'8[ d'8 d'8 c'8] | b8[ d'8 d'8 e'8] d'2 \break | e'8[ fis'8 g'8 e'8] d'8[ fis'8 g'8 c''8] | b'4 a'4 g'2 \break | b'8[ g'8] g'2. | fis'8[ fis'8 e'8 fis'8] g'2 \break | b'8[ g'8] g'2. | fis'8[ fis'8 e'8 fis'8] g'2 \bar "|."
+  d'4 b8.[ c'16] e'8 d'4 c'8 | b4 d'8.[ e'16] d'2 \break | e'8[ fis'8 g'8 e'8] d'8[ fis'8 g'8 g'8] | a'8[ a'8 a'8 b'8] a'2 \break | d'4 b8.[ c'16] e'8[ d'8 d'8 c'8] | b8[ d'8 d'8 e'8] d'2 \break | e'8[ fis'8 g'8 e'8] d'8[ fis'8 g'8 c''8] | b'4 a'4 g'2 \break | b'8[ g'8] g'2. | fis'8[ fis'8 e'8 fis'8] g'2 \break | b'8[ g'8] g'2. | fis'8[ fis'8 e'8 fis'8] g'2 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "God" "gives" "the" "sun" -- "shine" _ "and" "God" "gives" "the" "rain." "All" "His" "gifts" "are" "free" -- "ly" "giv’n" "to" "ev" -- "ery" -- "one" "the" "same." "God" "gives" "the" "air" "we" "breathe," "who" -- "ev" -- "er" "we" "may" "be." "And" "His" "love" "is" "free" -- "ly" "giv’n" "to" "you" "and" "me." "Thank" "You," "God." "Thank" "You," "Thank" "You" "God." "Thank" "You," "God." "Thank" "You," "Thank" "You" "God."
+  \set ignoreMelismata = ##t \set stanza = "1." "God" "gives" "the" "sun" -- "shine" "and" "God" "gives" "the" "rain." "All" "His" "gifts" "are" "free" -- "ly" "giv’n" "to" "ev" -- "ery" -- "one" "the" "same." "God" "gives" "the" "air" "we" "breathe," "who" -- "ev" -- "er" "we" "may" "be." "And" "His" "love" "is" "free" -- "ly" "giv’n" "to" "you" "and" "me." "Thank" "You," "God." "Thank" "You," "Thank" "You" "God." "Thank" "You," "God." "Thank" "You," "Thank" "You" "God."
 }
 
 \score {

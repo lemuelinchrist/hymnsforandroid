@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 c'4 f'4 g'4 | a'1 | r4 a'4 g'4. f'8 | g'2 d'2 \break | r4 c'4 e'4 f'4 | g'1 | r4 g'4 g'8[ g'8 f'8 d'8] | f'4.( d'8) c'2 \break | r4 c'4 f'4 g'4 | a'1 | r4 f'4 a'4 c''4 | bes'2( a'2) \break | g'4 bes'4 bes'4 bes'4 | a'8 f'4.~ f'2 | r4 c'4 e'4 g'4 | f'1 \break | r4 c'8.[ c'16] f'4 g'4 | a'1 | r4 a'4 g'4. f'8 | g'2( d'2) \break | r4 c'4 e'4 f'4 | g'1 | r4 g'4 f'4~ f'8[ d'8] | f'2( c'2) \break | r4 c'8.[ c'16] f'4 g'4 | a'1 | r4 f'4 a'4 c''4 | bes'2( a'2 \break | g'4) bes'8.[ bes'16] bes'4 bes'4 | a'1 | r4 c'4 e'8.[ e'16] g'4 | f'1~ | f'4 r2. \bar "|."
+  r4 c'4 f'4 g'4 | a'1 | r4 a'4 g'4. f'8 | g'2 d'2 \break | r4 c'4 e'4 f'4 | g'1 | r4 g'4 g'8[ g'8 f'8 d'8] | f'4.( d'8) c'2 \break | r4 c'4 f'4 g'4 | a'1 | r4 f'4 a'4 c''4 | bes'2( a'2) \break | g'4 bes'4 bes'4 bes'4 | a'8 f'4.~ f'2 | r4 c'4 e'4 g'4 | f'1 \break | r4 c'8.[ c'16] f'4 g'4 | a'1 | r4 a'4 g'4. f'8 | g'2( d'2) \break | r4 c'4 e'4 f'4 | g'1 | r4 g'4 f'4. d'8 | f'2( c'2) \break | r4 c'8.[ c'16] f'4 g'4 | a'1 | r4 f'4 a'4 c''4 | bes'2( a'2 \break | g'4) bes'8.[ bes'16] bes'4 bes'4 | a'1 | r4 c'4 e'8.[ e'16] g'4 | f'1~ | f'4 r2. \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "I’m" "a" "wild" "rose," "wild" "rose" "of" "Sha" -- "ron" "And" "I" "am" "like" "a" "li" -- "ly" "of" "the" "val" -- _ "leys." "So" "is" "my" "love" "a" -- "mong" "the" "daugh" -- _ "ters" "I" "am" "a" "li" -- "ly" _ "a" -- "mong" "the" "thorns." "As" "the" "ap" -- "ple" "tree" "a" -- "mong" "the" "trees" _ "Is" "my" "Be" -- "loved" "a" -- "mong" _ "the" "sons:" _ "In" "His" "shade" "de" -- "light" -- "ed" "I" "sat" "down," _ _ "And" "His" "fruit" "was" "sweet," "was" "sweet" "to" "my" "taste." _
+  \set ignoreMelismata = ##t \set stanza = "1." "I’m" "a" "wild" "rose," "wild" "rose" "of" "Sha" -- "ron" "And" "I" "am" "like" "a" "li" -- "ly" "of" "the" "val" -- _ "leys." "So" "is" "my" "love" "a" -- "mong" "the" "daugh" -- _ "ters" "I" "am" "a" "li" -- "ly" _ "a" -- "mong" "the" "thorns." "As" "the" "ap" -- "ple" "tree" "a" -- "mong" "the" "trees" _ "Is" "my" "Be" -- "loved" "a" -- "mong" "the" "sons:" _ "In" "His" "shade" "de" -- "light" -- "ed" "I" "sat" "down," _ _ "And" "His" "fruit" "was" "sweet," "was" "sweet" "to" "my" "taste." _
 }
 
 \score {

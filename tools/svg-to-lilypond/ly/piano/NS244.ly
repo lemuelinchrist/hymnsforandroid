@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 cis'8[ cis'8] e'8[ e'8 fis'8 gis'8] | a'8[ fis'8~] fis'2. | r4 a'8[ a'8] gis'8[ e'8 cis'8 e'8] | a2( b2) \break | r4 cis'8[ cis'8] e'8[ e'8 fis'8 gis'8] | a'8[ fis'8~] fis'2 b'8[ a'8] | gis'8[ gis'8 a'8 b'8] e'2 \break | r4 fis'8[ a'8]^\markup { \box \bold "Chorus" } cis''8[ b'8 a'8 b'8] | a'8[ e'8~] e'2. | r4 fis'8[ a'8] cis''8[ b'8 a'8 b'8] | a'2( b'4 cis''4 \break | d''4) d''8[ cis''8] b'8[ b'8 cis''8 d''8] | e''4( cis''8[ b'8)] a'2 | r4 fis'8[ a'8] cis''8[ b'8 a'8 b'8] | a'1 \bar "|."
+  r4 cis'8[ cis'8] e'8[ e'8 fis'8 gis'8] | a'8[ fis'8~] fis'2. | r4 a'8[ a'8] gis'8[ e'8 cis'8 e'8] | a2( b2) \break | r4 cis'8[ cis'8] e'8[ e'8 fis'8 gis'8] | a'8 fis'4.~ fis'4 b'8[ a'8] | gis'8[ gis'8 a'8 b'8] e'2 \break | r4 fis'8[ a'8] ^\markup { \box \bold "Chorus" } cis''8[ b'8 a'8 b'8] | a'8[ e'8~] e'2. | r4 fis'8[ a'8] cis''8[ b'8 a'8 b'8] | a'2( b'4 cis''4 \break | d''4) d''8[ cis''8] b'8[ b'8 cis''8 d''8] | e''4( cis''8[ b'8)] a'2 | r4 fis'8[ a'8] cis''8[ b'8 a'8 b'8] | a'1 \bar "|."
 }
 
 harmonies = \chordmode {

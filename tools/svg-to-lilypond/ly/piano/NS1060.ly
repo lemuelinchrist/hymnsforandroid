@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  c'4 | a'4 a'4 a'4 f'8[ bes'8~] | bes'2. g'4 | a'4 a'4 a'4 f'8[ g'8~] \break | g'2. c'4 | a'4 a'4 a'4 c''8[ bes'8~] | bes'2. g'4 | a'4 f'4 g'4 e'8[ f'8~] | f'1 \break | r8 g'8[ g'8 a'8] g'8[ f'8] f'4^\markup { \box \bold "Chorus" } | d''2 c''4. a'8~ | a'2. f'4 | g'2 c''4. a'8~ \break | a'2. f'4 | \tuplet 3/2 { d''4 c''4 bes'4 } c''4 f'8[ g'8~] | g'8[ g'8~ g'8 a'8] g'8[ f'8~ f'8 f'8] \break | \tuplet 3/2 { bes'4 a'4 g'4 } \tuplet 3/2 { f'4 g'4 e'4 } | f'1~ | f'2. r4 \bar "|."
+  c'4 | a'4 a'4 a'4 f'8[ bes'8~] | bes'2. g'4 | a'4 a'4 a'4 f'8[ g'8~] \break | g'2. c'4 | a'4 a'4 a'4 c''8[ bes'8~] | bes'2. g'4 | a'4 f'4 g'4 e'8[ f'8~] | f'1 \break | r8 g'8[ g'8 a'8] g'8[ f'8] f'4 ^\markup { \box \bold "Chorus" } | d''2 c''4. a'8~ | a'2. f'4 | g'2 c''4. a'8~ \break | a'2. f'4 | \tuplet 3/2 { d''4 c''4 bes'4 } c''4 f'8[ g'8~] | g'8 g'4 a'8 g'8 f'4 f'8 \break | \tuplet 3/2 { bes'4 a'4 g'4 } \tuplet 3/2 { f'4 g'4 e'4 } | f'1~ | f'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "O" "Spir" -- "it" "in" "the" "word," _ "The" "Tri" -- "une" "God" "ex" -- "pressed." _ "The" "rich" -- "est" "Christ" "trans" -- "fused," _ "Re" -- "ceive" "by" "Spir" -- "it’s" "breath." _ "So" "let’s" "in" -- "hale" "Him…" \set stanza = "(C)" "O" "Word" "of" "God!" _ "My" "spir" -- "it" "breathes," _ "Your" "Spir" -- "it" "and" "life" "Sup" -- "ply" _ "me" _ "for" -- "ev" -- "er," _ "And" "make" "me" "a" "God" -- "man" "com" -- "plete." _
+  \set ignoreMelismata = ##t \set stanza = "1." "O" "Spir" -- "it" "in" "the" "word," _ "The" "Tri" -- "une" "God" "ex" -- "pressed." _ "The" "rich" -- "est" "Christ" "trans" -- "fused," _ "Re" -- "ceive" "by" "Spir" -- "it’s" "breath." _ "So" "let’s" "in" -- "hale" "Him…" \set stanza = "(C)" "O" "Word" "of" "God!" _ "My" "spir" -- "it" "breathes," _ "Your" "Spir" -- "it" "and" "life" "Sup" -- "ply" _ "me" "for" -- "ev" -- "er," "And" "make" "me" "a" "God" -- "man" "com" -- "plete." _
 }
 
 \score {

@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  fis'4 e'4 | d'4 d'4 fis'8[ a'8~ a'8 g'8~] | g'2 a'4 b'4 | a'4( b'4) a'8([ fis'8~ fis'8) g'8~] \break | g'4 d'8[ d'8] d'8[ e'8~ e'8 fis'8~] | fis'8 d'4.~ d'4 fis'4 | g'4 fis'4 e'4 d'4 | e'1~ \break | e'2 fis'4 e'4 | d'4 d'8[ fis'8~] fis'8[ a'8~ a'8 g'8~] | g'2 a'4 b'4 | a'4 b'4 a'8[ fis'8~ fis'8 g'8~] \break | g'4 d'4 d'4 e'4 | fis'4 d'4~ d'4 fis'4 | g'4 fis'4 e'4( d'4) | d'1 \break | r4 a'4( b'4) cis''4 | d''4 d''4 d''8[ d''8~ d''8 b'8~] | b'8[ a'8~] a'4 g'4 b'4 | a'8[ b'8~ b'8 a'8~] a'8[ fis'8~ fis'8 g'8~] \break | g'2 d'4 e'4 | fis'4 d'8[ d'8~] d'4 fis'4 | g'4( fis'4) e'4( d'4) | e'1~ \break | e'4 r8 a8 fis'4 e'4 | d'4 d'4 fis'8[ a'8~ a'8 g'8~] | g'2 a'4( b'4) | a'4 b'8[ a'8~] a'8[ fis'8~ fis'8 g'8~] \break | g'4 d'4 d'8[ e'8~ e'8 fis'8~] | fis'8 d'4.~ d'4 fis'4 | g'4 fis'4 e'4 d'4 | d'1~ | d'2 r2 \bar "|."
+  fis'4 e'4 | d'4 d'4 fis'8 a'4 g'8~ | g'2 a'4 b'4 | a'4( b'4) a'8( fis'4) g'8~ \break | g'4 d'8[ d'8] d'8 e'4 fis'8~ | fis'8 d'4.~ d'4 fis'4 | g'4 fis'4 e'4 d'4 | e'1~ \break | e'2 fis'4 e'4 | d'4 d'8[ fis'8~] fis'8 a'4 g'8~ | g'2 a'4 b'4 | a'4 b'4 a'8 fis'4 g'8~ \break | g'4 d'4 d'4 e'4 | fis'4 d'4~ d'4 fis'4 | g'4 fis'4 e'4( d'4) | d'1 \break | r4 a'4( b'4) cis''4 | d''4 d''4 d''8 d''4 b'8~ | b'8 a'4. g'4 b'4 | a'8 b'4 a'8~ a'8 fis'4 g'8~ \break | g'2 d'4 e'4 | fis'4 d'8[ d'8~] d'4 fis'4 | g'4( fis'4) e'4( d'4) | e'1~ \break | e'4 r8 a8 fis'4 e'4 | d'4 d'4 fis'8 a'4 g'8~ | g'2 a'4( b'4) | a'4 b'8[ a'8~] a'8 fis'4 g'8~ \break | g'4 d'4 d'8 e'4 fis'8~ | fis'8 d'4.~ d'4 fis'4 | g'4 fis'4 e'4 d'4 | d'1~ | d'2 r2 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "For" "the" "moun" -- "tains" "may" "de" -- _ "part," _ "And" "the" "hills" _ "may" _ _ "shake." _ "But" "My" "lov" -- "ing" -- _ "kind" -- _ "ness" _ "will" "not" "de" -- "part" "from" "you," _ "And" "My" "cov" -- "e" -- "nant" _ "of" _ "peace," _ "Will" "not" "shake," "says" "Je" -- "ho" -- _ "vah," _ "Who" "has" "com" -- "pas" -- "sion," _ "Com" -- "pas" -- "sion" "on" _ "you." "For" _ "your" "Mak" -- "er" "is" "your" _ "Hus" -- _ _ "band;" "Je" -- "ho" -- "vah" "of" _ _ "hosts’s" "His" _ "name." _ "And" "the" "Ho" -- "ly" "One" _ "of" "Is" -- _ "ra" -- _ "el" _ "Is" "your" "Re" -- "dee" -- "mer;" "He" "is" _ "called" _ "The" _ "God" "of" "all" _ "the" _ "earth." _ "This" "One" "is" _ "Je" -- _ "sus—" _ "Our" "Hus" -- "band," "Sav" -- "ior," "God!" _
+  \set ignoreMelismata = ##t "For" "the" "moun" -- "tains" "may" "de" -- "part," _ "And" "the" "hills" _ "may" _ "shake." _ "But" "My" "lov" -- "ing" -- "kind" -- _ "ness" _ "will" "not" "de" -- "part" "from" "you," _ "And" "My" "cov" -- "e" -- "nant" _ "of" "peace," _ "Will" "not" "shake," "says" "Je" -- "ho" -- "vah," _ "Who" "has" "com" -- "pas" -- "sion," _ "Com" -- "pas" -- "sion" "on" _ "you." "For" _ "your" "Mak" -- "er" "is" "your" "Hus" -- _ "band;" "Je" -- "ho" -- "vah" "of" _ "hosts’s" "His" "name." _ "And" "the" "Ho" -- "ly" "One" _ "of" "Is" -- _ "ra" -- _ "el" _ "Is" "your" "Re" -- "dee" -- "mer;" "He" "is" "called" _ "The" _ "God" "of" "all" _ "the" "earth." _ "This" "One" "is" "Je" -- _ "sus—" _ "Our" "Hus" -- "band," "Sav" -- "ior," "God!" _
 }
 
 \score {

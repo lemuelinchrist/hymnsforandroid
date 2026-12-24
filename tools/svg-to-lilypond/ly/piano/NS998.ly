@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  fis'8[ fis'8~ fis'8 g'8] a'8([ d''8) a'8 d'8] | b'2 a'2 | d'8[ d'8 d'8 d'8] d'8[ b8 cis'8 d'8] | e'4. fis'8 e'2 \break | fis'4 fis'4 fis'4 fis'4 | fis'8[ dis'8 e'8 fis'8] g'4 r4 | a'8[ b'8 a'8 d'8] fis'4 e'4 \break | d'2. r8 d'8^\markup { \box \bold "Chorus" } | b'8[ b'8~ b'8 a'8~] a'4 g'8[ fis'8] | e'8[ a'8~ a'8 fis'8~] fis'4. d'8 \break | b'8[ a'8 g'8 a'8~] a'8[ g'8 fis'8( d'8)] | e'4 a'8[ a'8~] a'4 r8 d'8 | g'8[ g'8 g'8 a'8~] a'8[ a'8~ a'8 b'8~] \break | b'8[ fis'8~ fis'8 d'8~] d'8 b4. | b8[ cis'8 d'8 e'8~] e'8[ d'8~ d'8 d'8~] | d'2. r4 \bar "|."
+  fis'8 fis'4 g'8 a'8([ d''8) a'8 d'8] | b'2 a'2 | d'8[ d'8 d'8 d'8] d'8[ b8 cis'8 d'8] | e'4. fis'8 e'2 \break | fis'4 fis'4 fis'4 fis'4 | fis'8[ dis'8 e'8 fis'8] g'4 r4 | a'8[ b'8 a'8 d'8] fis'4 e'4 \break | d'2. r8 d'8 ^\markup { \box \bold "Chorus" } | b'8 b'4 a'8~ a'4 g'8[ fis'8] | e'8 a'4 fis'8~ fis'4. d'8 \break | b'8[ a'8 g'8 a'8~] a'8[ g'8 fis'8( d'8)] | e'4 a'8[ a'8~] a'4 r8 d'8 | g'8[ g'8 g'8 a'8~] a'8 a'4 b'8~ \break | b'8 fis'4 d'8~ d'8 b4. | b8[ cis'8 d'8 e'8~] e'8 d'4 d'8~ | d'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Jo" -- "seph" _ "was" _ "blessed" "by" "his" "fa" -- "ther," "So" "he" "got" "a" "dou" -- "ble" "por" -- "tion" "of" "the" "land." "Ca" -- "naan’s" "rich" -- "es" "are" "a" "type" "of" "Christ—" "God’s" "sup" -- "ply" "to" "us" "to" -- "day!" \set stanza = "(C)" "The" "birth" -- "right" _ "is" _ "our" "re" -- "ward" "from" _ "God" _ "We" "trea" -- "sure" "and" "hon" -- _ "or" "this" _ "priv" -- "i" -- "lege." _ "En" -- "joy" -- "ing" "the" "birth" -- _ "right" _ "will" _ "ful" -- _ "fill" _ "God’s" "Pur" -- "pose" "in" "mak" -- _ "ing" _ "man!" _
+  \set ignoreMelismata = ##t \set stanza = "1." "Jo" -- "seph" "was" _ "blessed" "by" "his" "fa" -- "ther," "So" "he" "got" "a" "dou" -- "ble" "por" -- "tion" "of" "the" "land." "Ca" -- "naan’s" "rich" -- "es" "are" "a" "type" "of" "Christ—" "God’s" "sup" -- "ply" "to" "us" "to" -- "day!" \set stanza = "(C)" "The" "birth" -- "right" "is" _ "our" "re" -- "ward" "from" "God" _ "We" "trea" -- "sure" "and" "hon" -- _ "or" "this" _ "priv" -- "i" -- "lege." _ "En" -- "joy" -- "ing" "the" "birth" -- _ "right" "will" _ "ful" -- "fill" _ "God’s" "Pur" -- "pose" "in" "mak" -- _ "ing" "man!" _
 }
 
 \score {

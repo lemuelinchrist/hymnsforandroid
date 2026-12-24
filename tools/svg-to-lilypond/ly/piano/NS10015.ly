@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  a8 | fis'8[ fis'8~] fis'2 a'8[ b'8] | fis'8[ fis'8~] fis'2 r8 a8 | fis'2 r8 fis'8[ a'8 b'8] \break | e'2. r8 a8 | e'8[ e'8~] e'2 fis'8[ a'8] | fis'8[ e'8~] e'2 a'4 | a'2 r8 e'8[ a'8 g'8] \break | fis'2. r8 a8 | fis'8[ fis'8~] fis'2 a'8[ b'8] | fis'8[ fis'8~] fis'2 r8 a8 | fis'2 r8 fis'8[ a'8 b'8] \break | e'2. r8 a8 | e'8[ e'8~] e'2 fis'8[ a'8] | fis'8[ e'8~] e'2 a'4 | a'2 r8 e'8[ a'8 g'8] \break | fis'2. r8 d'8 | b'8[ b'8~] b'2 d''8[ e''8] | d''8[ b'8~ b'8 g'8~] g'4. b8 | a'8[ a'8~] a'2 b'8[ d''8] \break | b'8[ a'8~ a'8 fis'8~] fis'4. a8 | e'8[ e'8~] e'2 fis'8[ a'8] | fis'8[ e'8~ e'8 d'8~] d'4. e'8 | fis'8[ a'8~] a'2 b'8[ fis'8] \break | a'2. r8 b8 | b'8[ b'8~] b'2 d''8[ e''8] | d''8[ b'8~ b'8 g'8~] g'4. b8 | a'8[ a'8~] a'2 b'8[ d''8] \break | b'8[ a'8~ a'8 fis'8~] fis'4. a8 | e'8[ e'8~] e'2 fis'8[ a'8] | fis'8[ e'8~ e'8 d'8~] d'4 e'4 | d'1~ | d'2. r4 \bar "|."
+  a8 | fis'8 fis'4.~ fis'4 a'8[ b'8] | fis'8 fis'4.~ fis'4 r8 a8 | fis'2 r8 fis'8[ a'8 b'8] \break | e'2. r8 a8 | e'8 e'4.~ e'4 fis'8[ a'8] | fis'8 e'4.~ e'4 a'4 | a'2 r8 e'8[ a'8 g'8] \break | fis'2. r8 a8 | fis'8 fis'4.~ fis'4 a'8[ b'8] | fis'8 fis'4.~ fis'4 r8 a8 | fis'2 r8 fis'8[ a'8 b'8] \break | e'2. r8 a8 | e'8 e'4.~ e'4 fis'8[ a'8] | fis'8 e'4.~ e'4 a'4 | a'2 r8 e'8[ a'8 g'8] \break | fis'2. r8 d'8 | b'8 b'4.~ b'4 d''8[ e''8] | d''8 b'4 g'8~ g'4. b8 | a'8 a'4.~ a'4 b'8[ d''8] \break | b'8 a'4 fis'8~ fis'4. a8 | e'8 e'4.~ e'4 fis'8[ a'8] | fis'8 e'4 d'8~ d'4. e'8 | fis'8 a'4.~ a'4 b'8[ fis'8] \break | a'2. r8 b8 | b'8 b'4.~ b'4 d''8[ e''8] | d''8 b'4 g'8~ g'4. b8 | a'8 a'4.~ a'4 b'8[ d''8] \break | b'8 a'4 fis'8~ fis'4. a8 | e'8 e'4.~ e'4 fis'8[ a'8] | fis'8 e'4 d'8~ d'4 e'4 | d'1~ | d'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "I" "need" "You," _ "dear" "Lord" "Je" -- "sus," _ "Each" "day," "I" "need" "You" "more." "I" "can" -- "not" _ "live" "with" -- "out" "You." _ "It’s" "You," "Lord," "I" "a" -- "dore." "I" "need" "You," _ "dear" "Lord" "Je" -- "sus," _ "Each" "day," "I" "need" "You" "more." "I" "can" -- "not" _ "live" "with" -- "out" "You." _ "It’s" "You," "Lord," "I" "a" -- "dore." "I" "need" "You" _ "more" "and" "more" "each" _ "day." _ "I" "need" "You," _ "Lord," "in" "ev" -- "ery" _ "way." _ "Your" "Per" -- "son" _ "has" "at" -- "tract" -- "ed" _ "me." _ "I" "need" "You" _ "des" -- "perate" -- "ly." "I" "need" "You" _ "more" "and" "more" "each" _ "day." _ "I" "need" "You," _ "Lord," "in" "ev" -- "ery" _ "way." _ "Your" "Per" -- "son" _ "has" "at" -- "tract" -- "ed" _ "me," _ "dear" "Lord." _
+  \set ignoreMelismata = ##t \set stanza = "1." "I" "need" "You," _ "dear" "Lord" "Je" -- "sus," _ "Each" "day," "I" "need" "You" "more." "I" "can" -- "not" _ "live" "with" -- "out" "You." _ "It’s" "You," "Lord," "I" "a" -- "dore." "I" "need" "You," _ "dear" "Lord" "Je" -- "sus," _ "Each" "day," "I" "need" "You" "more." "I" "can" -- "not" _ "live" "with" -- "out" "You." _ "It’s" "You," "Lord," "I" "a" -- "dore." "I" "need" "You" _ "more" "and" "more" "each" "day." _ "I" "need" "You," _ "Lord," "in" "ev" -- "ery" "way." _ "Your" "Per" -- "son" _ "has" "at" -- "tract" -- "ed" "me." _ "I" "need" "You" _ "des" -- "perate" -- "ly." "I" "need" "You" _ "more" "and" "more" "each" "day." _ "I" "need" "You," _ "Lord," "in" "ev" -- "ery" "way." _ "Your" "Per" -- "son" _ "has" "at" -- "tract" -- "ed" "me," _ "dear" "Lord." _
 }
 
 \score {

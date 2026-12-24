@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 d''8[ d''8] d''8[ c''8 bes'8 c''8~] | c''8[ f'8~] f'2. | g'4 a'8[ bes'8~] bes'4 bes'8[ bes'8] | a'4 g'8[ f'8~] f'2 \break | r4 d''8[ d''8] d''8[ c''8 bes'8 c''8~] | c''8[ f'8~] f'2~ f'8[ f'8] | g'4 a'8[ bes'8~] bes'4 bes'4 | a'4 g'8[ f'8~(] f'2 \break | ees'4) ees'8[ ees'8] ees'8[ d'8 c'8 d'8~(] | d'8[ f'8~] f'2.) | r4 g'8[ g'8] g'8[ f'8 ees'8 f'8~] | f'1 \break | r4 g'8[ g'8] a'4 bes'4 | bes'8[ g'8~ g'8 f'8~] f'4 d'4 | c'1 | r4 ees'4 d'4 c'4 | bes1~ | bes2. r4 \bar "|."
+  r4 d''8[ d''8] d''8[ c''8 bes'8 c''8~] | c''8[ f'8~] f'2. | g'4 a'8[ bes'8~] bes'4 bes'8[ bes'8] | a'4 g'8[ f'8~] f'2 \break | r4 d''8[ d''8] d''8[ c''8 bes'8 c''8~] | c''8 f'4.~ f'4. f'8 | g'4 a'8[ bes'8~] bes'4 bes'4 | a'4 g'8[ f'8~(] f'2 \break | ees'4) ees'8[ ees'8] ees'8[ d'8 c'8 d'8~(] | d'8[ f'8~] f'2.) | r4 g'8[ g'8] g'8[ f'8 ees'8 f'8~] | f'1 \break | r4 g'8[ g'8] a'4 bes'4 | bes'8 g'4 f'8~ f'4 d'4 | c'1 | r4 ees'4 d'4 c'4 | bes1~ | bes2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Morn" -- "ing" "dawn" "had" "a" -- "ris" -- _ "en," _ "A" -- "bra" -- "ham" _ "sad" -- "dled" "his" "don" -- "key," _ "Took" "his" "two" "young" "men" "with" _ "him" _ _ "And" "I" -- "saac," "his" _ "be" -- "lov" -- "ed" "son." _ _ "Lord," "You’re" "God’s" "on" -- "ly" "Son" _ _ _ "And" "of" "God" "be" -- "got" -- "ten" _ "“This" "is" "My" "be" -- "lov" -- "ed" _ _ "Son," "in" "whom" "I" "am" "well-" -- "pleased.”" _
+  \set ignoreMelismata = ##t \set stanza = "1." "Morn" -- "ing" "dawn" "had" "a" -- "ris" -- _ "en," _ "A" -- "bra" -- "ham" _ "sad" -- "dled" "his" "don" -- "key," _ "Took" "his" "two" "young" "men" "with" _ "him" _ "And" "I" -- "saac," "his" _ "be" -- "lov" -- "ed" "son." _ _ "Lord," "You’re" "God’s" "on" -- "ly" "Son" _ _ _ "And" "of" "God" "be" -- "got" -- "ten" _ "“This" "is" "My" "be" -- "lov" -- "ed" _ "Son," "in" "whom" "I" "am" "well-" -- "pleased.”" _
 }
 
 \score {

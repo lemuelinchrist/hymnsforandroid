@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 c'4 f'8 g'4. | a'2 a'2 | g'4 g'4 f'8[ g'8~ g'8 f'8~] | f'1 \break | r4 f'4 g'8[ a'8~ a'8 bes'8~] | bes'2 bes'2 | a'4 f'4 a'8[ a'8~ a'8 g'8~] | g'1 \break | r2 \tuplet 3/2 { a'4 bes'4 c''4 } | d''2 d''4 bes'8[ g'8~] | g'8 g'4.~ g'2 | c''2 a'8 g'4. \break | f'1 | bes'2 a'2 | g'2( f'8[ e'8~ e'8) f'8~] | f'1 \break | r2 f'4 f'4 | d'2 d'4 d'4 | e'4. e'8~ e'4 d'4 | c'1 \break | r4 d'4 d'4 c'4 | bes1~ | bes2 d'4 d'4~ | d'4 c'2. \break | r2 f'4 e'4 | d'2 d'4 d'4 | e'4. e'8~ e'4 d'4 | c'1 \break | r4 c'4 f'8 e'4. | d'2 d'2 | e'2 e'8 g'4. | a'2( g'2 \break | f'4) f'4 f'4 f'4 | bes'2 bes'2 | a'4 a'4 f'8[ a'8~ a'8 g'8~] | g'1 \break | r4 f'4 f'4 g'4 | a'8([ g'8~ g'8) f'8~] f'2~ | f'2. r4 \bar "|."
+  r4 c'4 f'8 g'4. | a'2 a'2 | g'4 g'4 f'8 g'4 f'8~ | f'1 \break | r4 f'4 g'8 a'4 bes'8~ | bes'2 bes'2 | a'4 f'4 a'8 a'4 g'8~ | g'1 \break | r2 \tuplet 3/2 { a'4 bes'4 c''4 } | d''2 d''4 bes'8[ g'8~] | g'8 g'4.~ g'2 | c''2 a'8 g'4. \break | f'1 | bes'2 a'2 | g'2( f'8 e'4) f'8~ | f'1 \break | r2 f'4 f'4 | d'2 d'4 d'4 | e'4. e'8~ e'4 d'4 | c'1 \break | r4 d'4 d'4 c'4 | bes1~ | bes2 d'4 d'4~ | d'4 c'2. \break | r2 f'4 e'4 | d'2 d'4 d'4 | e'4. e'8~ e'4 d'4 | c'1 \break | r4 c'4 f'8 e'4. | d'2 d'2 | e'2 e'8 g'4. | a'2( g'2 \break | f'4) f'4 f'4 f'4 | bes'2 bes'2 | a'4 a'4 f'8 a'4 g'8~ | g'1 \break | r4 f'4 f'4 g'4 | a'8( g'4) f'8~ f'2~ | f'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "And" "you" "will" "know" "that" "I" "am" "Je" -- "ho" -- _ "vah," _ "when" "I" "o" -- _ "pen" _ "your" "graves" "and" "bring" "you" _ "up" _ "out" "of" "your" "graves," "O" "My" "peo" -- _ "ple," _ "out" "of" "your" "graves," "O" "My" "peo" -- _ _ _ "ple." _ "And" "I" "will" "put" "My" "Spir" -- "it" _ "in" "you," "and" "you" "shall" "live," _ "you" "shall" _ "live;" "and" "I" "will" "place" "you" "in" "your" _ "own" "land." "Then" "you" "will" "know" "that" "I," "Je" -- "ho" -- "vah," _ _ "have" "spo" -- "ken" "and" "that" "I" "have" "per" -- _ "formed" "it," _ "de" -- "clares" "Je" -- "ho" -- _ _ "vah." _ _
+  \set ignoreMelismata = ##t "And" "you" "will" "know" "that" "I" "am" "Je" -- "ho" -- "vah," _ "when" "I" "o" -- "pen" _ "your" "graves" "and" "bring" "you" "up" _ "out" "of" "your" "graves," "O" "My" "peo" -- _ "ple," _ "out" "of" "your" "graves," "O" "My" "peo" -- _ _ "ple." _ "And" "I" "will" "put" "My" "Spir" -- "it" _ "in" "you," "and" "you" "shall" "live," _ "you" "shall" _ "live;" "and" "I" "will" "place" "you" "in" "your" _ "own" "land." "Then" "you" "will" "know" "that" "I," "Je" -- "ho" -- "vah," _ _ "have" "spo" -- "ken" "and" "that" "I" "have" "per" -- "formed" "it," _ "de" -- "clares" "Je" -- "ho" -- _ "vah." _ _
 }
 
 \score {

@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  a8 | d'8[ d'8 d'8 e'8~] e'8 fis'4.~ | fis'4 r8 d'8 g'8[ fis'8 e'8 fis'8~] \break | fis'8 d'4.~ d'2 | r2. r8 a8 | d'4 d'4 e'4 fis'4~ \break | fis'4 d'8[ d'8] g'8[ fis'8 e'8 d'8] | fis'2. a'4 | g'8([ fis'8~ fis'8) d'8~] d'2 \break | a'8[ a'16 a'16 a'8 d'8] e'4 fis'4~ | fis'1 | r8 d'8[ d'8 e'8] fis'4 e'8[ d'8] \break | \tuplet 3/2 { e'4 e'4 fis'4 } e'4 d'4 | a'8[ a'16 a'16 a'8 d'8] e'4 fis'4~ | fis'1 \break | r8 d'8[ d'8 e'8] fis'4 e'8[ d'8] | \tuplet 3/2 { e'4 e'4 fis'4 } e'4 d'4~ | d'1 \bar "|."
+  a8 | d'8[ d'8 d'8 e'8~] e'8 fis'4.~ | fis'4 r8 d'8 g'8[ fis'8 e'8 fis'8~] \break | fis'8 d'4.~ d'2 | r2. r8 a8 | d'4 d'4 e'4 fis'4~ \break | fis'4 d'8[ d'8] g'8[ fis'8 e'8 d'8] | fis'2. a'4 | g'8( fis'4) d'8~ d'2 \break | a'8[ a'16 a'16 a'8 d'8] e'4 fis'4~ | fis'1 | r8 d'8[ d'8 e'8] fis'4 e'8[ d'8] \break | \tuplet 3/2 { e'4 e'4 fis'4 } e'4 d'4 | a'8[ a'16 a'16 a'8 d'8] e'4 fis'4~ | fis'1 \break | r8 d'8[ d'8 e'8] fis'4 e'8[ d'8] | \tuplet 3/2 { e'4 e'4 fis'4 } e'4 d'4~ | d'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "And" "do" "not" "be" "fash" -- _ "ioned" _ "ac" -- "cord" -- "ing" "to" "this" _ "age," _ "but" "be" "trans" -- "formed" "by" _ "the" "re" -- "new" -- "ing" "of" "the" "mind" "that" "you" _ _ "may" _ "prove" "what" "the" "will" "of" "God" "is," _ "that" "which" "is" "good" "and" "well" "pleas" -- "ing" "and" "per" -- "fect;" "prove" "what" "the" "will" "of" "God" "is," _ "that" "which" "is" "good" "and" "well" "pleas" -- "ing" "and" "per" -- "fect." _
+  \set ignoreMelismata = ##t "And" "do" "not" "be" "fash" -- _ "ioned" _ "ac" -- "cord" -- "ing" "to" "this" _ "age," _ "but" "be" "trans" -- "formed" "by" _ "the" "re" -- "new" -- "ing" "of" "the" "mind" "that" "you" _ "may" _ "prove" "what" "the" "will" "of" "God" "is," _ "that" "which" "is" "good" "and" "well" "pleas" -- "ing" "and" "per" -- "fect;" "prove" "what" "the" "will" "of" "God" "is," _ "that" "which" "is" "good" "and" "well" "pleas" -- "ing" "and" "per" -- "fect." _
 }
 
 \score {

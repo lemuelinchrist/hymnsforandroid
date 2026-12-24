@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  ees'8[ f'8] | g'2 f'4 | ees'2 bes4 | c'4. ees'8~ ees'4 | bes2 ees'8[ f'8] | g'2 f'4 \break | ees'2 bes4 | aes'4. g'8~ g'4 | f'2 ees'8[ f'8] | g'2 f'4 | ees'2 bes4 | c'4. ees'8~ ees'4 \break | bes2 ees'8[ f'8] | g'2 f'4 | ees'2 c'8([ d'8)] | ees'2. | g'4 aes'4 bes'4 | c''4. bes'8~ bes'4 \break | aes'4 bes'4 g'4 | f'2. | g'4 aes'4 bes'4 | c''4. ees''8~ ees''4 | d''4 bes'4 g'4 | bes'2. \break | g'4 aes'4 bes'4 | c''4. bes'8~ bes'4 | f'4 g'4 f'4 | ees'2. | r2 ees'8[ f'8] | g'2 f'4 \break | ees'2 bes4 | c'4. ees'8~ ees'4 | bes2 ees'8[ f'8] | g'2 f'4 | ees'2 c'8([ d'8)] | ees'2.~ | ees'4 r2 \bar "|."
+  ees'8[ f'8] | g'2 f'4 | ees'2 bes4 | c'4. ees'4. | bes2 ees'8[ f'8] | g'2 f'4 \break | ees'2 bes4 | aes'4. g'4. | f'2 ees'8[ f'8] | g'2 f'4 | ees'2 bes4 | c'4. ees'4. \break | bes2 ees'8[ f'8] | g'2 f'4 | ees'2 c'8([ d'8)] | ees'2. | g'4 aes'4 bes'4 | c''4. bes'4. \break | aes'4 bes'4 g'4 | f'2. | g'4 aes'4 bes'4 | c''4. ees''4. | d''4 bes'4 g'4 | bes'2. \break | g'4 aes'4 bes'4 | c''4. bes'4. | f'4 g'4 f'4 | ees'2. | r2 ees'8[ f'8] | g'2 f'4 \break | ees'2 bes4 | c'4. ees'4. | bes2 ees'8[ f'8] | g'2 f'4 | ees'2 c'8([ d'8)] | ees'2.~ | ees'4 r2 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "In" "the" "still" -- "ness" "of" "the" "dark" "of" _ "night," "I" "an" -- "ti" -- "ci" -- "pate" "the" "morn" -- "ing" _ "light." "Hear" -- "ing" "whis" -- "pers" "of" "the" "dawn," "I" _ "rise" "To" "go" "forth" "and" "meet" "my" _ "Lord." "Je" -- "sus," "Thou" "art" "the" _ "Sun" "of" "my" "soul;" "Thou" "stir" -- "rest" "love" "I" _ "can" -- "not" "con" -- "trol." "By" "Thine" "ap" -- "pear" -- "ing," _ "I" "am" "made" "whole;" "All" "the" "dark" -- "ness" "flees" "and" "shad" -- "ows" _ "roll" "When" "I" "go" "to" "meet" "my" _ "Lord." _
+  \set ignoreMelismata = ##t \set stanza = "1." "In" "the" "still" -- "ness" "of" "the" "dark" "of" "night," "I" "an" -- "ti" -- "ci" -- "pate" "the" "morn" -- "ing" "light." "Hear" -- "ing" "whis" -- "pers" "of" "the" "dawn," "I" "rise" "To" "go" "forth" "and" "meet" "my" _ "Lord." "Je" -- "sus," "Thou" "art" "the" "Sun" "of" "my" "soul;" "Thou" "stir" -- "rest" "love" "I" "can" -- "not" "con" -- "trol." "By" "Thine" "ap" -- "pear" -- "ing," "I" "am" "made" "whole;" "All" "the" "dark" -- "ness" "flees" "and" "shad" -- "ows" "roll" "When" "I" "go" "to" "meet" "my" _ "Lord." _
 }
 
 \score {

@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 g'4^\markup { \box \bold "Chorus" } a'4 b'4 | c''4 c''8[ c''8~(] c''8[ b'8)] a'4 | b'2 g'4 b'4 | a'8 a'4 a'8 a'8([ b'8)] c''4 \break | b'4 g'4 a'4 b'4 | c''4 c''8[ c''8~(] c''8[ b'8)] a'4 | b'2 g'4 b'4 | a'8 a'4 a'8 a'8([ g'8)] fis'4 \break | g'4 r4^\markup { \box \bold "Chorus" } d'4 e'4^\markup { \box \bold "Brothers" } | d'4 fis'8[ fis'8]^\markup { \box \bold "Sisters" } fis'8 g'4. | a'2 a'8([ g'8)]^\markup { \box \bold "Brothers" } fis'4 | g'4 b'8[ b'8]^\markup { \box \bold "Sisters" } b'8 c''4. \break | b'2 d'4 e'4^\markup { \box \bold "Brothers" } | d'4 fis'8[ fis'8]^\markup { \box \bold "Sisters" } fis'8 g'4. | a'2 a'8([ g'8)]^\markup { \box \bold "Everyone" } fis'4 | g'1 \break | r8 g'8[ g'8 g'8] g'8[ fis'8~] fis'4 | fis'8 e'4 e'8 e'2 | r8 fis'8[ fis'8 fis'8] fis'8 e'4 e'8 | e'8 d'4 d'8 d'2 \break | r8 g'8[ g'8 g'8] g'8[ fis'8 fis'8 fis'8] | fis'8 e'4 e'8 e'2 | r4 fis'8[ fis'8] fis'4 e'8[ fis'8] | g'2. fis'8[ g'8] | a'1 | r4 a'4 a'8[ g'8~ g'8 fis'8] | g'1 \bar "|."
+  r4 g'4 ^\markup { \box \bold "Chorus" } a'4 b'4 | c''4 c''8[ c''8~(] c''8[ b'8)] a'4 | b'2 g'4 b'4 | a'8 a'4 a'8 a'8([ b'8)] c''4 \break | b'4 g'4 a'4 b'4 | c''4 c''8[ c''8~(] c''8[ b'8)] a'4 | b'2 g'4 b'4 | a'8 a'4 a'8 a'8([ g'8)] fis'4 \break | g'4 r4 ^\markup { \box \bold "Chorus" } d'4 e'4 ^\markup { \box \bold "Brothers" } | d'4 fis'8[ fis'8] ^\markup { \box \bold "Sisters" } fis'8 g'4. | a'2 a'8([ g'8)] ^\markup { \box \bold "Brothers" } fis'4 | g'4 b'8[ b'8] ^\markup { \box \bold "Sisters" } b'8 c''4. \break | b'2 d'4 e'4 ^\markup { \box \bold "Brothers" } | d'4 fis'8[ fis'8] ^\markup { \box \bold "Sisters" } fis'8 g'4. | a'2 a'8([ g'8)] ^\markup { \box \bold "Everyone" } fis'4 | g'1 \break | r8 g'8[ g'8 g'8] g'8 fis'4. | fis'8 e'4 e'8 e'2 | r8 fis'8[ fis'8 fis'8] fis'8 e'4 e'8 | e'8 d'4 d'8 d'2 \break | r8 g'8[ g'8 g'8] g'8[ fis'8 fis'8 fis'8] | fis'8 e'4 e'8 e'2 | r4 fis'8[ fis'8] fis'4 e'8[ fis'8] | g'2. fis'8[ g'8] | a'1 | r4 a'4 a'8 g'4 fis'8 | g'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,11 +58,11 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "(C)" "When" "we" "be" -- "lieve" "in" -- "to" _ _ "the" "Son," "By" "His" "Spir" -- "it," "we" "are" _ "made" "one;" "When" "we" "be" -- "lieve" "in" -- "to" _ _ "the" "Son," "By" "His" "Spir" -- "it," "we" "are" _ "made" "one." \set stanza = "(C)" "We" "are" "one." _ _ _ _ _ "We" _ "are" "one." _ _ _ _ _ "We" "are" "one." _ _ _ _ _ "We" _ "are" "one." \set stanza = "1." "The" "world" "is" "long" -- "ing," _ "seek" -- "ing" "for" "peace," "Yet" "wars" "and" "ru" -- "mors" "of" "wars" "still" "in" -- "crease." "There" "is" "no" "way" "for" "men" "to" "end" "all" "this" "fear," "All" "this" "pain," "all" "this" "hate," "all" "these" "tears," "Yet" "Je" -- _ "sus" "is" "here!"
+  \set ignoreMelismata = ##t \set stanza = "(C)" "When" "we" "be" -- "lieve" "in" -- "to" _ _ "the" "Son," "By" "His" "Spir" -- "it," "we" "are" _ "made" "one;" "When" "we" "be" -- "lieve" "in" -- "to" _ _ "the" "Son," "By" "His" "Spir" -- "it," "we" "are" _ "made" "one." \set stanza = "(C)" "We" "are" "one." _ _ _ _ _ "We" _ "are" "one." _ _ _ _ _ "We" "are" "one." _ _ _ _ _ "We" _ "are" "one." \set stanza = "1." "The" "world" "is" "long" -- "ing," "seek" -- "ing" "for" "peace," "Yet" "wars" "and" "ru" -- "mors" "of" "wars" "still" "in" -- "crease." "There" "is" "no" "way" "for" "men" "to" "end" "all" "this" "fear," "All" "this" "pain," "all" "this" "hate," "all" "these" "tears," "Yet" "Je" -- "sus" "is" "here!"
 }
 
 verseTwo = \lyricmode {
-  \set ignoreMelismata = ##t _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ "We" "are" "all" "made" "one." _ _ _ _ "We" "are" "all" "made" "one." _ _ _ "We" "are" "all" "made" "one." _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+  \set ignoreMelismata = ##t _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ "We" "are" "all" "made" "one." _ _ _ _ "We" "are" "all" "made" "one." _ _ _ "We" "are" "all" "made" "one." _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 }
 
 \score {

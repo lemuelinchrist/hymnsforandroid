@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  c'8[ c'8] | f'4 f'8[ g'8~] g'8[ a'8~ a'8 bes'8] | a'4 c''4~ c''4 bes'4 \break | a'4 f'8[ g'8~] g'8[ f'8] e'4 | f'4 c'4~ c'4 c'8[ c'8] | f'4 f'8[ g'8~] g'8[ a'8~ a'8 bes'8] \break | a'4 c''4~ c''4 bes'4 | a'4 f'8[ g'8~] g'8[ f'8] e'4 | f'4 c''4~ c''4 bes'8[ bes'8] \break | a'4. g'8~ g'4 f'4 | bes'4. a'8~ a'4 g'4 | c''4. bes'8~ bes'4 a'4 \break | d''4. c''8~ c''4 bes'4 | a'4 c''4~ c''4 bes'4 | a'4 c''4~ c''4 bes'8[ bes'8] \break | a'4 f'8[ g'8~] g'8[ f'8] e'4 | f'2. r4 \bar "|."
+  c'8[ c'8] | f'4 f'8[ g'8~] g'8 a'4 bes'8 | a'4 c''4~ c''4 bes'4 \break | a'4 f'8[ g'8~] g'8[ f'8] e'4 | f'4 c'4~ c'4 c'8[ c'8] | f'4 f'8[ g'8~] g'8 a'4 bes'8 \break | a'4 c''4~ c''4 bes'4 | a'4 f'8[ g'8~] g'8[ f'8] e'4 | f'4 c''4~ c''4 bes'8[ bes'8] \break | a'4. g'8~ g'4 f'4 | bes'4. a'8~ a'4 g'4 | c''4. bes'8~ bes'4 a'4 \break | d''4. c''8~ c''4 bes'4 | a'4 c''4~ c''4 bes'4 | a'4 c''4~ c''4 bes'8[ bes'8] \break | a'4 f'8[ g'8~] g'8[ f'8] e'4 | f'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "There" "is" "now" "then" "no" _ "con" -- _ "dem" -- "na" -- "tion" _ "To" "those" "who" "are" _ "in" "Christ" "Je" -- "sus." _ "There" "is" "now" "then" "no" _ "con" -- _ "dem" -- "na" -- "tion" _ "To" "those" "who" "are" _ "in" "Christ" "Je" -- "sus." _ "For" "the" "law" "of" _ "the" "Spir" -- "it" _ "of" "life" "Has" _ "freed" "me" "in" _ "Christ" "Je" -- "sus," _ "Freed" "in" "Christ" _ "From" "the" "law" "of" "sin" _ "and" "of" "death."
+  \set ignoreMelismata = ##t "There" "is" "now" "then" "no" _ "con" -- "dem" -- "na" -- "tion" _ "To" "those" "who" "are" _ "in" "Christ" "Je" -- "sus." _ "There" "is" "now" "then" "no" _ "con" -- "dem" -- "na" -- "tion" _ "To" "those" "who" "are" _ "in" "Christ" "Je" -- "sus." _ "For" "the" "law" "of" _ "the" "Spir" -- "it" _ "of" "life" "Has" _ "freed" "me" "in" _ "Christ" "Je" -- "sus," _ "Freed" "in" "Christ" _ "From" "the" "law" "of" "sin" _ "and" "of" "death."
 }
 
 \score {

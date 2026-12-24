@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 a'8[ a'8] a'4 c''8[ g'8~] | g'8[ f'8~ f'8 f'8~] f'2 | r4 g'4 g'4 f'8[ a'8~] \break | a'8 f'4.~ f'2 | r4 a'4 a'4 c''4 | g'8([ f'8~ f'8) f'8~] f'4. c'8 \break | g'8[ g'8] g'4 g'8[ f'8 f'8 a'8~] | a'8 f'4.~ f'2 | r4 a'4 g'8[ f'8~ f'8 g'8~] \break | g'4 a'4 g'4 f'4 | g'4 a'4 g'8([ f'8~ f'8) a'8~] | a'1 \break | d''2. c''4 | g'8([ f'8~ f'8) g'8~] g'2 | g'4 a'4~ a'8[ f'8~ f'8 d'8~] \break | d'2 a'4 a'4 | bes'1 | c''2 a'8[ a'8~ a'8 f'8~] | f'1~ | f'1 \bar "|."
+  r4 a'8[ a'8] a'4 c''8[ g'8~] | g'8 f'4 f'8~ f'2 | r4 g'4 g'4 f'8[ a'8~] \break | a'8 f'4.~ f'2 | r4 a'4 a'4 c''4 | g'8( f'4) f'8~ f'4. c'8 \break | g'8[ g'8] g'4 g'8[ f'8 f'8 a'8~] | a'8 f'4.~ f'2 | r4 a'4 g'8 f'4 g'8~ \break | g'4 a'4 g'4 f'4 | g'4 a'4 g'8( f'4) a'8~ | a'1 \break | d''2. c''4 | g'8( f'4) g'8~ g'2 | g'4 a'4~ a'8 f'4 d'8~ \break | d'2 a'4 a'4 | bes'1 | c''2 a'8 a'4 f'8~ | f'1~ | f'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "But" "you" "are" "a" "cho" -- _ "sen" _ "race," _ "a" "roy" -- "al" "priest" -- _ "hood," _ "a" "ho" -- "ly" "na" -- _ _ "tion," _ "a" "peo" -- "ple" "acquired" "for" "a" "pos" -- "ses" -- _ "sion," _ "so" "that" "you" _ "may" _ "tell" "out" "the" "vir" -- "tues" "of" _ _ "Him" _ "who" "has" "called" _ _ "you" _ "out" "of" _ "dark" -- _ "ness" _ "in" -- "to" "His" "mar" -- "vel" -- "ous" _ "light." _ _
+  \set ignoreMelismata = ##t "But" "you" "are" "a" "cho" -- _ "sen" "race," _ "a" "roy" -- "al" "priest" -- _ "hood," _ "a" "ho" -- "ly" "na" -- _ "tion," _ "a" "peo" -- "ple" "acquired" "for" "a" "pos" -- "ses" -- _ "sion," _ "so" "that" "you" "may" _ "tell" "out" "the" "vir" -- "tues" "of" _ "Him" _ "who" "has" "called" _ "you" _ "out" "of" _ "dark" -- "ness" _ "in" -- "to" "His" "mar" -- "vel" -- "ous" "light." _ _
 }
 
 \score {

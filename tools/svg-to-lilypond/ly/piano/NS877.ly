@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  d'8 f'4. f'4 g'8[ f'8~] | f'2 d'4 c'4 | bes2 g'4. f'8~ | f'1 \break | g'8[ bes'8] bes'4~ bes'4 bes'4 | a'4 g'8[ f'8~] f'8 g'4. | f'1~ | f'2. r4 \break | d'8[ f'8] f'4~ f'2 | c'8( f'4.~ f'4) d'8[ c'8] | bes4.( g'8) f'2~ | f'1 \break | g'4 bes'4 d''4 bes'4 | g'4 bes'2.~ | bes'2. r4 \break | g'8[ bes'8 bes'8 bes'8~] bes'2 | g'8[ bes'8~ bes'8 bes'8~] bes'4. bes'8 | g'8( bes'4.~ bes'4.) c''8 | d''8 bes'4.~ bes'2 \break | d''2 c''2~ | c''2. f'4 | g'2. f'4 | g'2 g'4 bes'4 \break | d''2 c''2~ | c''2 a'4 bes'4 | ees''4 d''8[ bes'8~] bes'4 f'4 | g'2 d''4. c''8~ \break | c''2. bes'4 | ees''2 d''4. c''8~ | c''2. r8 f'8 | g'8( bes'4.~ bes'4) r8 f'8 \break | g'8( bes'4.~ bes'4) r8 f'8 | g'8( bes'4.~ bes'8)[ bes'8] c''4 | bes'1~ | bes'2. r4 \bar "|."
+  d'8 f'4. f'4 g'8[ f'8~] | f'2 d'4 c'4 | bes2 g'4. f'8~ | f'1 \break | g'8[ bes'8] bes'4~ bes'4 bes'4 | a'4 g'8[ f'8~] f'8 g'4. | f'1~ | f'2. r4 \break | d'8[ f'8] f'4~ f'2 | c'8( f'4.~ f'4) d'8[ c'8] | bes4.( g'8) f'2~ | f'1 \break | g'4 bes'4 d''4 bes'4 | g'4 bes'2.~ | bes'2. r4 \break | g'8[ bes'8 bes'8 bes'8~] bes'2 | g'8 bes'4 bes'8~ bes'4. bes'8 | g'8( bes'4.~ bes'4.) c''8 | d''8 bes'4.~ bes'2 \break | d''2 c''2~ | c''2. f'4 | g'2. f'4 | g'2 g'4 bes'4 \break | d''2 c''2~ | c''2 a'4 bes'4 | ees''4 d''8[ bes'8~] bes'4 f'4 | g'2 d''4. c''8~ \break | c''2. bes'4 | ees''2 d''4. c''8~ | c''2. r8 f'8 | g'8( bes'4.~ bes'4) r8 f'8 \break | g'8( bes'4.~ bes'4) r8 f'8 | g'8( bes'4.~ bes'8)[ bes'8] c''4 | bes'1~ | bes'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "Lis" -- "ten" "care" -- "ful" -- "ly" _ "to" "the" "word" "of" "God" _ "As" "the" "Lord" _ "is" "o" -- "pen" -- "ing" _ "our" "ears;" _ "Cir" -- "cum" -- "cised," _ _ "cleansed" _ "and" "a" -- "noint" -- _ "ed," _ "Hear" "the" "Spir" -- "it’s" "speak" -- "ing." _ "Pon" -- "der" "on" "it," _ "walk" "on" _ "it" _ "His" _ "words" _ "con" -- "sid" -- "er;" _ "Rise" "up" _ "to" "have" "a" "great" "re" -- "so" -- "lu" -- "tion" _ "To" "co" -- "op" -- "er" -- "ate" _ "to" "live" "to" "Him" _ "And" "live" "out" "Him," _ "Not" "hold" -- _ _ "ing" "back" _ _ "un" -- "til" _ _ "He" "comes" "back." _
+  \set ignoreMelismata = ##t "Lis" -- "ten" "care" -- "ful" -- "ly" _ "to" "the" "word" "of" "God" _ "As" "the" "Lord" _ "is" "o" -- "pen" -- "ing" _ "our" "ears;" _ "Cir" -- "cum" -- "cised," _ _ "cleansed" _ "and" "a" -- "noint" -- _ "ed," _ "Hear" "the" "Spir" -- "it’s" "speak" -- "ing." _ "Pon" -- "der" "on" "it," _ "walk" "on" "it" _ "His" _ "words" _ "con" -- "sid" -- "er;" _ "Rise" "up" _ "to" "have" "a" "great" "re" -- "so" -- "lu" -- "tion" _ "To" "co" -- "op" -- "er" -- "ate" _ "to" "live" "to" "Him" _ "And" "live" "out" "Him," _ "Not" "hold" -- _ _ "ing" "back" _ _ "un" -- "til" _ _ "He" "comes" "back." _
 }
 
 \score {

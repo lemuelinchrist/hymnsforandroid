@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  c'8[ g'8^\markup { \box \bold "Chorus" } g'8 g'8~] g'2 | c'8[ g'8 g'8 g'8~] g'2 | c'8[ a'8 a'8 a'8~] a'8[ g'8~ g'8 f'8] | g'1 \break | c'8[ g'8 g'8 g'8~] g'2 | c'8[ g'8 g'8 g'8~] g'2 | c'8[ f'8 f'8 f'8~] f'8[ e'8~ e'8 f'8] | g'1 \break | g'8[ g'8 g'8 g'8~] g'8[ e'8~ e'8 e'8] | d'8[ c'8 c'8 c'8~] c'2 | g'8[ g'8 g'8 g'8~] g'8[ e'8~ e'8 e'8] | d'8[ c'8 c'8 c'8~] c'2 \break | a'8[ a'8 a'8 a'8~] a'8[ f'8~ f'8 f'8] | e'8[ d'8 d'8 d'8~] d'2 | f'8[ f'8 f'8 f'8~] f'8[ e'8~ e'8 f'8] | g'1 \break | c'8[ g'8^\markup { \box \bold "Last Chorus" } g'8 g'8~] g'2 | c'8[ g'8 g'8 g'8~] g'2 | c'8[ a'8 a'8 a'8~] a'8[ g'8~ g'8 f'8] | g'1 \break | c'8[ g'8 g'8 g'8~] g'2 | c'8[ g'8 g'8 g'8~] g'2 | c'8[ f'8 f'8 f'8~] f'8[ e'8~ e'8 f'8] \break | g'2 g'8[ a'8] b'4 | c''1~ | c''2. r4 \bar "|."
+  c'8[ g'8 ^\markup { \box \bold "Chorus" } g'8 g'8~] g'2 | c'8[ g'8 g'8 g'8~] g'2 | c'8[ a'8 a'8 a'8~] a'8 g'4 f'8 | g'1 \break | c'8[ g'8 g'8 g'8~] g'2 | c'8[ g'8 g'8 g'8~] g'2 | c'8[ f'8 f'8 f'8~] f'8 e'4 f'8 | g'1 \break | g'8[ g'8 g'8 g'8~] g'8 e'4 e'8 | d'8[ c'8 c'8 c'8~] c'2 | g'8[ g'8 g'8 g'8~] g'8 e'4 e'8 | d'8[ c'8 c'8 c'8~] c'2 \break | a'8[ a'8 a'8 a'8~] a'8 f'4 f'8 | e'8[ d'8 d'8 d'8~] d'2 | f'8[ f'8 f'8 f'8~] f'8 e'4 f'8 | g'1 \break | c'8[ g'8 ^\markup { \box \bold "Last Chorus" } g'8 g'8~] g'2 | c'8[ g'8 g'8 g'8~] g'2 | c'8[ a'8 a'8 a'8~] a'8 g'4 f'8 | g'1 \break | c'8[ g'8 g'8 g'8~] g'2 | c'8[ g'8 g'8 g'8~] g'2 | c'8[ f'8 f'8 f'8~] f'8 e'4 f'8 \break | g'2 g'8[ a'8] b'4 | c''1~ | c''2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "(C)" "Let" "us" "re" -- "joice," _ "let" "us" "re" -- "joice," _ "Let" "us" "re" -- "joice" _ "in" _ "the" "Lord!" "Let" "us" "re" -- "joice," _ "let" "us" "re" -- "joice," _ "Let" "us" "re" -- "joice" _ "in" _ "the" "Lord!" \set stanza = "1." "Let" "us" "keep" "call" -- _ "ing," _ "pur" -- "su" -- "ing" "our" _ "Lord." "Let" "us" "keep" "sing" -- _ "ing," _ "pray" -- "read" -- "ing" "His" _ "word." "Let" "us" "keep" "meet" -- _ "ing," _ "re" -- "ceiv" -- "ing" "His" _ "grace." "Let" "us" "keep" "run" -- _ "ning" _ "this" "race." "Let" "us" "re" -- "joice," _ "let" "us" "re" -- "joice," _ "Let" "us" "re" -- "joice" _ "in" _ "the" "Lord!" "Let" "us" "re" -- "joice," _ "let" "us" "re" -- "joice," _ "Let" "us" "re" -- "joice" _ "in" _ "the" "Lord!" "Let" "us" "re" -- "joice!" _
+  \set ignoreMelismata = ##t \set stanza = "(C)" "Let" "us" "re" -- "joice," _ "let" "us" "re" -- "joice," _ "Let" "us" "re" -- "joice" _ "in" "the" "Lord!" "Let" "us" "re" -- "joice," _ "let" "us" "re" -- "joice," _ "Let" "us" "re" -- "joice" _ "in" "the" "Lord!" \set stanza = "1." "Let" "us" "keep" "call" -- _ "ing," "pur" -- "su" -- "ing" "our" _ "Lord." "Let" "us" "keep" "sing" -- _ "ing," "pray" -- "read" -- "ing" "His" _ "word." "Let" "us" "keep" "meet" -- _ "ing," "re" -- "ceiv" -- "ing" "His" _ "grace." "Let" "us" "keep" "run" -- _ "ning" "this" "race." "Let" "us" "re" -- "joice," _ "let" "us" "re" -- "joice," _ "Let" "us" "re" -- "joice" _ "in" "the" "Lord!" "Let" "us" "re" -- "joice," _ "let" "us" "re" -- "joice," _ "Let" "us" "re" -- "joice" _ "in" "the" "Lord!" "Let" "us" "re" -- "joice!" _
 }
 
 \score {

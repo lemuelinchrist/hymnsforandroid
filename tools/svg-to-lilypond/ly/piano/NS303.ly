@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  aes'4 aes'8[ aes'8~] aes'8[ f'8~ f'8 bes'8~] | bes'8[ aes'8~ aes'8 f'8~] f'4 ees'4 | des'4 des'8[ des'8~] des'8[ bes8~ bes8 f'8~] \break | f'2. r8 aes8 | aes'4 aes'8[ aes'8~] aes'8[ f'8~ f'8 bes'8~] | bes'8[ aes'8~ aes'8 f'8~] f'4 ees'4 | des'4 ees'8[ f'8~] f'8[ ees'8~ ees'8 des'8~] \break | des'2 aes'4 ges'4 | f'2 aes'4 f'8[ ges'8~] | ges'8[ bes'8~] bes'2. | bes'4 bes'8[ bes'8~] bes'8[ aes'8~ aes'8 ees'8~] \break | ees'2 aes'4 ges'4 | f'2 aes'4 f'8[ ges'8~] | ges'8[ bes'8~] bes'2. | bes'8[ bes'8 bes'8 bes'8~(] bes'8[ c''8)] des''4 \break | c''2 bes'4( c''4) | des''4 aes'8[ aes'8~] aes'8[ f'8~ f'8 bes'8~] | bes'2. c''4 | des''4 aes'8[ aes'8~] aes'8[ ges'8] f'4 \break | ees'2 bes'4( c''4) | des''4 aes'8[ aes'8~] aes'8[ f'8~ f'8 bes'8~] | bes'2 bes'4( c''4) | des''4 des''8 des''4( c''4) des''8 | des''2. r4 \bar "|."
+  aes'4 aes'8[ aes'8~] aes'8 f'4 bes'8~ | bes'8 aes'4 f'8~ f'4 ees'4 | des'4 des'8[ des'8~] des'8 bes4 f'8~ \break | f'2. r8 aes8 | aes'4 aes'8[ aes'8~] aes'8 f'4 bes'8~ | bes'8 aes'4 f'8~ f'4 ees'4 | des'4 ees'8[ f'8~] f'8 ees'4 des'8~ \break | des'2 aes'4 ges'4 | f'2 aes'4 f'8[ ges'8~] | ges'8[ bes'8~] bes'2. | bes'4 bes'8[ bes'8~] bes'8 aes'4 ees'8~ \break | ees'2 aes'4 ges'4 | f'2 aes'4 f'8[ ges'8~] | ges'8[ bes'8~] bes'2. | bes'8[ bes'8 bes'8 bes'8~(] bes'8[ c''8)] des''4 \break | c''2 bes'4( c''4) | des''4 aes'8[ aes'8~] aes'8 f'4 bes'8~ | bes'2. c''4 | des''4 aes'8[ aes'8~] aes'8[ ges'8] f'4 \break | ees'2 bes'4( c''4) | des''4 aes'8[ aes'8~] aes'8 f'4 bes'8~ | bes'2 bes'4( c''4) | des''4 des''8 des''4( c''4) des''8 | des''2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Lord," "I" "take" _ "You" _ "as" _ "my" _ "sin" _ "off" -- "ering" "for" "what" _ "I" _ "am," _ "But" "Lord," "I" "take" _ "You" _ "as" _ "my" _ _ "burnt" "off" -- "ering" "for" "what" _ "I’m" _ "not." _ "I’m" "not" "lov" -- "ing," "sub" -- "mis" -- _ "sive," _ "pa" -- "tient," "kind," _ "or" _ "meek," _ "I’m" "not" "sin" -- "gle" "in" "view," _ "Lord," _ "nor" "is" "it" "God" _ _ "I" "seek." "But" _ "dear" -- "est" "Lord," _ _ "You’re" "all" _ "these" "things," "all" "vir" -- _ "tue’s" "in" "You," "So" _ "Lord" "I" "lay" _ "my" _ _ "hands" "on" _ "You" "in" "all" _ "I" "do."
+  \set ignoreMelismata = ##t \set stanza = "1." "Lord," "I" "take" _ "You" "as" _ "my" "sin" _ "off" -- "ering" "for" "what" _ "I" "am," _ "But" "Lord," "I" "take" _ "You" "as" _ "my" _ "burnt" "off" -- "ering" "for" "what" _ "I’m" "not." _ "I’m" "not" "lov" -- "ing," "sub" -- "mis" -- _ "sive," _ "pa" -- "tient," "kind," _ "or" "meek," _ "I’m" "not" "sin" -- "gle" "in" "view," _ "Lord," _ "nor" "is" "it" "God" _ _ "I" "seek." "But" _ "dear" -- "est" "Lord," _ "You’re" "all" _ "these" "things," "all" "vir" -- _ "tue’s" "in" "You," "So" _ "Lord" "I" "lay" _ "my" _ "hands" "on" _ "You" "in" "all" _ "I" "do."
 }
 
 \score {

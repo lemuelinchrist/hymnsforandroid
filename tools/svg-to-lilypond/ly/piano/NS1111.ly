@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  ees'4 ees'8 ees'8([ c'8) ees'8] | aes'4 bes'8 c''4 aes'8 | f'4 aes'8 g'4( f'8) | ees'4.~ ees'4. \break | ees'4 ees'8 ees'8([ c'8) ees'8] | aes'4 bes'8 c''4 aes'8 | bes'4 bes'8 bes'8([ c''8) bes'8] | bes'4.~ bes'4. \break | des''4 des''8 des''8([ c''8) bes'8] | c''4 c''8 c''8([ bes'8) aes'8] | f'4 aes'8 g'4 f'8 | ees'4.~ ees'4. \break | ees'4 ees'8 ees'8([ c'8) ees'8] | aes'4 bes'8 c''4 aes'8 | bes'4~ bes'8 aes'4 g'8 | aes'4.~ aes'4. \break | c''4 c''8 c''8([ bes'8) aes'8] | aes'4 aes'8 bes'8([ aes'8) f'8] | ees'4 aes'8 aes'8([ bes'8) c''8] | bes'4.~ bes'4. \break | c''4 c''8 c''8([ bes'8) aes'8] | aes'4 aes'8 bes'8([ aes'8) f'8] | ees'4 des''8 c''4( bes'8) | aes'4.~ aes'4. \break | aes'4 ees'8 f'4( g'8) | aes'4.~ aes'4. | c''4 c''8 c''8([ des''8) c''8] | bes'4.~ bes'4. \break | ees''4 c''8 c''8([ bes'8) aes'8] | aes'4 aes'8 aes'8 des''4 | c''4 aes'8 bes'4 g'8 | aes'4.~ aes'4. \bar "|."
+  ees'4 ees'8 ees'8([ c'8) ees'8] | aes'4 bes'8 c''4 aes'8 | f'4 aes'8 g'4( f'8) | ees'2. \break | ees'4 ees'8 ees'8([ c'8) ees'8] | aes'4 bes'8 c''4 aes'8 | bes'4 bes'8 bes'8([ c''8) bes'8] | bes'2. \break | des''4 des''8 des''8([ c''8) bes'8] | c''4 c''8 c''8([ bes'8) aes'8] | f'4 aes'8 g'4 f'8 | ees'2. \break | ees'4 ees'8 ees'8([ c'8) ees'8] | aes'4 bes'8 c''4 aes'8 | bes'4. aes'4 g'8 | aes'2. \break | c''4 c''8 c''8([ bes'8) aes'8] | aes'4 aes'8 bes'8([ aes'8) f'8] | ees'4 aes'8 aes'8([ bes'8) c''8] | bes'2. \break | c''4 c''8 c''8([ bes'8) aes'8] | aes'4 aes'8 bes'8([ aes'8) f'8] | ees'4 des''8 c''4( bes'8) | aes'2. \break | aes'4 ees'8 f'4( g'8) | aes'2. | c''4 c''8 c''8([ des''8) c''8] | bes'2. \break | ees''4 c''8 c''8([ bes'8) aes'8] | aes'4 aes'8 aes'8 des''4 | c''4 aes'8 bes'4 g'8 | aes'2. \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "To" "be" "bap" -- _ "tized," "to" "be" "bap" -- "tized" "in" "the" "Spir" -- _ "it," _ "Is" "to" "get" _ "in" -- "to" "the" "Spir" -- "it" "and" "be" "lost" _ "in" "Him." _ "Then" "to" "drink" _ "the" "Spir" -- "it" "is" _ "to" "take" "the" "Spir" -- "it" "in" _ "And" "to" "have" _ "our" "be" -- "ing" "sat" -- "u" -- "rat" -- _ "ed" "with" "Him." _ "In" "the" "Spir" -- _ "it" "we" "were" "bap" -- _ "tized" "in" -- "to" "one" _ "Bod" -- "y," _ "And" "were" "all" _ "giv" -- "en" "to" _ "drink," "to" "drink" "one" "Spir" -- _ "it." _ "What" "a" "min" -- _ "gling!" _ "One" "with" "the" _ "Spir" -- "it!" _ "By" "these" "two" _ "pro" -- "ce" -- "dures" "we" "are" "min" -- "gled" "with" "the" "Lord." _
+  \set ignoreMelismata = ##t "To" "be" "bap" -- _ "tized," "to" "be" "bap" -- "tized" "in" "the" "Spir" -- _ "it," "Is" "to" "get" _ "in" -- "to" "the" "Spir" -- "it" "and" "be" "lost" _ "in" "Him." "Then" "to" "drink" _ "the" "Spir" -- "it" "is" _ "to" "take" "the" "Spir" -- "it" "in" "And" "to" "have" _ "our" "be" -- "ing" "sat" -- "u" -- "rat" -- "ed" "with" "Him." "In" "the" "Spir" -- _ "it" "we" "were" "bap" -- _ "tized" "in" -- "to" "one" _ "Bod" -- "y," "And" "were" "all" _ "giv" -- "en" "to" _ "drink," "to" "drink" "one" "Spir" -- _ "it." "What" "a" "min" -- _ "gling!" "One" "with" "the" _ "Spir" -- "it!" "By" "these" "two" _ "pro" -- "ce" -- "dures" "we" "are" "min" -- "gled" "with" "the" "Lord."
 }
 
 \score {

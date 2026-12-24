@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  c'8[ d'8] c'4~ c'8[ d'8] | e'8[ g'8~] g'4 e'8[ g'8] | a'2 g'4 | e'2 e'8[ g'8] \break | a'2 g'4 | e'8[ g'8~] g'4 e'8[ g'8] | f'2 e'8([ f'8)] | d'2. \break | c'8[ d'8] c'4~ c'8[ d'8] | e'8[ g'8~] g'4 e'8[ g'8] | a'2 b'4 | c''2. \break | c''4. b'8 a'8[ g'8] | e'8[ g'8~] g'4 e'8([ g'8)] | g'2.~ | g'2. \break | a'2^\markup { \box \bold "Chorus" } b'4 | c''2~ c''8[ c''8] | c''4.( b'8) a'8[ g'8] | e'8[ g'8~] g'4 e'8[ g'8] \break | d'2~ d'8[ e'8] | f'2~ f'8[ e'8] | e'2.~ | e'2 e'8[ g'8] \break | d'2~ d'8[ e'8] | f'2~ f'8[ e'8] | e'2.~ | e'2. \bar "|."
+  c'8[ d'8] c'4. d'8 | e'8 g'4. e'8[ g'8] | a'2 g'4 | e'2 e'8[ g'8] \break | a'2 g'4 | e'8 g'4. e'8[ g'8] | f'2 e'8([ f'8)] | d'2. \break | c'8[ d'8] c'4. d'8 | e'8 g'4. e'8[ g'8] | a'2 b'4 | c''2. \break | c''4. b'8 a'8[ g'8] | e'8 g'4. e'8([ g'8)] | g'2.~ | g'2. \break | a'2 ^\markup { \box \bold "Chorus" } b'4 | c''2~ c''8[ c''8] | c''4.( b'8) a'8[ g'8] | e'8 g'4. e'8[ g'8] \break | d'2~ d'8[ e'8] | f'2~ f'8[ e'8] | e'2.~ | e'2 e'8[ g'8] \break | d'2~ d'8[ e'8] | f'2~ f'8[ e'8] | e'2.~ | e'2. \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "El" -- "o" -- "him," _ "Je" -- "ho" -- "vah," _ "strong" "and" "migh" -- "ty" "One," "Self" -- "ex" -- "ist" -- "ing," "ev" -- "er," _ "and" "e" -- "ter" -- "nal" _ "One;" "El" -- "o" -- "him," _ "Je" -- "ho" -- "vah," _ "Who" "ful" -- "fills" "God’s" "plan," "All" "that" "He" "has" "prom" -- "ised" _ "to" _ "man." _ \set stanza = "(C)" "“You" "will" "know" _ "that" "I" _ "am" "Je" -- "ho" -- "vah,”" _ "Great" "I" "Am," _ "we" "wor" -- _ "ship" "You," _ "Great" "I" "Am," _ "we" "wor" -- _ "ship" "You." _
+  \set ignoreMelismata = ##t \set stanza = "1." "El" -- "o" -- "him," "Je" -- "ho" -- "vah," "strong" "and" "migh" -- "ty" "One," "Self" -- "ex" -- "ist" -- "ing," "ev" -- "er," "and" "e" -- "ter" -- "nal" _ "One;" "El" -- "o" -- "him," "Je" -- "ho" -- "vah," "Who" "ful" -- "fills" "God’s" "plan," "All" "that" "He" "has" "prom" -- "ised" "to" _ "man." _ \set stanza = "(C)" "“You" "will" "know" _ "that" "I" _ "am" "Je" -- "ho" -- "vah,”" "Great" "I" "Am," _ "we" "wor" -- _ "ship" "You," _ "Great" "I" "Am," _ "we" "wor" -- _ "ship" "You." _
 }
 
 \score {

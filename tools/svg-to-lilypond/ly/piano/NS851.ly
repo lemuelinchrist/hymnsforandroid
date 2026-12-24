@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  fis'4 g'4. g'8 | fis'2 a'4 | g'2 g'4 | e'2. \break | g'2 g'4 | fis'2 fis'4 | g'2( b'4) | c''4.( b'8 a'4) \break | b'4 b'4. b'8 | a'2 c''4 | b'2 b'4 | g'2. \break | g'2 b'4 | a'4 g'8[ fis'8~] fis'4 | g'2.~ | g'2 r4 \bar "|."
+  fis'4 g'4. g'8 | fis'2 a'4 | g'2 g'4 | e'2. \break | g'2 g'4 | fis'2 fis'4 | g'2( b'4) | c''4.( b'8 a'4) \break | b'4 b'4. b'8 | a'2 c''4 | b'2 b'4 | g'2. \break | g'2 b'4 | a'4 g'8 fis'4. | g'2.~ | g'2 r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Dig" "up" "the" "wells" "my" "fa" -- "ther" "made," "Call" "them" "by" "the" "same" _ "names." _ _ "His" "por" -- "tion" "was" "a" "life" "of" "faith;" "Mine," "in" -- "her" -- "it" -- "ing" _ "grace." _
+  \set ignoreMelismata = ##t \set stanza = "1." "Dig" "up" "the" "wells" "my" "fa" -- "ther" "made," "Call" "them" "by" "the" "same" _ "names." _ _ "His" "por" -- "tion" "was" "a" "life" "of" "faith;" "Mine," "in" -- "her" -- "it" -- "ing" "grace." _
 }
 
 \score {

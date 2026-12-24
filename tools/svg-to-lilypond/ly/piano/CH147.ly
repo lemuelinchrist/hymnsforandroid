@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  d'8[ ees'8] | f'8[ f'8 f'8 f'8] bes'4 g'4 | g'8 f'4.~ f'4 bes8[ c'8] \break | d'8 d'4. c'8 bes4. | f'2. d'8[ ees'8] | f'4 f'8[ f'8] bes'4 g'4 \break | f'8[ d'8~ d'8 bes'8~] bes'4 r4^\fermata | d'2 c'8 c'4. | bes2. r4 \bar "|."
+  d'8[ ees'8] | f'8[ f'8 f'8 f'8] bes'4 g'4 | g'8 f'4.~ f'4 bes8[ c'8] \break | d'8 d'4. c'8 bes4. | f'2. d'8[ ees'8] | f'4 f'8[ f'8] bes'4 g'4 \break | f'8 d'4 bes'8~ bes'4 r4^\fermata | d'2 c'8 c'4. | bes2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,11 +58,11 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Did" "the" "moun" -- "tains" "and" "the" "trees" "just" "hap" -- "pen?" _ "Were" "the" "flow" -- "ers" "al" -- "ways" "there?" "Did" "the" "stars" "put" "them" -- "selves" "up" "in" "the" _ "sky?" _ "God" "put" "them" "there!"
+  \set ignoreMelismata = ##t \set stanza = "1." "Did" "the" "moun" -- "tains" "and" "the" "trees" "just" "hap" -- "pen?" _ "Were" "the" "flow" -- "ers" "al" -- "ways" "there?" "Did" "the" "stars" "put" "them" -- "selves" "up" "in" "the" "sky?" _ "God" "put" "them" "there!"
 }
 
 verseTwo = \lyricmode {
-  \set ignoreMelismata = ##t _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀NO!" _ _ _
+  \set ignoreMelismata = ##t _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ "⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀NO!" _ _ _
 }
 
 \score {

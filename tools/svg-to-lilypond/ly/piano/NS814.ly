@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  e'8[ e'8~ e'8 e'8] e'8[ e'8~ e'8 e'8] | e'8 fis'4.~ fis'4. e'8 | e'8[ e'8~ e'8 e'8] e'8[ e'8~ e'8 d'8] | cis'2. r8 a8 \break | e'8[ e'8~ e'8 e'8] e'8[ e'8~ e'8 e'8] | e'8 fis'4. e'8 fis'4. | e'8[ e'8~ e'8 e'8] e'8[ e'8~ e'8 d'8] | cis'2. r8 cis'8 \break | gis'8[ gis'8~ gis'8 gis'8] gis'8[ gis'8~ gis'8 gis'8] | gis'8 a'4.~ a'4. a'8 | a'8[ a'8~ a'8 a'8] a'8[ gis'8~ gis'8 a'8] | b'2. r8 e'8 \break | e'8[ e'8~ e'8 e'8] e'8[ e'8~ e'8 e'8] | e'8 fis'4. e'8[ fis'8~ fis'8 e'8] | a'8[ a'8~ a'8 a'8] gis'8[ gis'8~ gis'8 gis'8] \break | a'4. e'8 cis''4^\markup { \box \bold "Chorus" } b'4 | a'2 cis''8[ cis''8 b'8 b'8] | a'2 cis''8[ cis''8 b'8 b'8] | a'4. e'8 cis''8[ cis''8 d''8 cis''8] \break | b'2 cis''4 b'4 | a'4 e'8[ e'8] cis''8[ cis''8 b'8 b'8] | a'4 e'8[ e'8] cis''8[ cis''8 b'8 b'8] | a'4 a'4 gis'4 gis'4 | a'1 \bar "|."
+  e'8 e'4 e'8 e'8 e'4 e'8 | e'8 fis'4.~ fis'4. e'8 | e'8 e'4 e'8 e'8 e'4 d'8 | cis'2. r8 a8 \break | e'8 e'4 e'8 e'8 e'4 e'8 | e'8 fis'4. e'8 fis'4. | e'8 e'4 e'8 e'8 e'4 d'8 | cis'2. r8 cis'8 \break | gis'8 gis'4 gis'8 gis'8 gis'4 gis'8 | gis'8 a'4.~ a'4. a'8 | a'8 a'4 a'8 a'8 gis'4 a'8 | b'2. r8 e'8 \break | e'8 e'4 e'8 e'8 e'4 e'8 | e'8 fis'4. e'8 fis'4 e'8 | a'8 a'4 a'8 gis'8 gis'4 gis'8 \break | a'4. e'8 cis''4 ^\markup { \box \bold "Chorus" } b'4 | a'2 cis''8[ cis''8 b'8 b'8] | a'2 cis''8[ cis''8 b'8 b'8] | a'4. e'8 cis''8[ cis''8 d''8 cis''8] \break | b'2 cis''4 b'4 | a'4 e'8[ e'8] cis''8[ cis''8 b'8 b'8] | a'4 e'8[ e'8] cis''8[ cis''8 b'8 b'8] | a'4 a'4 gis'4 gis'4 | a'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "These" "are" _ "the" "days" "of" _ "sal" -- "va" -- "tion:" _ "Our" "past" "has" _ "been" "washed" "by" _ "His" "blood." "And" "these" "are" _ "the" "days" "of" _ "re" -- "demp" -- "tion" "for" "you:" "Sin" -- "ners" _ "be" -- "come" "sons" _ "of" "God!" "And" "though" "you" _ "may" "feel" _ "you’re" "un" -- "wor" -- "thy," _ "Still" "Je" -- "sus" _ "has" "called" "you" _ "by" "name." "Now" "we" "will" _ "pro" -- "claim" "to" _ "all" "na" -- "tions" "’round" "us:" _ "“Re" -- "pent" "and" _ "be" -- "lieve" "in" _ "the" "Lord!”" \set stanza = "(C)" "Be" -- "hold," "He" "comes:" "Christ" "our" "ris" -- "en" "Lord!" "Let" "the" "trum" -- "pets" "ring:" "Ho" -- "san" -- "nas" "to" "the" "King!" "Lift" "your" "voice!" "It’s" "the" "year" "of" "Ju" -- "bi" -- "lee!" "In" "the" "name" "of" "Je" -- "sus" "Christ" "sal" -- "va" -- "tion" "comes!"
+  \set ignoreMelismata = ##t \set stanza = "1." "These" "are" "the" "days" "of" "sal" -- "va" -- "tion:" _ "Our" "past" "has" "been" "washed" "by" "His" "blood." "And" "these" "are" "the" "days" "of" "re" -- "demp" -- "tion" "for" "you:" "Sin" -- "ners" "be" -- "come" "sons" "of" "God!" "And" "though" "you" "may" "feel" "you’re" "un" -- "wor" -- "thy," _ "Still" "Je" -- "sus" "has" "called" "you" "by" "name." "Now" "we" "will" "pro" -- "claim" "to" "all" "na" -- "tions" "’round" "us:" "“Re" -- "pent" "and" "be" -- "lieve" "in" "the" "Lord!”" \set stanza = "(C)" "Be" -- "hold," "He" "comes:" "Christ" "our" "ris" -- "en" "Lord!" "Let" "the" "trum" -- "pets" "ring:" "Ho" -- "san" -- "nas" "to" "the" "King!" "Lift" "your" "voice!" "It’s" "the" "year" "of" "Ju" -- "bi" -- "lee!" "In" "the" "name" "of" "Je" -- "sus" "Christ" "sal" -- "va" -- "tion" "comes!"
 }
 
 \score {

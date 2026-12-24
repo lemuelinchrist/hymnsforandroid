@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  c'4 | a'4 a'4 a'4 g'8[ g'8~] | g'4 f'4~ f'4 e'4 | d'4 d'4 e'4 g'4 \break | f'2. f'4 | bes'4 bes'8[ bes'8~] bes'4 a'4 | g'8[ f'8~ f'8 e'8~] e'4 g'4 | a'2. a'4 \break | g'2. f'4 | d''4 d''4 d''4 c''4 | c''8[ bes'8~ bes'8 a'8~] a'4 bes'4 | c''4 c''4 a'4 g'4 \break | f'2. a'4 | bes'4 a'4 g'4 f'4 | d'2. a'4 | g'1~ \break | g'2. f'4^\markup { \box \bold "Chorus" } | f'4 f'4 g'8[ g'8~ g'8 a'8~] | a'2. f'4 | bes'4 a'8[ g'8~] g'4 f'4 \break | e'2. f'4 | d''4 d''8[ d''8~] d''4 c''4 | c''4 bes'4 a'4 bes'4 | c''1~ \break | c''2. f'4 | d''4 d''8[ d''8~] d''4 c''4 | c''4 g'4~ g'4 g'4 | c''4 bes'4 a'4 g'4 \break | f'2. a'4 | bes'4 a'4 g'4 f'4 | e'8[ f'8~ f'8 g'8~] g'4 e'4 | f'1~ | f'2. r4 \bar "|."
+  c'4 | a'4 a'4 a'4 g'8[ g'8~] | g'4 f'4~ f'4 e'4 | d'4 d'4 e'4 g'4 \break | f'2. f'4 | bes'4 bes'8[ bes'8~] bes'4 a'4 | g'8 f'4 e'8~ e'4 g'4 | a'2. a'4 \break | g'2. f'4 | d''4 d''4 d''4 c''4 | c''8 bes'4 a'8~ a'4 bes'4 | c''4 c''4 a'4 g'4 \break | f'2. a'4 | bes'4 a'4 g'4 f'4 | d'2. a'4 | g'1~ \break | g'2. f'4 ^\markup { \box \bold "Chorus" } | f'4 f'4 g'8 g'4 a'8~ | a'2. f'4 | bes'4 a'8[ g'8~] g'4 f'4 \break | e'2. f'4 | d''4 d''8[ d''8~] d''4 c''4 | c''4 bes'4 a'4 bes'4 | c''1~ \break | c''2. f'4 | d''4 d''8[ d''8~] d''4 c''4 | c''4 g'4~ g'4 g'4 | c''4 bes'4 a'4 g'4 \break | f'2. a'4 | bes'4 a'4 g'4 f'4 | e'8 f'4 g'8~ g'4 e'4 | f'1~ | f'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "In" "con" -- "tact" "through" "the" "ag" -- _ "es," _ "God" "de" -- "sig" -- "nates" "Him" -- "self;" "“Je" -- "ho" -- "vah”" "is" _ "His" "ti" -- "tle" _ "as" _ "He" "speaks" "to" "us." "Not" "dis" -- "tant" "and" "un" -- "know" -- "a" -- _ "ble," _ "but" "seen" "with" "A" -- "bra" -- "ham" "Whose" "con" -- "tact," "sweet" "and" "in" -- "ti" -- "mate." _ \set stanza = "(C)" "The" "“I" "Am" "Who" "I" _ "Am,”" _ "the" "self" -- "ex" -- "ist" -- _ "ing" "One," "What" "mir" -- "a" -- "cle" _ "that" "He" "would" "stoop" "to" "us;" _ "Not" "for" -- "mal" "ways" _ "from" "con" -- "cept" _ "But" "sweet" "re" -- "la" -- "tion" -- "ship" "That" "comes" "as" "con" -- "ver" -- "sa" -- "tion" _ "of" _ "two" "friends." _
+  \set ignoreMelismata = ##t \set stanza = "1." "In" "con" -- "tact" "through" "the" "ag" -- _ "es," _ "God" "de" -- "sig" -- "nates" "Him" -- "self;" "“Je" -- "ho" -- "vah”" "is" _ "His" "ti" -- "tle" "as" _ "He" "speaks" "to" "us." "Not" "dis" -- "tant" "and" "un" -- "know" -- "a" -- "ble," _ "but" "seen" "with" "A" -- "bra" -- "ham" "Whose" "con" -- "tact," "sweet" "and" "in" -- "ti" -- "mate." _ \set stanza = "(C)" "The" "“I" "Am" "Who" "I" "Am,”" _ "the" "self" -- "ex" -- "ist" -- _ "ing" "One," "What" "mir" -- "a" -- "cle" _ "that" "He" "would" "stoop" "to" "us;" _ "Not" "for" -- "mal" "ways" _ "from" "con" -- "cept" _ "But" "sweet" "re" -- "la" -- "tion" -- "ship" "That" "comes" "as" "con" -- "ver" -- "sa" -- "tion" "of" _ "two" "friends." _
 }
 
 \score {

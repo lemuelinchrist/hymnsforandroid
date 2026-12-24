@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  c'8 | g'8[ g'8 g'8 a'8] e'4 d'8[ c'8] | e'2. r8 g'8 \break | g'8[ g'8 g'8 a'8] e'8.[ e'16 d'8 c'8] | f'2. r8 a'8 | a'8[ a'8 a'8 b'8] c''4 b'8[ a'8] \break | a'8 g'4.~ g'4 r8 g'8 | a'8[ a'8 f'8 e'8] d'4 c'8[ b8] | b8 c'4.~ c'2 \break | g'4 g'8[ a'8] e'4 d'16[ d'16 c'8] | e'8 e'4.~ e'2 | g'4. a'8 e'4 d'8[ c'8] \break | f'2. r8 a'8 | a'4 a'8[ b'8] c''8.[ c''16 b'8 a'8] | a'8 g'4.~ g'2 \break | a'8[ a'8 f'8 e'8] d'8[ d'8 c'8 b8] | c'2. r8 c'8 \break | g'8[ g'8~ g'8 a'8] e'8[ e'8 d'8 c'8] | e'4 e'4~ e'4 c'8[ c'8] | g'4 g'8[ a'8] e'8[ e'8 d'8 c'8] \break | f'2. r8 a'8 | a'4 a'8[ b'8] c''4 b'8[ a'8] | a'8([ g'8~] g'4~ g'4) r8 g'8 \break | a'8[ a'8 f'8 e'8] d'4. d'8 | d'8[ d'8 e'8 d'8] c'2~ | c'2 r2 \bar "|."
+  c'8 | g'8[ g'8 g'8 a'8] e'4 d'8[ c'8] | e'2. r8 g'8 \break | g'8[ g'8 g'8 a'8] e'8.[ e'16 d'8 c'8] | f'2. r8 a'8 | a'8[ a'8 a'8 b'8] c''4 b'8[ a'8] \break | a'8 g'4.~ g'4 r8 g'8 | a'8[ a'8 f'8 e'8] d'4 c'8[ b8] | b8 c'4.~ c'2 \break | g'4 g'8[ a'8] e'4 d'16[ d'16 c'8] | e'8 e'4.~ e'2 | g'4. a'8 e'4 d'8[ c'8] \break | f'2. r8 a'8 | a'4 a'8[ b'8] c''8.[ c''16 b'8 a'8] | a'8 g'4.~ g'2 \break | a'8[ a'8 f'8 e'8] d'8[ d'8 c'8 b8] | c'2. r8 c'8 \break | g'8 g'4 a'8 e'8[ e'8 d'8 c'8] | e'4 e'4~ e'4 c'8[ c'8] | g'4 g'8[ a'8] e'8[ e'8 d'8 c'8] \break | f'2. r8 a'8 | a'4 a'8[ b'8] c''4 b'8[ a'8] | a'8( g'4.~ g'4) r8 g'8 \break | a'8[ a'8 f'8 e'8] d'4. d'8 | d'8[ d'8 e'8 d'8] c'2~ | c'2 r2 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "The" "king" -- "dom" "of" "the" "world" "has" "be" -- "come" "the" "king" -- "dom" "of" "our" "Lord" "and" "of" "His" "Christ," "and" "He" "will" "reign" "for" -- "ev" -- "er" "and" "ev" -- "er." _ "And" "He" "will" "reign" "for" -- "ev" -- "er" "and" "ev" -- "er." _ "We" "thank" "You," "Lord" "God" "the" "Al" -- "migh" -- "ty," _ "He" "who" "is" "and" "who" "was," "be" -- "cause" "You" "have" "tak" -- "en" "Your" "great" "pow" -- "er," _ "tak" -- "en" "Your" "great" "pow" -- "er" "and" "have" "reigned." "The" "na" -- "tions" _ "were" "an" -- "gry" "and" "Your" "wrath" "came," _ "and" "the" "time" "of" "the" "dead" "that" "they" "be" "judged," "and" "to" "give" "re" -- "ward" "to" "You" "slaves" _ _ _ "the" "proph" -- "ets" "and" "the" "saints" "and" "those" "who" "fear" "You" "name." _
+  \set ignoreMelismata = ##t "The" "king" -- "dom" "of" "the" "world" "has" "be" -- "come" "the" "king" -- "dom" "of" "our" "Lord" "and" "of" "His" "Christ," "and" "He" "will" "reign" "for" -- "ev" -- "er" "and" "ev" -- "er." _ "And" "He" "will" "reign" "for" -- "ev" -- "er" "and" "ev" -- "er." _ "We" "thank" "You," "Lord" "God" "the" "Al" -- "migh" -- "ty," _ "He" "who" "is" "and" "who" "was," "be" -- "cause" "You" "have" "tak" -- "en" "Your" "great" "pow" -- "er," _ "tak" -- "en" "Your" "great" "pow" -- "er" "and" "have" "reigned." "The" "na" -- "tions" "were" "an" -- "gry" "and" "Your" "wrath" "came," _ "and" "the" "time" "of" "the" "dead" "that" "they" "be" "judged," "and" "to" "give" "re" -- "ward" "to" "You" "slaves" _ _ "the" "proph" -- "ets" "and" "the" "saints" "and" "those" "who" "fear" "You" "name." _
 }
 
 \score {

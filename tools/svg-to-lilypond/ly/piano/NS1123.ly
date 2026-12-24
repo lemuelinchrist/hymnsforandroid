@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  f'8[ d'8] | c'2. c'8[ c'8] | d'8[ f'8~] f'2 a'8[ c''8] | d''4. c''8 d''4. c''8 \break | a'8[ c''8~] c''2 a'8[ c''8] | d''4 d''4 c''4 a'4 | g'8 f'4 f'4. a'8~[ a'8] | bes'4 a'4 g'4 f'4 \break | d'8 f'4 f'4. f'8[ d'8] | c'8[ f'8~] f'4 f'8[ g'8~ g'8 f'8~] | f'2. r4 \bar "|."
+  f'8[ d'8] | c'2. c'8[ c'8] | d'8 f'4.~ f'4 a'8[ c''8] | d''4. c''8 d''4. c''8 \break | a'8 c''4.~ c''4 a'8[ c''8] | d''4 d''4 c''4 a'4 | g'8 f'4 f'4. a'8~[ a'8] | bes'4 a'4 g'4 f'4 \break | d'8 f'4 f'4. f'8[ d'8] | c'8 f'4. f'8 g'4 f'8~ | f'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "What" "He" "is:" "He’s" "my" "Sav" -- "ior." _ "He" "is" "Je" -- "sus" "Christ," "my" "Sav" -- "ior." _ "He" "is" "sav" -- "ing" "me" "from" "more" "than" "sin." "Oh," _ "may" "my" "eyes" "see" "on" -- "ly" "Him!" "He’s" "my" "Sav" -- "ior!" _ "Won" -- "der" -- _ "ful!" _
+  \set ignoreMelismata = ##t \set stanza = "1." "What" "He" "is:" "He’s" "my" "Sav" -- "ior." _ "He" "is" "Je" -- "sus" "Christ," "my" "Sav" -- "ior." _ "He" "is" "sav" -- "ing" "me" "from" "more" "than" "sin." "Oh," _ "may" "my" "eyes" "see" "on" -- "ly" "Him!" "He’s" "my" "Sav" -- "ior!" "Won" -- "der" -- "ful!" _
 }
 
 \score {

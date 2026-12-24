@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  g8 | c'4 c'4 e'8[ e'8~ e'8 g8] | c'4 c'4 e'2 | r8 g'8[ g'8 g'8] g'4. a'8 | e'8 d'4.~ d'4 r8 g8 \break | b4 b4 d'4. g8 | b4 b4 d'2 | r8 g'8[ g'8 g'8] g'4. a'8 | e'8 c'4.~ c'4 r4 \bar "|."
+  g8 | c'4 c'4 e'8 e'4 g8 | c'4 c'4 e'2 | r8 g'8[ g'8 g'8] g'4. a'8 | e'8 d'4.~ d'4 r8 g8 \break | b4 b4 d'4. g8 | b4 b4 d'2 | r8 g'8[ g'8 g'8] g'4. a'8 | e'8 c'4.~ c'4 r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "The" "fish" "need" "wa" -- "ter," _ "The" "birds" "need" "air," "The" "chil" -- "dren" "need" "home" "meet" -- "ings." _ "The" "cows" "eat" "grass," "The" "cars" "need" "gas," "The" "chil" -- "dren" "need" "home" "meet" -- "ings." _
+  \set ignoreMelismata = ##t \set stanza = "1." "The" "fish" "need" "wa" -- "ter," "The" "birds" "need" "air," "The" "chil" -- "dren" "need" "home" "meet" -- "ings." _ "The" "cows" "eat" "grass," "The" "cars" "need" "gas," "The" "chil" -- "dren" "need" "home" "meet" -- "ings." _
 }
 
 \score {

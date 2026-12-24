@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  b'8[ b'8 b'8 b'8] b'8([ a'8) g'8( e'8)] | g'8[ a'8~ a'8 g'8~] g'2 | b'8[ b'8 b'8 b'8] b'8([ a'8)] g'4 | a'4. a'8~ a'2 \break | b'8[ b'8 b'8 b'8] b'8[ a'8 g'8 e'8] | g'8[ a'8~ a'8 g'8~] g'2 | b'8[ b'8 b'8 b'8] b'8([ a'8)] g'4 | r4 a'4 g'2 \break | b'4.^\markup { \box \bold "Chorus" } b'8~ b'2 | c''4. c''8~ c''2 | b'8[ b'8 b'8 b'8] b'8([ a'8)] g'4 | a'4. a'8~ a'4. d'8 \break | b'8[ b'8 b'8 b'8~] b'4. b'8 | c''8[ c''8 c''8 c''8~] c''4. c''8 | b'8[ b'8 b'8 b'8] b'8([ a'8)] g'4 | r4 a'4 g'2 \bar "|."
+  b'8[ b'8 b'8 b'8] b'8([ a'8) g'8( e'8)] | g'8 a'4 g'8~ g'2 | b'8[ b'8 b'8 b'8] b'8([ a'8)] g'4 | a'4. a'8~ a'2 \break | b'8[ b'8 b'8 b'8] b'8[ a'8 g'8 e'8] | g'8 a'4 g'8~ g'2 | b'8[ b'8 b'8 b'8] b'8([ a'8)] g'4 | r4 a'4 g'2 \break | b'4. ^\markup { \box \bold "Chorus" } b'8~ b'2 | c''4. c''8~ c''2 | b'8[ b'8 b'8 b'8] b'8([ a'8)] g'4 | a'4. a'8~ a'4. d'8 \break | b'8[ b'8 b'8 b'8~] b'4. b'8 | c''8[ c''8 c''8 c''8~] c''4. c''8 | b'8[ b'8 b'8 b'8] b'8([ a'8)] g'4 | r4 a'4 g'2 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "There’s" "a" "man" "who" "died" _ "to" _ "set" "us" _ "free." _ "Ev" -- "ery" -- "bod" -- "y" _ "knows" "it’s" "Je" -- "sus;" _ "He" "came" "down" "from" "heav" -- "en" "just" "to" "live" "in" _ "me." _ "Ev" -- "ery" -- "bod" -- "y" _ "knows" "it’s" "Je" -- "sus!" \set stanza = "(C)" "Je" -- "sus," _ "Je" -- "sus," _ "Ev" -- "ery" -- "bod" -- "y" "call" _ "on" "Je" -- "sus!" _ "Just" "o" -- "pen" "your" _ "heart" "and" "o" -- "pen" "your" _ "mouth," "Yes," "ev" -- "ery" -- "bod" -- "y" "call" _ "on" "Je" -- "sus!"
+  \set ignoreMelismata = ##t \set stanza = "1." "There’s" "a" "man" "who" "died" _ "to" _ "set" "us" "free." _ "Ev" -- "ery" -- "bod" -- "y" _ "knows" "it’s" "Je" -- "sus;" _ "He" "came" "down" "from" "heav" -- "en" "just" "to" "live" "in" "me." _ "Ev" -- "ery" -- "bod" -- "y" _ "knows" "it’s" "Je" -- "sus!" \set stanza = "(C)" "Je" -- "sus," _ "Je" -- "sus," _ "Ev" -- "ery" -- "bod" -- "y" "call" _ "on" "Je" -- "sus!" _ "Just" "o" -- "pen" "your" _ "heart" "and" "o" -- "pen" "your" _ "mouth," "Yes," "ev" -- "ery" -- "bod" -- "y" "call" _ "on" "Je" -- "sus!"
 }
 
 \score {

@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  d'8[ e'8] | fis'4 fis'8[ fis'8~] fis'4 fis'4 | g'4 fis'8[ e'8~] e'4 d'4 | fis'4. d'8~( d'2 \break | d'2.) r4 | fis'4 fis'8[ fis'8~] fis'8[ fis'8~ fis'8 g'8~] | g'4 fis'4 e'4 d'4 | e'1~ \break | e'2. a'4 | d''4 cis''8[ b'8~] b'4 a'4 | b'4 a'8[ a'8~] a'4 g'8[ fis'8] | g'4 fis'8[ e'8~] e'8[ e'8 d'8 d'8] \break | e'8[ fis'8~ fis'8 d'8~] d'4 d'8[ e'8] | e'4. d'8~( d'2~ | d'4) d'8[ d'8] d'4 d'4 | e'4 fis'8[ e'8~(] e'2 \break | e'4) e'8[ e'8] e'4 fis'4 | d'2 r8 fis'8[ fis'8 fis'8] | g'4 fis'4 e'4 d'8[ d'8~] | d'1~ | d'2. r4 \bar "|."
+  d'8[ e'8] | fis'4 fis'8[ fis'8~] fis'4 fis'4 | g'4 fis'8[ e'8~] e'4 d'4 | fis'4. d'8~( d'2 \break | d'2.) r4 | fis'4 fis'8[ fis'8~] fis'8 fis'4 g'8~ | g'4 fis'4 e'4 d'4 | e'1~ \break | e'2. a'4 | d''4 cis''8[ b'8~] b'4 a'4 | b'4 a'8[ a'8~] a'4 g'8[ fis'8] | g'4 fis'8[ e'8~] e'8[ e'8 d'8 d'8] \break | e'8 fis'4 d'8~ d'4 d'8[ e'8] | e'4. d'8~( d'2~ | d'4) d'8[ d'8] d'4 d'4 | e'4 fis'8[ e'8~(] e'2 \break | e'4) e'8[ e'8] e'4 fis'4 | d'2 r8 fis'8[ fis'8 fis'8] | g'4 fis'4 e'4 d'8[ d'8~] | d'1~ | d'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "An" -- "y" -- "one" "who" "hears" _ "these" "words" "of" "mine" _ "and" "does" _ "them," _ "Shall" "be" "lik" -- _ "ened" _ "to" _ "a" "pru" -- "dent" "man," _ "Who" "built" "his" _ "house" "up" -- "on" "the" "rock," _ "And" "the" "rain" "de" -- _ "scend" -- "ed" "and" "the" "riv" -- "ers" _ _ "came," "And" "the" "winds" _ "blew," _ "and" "they" "beat" "a" -- "gainst" "that" _ "house," _ "And" "it" "did" "not" "fall," "for" "it" "was" "found" -- "ed" "on" "the" "rock." _ _
+  \set ignoreMelismata = ##t \set stanza = "1." "An" -- "y" -- "one" "who" "hears" _ "these" "words" "of" "mine" _ "and" "does" _ "them," _ "Shall" "be" "lik" -- _ "ened" "to" _ "a" "pru" -- "dent" "man," _ "Who" "built" "his" _ "house" "up" -- "on" "the" "rock," _ "And" "the" "rain" "de" -- _ "scend" -- "ed" "and" "the" "riv" -- "ers" _ "came," "And" "the" "winds" _ "blew," _ "and" "they" "beat" "a" -- "gainst" "that" _ "house," _ "And" "it" "did" "not" "fall," "for" "it" "was" "found" -- "ed" "on" "the" "rock." _ _
 }
 
 \score {

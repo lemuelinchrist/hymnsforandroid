@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  g'4 | e'4 a'4 g'4 a'8[ b'8] | c''4 b'8[ a'8] g'4 c'4 | a'4 a'8[ a'8] g'4 e'8[ c'8] | d'4 c'8[ e'8] d'4. g'8 \break | e'4 a'4 g'4 a'8[ b'8] | c''4 a'8[ b'8] c''4 g'8[ b'8] | c''4 a'8[ b'8] c''4. g'8 | a'8[ c''8~ c''8 b'8] c''2^\fermata \bar "|."
+  g'4 | e'4 a'4 g'4 a'8[ b'8] | c''4 b'8[ a'8] g'4 c'4 | a'4 a'8[ a'8] g'4 e'8[ c'8] | d'4 c'8[ e'8] d'4. g'8 \break | e'4 a'4 g'4 a'8[ b'8] | c''4 a'8[ b'8] c''4 g'8[ b'8] | c''4 a'8[ b'8] c''4. g'8 | a'8 c''4 b'8 c''2^\fermata \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "The" "New" "Je" -- "ru" -- "sa" -- "lem—" "ul--" -- "ti" -- "mate" "sign;" "The" "ul" -- "ti" -- "mate" "goal" "of" "God’s" "e" -- "con" -- "o" -- "my;" "In" -- "cor" -- "po" -- "ra" -- "tion," "’tis" "hu" -- "man-" "di" -- "vine;" "De" -- "i" -- "fied," "we" "with" "God" "one" "build" -- "ing" _ "will" "be."
+  \set ignoreMelismata = ##t \set stanza = "1." "The" "New" "Je" -- "ru" -- "sa" -- "lem—" "ul--" -- "ti" -- "mate" "sign;" "The" "ul" -- "ti" -- "mate" "goal" "of" "God’s" "e" -- "con" -- "o" -- "my;" "In" -- "cor" -- "po" -- "ra" -- "tion," "’tis" "hu" -- "man-" "di" -- "vine;" "De" -- "i" -- "fied," "we" "with" "God" "one" "build" -- "ing" "will" "be."
 }
 
 \score {

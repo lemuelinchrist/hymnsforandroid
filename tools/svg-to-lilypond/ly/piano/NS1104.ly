@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r8 c'8[ c'8 des'8] ees'4. c'8 | ees'4. f'8 ees'2 | r8 f'8[ f'8 g'8] aes'4. bes'8 | g'4. f'8 ees'2 \break | r8 f'8[ f'8 g'8] aes'4. bes'8 | g'4. ees'8 aes'4. ees'8 | f'8[ f'8 f'8 f'8] f'8[ aes'8~ aes'8 f'8] | bes'2. ees'4 \break | c''2. ees'4 | bes'2. ees'4 | aes'4 aes'8[ aes'8] aes'4 bes'4 | g'4. f'8 ees'4. ees'8 \break | f'4 des''4 des''8[ c''8 bes'8 aes'8] | c''4 bes'4 aes'4. ees'8 | f'4 c''4 c''8[ bes'8~ bes'8 aes'8] | bes'2. ees'4 \break | c''2. ees'4 | bes'2. ees'4 | aes'4 aes'8[ aes'8] aes'4 bes'4 | g'4. f'8 ees'4. ees'8 \break | f'4 des''4 des''8[ c''8 bes'8 aes'8] | c''4 bes'4 aes'4. ees'8 | f'4 c''4 bes'4. aes'8 | aes'1 \bar "|."
+  r8 c'8[ c'8 des'8] ees'4. c'8 | ees'4. f'8 ees'2 | r8 f'8[ f'8 g'8] aes'4. bes'8 | g'4. f'8 ees'2 \break | r8 f'8[ f'8 g'8] aes'4. bes'8 | g'4. ees'8 aes'4. ees'8 | f'8[ f'8 f'8 f'8] f'8 aes'4 f'8 | bes'2. ees'4 \break | c''2. ees'4 | bes'2. ees'4 | aes'4 aes'8[ aes'8] aes'4 bes'4 | g'4. f'8 ees'4. ees'8 \break | f'4 des''4 des''8[ c''8 bes'8 aes'8] | c''4 bes'4 aes'4. ees'8 | f'4 c''4 c''8 bes'4 aes'8 | bes'2. ees'4 \break | c''2. ees'4 | bes'2. ees'4 | aes'4 aes'8[ aes'8] aes'4 bes'4 | g'4. f'8 ees'4. ees'8 \break | f'4 des''4 des''8[ c''8 bes'8 aes'8] | c''4 bes'4 aes'4. ees'8 | f'4 c''4 bes'4. aes'8 | aes'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "We" "wel" -- "come" "you" "to" "this" "good" "land," "so" "sweet," "so" "fra" -- "grant," "warm" "and" "bright;" "With" "us," "there’s" "no" "more" "lone" -- "li" -- "ness," "com" -- "pan" -- "ions" "in" "the" "true" "king" -- _ "dom" "life." "Here" "you" "and" "I" "are" "in" "the" "sweet" "pres" -- "ence" "of" "the" "Lord;" "To" -- "geth" -- "er," "we" "will" "run" "the" "heav’n" -- "ly" "race" "to" "reach" "the" "glo" -- "ri" -- _ "ous" "goal." "On" "this" "good" "land" "we" "must" "la" -- "bor" "with" "much" "dil" -- "i" -- "gence," "Un" -- "til" "our" "Bride" -- "groom" "comes" "to" "share" "our" "love" "for" "all" "e" -- "ter" -- "ni" -- "ty."
+  \set ignoreMelismata = ##t \set stanza = "1." "We" "wel" -- "come" "you" "to" "this" "good" "land," "so" "sweet," "so" "fra" -- "grant," "warm" "and" "bright;" "With" "us," "there’s" "no" "more" "lone" -- "li" -- "ness," "com" -- "pan" -- "ions" "in" "the" "true" "king" -- "dom" "life." "Here" "you" "and" "I" "are" "in" "the" "sweet" "pres" -- "ence" "of" "the" "Lord;" "To" -- "geth" -- "er," "we" "will" "run" "the" "heav’n" -- "ly" "race" "to" "reach" "the" "glo" -- "ri" -- "ous" "goal." "On" "this" "good" "land" "we" "must" "la" -- "bor" "with" "much" "dil" -- "i" -- "gence," "Un" -- "til" "our" "Bride" -- "groom" "comes" "to" "share" "our" "love" "for" "all" "e" -- "ter" -- "ni" -- "ty."
 }
 
 \score {

@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4^\markup { \box \bold "Chorus" } ees'4 ees'8[ f'8 g'8 bes'16 g'16~] | g'2 r4 g'4 | aes'4. g'8 f'4 ees'4 | bes1 \break | r4 ees'4 ees'8[ f'8 g'8 bes'16 g'16~] | g'2 r4 bes'4 | c''4. bes'8 aes'4 c''4 | bes'1 \break | r4 c''4 c''4 d''4 | bes'8([ aes'8~ aes'8) g'8~] g'4 g'4 | aes'4. g'8 g'8([ f'8) f'8( ees'8)] | c'1 \break | r4 ees'4 ees'8([ f'8) g'8 bes'16 g'16~] | g'2 r4 g'4 | aes'4. g'8 f'4. ees'8 | ees'1~ | ees'4 r4 r2^\markup { "Fine" } \break \bar "||" | r4 c''4 c''4 d''4 | bes'8([ aes'8~ aes'8) g'8~] g'4 g'4 | aes'4. g'8 f'4 ees'4 | f'1 \break | r4 c''4 c''4 d''4 | bes'8([ aes'8~ aes'8) g'8~] g'4 g'4 | aes'4. g'8 aes'4 c''4 | bes'1^\markup { "D.C. al Fine" } \bar "|."
+  r4 ^\markup { \box \bold "Chorus" } ees'4 ees'8[ f'8 g'8 bes'16 g'16~] | g'2 r4 g'4 | aes'4. g'8 f'4 ees'4 | bes1 \break | r4 ees'4 ees'8[ f'8 g'8 bes'16 g'16~] | g'2 r4 bes'4 | c''4. bes'8 aes'4 c''4 | bes'1 \break | r4 c''4 c''4 d''4 | bes'8( aes'4) g'8~ g'4 g'4 | aes'4. g'8 g'8([ f'8) f'8( ees'8)] | c'1 \break | r4 ees'4 ees'8([ f'8) g'8 bes'16 g'16~] | g'2 r4 g'4 | aes'4. g'8 f'4. ees'8 | ees'1~ | ees'4 r4 r2 ^\markup { "Fine" } \break \bar "||" | r4 c''4 c''4 d''4 | bes'8( aes'4) g'8~ g'4 g'4 | aes'4. g'8 f'4 ees'4 | f'1 \break | r4 c''4 c''4 d''4 | bes'8( aes'4) g'8~ g'4 g'4 | aes'4. g'8 aes'4 c''4 | bes'1 ^\markup { "D.C. al Fine" } \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "(C)" "I’m" "ver" -- "y" "en" -- "cour" -- "aged," _ "my" "Lord" "is" "Je" -- "sus" "Christ," "I’m" "ver" -- "y" "en" -- "cour" -- "aged," _ "I" "have" "e" -- "ter" -- "nal" "life;" "For" "God" "my" "Fa" -- _ _ "ther" _ "has" "cho" -- "sen" "me" _ "in" _ "love," "And" _ "through" "His" "Spir" -- "it" _ "I’m" "joined" "to" "His" "Be" -- "loved!" _ \set stanza = "1." "Christ’s" "work" "is" "my" _ _ "faith," _ "My" "trust" "is" "all" "in" "Him," "And" "my" "sal" -- "va" -- _ _ "tion" _ "has" "glo" -- "ry" "as" "its" "end."
+  \set ignoreMelismata = ##t \set stanza = "(C)" "I’m" "ver" -- "y" "en" -- "cour" -- "aged," _ "my" "Lord" "is" "Je" -- "sus" "Christ," "I’m" "ver" -- "y" "en" -- "cour" -- "aged," _ "I" "have" "e" -- "ter" -- "nal" "life;" "For" "God" "my" "Fa" -- _ "ther" _ "has" "cho" -- "sen" "me" _ "in" _ "love," "And" _ "through" "His" "Spir" -- "it" _ "I’m" "joined" "to" "His" "Be" -- "loved!" _ \set stanza = "1." "Christ’s" "work" "is" "my" _ "faith," _ "My" "trust" "is" "all" "in" "Him," "And" "my" "sal" -- "va" -- _ "tion" _ "has" "glo" -- "ry" "as" "its" "end."
 }
 
 \score {

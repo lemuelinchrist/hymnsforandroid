@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  c'8[ e'8 g'8] | g'8 a'4. r8 g'8[ a'8 g'8] | a'8 g'4. r8 e'8[ f'8 g'8] | g'8[ a'8~ a'8 a'8~] a'8[ g'8 a'8 g'8] \break | a'8[ g'8~ g'8 e'8~] e'8[ c'8 e'8 g'8] | g'8 a'4. r8 g'8[ a'8 g'8] | a'8 g'4. r8 e'8[ f'8 g'8] | g'8[ a'8~ a'8 a'8~] a'8[ g'8 a'8 g'8] \break | a'8[ b'8~ b'8 c''8~] c''8[ c'8 e'8 c''8] | b'8[ a'8~ a'8 g'8] a'8[ g'8 a'8 b'8] | a'8 g'4. r8 c'8[ e'8 c''8] | a'2~ a'8[ g'8] a'4 \break | g'2 r8 c'8[ e'8 c''8] | b'8[ a'8~ a'8 g'8] a'8[ g'8 a'8 b'8] | a'8 g'4.~ g'4 e'8([ g'8)] | g'2 r8 d'8[ f'8 e'8] | e'4 c'4~ c'8 r4. \bar "|."
+  c'8[ e'8 g'8] | g'8 a'4. r8 g'8[ a'8 g'8] | a'8 g'4. r8 e'8[ f'8 g'8] | g'8 a'4 a'8~ a'8[ g'8 a'8 g'8] \break | a'8 g'4 e'8~ e'8[ c'8 e'8 g'8] | g'8 a'4. r8 g'8[ a'8 g'8] | a'8 g'4. r8 e'8[ f'8 g'8] | g'8 a'4 a'8~ a'8[ g'8 a'8 g'8] \break | a'8 b'4 c''8~ c''8[ c'8 e'8 c''8] | b'8 a'4 g'8 a'8[ g'8 a'8 b'8] | a'8 g'4. r8 c'8[ e'8 c''8] | a'2~ a'8[ g'8] a'4 \break | g'2 r8 c'8[ e'8 c''8] | b'8 a'4 g'8 a'8[ g'8 a'8 b'8] | a'8 g'4.~ g'4 e'8([ g'8)] | g'2 r8 d'8[ f'8 e'8] | e'4 c'4~ c'8 r4. \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "I" "thought" "I" "knew" "You," "I" "did" "not" "love" "You;" "I" "thought" "I" "met" "You," _ "I" _ "had" "on" -- "ly" "heard" "of" _ "You." _ "You" "whis" -- "pered" "to" "me," "I" "shut" "my" "ears," "Lord." "You" "tried" "to" "show" "me" _ "that" _ "You" "could" "be" "some" -- _ "thing" _ "more." "And" "then" "You" "caught" _ "me—" "The" "great" "love" "You" "had" "for" "me—" "I" "could" "not" "help" _ "but" "love" "Thee." "Lord," "Your" "com" -- "pas" -- "sion" _ "had" "drawn" "me" "so" "en" -- "tire" -- "ly." _ "At" _ "last," "I" "glimpsed" "Your" "beau" -- "ty." _
+  \set ignoreMelismata = ##t \set stanza = "1." "I" "thought" "I" "knew" "You," "I" "did" "not" "love" "You;" "I" "thought" "I" "met" "You," "I" _ "had" "on" -- "ly" "heard" "of" "You." _ "You" "whis" -- "pered" "to" "me," "I" "shut" "my" "ears," "Lord." "You" "tried" "to" "show" "me" "that" _ "You" "could" "be" "some" -- "thing" _ "more." "And" "then" "You" "caught" "me—" "The" "great" "love" "You" "had" "for" "me—" "I" "could" "not" "help" _ "but" "love" "Thee." "Lord," "Your" "com" -- "pas" -- "sion" "had" "drawn" "me" "so" "en" -- "tire" -- "ly." _ "At" _ "last," "I" "glimpsed" "Your" "beau" -- "ty." _
 }
 
 \score {

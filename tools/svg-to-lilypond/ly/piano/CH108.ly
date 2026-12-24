@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  e'8[ e'8~ e'8 e'8~] e'4. c'8 | f'8[ f'8~ f'8 f'8~] f'4. g8 \break | f'8[ f'8~ f'8 f'8~] f'8[ f'8] g4 | e'8[ e'8 f'8 g'8~] g'8[ g'8 g'8 f'8] \break | e'8[ g'8 e'8 g'8~] g'4 g'8[ e'8] | f'8[ a'8 f'8 a'8~] a'8[ a'8] a'4 \break | g'8[ g'8~ g'8 f'8~] f'4 d'4 | d'8[ c'8~ c'8 c'8~] c'2 \bar "|."
+  e'8 e'4 e'8~ e'4. c'8 | f'8 f'4 f'8~ f'4. g8 \break | f'8 f'4 f'8~ f'8[ f'8] g4 | e'8[ e'8 f'8 g'8~] g'8[ g'8 g'8 f'8] \break | e'8[ g'8 e'8 g'8~] g'4 g'8[ e'8] | f'8[ a'8 f'8 a'8~] a'8[ a'8] a'4 \break | g'8 g'4 f'8~ f'4 d'4 | d'8 c'4 c'8~ c'2 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "I" "love" _ "you—" _ "and" "you" "love" _ "me—" _ "So" "we" "are" _ "go" -- _ "ing" "to" "buck" -- "le" "our" "seats." _ "We’re" "going" "to" "make" "ver" -- "y" "sure" _ "That" "we’re" "safe" "and" "se" -- "cure;" _ "Be" -- "cause" "I" "love" _ "you" _ "and" "you" "love" _ "me." _
+  \set ignoreMelismata = ##t "I" "love" "you—" _ "and" "you" "love" "me—" _ "So" "we" "are" "go" -- _ "ing" "to" "buck" -- "le" "our" "seats." _ "We’re" "going" "to" "make" "ver" -- "y" "sure" _ "That" "we’re" "safe" "and" "se" -- "cure;" _ "Be" -- "cause" "I" "love" "you" _ "and" "you" "love" "me." _
 }
 
 \score {

@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r8 bes'8[ bes'8 g'8] bes'4. g'8 | g'8([ f'8)] f'4~ f'4 g'8[ bes'8] | g'8[ f'8 f'8 g'8] aes'8[ c''8 bes'8 aes'8] | aes'8[ g'8 g'8 f'8] g'2 \break | r8 bes'8[ bes'8 g'8] bes'4. g'8 | g'8([ f'8)] f'4~ f'4 g'8[ bes'8] | g'8[ f'8 f'8 g'8] aes'8[ c''8 bes'8 aes'8] \break | aes'8[ g'8 g'16 g'16 f'8] g'8[^\fermata ees'8 ees'8^\markup { \box \bold "Chorus" } g'8] | g'8([ f'8~] f'4~ f'8)[ aes'8 aes'8 bes'8] | aes'8([ g'8)] g'4~ g'8[ ees'8~ ees'8 g'8] | f'16[ f'16 f'8 f'8 g'8] aes'8[ aes'8 g'16 g'16 f'8] | ees'1 \bar "|."
+  r8 bes'8[ bes'8 g'8] bes'4. g'8 | g'8([ f'8)] f'4~ f'4 g'8[ bes'8] | g'8[ f'8 f'8 g'8] aes'8[ c''8 bes'8 aes'8] | aes'8[ g'8 g'8 f'8] g'2 \break | r8 bes'8[ bes'8 g'8] bes'4. g'8 | g'8([ f'8)] f'4~ f'4 g'8[ bes'8] | g'8[ f'8 f'8 g'8] aes'8[ c''8 bes'8 aes'8] \break | aes'8[ g'8 g'16 g'16 f'8] g'8[^\fermata ees'8 ees'8 ^\markup { \box \bold "Chorus" } g'8] | g'8( f'4.~ f'8)[ aes'8 aes'8 bes'8] | aes'8([ g'8)] g'4~ g'8 ees'4 g'8 | f'16[ f'16 f'8 f'8 g'8] aes'8[ aes'8 g'16 g'16 f'8] | ees'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "There" "is" "a" "place" "with" -- "in" _ "me;" _ "It’s" "my" "con" -- "science," "and" "it" "tells" "me" "When" "I’m" "good" "and" "when" "I’m" "bad." "And" "when" "I’m" "good," "I’m" "hap" -- _ "py." _ "When" "I’m" "bad," "I" "feel" "so" "sad," "I" "wish" "I" "could" "be" "hap" -- "py" "a" -- "gain," \set stanza = "(C)" "And" "so" "I" _ "say," -- _ _ "“O" "Lord," "I’m" "sor" -- _ "ry.”" _ _ "Then" "my" "con" -- "science" "is" "clear" "And" "I" "feel" "hap" -- "py" "a" -- "gain."
+  \set ignoreMelismata = ##t "There" "is" "a" "place" "with" -- "in" _ "me;" _ "It’s" "my" "con" -- "science," "and" "it" "tells" "me" "When" "I’m" "good" "and" "when" "I’m" "bad." "And" "when" "I’m" "good," "I’m" "hap" -- _ "py." _ "When" "I’m" "bad," "I" "feel" "so" "sad," "I" "wish" "I" "could" "be" "hap" -- "py" "a" -- "gain," \set stanza = "(C)" "And" "so" "I" _ "say," -- _ "“O" "Lord," "I’m" "sor" -- _ "ry.”" _ "Then" "my" "con" -- "science" "is" "clear" "And" "I" "feel" "hap" -- "py" "a" -- "gain."
 }
 
 \score {

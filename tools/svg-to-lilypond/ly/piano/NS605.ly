@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 bes8.[ bes16] c'4 bes4 | g'4. g'8 g'4 bes'8[ aes'8~] | aes'8[ g'8~ g'8 f'8] ees'4 bes4 | r4 f'8[ ees'8] f'4 ees'8[ f'8] \break | g'8[ aes'8 g'8 f'8~] f'8[ ees'8] ees'4 | r4 bes'4~ bes'4 g'8[ g'8] | f'8([ g'8) f'8 ees'8~] ees'8[ bes8~ bes8 bes8] \break | f'8[ ees'8 f'8 ees'8] f'4 ees'8[ f'8] | g'8[ aes'8( g'8) f'8~] f'8[ ees'8~ ees'8 f'8~] | f'1~ | f'2. r4 \break | c''2 c''4 ees''8[ d''8~] | d''8[ c''8~ c''8 bes'8] bes'4 g'4 | c''8[ bes'8~ bes'8 bes'8~] bes'4. g'8 | aes'8[ bes'8~ bes'8 g'8(] f'8)[ ees'8~ ees'8 ees'8] \break | f'8[ g'8~ g'8 g'8~] g'4 ees'4 | f'8[ g'8~ g'8 g'8(] f'4.) ees'8 | f'8[ g'8~ g'8 g'8~] g'4. ees'8 | c''8[ bes'8~ bes'8 g'8~] g'2 \break | f'8[ g'8~ g'8 g'8~] g'4. ees'8 | f'8[ g'8~ g'8 g'8~(] g'8[ f'8) ees'8 ees'8~] | ees'1~ | ees'2. r4 \bar "|."
+  r4 bes8.[ bes16] c'4 bes4 | g'4. g'8 g'4 bes'8[ aes'8~] | aes'8 g'4 f'8 ees'4 bes4 | r4 f'8[ ees'8] f'4 ees'8[ f'8] \break | g'8[ aes'8 g'8 f'8~] f'8[ ees'8] ees'4 | r4 bes'4~ bes'4 g'8[ g'8] | f'8([ g'8) f'8 ees'8~] ees'8 bes4 bes8 \break | f'8[ ees'8 f'8 ees'8] f'4 ees'8[ f'8] | g'8[ aes'8( g'8) f'8~] f'8 ees'4 f'8~ | f'1~ | f'2. r4 \break | c''2 c''4 ees''8[ d''8~] | d''8 c''4 bes'8 bes'4 g'4 | c''8 bes'4 bes'8~ bes'4. g'8 | aes'8 bes'4 g'8( f'8) ees'4 ees'8 \break | f'8 g'4 g'8~ g'4 ees'4 | f'8 g'4 g'8( f'4.) ees'8 | f'8 g'4 g'8~ g'4. ees'8 | c''8 bes'4 g'8~ g'2 \break | f'8 g'4 g'8~ g'4. ees'8 | f'8 g'4 g'8~( g'8[ f'8) ees'8 ees'8~] | ees'1~ | ees'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Have" "you" "had" "your" "cup," "your" "cup" "of" "Christ" _ "in" _ "the" "morn" -- "ing?" "Start" "your" "day" "with" "a" "lit" -- "tle" "res" -- "tor" -- _ "ing" "With" "Christ" _ "as" "your" "new" _ "be" -- "gin" -- _ "ning." _ "What" "bet" -- "ter" "way" "to" "start" "than" "to" "start" "the" _ "day" _ "sing" -- _ "ing?" _ _ "Turn," "turn" "your" "heart" _ "in" _ "the" "morn" -- "ing," "Take" "His" _ _ "blood," "be" "washed" "from" _ "all" _ _ "things;" "Noth" -- "ing’s" "too" _ "big" _ "or" "small" "for" _ "Him," _ "He’s" "righ" -- "teous" _ "and" _ "He" "will" "for" -- _ "give;" _ "Ex" -- "er" -- _ "cise" _ "your" "spir" -- "it" _ "in" _ _ "this" "way." _ _
+  \set ignoreMelismata = ##t \set stanza = "1." "Have" "you" "had" "your" "cup," "your" "cup" "of" "Christ" _ "in" "the" "morn" -- "ing?" "Start" "your" "day" "with" "a" "lit" -- "tle" "res" -- "tor" -- _ "ing" "With" "Christ" _ "as" "your" "new" _ "be" -- "gin" -- _ "ning." "What" "bet" -- "ter" "way" "to" "start" "than" "to" "start" "the" _ "day" _ "sing" -- "ing?" _ _ "Turn," "turn" "your" "heart" _ "in" "the" "morn" -- "ing," "Take" "His" _ "blood," "be" "washed" "from" "all" _ "things;" "Noth" -- "ing’s" "too" "big" _ "or" "small" "for" "Him," _ "He’s" "righ" -- "teous" "and" _ "He" "will" "for" -- "give;" _ "Ex" -- "er" -- "cise" _ "your" "spir" -- "it" "in" _ _ "this" "way." _ _
 }
 
 \score {

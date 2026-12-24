@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  d'1 | e'1 | r8 fis'8[ fis'8 fis'8] fis'8. e'8.[ fis'8] | b4. d'8~ d'2 \break | d'1 | e'1 | r8 fis'8[ fis'8 fis'8] fis'8. e'8.[ fis'8] | g'8.( fis'8.)[ d'8~] d'2 \break | r8 a'8[ fis'8 e'8] e'8[ d'16 d'8. b16 b16] | d'8[ b8 d'8 b8] e'4 fis'4 \break | r8 a'8[ fis'8 e'8] e'8[ d'8 d'8 b8] | d'4 fis'4 e'4 d'4 \break | r8 a'8[ fis'8 e'8] e'8[ d'16 d'8. b8] | d'4 fis'4 e'4( fis'4) \break | r4 fis'8[ fis'8] b'8. a'8.[ d'8~] | d'4. fis'8 e'4( d'4) \break | d'2~ d'8[ d'8] d'4 | a'2~ a'8[ e'8] fis'4 | \set Score.repeatCommands = #'((volta "1.")) d'1~ | d'1 \break \bar ":|." | \set Score.repeatCommands = #'((volta #f) (volta "2.")) d'1 | r2 r4 d'8[ cis'8] | d'2( g'2) | fis'4. d'8 e'8[ fis'8~ fis'8 fis'8(] \break | fis'2~ fis'8[ g'8 fis'8 e'8~] | e'2.) d'8[ cis'8] | d'2( g'2) | fis'4. d'8 e'8[ fis'8~ fis'8 a'8~] \break | a'2. d''4 | cis''8([ b'8~ b'8 a'8~] a'4.) d'8 | e'8[ d'8 e'8 fis'8] e'4( d'4) | d'1 \bar "|." \set Score.repeatCommands = #'((volta #f))
+  d'1 | e'1 | r8 fis'8[ fis'8 fis'8] fis'8. e'8.[ fis'8] | b4. d'8~ d'2 \break | d'1 | e'1 | r8 fis'8[ fis'8 fis'8] fis'8. e'8.[ fis'8] | g'8.( fis'8.)[ d'8~] d'2 \break | r8 a'8[ fis'8 e'8] e'8[ d'16 d'8. b16 b16] | d'8[ b8 d'8 b8] e'4 fis'4 \break | r8 a'8[ fis'8 e'8] e'8[ d'8 d'8 b8] | d'4 fis'4 e'4 d'4 \break | r8 a'8[ fis'8 e'8] e'8[ d'16 d'8. b8] | d'4 fis'4 e'4( fis'4) \break | r4 fis'8[ fis'8] b'8. a'8.[ d'8~] | d'4. fis'8 e'4( d'4) \break | d'2~ d'8[ d'8] d'4 | a'2~ a'8[ e'8] fis'4 | \set Score.repeatCommands = #'((volta "1.")) d'1~ | d'1 \break \bar ":|." | \set Score.repeatCommands = #'((volta #f) (volta "2.")) d'1 | r2 r4 d'8[ cis'8] | d'2( g'2) | fis'4. d'8 e'8 fis'4 fis'8( \break | fis'2~ fis'8[ g'8 fis'8 e'8~] | e'2.) d'8[ cis'8] | d'2( g'2) | fis'4. d'8 e'8 fis'4 a'8~ \break | a'2. d''4 | cis''8( b'4 a'8~ a'4.) d'8 | e'8[ d'8 e'8 fis'8] e'4( d'4) | d'1 \bar "|." \set Score.repeatCommands = #'((volta #f))
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Come," "come," "let’s" "sing" "for" "joy" "to" "Je" -- "ho" -- "vah;" _ "Come," "come," "let’s" "sing" "for" "joy" "to" "Je" -- "ho" -- _ "vah;" _ "Let’s" "make" "a" "joy" -- "ful" "noise" "to" "the" "rock" "of" "our" "sal" -- "va" -- "tion." "Let’s" "come" "be" -- "fore" "His" "pres" -- "ence" "with" "thanks" -- "giv" -- "ing;" "Let’s" "make" "a" "joy" -- "ful" "noise" "to" "Him" "with" "psalms." _ "For" "Je" -- "ho" -- "vah" "is" _ "a" "great" _ "God," _ "a" "great" "God," _ "a" "great" "God" _ "God" "and" "a" "great" _ "King" "a" -- "bove" "all" _ "gods," _ _ _ _ _ _ "And" "a" "great" _ "King" "a" -- "bove" "all" _ "gods," _ "all" "gods." _ _ _ _ "Je" -- "ho" -- "vah" "is" "a" "great" _ "God!"
+  \set ignoreMelismata = ##t \set stanza = "1." "Come," "come," "let’s" "sing" "for" "joy" "to" "Je" -- "ho" -- "vah;" _ "Come," "come," "let’s" "sing" "for" "joy" "to" "Je" -- "ho" -- _ "vah;" _ "Let’s" "make" "a" "joy" -- "ful" "noise" "to" "the" "rock" "of" "our" "sal" -- "va" -- "tion." "Let’s" "come" "be" -- "fore" "His" "pres" -- "ence" "with" "thanks" -- "giv" -- "ing;" "Let’s" "make" "a" "joy" -- "ful" "noise" "to" "Him" "with" "psalms." _ "For" "Je" -- "ho" -- "vah" "is" _ "a" "great" _ "God," _ "a" "great" "God," _ "a" "great" "God" _ "God" "and" "a" "great" _ "King" "a" -- "bove" "all" "gods," _ _ _ _ _ _ "And" "a" "great" _ "King" "a" -- "bove" "all" "gods," _ "all" "gods." _ _ _ "Je" -- "ho" -- "vah" "is" "a" "great" _ "God!"
 }
 
 \score {

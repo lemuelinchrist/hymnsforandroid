@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  d'4 e'4 | r4 g'8[ g'8] g'4. g'8 | b'4. b'8 a'8 g'4. \break | r4 g'8[ g'8] g'4. g'8 | g'4. g'8 e'8 d'4. \break | r4 g'8[ g'8] g'4. g'8 | b'4. b'8 a'8 g'4. | d''1 \break | r4 d''4 d''4 d''4 | r4 b'8[ b'8] b'4 b'8[ b'8] | a'8[ g'8~ g'8 g'8] g'4 g'4 \break | r4 e'8[ e'8] e'4 e'8[ e'8] | a'8[ g'8~ g'8 g'8] fis'4 e'4 \break | r4 d'8[ d'8] d'4 d'4 | b'8 a'4. e'8 fis'4. | g'1 \break | r2^\markup { \box \bold "Part 2" } d'4 c'4 | b2 d'2 | g'2 d'4( b4) \break | c'2 e'2 | c'2. d'4 \break | b2 d'2 | g'2 g'2 | a'4 a'4 fis'8[ e'8~ e'8 d'8~] \break | d'4 d'4 e'4 fis'4 | g'2 g'2 | f'2 f'4 d'4 \break | c'2 g'2 | c'2 d'4( c'4) | b2 g2 \break | d'4 d'4 c'4 c'4 | b2( c'2 | b2) r2 \bar "|."
+  d'4 e'4 | r4 g'8[ g'8] g'4. g'8 | b'4. b'8 a'8 g'4. \break | r4 g'8[ g'8] g'4. g'8 | g'4. g'8 e'8 d'4. \break | r4 g'8[ g'8] g'4. g'8 | b'4. b'8 a'8 g'4. | d''1 \break | r4 d''4 d''4 d''4 | r4 b'8[ b'8] b'4 b'8[ b'8] | a'8 g'4 g'8 g'4 g'4 \break | r4 e'8[ e'8] e'4 e'8[ e'8] | a'8 g'4 g'8 fis'4 e'4 \break | r4 d'8[ d'8] d'4 d'4 | b'8 a'4. e'8 fis'4. | g'1 \break | r2 ^\markup { \box \bold "Part 2" } d'4 c'4 | b2 d'2 | g'2 d'4( b4) \break | c'2 e'2 | c'2. d'4 \break | b2 d'2 | g'2 g'2 | a'4 a'4 fis'8 e'4 d'8~ \break | d'4 d'4 e'4 fis'4 | g'2 g'2 | f'2 f'4 d'4 \break | c'2 g'2 | c'2 d'4( c'4) | b2 g2 \break | d'4 d'4 c'4 c'4 | b2( c'2 | b2) r2 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "I" "am" "awe" -- "some" -- "ly" "and" "won" -- "der" -- "ful" -- "ly," "Awe" -- "some" -- "ly" "and" "won" -- "der" -- "ful" -- "ly," "Awe" -- "some" -- "ly" "and" "won" -- "der" -- "ful" -- "ly" "made!" "Your" "works" "are" "won" -- "der" -- "ful" "and" "I" "know" "it;" _ "Your" "works" "are" "won" -- "der" -- "ful" "and" "I" "know" "it;" _ "Your" "works" "are" "won" -- "der" -- "ful" "and" "my" "soul" "knows" "it" "well!" "I" "am" "awe" -- "some" -- "ly" "and" _ "won" -- "der" -- "fully," "I’m" "awe" -- "some" -- "ly" "and" "won" -- "der" -- "ful" -- "ly" _ "made!" _ "Your" "works" "are" "won" -- "der" -- "ful," "They" "are" "won" -- "der" -- "ful," "And" _ "my" "soul" "knows" "it" "ver" -- "y" "well." _ _
+  \set ignoreMelismata = ##t "I" "am" "awe" -- "some" -- "ly" "and" "won" -- "der" -- "ful" -- "ly," "Awe" -- "some" -- "ly" "and" "won" -- "der" -- "ful" -- "ly," "Awe" -- "some" -- "ly" "and" "won" -- "der" -- "ful" -- "ly" "made!" "Your" "works" "are" "won" -- "der" -- "ful" "and" "I" "know" "it;" "Your" "works" "are" "won" -- "der" -- "ful" "and" "I" "know" "it;" "Your" "works" "are" "won" -- "der" -- "ful" "and" "my" "soul" "knows" "it" "well!" "I" "am" "awe" -- "some" -- "ly" "and" _ "won" -- "der" -- "fully," "I’m" "awe" -- "some" -- "ly" "and" "won" -- "der" -- "ful" -- "ly" "made!" _ "Your" "works" "are" "won" -- "der" -- "ful," "They" "are" "won" -- "der" -- "ful," "And" _ "my" "soul" "knows" "it" "ver" -- "y" "well." _ _
 }
 
 \score {

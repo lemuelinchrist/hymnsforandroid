@@ -58,11 +58,12 @@ The names of the books and a new person's first book are read by `build.py` from
 (`app/src/main/res/values-*/strings.xml`), so adding a language there needs a language in `i18n.js` and `strings.js` too.
 A new text: use `tr('English text')` and add its four translations to `strings.js`.
 
-## Simplify: Original, Medium, Easy
+## Simplify: Original / Hard, Medium, Easy
 
 `simplify.js`. A classic hymn with its four voices has two sets of chords in its MEI: the Original (named from the voices) and
-the hand-made Medium (`<harm type="medium">`). **Easy** is worked out from Medium in the viewer, nothing is stored: plain triads
-(no slash bass, sevenths left out, a colour chord becomes the main chord nearest to it) and a chord a guitar can strum: at most
+the hand-made Medium (`<harm type="medium">`). Polished lead sheets (`NS`, `CH`) carry two sets as well: default Medium (`<harm>`)
+and enriched Hard (`<harm type="hard">`, also played when Hard is chosen). **Easy** is worked out from Medium in the viewer, nothing is stored: plain triads
+and simple dominant sevenths (no slash bass; a colour chord becomes the main chord nearest to it) and a chord a guitar can strum: at most
 one chord a bar in 3/4, 3/2, 9/8 and 2/4, at most two in 4/4, 2/2, 4/2, 6/8, 6/4 and 12/8, changing only on the bar's first
 beat or its middle. Each slot takes, of the Medium chords that sound in it, the one that best holds the melody (the note on the
 slot's first beat counts most; the chord that goes on from before wins a tie), so a chord written on the last beat of a bar
@@ -82,7 +83,7 @@ guitarists and for those who read only chords; a sheet that is playing keeps its
 Staff + Numbered notes, Numbered notes; shown as 簡譜/简谱 in Chinese; see "Jianpu" below), the key (**−** and **+**), **Both hands**, the zoom, and **⤢ Sheet only, for a music stand** (the
 sheet alone has ✕ back to the lyrics there). The rest is in **⋯**: **Edit chords** (for players who reharmonize; `E`),
 **Original chords** once the sheet has edits (a dot on ⋯ while it is on; `O`), **Original key and size** after a change,
-**Chords only** (piano sheet; the guitar sheet has it as a button), **Simplify chords** (guitar sheet; the piano sheet has a Simplify button instead; Original, Medium or Easy on the piano sheet, Medium or Easy on the guitar sheet, which opens on Easy and keeps its own choice; a dot on ⋯ while the level is not the sheet's usual one: Medium on the piano, Easy on the guitar), **Light paper** in the dark theme, **Print** and **Save MIDI**. **Print** prints the sheet alone as it is shown (the key, Chords only, Both hands, edited
+**Chords only** (piano sheet; the guitar sheet has it as a button), **Simplify chords** (guitar sheet; the piano sheet has a Simplify button instead; Original, Medium or Easy on four-part sheets and Hard, Medium or Easy on lead sheets with Hard chords, Medium or Easy on the guitar sheet, which opens on Easy and keeps its own choice; a dot on ⋯ while the level is not the sheet's usual one: Medium on the piano, Easy on the guitar), **Light paper** in the dark theme, **Print** and **Save MIDI**. **Print** prints the sheet alone as it is shown (the key, Chords only, Both hands, edited
 chords), black on white: `sheet.js` lays the music out a page wide in page-high pieces that fit A4 and Letter, so no
 line of music is cut between pages (it does so for the browser's own printing too), and `sheet.css` leaves the rest of
 the page out (`html.print-sheet`). The hymn page has no print button of its own (the browser's Print still gives the
@@ -256,7 +257,7 @@ Updates never make anyone wait (`node tools/web/tests/update.cjs` checks it): wh
 
 ### Simpler chords
 
-`src/simplify.js` makes the chords on the sheet simpler (only on sheets whose own style is Chorale, `view.chorale`: they are the ones with the complex chords; any other sheet has the Chords only button instead), at two levels (and Original): *medium* (light touch-ups: the same chords at the same places as plain triads or sevenths, with the slash bass, no repeats, at most three chord changes in a bar) and *easy* (a chord for the bar). It changes only
+`src/simplify.js` makes the chords on the sheet simpler (on Chorale sheets `view.chorale` and lead sheets with Hard chords `view.hard`; any other sheet has the Chords only button instead), at two levels (plus Original on voiced sheets, or Hard on lead sheets): *medium* (light touch-ups: the same chords at the same places as plain triads or sevenths, with the slash bass, no repeats, at most three chord changes in a bar) and *easy* (plain triads and simple dominant sevenths without slash basses, 1–2 strum slots per bar). It changes only
 what is shown, never the sheet, the chord edits or the sound (`sheet.js` works it out on the sheet before the guitar's capo and
 the piano part, and leaves the bars the user edited as they are; a V that leads into an I in an edited bar is kept as before the edit).
 `node tools/web/tests/simplify.mjs` alone runs its checks (each bar of every English sheet edited in turn: the bars before it

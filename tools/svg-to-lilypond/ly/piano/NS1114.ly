@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  bes4 \bar ".|:" | ees'8 ees'4.~ ees'4 ees'8[ f'8] | g'8 ees'4.~ ees'4 ees'8[ g'8] | f'4 f'4 ees'8[ c'8~ c'8 bes8~] | bes2 r4 bes4 \break | ees'4. f'8~ f'4 g'4 | ees'4. f'8~ f'4 g'4 | ees'4. f'8~( f'4 g'4) | d'1 \break | g'4. aes'8~ aes'4 bes'4 | bes'4. aes'8~ aes'4 g'4 | f'2 f'8[ ees'8~ ees'8 d'8~] | d'2. r4 \break | bes'4. g'8~ g'4 bes'4 | aes'8[ g'8~ g'8 f'8~(] f'4 ees'4) | r4 bes'4 g'4 ees'4 | c'2. ees'4 \break | ees'1( | d'2.) r4 | r4 g'4 g'4 ees'8[ ees'8] | aes'2( g'2) \break | g'2( f'2 | ees'2.) r4 | r2. bes4 | c'2. ees'4 | d'2. f'4 | ees'1 \break | \set Score.repeatCommands = #'((volta "1.")) r2. bes4 \bar ":|." | \set Score.repeatCommands = #'((volta #f) (volta "2.")) r2. bes4 | \set Score.repeatCommands = #'((volta #f)) c'2. ees'4 | d'2. f'4 | g'8 ees'4.~ ees'2~ | ees'2 r2 \bar "|."
+  bes4 \bar ".|:" | ees'8 ees'4.~ ees'4 ees'8[ f'8] | g'8 ees'4.~ ees'4 ees'8[ g'8] | f'4 f'4 ees'8 c'4 bes8~ | bes2 r4 bes4 \break | ees'4. f'8~ f'4 g'4 | ees'4. f'8~ f'4 g'4 | ees'4. f'8~( f'4 g'4) | d'1 \break | g'4. aes'8~ aes'4 bes'4 | bes'4. aes'8~ aes'4 g'4 | f'2 f'8 ees'4 d'8~ | d'2. r4 \break | bes'4. g'8~ g'4 bes'4 | aes'8 g'4 f'8~( f'4 ees'4) | r4 bes'4 g'4 ees'4 | c'2. ees'4 \break | ees'1( | d'2.) r4 | r4 g'4 g'4 ees'8[ ees'8] | aes'2( g'2) \break | g'2( f'2 | ees'2.) r4 | r2. bes4 | c'2. ees'4 | d'2. f'4 | ees'1 \break | \set Score.repeatCommands = #'((volta "1.")) r2. bes4 \bar ":|." | \set Score.repeatCommands = #'((volta #f) (volta "2.")) r2. bes4 | \set Score.repeatCommands = #'((volta #f)) c'2. ees'4 | d'2. f'4 | g'8 ees'4.~ ees'2~ | ees'2 r2 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,11 +58,11 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "No" "oth" -- "er" _ "kind" "of" "pray" -- "er" _ "Will" "stir" "us" "all" "up" "as" _ "much" _ "As" "tell" -- "ing" _ "our" "dear" "Lord" _ "that" "we" "love" _ _ "Him." "Af" -- "ter" _ "the" "whole" "day" _ "has" "passed" "we" _ "should" "say..." _ "Je" -- "sus," _ "we" "still" "love" _ "You." _ _ "We’d" "speak" "Your" "love..." "al" -- "ways." _ "Through" -- "out" "the" "en" -- "tire" _ "day." _ _ "Still" "back" "to" "You," "our" "Lord." "Still" "You’re" "al" -- "to" -- "geth" -- "er" "love" -- "ly." _ _
+  \set ignoreMelismata = ##t \set stanza = "1." "No" "oth" -- "er" _ "kind" "of" "pray" -- "er" _ "Will" "stir" "us" "all" "up" "as" "much" _ "As" "tell" -- "ing" _ "our" "dear" "Lord" _ "that" "we" "love" _ _ "Him." "Af" -- "ter" _ "the" "whole" "day" _ "has" "passed" "we" "should" "say..." _ "Je" -- "sus," _ "we" "still" "love" "You." _ _ "We’d" "speak" "Your" "love..." "al" -- "ways." _ "Through" -- "out" "the" "en" -- "tire" _ "day." _ _ "Still" "back" "to" "You," "our" "Lord." "Still" "You’re" "al" -- "to" -- "geth" -- "er" "love" -- "ly." _ _
 }
 
 verseTwo = \lyricmode {
-  \set ignoreMelismata = ##t "⠀" -- "lov" -- "ing" _ "You" "dear" "Je" -- "sus," _ "O" -- "ver" "all" "things" "I" "love" _ "You." _ "We’d" "al" -- "ways" _ "tell" "our" "Lord" _ "that" "we" "love" _ _ "Him." "And" "His" _ "beau" -- "ty" "He" _ "will" "show." "I" _ "would" "pray..." _ "Je" -- "sus," _ "I" "still" "love" _ "You." _ _ "I’d" "speak" "Your" "love..." "al" -- "ways." _ "Through" -- "out" "the" "en" -- "tire" _ "day." _ _ "Still" "back" "to" "You," "my" "Lord." _ _ _ _ _ _ _ _ _ _
+  \set ignoreMelismata = ##t "⠀" -- "lov" -- "ing" _ "You" "dear" "Je" -- "sus," _ "O" -- "ver" "all" "things" "I" "love" "You." _ "We’d" "al" -- "ways" _ "tell" "our" "Lord" _ "that" "we" "love" _ _ "Him." "And" "His" _ "beau" -- "ty" "He" _ "will" "show." "I" "would" "pray..." _ "Je" -- "sus," _ "I" "still" "love" "You." _ _ "I’d" "speak" "Your" "love..." "al" -- "ways." _ "Through" -- "out" "the" "en" -- "tire" _ "day." _ _ "Still" "back" "to" "You," "my" "Lord." _ _ _ _ _ _ _ _ _ _
 }
 
 \score {

@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  c'8 | a'8.[ c''16~] c''4~ c''8[ a'8~ a'8 a'8] | g'4 f'8[ f'8] f'4 d'8[ f'8~] | f'4 d'8([ c'8~] c'2 \break | c'2.) c'8[ c'8] | a'8[ c''8~ c''8 c''8~] c''2 | d''8[ c''8~ c''8 c''8~] c''4 a'8[ g'8~] | g'1~ \break | g'2 f'8[ g'8 a'8 bes'8~] | bes'4. bes'8~ bes'8[ a'8~ a'8 g'8~] | g'2. f'8[ g'8] | a'4 c''8[ g'8~] g'8[ a'8~ a'8 f'8~] \break | f'2. e'8[ c'8] | d'8([ f'8~ f'8) f'8~] f'4 g'8[ a'8~] | a'8[ f'8~ f'8 e'8~] e'4 f'8[ f'8~] | f'1~ | f'2. r4 \bar "|."
+  c'8 | a'8.[ c''16~] c''4~ c''8 a'4 a'8 | g'4 f'8[ f'8] f'4 d'8[ f'8~] | f'4 d'8([ c'8~] c'2 \break | c'2.) c'8[ c'8] | a'8 c''4 c''8~ c''2 | d''8 c''4 c''8~ c''4 a'8[ g'8~] | g'1~ \break | g'2 f'8[ g'8 a'8 bes'8~] | bes'4. bes'8~ bes'8 a'4 g'8~ | g'2. f'8[ g'8] | a'4 c''8[ g'8~] g'8 a'4 f'8~ \break | f'2. e'8[ c'8] | d'8( f'4) f'8~ f'4 g'8[ a'8~] | a'8 f'4 e'8~ e'4 f'8[ f'8~] | f'1~ | f'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "To" "know" _ "Him" _ "and" _ "the" "pow’r" "of" "His" "re" -- "sur" -- "rec" -- _ "tion," _ _ _ "And" "the" "fel" -- "low" -- _ "ship" _ "of" "His" _ "suf" -- _ "fer" -- "ings," _ _ "Be" -- "ing" "con" -- "formed" _ "to" _ "His" _ "death," _ "If" "per" -- "haps" "I" "may" _ "at" -- _ "tain" _ "To" "the" "out" -- _ _ "re" -- _ "sur" -- "rec" -- _ "tion" _ "from" _ "the" "dead." _ _
+  \set ignoreMelismata = ##t "To" "know" _ "Him" _ "and" "the" "pow’r" "of" "His" "re" -- "sur" -- "rec" -- _ "tion," _ _ _ "And" "the" "fel" -- "low" -- "ship" _ "of" "His" "suf" -- _ "fer" -- "ings," _ _ "Be" -- "ing" "con" -- "formed" _ "to" _ "His" "death," _ "If" "per" -- "haps" "I" "may" _ "at" -- "tain" _ "To" "the" "out" -- _ "re" -- _ "sur" -- "rec" -- _ "tion" "from" _ "the" "dead." _ _
 }
 
 \score {

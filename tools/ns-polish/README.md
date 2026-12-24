@@ -1,0 +1,46 @@
+# Lead Sheet Polish (Hard / Medium / Easy Chords & Notation Cleanup)
+
+Tools for cleaning tied subdivisions in `NS*` and `CH*` lead sheets and maintaining three chord levels
+in `app/src/main/assets/sheetMei/{NS,CH}*.mei`:
+
+- **Hard** (`<harm type="hard">`): enriched harmony (bass walks, inversions, secondary dominants,
+  passing chords, color extensions, plagal tags), kept in `hard/<id>.txt`.
+- **Medium** (default `<harm>`): balanced harmony preserving the original harmonic skeleton with
+  smooth diatonic walks, clash fixes, hold breakers, and warm sevenths, kept in `medium/<id>.txt`
+  (derived from original + Hard, or hand-crafted).
+- **Easy**: computed live in the viewer by `tools/web/src/simplify.js` (no bass walks, simple
+  dominant sevenths only, 1–2 strum slots per bar).
+
+## Files
+
+- `ns_music.py`: MEI parser, key-aware chord speller, and melody-clash analyzer.
+- `clean_notes.py`: safe, playback-identical tied-subdivision cleanup on `tools/svg-to-lilypond/ly/piano/{NS,CH}*.ly`
+  (skips sheets referenced by `app/src/main/assets/sheetLyrics/*.json` so translation overlays stay aligned).
+- `adopt_classic_satb.py`: copies Classic English (`E1`–`E1360`) four-part SATB sheets into `{NS,CH}*.mei` for hymns
+  that share an exact classic tune, fitting syllables onto the soprano voice, remapping any `sheetLyrics` overlays,
+  and setting Chorale as default accompaniment on skipped classic-tune lead sheets.
+- `arrange_ns.py`: Hard arranger, Medium deriver, MEI injector, and validator (skips 4-part voiced sheets).
+- `hard/<id>.txt`, `medium/<id>.txt`: one line per bar (`bar: beat chord, beat chord`). Any file
+  whose header does not start with `# <id>: draft` is treated as hand-crafted and never overwritten.
+
+## Commands (run from `hymnsforandroid/`)
+
+Pass `--group NS` (default) or `--group CH` to operate on New Songs or Children's sheets:
+
+```bash
+python3 tools/ns-polish/clean_notes.py [--group CH] [--write] [NS19 NS858 ...]
+python3 tools/ns-polish/adopt_classic_satb.py [--group CH] [--write]
+python3 tools/ns-polish/arrange_ns.py draft [--group CH] --all
+python3 tools/ns-polish/arrange_ns.py derive [--group CH] --all
+python3 tools/ns-polish/arrange_ns.py apply [--group CH] --all
+python3 tools/ns-polish/arrange_ns.py check [--group CH] --all
+python3 tools/ns-polish/arrange_ns.py view NS11 NS19
+```
+
+After running `clean_notes.py --write` or `apply --all`, verify with:
+
+```bash
+python3 tools/tune-sheets/verify.py
+node tools/lead-sheet-editor/test_music.js
+node tools/web/tests/simplify.mjs
+```

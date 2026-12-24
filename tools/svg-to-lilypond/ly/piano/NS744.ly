@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  ees'8[ ees'8] | bes'8[ bes'8 c''8 g'8~] g'8[ f'8~ f'8 ees'8] | ees'8([ f'8 g'8) g'8~] g'4 ees'8[ ees'8] \break | aes'4 aes'8[ g'8~] g'8[ ees'8~ ees'8 ees'8] | ees'8[ ees'8 f'8 g'8] f'4. ees'8 | c'4( ees'8)[ f'8~] f'2 \break | bes'4 g'8[ ees'8~] ees'4. ees'8 | c'4 ees'4 f'4.( ees'8) | ees'2. r8 ees'8 \break | c'4 ees'4 d'4.( ees'8) | ees'2. r4 \bar "|."
+  ees'8[ ees'8] | bes'8[ bes'8 c''8 g'8~] g'8 f'4 ees'8 | ees'8([ f'8 g'8) g'8~] g'4 ees'8[ ees'8] \break | aes'4 aes'8[ g'8~] g'8 ees'4 ees'8 | ees'8[ ees'8 f'8 g'8] f'4. ees'8 | c'4( ees'8)[ f'8~] f'2 \break | bes'4 g'8[ ees'8~] ees'4. ees'8 | c'4 ees'4 f'4.( ees'8) | ees'2. r8 ees'8 \break | c'4 ees'4 d'4.( ees'8) | ees'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "Yet" "to" "us" "there" "is" "one" _ "God," _ "the" "Fa" -- _ _ "ther," _ "out" "from" "whom" "are" "all" _ "things," _ "and" "we" "are" "un" -- "to" "Him;" "and" "one" _ "Lord," _ "Je" -- "sus" "Christ," _ "through" "whom" "are" "all" _ "things," "and" "we" "are" "through" _ "Him."
+  \set ignoreMelismata = ##t "Yet" "to" "us" "there" "is" "one" _ "God," "the" "Fa" -- _ _ "ther," _ "out" "from" "whom" "are" "all" _ "things," "and" "we" "are" "un" -- "to" "Him;" "and" "one" _ "Lord," _ "Je" -- "sus" "Christ," _ "through" "whom" "are" "all" _ "things," "and" "we" "are" "through" _ "Him."
 }
 
 \score {

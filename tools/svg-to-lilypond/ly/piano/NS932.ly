@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  bes4 ees'4 g'4 ees'4 | c'8[ ees'8 ees'8 g'16 f'16~] f'2 | r4 ees'8[ g'8] bes'4 ees'8[ ees'8] | c''8[ bes'8 aes'8 c''16 bes'16~] bes'2 \break | r4 c''8[ c''8] bes'4 g'4 | g'8[ aes'8 g'8 f'8] ees'2 | r8 ees'8[ ees'8 ees'8] ees'4 ees'16[ f'16 g'16 g'16~] | g'8 f'4.~ f'4 r4 \break | r4^\markup { \box \bold "Chorus" } aes'8[ aes'8] g'8.[ ees'16~ ees'8 ees'16 ees'16] | f'8.[ f'16 f'16 ees'16~ ees'16 g'16~] g'2 | r8 aes'8[ aes'8 aes'8] g'8.[ ees'16~ ees'8 ees'8] \break | f'8.[ f'16~ f'8 bes'16 g'16~] g'2 | r8 aes'8[ aes'8 aes'8] bes'8[ aes'16 g'16~ g'8 bes'8] | b'8.[ b'16~ b'8 b'16 c''16~] c''2 \break | r4 aes'8([ g'8)] f'8[ f'16 ees'16~ ees'8 d'8] | ees'2. r4 \bar "|."
+  bes4 ees'4 g'4 ees'4 | c'8[ ees'8 ees'8 g'16 f'16~] f'2 | r4 ees'8[ g'8] bes'4 ees'8[ ees'8] | c''8[ bes'8 aes'8 c''16 bes'16~] bes'2 \break | r4 c''8[ c''8] bes'4 g'4 | g'8[ aes'8 g'8 f'8] ees'2 | r8 ees'8[ ees'8 ees'8] ees'4 ees'16[ f'16 g'16 g'16~] | g'8 f'4.~ f'4 r4 \break | r4 ^\markup { \box \bold "Chorus" } aes'8[ aes'8] g'8.[ ees'16~ ees'8 ees'16 ees'16] | f'8.[ f'16 f'16 ees'8 g'16~] g'2 | r8 aes'8[ aes'8 aes'8] g'8.[ ees'16~ ees'8 ees'8] \break | f'8.[ f'16~ f'8 bes'16 g'16~] g'2 | r8 aes'8[ aes'8 aes'8] bes'8[ aes'16 g'16~ g'8 bes'8] | b'8.[ b'16~ b'8 b'16 c''16~] c''2 \break | r4 aes'8([ g'8)] f'8[ f'16 ees'16~ ees'8 d'8] | ees'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Ev" -- "ery" "day" "we" "muse" "up" -- "on" "the" _ "word," "To" "con" -- "verse" "in" "the" "pres" -- "ence" "of" "the" _ "Lord!" "When" "we" "eat," "we" "breathe" "Him" "in" -- "to" "us," "And" "we" "be" -- "come" "full" "of" "en" -- "joy" -- _ "ment." _ \set stanza = "(C)" "God’s" "in" -- "ten" -- "tion" _ "is" "to" "be" "the" "tree" "of" _ "life" _ "For" "our" "en" -- "joy" -- _ "ment" "and" "our" "life" _ "sup" -- "ply." _ "We" "live" "the" "Chris" -- "tian" "life" _ "by" "eat" -- "ing" _ "the" _ "Lord" "For" _ "His" "e" -- "con" -- _ "o" -- "my."
+  \set ignoreMelismata = ##t \set stanza = "1." "Ev" -- "ery" "day" "we" "muse" "up" -- "on" "the" _ "word," "To" "con" -- "verse" "in" "the" "pres" -- "ence" "of" "the" _ "Lord!" "When" "we" "eat," "we" "breathe" "Him" "in" -- "to" "us," "And" "we" "be" -- "come" "full" "of" "en" -- "joy" -- _ "ment." _ \set stanza = "(C)" "God’s" "in" -- "ten" -- "tion" _ "is" "to" "be" "the" "tree" "of" "life" _ "For" "our" "en" -- "joy" -- _ "ment" "and" "our" "life" _ "sup" -- "ply." _ "We" "live" "the" "Chris" -- "tian" "life" _ "by" "eat" -- "ing" _ "the" _ "Lord" "For" _ "His" "e" -- "con" -- _ "o" -- "my."
 }
 
 \score {

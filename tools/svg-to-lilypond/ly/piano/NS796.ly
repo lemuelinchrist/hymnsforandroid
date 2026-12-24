@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  ees'4. g'8~ g'4 | f'4 g'4 aes'4 | g'4 ees'2~ \break | ees'2 bes4 | ees'4. g'8~ g'4 | f'4. aes'8~ aes'4 | g'2.~ \break | g'2 bes4 | ees'4. g'8~ g'4 | f'4 g'4 aes'4 | g'4 ees'2~ \break | ees'2 bes4 | ees'4. g'8~ g'4 | f'4. d'8~ d'4 | ees'2.~ \break | ees'2 ees'4^\markup { \box \bold "Chorus" } | c''4. ees''8~ ees''4 | bes'4 aes'4 g'4 | f'4 f'2~ \break | f'2 aes'8([ bes'8)] | c''2 bes'4 | bes'2 g'4 | f'2.~ \break | f'2 ees'4 | c''4 d''4 ees''4 | bes'2 aes'8[ g'8] | f'4. bes'8~ bes'4 \break | g'2 g'8([ f'8)] | ees'4. g'8~ g'4 | f'4. d'8~ d'4 | ees'2.~ | ees'2 r4 \bar "|."
+  ees'4. g'4. | f'4 g'4 aes'4 | g'4 ees'2~ \break | ees'2 bes4 | ees'4. g'4. | f'4. aes'4. | g'2.~ \break | g'2 bes4 | ees'4. g'4. | f'4 g'4 aes'4 | g'4 ees'2~ \break | ees'2 bes4 | ees'4. g'4. | f'4. d'4. | ees'2.~ \break | ees'2 ees'4 ^\markup { \box \bold "Chorus" } | c''4. ees''4. | bes'4 aes'4 g'4 | f'4 f'2~ \break | f'2 aes'8([ bes'8)] | c''2 bes'4 | bes'2 g'4 | f'2.~ \break | f'2 ees'4 | c''4 d''4 ees''4 | bes'2 aes'8[ g'8] | f'4. bes'4. \break | g'2 g'8([ f'8)] | ees'4. g'4. | f'4. d'4. | ees'2.~ | ees'2 r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "In" "the" _ "morn" -- "ing" "He" "wakes" "me." _ "He" "a" -- "wak" -- _ "ens" "my" _ "ear." _ "He" "longs" "to" _ "sus" -- "tain" "the" "wea" -- "ry," _ "Thus," "I" "rise" _ "Him" "to" _ "hear." _ \set stanza = "(C)" "Yet" "ere" "I" _ "speak" "to" "the" "wea" -- "ry," _ "The" _ "Lord" "must" "first" "be" "heard," _ "He" "fills" "me" "a" -- "new" "so" "I’m" "a" -- "ble" _ "to," "Sus" -- _ "tain" "them" _ "with" "a" _ "word." _
+  \set ignoreMelismata = ##t \set stanza = "1." "In" "the" "morn" -- "ing" "He" "wakes" "me." _ "He" "a" -- "wak" -- "ens" "my" "ear." _ "He" "longs" "to" "sus" -- "tain" "the" "wea" -- "ry," _ "Thus," "I" "rise" "Him" "to" "hear." _ \set stanza = "(C)" "Yet" "ere" "I" "speak" "to" "the" "wea" -- "ry," _ "The" _ "Lord" "must" "first" "be" "heard," _ "He" "fills" "me" "a" -- "new" "so" "I’m" "a" -- "ble" "to," "Sus" -- _ "tain" "them" "with" "a" "word." _
 }
 
 \score {

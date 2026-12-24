@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 gis'4 fis'4 e'4 | fis'8[ gis'8~ gis'8 fis'8~] fis'2 | r4 gis'4 fis'4 e'4 | fis'8[ gis'8~ gis'8 e'8~] e'2 \break | r4 gis'4 fis'4 e'4 | b'8[ gis'8~ gis'8 fis'8~] fis'4 e'4 | fis'4. gis'8~ gis'4 cis'8([ e'8~] | e'1) \break | r8 b8 b'4 a'4 gis'4 | fis'8[ gis'8~ gis'8 fis'8~] fis'2 | r4 b'4 a'4 gis'4 | fis'8[ gis'8~ gis'8 e'8~] e'2 \break | r4 b'4 a'4 gis'4 | fis'8[ gis'8~ gis'8 fis'8~] fis'4 e'4 | fis'4. gis'8~ gis'4 gis'8([ a'8~] | a'1) \break | r4 e''4^\markup { \box \bold "Chorus" } b'4 gis'4 | r4 fis'4 fis'8[ gis'8 a'8 gis'8~] | gis'4. b8 cis'8[ e'8~ e'8 fis'8~] | fis'4 fis'8[ gis'8] fis'4 e'4 \break | r4 e''4 b'4 gis'4 | r4 fis'8[ fis'8] fis'8[ gis'8 a'8 gis'8~] | gis'4 fis'4 e'4 fis'8[ e'8~] | e'1 \bar "|."
+  r4 gis'4 fis'4 e'4 | fis'8 gis'4 fis'8~ fis'2 | r4 gis'4 fis'4 e'4 | fis'8 gis'4 e'8~ e'2 \break | r4 gis'4 fis'4 e'4 | b'8 gis'4 fis'8~ fis'4 e'4 | fis'4. gis'8~ gis'4 cis'8([ e'8~] | e'1) \break | r8 b8 b'4 a'4 gis'4 | fis'8 gis'4 fis'8~ fis'2 | r4 b'4 a'4 gis'4 | fis'8 gis'4 e'8~ e'2 \break | r4 b'4 a'4 gis'4 | fis'8 gis'4 fis'8~ fis'4 e'4 | fis'4. gis'8~ gis'4 gis'8([ a'8~] | a'1) \break | r4 e''4 ^\markup { \box \bold "Chorus" } b'4 gis'4 | r4 fis'4 fis'8[ gis'8 a'8 gis'8~] | gis'4. b8 cis'8 e'4 fis'8~ | fis'4 fis'8[ gis'8] fis'4 e'4 \break | r4 e''4 b'4 gis'4 | r4 fis'8[ fis'8] fis'8[ gis'8 a'8 gis'8~] | gis'4 fis'4 e'4 fis'8[ e'8~] | e'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "This" "age" "of" "law" -- "less" -- _ "ness" _ "Cools" "down" "our" "love" "for" _ _ "Christ," "Treads" "down" "our" "heart" "of" _ "love" _ "For" "oth" -- "er" _ _ "things." _ "But" "our" "spir" -- "it" "is" "a" -- _ _ "flame." "So" "truth" -- "ful" -- "ly" "pro" -- _ _ "claim:" "“I" "love" "You," "Je" -- "sus" _ _ "Lord!”" "And" "burn" "a" -- _ "gain." _ _ \set stanza = "(C)" "Re" -- "kin" -- "dle," "yes" "fan" "in" -- "to" "flame," _ "The" "gift" "of" _ "God," _ "which" "is" "in" "you." "My" "spir" -- "it," "as" "I" "call" "on" "His" "name," _ "Will" "burn" "to" -- "day." _
+  \set ignoreMelismata = ##t \set stanza = "1." "This" "age" "of" "law" -- "less" -- "ness" _ "Cools" "down" "our" "love" "for" _ "Christ," "Treads" "down" "our" "heart" "of" "love" _ "For" "oth" -- "er" _ _ "things." _ "But" "our" "spir" -- "it" "is" "a" -- _ "flame." "So" "truth" -- "ful" -- "ly" "pro" -- _ "claim:" "“I" "love" "You," "Je" -- "sus" _ "Lord!”" "And" "burn" "a" -- _ "gain." _ _ \set stanza = "(C)" "Re" -- "kin" -- "dle," "yes" "fan" "in" -- "to" "flame," _ "The" "gift" "of" "God," _ "which" "is" "in" "you." "My" "spir" -- "it," "as" "I" "call" "on" "His" "name," _ "Will" "burn" "to" -- "day." _
 }
 
 \score {
