@@ -1528,7 +1528,7 @@ function hymnScreen(view, hymn) {
     } : null,
     isPlayable: jukebox ? (sheetId) => jukebox.isPlayable(sheetId) : null,
     onOpenSheet: hasSheet ? (sheetId) => {
-      if (companionMq.matches) { if (effectiveWideMode() === 'lyrics') setWideMode('split'); }
+      if (companionMq.matches) { if (effectiveWideMode() === 'lyrics') setWideMode(splitMq.matches ? 'split' : 'sheet'); }   // no room for both under 1200 px
       else showTab('sheet');
       ensureSheet();
       if (sheet) sheet.setTune(sheetId);

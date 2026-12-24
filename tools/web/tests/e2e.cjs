@@ -1279,6 +1279,18 @@ async function search(page, text) {
       await reset.page.click('.view-mode button[data-mode="split"]');
       await reset.ctx.close();
     });
+    await test('"Sheet" of another tune shows that sheet at every width (E870)', async () => {
+      for (const [w, lyricsToo] of [[390, false], [1000, false], [1360, true]]) {
+        const q = await newPage(browser, {viewport: {width: w, height: 1000}});
+        await open(q.page, '#/h/E870');
+        if (w > 1200) await q.page.click('.view-mode button[data-mode="lyrics"]');
+        await q.page.locator('.st-group', {hasText: 'Alternate - Webb'}).locator('.st-mini-btn').last().click();
+        await q.page.waitForSelector('.sheet-pane svg g.note', {state: 'visible', timeout: 15000}).catch(() => { throw new Error(w + ' px: no sheet shown'); });
+        const both = await q.page.isVisible('.lyrics-card');
+        await q.ctx.close();
+        assert(both === lyricsToo, w + ' px: lyrics ' + (both ? 'shown' : 'hidden'));
+      }
+    });
     await test('the search box shows "Search" on phones and expands to "Number or words" while focused', async () => {
       await open(phone.page, '#/h/E8');
       await open(phone.page, '#/h/E9');
