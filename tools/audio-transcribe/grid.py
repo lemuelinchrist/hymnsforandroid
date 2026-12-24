@@ -17,14 +17,14 @@ b = np.load(d / 'beats.npy')
 NAMES = 'C C# D D# E F F# G G# A A# B'.split()
 nm = lambda m: NAMES[m % 12] + str(m // 12 - 1)
 y, sr = librosa.load(d / 'stems/htdemucs/source/vocals.wav', sr=22050); HOP = 256
-C = np.abs(librosa.cqt(y, sr=sr, hop_length=HOP, n_bins=36 * 4, bins_per_octave=36, fmin=librosa.note_to_hz('C3'), tuning=tun / 100))
+C = np.abs(librosa.cqt(y, sr=sr, hop_length=HOP, n_bins=36 * 4, bins_per_octave=36, fmin=librosa.note_to_hz('C3'), tuning=tun * 3))   # tun is in semitones, librosa's in bins (3 a semitone)
 S = np.array([C[max(0, 3 * i - 1):3 * i + 2].sum(0) for i in range(48)])   # a row per semitone from C3
 ct = librosa.frames_to_time(np.arange(C.shape[1]), sr=sr, hop_length=HOP)
 
 def crepe(a, e):
     m = (t >= a) & (t < e) & (c > 0.5) & (f > 0)
     if m.sum() < 4: return '.'
-    v, n = np.unique(np.round(69 + 12 * np.log2(f[m] / 440) - tun / 100).astype(int), return_counts=True); k = np.argsort(-n)
+    v, n = np.unique(np.round(69 + 12 * np.log2(f[m] / 440) - tun).astype(int), return_counts=True); k = np.argsort(-n)
     return nm(v[k[0]]) + ('/' + NAMES[v[k[1]] % 12] if len(k) > 1 and n[k[1]] > 0.4 * n[k[0]] else '')
 
 def cqt(a, e):
