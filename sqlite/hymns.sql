@@ -3,7 +3,7 @@ BEGIN TRANSACTION;
 CREATE TABLE SEQUENCE (SEQ_NAME VARCHAR(50) NOT NULL, SEQ_COUNT NUMBER(19), PRIMARY KEY (SEQ_NAME));
 INSERT INTO SEQUENCE VALUES('SEQ_GEN',X'3530');
 INSERT INTO SEQUENCE VALUES('stanza',434970);
-INSERT INTO SEQUENCE VALUES('link',186152);
+INSERT INTO SEQUENCE VALUES('link',186153);
 INSERT INTO SEQUENCE VALUES('related',X'36323439');
 CREATE TABLE IF NOT EXISTS "hymns" (
 	 "_id" VARCHAR NOT NULL,
@@ -698,7 +698,7 @@ INSERT INTO hymns VALUES('E669','A. Pugh','C. H. Forrest',NULL,'In the heart of 
 INSERT INTO hymns VALUES('E670','Lydia Odell Baxter (1809-1874)','William Howard Doane (1832-1915)','PRECIOUS NAME! OH, HOW SWEET!','Take the name of Jesus with you,','E','Ab Major','Comfort in Trials','8.7.8.7. with chorus.','670','By the Lord''s Name','4/4','513212156176165',NULL,NULL,'Z498,BUR387,K498,J498,I498,C498,POR670,',NULL,NULL);
 INSERT INTO hymns VALUES('E671','Margaret E. Barber (1869-1930)','James Langran (1835-1909)',NULL,'Deep down into the depths of this Thy Name,','E','F Major','Comfort in Trials','10.10.10.10.','671','By the Lord''s Name','4/4','3123543321',NULL,NULL,'UR671,RUS473,GK42,K497,POL277,I497,G275,J497,C497,Z497,S540,T671,TA671,POR671,CB671,',NULL,NULL);
 INSERT INTO hymns VALUES('E672','Horatius Bonar (1808-1889)','T. Collins',NULL,'Not what I am, O Lord, but what Thou art;','E','F Major','Comfort in Trials','10.10.10.10.','672','By the Lord''s Love','4/4','3243511721',NULL,NULL,'FR130,Z499,J499,I499,K499,POR672,C499,',NULL,NULL);
-INSERT INTO hymns VALUES('E673','Elta M. Lewis','William James Kirkpatrick (1838-1921)','WHATE''ER IT BE! WHATE''ER IT BE!','I take my portion from Thy hand,','E','G Major','Comfort in Trials','8.8.8.8.D.','673','By the Lord''s Will','3/4','5123343257122321',NULL,NULL,'BF407,BUR388,S541,POR673,BF704,',NULL,NULL);
+INSERT INTO hymns VALUES('E673','Elta M. Lewis','William James Kirkpatrick (1838-1921)','WHATE''ER IT BE! WHATE''ER IT BE!','I take my portion from Thy hand,','E','G Major','Comfort in Trials','8.8.8.8.D.','673','By the Lord''s Will','3/4','5123343257122321',NULL,NULL,'BF407,BUR388,S541,POR673,',NULL,NULL);
 INSERT INTO hymns VALUES('E674','Emily May Grimes (1868-1927)','Thomas Bishop Southgate (1814-1868)',NULL,'The Lord will silently plan for thee,','E','G Major','Comfort in Trials','9.8.8.8.','674','By the Lord''s Plan','3/4','5333267121',NULL,NULL,'POR674,T674,',NULL,NULL);
 INSERT INTO hymns VALUES('E675','William Cowper (1731-1800)','William Jones (1726-1800)',NULL,'God moves in a mysterious way','E','F Major','Comfort in Trials','8.6.8.6.','675','By the Lord''s Plan','4/4','15312171234512321',NULL,NULL,'POR675,',NULL,NULL);
 INSERT INTO hymns VALUES('E676','Anonymous','Philip Paul Bliss (1838-1876)',NULL,'All thy griefs by Him are ordered,','E','Ab Major','Comfort in Trials','8.7.8.7.D.','676','By the Lord''s Plan','3/2','565321766621712',NULL,NULL,',POR676,POL278,',NULL,NULL);
@@ -18944,7 +18944,6 @@ INSERT INTO hymns VALUES('BF700',NULL,NULL,'All-inclusive tender care, to me.','
 INSERT INTO hymns VALUES('BF701',NULL,NULL,NULL,'The Lord’s recovery is God becoming flesh,','BF','A Major','The Church',NULL,'701','The Lord’s Recovery',NULL,NULL,NULL,NULL,NULL,NULL,'The Lord’s Recovery Is');
 INSERT INTO hymns VALUES('BF702',NULL,NULL,'So measure me and possess me!','The waters reached the ankles and the knees','BF','G Major','Fulness of the Spirit',NULL,'702','As the Living Water',NULL,NULL,NULL,'Ezekiel 47:3-5',NULL,NULL,'The Waters Reached the Ankles and the Knees (Ezekiel 47:3-5)');
 INSERT INTO hymns VALUES('BF703','Margaret E. Barber (1869-1930)',NULL,NULL,'Thou Magnet of my soul!','BF','D Major','Longings','6.6.8.6.','703','For Christ','3/4','3156711761432315','E356',NULL,NULL,1,NULL);
-INSERT INTO hymns VALUES('BF704','Elta M. Lewis',NULL,'WHATE''ER IT BE! WHATE''ER IT BE!','I take my portion from Thy hand,','BF','C Major','Comfort in Trials','8.8.8.8.D.','704','By the Lord''s Will','3/4','1345567165332123','E673',NULL,NULL,1,NULL);
 INSERT INTO hymns VALUES('BF705','Philip Paul Bliss (1838-1876)',NULL,'COME TO THE LIGHT, ''TIS SHINING FOR THEE;','The whole world was lost in the darkness of sin;','BF','D Major','Gospel','11.8.11.8. with chorus.','705','Light','2/4','5112321232165111','E1018',NULL,NULL,1,NULL);
 CREATE TABLE IF NOT EXISTS "stanza" (
 	 "parent_hymn" TEXT NOT NULL,
@@ -120883,7 +120882,7 @@ INSERT INTO link VALUES(186148,'11532176567121','soundcloud','Hymn CDs','https:/
 INSERT INTO link VALUES(186149,'33312223354321','soundcloud','Hymn CDs','https://soundcloud.com/loving-the-lord/17-jesus-lover-of-my-soul-hymn-1057-instrumental-17',1,'When You Say Lord',1,'Hymn CDs','Jesus Lover of My Soul (Hymn 1057) - Instrumental');
 INSERT INTO link VALUES(186150,'BF705','soundcloud',NULL,'https://soundcloud.com/loving-the-lord/03-come-to-the-light-hymn-1018-alternate-tune-3',1,'And the Light Shines (Remastered 2023 Edition)',NULL,NULL,'Come to the Light (Remastered 2023 Edition)');
 INSERT INTO link VALUES(186151,'E1018','soundcloud','Arlington Students','https://soundcloud.com/hymnstream/the-whole-world-was-lost',1,'Arlington Students',NULL,NULL,'The Whole World was Lost');
-INSERT INTO link VALUES(186152,'BF704','soundcloud',NULL,'https://soundcloud.com/loving-the-lord/12-what-eer-it-be-hymn-673-alternate-tune-12',1,'And the Light Shines (Remastered 2023 Edition)',NULL,NULL,'What E''er It Be (Remastered 2023 Edition)');
+INSERT INTO link VALUES(186153,'E673','soundcloud','Loving the Lord (Sweet Hour)','https://soundcloud.com/loving-the-lord/12-what-eer-it-be-hymn-673-alternate-tune-12',1,'And the Light Shines (Remastered 2023 Edition)',NULL,NULL,'What E''er It Be (Remastered 2023 Edition)');
 CREATE TABLE IF NOT EXISTS "hymn_tunes" (
     "hymn_id" TEXT NOT NULL,
     "sheet" TEXT NOT NULL,
@@ -120956,6 +120955,7 @@ INSERT INTO hymn_tunes VALUES('E774','E32','alternate',1,'1176512171','Wareham')
 INSERT INTO hymn_tunes VALUES('E785','E1062','alternate',1,'51312313456532','Trusting');
 INSERT INTO hymn_tunes VALUES('E786','E782','alternate',1,'551122311432132','Hart''s');
 INSERT INTO hymn_tunes VALUES('E805','E851','alternate',1,'3215322133653142','Rimington');
+INSERT INTO hymn_tunes VALUES('E673','NS544','alternate',1,'13455671653321232','Sweet Hour');
 INSERT INTO hymn_tunes VALUES('E870','NS1079','alternate',1,'5113116151232','Webb');
 INSERT INTO hymn_tunes VALUES('E888','E142','alternate',1,'111336651432','Diademata');
 INSERT INTO hymn_tunes VALUES('E907','E135','alternate',1,'117544353542132','Mozart');

@@ -175,3 +175,14 @@ NS118 ("Jesus Lord, You're our first love") to another tune than its main sheet;
   `<hymn>_a<n>` / `_n<n>` sheet; it now strips the suffix like `tools/sheet-lines/mark_lines.py` does.
   `mark_lines.py` reports sheets that carry two stanzas under the notes (NS118 and NS118_a1) as "poor" and marks no
   line ends there (it aligns stanza 1 and the chorus only), so their "Chords only" view breaks lines by sentence ends.
+
+## 8. An alternate borrowed from a New Song: E673 (2026-12-24)
+
+A recording sings E673 to *Sweet Hour* (Bradbury), the tune of NS544 and C578. No new hymn number: `extra_tunes.tsv` has the row
+E673 → NS544 ("Alternate - Sweet Hour"), E673's words are fitted in `tools/sheet-lyrics/overrides/E673.txt`, and the recording is
+linked on E673 with the tune's name in its label.
+
+**Changing a sheet that others borrow.** `sheetLyrics/<hymn>.json` puts its words on the sheet's notes by their `xml:id`. Chords, tempo and
+layout can change freely. When notes are added, removed, split or renumbered, or a syllable moves to another note, fit the borrowers again
+(`tools/sheet-lyrics/align.py`; `grep -l '"parent":"NS544"' app/src/main/assets/sheetLyrics/*.json` lists them) and run
+`python3 tools/tune-sheets/verify.py`. That check finds missing notes and uncovered syllables, not an id that now names another note.
