@@ -3,7 +3,7 @@ BEGIN TRANSACTION;
 CREATE TABLE SEQUENCE (SEQ_NAME VARCHAR(50) NOT NULL, SEQ_COUNT NUMBER(19), PRIMARY KEY (SEQ_NAME));
 INSERT INTO SEQUENCE VALUES('SEQ_GEN',X'3530');
 INSERT INTO SEQUENCE VALUES('stanza',434970);
-INSERT INTO SEQUENCE VALUES('link',186157);
+INSERT INTO SEQUENCE VALUES('link',186180);
 INSERT INTO SEQUENCE VALUES('related',X'36323439');
 CREATE TABLE IF NOT EXISTS "hymns" (
 	 "_id" VARCHAR NOT NULL,
@@ -119540,14 +119540,6 @@ INSERT INTO link VALUES(184370,'BF133','soundcloud',NULL,'https://soundcloud.com
 INSERT INTO link VALUES(184372,'BF474','soundcloud','New Zealand','https://soundcloud.com/hymnstream/i-have-a-friend',1,'Hymns from New Zealand',NULL,NULL,'I Have A Friend');
 INSERT INTO link VALUES(184373,'BF545','soundcloud','Long Beach','https://soundcloud.com/hymnstream/jesus-lover-of-my-soul-2',2,'Christ Only Always',NULL,'Long Beach','Jesus, Lover Of My Soul / Long Beach');
 INSERT INTO link VALUES(184378,'BF93','soundcloud',NULL,'https://soundcloud.com/hymnstream/thy-mighty-love-oh-god',4,'The Love of God is Greater Far',NULL,'Full-Timers','Thy Mighty Love, Oh God, Constraineth Me');
-INSERT INTO link VALUES(184446,'NS113','youtube','Something New Series','https://www.youtube.com/watch?v=PmyOwkGASug',1,'Something New 1997',NULL,'Something New Series','Bless Me Lord');
-INSERT INTO link VALUES(184447,'NS121','youtube','Something New Series','https://www.youtube.com/watch?v=FEK_PVww-bI',1,'Something New 1997',NULL,'Something New Series','Draw Me, Lord');
-INSERT INTO link VALUES(184448,'NS842','youtube','Something New Series','https://www.youtube.com/watch?v=WVmQu6lPVAU',1,'Something New 1997',NULL,'Something New Series','Hidden Manna');
-INSERT INTO link VALUES(184449,'NS112','youtube','Something New Series','https://www.youtube.com/watch?v=5gl3aj2yM4Y',1,'Something New 1997',NULL,'Something New Series','I Want to Tell You, Lord');
-INSERT INTO link VALUES(184451,'NS348','youtube','Something New Series','https://www.youtube.com/watch?v=IvvWA3Ci1Ss',1,'Something New 1997',NULL,'Something New Series','Incarnation, Human Living, Crucifixion, Resurrection');
-INSERT INTO link VALUES(184453,'BF109','youtube','Something New Series','https://www.youtube.com/watch?v=IvZMf1ins2E',3,'Something New 1997',NULL,'Something New Series','My Will Is Weak');
-INSERT INTO link VALUES(184455,'NS56','youtube','Something New Series','https://www.youtube.com/watch?v=w6f8KZqlcZ8',1,'Something New 1997',NULL,'Something New Series','Rain on Me');
-INSERT INTO link VALUES(184468,'BF467','youtube','Something New Series','https://www.youtube.com/watch?v=hRJ8epXYtLI',1,'Something New 1997',NULL,'Something New Series','Why Not Now');
 INSERT INTO link VALUES(184494,'E852','soundcloud',NULL,'https://soundcloud.com/hymnstream/thy-dwelling-place-o-lord-i',4,'The Church—God''s Joy and Heart''s Delight',NULL,NULL,'Thy Dwelling Place, O Lord, I Love (852)');
 INSERT INTO link VALUES(184501,'E2','youtube','Hymn Singing','https://www.youtube.com/watch?v=RIXmXRFErmk',1,'Hymns',NULL,'Hymn Singing','Hymn 2 - Glory, Glory, Glory, Praise and Adoration');
 INSERT INTO link VALUES(184502,'E3','youtube','Hymn Singing','https://www.youtube.com/watch?v=yibskotHbfg',1,'Hymns',NULL,'Hymn Singing','Hymn 3 - Come, Thou Almighty King');
@@ -119585,8 +119577,6 @@ INSERT INTO link VALUES(184533,'E1255','youtube','Hymn Singing','https://www.you
 INSERT INTO link VALUES(184534,'E1302','youtube','Hymn Singing','https://www.youtube.com/watch?v=9KoVqAOn-vw',1,'Hymns',NULL,'Hymn Singing','Hymn 1302 — All The Signs Point To The End');
 INSERT INTO link VALUES(184535,'E1315','youtube','Hymn Singing','https://www.youtube.com/watch?v=zdUscu8Fv88',1,'Hymns',NULL,'Hymn Singing','Hymn 1315 — Rejoice! Rejoice! Our Bridegroom''s Coming');
 INSERT INTO link VALUES(184536,'E1403','youtube','Hymn Singing','https://www.youtube.com/watch?v=HZXW97PA2y0',1,'Hymns',NULL,'Hymn Singing','Hymn 1403 - The Heavens God''s Glory Declare');
-INSERT INTO link VALUES(184542,'BF487','youtube','Something New Series','https://www.youtube.com/watch?v=HoxdK8ung80',1,'Something New 1997',NULL,'Something New Series','God Is Love (1 John 4)');
-INSERT INTO link VALUES(184545,'BF491','youtube','Something New Series','https://www.youtube.com/watch?v=mPW0nP2G1SM',1,'Something New 1997',NULL,'Something New Series','Lord, I Pursue');
 INSERT INTO link VALUES(184564,'E21','youtube','YouTube 1','https://www.youtube.com/watch?v=-wow8dQ_Y_Q',1,NULL,NULL,NULL,'Hymn 21 - We praise Thee for Thy righteousness');
 INSERT INTO link VALUES(184565,'E26','youtube','YouTube 1','https://www.youtube.com/watch?v=nP-7_c3JadU',1,NULL,NULL,NULL,'Hymn 26 God, we praise Thee for Thy mercy (with singing)');
 INSERT INTO link VALUES(184566,'E27','youtube','YouTube 1','https://www.youtube.com/watch?v=U9LRUg0w210',1,NULL,NULL,NULL,'Hymn 27 - Come, let us all unite to sing');
@@ -119623,7 +119613,6 @@ INSERT INTO link VALUES(184689,'NS10081','youtube',NULL,'https://www.youtube.com
 INSERT INTO link VALUES(184690,'NS1117','youtube',NULL,'https://www.youtube.com/watch?v=gcavDmrCyzw',1,'Sound of the New Man',NULL,NULL,'The lord''s recovery');
 INSERT INTO link VALUES(184691,'BF281','youtube',NULL,'https://www.youtube.com/watch?v=HOE_eZheKXc',1,'Sound of the New Man',NULL,NULL,'I Love Thee, Jesus Christ, My Lord');
 INSERT INTO link VALUES(184692,'NS134','youtube',NULL,'https://www.youtube.com/watch?v=774t4ia8KIY',1,'Sound of the New Man',NULL,NULL,'A Higher View');
-INSERT INTO link VALUES(184693,'NS141','youtube',NULL,'https://www.youtube.com/watch?v=57N6gypyyP8',1,'Sound of the New Man',NULL,NULL,'O Glorious Divine Love');
 INSERT INTO link VALUES(184694,'NS626','soundcloud',NULL,'https://soundcloud.com/hymnstream/keep-spreading-lord',2,'Keep Spreading, Lord',NULL,'Stephen & Joseph','Keep Spreading, Lord');
 INSERT INTO link VALUES(184695,'NS413','soundcloud',NULL,'https://soundcloud.com/hymnstream/two-kisses',1,'Keep Spreading, Lord',NULL,'Stephen & Joseph','Two Kisses');
 INSERT INTO link VALUES(184701,'NS318','soundcloud',NULL,'https://soundcloud.com/hymnstream/but-to-him-reprise-ephesians-3',1,'Ordinary Days',NULL,'ohana','But to Him [Reprise] (Ephesians 3:20-21)');
@@ -119808,18 +119797,6 @@ INSERT INTO link VALUES(184958,'345176543','soundcloud',NULL,'https://soundcloud
 INSERT INTO link VALUES(184959,'345465321721','soundcloud',NULL,'https://soundcloud.com/hymnstream/oh-lord-i-love-you-3',1,'Instrumental Hymns',1,'Zach Miner','Oh Lord, I Love You, I Really Love You');
 INSERT INTO link VALUES(184960,'12335432343','soundcloud',NULL,'https://soundcloud.com/hymnstream/just-as-i-am-1',1,'Our God Reigns',1,'Suen','Just As I Am');
 INSERT INTO link VALUES(184961,'556531165131532','soundcloud',NULL,'https://soundcloud.com/hymnstream/hymn-784',1,'Instrumental Hymns',1,'Zach Miner','Hymn 784');
-INSERT INTO link VALUES(184963,'BF74','youtube',NULL,'https://www.youtube.com/watch?v=W1fUJ8BJgbI',1,'God''s Hidden Secret',NULL,NULL,'Christ is the complete God');
-INSERT INTO link VALUES(184964,'NS10082','youtube',NULL,'https://www.youtube.com/watch?v=tk8lp7wwGxo',5,'God''s Hidden Secret',NULL,NULL,'Divine Romance');
-INSERT INTO link VALUES(184965,'NS72','youtube',NULL,'https://www.youtube.com/watch?v=p_asVjGWfaY',2,'God''s Hidden Secret',NULL,NULL,'He''s the Spirit of reality');
-INSERT INTO link VALUES(184966,'NS474','youtube',NULL,'https://www.youtube.com/watch?v=-CpO3x0nYUU',2,'God''s Hidden Secret',NULL,NULL,'Let me Love');
-INSERT INTO link VALUES(184967,'BF73','youtube',NULL,'https://www.youtube.com/watch?v=TbSZS-aWtN0',1,'God''s Hidden Secret',NULL,NULL,'Marvelous, Marvelous');
-INSERT INTO link VALUES(184968,'BF202','youtube',NULL,'https://www.youtube.com/watch?v=E0nqrfku1zc',1,'God''s Hidden Secret',NULL,NULL,'Oh the life that dwells within me');
-INSERT INTO link VALUES(184969,'NS151','youtube',NULL,'https://www.youtube.com/watch?v=V1a7ZCD5eLk',3,'God''s Hidden Secret',NULL,NULL,'What miracle what mystery');
-INSERT INTO link VALUES(184970,'BF75','youtube',NULL,'https://www.youtube.com/watch?v=7COQBJ_u3Q8',1,'God''s Hidden Secret',NULL,NULL,'Abide in Thee in that deep love of Thine');
-INSERT INTO link VALUES(184971,'BF99','youtube',NULL,'https://www.youtube.com/watch?v=DJi6i1lbWuE',2,'God''s Hidden Secret',NULL,NULL,'Just as I am');
-INSERT INTO link VALUES(184972,'E1238','youtube',NULL,'https://www.youtube.com/watch?v=GxkpC4OkKzU',1,'God''s Hidden Secret',NULL,NULL,'Never did I dream before');
-INSERT INTO link VALUES(184973,'E309','youtube',NULL,'https://www.youtube.com/watch?v=n8dkbAvMnPA',3,'God''s Hidden Secret',NULL,NULL,'Since Jesus came into my heart');
-INSERT INTO link VALUES(184974,'BF542','youtube',NULL,'https://www.youtube.com/watch?v=a0JoRkYZl9Y',1,'God''s Hidden Secret',NULL,NULL,'Oh how deep and far reaching');
 INSERT INTO link VALUES(184976,'NS741','soundcloud','NYCYPCD','https://soundcloud.com/melodyoflilies/mercys-vessel',1,'The Comfort Abounds',NULL,'NYCYPCD','Mercy''s Vessel');
 INSERT INTO link VALUES(184977,'NS732','soundcloud','NYCYPCD','https://soundcloud.com/melodyoflilies/trust-and-believe',1,'The Comfort Abounds',NULL,'NYCYPCD','Trust and Believe');
 INSERT INTO link VALUES(184978,'NS717','soundcloud','NYCYPCD','https://soundcloud.com/melodyoflilies/from-the-head-to-the-body',1,'The Comfort Abounds',NULL,'NYCYPCD','From the Head to the Body');
@@ -119898,7 +119875,6 @@ INSERT INTO link VALUES(185068,'NS525','soundcloud','Chicago Saints','https://so
 INSERT INTO link VALUES(185069,'NS646','soundcloud','Chicago Saints','https://soundcloud.com/user-132341707/does-anyone-care',1,NULL,NULL,'Joseph Huang 2','Does Anyone Care?');
 INSERT INTO link VALUES(185070,'NS545','soundcloud','Chicago Saints','https://soundcloud.com/user-132341707/behold-i-stand-at-the-door-and-knock',3,NULL,NULL,'Joseph Huang 2','Behold, I stand at the Door and Knock');
 INSERT INTO link VALUES(185071,'BF573','soundcloud','Chicago Saints','https://soundcloud.com/user-132341707/hes-the-rock-whos-following-me',2,NULL,NULL,'Joseph Huang 2','He’s the Rock Who’s Following Me!');
-INSERT INTO link VALUES(185072,'NS141','soundcloud','Chicago Saints','https://soundcloud.com/user-132341707/o-glorious-divine-love',2,NULL,NULL,'Joseph Huang 2','O Glorious Divine Love');
 INSERT INTO link VALUES(185073,'BF31','soundcloud','Chicago Saints','https://soundcloud.com/user-132341707/never-did-i-dream-before',4,NULL,NULL,'Joseph Huang 2','Never Did I Dream Before');
 INSERT INTO link VALUES(185074,'NS225','soundcloud','Chicago Saints','https://soundcloud.com/user-132341707/praise-the-lord-the-god-of',2,'Higher Up The Mountain',NULL,'Joseph Huang 2','Praise The Lord! The God Of Glory');
 INSERT INTO link VALUES(185075,'NS28','soundcloud','Chicago Saints','https://soundcloud.com/user-132341707/god-has-called-us-for-his',5,'Higher Up The Mountain',NULL,'Joseph Huang 2','God Has Called Us For His Purpose');
@@ -120881,6 +120857,29 @@ INSERT INTO link VALUES(186154,'E1018','soundcloud','Loving the Lord (Loch Lomon
 INSERT INTO link VALUES(186155,'E1018','soundcloud','Arlington Students','https://soundcloud.com/hymnstream/the-whole-world-was-lost',2,'Arlington Students',NULL,NULL,'The Whole World was Lost');
 INSERT INTO link VALUES(186156,'E152','soundcloud','Saints'' Singing (Hyfrydol)','https://soundcloud.com/hymnstream/o-how-deep',5,'O How Deep and How Far Reaching',NULL,NULL,'O How Deep');
 INSERT INTO link VALUES(186157,'121234321254332121','soundcloud',NULL,'https://soundcloud.com/hymnstream/o-how-deep-instr',1,'O How Deep and How Far Reaching',1,NULL,'O How Deep (Instr.)');
+INSERT INTO link VALUES(186158,'NS113','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/16-bless-me-lord-6',1,'Something New 1997',NULL,'Something New Series','Bless Me Lord');
+INSERT INTO link VALUES(186159,'NS121','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/11-draw-me-lord-1',1,'Something New 1997',NULL,'Something New Series','Draw Me, Lord');
+INSERT INTO link VALUES(186160,'NS842','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/20-hidden-manna-10',1,'Something New 1997',NULL,'Something New Series','Hidden Manna');
+INSERT INTO link VALUES(186161,'NS112','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/17-i-want-to-tell-you-lord-7',1,'Something New 1997',NULL,'Something New Series','I Want to Tell You, Lord');
+INSERT INTO link VALUES(186162,'NS348','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/12-incarnation-human-living-crucifixion-resurrection-2',1,'Something New 1997',NULL,'Something New Series','Incarnation, Human Living, Crucifixion, Resurrection');
+INSERT INTO link VALUES(186163,'BF109','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/18-0578-my-will-is-weak-8',3,'Something New 1997',NULL,'Something New Series','My Will Is Weak');
+INSERT INTO link VALUES(186164,'NS56','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/15-rain-on-me-5',1,'Something New 1997',NULL,'Something New Series','Rain on Me');
+INSERT INTO link VALUES(186165,'BF467','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/19-1042-why-not-now-9',1,'Something New 1997',NULL,'Something New Series','Why Not Now');
+INSERT INTO link VALUES(186166,'BF487','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/13-god-is-love-1-john-4-3',1,'Something New 1997',NULL,'Something New Series','God Is Love (1 John 4)');
+INSERT INTO link VALUES(186167,'BF491','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/14-lord-i-pursue-philippians-3-with-footnotes-4',1,'Something New 1997',NULL,'Something New Series','Lord, I Pursue');
+INSERT INTO link VALUES(186168,'BF74','soundcloud',NULL,'https://soundcloud.com/hymns-for-android/12-christ-is-the-complete-god-10',1,'God''s Hidden Secret',NULL,NULL,'Christ is the complete God');
+INSERT INTO link VALUES(186169,'NS10082','soundcloud',NULL,'https://soundcloud.com/hymns-for-android/04-divine-romance-3',5,'God''s Hidden Secret',NULL,NULL,'Divine Romance');
+INSERT INTO link VALUES(186170,'NS72','soundcloud',NULL,'https://soundcloud.com/hymns-for-android/07-hes-the-spirit-of-reality-6',2,'God''s Hidden Secret',NULL,NULL,'He''s the Spirit of reality');
+INSERT INTO link VALUES(186171,'NS474','soundcloud',NULL,'https://soundcloud.com/hymns-for-android/09-let-me-love-8',2,'God''s Hidden Secret',NULL,NULL,'Let me Love');
+INSERT INTO link VALUES(186172,'BF73','soundcloud',NULL,'https://soundcloud.com/hymns-for-android/08-marvelous-marvelous-7',1,'God''s Hidden Secret',NULL,NULL,'Marvelous, Marvelous');
+INSERT INTO link VALUES(186173,'BF202','soundcloud',NULL,'https://soundcloud.com/hymns-for-android/06-oh-the-life-that-dwells-within-me-5',1,'God''s Hidden Secret',NULL,NULL,'Oh the life that dwells within me');
+INSERT INTO link VALUES(186174,'NS151','soundcloud',NULL,'https://soundcloud.com/hymns-for-android/14-what-miracle-what-mystery-12',3,'God''s Hidden Secret',NULL,NULL,'What miracle what mystery');
+INSERT INTO link VALUES(186175,'BF75','soundcloud',NULL,'https://soundcloud.com/hymns-for-android/13-abide-in-thee-in-that-deep-love-of-thine-h563-11',1,'God''s Hidden Secret',NULL,NULL,'Abide in Thee in that deep love of Thine');
+INSERT INTO link VALUES(186176,'BF99','soundcloud',NULL,'https://soundcloud.com/hymns-for-android/03-just-as-i-am-h1048-2',2,'God''s Hidden Secret',NULL,NULL,'Just as I am');
+INSERT INTO link VALUES(186177,'E1238','soundcloud',NULL,'https://soundcloud.com/hymns-for-android/11-never-did-i-dream-before-h1238-9',1,'God''s Hidden Secret',NULL,NULL,'Never did I dream before');
+INSERT INTO link VALUES(186178,'E309','soundcloud',NULL,'https://soundcloud.com/hymns-for-android/05-since-jesus-came-into-my-heart-h309-4',3,'God''s Hidden Secret',NULL,NULL,'Since Jesus came into my heart');
+INSERT INTO link VALUES(186179,'BF542','soundcloud',NULL,'https://soundcloud.com/hymns-for-android/02-oh-how-deep-and-far-reaching-h152-1',1,'God''s Hidden Secret',NULL,NULL,'Oh how deep and far reaching');
+INSERT INTO link VALUES(186180,'NS141','soundcloud','Chicago Saints','https://soundcloud.com/user-132341707/o-glorious-divine-love',1,NULL,NULL,'Joseph Huang 2','O Glorious Divine Love');
 CREATE TABLE IF NOT EXISTS "hymn_tunes" (
     "hymn_id" TEXT NOT NULL,
     "sheet" TEXT NOT NULL,
