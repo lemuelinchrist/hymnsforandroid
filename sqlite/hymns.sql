@@ -3,7 +3,7 @@ BEGIN TRANSACTION;
 CREATE TABLE SEQUENCE (SEQ_NAME VARCHAR(50) NOT NULL, SEQ_COUNT NUMBER(19), PRIMARY KEY (SEQ_NAME));
 INSERT INTO SEQUENCE VALUES('SEQ_GEN',X'3530');
 INSERT INTO SEQUENCE VALUES('stanza',434970);
-INSERT INTO SEQUENCE VALUES('link',186155);
+INSERT INTO SEQUENCE VALUES('link',186156);
 INSERT INTO SEQUENCE VALUES('related',X'36323439');
 CREATE TABLE IF NOT EXISTS "hymns" (
 	 "_id" VARCHAR NOT NULL,
@@ -177,7 +177,7 @@ INSERT INTO hymns VALUES('E148','Witness Lee (1905-1997)','Frederick Arthur Chal
 INSERT INTO hymns VALUES('E149','Thomas Kelly (1769-1855)','Lowell Mason (1792-1872)','HALLELUJAH, HALLELUJAH,','Hark! Ten thousand heav''nly voices','E','F Major','Praise of the Lord','8.7.8.7.7.7. with chorus.','149','His Kingdom','3/2','551513225551321',NULL,NULL,'POR149,T149,S122,BUR90,',NULL,NULL);
 INSERT INTO hymns VALUES('E150','Horatius Bonar (1808-1889)','Anonymous','FOR HIS LOVE FLOWETH ON, FREE AND FULL AS A RIVER;','Praise, praise ye the name of our Savior and God;','E','Eb Major','Praise of the Lord','Peculiar Meter.','150','His Kingdom','3/4','1233234531132',NULL,NULL,'POR150,',NULL,NULL);
 INSERT INTO hymns VALUES('E151','Charles Silvester Horne (1865-1914)','Charles Hutchinson Gabriel (1856-1932)','COME LET US SING: PRAISE TO OUR KING,','Sing we the King who is coming to reign,','E','G Major','Praise of the Lord','10.10.10.10. with chorus.','151','His Kingdom','3/4','5176543513',NULL,NULL,'RUS113,ZS22,I1022,K809,POL63,F151,POR151,S123,BUR580,T151,CS22,',NULL,NULL);
-INSERT INTO hymns VALUES('E152','Witness Lee (1905-1997)','Thomas John Williams (1869-1944)',NULL,'O how deep and how far-reaching','E','F Minor','Praise of the Lord','8.7.8.7.D.','152','His Love','4/2','6671767712176',NULL,NULL,'BF459,BF542,BF631,BUR91,C130,CB152,F152,FR27,G75,GK44,I130,J130,K130,POL64,POR152,RUS114,S124,SW18,T152,TA152,UR152,Z130,',NULL,NULL);
+INSERT INTO hymns VALUES('E152','Witness Lee (1905-1997)','Thomas John Williams (1869-1944)',NULL,'O how deep and how far-reaching','E','F Minor','Praise of the Lord','8.7.8.7.D.','152','His Love','4/2','6671767712176',NULL,NULL,'BF459,BF542,BUR91,C130,CB152,F152,FR27,G75,GK44,I130,J130,K130,POL64,POR152,RUS114,S124,SW18,T152,TA152,UR152,Z130,',NULL,NULL);
 INSERT INTO hymns VALUES('E153','Joseph Stennett (1663-1713)','George Thomas Smart (1776-1867)',NULL,'O blessed Savior, is Thy love','E','Ab Major','Praise of the Lord','8.6.8.6.','153','His Love','3/4','535117143223',NULL,NULL,'Z126,RUS115,S125,K126,J126,T153,C126,I126,CB153,POR153,',NULL,NULL);
 INSERT INTO hymns VALUES('E154','Mary Shekleton (1827-1883)','Ira David Sankey (1840-1908)',NULL,'It passeth knowledge, that dear love of Thine,','E','Bb Major','Praise of the Lord','10.10.10.10.4.','154','His Love','4/4','5117665453',NULL,NULL,'BF174,BUR562,C134,CB154,F154,FR28,G76,GY25,I134,J134,K134,POL65,POR154,RUS116,S126,SW70,T154,UR154,Z134,',NULL,NULL);
 INSERT INTO hymns VALUES('E155','William Cowper (1731-1800)','John Bacchus Dykes (1823-1876)',NULL,'Christ delivered me when bound,','E','Ab Major','Praise of the Lord','7.7.7.7.','155','His Love','4/4','11176712235627',NULL,NULL,'T155,POR155,',NULL,NULL);
@@ -16725,7 +16725,7 @@ INSERT INTO hymns VALUES('BF458',NULL,NULL,NULL,'Jesus, I live to Thee,','BF','C
 INSERT INTO hymns VALUES('BF460',NULL,NULL,NULL,'There is a place of quiet rest,','BF','Ab Major',NULL,NULL,'460',NULL,'4/4','5112213432171551','E375',NULL,NULL,1,'Near to the heart of God');
 INSERT INTO hymns VALUES('BF462',NULL,NULL,NULL,'In tenderness He sought me,','BF','G Major',NULL,NULL,'462',NULL,'4/4','5333341111216553','E1068',NULL,NULL,1,'Oh, the love that sought me!');
 INSERT INTO hymns VALUES('BF463',NULL,NULL,NULL,'Here I am, the least of all,','BF','Eb Major','Consecration',NULL,'463',NULL,'4/4','3543121354312134',NULL,NULL,NULL,NULL,NULL);
-INSERT INTO hymns VALUES('BF464',NULL,NULL,NULL,'Jesus Lord, my Beloved,','BF','D Major','Experience of Christ',NULL,'464','Loving Him','4/4','7123211233334321',NULL,NULL,NULL,NULL,NULL);
+INSERT INTO hymns VALUES('BF464',NULL,NULL,NULL,'Jesus Lord, my Beloved,','BF','D Major','Experience of Christ',NULL,'464','Loving Him','4/4','71232112333343212',NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF466',NULL,NULL,NULL,'I have a Savior, He''s pleading in glory,','BF','A Major',NULL,NULL,'466',NULL,'4/4','5635555635555635','E933',NULL,NULL,1,NULL);
 INSERT INTO hymns VALUES('BF467',NULL,NULL,NULL,'While we pray and while we plead,','BF','Eb Major',NULL,NULL,'467',NULL,'4/4','1175556671111234','E1042',NULL,NULL,1,'Why Not Now');
 INSERT INTO hymns VALUES('BF468',NULL,NULL,NULL,'Once I was dead in sin,','BF','C Major',NULL,NULL,'468',NULL,NULL,NULL,'E502',NULL,NULL,1,'And Can It Be That He Loved Me');
@@ -18850,7 +18850,6 @@ INSERT INTO hymns VALUES('KI98',NULL,NULL,NULL,'Ithaa rĩega rĩa kũhoya','KI',
 INSERT INTO hymns VALUES('KI99',NULL,NULL,'IITA ''MWATHANI JESU''','"Mwathani Jesu" ni njira,','KI',NULL,'ÍTA MWATHANI JESU',NULL,'99',NULL,NULL,NULL,NULL,NULL,'SW68',NULL,NULL);
 INSERT INTO hymns VALUES('KI100',NULL,NULL,'NINGENAGIO NI HANDU HAHA','Muturire wa kanitha,','KI',NULL,'NI NGENAGIO NI HANDU HAHA',NULL,'100',NULL,NULL,'551111155566666','E1237',NULL,'E1237',NULL,NULL);
 INSERT INTO hymns VALUES('KI101',NULL,NULL,NULL,'Ndigite nduma ona kieha,','KI',NULL,'NDIGITE NDUMA',NULL,'101',NULL,NULL,'54532176517122123','E1050',NULL,'E1050',NULL,NULL);
-INSERT INTO hymns VALUES('BF631',NULL,NULL,NULL,'O how deep and how far-reaching','BF','F Major',NULL,NULL,'631',NULL,'3/4','1213432125433212','E152',NULL,NULL,1,NULL);
 INSERT INTO hymns VALUES('BF632',NULL,NULL,NULL,'Once I was an empty man,','BF','C Major','Gospel',NULL,'632','Testimony',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF543',NULL,NULL,'Lord, today I love You.','Every day’s a new beginning.','BF','D Major','Experience of Christ',NULL,'543','Loving Him',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF544',NULL,NULL,NULL,'He who overcomes,','BF','D Major','Scriptures for Singing',NULL,'544',NULL,NULL,NULL,NULL,'Revelation 3:12,',NULL,NULL,'He who overcomes (Revelation 3:12)');
@@ -119757,7 +119756,6 @@ INSERT INTO link VALUES(184853,'BF606','soundcloud',NULL,'https://soundcloud.com
 INSERT INTO link VALUES(184855,'E1017','soundcloud',NULL,'https://soundcloud.com/hymnstream/christ-has-put-on-human-nature-1',3,'O How Deep and How Far Reaching',NULL,NULL,'Christ Has Put On Human Nature');
 INSERT INTO link VALUES(184856,'NS174','soundcloud',NULL,'https://soundcloud.com/hymnstream/victory-thru-christs',1,'Summer Jubilee Songs ''88',NULL,NULL,'Victory Thru Christ''s Resurrection');
 INSERT INTO link VALUES(184862,'NS131','soundcloud',NULL,'https://soundcloud.com/hymnstream/im-gonna-praise-god-1',3,'So Immensely',NULL,'OKC ''04','I''m Gonna'' Praise God');
-INSERT INTO link VALUES(184863,'E152','soundcloud',NULL,'https://soundcloud.com/hymnstream/hymn-152',5,'Four Brothers',NULL,'4 brothers','Hymn 152');
 INSERT INTO link VALUES(184864,'BF607','soundcloud',NULL,'https://soundcloud.com/hymnstream/when-we-exercise-our-spirit',1,'Summer Jubilee Songs ''88',NULL,NULL,'When We Exercise Our Spirit');
 INSERT INTO link VALUES(184865,'BF609','soundcloud',NULL,'https://soundcloud.com/hymnstream/psalm-80-17-19',1,'Psalms',NULL,'The Brothers & The Sisters','Psalm 80:17-19');
 INSERT INTO link VALUES(184866,'BF610','soundcloud','ATX YP','https://soundcloud.com/hymnstream/come-away-to-me',1,'We Believe',NULL,'ATX YP','Come Away To Me');
@@ -120654,7 +120652,6 @@ INSERT INTO link VALUES(185915,'BF516','soundcloud','Something New Series','http
 INSERT INTO link VALUES(185916,'BF517','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/07-therefore-watch-matthew-24-7',1,'Something New 1997',NULL,'Something New Series','Therefore Watch');
 INSERT INTO link VALUES(185917,'BF518','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/06-come-leave-your-foolish-ways-galatians-6',1,'Something New 1998',NULL,'Something New Series','Come, Leave Your Foolish Ways');
 INSERT INTO link VALUES(185919,'BF101','soundcloud',NULL,'https://soundcloud.com/hymnstream/sweet-will-of-god',4,'Just the Christ',NULL,'UCLA','Sweet Will of God');
-INSERT INTO link VALUES(185920,'BF631','soundcloud',NULL,'https://soundcloud.com/hymnstream/o-how-deep',1,'O How Deep and How Far Reaching',NULL,NULL,'O How Deep');
 INSERT INTO link VALUES(185921,'BF632','soundcloud',NULL,'https://soundcloud.com/hymnstream/once-i-was-an-empty-man',1,'All Scripture is God-Breathed',NULL,'Ugo Ibe','Once I Was An Empty Man');
 INSERT INTO link VALUES(185922,'E1314','soundcloud',NULL,'https://soundcloud.com/hymnstream/lord-thou-wilt-soon-appear',2,'The Church—God''s Joy and Heart''s Delight',NULL,NULL,'Lord, Thou Wilt Soon Appear (1334)');
 INSERT INTO link VALUES(185923,'E1314','soundcloud',NULL,'https://soundcloud.com/hymnstream/lord-thou-soon-will-appear',3,'O How Deep and How Far Reaching',NULL,NULL,'Lord, Thou Soon Will Appear');
@@ -120882,6 +120879,7 @@ INSERT INTO link VALUES(186149,'33312223354321','soundcloud','Hymn CDs','https:/
 INSERT INTO link VALUES(186153,'E673','soundcloud','Loving the Lord (Sweet Hour)','https://soundcloud.com/loving-the-lord/12-what-eer-it-be-hymn-673-alternate-tune-12',1,'And the Light Shines (Remastered 2023 Edition)',NULL,NULL,'What E''er It Be (Remastered 2023 Edition)');
 INSERT INTO link VALUES(186154,'E1018','soundcloud','Loving the Lord (Loch Lomond)','https://soundcloud.com/loving-the-lord/03-come-to-the-light-hymn-1018-alternate-tune-3',1,'And the Light Shines (Remastered 2023 Edition)',NULL,NULL,'Come to the Light (Remastered 2023 Edition)');
 INSERT INTO link VALUES(186155,'E1018','soundcloud','Arlington Students','https://soundcloud.com/hymnstream/the-whole-world-was-lost',2,'Arlington Students',NULL,NULL,'The Whole World was Lost');
+INSERT INTO link VALUES(186156,'E152','soundcloud','Saints'' Singing (Hyfrydol)','https://soundcloud.com/hymnstream/o-how-deep',5,'O How Deep and How Far Reaching',NULL,NULL,'O How Deep');
 CREATE TABLE IF NOT EXISTS "hymn_tunes" (
     "hymn_id" TEXT NOT NULL,
     "sheet" TEXT NOT NULL,
@@ -120891,6 +120889,7 @@ CREATE TABLE IF NOT EXISTS "hymn_tunes" (
     "name" TEXT,
     PRIMARY KEY ("hymn_id", "sheet")
 );
+INSERT INTO hymn_tunes VALUES('E152','E114','alternate',1,'121234321254332121','Hyfrydol');
 INSERT INTO hymn_tunes VALUES('E1340','E1340_a1','alternate',1,'55555543511233216','Printed hymnal');
 INSERT INTO hymn_tunes VALUES('E326','E326_a1','alternate',1,'33343554344433445','Federal Street');
 INSERT INTO hymn_tunes VALUES('E393','E393_a1','alternate',1,'5511217121223','Second Parish');
@@ -120991,7 +120990,6 @@ INSERT INTO hymn_tunes VALUES('E1327','BF556','new',1,'5111233117114342',NULL);
 INSERT INTO hymn_tunes VALUES('E1359','BF476','new',1,'3156717655315543',NULL);
 INSERT INTO hymn_tunes VALUES('E152','BF459','new',1,'1123356553311235321322',NULL);
 INSERT INTO hymn_tunes VALUES('E152','BF542','new',2,'5671713434677125',NULL);
-INSERT INTO hymn_tunes VALUES('E152','BF631','new',3,'1213432125433212',NULL);
 INSERT INTO hymn_tunes VALUES('E154','BF174','new',1,'1123543255',NULL);
 INSERT INTO hymn_tunes VALUES('E156','BF461','new',1,'5111175556654533',NULL);
 INSERT INTO hymn_tunes VALUES('E156','BF474','new',2,'5345123432345322',NULL);
