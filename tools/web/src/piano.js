@@ -257,6 +257,16 @@ export function timeOf(doc) {
 // Reads a sheet and works out the piano part for a choice (null parts when it has none): the bars, the melody's
 // notes with the notes added under them, the chords on the beat, the left hand's events. addPiano writes it into the
 // sheet, scoreOf makes the notes to play from it.
+// A sheet in long notes names a strum on the beat for itself (<identifier type="hands">guitar/folk/4</identifier>). It then
+// goes for every strum picked for that sheet (the guitar sheet, the Jukebox, the panel): eighths would be twice as fast as
+// the song. A kind without the rhythm (picking, country) keeps its own (pattern()).
+function strumAsSheet(doc, lh) {
+  if (!lh || lh.family !== 'guitar') return lh;
+  const onBeat = Array.from(doc.getElementsByTagNameNS(MEI_NS, 'identifier'))
+    .some((e) => e.getAttribute('type') === 'hands' && /^\s*guitar\/\w+\/4(?!\w)/.test(e.textContent));
+  return onBeat ? Object.assign({}, lh, {rhythm: '4'}) : lh;
+}
+
 function analyse(doc, choice, loop = false) {
   const M = lib(), bars = readBars(doc);
   if (!M || !bars.length) return null;
@@ -303,7 +313,7 @@ function analyse(doc, choice, loop = false) {
   const sd = doc.getElementsByTagNameNS(MEI_NS, 'scoreDef')[0];
   let sheetBpm = sd ? parseFloat(sd.getAttribute('midi.bpm')) || 0 : 0;
   if (sheetBpm > 0) { while (sheetBpm > 250) sheetBpm /= 2; while (sheetBpm < 40) sheetBpm *= 2; }
-  const base = pattern(choice.lh, [whole.count, whole.unit]);
+  const base = pattern(strumAsSheet(doc, choice.lh), [whole.count, whole.unit]);
   if (base && loop) base.end = false;   // played round again: the last bar goes on with the pattern, no closing strike
   let left = null;
   if (base && M.parsePattern(base.pat).length) {

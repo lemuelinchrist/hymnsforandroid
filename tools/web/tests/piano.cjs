@@ -169,6 +169,30 @@ async function ui(page) {
     assert(r.n > 0 && r.extra >= 1 * r.n * 0.5 && r.held.length > 0 && r.held.every((d, i) => d > r.plain[i] + 0.99) && r.ordered && r.unflaggedSame, 'longer by the waits, the note held: ' + JSON.stringify(r));
     assert(r.extra3 > r.extra && r.held3.every((d, i) => d >= r.held[i] - 1e-9) && r.held3.some((d, i) => d > r.held[i] + 0.5), 'requiredFermata 3: the held notes last three times as long: ' + JSON.stringify(r));
   });
+  await test('a sheet that names a strum on the beat is strummed so whichever way a strum is picked', async () => {
+    const r = await page.evaluate(async () => {
+      const {scoreOf, strumChoice, presetChoice, PRESETS} = await import('./piano.js'), {jukeboxScore} = await import('./jukebox.js'), {fetchGzJson} = await import('./files.js');
+      const v = await (await fetch('data/version.json')).json(), pack = await fetchGzJson(v.sheets.BF);
+      const plain = pack.BF421.replace(/<identifier type="hands">[^<]*<\/identifier>/, '').replace(/midi\.bpm="[^"]*"/, 'midi.bpm="150"');
+      const sheet = (hands) => plain.replace('</pubStmt>', '<identifier type="hands">' + hands + '</identifier></pubStmt>');
+      const doc = (t) => new DOMParser().parseFromString(t, 'application/xml');
+      const strokes = (score) => JSON.stringify(score.events.filter((e) => e.hand === 'l').map((e) => [e.q, e.d, e.p]));
+      const ways = (xml) => {
+        const out = {};
+        for (const k of ['folk', 'ballad', 'pick', 'country']) {
+          out['jukebox ' + k] = strokes(jukeboxScore(xml, null, 'guitar-' + k, true).score);
+          out['guitar sheet ' + k] = strokes(scoreOf(doc(xml), strumChoice({kind: k}, 0), {hands: true, loop: true}));
+        }
+        out['panel folk'] = strokes(scoreOf(doc(xml), presetChoice(PRESETS.find((p) => p.id === 'guitar')), {hands: true}));
+        out['jukebox flowing'] = strokes(jukeboxScore(xml, null, 'flowing', true).score);
+        return out;
+      };
+      const eighths = ways(sheet('guitar/folk/8')), quarters = ways(sheet('guitar/folk/4')), none = ways(plain), count = (s) => JSON.parse(s).length;
+      return {bpm: /midi\.bpm="150"/.test(plain), rows: Object.keys(eighths).map((k) => ({k, n8: count(eighths[k]), n4: count(quarters[k]), same: eighths[k] === quarters[k], unmarked: eighths[k] === none[k]}))};
+    });
+    assert(r.bpm && r.rows.every((x) => x.n8 > 0 && x.unmarked), 'eighths unless the sheet says otherwise: ' + JSON.stringify(r));
+    assert(r.rows.every((x) => (/folk|ballad/.test(x.k) ? x.n4 < x.n8 : x.same)), 'fewer strokes for the strums, the rest as it was: ' + JSON.stringify(r));
+  });
   await test('the sheet sounds: rendered without a speaker it has body and does not clip', async () => {
     const level = await page.evaluate(async () => {
       const {scoreOf} = await import('./piano.js'), {renderScoreForTest} = await import('./player.js'), {fetchGzJson} = await import('./files.js');
