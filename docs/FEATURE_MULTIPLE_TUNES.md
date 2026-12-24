@@ -184,6 +184,8 @@ linked on E673 with the tune's name in its label.
 
 NS544's sheet has four voices (the hymnal setting of the tune), so both hymns offer Original, Medium and Easy; Medium keeps the chords
 of the lead sheet. A voiced sheet has no Hard level: `tools/ns-polish/hard/NS544.txt` stays as a record only.
+C578 sings the same 67 notes, so since 2026-12-24 it has no sheet of its own: the apps find NS544's by the tune code, and
+`sheetLyrics/C578.json` and `Z578.json` (made with `fit_melody.py --sheet NS544`) put the Chinese words under the four voices.
 
 **Changing a sheet that others borrow.** `sheetLyrics/<hymn>.json` puts its words on the sheet's notes by their `xml:id`. Chords, tempo and
 layout can change freely. When notes are added, removed, split or renumbered, or a syllable moves to another note, fit the borrowers again
@@ -193,6 +195,7 @@ layout can change freely. When notes are added, removed, split or renumbered, or
 **E1018 has a sheet of its own for *Loch Lomond* (2026-12-24).** The tune is also NS867's, but E1018 sings the melody twice (stanza, then
 chorus) in 2/4 with other note lengths, so the words do not fit NS867's notes. `sheetMei/E1018_a1.mei` was made from the recording and is in
 F major like E1018's main sheet. Its row has NS867's tune code, so the two hymns are listed under each other's tune.
+Its alto, tenor and bass were written for this app from the sheet's chords; it plays as Chorale, like the other classic hymns.
 
 **E152 borrows E114's sheet for *Hyfrydol* (2026-12-24).** It was the New Tune BF631 with a sheet of its own; the melody is E114's and E1258's
 note for note, so BF631 was removed. E114's first line has one syllable less, so `overrides/E152.txt` has `@split n7`: "far" takes the second
