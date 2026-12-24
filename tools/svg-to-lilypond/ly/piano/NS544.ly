@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "O" "Lord," "You" "know" "what’s" "in" "my" "heart," "De" -- "sires" "con" -- "cealed" "in" "my" "in" -- "ward" "parts;" "Though" "“I" "am" "Yours”" "my" "mouth’s" "con" -- "fessed," "By" "man" -- "y" "loves" _ "my" "heart’s" "pos" -- "sessed." "O" "Lord," "my" "des" -- "p’rate" "cry" "now" "heed—" "Re" -- "gain" "my" "heart!" "Your" "help" "I" "need!" "O’er" -- "turn," "ex" -- "pose" "what" "weighs" "me" "down," "That" "in" "these" _ "things" "I" "would" "not" "drown."
+  \set ignoreMelismata = ##t \set stanza = "1." "O" "Lord," "You" "know" "what’s" "in" "my" "heart," "De" -- "sires" "con" -- "cealed" "in" "my" "in" -- "ward" "parts;" "Though" "“I" "am" "Yours”" "my" "mouth’s" "con" -- "fessed," "By" "man" -- "y" "loves" _ "my" "heart’s" "pos" -- "sessed." "O" "Lord," "my" "des" -- "p’rate" "cry" "now" "heed—" "Re" -- "gain" "my" "heart!" "Your" "help" "I" "need!" "O’er" -- "turn," "ex" -- "pose" "what" "weighs" "me" "down," "That" "in" "these" "things" _ "I" "would" "not" "drown."
 }
 
 \score {
