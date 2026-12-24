@@ -353,7 +353,7 @@ The hymns of a book, in reading/swipe order: `SELECT no FROM hymns WHERE hymn_gr
 6. **Listen and links card** (below the jukebox; hidden when it has nothing to show; folds as the jukebox does): a title row `LISTEN AND LINKS` with `Hide ▴`, then sections, each with a
    heading (`RECORDINGS`, `INSTRUMENTAL`, `PIANO VIDEOS`, `NEW TUNES`, in capitals) and the number of links on its right; a section with nothing is left out.
    - **Recordings & Instrumental**: `link` rows of kind `soundcloud` and `youtube`, ordered by `n_order, kind` (imported sorted by recording priority from `recordings.tsv`, with SoundCloud preferred over YouTube when a SoundCloud twin exists, and SoundCloud before YouTube on `n_order` ties). Sung recordings (`instrumental` IS NULL/0) are keyed by `hymn_id` and shown under `RECORDINGS`; universal instrumental recordings (`instrumental` = 1) are keyed in `link.hymn_id` by the trimmed **tune code**, capped at **one per tune code** on import (keeping the single highest-priority match, while all matched instrumentals stay preserved in `recordings.tsv`), and shown in their own `INSTRUMENTAL` section right below `RECORDINGS` for every hymn across all languages sharing that tune (so a hymn with only an instrumental recording shows `INSTRUMENTAL` instead of `RECORDINGS`, never mistaken for a vocal recording). A row is a link at least 56 dp tall:
-     a round icon (play for sung YouTube, cloud/queue-music for SoundCloud, music note for instrumental) in the book's accent colour, a first line, a second line and an arrow `↗`. The first
+     a round icon (play for sung YouTube, SoundCloud's mark made simple, three sound bars and a cloud, for SoundCloud: the same drawing in both apps, music note for instrumental) in the book's accent colour, a first line, a second line and an arrow `↗`. The first
      line is the **publisher** (`label`: who made the recording: NYCYPCD, Living Stream Ministry, TWGBR, Hymn CDs, the group of a "Playlist (by Group)",
      ...), else the **album** (`album`: the album or playlist), else the platform (`YouTube` / `SoundCloud`); the second line is the album
      after a publisher; after an album with no publisher, the `artist` when there is one, else the platform. The YouTube channel is never shown. When two links of one list (Recordings, Instrumental, or one New Tune's recordings) have the same first line, each gets its number in list order ("Saints' Singing 1", "Saints' Singing 2"); a first line that is alone stays as it is. An instrumental recording (`instrumental` = 1) also shows an
@@ -556,13 +556,14 @@ not by a hymn) plays it in the app:
   account (`https://soundcloud.com/<account>/`). The name goes first because one account can hold many singers'
   recordings. With no others it plays alone. A row with no `track` title is named after its hymn. Only recordings the app links are in the queue, so every one of them belongs to a hymn of the app.
 - **The bar**: at the bottom of the hymn screen (a rounded card 10 dp from the edges, above the navigation bar, at most
-  660 dp wide, centred), over every hymn while the queue lasts: a 3 dp progress edge, the artwork, the hymn number in
+  660 dp wide, centred), over every hymn while the queue lasts: a 3 dp progress edge, the artwork (not on a screen narrower than 360 dp), the hymn number in
   its book's accent colour and the recording's title (from the `track` column, else the hymn's title or first line, else SoundCloud's), the **credit line**,
   then Previous, Play/Pause (a round button in the book's colour), Next and Close. The pages end above the bar and the
   back-to-hymn button moves up over it. Previous goes back to the start of the recording, or to the one before when
   it has played less than 3 s. When a recording ends the next one plays; after the last, the bar stays, paused.
   Close stops it and the bar goes.
-- **Credit**: the credit line is always on the bar, first, so a narrow bar never cuts it: SoundCloud's cloud mark and
+- **Credit**: the credit line is always on the bar, first, so a narrow bar never cuts it (on a screen narrower than 560 dp it has a row of its own under
+  the buttons, the whole width of the bar): SoundCloud's mark (the links card's icon, §6.1) and
   `SoundCloud` in SoundCloud's orange (opens the track on SoundCloud), then `·` and the artist as SoundCloud names
   them (opens their SoundCloud page). The sound itself is SoundCloud's own embedded player (the Widget API), which
   the queue shows.
@@ -1135,7 +1136,7 @@ feature, file format and rules as the web app (`tools/web/README.md`, "Chord edi
   Original ones named from the voices as they sound and the hand-made Medium ones (`<harm type="medium">`). Edits change the
   **Medium** set only: Edit chords switches the sheet to Medium (Original and Easy are not edited), the bar the editor shows
   and the `was` it records are the Medium chords, and an edited chord is written `type="medium-edit"` (shown as an edit,
-  kept by Easy like any edited bar). The Original level keeps showing the voices' own chords, unedited. Playback uses the
+  kept by Easy like any edited bar; the bars before it keep their Easy chords, also a V that leads into it). The Original level keeps showing the voices' own chords, unedited. Playback uses the
   Medium set, so an edit changes what plays. (Chord editing was off on these sheets from 2026-11-28 until this change.)
 - **Applied** before anything else: the edited bars' `<harm>`s are replaced in the parsed MEI; new ones get
   `type="edit"` (drawn red). An edit the sheet itself now has (sent in and put into the sheets; `dim`/`°` and

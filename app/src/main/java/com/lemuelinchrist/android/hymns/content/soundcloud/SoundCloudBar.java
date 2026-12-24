@@ -63,6 +63,11 @@ public class SoundCloudBar implements SoundCloudPlayer.Listener {
     /** The widest the bar and its queue get, in dp: on a wide screen they are centred. */
     public static final int MAX_WIDTH_DP = 660;
 
+    /** On a screen narrower than this, in dp, the credit line has a row of its own under the buttons, so it is not cut. */
+    private static final int CREDIT_ROW_BELOW_DP = 560;
+    /** The narrowest screen, in dp, that shows the artwork. */
+    private static final int ARTWORK_FROM_DP = 360;
+
     private static final int SOUNDCLOUD_ORANGE = 0xFFFF5500;
     private static final ExecutorService ARTWORK = Executors.newSingleThreadExecutor();
 
@@ -122,6 +127,7 @@ public class SoundCloudBar implements SoundCloudPlayer.Listener {
         play.setOnClickListener(v -> player.togglePlay());
         next.setOnClickListener(v -> player.next());
         close.setOnClickListener(v -> player.close());
+        placeCredit(activity.getResources().getConfiguration().screenWidthDp);
         bar.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> tellRoom());
 
         player.addListener(this);
@@ -202,6 +208,17 @@ public class SoundCloudBar implements SoundCloudPlayer.Listener {
     @Override
     public void onSoundCloudProgress(float relative) {
         progress.setProgress(Math.round(relative * 1000));
+    }
+
+    /** The credit line: under the title on a wide screen, across the whole bar under the buttons on a phone held upright. */
+    public void placeCredit(int screenWidthDp) {
+        boolean ownRow = screenWidthDp < CREDIT_ROW_BELOW_DP;
+        LinearLayout to = ownRow ? (LinearLayout) bar : (LinearLayout) bar.findViewById(R.id.soundcloudText);
+        if (credit.getParent() == to) return;
+        ((ViewGroup) credit.getParent()).removeView(credit);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        if (ownRow) lp.setMargins(dp(8), 0, dp(12), dp(8));
+        to.addView(credit, lp);
     }
 
     /** SoundCloud's mark in its orange (the track) · the artist (their page). */
@@ -354,7 +371,8 @@ public class SoundCloudBar implements SoundCloudPlayer.Listener {
     }
 
     private void showArtwork(String url) {
-        if (url == null || url.isEmpty()) {
+        boolean noRoom = activity.getResources().getConfiguration().screenWidthDp < ARTWORK_FROM_DP;   // the hymn number needs it
+        if (url == null || url.isEmpty() || noRoom) {
             art.setVisibility(View.GONE);
             artShown = null;
             return;

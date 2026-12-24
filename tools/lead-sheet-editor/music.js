@@ -190,7 +190,7 @@
         while (n.w.length <= v) n.w.push('');
         n.w[v] = word(idx[k - 1], v);
       }
-      notes[idx[0]].w[v] = '';
+      if (notes[idx[0]].w) notes[idx[0]].w[v] = '';   // (a note whose tie was taken away has no words yet)
     }
     return dir > 0 ? {a: idx[1], b: idx[m], pushed: pushed} : {a: idx[m], b: idx[1], pushed: pushed};
   }

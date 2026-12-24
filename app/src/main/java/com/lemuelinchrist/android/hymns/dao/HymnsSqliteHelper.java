@@ -109,8 +109,10 @@ public class HymnsSqliteHelper extends SQLiteOpenHelper {
                 db.setVersion(version);
             }
             if (usableVersion(temp) != version) throw new IOException("the copy is not complete");
-            SQLiteDatabase.deleteDatabase(mFile);   // with its journal, which must not be applied to the new file
-            if (!temp.renameTo(mFile)) throw new IOException("could not rename " + temp);
+            // the old file's journals must not be applied to the new one; the old file itself stays until the new one takes
+            // its place, so a rename that fails leaves its hymns in use
+            for (String journal : new String[]{"-journal", "-wal", "-shm"}) new File(mFile.getPath() + journal).delete();
+            if (!rename.test(temp, mFile)) throw new IOException("could not rename " + temp);
             return true;
         } catch (IOException | SQLiteException e) {
             Log.e(TAG, "could not copy the hymns", e);
@@ -121,6 +123,9 @@ public class HymnsSqliteHelper extends SQLiteOpenHelper {
 
     /** Tests make the copy fail part of the way. */
     static java.util.function.UnaryOperator<InputStream> assetFilter = in -> in;
+
+    /** Puts the copy in the old file's place; tests make it fail. */
+    static java.util.function.BiPredicate<File, File> rename = File::renameTo;
 
     private InputStream openAsset() throws IOException {
         return assetFilter.apply(mContext.getAssets().open(DATABASE_NAME));

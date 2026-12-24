@@ -227,7 +227,7 @@ function drawNow() {
   // the credit comes first, so a narrow bar never cuts it: SoundCloud's mark (the track's page), then the artist (their page)
   ui.t2.replaceChildren(
     h('a', {class: 'sc-on', href: (sound && sound.permalink_url) || t.url, target: '_blank', rel: 'noopener',
-      title: tr('Open on SoundCloud'), 'aria-label': tr('Open on SoundCloud')}, icon('cloud'), 'SoundCloud'),
+      title: tr('Open on SoundCloud'), 'aria-label': tr('Open on SoundCloud')}, icon('soundcloud'), 'SoundCloud'),
     artist ? ' · ' : '',
     artist ? h('a', {href: user ? user.permalink_url : t.url, target: '_blank', rel: 'noopener'}, artist) : '');
   const art = sound && (sound.artwork_url || (user && user.avatar_url));

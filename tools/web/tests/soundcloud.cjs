@@ -157,6 +157,20 @@ async function main() {
         await page.emulateMedia({media: 'print'});
         assert(await page.$eval('.sc-player', (x) => getComputedStyle(x).display) === 'none', 'printed');
       }),
+      test('the credit is never cut on a phone, and the page keeps room for the bar', async () => {
+        const page = await open(browser, '#/h/E1');
+        await tap(page); await wait(300);
+        for (const width of [320, 360, 390, 430, 600]) {
+          await page.setViewportSize({width, height: 800});
+          const r = await page.evaluate(() => {
+            const t = document.querySelector('.sc-t2'), id = document.querySelector('.sc-id').getBoundingClientRect(), info = document.querySelector('.sc-t1').getBoundingClientRect();
+            t.lastElementChild.textContent = 'Hymns For Android';
+            return {cut: t.scrollWidth > t.clientWidth, id: id.right <= info.right + .5, bar: document.querySelector('.sc-bar').offsetHeight,
+              room: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sc-h'))};
+          });
+          assert(!r.cut && r.id && r.room >= r.bar && r.room <= r.bar + 10, width + ' px: ' + JSON.stringify(r));
+        }
+      }),
       ...(process.argv.includes('--real') ? [test('SoundCloud itself plays (network)', async () => {
         const page = await open(browser, '#/h/E238', {api: null});
         await tap(page); await page.waitForFunction(() => parseFloat((document.querySelector('.sc-progress i') || {style: {}}).style.width) > 0.3, null, {timeout: 25000});

@@ -231,7 +231,7 @@ function easyBars(bars, flat, key, skip, out) {
   const chosen = bars.map(() => null);
   let prev = null;   // the chord that sounds before this slot
   bars.forEach((b, i) => {
-    if (barred(i)) { const c = inEffect(start[i] + b.len * 4 / b.unit - 1e-6); prev = c ? c.out : null; return; }
+    if (barred(i)) { if (b.chords.length || skip.has(i)) prev = null; return; }   // it shows chords of its own: the next bar writes its chord again, also the one from before
     const lenQ = b.len * 4 / b.unit, pq = pulseQ(b), slots = slotsOf(b), res = [];
     slots.forEach((s0, k) => {
       const a = start[i] + s0, z = start[i] + (k + 1 < slots.length ? slots[k + 1] : lenQ);
@@ -269,7 +269,7 @@ function easyBars(bars, flat, key, skip, out) {
   const shownBefore = (i) => {
     for (let j = i - 1; j >= 0; j--) {
       if (chosen[j] && chosen[j].length) return chosen[j][chosen[j].length - 1][1];
-      if (!chosen[j] && bars[j].chords.length) return null;
+      if (!chosen[j] && (bars[j].chords.length || skip.has(j))) return null;
     }
     return null;
   };
@@ -281,8 +281,17 @@ function easyBars(bars, flat, key, skip, out) {
     return c;
   };
 
+  // the bars left as they are (edited, N.C.) are not on the line, but the bars before them still lead into their chords
+  const own = [];
+  bars.forEach((b, i) => {
+    if (!barred(i)) return;
+    b.chords.forEach(([t, text]) => { const c = shapeOf(text); own.push({from: start[i] + (t - 1) * 4 / b.unit, pc: c ? c.pc : null, own: true}); });
+  });
+  own.sort((p, q) => p.from - q.from);
+
   const last = line[line.length - 1];
   const lastBar = barAt(last.from);
+  const ends = !own.some((c) => c.from > last.from && c.pc !== last.pc);   // it is the hymn's last chord, not one before a last bar left as it is
 
   // V to I (2026-12-20: the classic hymns' cadence, and an easy change to strum): where the I comes on a slot's first beat (a
   // bar's first beat or its middle), the V before it is shown on its own beat even where the slot did not keep it. An I that
@@ -290,27 +299,28 @@ function easyBars(bars, flat, key, skip, out) {
   const dom = (key.tonic + 7) % 12;
   const cap = (j) => slotsOf(bars[j]).length + 1;   // one chord more than the slots allow, at most (the last cadence's bar too)
   const changes = (j) => chosen[j].filter((x, i, r) => (i === 0 ? shownBefore(j) !== x[1] : x[1] !== r[i - 1][1])).length;
-  for (let k = line.length - 2; k >= 0; k--) {   // from the end: the V that ends a phrase first, where two would crowd a bar
-    const v = line[k], one = line[k + 1];
-    if (v.pc !== dom || one.pc !== key.tonic) continue;
+  for (let k = line.length - 1; k >= 0; k--) {   // from the end: the V that ends a phrase first, where two would crowd a bar
+    const v = line[k], after = own.find((c) => c.from > v.from), one = after && !(k + 1 < line.length && line[k + 1].from < after.from) ? after : line[k + 1];
+    if (!one || v.pc !== dom || one.pc !== key.tonic) continue;
     const ib = barAt(one.from), vb = barAt(v.from);
-    if (ib < 0 || vb < 0 || barred(ib) || barred(vb) || !chosen[ib] || !chosen[vb] || ib - vb > 1) continue;
-    if (one !== last && !slotsOf(bars[ib]).some((s0) => Math.abs(start[ib] + s0 - one.from) < 1e-6)) continue;   // the I on a weak beat (the hymn's last chord is always an arrival)
-    if (shownAt(one.from) !== one.out || shownAt(one.from - 1e-3) === v.out) continue;   // the slot chose another chord there, or the V is shown
+    if (ib < 0 || vb < 0 || !chosen[vb] || (!one.own && !chosen[ib]) || ib - vb > 1) continue;
+    const arrives = one.own ? k === line.length - 1 && one === own[own.length - 1] : one === last && ends;
+    if (!arrives && !slotsOf(bars[ib]).some((s0) => Math.abs(start[ib] + s0 - one.from) < 1e-6)) continue;   // the I on a weak beat (the hymn's last chord is always an arrival)
+    if (one.own ? shownBefore(ib) === v.out : shownAt(one.from) !== one.out || shownAt(one.from - 1e-3) === v.out) continue;   // the slot chose another chord there, or the V is shown
     if (ib === vb && shownAt(v.from - 1e-3) === one.out) continue;   // I V I in one bar: the V is a neighbour, not a cadence
     const pq = pulseQ(bars[vb]), q = Math.floor((v.from - start[vb]) / pq + 1e-6) * pq, at = start[vb] + q;   // on its beat, where a guitar strums
     if (at >= one.from - 1e-6) continue;
     const saved = [chosen[vb], chosen[ib]];
     // the V from its beat up to the I, the I where it comes
-    for (const j of new Set([vb, ib])) chosen[j] = chosen[j].filter(([s0]) => { const t = start[j] + s0; return t < at - 1e-6 || t > one.from - 1e-6; });
+    for (const j of new Set(one.own ? [vb] : [vb, ib])) chosen[j] = chosen[j].filter(([s0]) => { const t = start[j] + s0; return t < at - 1e-6 || t > one.from - 1e-6; });
     chosen[vb] = chosen[vb].concat([[q, v.out]]).sort((x, y) => x[0] - y[0]);
-    if (!chosen[ib].some(([s0]) => Math.abs(start[ib] + s0 - one.from) < 1e-6)) chosen[ib] = chosen[ib].concat([[one.from - start[ib], one.out]]).sort((x, y) => x[0] - y[0]);
-    if (changes(vb) > cap(vb) || changes(ib) > cap(ib)) { chosen[vb] = saved[0]; chosen[ib] = saved[1]; }
+    if (!one.own && !chosen[ib].some(([s0]) => Math.abs(start[ib] + s0 - one.from) < 1e-6)) chosen[ib] = chosen[ib].concat([[one.from - start[ib], one.out]]).sort((x, y) => x[0] - y[0]);
+    if (changes(vb) > cap(vb) || (!one.own && changes(ib) > cap(ib))) { chosen[vb] = saved[0]; chosen[ib] = saved[1]; }
   }
   for (let j = 0; j < chosen.length; j++) if (chosen[j]) chosen[j] = chosen[j].filter((x, i, r) => (i === 0 ? shownBefore(j) !== x[1] : x[1] !== r[i - 1][1]));
 
   // the hymn ends on its last chord (its home chord), where the sheet has it
-  if (lastBar >= 0 && chosen[lastBar] && !barred(lastBar)) {
+  if (ends && lastBar >= 0 && chosen[lastBar]) {
     const res = chosen[lastBar], shownLast = res.length ? res[res.length - 1][1] : shownBefore(lastBar);
     if (shownLast !== last.out) {
       const pq = pulseQ(bars[lastBar]), q = Math.floor(Math.max(0, last.from - start[lastBar]) / pq + 1e-6) * pq;   // on its beat

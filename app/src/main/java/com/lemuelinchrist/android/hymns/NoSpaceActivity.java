@@ -1,5 +1,6 @@
 package com.lemuelinchrist.android.hymns;
 
+import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import androidx.appcompat.app.AlertDialog;
@@ -11,6 +12,17 @@ import com.lemuelinchrist.android.hymns.dao.HymnsSqliteHelper;
  * one to use ({@link HymnsSqliteHelper#isReady}): asks to free some space and try again.
  */
 public class NoSpaceActivity extends AppCompatActivity {
+    /**
+     * For the screens another app can open (or Android opens again): with no hymns, closes the screen, shows this one and
+     * returns true.
+     */
+    public static boolean showInstead(Activity activity) {
+        if (HymnsSqliteHelper.isReady(activity)) return false;
+        activity.startActivity(new Intent(activity, NoSpaceActivity.class));
+        activity.finish();
+        return true;
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

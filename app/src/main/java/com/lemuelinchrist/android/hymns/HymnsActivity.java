@@ -29,7 +29,6 @@ import androidx.viewpager.widget.ViewPager;
 import com.lemuelinchrist.android.hymns.content.OnLyricVisibleListener;
 import com.lemuelinchrist.android.hymns.content.OtherLanguagesSection;
 import com.lemuelinchrist.android.hymns.content.soundcloud.SoundCloudBar;
-import com.lemuelinchrist.android.hymns.dao.HymnsSqliteHelper;
 import com.lemuelinchrist.android.hymns.dao.SearchIndex;
 import com.lemuelinchrist.android.hymns.search.SearchActivity;
 import com.lemuelinchrist.android.hymns.settings.SettingsActivity;
@@ -69,12 +68,7 @@ public class HymnsActivity extends AppCompatActivity implements OnLyricVisibleLi
         // Not given to super, which would make the hymn pages of before again, without their hymns and in no book: the
         // book and its pages are made anew (HymnBookCollection), on the hymn kept in onSaveInstanceState.
         super.onCreate(null);
-        if (!HymnsSqliteHelper.isReady(this)) {
-            // no hymns to show: the phone was too full to copy them
-            startActivity(new Intent(this, NoSpaceActivity.class));
-            finish();
-            return;
-        }
+        if (NoSpaceActivity.showInstead(this)) return;   // no hymns to show: the phone was too full to copy them
         black = Theme.isBlack(this);
         Theme.applyOverlay(this);
         Log.d(this.getClass().getName(), "start app");
@@ -221,6 +215,7 @@ public class HymnsActivity extends AppCompatActivity implements OnLyricVisibleLi
             int widthDp = getResources().getConfiguration().screenWidthDp;
             lp.width = widthDp > 680 ? Math.round(SoundCloudBar.MAX_WIDTH_DP * density) : ViewGroup.LayoutParams.MATCH_PARENT;
             bar.setLayoutParams(lp);
+            if (soundCloudBar != null) soundCloudBar.placeCredit(widthDp);
         }
         int barRoom = soundCloudBarHeight > 0 ? soundCloudBarHeight + gap : 0;
         View pages = findViewById(R.id.hymn_fragment_viewpager);

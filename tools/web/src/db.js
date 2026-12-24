@@ -14,6 +14,7 @@ const shardHymns = new Map();   // hymn ID -> pre-resolved hymn from a shard (be
 const missingShards = new Set();
 let initPromise = null;
 let staleKey = null;           // the database of an earlier build, opened while the new one is fetched in the background
+let outdated = false;          // the open database is an earlier build's (until the next visit, also once the new one is stored)
 let fullPromise = null;
 let savedPromise = Promise.resolve();
 const progressListeners = new Set();
@@ -92,15 +93,16 @@ export function init() {
   if (!initPromise) {
     initPromise = (async () => {
       // A slow or missing network must not hold the app back: after 4 seconds the copy kept from the last visit is used.
+      // A first visit has no copy, so it waits as long as it takes.
+      const kept = 'caches' in window ? await caches.open('hymns-data').then((c) => c.match(new URL('data/version.json', location.href).href)).catch(() => null) : null;
       let res = null;
       try {
         const ctl = new AbortController();
-        const timer = setTimeout(() => ctl.abort(), 4000);
+        const timer = kept ? setTimeout(() => ctl.abort(), 4000) : 0;
         try { res = await fetch('data/version.json', {cache: 'no-cache', signal: ctl.signal}); } finally { clearTimeout(timer); }
         if (!res.ok) throw new Error('HTTP ' + res.status + ' for data/version.json');
         cacheDataResponse('data/version.json', res.clone());
       } catch (e) {
-        const kept = 'caches' in window ? await caches.open('hymns-data').then((c) => c.match(new URL('data/version.json', location.href).href)).catch(() => null) : null;
         if (!kept) throw e;
         res = kept;
       }
@@ -119,6 +121,8 @@ export function init() {
 }
 
 export const isFull = () => !!db;
+// the database is open and has every hymn of this build (an earlier build's lacks the hymns added since: ensureHymn)
+export const isComplete = () => !!db && !outdated;
 export const whenSaved = () => savedPromise;
 
 export function onFullProgress(fn) {
@@ -145,7 +149,8 @@ export function whenFull() {
         return r.json();
       });
       let [SQL, bytes] = await Promise.all([sqlReady, idbGet(key)]);
-      if (!bytes && staleKey) bytes = await idbGet(staleKey);   // the last visit's database: open at once, update afterwards
+      let older = false;
+      if (!bytes && staleKey) { bytes = await idbGet(staleKey); older = !!bytes; }   // the last visit's database: open at once, update afterwards
       if (!bytes) {
         staleKey = null;
         bytes = await gunzip(await fetchBytes(version.dbFile, version.dbGzSize, notify));
@@ -164,6 +169,7 @@ export function whenFull() {
       listCache.clear();
       counts = null;
       db = opened;
+      outdated = older;
       lastProgress = 1;
       notify(1);
       return version;
@@ -214,7 +220,7 @@ export async function ensureHymn(rawId) {
   if (!id) return null;
   if (db) {
     const h = hymn(id);
-    if (h || !staleKey) return h;      // an earlier build's database lacks the hymns added since: the shard has them
+    if (h || !outdated) return h;      // an earlier build's database lacks the hymns added since: the shard has them
   }
   if (shardHymns.has(id)) return shardHymns.get(id);
   const s = splitId(id);
@@ -379,12 +385,16 @@ export function tunesOf(h) {
 export function hymn(id) {
   id = currentId((id || '').toUpperCase());
   if (!db) return shardHymns.get(id) || null;
-  return loadHymn(id, new Set(), {cut: false});
+  return loadHymn(id, new Set(), {cut: false}) || (outdated && shardHymns.get(id)) || null;
 }
+
+// Whether a hymn came from a shard: before the database is open, or one newer than the open database (outdated). Its links,
+// family and neighbours are then the ones the shard has, as the database does not know it.
+const fromShard = (h) => !db || !!(h && shardHymns.get(h.id) === h);
 
 // the file of a hymn's tune (its own tune code, else its parent's), as the app's Play button finds it; null if none
 export function tuneFile(h) {
-  if (!db) return (h && h._tuneFile) || null;
+  if (fromShard(h)) return (h && h._tuneFile) || null;
   if (h && /^(NS|BF|CH)$/.test(h.group) && h.sheetId) return null;   // these books play their sheet, whatever tune file is kept for other books
   const t = (h && h.tune || '').trim().toLowerCase();
   return t && t !== '0' ? tunes[t] || null : null;
@@ -406,7 +416,7 @@ export function sameTuneForCode(id, tuneCode, shown = () => true) {
   if (!h) return [];
   const tune = (tuneCode || '').trim();
   if (!tune || tune === '0') return [];
-  if (!db) {
+  if (fromShard(h)) {
     const mainCode = (h.tune || '').trim();
     const list = tune === mainCode ? (h._sameTune || []) : ((h._sameTuneByCode && h._sameTuneByCode[tune]) || []);
     const out = [];
@@ -456,7 +466,7 @@ export function relatedIn(id, group) {
 
 // the piano videos of a hymn (the link table, kind 'piano'), else of its parent: [{url, label}]
 export function videos(hymnObj) {
-  if (!db) return (hymnObj && hymnObj._videos) || [];
+  if (fromShard(hymnObj)) return (hymnObj && hymnObj._videos) || [];
   for (const hid of [hymnObj.id, hymnObj.ownTune ? null : hymnObj.parentId]) {
     if (!hid) continue;
     const v = rows("select url, label from link where hymn_id = ? and kind = 'piano' order by n_order", [hid]);
@@ -469,7 +479,7 @@ export function videos(hymnObj) {
 // [{kind, label, album, instrumental, url, artist}]. label is the publisher (empty when unknown), album the album or playlist;
 // a link with neither is one a book's editor chose (the youth books), which the card always shows (HymnsDao.getRecordings)
 export function recordings(hymnObj) {
-  if (!db) return (hymnObj && hymnObj._recordings) || [];
+  if (fromShard(hymnObj)) return (hymnObj && hymnObj._recordings) || [];
   return rows("select kind, label, album, instrumental, url, artist from link where hymn_id = ? and kind in ('youtube', 'soundcloud')"
     + " and ifnull(instrumental, 0) = 0 order by n_order, kind", [hymnObj.id])
     .map((x) => ({kind: x.kind, label: (x.label || '').trim(), album: (x.album || '').trim(), instrumental: x.instrumental === 1,
@@ -508,7 +518,7 @@ function soundCloudTracks(where, args) {
 
 // Universal instrumental recordings keyed by the hymn's trimmed tune code (shared across all languages; HymnsDao.getInstrumentals)
 export function instrumentals(hymnObj) {
-  if (!db) return (hymnObj && hymnObj._instrumentals) || [];
+  if (fromShard(hymnObj)) return (hymnObj && hymnObj._instrumentals) || [];
   const tune = (hymnObj && hymnObj.tune || '').trim();
   if (!tune || tune === '0') return [];
   return rows("select kind, label, album, instrumental, url, artist from link where hymn_id = ? and kind in ('youtube', 'soundcloud')"
@@ -520,7 +530,7 @@ export function instrumentals(hymnObj) {
 // the New Tunes of a hymn (the hymns that have it as parent and are marked new_tune), in number order, each with its sung
 // recordings and tune-keyed instrumentals: [{id, recordings}] (HymnsDao.getNewTunes)
 export function newTunes(hymnObj) {
-  if (!db) return (hymnObj && hymnObj._newTunes) || [];
+  if (fromShard(hymnObj)) return (hymnObj && hymnObj._newTunes) || [];
   return rows("select _id as id, tune from hymns where parent_hymn = ? and new_tune = 1 and hymn_group = 'BF' order by cast(no as integer)",
     [hymnObj.id]).map((r) => {
     const nt = hymn(r.id) || r;
@@ -531,7 +541,7 @@ export function newTunes(hymnObj) {
 // A hymn with no recording of its own shows those of the nearest hymn above it that has some (its parent, the parent's
 // parent, ...): {from, recordings}, or null (HymnsDao.getLinkedAncestor)
 export function inheritedLinks(hymnObj) {
-  if (!db) return (hymnObj && hymnObj._inheritedLinks) || null;
+  if (fromShard(hymnObj)) return (hymnObj && hymnObj._inheritedLinks) || null;
   if (recordings(hymnObj).length || hymnObj.ownTune) return null;
   let id = hymnObj.parentId;
   for (let depth = 0; depth < 5 && id && id !== hymnObj.id; depth++) {
@@ -556,7 +566,7 @@ export function languageOf(code) {
 export function exists(id) {
   const normId = currentId((id || '').toUpperCase());
   if (!normId) return false;
-  return db ? !!hymnRow(normId) : shardHymns.has(normId);
+  return (!!db && !!hymnRow(normId)) || ((!db || outdated) && shardHymns.has(normId));
 }
 
 // Every version of a hymn: the hymn it comes from, everything that comes from that one, and the related lists.
@@ -564,7 +574,7 @@ export function exists(id) {
 export function family(id) {
   const h = hymn(id);
   if (!h) return [];
-  if (!db) return (h._family || []).map((fid) => ({id: fid, ...splitId(fid)}));
+  if (fromShard(h)) return (h._family || []).map((fid) => ({id: fid, ...splitId(fid)}));
   let root = h.id;
   for (let d = 0, cur = h; d < 10 && cur && cur.parentId && cur.parentId !== cur.id; d++) {
     root = cur.parentId;
@@ -608,7 +618,7 @@ export function list(group) {
 export function neighbours(id) {
   const h = hymn(id);
   if (!h) return {prev: null, next: null};
-  if (!db) return {prev: h._prev || null, next: h._next || null};
+  if (fromShard(h)) return {prev: h._prev || null, next: h._next || null};
   const all = list(h.group);
   const i = all.findIndex((x) => x.id === h.id);
   return {prev: i > 0 ? all[i - 1].id : null, next: i >= 0 && i < all.length - 1 ? all[i + 1].id : null};

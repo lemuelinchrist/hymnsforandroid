@@ -25,6 +25,7 @@ import androidx.fragment.app.FragmentPagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 import com.google.android.material.tabs.TabLayout;
 import com.lemuelinchrist.android.hymns.HymnGroup;
+import com.lemuelinchrist.android.hymns.NoSpaceActivity;
 import com.lemuelinchrist.android.hymns.R;
 import com.lemuelinchrist.android.hymns.logbook.FavoritesBackup;
 import com.lemuelinchrist.android.hymns.search.fragments.*;
@@ -51,6 +52,7 @@ public class SearchActivity extends AppCompatActivity  {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (NoSpaceActivity.showInstead(this)) return;
         setContentView(R.layout.search_activity);
 
         // a restore refreshes the Favorites list. Coming back from the file picker brings the keyboard back up, so hide it.
