@@ -378,8 +378,8 @@ async function search(page, text) {
       await open(page, '#/h/E1079');
       const t = await rowsOf('New tunes');
       assert(t.every((x) => !x.startsWith('BF94 · New tune')) && t[0].startsWith('NYCYPCD | BF94 · Channels Only'), 'E1079: ' + t);
-      await open(page, '#/h/E933');
-      assert((await rowsOf('New tunes')).includes('BF466 · New tune | Same words, another tune · opens in the app #/h/BF466'), 'E933 keeps BF466 (no sheet): ' + await rowsOf('New tunes'));
+      await open(page, '#/h/E1219');
+      assert((await rowsOf('New tunes')).includes('BF260 · New tune | Same words, another tune · opens in the app #/h/BF260'), 'E1219 keeps BF260 (no sheet): ' + await rowsOf('New tunes'));
       await open(page, '#/h/BF171');
       assert(!(await heads()).includes('New tunes'), 'a New Tune lists no New Tunes');
     });

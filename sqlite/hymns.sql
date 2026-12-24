@@ -16726,7 +16726,7 @@ INSERT INTO hymns VALUES('BF460',NULL,NULL,NULL,'There is a place of quiet rest,
 INSERT INTO hymns VALUES('BF462',NULL,NULL,NULL,'In tenderness He sought me,','BF','G Major',NULL,NULL,'462',NULL,'4/4','5333341111216553','E1068',NULL,NULL,1,'Oh, the love that sought me!');
 INSERT INTO hymns VALUES('BF463',NULL,NULL,NULL,'Here I am, the least of all,','BF','Eb Major','Consecration',NULL,'463',NULL,'4/4','3543121354312134',NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF464',NULL,NULL,NULL,'Jesus Lord, my Beloved,','BF','D Major','Experience of Christ',NULL,'464','Loving Him','4/4','7123211233334321',NULL,NULL,NULL,NULL,NULL);
-INSERT INTO hymns VALUES('BF466',NULL,NULL,NULL,'I have a Savior, He''s pleading in glory,','BF',NULL,NULL,NULL,'466',NULL,NULL,NULL,'E933',NULL,NULL,1,NULL);
+INSERT INTO hymns VALUES('BF466',NULL,NULL,NULL,'I have a Savior, He''s pleading in glory,','BF','A Major',NULL,NULL,'466',NULL,'4/4','5635555635555635','E933',NULL,NULL,1,NULL);
 INSERT INTO hymns VALUES('BF467',NULL,NULL,NULL,'While we pray and while we plead,','BF',NULL,NULL,NULL,'467',NULL,NULL,NULL,'E1042',NULL,NULL,1,'Why Not Now');
 INSERT INTO hymns VALUES('BF468',NULL,NULL,NULL,'Once I was dead in sin,','BF','C Major',NULL,NULL,'468',NULL,NULL,NULL,'E502',NULL,NULL,1,'And Can It Be That He Loved Me');
 INSERT INTO hymns VALUES('BF470',NULL,NULL,NULL,'How can I ever stay away','BF','C Major',NULL,NULL,'470',NULL,NULL,NULL,'E471',NULL,NULL,1,NULL);
@@ -121124,6 +121124,7 @@ INSERT INTO hymn_tunes VALUES('E789','BF424','new',1,'1232123565',NULL);
 INSERT INTO hymn_tunes VALUES('E806','BF449','new',1,'5555436615',NULL);
 INSERT INTO hymn_tunes VALUES('E857','BF422','new',1,'553216132553132',NULL);
 INSERT INTO hymn_tunes VALUES('E881','BF473','new',1,'5431171667132345',NULL);
+INSERT INTO hymn_tunes VALUES('E933','BF466','new',1,'5635555635555635',NULL);
 INSERT INTO hymn_tunes VALUES('E96','BF66','new',1,'356321234516',NULL);
 INSERT INTO hymn_tunes VALUES('E995','BF417','new',1,'55554123322231',NULL);
 CREATE VIEW "hymns_stanza" AS select * from hymns inner join stanza on hymns._id=stanza.parent_hymn;
