@@ -3,7 +3,7 @@ BEGIN TRANSACTION;
 CREATE TABLE SEQUENCE (SEQ_NAME VARCHAR(50) NOT NULL, SEQ_COUNT NUMBER(19), PRIMARY KEY (SEQ_NAME));
 INSERT INTO SEQUENCE VALUES('SEQ_GEN',X'3530');
 INSERT INTO SEQUENCE VALUES('stanza',434970);
-INSERT INTO SEQUENCE VALUES('link',186153);
+INSERT INTO SEQUENCE VALUES('link',186155);
 INSERT INTO SEQUENCE VALUES('related',X'36323439');
 CREATE TABLE IF NOT EXISTS "hymns" (
 	 "_id" VARCHAR NOT NULL,
@@ -1043,7 +1043,7 @@ INSERT INTO hymns VALUES('E1014','James McGranahan (1840-1907)','James McGranaha
 INSERT INTO hymns VALUES('E1015','Witness Lee (1905-1997)','George Frederick Handel (1685-1759)',NULL,'O glory, glory, what a life','E','C Major','Gospel','8.6.8.6. with repeat.','1015','Life','2/4','17654321566771',NULL,NULL,'C694,T1015,TA1015,S855,K694,J694,I694,RUS749,POR1015,Z694,',NULL,NULL);
 INSERT INTO hymns VALUES('E1016','W. Leslie','W. Leslie','LIFE! LIFE! ETERNAL LIFE!','Under the burdens of guilt and care,','E','D Major','Gospel','9.8.9.8. with chorus.','1016','Life','6/8','33343451533332132',NULL,NULL,'POR1016,',NULL,NULL);
 INSERT INTO hymns VALUES('E1017','Witness Lee (1905-1997)','William Steffe (1830-1890)','GLORY! GLORY! HALLELUJAH!','Christ has put on human nature','E','Bb Major','Gospel','15.15.15.6. with chorus.','1017','Life','4/4','555554351233321',NULL,NULL,'BUR530,S856,RUS750,POL385,POR1017,J693,UR1017,FR199,I693,K693,CB1017,J643,G431,C643,I643,T1017,TA1017,C693,Z643,F1017,Z693,',NULL,NULL);
-INSERT INTO hymns VALUES('E1018','Philip Paul Bliss (1838-1876)','Philip Paul Bliss (1838-1876)','COME TO THE LIGHT, ''TIS SHINING FOR THEE;','The whole world was lost in the darkness of sin;','E','F Major','Gospel','11.8.11.8. with chorus.','1018','Light','6/8','51233212123',NULL,NULL,'POR1018,BF705,',NULL,NULL);
+INSERT INTO hymns VALUES('E1018','Philip Paul Bliss (1838-1876)','Philip Paul Bliss (1838-1876)','COME TO THE LIGHT, ''TIS SHINING FOR THEE;','The whole world was lost in the darkness of sin;','E','F Major','Gospel','11.8.11.8. with chorus.','1018','Light','6/8','51233212123',NULL,NULL,'POR1018,',NULL,NULL);
 INSERT INTO hymns VALUES('E1019','William True Sleeper (1819-1904)','George Coles Stebbins (1846-1945)','"YE MUST BE BORN AGAIN!"','A ruler once came to Jesus by night,','E','Eb Major','Gospel','11.11.11.6. with chorus.','1019','Regeneration','6/8','13333456545',NULL,NULL,'POR1019,S857,RUS751,C692,I692,J692,CB1019,Z692,',NULL,NULL);
 INSERT INTO hymns VALUES('E1020','Watchman Nee (1903-1972)','Negro Spiritual',NULL,'Who can set us free from sin?','E','Eb Major','Gospel','Peculiar Meter.','1020','Freedom','4/4','113353211135653',NULL,NULL,'I704,CB1020,K704,J704,RUS752,FR200,C704,T1020,Z704,POR1020,G432,S858,',NULL,NULL);
 INSERT INTO hymns VALUES('E1021','Witness Lee (1905-1997)','Scotch Air',NULL,'All sinners are the slaves of sin,','E','F Major','Gospel','8.6.8.6.D.','1021','Freedom','4/4','511132123211356',NULL,NULL,'CB1021,J705,I705,K705,T1021,RUS753,C705,TA1021,POR1021,Z705,G433,S859,',NULL,NULL);
@@ -18944,7 +18944,6 @@ INSERT INTO hymns VALUES('BF700',NULL,NULL,'All-inclusive tender care, to me.','
 INSERT INTO hymns VALUES('BF701',NULL,NULL,NULL,'The Lord’s recovery is God becoming flesh,','BF','A Major','The Church',NULL,'701','The Lord’s Recovery',NULL,NULL,NULL,NULL,NULL,NULL,'The Lord’s Recovery Is');
 INSERT INTO hymns VALUES('BF702',NULL,NULL,'So measure me and possess me!','The waters reached the ankles and the knees','BF','G Major','Fulness of the Spirit',NULL,'702','As the Living Water',NULL,NULL,NULL,'Ezekiel 47:3-5',NULL,NULL,'The Waters Reached the Ankles and the Knees (Ezekiel 47:3-5)');
 INSERT INTO hymns VALUES('BF703','Margaret E. Barber (1869-1930)',NULL,NULL,'Thou Magnet of my soul!','BF','D Major','Longings','6.6.8.6.','703','For Christ','3/4','3156711761432315','E356',NULL,NULL,1,NULL);
-INSERT INTO hymns VALUES('BF705','Philip Paul Bliss (1838-1876)',NULL,'COME TO THE LIGHT, ''TIS SHINING FOR THEE;','The whole world was lost in the darkness of sin;','BF','D Major','Gospel','11.8.11.8. with chorus.','705','Light','2/4','5112321232165111','E1018',NULL,NULL,1,NULL);
 CREATE TABLE IF NOT EXISTS "stanza" (
 	 "parent_hymn" TEXT NOT NULL,
 	 "no" TEXT NOT NULL,
@@ -120880,9 +120879,9 @@ INSERT INTO link VALUES(186146,'55655612135','soundcloud','Hymn CDs','https://so
 INSERT INTO link VALUES(186147,'1214321351756','soundcloud','Hymn CDs','https://soundcloud.com/loving-the-lord/03-we-praise-thee-god-and-father-hymn-48-3',1,'Sweet Feast of Love Divine - Instrumental',1,'Hymn CDs','We Praise the God and Father - Hymn 48');
 INSERT INTO link VALUES(186148,'11532176567121','soundcloud','Hymn CDs','https://soundcloud.com/loving-the-lord/04-praise-to-the-lord-hymn-166-4',1,'Sweet Feast of Love Divine - Instrumental',1,'Hymn CDs','Praise to the Lord - Hymn 166');
 INSERT INTO link VALUES(186149,'33312223354321','soundcloud','Hymn CDs','https://soundcloud.com/loving-the-lord/17-jesus-lover-of-my-soul-hymn-1057-instrumental-17',1,'When You Say Lord',1,'Hymn CDs','Jesus Lover of My Soul (Hymn 1057) - Instrumental');
-INSERT INTO link VALUES(186150,'BF705','soundcloud',NULL,'https://soundcloud.com/loving-the-lord/03-come-to-the-light-hymn-1018-alternate-tune-3',1,'And the Light Shines (Remastered 2023 Edition)',NULL,NULL,'Come to the Light (Remastered 2023 Edition)');
-INSERT INTO link VALUES(186151,'E1018','soundcloud','Arlington Students','https://soundcloud.com/hymnstream/the-whole-world-was-lost',1,'Arlington Students',NULL,NULL,'The Whole World was Lost');
 INSERT INTO link VALUES(186153,'E673','soundcloud','Loving the Lord (Sweet Hour)','https://soundcloud.com/loving-the-lord/12-what-eer-it-be-hymn-673-alternate-tune-12',1,'And the Light Shines (Remastered 2023 Edition)',NULL,NULL,'What E''er It Be (Remastered 2023 Edition)');
+INSERT INTO link VALUES(186154,'E1018','soundcloud','Loving the Lord (Loch Lomond)','https://soundcloud.com/loving-the-lord/03-come-to-the-light-hymn-1018-alternate-tune-3',1,'And the Light Shines (Remastered 2023 Edition)',NULL,NULL,'Come to the Light (Remastered 2023 Edition)');
+INSERT INTO link VALUES(186155,'E1018','soundcloud','Arlington Students','https://soundcloud.com/hymnstream/the-whole-world-was-lost',2,'Arlington Students',NULL,NULL,'The Whole World was Lost');
 CREATE TABLE IF NOT EXISTS "hymn_tunes" (
     "hymn_id" TEXT NOT NULL,
     "sheet" TEXT NOT NULL,
@@ -120916,6 +120915,7 @@ INSERT INTO hymn_tunes VALUES('E955','E955_a1','alternate',1,'551767653333454','
 INSERT INTO hymn_tunes VALUES('E632','E632_a1','alternate',1,'53212235175545','Buckland');
 INSERT INTO hymn_tunes VALUES('E501','E501_a1','alternate',1,'553217655523476765','Printed hymnal');
 INSERT INTO hymn_tunes VALUES('E1403','E1403_a1','alternate',1,'553217655523476765','Printed hymnal');
+INSERT INTO hymn_tunes VALUES('E1018','E1018_a1','alternate',1,'56112321232165','Loch Lomond');
 INSERT INTO hymn_tunes VALUES('E1170','E1170_a1','alternate',1,'315131353133253','Printed hymnal');
 INSERT INTO hymn_tunes VALUES('E634','E634_a1','alternate',1,'33333222321','Printed hymnal');
 INSERT INTO hymn_tunes VALUES('E1197','E1197_a1','alternate',1,'3212343253321','Printed hymnal');

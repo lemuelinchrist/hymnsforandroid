@@ -186,3 +186,7 @@ linked on E673 with the tune's name in its label.
 layout can change freely. When notes are added, removed, split or renumbered, or a syllable moves to another note, fit the borrowers again
 (`tools/sheet-lyrics/align.py`; `grep -l '"parent":"NS544"' app/src/main/assets/sheetLyrics/*.json` lists them) and run
 `python3 tools/tune-sheets/verify.py`. That check finds missing notes and uncovered syllables, not an id that now names another note.
+
+**E1018 has a sheet of its own for *Loch Lomond* (2026-12-24).** The tune is also NS867's, but E1018 sings the melody twice (stanza, then
+chorus) in 2/4 with other note lengths, so the words do not fit NS867's notes. `sheetMei/E1018_a1.mei` was made from the recording and is in
+F major like E1018's main sheet. Its row has NS867's tune code, so the two hymns are listed under each other's tune.
