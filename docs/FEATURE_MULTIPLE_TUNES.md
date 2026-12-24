@@ -182,6 +182,9 @@ A recording sings E673 to *Sweet Hour* (Bradbury), the tune of NS544 and C578. N
 E673 → NS544 ("Alternate - Sweet Hour"), E673's words are fitted in `tools/sheet-lyrics/overrides/E673.txt`, and the recording is
 linked on E673 with the tune's name in its label.
 
+NS544's sheet has four voices (the hymnal setting of the tune), so both hymns offer Original, Medium and Easy; Medium keeps the chords
+of the lead sheet. A voiced sheet has no Hard level: `tools/ns-polish/hard/NS544.txt` stays as a record only.
+
 **Changing a sheet that others borrow.** `sheetLyrics/<hymn>.json` puts its words on the sheet's notes by their `xml:id`. Chords, tempo and
 layout can change freely. When notes are added, removed, split or renumbered, or a syllable moves to another note, fit the borrowers again
 (`tools/sheet-lyrics/align.py`; `grep -l '"parent":"NS544"' app/src/main/assets/sheetLyrics/*.json` lists them) and run
