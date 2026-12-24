@@ -2,6 +2,7 @@
 //   node tools/web/tests/simplify.mjs [E8 E1 ...]        these sheets, shown bar by bar
 //   node tools/web/tests/simplify.mjs --rank             the sheets where Medium cuts most, by meter
 //   node tools/web/tests/simplify.mjs --stats            all English sheets: the numbers per level
+//   node tools/web/tests/simplify.mjs                    the checks: rules that broke once, and that an edited bar leaves the bars before it alone
 import fs from 'fs';
 import {simplifyBars, shapeOf, LEVELS} from '../src/simplify.js';
 const DIR = new URL('../../../app/src/main/assets/sheetMei/', import.meta.url).pathname;
@@ -54,6 +55,26 @@ if (!args.length) {   // the rules that broke once
   const eq = (what, got, want) => { if (got.join('|') !== want) { console.error('FAIL ' + what + ': ' + got.join('|') + ', not ' + want); process.exitCode = 1; } else console.log('ok ' + what); };
   eq('a bar after an edited one writes its chord again', shown([C(), bar(['F', 'Bb7'], 5, 10), C(), F(), C()], [1]), 'C|F Bb7|C|F|C');
   eq('a bar after N.C. writes its chord again', shown([C(), bar(['N.C.'], 0), C()], []), 'C|N.C.|C');
+  // a bar edited (here with the chords it had): the bars before it keep their Easy chords, on every English sheet. Not
+  // counted: a bar where Easy shows another chord than the sheet's first one there; edited, it shows its own again, so what leads into it is another
+  // change; and one where Easy writes a chord held from the bar before (the sheet's own comes later in the bar)
+  let tried = 0, other = 0;
+  const root = (t) => (shapeOf(t) || {}).pc; const moved = [];
+  for (const f of fs.readdirSync(DIR).filter((x) => /^E\d+\.mei$/.test(x))) {
+    const bars = read(fs.readFileSync(DIR + f, 'utf8')), asIs = simplifyBars(bars, 'easy');
+    bars.forEach((b, i) => {
+      if (!i || !b.chords.length) return;
+      const first = b.chords.reduce((p, q) => (q[0] < p[0] ? q : p));
+      let easy = null;
+      for (let j = 0; j <= i; j++) (asIs[j] || bars[j].chords).slice().sort((p, q) => p[0] - q[0]).forEach(([t, x]) => { if (j < i || t <= first[0]) easy = x; });
+      if (root(easy) !== root(first[1]) || (asIs[i] || []).some(([t]) => t < first[0])) { other++; return; }
+      tried++;
+      const now = simplifyBars(bars, 'easy', new Set([i]));
+      for (let j = 0; j < i; j++) if (JSON.stringify(now[j]) !== JSON.stringify(asIs[j])) { moved.push(f.slice(0, -4) + ' bar ' + (i + 1) + ' edited: bar ' + (j + 1) + ' ' + fmt(asIs[j] || bars[j].chords) + ' -> ' + fmt(now[j] || bars[j].chords)); break; }
+    });
+  }
+  console.log(tried + ' bars edited one at a time, ' + moved.length + ' change a bar before them (' + other + ' not counted)');
+  if (moved.length) { console.error('FAIL an edited bar changes the bars before it:\n  ' + moved.slice(0, 12).join('\n  ')); process.exitCode = 1; }
 }
 if (args.includes('--stats')) {
   const ids = fs.readdirSync(DIR).filter((f) => /^E\d+\.mei$/.test(f));

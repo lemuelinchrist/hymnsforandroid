@@ -1204,7 +1204,7 @@ function linksNode(hymn) {
   const recItem = (r, tuneId, useForeign = true, hymnId = null) => {
     const title = r.label || r.album || platform(r.kind);
     const sub = r.label ? (r.album || platform(r.kind)) : (r.album ? (r.artist && r.artist !== r.album ? r.artist : platform(r.kind)) : null);
-    return {icon: r.instrumental ? 'note' : (r.kind === 'soundcloud' ? 'cloud' : 'play'),
+    return {icon: r.instrumental ? 'note' : (r.kind === 'soundcloud' ? 'soundcloud' : 'play'),
       title: !tuneId && useForeign && foreign ? language + ' – ' + title : title,
       sub: tuneId ? (sub ? tuneId + ' · ' + sub : tuneId) : sub, tag: r.instrumental, href: r.url, pinned: !r.label && !r.album, kids: [],
       sc: r.kind === 'soundcloud' && !r.instrumental && hymnId ? {url: r.url, hymn: hymnId, album: r.album, artist: r.artist} : null};
@@ -1230,7 +1230,7 @@ function linksNode(hymn) {
     target: it.inApp ? null : '_blank', rel: it.inApp ? null : 'noopener',
     // Ctrl/Cmd/Shift-click still opens SoundCloud itself
     onclick: it.sc ? (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); playSoundCloud(it.sc); } : null},
-  h('span', {class: 'lk-ic'}, icon(it.icon)),
+  h('span', {class: 'lk-ic' + (it.icon === 'soundcloud' ? ' sc' : '')}, icon(it.icon)),
   h('span', {class: 'lk-t'},
     h('span', {class: 'lk-t1'}, h('span', {class: 'lk-title'}, it.title), it.tag ? h('span', {class: 'lk-tag'}, tr('Instrumental')) : null),
     it.sub ? h('span', {class: 'lk-t2'}, it.sub) : null),

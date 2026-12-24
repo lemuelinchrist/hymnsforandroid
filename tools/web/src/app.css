@@ -514,6 +514,7 @@ body:not(.ready) .topbar .searchbox, body:not(.ready) .hymnal-btn { visibility: 
 .lk-row.child { padding-left: 44px; min-height: 50px; border-top-style: dashed; }
 .lk-ic { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--hover); color: var(--g); }
 .lk-ic .icon svg { width: 16px; height: 16px; }
+.lk-ic.sc .icon svg { width: 18px; height: 18px; }   /* SoundCloud's mark is wide and low */
 .lk-row.child .lk-ic { width: 26px; height: 26px; }
 .lk-t { display: grid; min-width: 0; flex: 1; }
 .lk-t1 { display: flex; align-items: center; gap: 6px; min-width: 0; font-weight: 600; color: var(--ink); }
@@ -675,6 +676,16 @@ body.editing-chords .sc-player, body.piano-open .sc-player, body.piano-peek .sc-
   font-size: 14.5px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .sc-list li.now .sc-track { font-weight: 650; }
+/* a phone held upright: the credit line has a row of its own under the buttons, so the artist is not cut */
+@media (max-width: 559px) {
+  :root { --sc-h: 82px; }
+  .sc-main { flex-wrap: wrap; padding-bottom: 8px; }
+  .sc-who, .sc-text { display: contents; }
+  .sc-art { margin-right: 8px; }
+  .sc-info { flex: 1 1 0; }
+  .sc-t2 { order: 1; flex: 0 0 100%; }
+}
+@media (max-width: 359px) { .sc-art { display: none; } }
 @media print { .sc-player { display: none !important; } }
 /* room for the bar: under the page, and the docks, the back-to-hymn button and the toast move up (not while it has
    stepped aside for an editor: sheet.css makes room for that one) */

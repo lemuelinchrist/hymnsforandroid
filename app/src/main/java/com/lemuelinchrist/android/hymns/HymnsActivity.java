@@ -215,6 +215,7 @@ public class HymnsActivity extends AppCompatActivity implements OnLyricVisibleLi
             int widthDp = getResources().getConfiguration().screenWidthDp;
             lp.width = widthDp > 680 ? Math.round(SoundCloudBar.MAX_WIDTH_DP * density) : ViewGroup.LayoutParams.MATCH_PARENT;
             bar.setLayoutParams(lp);
+            if (soundCloudBar != null) soundCloudBar.placeCredit(widthDp);
         }
         int barRoom = soundCloudBarHeight > 0 ? soundCloudBarHeight + gap : 0;
         View pages = findViewById(R.id.hymn_fragment_viewpager);

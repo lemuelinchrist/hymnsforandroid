@@ -178,7 +178,7 @@ public class LinksSection extends ContentComponent<View> {
     private Item item(Recording r, String language, String tuneId) {
         Item item = new Item();
         item.icon = r.instrumental ? R.drawable.ic_set_note
-                : "soundcloud".equals(r.kind) ? R.drawable.ic_queue_music_white_48dp : R.drawable.ic_play_arrow_white_48dp;
+                : "soundcloud".equals(r.kind) ? R.drawable.ic_set_soundcloud : R.drawable.ic_play_arrow_white_48dp;
         item.title = language == null ? r.title() : context.getString(R.string.links_language_label, language, r.title());
         item.sub = r.subtitle();
         if (tuneId != null) item.sub = item.sub == null ? tuneId : tuneId + " · " + item.sub;

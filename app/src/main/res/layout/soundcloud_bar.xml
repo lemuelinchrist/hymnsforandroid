@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The SoundCloud bar (content/soundcloud/SoundCloudBar): at the bottom of the hymn screen while a queue of SoundCloud
      recordings plays. A thin progress edge; the artwork, the hymn and title (a tap opens the queue), the credit line
-     (SoundCloud and the artist, both links); Previous, Play/Pause, Next, Close. -->
+     (SoundCloud and the artist, both links; on a phone held upright SoundCloudBar.placeCredit gives it a row of its own
+     under the buttons); Previous, Play/Pause, Next, Close. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
         android:id="@+id/soundcloudBar"
         android:layout_width="match_parent"
@@ -36,6 +37,7 @@
                 android:importantForAccessibility="no"
                 android:visibility="gone"/>
         <LinearLayout
+                android:id="@+id/soundcloudText"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
