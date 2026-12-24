@@ -3,7 +3,7 @@ BEGIN TRANSACTION;
 CREATE TABLE SEQUENCE (SEQ_NAME VARCHAR(50) NOT NULL, SEQ_COUNT NUMBER(19), PRIMARY KEY (SEQ_NAME));
 INSERT INTO SEQUENCE VALUES('SEQ_GEN',X'3530');
 INSERT INTO SEQUENCE VALUES('stanza',434970);
-INSERT INTO SEQUENCE VALUES('link',186156);
+INSERT INTO SEQUENCE VALUES('link',186157);
 INSERT INTO SEQUENCE VALUES('related',X'36323439');
 CREATE TABLE IF NOT EXISTS "hymns" (
 	 "_id" VARCHAR NOT NULL,
@@ -120880,6 +120880,7 @@ INSERT INTO link VALUES(186153,'E673','soundcloud','Loving the Lord (Sweet Hour)
 INSERT INTO link VALUES(186154,'E1018','soundcloud','Loving the Lord (Loch Lomond)','https://soundcloud.com/loving-the-lord/03-come-to-the-light-hymn-1018-alternate-tune-3',1,'And the Light Shines (Remastered 2023 Edition)',NULL,NULL,'Come to the Light (Remastered 2023 Edition)');
 INSERT INTO link VALUES(186155,'E1018','soundcloud','Arlington Students','https://soundcloud.com/hymnstream/the-whole-world-was-lost',2,'Arlington Students',NULL,NULL,'The Whole World was Lost');
 INSERT INTO link VALUES(186156,'E152','soundcloud','Saints'' Singing (Hyfrydol)','https://soundcloud.com/hymnstream/o-how-deep',5,'O How Deep and How Far Reaching',NULL,NULL,'O How Deep');
+INSERT INTO link VALUES(186157,'121234321254332121','soundcloud',NULL,'https://soundcloud.com/hymnstream/o-how-deep-instr',1,'O How Deep and How Far Reaching',1,NULL,'O How Deep (Instr.)');
 CREATE TABLE IF NOT EXISTS "hymn_tunes" (
     "hymn_id" TEXT NOT NULL,
     "sheet" TEXT NOT NULL,
