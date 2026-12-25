@@ -22,11 +22,12 @@ def main(mei, hymn, parent, title, hands=None):
     par = (SHEETS / f'{parent}.mei').read_text(encoding='utf-8')
     sub = re.search(r'<title type="subordinate">.*?</title>', par).group(0)
     number = re.search(r'<identifier type="number">(.*?)</identifier>', par).group(1)
+    order = re.search(r'<identifier type="playOrder">.*?</identifier>', s)   # the order the bars are played in, from the editor's sheet
     head = ('<meiHead><fileDesc><titleStmt><title type="main">%s</title>\n%s\n</titleStmt><pubStmt><identifier type="hymn">%s'
             '</identifier><identifier type="number">%s</identifier><identifier type="source">Hymns For Android</identifier>%s'
             '</pubStmt></fileDesc></meiHead>'
             % (title.replace('&', '&amp;'), sub, hymn, number,
-               '<identifier type="hands">%s</identifier>' % hands if hands else ''))
+               ('<identifier type="hands">%s</identifier>' % hands if hands else '') + (order.group(0) if order else '')))
     s = re.sub(r'<meiHead>.*?</meiHead>', head, s, flags=re.S)
     s = re.sub(r'\s*<back>.*?</back>', '', s, flags=re.S)
     back = re.search(r'<back>.*?</back>', par, flags=re.S)

@@ -507,8 +507,10 @@ export async function tuneTempo(url) {
 // The notes are made from the sheet itself (piano.js scoreOf), not read from a MIDI file, so it is the sheet as shown:
 // its key, its chords and the piano part. Notes are made 2.5 s ahead; the sheet's own elements light up from a
 // frame loop that reads the audio clock.
-//   score: {events: [{q, d, note, vel, hand, ids}], length}  (q and d in quarter notes)
+//   score: {events: [{q, d, note, vel, hand, ids}], length, clock}  (q and d in quarter notes; clock: music.js tempoClock, only
+//     when the tempo changes on the way: `bpm` is then the tempo it starts with, and the rest changes with it)
 //   o: {from, bpm, speed, loop, mute: {m, f, l, c: true}, onFrame(q, ids), onEnd()}
+const EVEN = {at: (q) => q, place: (x) => x, speed: () => 1};
 export function playScore(score, o) {
   stop();
   started();
@@ -519,7 +521,7 @@ export function playScore(score, o) {
   const merged = o.loop && score.loop;                    // round again, the first bar over the last (see piano.js loopMerge)
   const full = Math.max(0.25, score.length), from = Math.max(0, Math.min(o.from || 0, merged ? score.loop.lapLen - 0.25 : full - 0.25));
   const lapLen = merged ? score.loop.lapLen : o.loop ? full + (score.loopGap || 0) : full;   // round again, an upbeat's missing beats are a rest first
-  const mute = o.mute || {};
+  const mute = o.mute || {}, clock = score.clock || EVEN, x0 = clock.at(from), lapX = clock.at(lapLen);   // x: quarter notes at the starting tempo
   const evs = (merged ? score.loop.first : score.events).filter((e) => !mute[e.hand]);
   const steady = merged ? score.loop.steady.filter((e) => !mute[e.hand]) : evs;   // the events of every lap after the first
   let first = 0;
@@ -529,8 +531,8 @@ export function playScore(score, o) {
   let list = evs, i = first, laps = 0, stopped = false, timer = null, raf = 0, shown = '';
   const position = () => {
     if (!t0Ref.started) return from;
-    const q = (c.currentTime - t0Ref.t0) / spq;
-    return q < 0 ? from : o.loop ? (from + q) % lapLen : Math.min(score.length, from + q);
+    const x = (c.currentTime - t0Ref.t0) / spq;
+    return x < 0 ? from : o.loop ? clock.place((x0 + x) % lapX) : Math.min(score.length, clock.place(x0 + x));
   };
   const finish = () => control.stop();
   const tick = () => {
@@ -539,18 +541,18 @@ export function playScore(score, o) {
     for (;;) {
       if (i >= list.length) {
         if (!o.loop || !evs.length) break;
-        if (t0Ref.t0 + ((laps + 1) * lapLen - from) * spq > horizon) break;
+        if (t0Ref.t0 + ((laps + 1) * lapX - x0) * spq > horizon) break;
         laps++; i = 0; list = steady; continue;
       }
-      const e = list[i], when = t0Ref.t0 + (laps * lapLen + e.q - from) * spq + (e.off || 0);
+      const e = list[i], when = t0Ref.t0 + (laps * lapX + clock.at(e.q) - x0) * spq + (e.off || 0);
       if (when > horizon) break;
       i++;
       if (when < c.currentTime - 0.3) continue;         // the page was suspended: skip what is long past
-      const osc = playAny(c, out, {note: e.note, vel: e.vel, inst: e.inst, mute: e.mute, pluck: e.pluck, tone: e.tone, dur: Math.max(0.08, e.d * spq * 0.97)}, Math.max(when, c.currentTime));
+      const osc = playAny(c, out, {note: e.note, vel: e.vel, inst: e.inst, mute: e.mute, pluck: e.pluck, tone: e.tone, dur: Math.max(0.08, (clock.at(e.q + e.d) - clock.at(e.q)) * spq * 0.97)}, Math.max(when, c.currentTime));
       oscs.add(osc);
       osc.onended = () => oscs.delete(osc);
     }
-    if (!o.loop && c.currentTime > t0Ref.t0 + (full - from) * spq + 0.4) { finish(); return; }
+    if (!o.loop && c.currentTime > t0Ref.t0 + (clock.at(full) - x0) * spq + 0.4) { finish(); return; }
     timer = setTimeout(tick, 200);
   };
   // The elements lit are those of the events that sound at q: the scan starts where the longest event could still sound
@@ -574,7 +576,7 @@ export function playScore(score, o) {
     if (o.barsOnly) { if (o.onFrame) o.onFrame(q, null); }
     else {
       const ids = new Set();
-      const l = merged && (from + (c.currentTime - t0Ref.t0) / spq) >= lapLen ? steady : evs;   // after the first lap the merged list sounds
+      const l = merged && (x0 + (c.currentTime - t0Ref.t0) / spq) >= lapX ? steady : evs;   // after the first lap the merged list sounds
       for (let k = firstNear(q, l); k < l.length; k++) { const e = l[k]; if (e.q > q) break; if (e.ids.length && q < e.q + Math.max(e.d, 0.25)) e.ids.forEach((id) => ids.add(id)); }
       const list = Array.from(ids), sig = list.join(',');
       if (o.onFrame) o.onFrame(q, sig !== shown ? list : null);
@@ -629,7 +631,7 @@ export async function renderScoreForTest(score, bpm, seconds = 10) {
 }
 
 // a score as a standard MIDI file (format 1: the melody and the notes added to it on one track, the left hand and the
-// chords on the other), at `bpm` quarter notes a minute
+// chords on the other), at `bpm` quarter notes a minute (a tempo that changes on the way is written there)
 export function toMidi(score, bpm, title = '') {
   const DIV = 480, bytes = [];
   const push = (...b) => b.forEach((x) => bytes.push(x & 0xff));
@@ -639,18 +641,20 @@ export function toMidi(score, bpm, title = '') {
     const t = [];
     const nm = text(name).slice(0, 100);
     vlq(0, t); t.push(0xff, 0x03, nm.length, ...nm);
-    if (tempo) { const us = Math.round(60e6 / bpm); vlq(0, t); t.push(0xff, 0x51, 3, (us >> 16) & 0xff, (us >> 8) & 0xff, us & 0xff); vlq(0, t); t.push(0xff, 0x58, 4, 4, 2, 24, 8); }
+    const usOf = (f) => { const us = Math.round(60e6 / (bpm * f)); return [0xff, 0x51, 3, (us >> 16) & 0xff, (us >> 8) & 0xff, us & 0xff]; };
+    if (tempo) { vlq(0, t); t.push(...usOf(1)); vlq(0, t); t.push(0xff, 0x58, 4, 4, 2, 24, 8); }
     vlq(0, t); t.push(0xc0 | ch, 0);                                  // acoustic grand piano
     const list = [];
-    const tps = bpm / 60 * DIV;
+    const tps = bpm / 60 * DIV, clock = score.clock || EVEN;
+    if (tempo) for (const p of score.tempos || []) list.push([Math.round(p.t * DIV), -1, ...usOf(p.f)]);
     for (const e of events) {
-      const shift = Math.round((e.off || 0) * tps);
+      const shift = Math.round((e.off || 0) * tps * clock.speed(e.q));
       const on = Math.max(0, Math.round(e.q * DIV) + shift), off = Math.max(on + 1, Math.round((e.q + e.d * 0.97) * DIV));
       list.push([on, 1, 0x90 | ch, e.note, Math.max(1, Math.min(127, e.vel))], [off, 0, 0x80 | ch, e.note, 0]);
     }
     list.sort((a, b) => a[0] - b[0] || a[1] - b[1]);                  // an off before an on at the same tick
     let at = 0;
-    for (const [tick, , st, n, v] of list) { vlq(tick - at, t); t.push(st, n, v); at = tick; }
+    for (const [tick, , ...msg] of list) { vlq(tick - at, t); t.push(...msg); at = tick; }
     vlq(0, t); t.push(0xff, 0x2f, 0);
     return t;
   };

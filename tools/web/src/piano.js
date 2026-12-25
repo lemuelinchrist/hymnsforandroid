@@ -162,7 +162,7 @@ function readBars(doc) {
   const measure = (m) => {
     const per = 16 / unit, nominal = Math.round(count * per), ka = keyAlter(fifths);
     let state = {};   // the accidentals written so far in the bar, per staff
-    const bar = {el: m, g, unit, count, fifths, nominal, beat: unit === 8 && count % 3 === 0 ? 6 : Math.max(1, Math.round(per)), notes: [], harms: []};
+    const bar = {el: m, g, unit, count, fifths, nominal, beat: unit === 8 && count % 3 === 0 ? 6 : Math.max(1, Math.round(per)), notes: [], harms: [], tempos: []};
     const par = m.parentNode;
     bar.ending = par && par.localName === 'ending' ? parseInt(par.getAttribute('n') || '1', 10) || 1 : 0;   // which ending the bar is in
     bar.rptstart = m.getAttribute('left') === 'rptstart';
@@ -205,6 +205,7 @@ function readBars(doc) {
     }
     bar.len = Math.round(end) || nominal;
     kids(m).forEach((c) => {
+      if (c.localName === 'tempo' && parseFloat(c.getAttribute('midi.bpm')) > 0) bar.tempos.push({t: g + (parseFloat(c.getAttribute('tstamp') || '1') - 1) * per, bpm: parseFloat(c.getAttribute('midi.bpm'))});
       if (c.localName === 'harm') bar.harms.push({g: g + (parseFloat(c.getAttribute('tstamp') || '1') - 1) * per, ch: c.textContent.trim(), el: c});
     });
     g += bar.len;
@@ -584,6 +585,11 @@ export function scoreOf(doc, choice, {hands = false, loop = false, voices = true
     });
     at += b.len;
   });
+  // a tempo that changes on the way (<tempo midi.bpm tstamp>), as times the sheet's own tempo, in the order played: the reader's
+  // tempo and speed then change every part alike
+  const sd = doc.getElementsByTagNameNS(MEI_NS, 'scoreDef')[0], ownBpm = sd ? parseFloat(sd.getAttribute('midi.bpm')) || 0 : 0;
+  const tempos = !ownBpm ? [] : M.tempoInOrder([].concat(...bars.map((b) => b.tempos)).map((c) => ({t: c.t, f: c.bpm / ownBpm})),
+    order.map((bi) => [bars[bi].g, bars[bi].g + bars[bi].len])).map((p) => ({t: p.t / 4, f: p.f}));
   // round again, the rest before an upbeat's return keeps sounding: the accompaniment goes on (see analyse)
   if (gapG > 0 && gapChord && gapChord.info) {
     const b0 = bars[0], gb = {g: bars[bars.length - 1].g + bars[bars.length - 1].len, len: gapG, nominal: b0.nominal, beat: b0.beat}, gi = bars.length;
@@ -628,6 +634,7 @@ export function scoreOf(doc, choice, {hands = false, loop = false, voices = true
     });
     Object.keys(idQ).forEach((id) => { idQ[id] += shiftAt(idQ[id]); });
     barAt.forEach((b) => { b.q += shiftAt(b.q); });
+    tempos.forEach((p) => { p.t += shiftAt(p.t); });
     at += waits.reduce((t, w) => t + w.extra, 0) * 4;
   }
   // a chord that goes on from one bar to the next is one sound
@@ -644,6 +651,7 @@ export function scoreOf(doc, choice, {hands = false, loop = false, voices = true
   const loopGap = A.gapG / 4;
   const score = {events: kept, length: at / 4, order, bars: bars.length, idQ, barAt, loopGap};
   if (barMoods.some(Boolean)) score.moods = barMoods;
+  if (tempos.length) { score.tempos = tempos; score.clock = M.tempoClock(tempos); }
   if (loop && !waits.length) {
     const merge = loopMerge(A, useParts, order);
     if (merge) applyLoopMerge(score, merge, useParts);

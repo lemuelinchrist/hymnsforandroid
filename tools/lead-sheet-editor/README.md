@@ -38,6 +38,10 @@ file may hold hand edits. The page draws with the app's own Verovio (`app/src/ma
   it, up to the first melisma note, which takes up the shift, so the words after that stay put; the note left behind
   becomes a melisma note of the word before (`M.shiftWords`; each verse on its own). The side panel has the chord
   builder and a card for each hand.
+- **Markers and tempo changes** sit on a note, as a chord does: choose the note and fill in **Marker** (a boxed word over the
+  sheet: Chorus, Stanza 2, Ending) or **Tempo** (the song goes at this ♩ from this note on, drawn as "♩ = 146"; the tempo at
+  the top is the one it starts with). They stay with their note when bars before it come or go; the **← / →** buttons beside
+  Marker move both to the note before or after, a deleted note hands them to the next one, and an empty box takes them away.
 - **The sheet** in the middle, the **side panel** on the right (the chosen note, the hands, notes between the editors).
 - **Bottom**: the player, then **the recording** as one bar across the whole width (play / pause, ▶ From this note,
   speed, Follow, **Go to this note**, and a long slider to jump anywhere in the song: grey lines are the places set by
@@ -305,6 +309,9 @@ sheet is shown: "Both hands", `tools/web/README.md`. It does not read `piano.mei
 | `tp` | `true` on the first of three notes: they are a triplet (a tuplet in the MEI, played evenly); the three's lengths add up to 4, 8 or 16 sixteenths and the page sets them |
 | `tie` | `true`: this note is the note before it held on (same pitch): drawn tied, not played again |
 | `ch`, `c`, `e` | chord symbol above the note; a comment; `true` to spell the note the other way (D♭ for C♯) |
+| `mark` | a marker over this note, a boxed word ("Chorus"), written as a `<dir>` |
+| `bpm` | the tempo (♩ a minute) from this note on, written as a `<tempo midi.bpm>`; both apps play it |
+| `dirs` | words over the sheet by bar number, `{"bar": 17, "beat": 1, "text": "D.S.", "box": true}`; the editor turns a boxed one over the start of a note into that note's `mark` when it opens the sheet |
 | `acc` | the left hand's pattern for the whole song: `{"pat": "1 5 8 5", "rate": 2, "low": 36, "pedal": true, "end": false, "style": "arp/open"}`. `pat` as in step 8; `rate` the length of a step in sixteenths (0 = one held step); `low` the lowest bass note (MIDI, 40 = E2 is the default: the bass is the first such note from there up; below it the sound is muddy and distorts); `end: false` plays the pattern to the end in place of a held last chord; `style` only tells the page which button to light. No `acc`: no left hand |
 | a note's `lh` | a pattern like `acc` that takes over from this note on; with `"for": "bar"` only to the end of this bar, with `"for": "chord"` to the end of the chord; `{"pat": ""}` is silence |
 | `rh` | notes added to the right hand: `{"add": 1, "on": "beat"}`. `add` 1 or 2 notes of the chord under the melody; `on` which notes get them: `"chord"` (where a chord starts), `"beat"` (on a beat, and long ones), `"long"` (two beats or more), `"all"` |

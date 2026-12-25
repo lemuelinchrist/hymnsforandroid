@@ -238,6 +238,9 @@
       var wl = canShiftWord(-1), wr = canShiftWord(1);
       document.querySelectorAll('button[data-act="wordleft"]').forEach(function (b) { b.disabled = !wl; });
       document.querySelectorAll('button[data-act="wordright"]').forEach(function (b) { b.disabled = !wr; });
+      if (document.activeElement !== $('mark')) $('mark').value = n.mark || '';
+      if (document.activeElement !== $('noteTempo')) $('noteTempo').value = n.bpm || '';
+      $('markLeft').disabled = !(n.mark || n.bpm) || sel <= 0; $('markRight').disabled = !(n.mark || n.bpm) || sel >= sheet.notes.length - 1;
       if (document.activeElement !== $('comment')) $('comment').value = n.c || '';
     }
     document.querySelectorAll('#durs button').forEach(function (bt) { bt.classList.toggle('on', many === 1 && +bt.dataset.d === n.d); });
@@ -446,21 +449,22 @@
   // sheet.sync: [[sixteenths from the first note, seconds in the recording], ...], places set by ear; between two of
   // them time runs evenly, outside them at the sheet's tempo.
   function unit() { return 60 / (sheet.tempo || 90) / 4; }
+  function clock() { return M.tempoClock(M.tempoInOrder(M.tempoChanges(sheet), [[0, M.total(sheet.notes)]])); }
   function syncPoints() {
     var a = (sheet.sync || []).filter(function (x) { return x && x.length === 2; }).slice().sort(function (x, y) { return x[0] - y[0]; });
     if (!a.length && hintStart != null) { var i = 0; while (i < sheet.notes.length - 1 && M.isRest(sheet.notes[i])) i++; a = [[timeOf(i, sheet.notes), hintStart]]; }
     return a.length ? a : [[0, 0]];
   }
   function secondsAt(t) {
-    var a = syncPoints(), u = unit();
-    if (a.length === 1) return a[0][1] + (t - a[0][0]) * u;
+    var a = syncPoints(), u = unit(), c = clock();
+    if (a.length === 1) return a[0][1] + (c.at(t) - c.at(a[0][0])) * u;
     var k = 0; while (k < a.length - 2 && t > a[k + 1][0]) k++;
     var x = a[k], y = a[k + 1], slope = y[0] > x[0] ? (y[1] - x[1]) / (y[0] - x[0]) : u;
     return x[1] + (t - x[0]) * slope;
   }
   function timeAt(sec) {
-    var a = syncPoints(), u = unit();
-    if (a.length === 1) return a[0][0] + (sec - a[0][1]) / u;
+    var a = syncPoints(), u = unit(), c = clock();
+    if (a.length === 1) return c.place(c.at(a[0][0]) + (sec - a[0][1]) / u);
     var k = 0; while (k < a.length - 2 && sec > a[k + 1][1]) k++;
     var x = a[k], y = a[k + 1], slope = y[1] > x[1] ? (y[0] - x[0]) / (y[1] - x[1]) : 1 / u;
     return x[0] + (sec - x[1]) * slope;
@@ -557,7 +561,7 @@
         else status('Not saved: ' + (r.j.error || r.code), 'warn');
       }).catch(function () { saving = false; dirty = true; status('Not saved: is the server running?', 'warn'); });
   }
-  function tidy(s) { s.time = s.time || [4, 4]; s.notes = M.fixTriplets(s.notes || []); s.pickup = s.pickup || 0; if (!Array.isArray(s.left) || !s.left.length) delete s.left; if (!Array.isArray(s.voice2) || !s.voice2.length) delete s.voice2; return s; }
+  function tidy(s) { s.time = s.time || [4, 4]; s.notes = M.fixTriplets(s.notes || []); s.pickup = s.pickup || 0; M.pinDirs(s); if (!Array.isArray(s.left) || !s.left.length) delete s.left; if (!Array.isArray(s.voice2) || !s.voice2.length) delete s.voice2; return s; }
   function load(keepSel, why) {
     return fetch('/api/sheet' + q()).then(function (r) { return r.json(); }).then(function (j) {
       if (!j.sheet) { status(j.error || 'No sheet', 'warn'); return; }
@@ -601,7 +605,7 @@
   function stopPlay() { S.stop(); }
   var VOL = 0.3;   // the viewer's MIDI velocities as the editor's loudness (0..1)
   function startPlay(from, to, loop, quiet, ordered) {
-    var pl = M.playList(sheet, {ordered: !!ordered}), ev = [], tone = prefs.tone;
+    var pl = M.playList(sheet, {ordered: !!ordered}), ev = [], tone = prefs.tone, clk = M.tempoClock(pl.tempos);
     if (pl.ordered) {
       var bar = M.barLen(sheet), off0 = M.gridOff(sheet), pick = off0 > 0 ? bar - off0 : 0;
       var bi = pick && from < pick ? 0 : Math.floor((from + off0) / bar);
@@ -644,11 +648,11 @@
     }
     ev.sort(function (a, b) { return a.t - b.t; });
     $('play').textContent = '■ Stop'; $('play').classList.add('sounding');
-    S.play({events: ev, from: from, to: Math.max(from + 1, to), loop: loop, unit: unit() / prefs.speed,
+    S.play({events: ev, from: from, to: Math.max(from + 1, to), loop: loop, unit: unit() / prefs.speed, clock: clk,
       onEvent: function (e) {
         document.querySelectorAll('#music .playing.h' + e.hand).forEach(function (x) { x.classList.remove('playing', 'h' + e.hand); });
         els(e.hand, e.i).forEach(function (x) { x.classList.add('playing', 'h' + e.hand); });
-        if (prefs.keys) light(e.ps, e.d * unit() / prefs.speed * 900);
+        if (prefs.keys) light(e.ps, (clk.at(e.t + e.d) - clk.at(e.t)) * unit() / prefs.speed * 900);
       },
       onEnd: function () {
         document.querySelectorAll('#music .playing').forEach(function (x) { x.classList.remove('playing', 'hn', 'hv', 'hl'); });
@@ -698,6 +702,14 @@
     if ((n.ch || '') === v) return;
     edit(function () { if (v) n.ch = v; else delete n.ch; });
     if (v) { if (lh || rh) audition(); else beepChord(v); }
+  }
+  function noteField(key, v) {   // the marker or the tempo change on the chosen note; empty takes it away
+    var n = sheet && hand === 'n' && sheet.notes[sel]; if (!n || (n[key] || '') === (v || '')) return;
+    edit(function () { if (v) n[key] = v; else delete n[key]; });
+  }
+  function shiftMark(dir) {
+    if (!sheet || hand !== 'n' || !M.moveMark(copy(sheet.notes), sel, dir)) return;
+    edit(function () { M.moveMark(sheet.notes, sel, dir); sel = anchor = sel + dir; });
   }
   function editChordPart(fn) {
     var n = sheet && hand === 'n' && sheet.notes[sel]; if (!n) return;
@@ -861,6 +873,7 @@
           }
           first.w = w;
         }
+        M.handOn(L.slice(m0 + 1, m1 + 1), first);
         L.splice(m0 + 1, m1 - m0);
         sel = anchor = m0; head = -1;
       });
@@ -870,11 +883,13 @@
       edit(function () {
         var ps = n ? M.pitchesOf(n) : [];
         if (hand === 'l' && ns.length === 1 && head >= 0 && ps.length > 1) { ps.splice(head, 1); n.p = ps; head = -1; return; }   // one note of a chord
+        if (hand === 'n') M.handOn(ns, L[hi() + 1]);   // a marker or tempo change goes on to the next note
         L.splice(lo(), ns.length); sel = anchor = clamp(lo(), 0, Math.max(0, L.length - 1)); head = -1;
         if (hand === 'l' && !L.length) delete sheet.left;
         if (hand === 'v' && (!L.length || L.every(M.isRest))) { delete sheet.voice2; setHand('n'); sel = anchor = 0; }
       });
     }
+    else if (a === 'markleft') shiftMark(-1); else if (a === 'markright') shiftMark(1);
     else if (a === 'undo') { if (undo.length) { redo.push(JSON.stringify(sheet)); sheet = tidy(JSON.parse(undo.pop())); changed = {}; fields(); touch(); } }
     else if (a === 'redo') { if (redo.length) { undo.push(JSON.stringify(sheet)); sheet = tidy(JSON.parse(redo.pop())); changed = {}; fields(); touch(); } }
     else if (a === 'trup' || a === 'trdown') {
@@ -1026,6 +1041,8 @@
     headField('tempo', function (v) { sheet.tempo = clamp(+v || 90, 20, 320); }); headField('pickup', function (v) { sheet.pickup = Math.max(0, Math.round((+v || 0) * 2)); });
     $('message').addEventListener('change', function () { edit(function () { sheet.message = $('message').value; }); });
     $('chord').addEventListener('change', function () { setChordText($('chord').value); });
+    $('mark').addEventListener('change', function () { var v = $('mark').value.trim(); noteField('mark', v); });
+    $('noteTempo').addEventListener('change', function () { var v = parseInt($('noteTempo').value, 10); noteField('bpm', v ? clamp(v, 20, 320) : 0); });
     $('chordClear').addEventListener('click', function () { setChordText(''); });
     (function buildChordUi() {
       function mk(parent, label, fn, cls) {

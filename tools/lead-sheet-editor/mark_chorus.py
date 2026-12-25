@@ -12,11 +12,11 @@ tools/sheet-lyrics/align.py reads (C) to split a sheet's words into the stanza a
 The chorus is the hymn's chorus stanza (the first line of it, else first_chorus_line); a hymn without words of its own, such as a New
 Tune, has its parent's. Its first words (up to six) are looked for in the
 sheet's first verse; both markers go on the first note of the word where they are found, when that is the only place. A sheet that already
-has (C) but lacks the Chorus box gets the box added at its (C) note. Run it after adding or changing a sheet of ours."""
+has (C) but lacks the Chorus box gets the box added at its (C) note; a box with a number ("Chorus 1") is a Chorus box too. Run it after adding or changing a sheet of ours."""
 import html, os, re, sqlite3, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 MEI = os.path.join(ROOT, 'app/src/main/assets/sheetMei')
-CHORUS_DIR_RE = re.compile(r'<dir\b[^>]*>(?:<rend\b[^>]*>)?\s*Chorus\s*(?:</rend>)?</dir>', re.I)
+CHORUS_DIR_RE = re.compile(r'<dir\b[^>]*>(?:<rend\b[^>]*>)?\s*Chorus(?:\s*\d+)?\s*(?:</rend>)?</dir>', re.I)
 
 def norm(s): return re.sub(r'[^a-z0-9]', '', html.unescape(s).lower())
 

@@ -245,6 +245,70 @@
     return true;
   }
 
+  // ---- markers ("Chorus") and tempo changes sit on a note (n.mark, n.bpm), so they go with it when notes before it change
+  // The notes that go away hand theirs to `to` (the note that takes their place), unless it has its own.
+  function handOn(gone, to) {
+    if (!to) return;
+    var mark = to.mark, bpm = to.bpm;
+    gone.forEach(function (n) { if (n !== to) { if (!to.mark && n.mark) mark = n.mark; if (!to.bpm && n.bpm) bpm = n.bpm; } });
+    if (mark) to.mark = mark; if (bpm) to.bpm = bpm;
+  }
+  // Moves the marker and the tempo change of note i to the note before or after (dir -1, 1); one that is there changes places.
+  function moveMark(notes, i, dir) {
+    var a = notes[i], b = notes[i + dir];
+    if (!a || !b || !(a.mark || a.bpm)) return false;
+    ['mark', 'bpm'].forEach(function (k) { var x = a[k], y = b[k]; if (y) a[k] = y; else delete a[k]; if (x) b[k] = x; else delete b[k]; });
+    return true;
+  }
+  // An older sheet has its markers by bar number (sheet.dirs), which stay behind when bars come or go: a boxed one over the
+  // start of a note goes onto that note. The others ("D.S.") stay as they are.
+  function pinDirs(sheet) {
+    if (!Array.isArray(sheet.dirs)) return sheet;
+    var on = onsets(sheet.notes), bar = barLen(sheet), off = gridOff(sheet), per = 16 / sheet.time[1];
+    sheet.dirs = sheet.dirs.filter(function (d) {
+      if (!d.box || (d.place && d.place !== 'above')) return true;
+      var t = (d.bar - 1) * bar + ((d.beat == null ? 1 : d.beat) - 1) * per + (d.bar === 1 ? off : 0) - off, i = on.indexOf(t);
+      if (i < 0 || i >= sheet.notes.length || sheet.notes[i].mark) return true;
+      sheet.notes[i].mark = d.text; return false;
+    });
+    if (!sheet.dirs.length) delete sheet.dirs;
+    return sheet;
+  }
+  // Tempo changes as they come in playing order: changes [{t, f}] in the written order (f: how many times the sheet's own tempo),
+  // ranges [[from, to]] the bars as they are played -> [{t, f}] in playing time. A bar has its written tempo however it is reached.
+  function tempoInOrder(changes, ranges) {
+    var out = [], at = 0, cur = 1;
+    function set(t, f) { if (f !== cur) { out.push({t: t, f: f}); cur = f; } }
+    if (changes.length) ranges.forEach(function (r) {
+      var f = 1;
+      changes.forEach(function (c) { if (c.t <= r[0] + 1e-6) f = c.f; });
+      set(at, f);
+      changes.forEach(function (c) { if (c.t > r[0] + 1e-6 && c.t < r[1] - 1e-6) set(at + c.t - r[0], c.f); });
+      at += r[1] - r[0];
+    });
+    return out;
+  }
+  // The clock of a sheet whose tempo changes: at(t) is the time that has gone by at place t, counted in the sheet's own tempo
+  // (twice as fast: half as much), and place(x) the way back. With no changes both give what they get.
+  function tempoClock(points) {
+    var seg = [{t: 0, x: 0, f: 1}];
+    (points || []).forEach(function (p) {
+      var l = seg[seg.length - 1], x = l.x + (p.t - l.t) / l.f;
+      if (p.t <= l.t + 1e-9) l.f = p.f; else seg.push({t: p.t, x: x, f: p.f});
+    });
+    function find(k, v) { var i = seg.length - 1; while (i > 0 && seg[i][k] > v) i--; return seg[i]; }
+    return {
+      at: function (t) { var s = find('t', t); return s.x + (t - s.t) / s.f; },
+      place: function (x) { var s = find('x', x); return s.t + (x - s.x) * s.f; },
+      speed: function (t) { return find('t', t).f; }
+    };
+  }
+  function tempoChanges(sheet) {
+    var on = onsets(sheet.notes), base = sheet.tempo || 90, out = [];
+    sheet.notes.forEach(function (n, i) { if (n.bpm) out.push({t: on[i], f: n.bpm / base}); });
+    return out;
+  }
+
   // Scale all note lengths in a sheet by 2 (augmentation) or 0.5 (diminution), adjusting tempo, upbeat and sync.
   // Returns {ok: true, warn?: string} after mutating sheet, or {ok: false, reason: string} leaving sheet untouched.
   function scaleDurations(sheet, factor) {
@@ -310,6 +374,7 @@
     if (rLeft) sheet.left = rLeft.events;
     sheet.pickup = Math.round(p0 * factor) % bar;
     sheet.tempo = Math.max(20, Math.min(320, Math.round((sheet.tempo || 90) * factor)));
+    sheet.notes.forEach(function (n) { if (n.bpm) n.bpm = Math.max(20, Math.min(320, Math.round(n.bpm * factor))); });
     if (Array.isArray(sheet.sync)) sheet.sync = sheet.sync.map(function (x) { return [Math.round(x[0] * factor), x[1]]; });
     var hasBarMeta = (sheet.bars && Object.keys(sheet.bars).length) || (sheet.dirs && sheet.dirs.length);
     return {ok: true, warn: hasBarMeta ? 'Note lengths scaled — check repeat barlines and directions' : ''};
@@ -1687,6 +1752,11 @@
         }
         if (o.lead && !o.voice2 && it.idx >= 0 && piecesOf[it.idx][0] === it.id && events[it.idx].ch)
           extra += '<harm staff="1" place="above" tstamp="' + (1 + (it.pos - (bar - b.len)) / (16 / sheet.time[1])) + '">' + esc(symbolic(events[it.idx].ch)) + '</harm>';   // as the app's sheets (tools/hymn-midi reads tstamp)
+        if (o.lead && !o.voice2 && it.idx >= 0 && piecesOf[it.idx][0] === it.id && (events[it.idx].mark || events[it.idx].bpm)) {
+          var ts = ' tstamp="' + (1 + (it.pos - (bar - b.len)) / (16 / sheet.time[1])) + '"', ev = events[it.idx];
+          if (ev.mark) extra += '<dir staff="1" place="above"' + ts + '><rend rend="box" fontweight="bold">' + esc(ev.mark) + '</rend></dir>';
+          if (ev.bpm) extra += '<tempo staff="1" place="above"' + ts + ' midi.bpm="' + ev.bpm + '"><rend glyph.auth="smufl">\uE1D5</rend> = ' + ev.bpm + '</tempo>';
+        }
         if (open && beamable && !withNext) { layer += '</beam>'; open = false; }
         if (it.tp === 3) layer += (it.v < 4 && b.items.slice(k - 2, k + 1).every(function (x) { return !x.rest; }) ? '</beam>' : '') + '</tuplet>';
       });
@@ -2295,17 +2365,18 @@
           });
           at += blen;
         });
-        return {guitar: guitar, mel: oMel, v2: oV2, fill: oFill, left: oLeft, pad: oPad, total: at, ordered: true, barStarts: barStarts, order: ord};
+        return {guitar: guitar, mel: oMel, v2: oV2, fill: oFill, left: oLeft, pad: oPad, total: at, tempos: tempoInOrder(tempoChanges(sheet), ord.map(bRange)), ordered: true, barStarts: barStarts, order: ord};
       }
     }
-    return {guitar: guitar, mel: mel, v2: v2, fill: fill, left: left, pad: pad, total: tot};
+    return {guitar: guitar, mel: mel, v2: v2, fill: fill, left: left, pad: pad, total: tot, tempos: tempoInOrder(tempoChanges(sheet), [[0, tot]])};
   }
 
   return {clearLow: clearLow, guitarShape: guitarShape, symbolic: symbolic, KEYS: KEYS, PC: PC, DUR: DUR, DUR_BUTTONS: DUR_BUTTONS, ROOTS: ROOTS, QUALITIES: QUALITIES, FLAT_NAMES: FLAT_NAMES, SHARP_NAMES: SHARP_NAMES,
     mod12: mod12, esc: esc, len: len, isRest: isRest, pitchesOf: pitchesOf, samePitches: samePitches,
     splitChord: splitChord, composeChord: composeChord, trChord: trChord, chordInfo: chordInfo, chordPitches: chordPitches,
     tonicPc: tonicPc, fifths: fifths, keyAlter: keyAlter, scalePcs: scalePcs, spell: spell, spellInChord: spellInChord, noteName: noteName, keyChords: keyChords,
-    barLen: barLen, beatLen: beatLen, gridOff: gridOff, meter: meter, onsets: onsets, total: total, tied: tied, splitNote: splitNote, scaleDurations: scaleDurations, pieces: pieces, layout: layout,
+    barLen: barLen, beatLen: beatLen, gridOff: gridOff, meter: meter, onsets: onsets, total: total, tied: tied, splitNote: splitNote, scaleDurations: scaleDurations,
+    handOn: handOn, moveMark: moveMark, pinDirs: pinDirs, tempoChanges: tempoChanges, tempoInOrder: tempoInOrder, tempoClock: tempoClock, pieces: pieces, layout: layout,
     chordSpans: chordSpans, chordFit: chordFit, parsePattern: parsePattern, patternText: patternText, voicing: voicing, styles: styles,
     findStyle: findStyle, styleName: styleName, rightHand: rightHand, fillUnder: fillUnder, chordsOnBeat: chordsOnBeat,
     accompany: accompany, accompanyOn: accompanyOn, barMei: barMei, leftHand: leftHand, sliceEvents: sliceEvents, replaceRange: replaceRange,

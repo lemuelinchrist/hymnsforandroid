@@ -687,6 +687,32 @@ const verovio = require(vfile);
       [66, 8], [69, 16], [64, 24], [66, 8], [69, 16], [64, 24], [66, 8], [69, 16]
     ]);
   });
+  test('markers and tempo changes sit on their note: they move with it, are written into the sheet and set the clock', () => {
+    const make = () => ({key: 'C', mode: 'major', time: [4, 4], tempo: 90, pickup: 4, notes: [
+      {p: 60, d: 4, w: ['a']}, {p: 62, d: 16, w: ['b']}, {p: 64, d: 8, w: ['c']}, {p: 65, d: 8, w: ['d'], mark: 'Chorus', bpm: 180}, {p: 67, d: 16, w: ['e'], bpm: 90}]});
+    const s = make(), mei = M.toMei(s), bar3 = mei.split('<measure ')[3];
+    assert.ok(bar3.includes('tstamp="3"><rend rend="box" fontweight="bold">Chorus</rend></dir>'), 'the marker is over its note, in bar 3 beat 3');
+    assert.ok(/<tempo [^>]*tstamp="3" midi.bpm="180">/.test(bar3) && tk.loadData(mei), 'the tempo change too, and Verovio reads it');
+    s.notes.splice(1, 1);
+    assert.ok(M.toMei(s).split('<measure ')[2].includes('Chorus'), 'a bar taken out before it: it goes along');
+    // the clock: 28 sixteenths at 90, 8 at 180 (half as long), then 90 again
+    const pl = M.playList(make()), c = M.tempoClock(pl.tempos);
+    assert.deepStrictEqual(pl.tempos, [{t: 28, f: 2}, {t: 36, f: 1}]);
+    assert.deepStrictEqual([0, 28, 32, 36, 40].map(c.at), [0, 28, 30, 32, 36]);
+    [0, 13, 29, 35, 50].forEach(t => assert.ok(Math.abs(c.place(c.at(t)) - t) < 1e-9));
+    assert.deepStrictEqual(M.playList({key: 'C', time: [4, 4], notes: [{p: 60, d: 16}]}).tempos, [], 'no change, no clock');
+    // a bar keeps its own tempo when a repeat comes back to it
+    const r = make(); r.pickup = 0; r.notes = [{p: 60, d: 16}, {p: 62, d: 16, bpm: 180}, {p: 64, d: 16}]; r.bars = {2: {rptend: true}};
+    assert.deepStrictEqual(M.playList(r, {ordered: true}).tempos, [{t: 16, f: 2}, {t: 32, f: 1}, {t: 48, f: 2}]);
+    // deleting and joining notes, moving, doubling, and an older sheet's markers by bar number
+    const d = make().notes; M.handOn([d[3]], d[4]); assert.deepStrictEqual([d[4].mark, d[4].bpm], ['Chorus', 90], 'the next note takes the marker, and keeps its own tempo');
+    const m = make().notes; assert.ok(M.moveMark(m, 3, -1)); assert.deepStrictEqual([m[2].mark, m[2].bpm, m[3].mark, m[3].bpm], ['Chorus', 180, undefined, undefined]);
+    assert.ok(!M.moveMark(m, 0, -1) && !M.moveMark(m, 1, 1));
+    const x = make(); M.scaleDurations(x, 2); assert.deepStrictEqual(x.notes.filter(n => n.bpm).map(n => n.bpm), [320, 180]); assert.strictEqual(x.notes.filter(n => n.mark).length, 1);
+    const o = make(); delete o.notes[3].mark; o.dirs = [{bar: 3, beat: 3, text: 'Chorus', box: true}, {bar: 1, beat: 1, text: 'Verse', box: true}, {bar: 3, beat: 2, text: 'Bridge', box: true}, {bar: 3, beat: 3, text: 'D.S.'}];
+    M.pinDirs(o);
+    assert.deepStrictEqual([o.notes[3].mark, o.notes[0].mark, o.dirs.map(q => q.text)], ['Chorus', 'Verse', ['Bridge', 'D.S.']]);
+  });
   test('scaleDurations: double (augmentation) and halve (diminution) with triplets, pickup, sync, voice2, left', () => {
     const base = {
       title: 'Aug Test', key: 'Eb', mode: 'major', time: [4, 4], tempo: 81, pickup: 8,

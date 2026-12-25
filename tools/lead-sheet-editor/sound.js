@@ -174,7 +174,8 @@
   }
 
   // play({events, from, to, unit, loop, onEvent, onEnd}): events are [{t, d, fire(when, seconds)}] with t and d in
-  // sixteenths, sorted by t; unit is the length of a sixteenth in seconds. onEvent(event) is called when one sounds.
+  // sixteenths, sorted by t; unit is the length of a sixteenth in seconds; clock (music.js tempoClock) is for a sheet whose
+  // tempo changes on the way. onEvent(event) is called when one sounds.
   var run = null;
   function stop(quiet) {
     if (!run) return;
@@ -183,7 +184,8 @@
   }
   function play(o) {
     stop(true); ctx();
-    var r = run = {marks: [], onEnd: o.onEnd}, events = o.events, span = Math.max(1, o.to - o.from);
+    var clock = o.clock || {at: function (t) { return t; }}, x0 = clock.at(o.from);
+    var r = run = {marks: [], onEnd: o.onEnd}, events = o.events, span = clock.at(Math.max(o.from + 1, o.to)) - x0;
     var base = 0, lap = 0, k = 0;
     while (k < events.length && events[k].t < o.from) k++;
     var first = k;
@@ -197,9 +199,9 @@
           if (lapEnd > horizon) return;
           lap++; k = first; if (first >= events.length || events[first].t >= o.to) return;
         }
-        var e = events[k], when = base + (lap * span + e.t - o.from) * o.unit;
+        var e = events[k], when = base + (lap * span + clock.at(e.t) - x0) * o.unit;
         if (when > horizon) return;
-        e.fire(Math.max(when, ac.currentTime), Math.min(e.d, o.to - e.t) * o.unit);
+        e.fire(Math.max(when, ac.currentTime), (clock.at(Math.min(e.t + e.d, o.to)) - clock.at(e.t)) * o.unit);
         if (o.onEvent && e.show) (function (ev) { r.marks.push(setTimeout(function () { if (run === r) o.onEvent(ev); }, Math.max(0, (when - ac.currentTime) * 1000))); })(e);
         k++;
       }

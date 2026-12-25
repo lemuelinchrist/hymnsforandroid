@@ -53,7 +53,7 @@ for id in [a for a in sys.argv[1:] if a!='--check']:
             m=[i for i,l in enumerate(ex) if l==lab]
             if m: lgs.append((m[0],exx[m[0]])); continue
             label=lab
-        lines=[esc(re.sub('<[^>]*>','',l).strip()) for l in tx.split('<br/>')]
+        lines=[esc(html.unescape(re.sub('<[^>]*>','',l)).strip()) for l in tx.split('<br/>')]
         lines=[l for l in lines if l]
         lgs.append((None,f'<lg label="{label}">'+''.join(f'<l>{l}</l>' for l in lines)+'</lg>'))
         added.append(label)

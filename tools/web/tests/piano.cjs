@@ -169,6 +169,22 @@ async function ui(page) {
     assert(r.n > 0 && r.extra >= 1 * r.n * 0.5 && r.held.length > 0 && r.held.every((d, i) => d > r.plain[i] + 0.99) && r.ordered && r.unflaggedSame, 'longer by the waits, the note held: ' + JSON.stringify(r));
     assert(r.extra3 > r.extra && r.held3.every((d, i) => d >= r.held[i] - 1e-9) && r.held3.some((d, i) => d > r.held[i] + 0.5), 'requiredFermata 3: the held notes last three times as long: ' + JSON.stringify(r));
   });
+  await test('a sheet whose tempo changes on the way: the notes after it come faster, at any speed, and the MIDI file has it', async () => {
+    const r = await page.evaluate(async () => {
+      const {scoreOf, DEFAULT} = await import('./piano.js'), {toMidi} = await import('./player.js'), {fetchGzJson} = await import('./files.js');
+      const v = await (await fetch('data/version.json')).json(), text = (await fetchGzJson(v.sheets.BF)).BF609;
+      const doc = (t) => new DOMParser().parseFromString(t, 'application/xml'), own = parseFloat(/midi.bpm="([\d.]+)"/.exec(text)[1]);
+      let k = 0;
+      const faster = text.replace(/<\/measure>/g, (m) => (++k === 5 ? '<tempo staff="1" tstamp="1" midi.bpm="' + own * 2 + '">x</tempo>' : k === 9 ? '<tempo staff="1" tstamp="1" midi.bpm="' + own + '">x</tempo>' : '') + m);
+      const a = scoreOf(doc(text), DEFAULT, {hands: true}), b = scoreOf(doc(faster), DEFAULT, {hands: true});
+      const q5 = b.barAt.find((x) => x.bar === 5).q, q9 = b.barAt.find((x) => x.bar === 9).q, bytes = Array.from(toMidi(b, 100));
+      const set = []; bytes.forEach((x, i) => { if (x === 0xff && bytes[i + 1] === 0x51 && bytes[i + 2] === 3) set.push(Math.round(60e6 / (bytes[i + 3] * 65536 + bytes[i + 4] * 256 + bytes[i + 5]))); });
+      return {plain: !a.clock && !a.tempos, same: a.events.length === b.events.length && a.length === b.length, q5, q9, end: b.length, x: [q5, q9, b.length].map(b.clock.at), set};
+    });
+    assert(r.plain && r.same, 'a sheet without a change is as before, and the change moves no note: ' + JSON.stringify(r));
+    assert(Math.abs(r.x[0] - r.q5) < 1e-6 && Math.abs(r.x[1] - (r.q5 + (r.q9 - r.q5) / 2)) < 1e-6 && Math.abs(r.x[2] - (r.end - (r.q9 - r.q5) / 2)) < 1e-6, 'four bars in half the time: ' + JSON.stringify(r));
+    assert(r.set.slice(0, 3).join() === '100,200,100', 'the MIDI file changes tempo twice: ' + r.set);
+  });
   await test('a sheet that names a strum on the beat is strummed so whichever way a strum is picked', async () => {
     const r = await page.evaluate(async () => {
       const {scoreOf, strumChoice, presetChoice, PRESETS} = await import('./piano.js'), {jukeboxScore} = await import('./jukebox.js'), {fetchGzJson} = await import('./files.js');

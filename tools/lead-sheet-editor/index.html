@@ -105,6 +105,8 @@
         <div class="ce-row" id="ceQual"></div>
         <div class="ce-row" id="ceBass"></div>
       </div>
+      <div class="row lead-only"><label for="mark">Marker</label><input type="text" id="mark" placeholder="Chorus, Stanza 2, Ending" autocomplete="off" title="A boxed word over the sheet from this note on"><span class="seg"><button type="button" id="markLeft" data-act="markleft" title="Move the marker and tempo to the note before">←</button><button type="button" id="markRight" data-act="markright" title="Move the marker and tempo to the next note">→</button></span></div>
+      <div class="row lead-only"><label for="noteTempo">Tempo ♩</label><input type="number" id="noteTempo" min="20" max="320" placeholder="as before" title="The song goes at this tempo from this note on; empty: as before"><span class="tip">from this note on</span></div>
       <div class="row mel-only" id="commentRow"><label for="comment">Comment</label><input type="text" id="comment" placeholder="e.g. sounds too high"></div>
       <div class="keys mel-only">Words: <kbd>Space</kbd> next note, <kbd>-</kbd> the word goes on, empty = held from the note before.</div>
     </div>
