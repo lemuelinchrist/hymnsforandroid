@@ -55,6 +55,10 @@ import java.util.concurrent.CopyOnWriteArrayList;
 public final class SoundCloudPlayer {
     /** The longest queue made of an artist's recordings (for one with no album), the tapped one included. */
     public static final int MOST_OF_AN_ARTIST = 30;
+    /** How many tracks are loaded at once when playing a large SoundCloud account; the rest stay ready in the pool. */
+    public static final int ACCOUNT_BATCH_SIZE = 50;
+    /** When playback gets within this many tracks of the end of a batched queue, the next batch appends automatically. */
+    static final int AUTO_APPEND_THRESHOLD = 3;
     private static final String ORIGIN = "https://" + WebViewAssetLoader.DEFAULT_DOMAIN;
     private static final String PAGE = ORIGIN + "/assets/soundcloud/player.html";
     private static final String SOUNDCLOUD = "https://soundcloud.com/";
@@ -101,6 +105,7 @@ public final class SoundCloudPlayer {
     private final Runnable loadTimeout = this::unreachable;
 
     private List<Track> queue = new ArrayList<>();
+    private final List<Track> pool = new ArrayList<>();
     private int pos = -1;
     private String album = "", albumArtist = "";
     private boolean playing;
@@ -167,13 +172,77 @@ public final class SoundCloudPlayer {
         return result;
     }
 
-    /** Plays a queue from its first recording; album and artist name the queue. Call it on the main thread, from a tap. */
-    public void play(List<Track> tracks, String album, String artist) {
-        if (tracks.isEmpty() || saidOffline()) return;
-        queue = new ArrayList<>(tracks);
+    /**
+     * Builds a shuffled queue from {@code tracks}. When {@code firstUrl} is given, that track goes first (with
+     * {@code firstHymnId} first in its hymn list if present) and the remaining tracks follow in random order; otherwise
+     * the whole list is shuffled.
+     */
+    public static List<Track> shuffledQueue(List<Track> tracks, @Nullable String firstUrl, @Nullable String firstHymnId, Random random) {
+        if (tracks == null || tracks.isEmpty()) return new ArrayList<>();
+        if (firstUrl == null || firstUrl.isEmpty()) {
+            List<Track> copy = new ArrayList<>(tracks);
+            Collections.shuffle(copy, random);
+            return copy;
+        }
+        Track first = null;
+        List<Track> rest = new ArrayList<>();
+        for (Track t : tracks) {
+            if (first == null && t.url.equals(firstUrl)) first = t;
+            else rest.add(t);
+        }
+        List<Track> result = new ArrayList<>(tracks.size());
+        if (first != null) {
+            List<String> hymns = new ArrayList<>();
+            if (firstHymnId != null && !firstHymnId.isEmpty()) hymns.add(firstHymnId);
+            for (String h : first.hymns) if (!hymns.contains(h)) hymns.add(h);
+            result.add(new Track(first.url, hymns, first.title, first.artist));
+        }
+        Collections.shuffle(rest, random);
+        result.addAll(rest);
+        return result;
+    }
+
+    /** Plays a queue from its first recording; album and artist name the queue. Returns false if empty or offline. */
+    public boolean play(List<Track> tracks, String album, String artist) {
+        return playBatched(tracks, Integer.MAX_VALUE, album, artist);
+    }
+
+    /**
+     * Plays a queue in batches: loads up to {@code batchSize} tracks immediately and keeps the remainder in the pool
+     * for {@link #loadMore(int)} (and automatic append near the end of the loaded queue). Returns false if empty or offline.
+     */
+    public boolean playBatched(List<Track> tracks, int batchSize, String album, String artist) {
+        if (tracks == null || tracks.isEmpty() || saidOffline()) return false;
+        int take = Math.min(tracks.size(), Math.max(1, batchSize));
+        queue = new ArrayList<>(tracks.subList(0, take));
+        pool.clear();
+        if (take < tracks.size()) pool.addAll(tracks.subList(take, tracks.size()));
         this.album = album == null ? "" : album;
         this.albumArtist = artist == null ? "" : artist;
         playAt(0);
+        return true;
+    }
+
+    /** Moves up to {@code count} tracks from the remaining pool onto the end of the queue. Returns how many were added. */
+    public int loadMore(int count) {
+        if (pool.isEmpty() || count <= 0) return 0;
+        int take = Math.min(count, pool.size());
+        queue.addAll(pool.subList(0, take));
+        pool.subList(0, take).clear();
+        changed();
+        return take;
+    }
+
+    public int getRemainingCount() {
+        return pool.size();
+    }
+
+    public boolean hasMoreInPool() {
+        return !pool.isEmpty();
+    }
+
+    public int getTotalCount() {
+        return queue.size() + pool.size();
     }
 
     public void playAt(int index) {
@@ -185,6 +254,12 @@ public final class SoundCloudPlayer {
             return;
         }
         pos = index;
+        // Near the end of a batched account queue, pull the next batch automatically so playback keeps flowing.
+        if (!pool.isEmpty() && pos >= queue.size() - AUTO_APPEND_THRESHOLD) {
+            int take = Math.min(ACCOUNT_BATCH_SIZE, pool.size());
+            queue.addAll(pool.subList(0, take));
+            pool.subList(0, take).clear();
+        }
         playing = false;
         wanted = true;
         handler.removeCallbacks(loadTimeout);
@@ -249,6 +324,7 @@ public final class SoundCloudPlayer {
     public void close() {
         drop();
         queue = new ArrayList<>();
+        pool.clear();
         pos = -1;
         changed();
     }

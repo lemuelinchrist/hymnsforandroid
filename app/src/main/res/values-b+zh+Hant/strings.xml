@@ -165,6 +165,8 @@
     <string name="tab_search">搜尋</string>
     <string name="tab_favorites">收藏</string>
     <string name="tab_history">紀錄</string>
+    <string name="tab_recordings">錄音</string>
+    <string name="search_hint_recordings">搜尋專輯或帳號</string>
     <string name="browse_first_lines">首句</string>
     <string name="browse_subjects">類別</string>
     <string name="browse_authors">作者</string>
@@ -348,9 +350,38 @@
     <string name="soundcloud_show_queue">顯示播放清單</string>
     <string name="soundcloud_queue">播放清單</string>
     <string name="soundcloud_album_count">%1$s · %2$d</string>
+    <string name="soundcloud_album_count_text">%1$s · %2$s</string>
+    <string name="soundcloud_loaded_of_total">%1$d / %2$d</string>
+    <string name="soundcloud_load_more">載入更多 %1$d 首（尚餘 %2$d 首）</string>
     <string name="soundcloud_open_hymn">打開詩歌 %1$s</string>
     <string name="soundcloud_offline">SoundCloud 需要網路連線</string>
     <string name="soundcloud_error">無法播放這段錄音</string>
     <string name="soundcloud_unreachable">無法連上 SoundCloud。你有連上網路嗎？</string>
+
+    <!-- Recordings tab in Search (SoundCloud browse & search) -->
+    <string name="recordings_back">返回</string>
+    <string name="recordings_in_order">依序播放</string>
+    <string name="recordings_tab_albums">專輯 · %1$d</string>
+    <string name="recordings_tab_accounts">帳號 · %1$d</string>
+    <string name="recordings_sort_most">最多歌曲 ▾</string>
+    <string name="recordings_sort_az">A–Z ▾</string>
+    <string name="recordings_empty">目前沒有可用的 SoundCloud 錄音</string>
+    <string name="recordings_no_results">找不到符合的 SoundCloud 錄音</string>
+    <string name="recordings_meta_pair">%1$s · %2$s</string>
+    <string name="recordings_shuffle_album">隨機播放專輯（%1$d）</string>
+    <string name="recordings_shuffle_album_desc">隨機播放專輯 %1$s</string>
+    <string name="recordings_shuffle_account_desc">隨機播放帳號 %1$s</string>
+    <string name="recordings_shuffle_batch">隨機播放 %1$d / %2$d 首</string>
+    <string name="recordings_shuffle_all">隨機播放全部（%1$d）</string>
+    <string name="recordings_section_albums">專輯</string>
+    <string name="recordings_section_accounts">SoundCloud 帳號</string>
+    <string name="recordings_section_singles">單曲</string>
+    <string name="recordings_section_recordings">錄音</string>
+    <plurals name="recordings_song_count">
+        <item quantity="other">%1$d 首</item>
+    </plurals>
+    <plurals name="recordings_album_count">
+        <item quantity="other">%1$d 張專輯</item>
+    </plurals>
 
 </resources>

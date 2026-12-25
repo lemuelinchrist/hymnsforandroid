@@ -47,6 +47,7 @@ import com.lemuelinchrist.android.hymns.style.BookColors;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.concurrent.ExecutorService;
@@ -152,6 +153,40 @@ public class SoundCloudBar implements SoundCloudPlayer.Listener {
         int most = hasAlbum ? Integer.MAX_VALUE : SoundCloudPlayer.MOST_OF_AN_ARTIST;
         SoundCloudPlayer.get(context).play(SoundCloudPlayer.queueFor(url, hymnId, artist, others, most, new Random()),
                 album, artist);
+    }
+
+    /**
+     * Plays an entire SoundCloud album from the Recordings tab (shuffled by default, or in order), optionally starting
+     * from a tapped track. Returns the first hymn ID to open, or null if offline or empty.
+     */
+    public static String playAlbum(Context context, List<SoundCloudPlayer.Track> tracks, String album, String artist,
+                                   String startUrl, String startHymnId, boolean shuffle) {
+        if (tracks == null || tracks.isEmpty()) return null;
+        List<SoundCloudPlayer.Track> queue;
+        if (shuffle) {
+            queue = SoundCloudPlayer.shuffledQueue(tracks, startUrl, startHymnId, new Random());
+        } else {
+            queue = new ArrayList<>(tracks);
+        }
+        if (queue.isEmpty()) return null;
+        if (!SoundCloudPlayer.get(context).play(queue, album, artist)) return null;
+        return queue.get(0).firstHymn();
+    }
+
+    /**
+     * Plays a SoundCloud account's tracks in shuffled batches of {@link SoundCloudPlayer#ACCOUNT_BATCH_SIZE} (50),
+     * keeping the remaining tracks ready to load on demand or automatically near the end of the queue.
+     * Returns the first hymn ID to open, or null if offline or empty.
+     */
+    public static String playAccount(Context context, List<SoundCloudPlayer.Track> tracks, String accountTitle,
+                                     String startUrl, String startHymnId) {
+        if (tracks == null || tracks.isEmpty()) return null;
+        List<SoundCloudPlayer.Track> shuffled = SoundCloudPlayer.shuffledQueue(tracks, startUrl, startHymnId, new Random());
+        if (shuffled.isEmpty()) return null;
+        if (!SoundCloudPlayer.get(context).playBatched(shuffled, SoundCloudPlayer.ACCOUNT_BATCH_SIZE, "", accountTitle)) {
+            return null;
+        }
+        return shuffled.get(0).firstHymn();
     }
 
     /** A web address outside the app (the track or the artist on SoundCloud). */
@@ -302,12 +337,17 @@ public class SoundCloudBar implements SoundCloudPlayer.Listener {
         player.attach(queueWidget);   // a player made again (SoundCloud could not be reached before) is shown too
         queueList.removeAllViews();
         List<SoundCloudPlayer.Track> queue = player.getQueue();
-        // the album and who made it, or for an artist's recordings the artist
+        // the album and who made it, or for an artist's/account's recordings the artist/account
         String album = player.getAlbum(), artist = player.getAlbumArtist();
         String heading = !album.isEmpty() ? album : !artist.isEmpty() ? artist : player.getUser();
         queueName.setText(heading.isEmpty() ? activity.getString(R.string.soundcloud_queue) : heading);
-        queueCount.setText(album.isEmpty() || artist.isEmpty() ? String.valueOf(queue.size())
-                : activity.getString(R.string.soundcloud_album_count, artist, queue.size()));
+        int loaded = queue.size();
+        int total = player.getTotalCount();
+        String countText = player.hasMoreInPool()
+                ? activity.getString(R.string.soundcloud_loaded_of_total, loaded, total)
+                : String.valueOf(loaded);
+        queueCount.setText(album.isEmpty() || artist.isEmpty() ? countText
+                : activity.getString(R.string.soundcloud_album_count_text, artist, countText));
         int now = player.getPosition();
         int text = BookColors.color(activity, R.attr.hymnText);
         for (int i = 0; i < queue.size(); i++) {
@@ -358,6 +398,26 @@ public class SoundCloudBar implements SoundCloudPlayer.Listener {
             row.addView(name);
             row.setOnClickListener(v -> player.playAt(index));
             queueList.addView(row);
+        }
+        int remaining = player.getRemainingCount();
+        if (remaining > 0) {
+            int nextBatch = Math.min(SoundCloudPlayer.ACCOUNT_BATCH_SIZE, remaining);
+            TextView more = new TextView(activity);
+            more.setText(activity.getString(R.string.soundcloud_load_more, nextBatch, remaining));
+            more.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
+            more.setTypeface(Typeface.DEFAULT_BOLD);
+            HymnGroup curGroup = player.getCurrent() != null ? groupOf(player.getCurrent().firstHymn()) : null;
+            int accent = curGroup != null ? BookColors.accent(activity, curGroup) : ContextCompat.getColor(activity, R.color.choice_on);
+            more.setTextColor(accent);
+            more.setGravity(Gravity.CENTER);
+            more.setMinHeight(dp(44));
+            more.setBackgroundResource(R.drawable.link_more_bg);
+            LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            mlp.topMargin = dp(8);
+            mlp.bottomMargin = dp(4);
+            more.setLayoutParams(mlp);
+            more.setOnClickListener(v -> player.loadMore(SoundCloudPlayer.ACCOUNT_BATCH_SIZE));
+            queueList.addView(more);
         }
     }
 

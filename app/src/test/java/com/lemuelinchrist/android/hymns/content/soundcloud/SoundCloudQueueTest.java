@@ -95,4 +95,24 @@ public class SoundCloudQueueTest {
             assertFalse(String.valueOf(bad), SoundCloudPlayer.isOn(bad, "soundcloud.com"));
         }
     }
+
+    @Test
+    public void shuffledQueueCanStartFromAnyTrackOrShuffleAll() {
+        List<SoundCloudPlayer.Track> all = new ArrayList<>();
+        for (int i = 0; i < 20; i++) all.add(track("u" + i, "E" + i));
+
+        List<SoundCloudPlayer.Track> fromTrack = SoundCloudPlayer.shuffledQueue(all, "u7", "E7", new Random(3));
+        assertEquals(20, fromTrack.size());
+        assertEquals("u7", fromTrack.get(0).url);
+
+        Set<String> orders = new HashSet<>();
+        for (int seed = 0; seed < 5; seed++) {
+            List<SoundCloudPlayer.Track> shuf = SoundCloudPlayer.shuffledQueue(all, null, null, new Random(seed));
+            assertEquals(20, shuf.size());
+            StringBuilder sb = new StringBuilder();
+            for (SoundCloudPlayer.Track t : shuf) sb.append(t.url).append(',');
+            orders.add(sb.toString());
+        }
+        assertTrue("shuffles should vary", orders.size() > 1);
+    }
 }

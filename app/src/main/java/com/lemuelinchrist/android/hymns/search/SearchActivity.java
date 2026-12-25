@@ -11,6 +11,7 @@ import android.util.Log;
 import android.view.*;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.Toast;
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SearchView;
@@ -157,6 +158,16 @@ public class SearchActivity extends AppCompatActivity  {
             searchTab.onlyIn(extras.getString(EXTRA_COLUMN), words);
             startWords = words;
         }
+
+        // Back pops drill-down inside the Recordings tab before closing the search screen
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (popRecordingsDrillDown()) return;
+                setEnabled(false);
+                getOnBackPressedDispatcher().onBackPressed();
+            }
+        });
     }
 
 
@@ -164,6 +175,7 @@ public class SearchActivity extends AppCompatActivity  {
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
         if (id == android.R.id.home) {
+            if (popRecordingsDrillDown()) return true;
             setResult(RESULT_CANCELED, null);
             finish();
         } else if (id == R.id.searchHymns) {
@@ -174,10 +186,26 @@ public class SearchActivity extends AppCompatActivity  {
         return super.onOptionsItemSelected(item);
     }
 
+    private boolean popRecordingsDrillDown() {
+        TabFragment current = mSearchTabsPagerAdapter == null ? null : getCurrentTab();
+        return current instanceof RecordingsTabFragment && ((RecordingsTabFragment) current).popBack();
+    }
 
-    /** Hymn Numbers only takes numbers; the other tabs search words. */
+    /** Clears the search box and hides the keyboard (used when drilling into an item from search results). */
+    public void clearSearchQuery() {
+        if (searchBar != null) {
+            searchBar.setQuery("", false);
+            searchBar.clearFocus();
+        }
+        hideKeyboard();
+    }
+
+
+    /** Hymn Numbers takes numbers; Recordings searches albums and accounts; Search searches hymns. */
     private static int hintFor(TabFragment tab) {
-        return tab instanceof HymnNumberTabFragment ? R.string.search_hint_number : R.string.search_hint_text;
+        if (tab instanceof HymnNumberTabFragment) return R.string.search_hint_number;
+        if (tab instanceof RecordingsTabFragment) return R.string.search_hint_recordings;
+        return R.string.search_hint_text;
     }
 
     @Override
@@ -328,13 +356,13 @@ public class SearchActivity extends AppCompatActivity  {
      */
     public class SearchTabsPagerAdapter extends FragmentPagerAdapter {
         // indexed by position (getSearchTabIndex)
-        private final TabFragment[] tabs = new TabFragment[4];
+        private final TabFragment[] tabs = new TabFragment[5];
 
         public SearchTabsPagerAdapter(FragmentManager fm) {
             super(fm);
 
             for (TabFragment tab : new TabFragment[]{new HymnNumberTabFragment(), new SearchTabFragment(),
-                    new FavoritesTabFragment(), new HistoryTabFragment()}) {
+                    new FavoritesTabFragment(), new HistoryTabFragment(), new RecordingsTabFragment()}) {
                 tabs[tab.getSearchTabIndex()] = tab;
             }
         }
