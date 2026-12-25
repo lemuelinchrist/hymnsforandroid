@@ -9,7 +9,7 @@ The .ly files are generated (ly/README.md: a converter refresh rewrites them), s
 data in chord_edits/<id>.json, and `apply` puts them in again after a refresh. A bar is only changed when its chords are
 still the ones the edit was made on (`was`); otherwise it is reported and left alone.
 
-A lead sheet with chord levels (NS, CH, BF: Medium and Hard, tools/ns-polish) keeps its chords in tools/ns-polish/medium/<id>.txt, not
+A lead sheet with static chord levels (NS, CH: Medium and Hard, tools/ns-polish) keeps its chords in tools/ns-polish/medium/<id>.txt, not
 in the .ly (that has the original ones). Its edits are made on Medium, so they go into that file, which counts as hand-made from
 then on (`arrange_ns.py derive` leaves it alone), and from there into the sheet; the Hard chords stay as they are. A sheet with four
 voices is refused: its Medium chords are set with tools/classicHymnsMigration/tools/set_medium.py.

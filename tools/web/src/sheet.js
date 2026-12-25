@@ -11,6 +11,7 @@ import {host} from './host.js';
 import {tr} from './i18n.js';
 import {addPiano, isVoiced, melodyOnly, silentChords, spellOut} from './piano.js';
 import {simplifyBars} from './simplify.js';
+import {enrichBars} from './enrich.js';
 import {readJianpu, addJianpuRow, drawJianpuRow, renderJianpuView, drawArcs, keyText, meterText} from './jianpu.js';
 
 const MEI_NS = 'http://www.music-encoding.org/ns/mei';
@@ -314,6 +315,15 @@ function simplifyPlan(doc, level) {
   return res.map((chords, i) => (chords ? [i, chords] : null)).filter(Boolean);
 }
 
+// Live Hard: enrich Medium chords on a one-staff lead sheet; edited bars stay untouched.
+function enrichPlan(doc) {
+  const bars = scanBars(doc);
+  const edited = new Set();
+  bars.forEach((b, i) => { if (kids(b.el).some((c) => c.localName === 'harm' && c.getAttribute('type') === 'edit')) edited.add(i); });
+  const res = enrichBars(bars, edited);
+  return res.map((chords, i) => (chords ? [i, chords] : null)).filter(Boolean);
+}
+
 function applyPlan(doc, plan) {
   const measures = Array.from(mei(doc, 'measure'));
   for (const [i, chords] of plan) {
@@ -386,7 +396,10 @@ export function chordLevel(doc, level) {
     }
     return doc;
   }
-  if (!hasHard(doc)) return doc;
+  if (!hasHard(doc)) {
+    if (level === 'hard') applyPlan(doc, enrichPlan(doc));
+    return doc;
+  }
   const hard = level === 'hard';
   for (const h of Array.from(mei(doc, 'harm'))) {
     const isH = HARD.test(h.getAttribute('type') || '');
@@ -634,7 +647,6 @@ export class SheetView {
       if (t.getAttribute('type') === 'subordinate') this.subtitle.textContent = t.textContent;
     }
     this.voiced = isVoiced(doc);
-    this.hard = hasHard(doc);
     this.hand = this.voiced && handMedium(doc);
     // a sheet of chords over the words, with no melody yet (kind "chords"): its notes only carry the words and chords,
     // so it is always drawn with the staff hidden and its chords cannot be edited
@@ -642,6 +654,8 @@ export class SheetView {
     for (const id of mei(doc, 'identifier')) {
       if (id.getAttribute('type') === 'kind' && id.textContent === 'chords') this.chordsOnly = true;
     }
+    // Every one-staff melody lead sheet with chords offers Hard / Medium / Easy (static <harm type="hard"> overrides live enrich.js when present)
+    this.hard = !this.voiced && !this.chordsOnly && (hasHard(doc) || this.bars.some((b) => b.chords.length > 0));
     this.credit.textContent = '';
     this.credit.hidden = true;
     // the hymn ID (the printed number is missing on NS and CH sheets); the hidden copy keeps the title centred

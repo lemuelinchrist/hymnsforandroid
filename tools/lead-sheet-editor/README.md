@@ -261,7 +261,7 @@ changes show up blue in the page.
 
 Every save also writes `<song>/leadsheet.mei`, the sheet in the form of the app's own sheets (`assets/sheetMei`: key
 as `key.sig`, chords with a `tstamp` and written with ♯ and ♭, as the other sheets do: the viewer's guitar view moves them by those signs; the viewer reads `#` and `b` too). It is always the lead sheet alone, whatever the page shows.
-After running `finish_mei.py` and `tools/sheet-lines/mark_lines.py` on a 1-staff `NS`/`CH`/`BF` lead sheet, generate its Hard/Medium/Easy chord levels with `tools/ns-polish/arrange_ns.py draft --from-sheet <ID>`, `apply <ID>`, and `check <ID>` (see `tools/ns-polish/README.md`).
+The viewer generates **Hard** (`tools/web/src/enrich.js`) and **Easy** (`tools/web/src/simplify.js`) live from the sheet's Medium chords, so no extra chord-level step is needed after `finish_mei.py`.
 `tools/hymn-midi/make_midi.py <song>/leadsheet.mei out.mid <bpm>` makes the piano MIDI from it (see
 `tools/hymn-midi/`); copying it into the app (`sheetMei/<id>.mei`, the hymn's tune code, `res/raw/m<tune>.mid`) is a separate step.
 

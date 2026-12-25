@@ -54,7 +54,7 @@ melody = {
 
 harmonies = \chordmode {
   \global
-  e4 s4 b8/dis s16 s16 s8 s8 | cis2:m e8/b s8 s8 s8 | a2 e2 | b1 | e4 s4 b8/dis s16 s16 s8 s8 | cis2:m e8/b s8 s8 s8 | a2 e2 | b2 s8 s8 s8 s8 | cis2:m s2 | a2 s8 s8 s8 s8 | fis2:m b2:7 | e2. s4 |
+  e4 s4 b8/dis s16 s16 s8 s8 | cis2:m e8/b s8 s8 s8 | a2 e2 | b2 b2/dis | e4 s4 b8/dis s16 s16 s8 s8 | cis2:m e8/b s8 s8 s8 | a2 e2 | b2 s8 s8 s8 s8 | cis2:m s2 | a2 s8 s8 s8 s8 | fis2:m b2:7 | e2. s4 |
 }
 
 verseOne = \lyricmode {

@@ -54,7 +54,7 @@ melody = {
 
 harmonies = \chordmode {
   \global
-  c4 | s4 s2 | s4 s8 s4. | f4 s2 | s2 s4 | c8 s8 s2 | s2 s4 | f8 s8 s2 | f2 s4 | c2 s4 | s2 s4 | f2 s4 | g2 s4 | c2. | s2. | g2.:7 | g2:7 s4 | c8 s8 s4 s8 s8 | s2 s4 | f2. | s2 s4 | c8 s8 s2 | s2 s4 | f8 s8 s2 | f2 s4 | c2 s4 | s2 s4 | f2 s4 | g2 s4 | c2. | s2. | s2. | c2 s4 | f2. | s2 s4 | c2. | s2 s4 | f8 s8 s2 | s2. | d2.:m | s2 s4 | g2. | s2. | g2.:7 | g4:7 s4 s4 | c2 s4 | s2 s4 | f8 s8 s2 | s2 s4 | c8 s8 s2 | s2 s4 | f8 s8 s2 | f2 s4 | c2 s4 | s2 s4 | f2 s4 | g2 s4 | c2. | s2. | g2. | g2 s4 | c2 s4 | s2 s4 | f8 s8 s2 | s2 s4 | c8 s8 s2 | s2 s4 | f8 s8 s2 | f2 s4 | c2 s4 | s2 s4 | f2 s4 | g2 s4 | c2. | f2./c | c2. | c4 s4 s4 | f2 s4 | c2 s4 | f8 s8 s2 | d2:m s4 | g2. | s2. | g2.:7 | s4 s2 |
+  c4 | c2./e | c2./g | f4 s2 | s2 s4 | c2./e | s2 s4 | f8 s8 s2 | f2 s4 | c2 s4 | c2./e | f2 s4 | g2 s4 | c2. | c2./e | g2.:7 | g2:7 s4 | c8 s8 s4 s8 s8 | c2./e | f2. | s2 s4 | c2./e | s2 s4 | f8 s8 s2 | f2 s4 | c2 s4 | c2./e | f2 s4 | g2 s4 | c2. | c2./e | c2./g | c2./e | f2. | f2./a | c2. | c2./e | f8 s8 s2 | f2./c | d2.:m | d2.:m/f | g2. | s2. | g2.:7 | g4:7 s4 s4 | c2./e | s2 s4 | f8 s8 s2 | s2 s4 | c2./e | s2 s4 | f8 s8 s2 | f2 s4 | c2 s4 | c2./e | f2 s4 | g2 s4 | c2. | c2./e | g2. | g2 s4 | c2./e | s2 s4 | f8 s8 s2 | s2 s4 | c2./e | s2 s4 | f8 s8 s2 | f2 s4 | c2 s4 | c2./e | f2 s4 | g2 s4 | c2 c4/e | f2./c | c2. | c2./e | f2 s4 | c2./e | f8 s8 s2 | d2:m s4 | g2. | s2. | g2.:7 | s4 s2 |
 }
 
 verseOne = \lyricmode {
