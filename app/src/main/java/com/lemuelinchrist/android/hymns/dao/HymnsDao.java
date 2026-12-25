@@ -7,6 +7,7 @@ import android.database.sqlite.SQLiteDatabase;
 import android.util.Log;
 import com.lemuelinchrist.android.hymns.HymnDrawer;
 import com.lemuelinchrist.android.hymns.HymnGroup;
+import com.lemuelinchrist.android.hymns.content.soundcloud.SoundCloudCatalog;
 import com.lemuelinchrist.android.hymns.content.soundcloud.SoundCloudPlayer;
 import com.lemuelinchrist.android.hymns.entities.Hymn;
 import com.lemuelinchrist.android.hymns.entities.HymnTune;
@@ -295,6 +296,30 @@ public class HymnsDao {
             tracks.add(new SoundCloudPlayer.Track(e.getKey(), e.getValue(), a[0], a[1]));
         }
         return tracks;
+    }
+
+    /**
+     * All sung SoundCloud recordings in the database (never YouTube, never instrumentals), grouped into albums and
+     * SoundCloud accounts for the Recordings tab. Recordings linked only to disabled hymn books are omitted.
+     */
+    public SoundCloudCatalog getSoundCloudCatalog(Set<String> disabledLanguages) {
+        ArrayList<SoundCloudCatalog.Row> rows = new ArrayList<>();
+        try (Cursor cursor = database.rawQuery(
+                "select l.hymn_id, l.url, l.album, l.artist, l.label,"
+                        + " coalesce(nullif(trim(l.track), ''), nullif(trim(h.title), ''), h.first_stanza_line),"
+                        + " h.first_stanza_line, h.hymn_group"
+                        + " from link l left join hymns h on h._id = l.hymn_id"
+                        + " where l.kind = 'soundcloud' and ifnull(l.instrumental, 0) = 0"
+                        + " order by l.hymn_id, l.id", null)) {
+            while (cursor.moveToNext()) {
+                rows.add(new SoundCloudCatalog.Row(
+                        cursor.getString(0), cursor.getString(1), cursor.getString(2), cursor.getString(3),
+                        cursor.getString(4), cursor.getString(5), cursor.getString(6), cursor.getString(7)));
+            }
+        } catch (Exception e) {
+            // none then
+        }
+        return SoundCloudCatalog.build(rows, disabledLanguages);
     }
 
     /**

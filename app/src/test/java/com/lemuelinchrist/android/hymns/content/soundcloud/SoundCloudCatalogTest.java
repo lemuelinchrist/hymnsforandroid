@@ -1,0 +1,120 @@
+package com.lemuelinchrist.android.hymns.content.soundcloud;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
+
+import androidx.test.core.app.ApplicationProvider;
+import com.lemuelinchrist.android.hymns.dao.HymnsDao;
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.annotation.Config;
+
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+/** Tests SoundCloudCatalog (sung SoundCloud only: Albums & Accounts, search, disabled books) and batched queues. */
+@RunWith(RobolectricTestRunner.class)
+@Config(sdk = 34)
+public class SoundCloudCatalogTest {
+
+    private HymnsDao dao;
+
+    @Before
+    public void open() {
+        dao = new HymnsDao(ApplicationProvider.getApplicationContext());
+        dao.open();
+    }
+
+    @After
+    public void close() {
+        dao.close();
+    }
+
+    @Test
+    public void catalogContainsOnlySungSoundCloudRecordingsAndGroupsAlbumsAndAccounts() {
+        SoundCloudCatalog catalog = dao.getSoundCloudCatalog(Collections.emptySet());
+        assertTrue("expected many sung SoundCloud tracks", catalog.getEntries().size() > 1500);
+        for (SoundCloudCatalog.Entry e : catalog.getEntries()) {
+            assertFalse("must never include YouTube: " + e.url,
+                    e.url.contains("youtube.com") || e.url.contains("youtu.be"));
+            assertTrue("must be SoundCloud: " + e.url,
+                    e.url.contains("soundcloud.com"));
+        }
+
+        List<SoundCloudCatalog.Album> albums = catalog.getAlbums(SoundCloudCatalog.SortOrder.MOST_SONGS);
+        assertTrue("expected >100 albums", albums.size() > 100);
+        assertEquals("100 Selected Hymns", albums.get(0).name);
+        assertEquals(100, albums.get(0).trackCount());
+
+        List<SoundCloudCatalog.Account> accounts = catalog.getAccounts(SoundCloudCatalog.SortOrder.MOST_SONGS);
+        assertTrue("expected >50 accounts", accounts.size() > 50);
+        assertEquals("hymnstream", accounts.get(0).handle);
+        assertTrue("hymnstream has >400 tracks", accounts.get(0).trackCount() > 400);
+        assertTrue("hymnstream has >30 albums", accounts.get(0).albums.size() > 30);
+    }
+
+    @Test
+    public void disabledLanguagesOmitOnlyDisabledBookAccounts() {
+        SoundCloudCatalog all = dao.getSoundCloudCatalog(Collections.emptySet());
+        assertNotNull("liederstroeme present when GY enabled", all.getAccount("liederstroeme"));
+
+        Set<String> disabled = new HashSet<>(Arrays.asList("GY", "SY"));
+        SoundCloudCatalog filtered = dao.getSoundCloudCatalog(disabled);
+        assertNull("liederstroeme omitted when GY disabled", filtered.getAccount("liederstroeme"));
+        assertNotNull("English/NS accounts still present", filtered.getAccount("nycypcd"));
+    }
+
+    @Test
+    public void liveSearchFindsAlbumsAccountsAndTracks() {
+        SoundCloudCatalog catalog = dao.getSoundCloudCatalog(Collections.emptySet());
+
+        SoundCloudCatalog.SearchResults sn = catalog.search("something new");
+        assertFalse(sn.albums.isEmpty());
+        assertTrue(sn.albums.get(0).name.toLowerCase().contains("something new"));
+
+        SoundCloudCatalog.SearchResults acc = catalog.search("hymnstream");
+        assertFalse(acc.accounts.isEmpty());
+        assertEquals("hymnstream", acc.accounts.get(0).handle);
+
+        SoundCloudCatalog.SearchResults hymn = catalog.search("NS260");
+        assertFalse(hymn.tracks.isEmpty());
+        assertTrue(hymn.tracks.get(0).hymns.contains("NS260"));
+    }
+
+    @Test
+    public void duplicateAlbumNamesStaySeparateByOwner() {
+        List<SoundCloudCatalog.Row> rows = Arrays.asList(
+                new SoundCloudCatalog.Row("E1", "https://soundcloud.com/acct1/a", "Scripture Songs", "Artist A", "", "Song A", "Line A", "E"),
+                new SoundCloudCatalog.Row("E2", "https://soundcloud.com/acct2/b", "Scripture Songs", "", "", "Song B", "Line B", "E")
+        );
+        SoundCloudCatalog catalog = SoundCloudCatalog.build(rows, Collections.emptySet());
+        assertEquals(2, catalog.getAlbums(SoundCloudCatalog.SortOrder.ALPHABETICAL).size());
+        assertEquals(2, catalog.getAccounts(SoundCloudCatalog.SortOrder.ALPHABETICAL).size());
+    }
+
+    @Test
+    public void placeholderLabelsFallBackToAccountHandle() {
+        List<SoundCloudCatalog.Row> rows = Collections.singletonList(
+                new SoundCloudCatalog.Row("E5", "https://soundcloud.com/someone/track", "", "", "SoundCloud 1", "Track", "Line", "E")
+        );
+        SoundCloudCatalog catalog = SoundCloudCatalog.build(rows, Collections.emptySet());
+        assertEquals("@someone", catalog.getEntries().get(0).displayArtist);
+        assertEquals("someone", catalog.getEntries().get(0).account);
+    }
+
+    @Test
+    public void extractHandleParsesStandardAndShortUrls() {
+        assertEquals("nycypcd", SoundCloudCatalog.extractHandle("https://soundcloud.com/nycypcd/song-1"));
+        assertEquals("", SoundCloudCatalog.extractHandle("https://on.soundcloud.com/abc"));
+        assertEquals("", SoundCloudCatalog.extractHandle("https://soundcloud.com/only-handle"));
+    }
+}

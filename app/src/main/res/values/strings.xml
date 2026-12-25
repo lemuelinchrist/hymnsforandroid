@@ -220,10 +220,12 @@
     <string name="search_index_title">%1$s Index</string>
     <string name="search_hint_number">Enter Hymn No.</string>
     <string name="search_hint_text">Enter Search Text</string>
+    <string name="search_hint_recordings">Search albums &amp; accounts</string>
     <string name="tab_hymn_numbers">Hymn Numbers</string>
     <string name="tab_search">Search</string>
     <string name="tab_favorites">Favorites</string>
     <string name="tab_history">History</string>
+    <string name="tab_recordings">Recordings</string>
     <string name="browse_first_lines">First Lines</string>
     <string name="browse_subjects">Subjects</string>
     <string name="browse_authors">Authors</string>
@@ -438,9 +440,40 @@
     <string name="soundcloud_show_queue">Show the queue</string>
     <string name="soundcloud_queue">Queue</string>
     <string name="soundcloud_album_count">%1$s · %2$d</string>
+    <string name="soundcloud_album_count_text">%1$s · %2$s</string>
+    <string name="soundcloud_loaded_of_total">%1$d / %2$d</string>
+    <string name="soundcloud_load_more">Load %1$d more (%2$d remaining)</string>
     <string name="soundcloud_open_hymn">Open hymn %1$s</string>
     <string name="soundcloud_offline">SoundCloud needs an internet connection</string>
     <string name="soundcloud_error">This recording could not be played</string>
     <string name="soundcloud_unreachable">SoundCloud could not be reached. Are you online?</string>
+
+    <!-- Recordings tab in Search (SoundCloud browse & search) -->
+    <string name="recordings_back">Back</string>
+    <string name="recordings_in_order">In order</string>
+    <string name="recordings_tab_albums">Albums · %1$d</string>
+    <string name="recordings_tab_accounts">Accounts · %1$d</string>
+    <string name="recordings_sort_most">Most songs ▾</string>
+    <string name="recordings_sort_az">A–Z ▾</string>
+    <string name="recordings_empty">No SoundCloud recordings available</string>
+    <string name="recordings_no_results">No matching SoundCloud recordings</string>
+    <string name="recordings_meta_pair">%1$s · %2$s</string>
+    <string name="recordings_shuffle_album">Shuffle album (%1$d)</string>
+    <string name="recordings_shuffle_album_desc">Shuffle album %1$s</string>
+    <string name="recordings_shuffle_account_desc">Shuffle account %1$s</string>
+    <string name="recordings_shuffle_batch">Shuffle %1$d of %2$d</string>
+    <string name="recordings_shuffle_all">Shuffle all (%1$d)</string>
+    <string name="recordings_section_albums">Albums</string>
+    <string name="recordings_section_accounts">SoundCloud Accounts</string>
+    <string name="recordings_section_singles">Singles</string>
+    <string name="recordings_section_recordings">Recordings</string>
+    <plurals name="recordings_song_count">
+        <item quantity="one">%1$d song</item>
+        <item quantity="other">%1$d songs</item>
+    </plurals>
+    <plurals name="recordings_album_count">
+        <item quantity="one">%1$d album</item>
+        <item quantity="other">%1$d albums</item>
+    </plurals>
 
 </resources>

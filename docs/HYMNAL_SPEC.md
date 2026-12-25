@@ -569,9 +569,11 @@ not by a hymn) plays it in the app:
   the queue shows.
 - **The queue sheet**: a tap on the title (or the artwork) opens it (Android: a bottom sheet; web: a panel above the
   bar; the sheet opens in full, at most as wide as the bar, and one swipe down closes it): the album's name, its artist
-  and the number of recordings (for an artist's recordings: the artist and the number), SoundCloud's player, then every recording as a row:
+  and the number of recordings (for an artist's or account's recordings: the name and the number, or `loaded / total` when batched), SoundCloud's player, then every recording as a row:
   its hymn number in a pill of the book's colour, and its title. The row playing is tinted and bold. A tap on a row
   plays it; a tap on the hymn number opens that hymn (Back returns to the hymn being read) and closes the sheet.
+  When an account queue is loaded in batches of 50 (from the Search screen's Recordings tab), a **Load N more (M remaining)**
+  button sits at the bottom of the queue and the next batch also appends automatically as playback nears the end.
 - **One player at a time**: the hymn's own players (Play, the jukebox, the sheet music viewer's playback) pause the
   SoundCloud recording, and a SoundCloud recording that starts stops them. A pause also holds for a recording that is
   still loading (it is then ready, paused), and is said again if SoundCloud's player, just starting, did not hear it.
@@ -694,7 +696,7 @@ A web build SHOULD map this onto browser history (`#/E1` style URLs) so the brow
 
 ## 9. Search / Index
 
-Opened from the toolbar search icon. One search box shared by 4 tabs (with icons); each tab remembers its own query.
+Opened from the toolbar search icon. One search box shared by 5 tabs (with icons); each tab remembers its own query.
 Tapping a result returns to the reader and opens the hymn (open and remember). Scrolling the list hides the
 keyboard. Tabs that can't be searched (Favorites, History): when the search box gets focus there, jump to Search.
 
@@ -709,6 +711,17 @@ types the number. So Search always opens on Hymn Numbers (never "the last tab"),
 | 1 | **Search** | text | the current book's lists (§9.2) | one list of hymns from everything (§9.3) |
 | 2 | **Favorites** | none | favorites, with Back up / Restore (§8.4) | not searchable |
 | 3 | **History** | none | history | not searchable |
+| 4 | **Recordings** (Android) | text | sung SoundCloud **Albums** and **Accounts** (most songs or A–Z), with drill-down into tracks/albums | live search across sung SoundCloud albums, accounts and tracks (never YouTube or instrumentals) |
+
+#### 9.1.2 Recordings tab (Android, SoundCloud only)
+
+Browses and searches sung SoundCloud recordings in the `link` table (`kind = 'soundcloud'`, `ifnull(instrumental, 0) = 0`),
+omitting recordings linked only to disabled hymn books (`disableLanguages`):
+
+- **Browse (empty box):** two choices, **Albums** (default) and **Accounts** (`@handle`), plus a sort toggle (**Most songs** / **A–Z**).
+- **Drill-down:** tapping an album shows its tracks (with book-coloured hymn pills) plus **Shuffle album** (default) and **In order** buttons. Tapping an account shows **Shuffle** plus its albums and any un-albumed singles; tapping an album inside an account drills one level deeper. System Back and toolbar Up pop one drill-down level before closing the search screen.
+- **Queueing:** tapping an album's quick-play or Shuffle loads the **entire album** shuffled and returns to the reader on the first track's hymn. Tapping a specific track inside an album loads the whole album starting from that track (rest shuffled). Tapping an account's quick-play or Shuffle shuffles all tracks in that account and loads them in **batches of 50**, keeping the rest in the player's pool (with **Load more** in the queue sheet and automatic append near the end of the batch).
+- **Search (typing):** live, accent-insensitive (`SearchText.norm`) search showing grouped **Albums**, **SoundCloud Accounts**, and matching **Recordings**.
 
 Every row shows the book icon of the hymn on the left. The title bar, search box and tabs stay at the top while a
 list scrolls.

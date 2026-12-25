@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:orientation="horizontal"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:paddingStart="14dp"
+              android:paddingEnd="14dp"
+              android:paddingTop="12dp"
+              android:paddingBottom="6dp"
+              android:background="@color/window_background">
+
+    <TextView
+            android:id="@+id/recordingSectionTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.06"
+            android:textAllCaps="true"
+            android:textColor="@color/drawer_muted"/>
+
+    <TextView
+            android:id="@+id/recordingSectionCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="12sp"
+            android:textColor="@color/drawer_muted"/>
+</LinearLayout>
