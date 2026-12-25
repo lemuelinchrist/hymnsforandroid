@@ -31,7 +31,7 @@ function read(xml) {
       events.push({onset: 1 + t, len, pc, mel: true}); t += len;
     }
     const chords = [...body.matchAll(/<harm\b([^>]*)>([^<]*)<\/harm>/g)]
-      .filter((h) => !voiced || /type="medium/.test(h[1])).map((h) => [+(/tstamp="([^"]*)"/.exec(h[1]) || [0, 1])[1], h[2]]);
+      .filter((h) => (voiced ? /type="medium/ : /^(?!.*type="hard)/).test(h[1])).map((h) => [+(/tstamp="([^"]*)"/.exec(h[1]) || [0, 1])[1], h[2]]);
     bars.push({unit, count, len: t, events, chords, fifths: f});
   }
   return bars;
@@ -55,6 +55,26 @@ if (!args.length) {   // the rules that broke once
   const eq = (what, got, want) => { if (got.join('|') !== want) { console.error('FAIL ' + what + ': ' + got.join('|') + ', not ' + want); process.exitCode = 1; } else console.log('ok ' + what); };
   eq('a bar after an edited one writes its chord again', shown([C(), bar(['F', 'Bb7'], 5, 10), C(), F(), C()], [1]), 'C|F Bb7|C|F|C');
   eq('a bar after N.C. writes its chord again', shown([C(), bar(['N.C.'], 0), C()], []), 'C|N.C.|C');
+  // major, minor and seventh chords stay, whatever the key (iii, bVII, a seventh that goes elsewhere); a diminished one is replaced
+  eq('iii stays', shown([bar(['C', 'Em7'], 0, 11), bar(['F', 'G7'], 5, 7), C()]), 'C Em|F G7|C');
+  eq('bVII stays', shown([C(), bar(['Bb'], 10), F(), C()]), 'C|Bb|F|C'.replace('Bb', 'B♭'));
+  const minor = (b) => Object.assign(b, {fifths: 1});
+  eq('III and VII stay in a minor key', shown([bar(['Em'], 4), bar(['G', 'D'], 7, 2), bar(['B7'], 11), bar(['Em'], 4)].map(minor)), 'Em|G D|B7|Em');
+  eq('a seventh that does not go down a fifth stays', shown([C(), bar(['E7'], 4), F(), C()]), 'C|E7|F|C');
+  eq('a diminished chord is replaced', shown([C(), bar(['B°'], 11), C()]).map((x) => (/°/.test(x) ? x : 'plain')), 'plain|plain|plain');
+  // V to I: in 3/2 the V stays on its quarter, after the tune's F; I/5 V I in one bar is a cadence, I V I is not
+  const tune = (unit, count, chords, notes) => ({count, unit, len: count, chords, events: notes.map(([onset, len, pc]) => ({onset, len, pc}))});
+  const half = [tune(2, 3, [[1, 'C'], [3.5, 'G']], [[1, 2, 0], [3, 0.5, 0], [3.5, 0.5, 11]]), tune(2, 3, [[1, 'C']], [[1, 3, 0]])];
+  eq('3/2: the V on its quarter', (simplifyBars(half, 'easy')[0] || half[0].chords).map((x) => x.join(' ')), '1 C|3.5 G');
+  const close = (first) => shown([C(), tune(4, 4, [[1, first], [2, 'G'], [3, 'C']], [[1, 1, 4], [2, 1, 2], [3, 2, 0]])]);
+  eq('I/5 V I is a cadence', close('C/G'), 'C|G C');
+  eq('I V I is not', close('C'), 'C|');
+  // a long beat (a half note, a dotted quarter) may have its own chord; three quarters are beats 1 and 3
+  const three = (unit, count, step, chords, pcs) => ({count, unit, len: count, chords: chords.map((c, i) => [1 + step * i, c]), events: pcs.map((pc, i) => ({onset: 1 + step * i, len: step, pc}))});
+  for (const [unit, count, step, want] of [[2, 3, 1, 'C G F|C'], [8, 9, 3, 'C G F|C'], [4, 3, 1, 'C F|C']]) {
+    const bars = [three(unit, count, step, ['C', 'G', 'F'], [0, 7, 5]), three(unit, count, step, ['C'], [0, 0, 0])];
+    eq(count + '/' + unit, shown(bars).map((x) => x || '·'), want);
+  }
   // a bar edited (here with the chords it had): the bars before it keep their Easy chords, on every English sheet. Not
   // counted: a bar where Easy shows another chord than the sheet's first one there; edited, it shows its own again, so what leads into it is another
   // change; and one where Easy writes a chord held from the bar before (the sheet's own comes later in the bar)

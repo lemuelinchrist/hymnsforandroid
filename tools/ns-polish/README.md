@@ -9,7 +9,7 @@ in `app/src/main/assets/sheetMei/{NS,CH}*.mei`:
   smooth diatonic walks, clash fixes, hold breakers, and warm sevenths, kept in `medium/<id>.txt`
   (derived from original + Hard, or hand-crafted).
 - **Easy**: computed live in the viewer by `tools/web/src/simplify.js` (no bass walks, simple
-  dominant sevenths only, 1–2 strum slots per bar).
+  dominant sevenths only, 1–2 strum slots per bar, or one per beat where the beat is long).
 
 ## Files
 

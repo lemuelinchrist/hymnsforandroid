@@ -1017,10 +1017,12 @@ viewer/index.html?id=<sheetId>&variant=piano|guitar&theme=light|dark|black[&pape
   - Drop slash basses (`C/E` → shapes without bass) and make each chord plain: major, minor and the sevenths (`7`, `m7`, `maj7`) stay; `sus2` and `sus4` become `sus`; `add9`, `6`, `5` and augmented become the plain chord. Chords that depend on their context are left out, and the chord before simply goes on: diminished and half-diminished (`Bdim`, `F♯°7`, `Bm7♭5`; usually passing chords) and the 9, 11 and 13 chords (embellishments; `A9`, `Gmaj9`, `C13`). Then remove a chord equal to the previous one (so `E` then `E/D♯` is one `E`). The piano sheet keeps every chord as written.
   - The chords: on a sheet whose own style is Chorale (the classic hymns), the **Easy** level by default, **Medium** when chosen
     (⋯ → Simplify chords; the guitar's choice is kept apart from the piano's, Original is not offered). Easy (`simplify.js`) takes
-    Medium's chords as plain triads, at most one a bar in 3/4, 3/2, 9/8 and 2/4 and at most two in 4/4, 2/2, 4/2, 6/8, 6/4 and
-    12/8, changing only on the bar's first beat or its middle; each slot keeps the Medium chord that best holds its melody, so a
+    Medium's chords as plain triads, at most one a bar in 2/4 and at most two in 4/4 and 6/4 (the bar's first beat and its middle)
+    and in 3/4 (beats 1 and 3); where the beat is long, a half note or a dotted quarter (2/2, 3/2, 4/2, 6/8, 9/8, 12/8), every beat
+    may have its chord. Major, minor and seventh chords are never swapped for another; a diminished or augmented one becomes the
+    nearest of I ii IV V vi. Each slot keeps the Medium chord that best holds its melody, so a
     chord written on the last beat that carries into the next bar moves to that bar's first beat; a V that goes to an I on a slot's
-    first beat (or to the hymn's last chord) keeps its own beat anywhere in the hymn (not an I V I inside one bar; one chord more
+    first beat (or to the hymn's last chord) keeps its own beat anywhere in the hymn (on a quarter in 3/2 and 4/2; not an I V I inside one bar unless the first I has the fifth in the bass; one chord more
     than the slots at most); every chord is on a beat and the hymn ends on its last chord. What plays stays the Medium chords.
   - Show `(Guitar: Capo N)` or `(Guitar)`; for Chinese sheets (`C…`, `CS…`) `(吉他: Capo N)` / `(吉他)`.
   - After transposing, the capo is recomputed from the new key.

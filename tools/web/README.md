@@ -63,17 +63,19 @@ A new text: use `tr('English text')` and add its four translations to `strings.j
 `simplify.js`. A classic hymn with its four voices has two sets of chords in its MEI: the Original (named from the voices) and
 the hand-made Medium (`<harm type="medium">`). Polished lead sheets (`NS`, `CH`) carry two sets as well: default Medium (`<harm>`)
 and enriched Hard (`<harm type="hard">`, also played when Hard is chosen). **Easy** is worked out from Medium in the viewer, nothing is stored: plain triads
-and simple dominant sevenths (no slash bass; a colour chord becomes the main chord nearest to it) and a chord a guitar can strum: at most
-one chord a bar in 3/4, 3/2, 9/8 and 2/4, at most two in 4/4, 2/2, 4/2, 6/8, 6/4 and 12/8, changing only on the bar's first
-beat or its middle. Each slot takes, of the Medium chords that sound in it, the one that best holds the melody (the note on the
+and simple dominant sevenths (no slash bass; a diminished or augmented chord becomes the main chord nearest to it) and a chord a guitar can strum: at most
+one chord a bar in 2/4, at most two in 4/4 and 6/4 (on the bar's first beat and its middle) and in 3/4 (on beats 1 and 3). Where the
+beat is long, a half note or a dotted quarter (2/2, 3/2, 4/2, 6/8, 9/8, 12/8), every beat may have its chord: a bar of 3/2 lasts
+as long as one of 4/4, and the slow hymns change chords on beats 2 and 3 (E21). Major, minor and seventh
+chords are never swapped for another (iii, ♭VII or a secondary dominant is often what a song is known by). Each slot takes, of the Medium chords that sound in it, the one that best holds the melody (the note on the
 slot's first beat counts most; the chord that goes on from before wins a tie), so a chord written on the last beat of a bar
 that carries into the next moves to the next bar's first beat. One exception, anywhere in the hymn: **V to I**, when the I comes
 on a slot's first beat (or is the hymn's last chord), keeps its V on the V's own beat (the classic hymns' cadence, and an easy
-change to strum); not an I V I inside one bar (a neighbour, not a cadence), and at most one chord more than the bar's slots allow
-(where two would crowd a bar, the V that ends a phrase wins). Every chord is on a beat, and the hymn ends on its last chord. No
+change to strum); not an I V I inside one bar (a neighbour, not a cadence) unless the first I has the fifth in the bass (`C/G G C`), and at most one chord more than the bar's slots allow
+(where two would crowd a bar, the V that ends a phrase wins). Every chord is on a beat (in 3/2 and 4/2 that V may be on a quarter), and the hymn ends on its last chord. No
 chord is added that Medium does not have.
 `node tools/web/tests/simplify.mjs E12 E1` shows sheets bar by bar (Original/Medium chords, Medium, Easy); `--stats` the
-chords a bar per level over all English sheets (2026-12-20: Medium 1.79, Easy 1.06). The **guitar sheet** opens on Easy
+chords a bar per level over all English sheets (2026-12-25: Medium 1.79, Easy 1.24). The **guitar sheet** opens on Easy
 (Medium can be chosen and is kept for the guitar apart from the piano's level); what plays is the Medium chords at every level.
 
 ## The sheet toolbar
@@ -257,7 +259,7 @@ Updates never make anyone wait (`node tools/web/tests/update.cjs` checks it): wh
 
 ### Simpler chords
 
-`src/simplify.js` makes the chords on the sheet simpler (on Chorale sheets `view.chorale` and lead sheets with Hard chords `view.hard`; any other sheet has the Chords only button instead), at two levels (plus Original on voiced sheets, or Hard on lead sheets): *medium* (light touch-ups: the same chords at the same places as plain triads or sevenths, with the slash bass, no repeats, at most three chord changes in a bar) and *easy* (plain triads and simple dominant sevenths without slash basses, 1–2 strum slots per bar). It changes only
+`src/simplify.js` makes the chords on the sheet simpler (on Chorale sheets `view.chorale` and lead sheets with Hard chords `view.hard`; any other sheet has the Chords only button instead), at two levels (plus Original on voiced sheets, or Hard on lead sheets): *medium* (light touch-ups: the same chords at the same places as plain triads or sevenths, with the slash bass, no repeats, at most three chord changes in a bar) and *easy* (plain triads and simple dominant sevenths without slash basses, 1–2 strum slots per bar, or one per beat where the beat is long). It changes only
 what is shown, never the sheet, the chord edits or the sound (`sheet.js` works it out on the sheet before the guitar's capo and
 the piano part, and leaves the bars the user edited as they are; a V that leads into an I in an edited bar is kept as before the edit).
 `node tools/web/tests/simplify.mjs` alone runs its checks (each bar of every English sheet edited in turn: the bars before it
