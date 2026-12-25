@@ -3,7 +3,7 @@ BEGIN TRANSACTION;
 CREATE TABLE SEQUENCE (SEQ_NAME VARCHAR(50) NOT NULL, SEQ_COUNT NUMBER(19), PRIMARY KEY (SEQ_NAME));
 INSERT INTO SEQUENCE VALUES('SEQ_GEN',X'3530');
 INSERT INTO SEQUENCE VALUES('stanza',434970);
-INSERT INTO SEQUENCE VALUES('link',186180);
+INSERT INTO SEQUENCE VALUES('link',186185);
 INSERT INTO SEQUENCE VALUES('related',X'36323439');
 CREATE TABLE IF NOT EXISTS "hymns" (
 	 "_id" VARCHAR NOT NULL,
@@ -120880,6 +120880,11 @@ INSERT INTO link VALUES(186177,'E1238','soundcloud',NULL,'https://soundcloud.com
 INSERT INTO link VALUES(186178,'E309','soundcloud',NULL,'https://soundcloud.com/hymns-for-android/05-since-jesus-came-into-my-heart-h309-4',3,'God''s Hidden Secret',NULL,NULL,'Since Jesus came into my heart');
 INSERT INTO link VALUES(186179,'BF542','soundcloud',NULL,'https://soundcloud.com/hymns-for-android/02-oh-how-deep-and-far-reaching-h152-1',1,'God''s Hidden Secret',NULL,NULL,'Oh how deep and far reaching');
 INSERT INTO link VALUES(186180,'NS141','soundcloud','Chicago Saints','https://soundcloud.com/user-132341707/o-glorious-divine-love',1,NULL,NULL,'Joseph Huang 2','O Glorious Divine Love');
+INSERT INTO link VALUES(186181,'E8255','soundcloud','Living Stream Ministry','https://soundcloud.com/hymns-for-android/25-within-my-heart-a-praise-oerflowing-1',1,'100 Selected Hymns',NULL,'Living Stream Ministry','Within my heart a praise o''erflowing');
+INSERT INTO link VALUES(186182,'E8392','soundcloud','Living Stream Ministry','https://soundcloud.com/hymns-for-android/dearest-of-all-is-he-14',1,'100 Selected Hymns',NULL,'Living Stream Ministry','Dearest of all is He');
+INSERT INTO link VALUES(186183,'E8393','soundcloud','Living Stream Ministry','https://soundcloud.com/hymns-for-android/he-is-the-joy-of-joys-28',1,'100 Selected Hymns',NULL,'Living Stream Ministry','He is the joy of joys');
+INSERT INTO link VALUES(186184,'E8713','soundcloud','Living Stream Ministry','https://soundcloud.com/hymns-for-android/are-you-a-lost-sheep-along-lifes-way-5',1,'100 Selected Hymns',NULL,'Living Stream Ministry','Are you a lost sheep along life''s way');
+INSERT INTO link VALUES(186185,'BF519','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/19-why-does-it-take-us-so-long-17',1,'Something New 1995 - 1996',NULL,'Something New Series','Why does it take us so long');
 CREATE TABLE IF NOT EXISTS "hymn_tunes" (
     "hymn_id" TEXT NOT NULL,
     "sheet" TEXT NOT NULL,
