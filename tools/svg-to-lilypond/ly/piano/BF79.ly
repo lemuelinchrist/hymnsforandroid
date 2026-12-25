@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 g'8[ g'8] f'4 f'4 | ees'4 ees'4 f'8([ ees'8)] f'4 | r4 g'8[ g'8] aes'4 aes'4 | bes'4 bes'4 aes'8([ g'8] f'4) \break | r4 g'8[ g'8] f'4 f'4 | ees'4 ees'4 f'8([ ees'8)] f'4 | r4 g'8[ g'8] aes'4 aes'4 | bes'4 bes'4 aes'8([ g'8] f'4) \break | r4 c'8[ c'8] ees'8[ ees'8 ees'8 f'8] | f'8([ ees'8~ ees'8) ees'8~(] ees'8[ f'8] g'4) | r4 c'8[ c'8] ees'8[ ees'8 ees'8 f'8] | f'8([ ees'8~] ees'2.) \break | r4 c'8[ c'8] ees'8[ ees'8 ees'8 f'8] | f'8([ ees'8~ ees'8) ees'8~(] ees'8[ f'8] g'4) | r4 c'8[ c'8] ees'8[ ees'8 ees'8 f'8] | f'8([ ees'8~] ees'2.) \bar "|."
+  r4 g'8[ g'8] f'4 f'4 | ees'4 ees'4 f'8([ ees'8)] f'4 | r4 g'8[ g'8] aes'4 aes'4 | bes'4 bes'4 aes'8([ g'8] f'4) \break | r4 g'8[ g'8] f'4 f'4 | ees'4 ees'4 f'8([ ees'8)] f'4 | r4 g'8[ g'8] aes'4 aes'4 | bes'4 bes'4 aes'8([ g'8] f'4) \break | r4 c'8[ c'8] ees'8[ ees'8 ees'8 f'8] | f'8( ees'4) ees'8~( ees'8[ f'8] g'4) | r4 c'8[ c'8] ees'8[ ees'8 ees'8 f'8] | f'8([ ees'8~] ees'2.) \break | r4 c'8[ c'8] ees'8[ ees'8 ees'8 f'8] | f'8( ees'4) ees'8~( ees'8[ f'8] g'4) | r4 c'8[ c'8] ees'8[ ees'8 ees'8 f'8] | f'8([ ees'8~] ees'2.) \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "God" "e" -- "ter" -- "nal" "has" "a" "pur" -- _ "pose," "Formed" "in" "His" "e" -- "ter" -- "nal" _ "past," _ "Spread" -- "ing" "to" "e" -- "ter" -- "nal" "fu" -- _ "ture;" "’Twixt" "these" "ends" "all" "time" "is" _ "cast." _ "For" "with" "time" "there" "is" "the" "pro" -- _ _ _ "cess," _ _ "Time" "for" "His" "ac" -- "com" -- "plish" -- _ "ment;" _ "And" "in" "time" "we’re" "mere" -- "ly" "tra" -- _ _ _ "velers—" _ _ "For" "e" -- "ter" -- "ni" -- "ty" "we’re" _ "meant." _
+  \set ignoreMelismata = ##t \set stanza = "1." "God" "e" -- "ter" -- "nal" "has" "a" "pur" -- _ "pose," "Formed" "in" "His" "e" -- "ter" -- "nal" _ "past," _ "Spread" -- "ing" "to" "e" -- "ter" -- "nal" "fu" -- _ "ture;" "’Twixt" "these" "ends" "all" "time" "is" _ "cast." _ "For" "with" "time" "there" "is" "the" "pro" -- _ _ "cess," _ _ "Time" "for" "His" "ac" -- "com" -- "plish" -- _ "ment;" _ "And" "in" "time" "we’re" "mere" -- "ly" "tra" -- _ _ "velers—" _ _ "For" "e" -- "ter" -- "ni" -- "ty" "we’re" _ "meant." _
 }
 
 \score {

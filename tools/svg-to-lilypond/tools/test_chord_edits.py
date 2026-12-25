@@ -72,34 +72,34 @@ def quiet(fn, *a):
 
 
 def case_import():
-    d = sandbox('BF175')
-    f = export(os.path.join(d, 'x.json'), {'BF175': {
-        '1': {'was': [[1, 'D']], 'chords': [[1, 'Bm']]},                                         # the pickup bar
-        '3': {'was': [[1, 'Em']], 'chords': [[1, 'Em'], [2.5, 'A7']]},                          # a passing chord
-        '5': {'was': [[1, 'G'], [4, 'A']], 'chords': [[1, 'G'], [4, 'Aadd9']]},                 # a written-out name
-        '8': {'was': [[1, 'A'], [3, 'G']], 'chords': [[1, 'F♯dim'], [3, 'G']]},
-        '4': {'was': [[1, 'Z9']], 'chords': [[1, 'C']]},                                         # changed since: refused
-        '6': {'was': [[1, 'Bm']], 'chords': [[1, 'C7♯9']]},                                      # unknown chord: refused
+    d = sandbox('C111')
+    f = export(os.path.join(d, 'x.json'), {'C111': {
+        '1': {'was': [[1, 'B♭']], 'chords': [[1, 'Gm']]},                                        # the pickup bar
+        '4': {'was': [[1, 'C7']], 'chords': [[1, 'Cm'], [2.5, 'F7']]},                          # a passing chord
+        '5': {'was': [[1, 'F'], [4, 'B♭']], 'chords': [[1, 'F'], [4, 'B♭add9']]},               # a written-out name
+        '8': {'was': [[1, 'B♭']], 'chords': [[1, 'F♯dim']]},
+        '7': {'was': [[1, 'Z9']], 'chords': [[1, 'C']]},                                         # changed since: refused
+        '6': {'was': [[1, 'F/C'], [3, 'C7']], 'chords': [[1, 'C7♯9']]},                         # unknown chord: refused
     }})
     assert quiet(C.cmd_import, f, False) == 1, 'import should report the two refused bars'
-    assert harms('BF175', 1) == [(1.0, 'Bm')], harms('BF175', 1)
-    assert harms('BF175', 3) == [(1.0, 'Em'), (2.5, 'A7')], harms('BF175', 3)
-    assert harms('BF175', 5) == [(1.0, 'G'), (4.0, 'Aadd9')], harms('BF175', 5)
-    assert harms('BF175', 8) == [(1.0, 'F♯°'), (3.0, 'G')], harms('BF175', 8)
-    assert harms('BF175', 4) == [(1.0, 'D/F♯')], 'bar 4 changed'
-    ly = open(os.path.join(C.LY_DIR, 'BF175.ly'), encoding='utf-8').read()
-    assert '\\markup { "Aadd9" } a4:5.9' in ly, 'add9 not named'
-    stored = json.load(open(os.path.join(C.EDITS_DIR, 'BF175.json'), encoding='utf-8'))
-    assert sorted(stored['bars'], key=int) == ['1', '3', '5', '8'], stored['bars'].keys()
+    assert harms('C111', 1) == [(1.0, 'Gm')], harms('C111', 1)
+    assert harms('C111', 4) == [(1.0, 'Cm'), (2.5, 'F7')], harms('C111', 4)
+    assert harms('C111', 5) == [(1.0, 'F'), (4.0, 'B♭add9')], harms('C111', 5)
+    assert harms('C111', 8) == [(1.0, 'F♯°')], harms('C111', 8)
+    assert harms('C111', 7) == [(1.0, 'F7')], 'bar 7 changed'
+    ly = open(os.path.join(C.LY_DIR, 'C111.ly'), encoding='utf-8').read()
+    assert '\\markup { "B♭add9" } bes4:5.9' in ly, 'add9 not named'
+    stored = json.load(open(os.path.join(C.EDITS_DIR, 'C111.json'), encoding='utf-8'))
+    assert sorted(stored['bars'], key=int) == ['1', '4', '5', '8'], stored['bars'].keys()
     # the same file again: nothing to do, no new history entry
     quiet(C.cmd_import, f, False)
-    again = json.load(open(os.path.join(C.EDITS_DIR, 'BF175.json'), encoding='utf-8'))
+    again = json.load(open(os.path.join(C.EDITS_DIR, 'C111.json'), encoding='utf-8'))
     assert len(again['history']) == 1, again['history']
     # a converter refresh puts the old .ly back: check sees it, apply puts the edits in again
-    shutil.copy(os.path.join(REAL_LY, 'BF175.ly'), C.LY_DIR)
+    shutil.copy(os.path.join(REAL_LY, 'C111.ly'), C.LY_DIR)
     assert quiet(C.cmd_apply, set(), True) == 1, 'check did not notice'
     assert quiet(C.cmd_apply, set(), False) == 0, 'apply failed'
-    assert open(os.path.join(C.LY_DIR, 'BF175.ly'), encoding='utf-8').read() == ly, 'not the same .ly after apply'
+    assert open(os.path.join(C.LY_DIR, 'C111.ly'), encoding='utf-8').read() == ly, 'not the same .ly after apply'
     assert quiet(C.cmd_apply, set(), True) == 0, 'check after apply'
     shutil.rmtree(d)
 
@@ -172,10 +172,10 @@ def case_six_eight():
 
 
 def case_triplet_beat_refused():
-    d = sandbox('BF175')
-    f = export(os.path.join(d, 'x.json'), {'BF175': {'3': {'was': [[1, 'Em']], 'chords': [[1 + 1 / 3, 'A7']]}}})
+    d = sandbox('C111')
+    f = export(os.path.join(d, 'x.json'), {'C111': {'4': {'was': [[1, 'C7']], 'chords': [[1 + 1 / 3, 'F7']]}}})
     assert quiet(C.cmd_import, f, False) == 1, 'a beat inside a triplet should be refused'
-    assert harms('BF175', 3) == [(1.0, 'Em')], 'bar changed'
+    assert harms('C111', 4) == [(1.0, 'C7')], 'bar changed'
     shutil.rmtree(d)
 
 

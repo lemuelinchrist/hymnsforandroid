@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  f'8[ g'8] | a'4. a'8 a'8([ g'8)] f'4 | c'2. f'8[ g'8] | a'4. a'8 a'8([ g'8)] f'4 \break | a'2 g'4 g'8[ a'8] | bes'4. bes'8 bes'8([ a'8)] g'4 | c'2. g'8[ a'8] | bes'4. bes'8 bes'8([ a'8)] g'4 \break | g'2 f'4 a'8([ bes'8)]^\markup { \box \bold "Chorus" } | c''4. c''8 c''8([ bes'8)] a'4 | c''2. a'8([ bes'8)] | c''4. c''8 c''8([ bes'8)] a'4 | bes'4( a'8[ f'8~] f'2) \break | d''8([ c''8~ c''8) bes'8~] bes'4 a'4 | g'8[ a'8~ a'8 c'8~] c'2 | d'8[ f'8~] f'2. | bes'4 a'8[ g'8~(] g'8[ f'8)] e'4 | g'4.( f'8) f'2~ | f'2. r4 \bar "|."
+  f'8[ g'8] | a'4. a'8 a'8([ g'8)] f'4 | c'2. f'8[ g'8] | a'4. a'8 a'8([ g'8)] f'4 \break | a'2 g'4 g'8[ a'8] | bes'4. bes'8 bes'8([ a'8)] g'4 | c'2. g'8[ a'8] | bes'4. bes'8 bes'8([ a'8)] g'4 \break | g'2 f'4 a'8([ bes'8)] ^\markup { \box \bold "Chorus" } | c''4. c''8 c''8([ bes'8)] a'4 | c''2. a'8([ bes'8)] | c''4. c''8 c''8([ bes'8)] a'4 | bes'4( a'8[ f'8~] f'2) \break | d''8( c''4) bes'8~ bes'4 a'4 | g'8 a'4 c'8~ c'2 | d'8[ f'8~] f'2. | bes'4 a'8[ g'8~(] g'8[ f'8)] e'4 | g'4.( f'8) f'2~ | f'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "What" "can" "wash" "a" -- "way" _ "my" "sin?" "Noth" -- "ing" "but" "the" "blood" _ "of" "Je" -- "sus;" "What" "can" "make" "me" _ "whole" "a" -- "gain?" "Noth" -- "ing" "but" "the" "blood" _ "of" "Je" -- "sus." \set stanza = "(C)" "Oh!" _ "pre" -- "cious" "is" _ "the" "flow" "That" _ "makes" "me" _ "white" "as" "snow;" _ _ _ "No" _ _ "oth" -- _ "er" "fount" "I" _ _ "know," "Noth" -- "ing" _ "but" "the" _ "blood" _ "of" "Je" -- _ "sus." _
+  \set ignoreMelismata = ##t \set stanza = "1." "What" "can" "wash" "a" -- "way" _ "my" "sin?" "Noth" -- "ing" "but" "the" "blood" _ "of" "Je" -- "sus;" "What" "can" "make" "me" _ "whole" "a" -- "gain?" "Noth" -- "ing" "but" "the" "blood" _ "of" "Je" -- "sus." \set stanza = "(C)" "Oh!" _ "pre" -- "cious" "is" _ "the" "flow" "That" _ "makes" "me" _ "white" "as" "snow;" _ _ _ "No" _ "oth" -- _ "er" "fount" "I" _ "know," "Noth" -- "ing" _ "but" "the" _ "blood" _ "of" "Je" -- _ "sus." _
 }
 
 \score {

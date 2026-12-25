@@ -51,7 +51,8 @@
 .sheet-bar:is([data-fit="2"], [data-fit="3"], [data-fit="4"], [data-fit="5"], [data-fit="6"]) .tb.jianpu { display: none; }
 .sheet-bar:is([data-fit="3"], [data-fit="4"], [data-fit="5"], [data-fit="6"]) .tb.hands { display: none; }
 .sheet-bar:is([data-fit="4"], [data-fit="5"], [data-fit="6"]) { gap: 4px; padding: 8px 6px; }
-.sheet-bar:is([data-fit="4"], [data-fit="5"], [data-fit="6"]) .tb { padding: 0 7px; min-width: 0; }
+.sheet-bar:is([data-fit="4"], [data-fit="5"], [data-fit="6"]) .tb { padding: 0 6px; min-width: 0; }
+.sheet-bar:is([data-fit="4"], [data-fit="5"], [data-fit="6"]) .tb.icon { padding: 0; width: 32px; }
 .sheet-bar:is([data-fit="4"], [data-fit="5"], [data-fit="6"]) .seg .tb.pair { width: 28px; }
 .sheet-bar:is([data-fit="4"], [data-fit="5"], [data-fit="6"]) .transpose .tb { width: 24px; }
 .sheet-bar:is([data-fit="4"], [data-fit="5"], [data-fit="6"]) .transpose .key { min-width: 2.2em; }

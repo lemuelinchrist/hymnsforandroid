@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  c'8[ c'8] | a'4. a'8 a'4 c''4 | c''8([ bes'8~ bes'8) bes'8] bes'4 c''4 | a'4. a'8 a'4 c''4 \break | g'2. c'4 | a'4. a'8 a'4 c''4 | c''8([ bes'8~ bes'8) bes'8] bes'4 c''4 | a'4. a'8 a'4 c''4 | g'1 \break | \mark \markup { \box \bold "Chorus" } c''2(^\fermata bes'2)^\fermata | a'8[ a'8 g'8 f'8] a'8[ a'8 g'8 f'8] | bes'8[ bes'8 g'8 f'8] bes'8[ bes'8 a'8 f'8] \break | a'16[ a'16 a'16 a'16 g'8 f'8] a'8[ a'8 g'8 f'8] | g'4 g'4 a'4 a'4 | g'8([ f'8~] f'2.~ | f'2.) r4 \bar "|."
+  c'8[ c'8] | a'4. a'8 a'4 c''4 | c''8( bes'4) bes'8 bes'4 c''4 | a'4. a'8 a'4 c''4 \break | g'2. c'4 | a'4. a'8 a'4 c''4 | c''8( bes'4) bes'8 bes'4 c''4 | a'4. a'8 a'4 c''4 | g'1 \break | \mark \markup { \box \bold "Chorus" } c''2(^\fermata bes'2)^\fermata | a'8[ a'8 g'8 f'8] a'8[ a'8 g'8 f'8] | bes'8[ bes'8 g'8 f'8] bes'8[ bes'8 a'8 f'8] \break | a'16[ a'16 a'16 a'16 g'8 f'8] a'8[ a'8 g'8 f'8] | g'4 g'4 a'4 a'4 | g'8([ f'8~] f'2.~ | f'2.) r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "There" "is" "sun" -- "shine" "in" "my" "soul" _ _ "to" -- "day," "More" "glo" -- "ri" -- "ous" "and" "bright" "Than" "glows" "in" "a" -- "ny" _ "earth" -- _ "ly" "sky," "For" "Je" -- "sus" "is" "my" "light." \set stanza = "(C)" "O" _ "there" "is" "sun" -- "shine," "bless" -- "ed" "sun" -- "shine," "While" "the" "peace" -- "ful," "hap" -- "py" "mo" -- "ments" "roll;" "When" "Je" -- "sus" "shows" "His" "smil" -- "ing" "face" "There’s" "sun" -- "shine" "in" "my" "soul." _ _ _
+  \set ignoreMelismata = ##t \set stanza = "1." "There" "is" "sun" -- "shine" "in" "my" "soul" _ "to" -- "day," "More" "glo" -- "ri" -- "ous" "and" "bright" "Than" "glows" "in" "a" -- "ny" _ "earth" -- "ly" "sky," "For" "Je" -- "sus" "is" "my" "light." \set stanza = "(C)" "O" _ "there" "is" "sun" -- "shine," "bless" -- "ed" "sun" -- "shine," "While" "the" "peace" -- "ful," "hap" -- "py" "mo" -- "ments" "roll;" "When" "Je" -- "sus" "shows" "His" "smil" -- "ing" "face" "There’s" "sun" -- "shine" "in" "my" "soul." _ _ _
 }
 
 \score {

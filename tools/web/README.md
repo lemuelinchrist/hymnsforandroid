@@ -61,7 +61,7 @@ A new text: use `tr('English text')` and add its four translations to `strings.j
 ## Simplify: Original / Hard, Medium, Easy
 
 `simplify.js`. A classic hymn with its four voices has two sets of chords in its MEI: the Original (named from the voices) and
-the hand-made Medium (`<harm type="medium">`). Polished lead sheets (`NS`, `CH`) carry two sets as well: default Medium (`<harm>`)
+the hand-made Medium (`<harm type="medium">`). Polished lead sheets (`NS`, `CH`, `BF`) carry two sets as well: default Medium (`<harm>`)
 and enriched Hard (`<harm type="hard">`, also played when Hard is chosen). **Easy** is worked out from Medium in the viewer, nothing is stored: plain triads
 and simple dominant sevenths (no slash bass; a diminished or augmented chord becomes the main chord nearest to it) and a chord a guitar can strum: at most
 one chord a bar in 2/4, at most two in 4/4 and 6/4 (on the bar's first beat and its middle) and in 3/4 (on beats 1 and 3). Where the

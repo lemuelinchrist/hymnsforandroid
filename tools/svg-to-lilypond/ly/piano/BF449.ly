@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 g'4 g'4 g'4 | g'8[ f'8~ f'8 e'8~] e'2 | r4 a'4 a'8[ c''8~ c''8 g'8~] | g'1 \break | r4 g'4 g'4 g'4 | g'8[ f'8~ f'8 e'8~] e'4 e'4 | d'2~ d'8 e'4. | d'1 \break | r4 g'4 g'4 g'4 | g'8[ f'8~ f'8 e'8~] e'2 | r4 a'4 a'8[ c''8~ c''8 g'8~] | g'1 \break | r4 g'4 g'4 g'4 | g'8[ f'8~ f'8 e'8~] e'4 e'4 | d'2 e'4. c'8~ | c'1 \break | r4^\markup { \box \bold "Chorus" } c''4 c''4. c''8 | c''8[ b'8~ b'8 a'8~] a'2 | r4 g'4 g'4 a'8[ g'8~] | g'1 \break | r4 c''4 c''4 c''4 | c''8[ b'8~ b'8 a'8~] a'4 c''4 | d''2~ d''8 e''4. | d''1 \break | r4 c''4 c''4 c''4 | c''8[ b'8~ b'8 a'8~] a'2 | r4 g'4 g'8[ a'8~ a'8 g'8~] | g'1 \break | r4 g'4 g'4 g'4 | g'4 f'8[ e'8~] e'4 e'4 | d'2 e'4. c'8~ | c'1 \bar "|."
+  r4 g'4 g'4 g'4 | g'8 f'4 e'8~ e'2 | r4 a'4 a'8 c''4 g'8~ | g'1 \break | r4 g'4 g'4 g'4 | g'8 f'4 e'8~ e'4 e'4 | d'2~ d'8 e'4. | d'1 \break | r4 g'4 g'4 g'4 | g'8 f'4 e'8~ e'2 | r4 a'4 a'8 c''4 g'8~ | g'1 \break | r4 g'4 g'4 g'4 | g'8 f'4 e'8~ e'4 e'4 | d'2 e'4. c'8~ | c'1 \break | r4 ^\markup { \box \bold "Chorus" } c''4 c''4. c''8 | c''8 b'4 a'8~ a'2 | r4 g'4 g'4 a'8[ g'8~] | g'1 \break | r4 c''4 c''4 c''4 | c''8 b'4 a'8~ a'4 c''4 | d''2~ d''8 e''4. | d''1 \break | r4 c''4 c''4 c''4 | c''8 b'4 a'8~ a'2 | r4 g'4 g'8 a'4 g'8~ | g'1 \break | r4 g'4 g'4 g'4 | g'4 f'8[ e'8~] e'4 e'4 | d'2 e'4. c'8~ | c'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Break" "Thou" "the" "Bread" "of" _ "Life," _ "Dear" "Lord," "to" _ "me," _ "As" "Thou" "didst" "break" "the" _ _ "loaves" "Be" -- "side" _ "the" "sea;" "Be" -- "yond" "the" "sa" -- "cred" _ "page" _ "I" "seek" _ "Thee," "Lord;" _ "My" "spir" -- "it" "pants" "for" _ "Thee," _ "O" "Liv" -- "ing" "Word." _ \set stanza = "(C)" "Break" "Thou" "the" "Bread" "of" _ "Life," _ "Dear" "Lord," "to" "me," _ "As" "Thou" "didst" "break" "the" _ _ "loaves" "Be" -- "side" _ "the" "sea;" "Be" -- "yond" "the" "sa" -- "cred" _ "page" _ "I" "seek" _ "Thee," "Lord;" _ "My" "spir" -- "it" "pants" "for" "Thee," _ "O" "Liv" -- "ing" "Word." _
+  \set ignoreMelismata = ##t \set stanza = "1." "Break" "Thou" "the" "Bread" "of" "Life," _ "Dear" "Lord," "to" "me," _ "As" "Thou" "didst" "break" "the" _ "loaves" "Be" -- "side" _ "the" "sea;" "Be" -- "yond" "the" "sa" -- "cred" "page" _ "I" "seek" "Thee," "Lord;" _ "My" "spir" -- "it" "pants" "for" "Thee," _ "O" "Liv" -- "ing" "Word." _ \set stanza = "(C)" "Break" "Thou" "the" "Bread" "of" "Life," _ "Dear" "Lord," "to" "me," _ "As" "Thou" "didst" "break" "the" _ "loaves" "Be" -- "side" _ "the" "sea;" "Be" -- "yond" "the" "sa" -- "cred" "page" _ "I" "seek" "Thee," "Lord;" _ "My" "spir" -- "it" "pants" "for" "Thee," _ "O" "Liv" -- "ing" "Word." _
 }
 
 \score {

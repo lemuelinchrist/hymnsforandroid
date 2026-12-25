@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  e'8[ g'8~ g'8 g'8~] | g'8[ f'8~ f'8 c'8~] c'8[ d'8~ d'8 e'8~] | e'4 r4 g'8[ c''8~ c''8 c''8~] | c''8[ b'8~ b'8 g'8~] g'8[ gis'8~ gis'8 a'8~] \break | a'4 r4 e'4 g'8[ g'8~] | g'8[ f'8~ f'8 c'8~] c'8[ d'8~ d'8 e'8~] | e'4 r4 e'4 g'8[ f'8~] | f'8[ e'8~ e'8 d'8~] d'4 c'8[ c'8~] \break | c'4 r4 e''8[ e''8~ e''8 d''8~] | d''8[ c''8~ c''8 c''8~] c''8[ a'8~ a'8 c''8~] | c''4 r4 c''4 c''8[ b'8~] | b'8[ a'8~ a'8 g'8~] g'8[ a'8~ a'8 g'8~] \break | g'4 r4 e'4 g'8[ g'8~] | g'8[ f'8~ f'8 c'8~] c'8[ d'8~ d'8 e'8~] | e'4 r4 e'4 g'8[ f'8~] | f'8[ e'8~ e'8 d'8~] d'4 c'8[ c'8~] | c'1~ | c'2. r4 \bar "|."
+  e'8[ g'8~ g'8 g'8~] | g'8 f'4 c'8~ c'8 d'4 e'8~ | e'4 r4 g'8 c''4 c''8~ | c''8 b'4 g'8~ g'8 gis'4 a'8~ \break | a'4 r4 e'4 g'8[ g'8~] | g'8 f'4 c'8~ c'8 d'4 e'8~ | e'4 r4 e'4 g'8[ f'8~] | f'8 e'4 d'8~ d'4 c'8[ c'8~] \break | c'4 r4 e''8 e''4 d''8~ | d''8 c''4 c''8~ c''8 a'4 c''8~ | c''4 r4 c''4 c''8[ b'8~] | b'8 a'4 g'8~ g'8 a'4 g'8~ \break | g'4 r4 e'4 g'8[ g'8~] | g'8 f'4 c'8~ c'8 d'4 e'8~ | e'4 r4 e'4 g'8[ f'8~] | f'8 e'4 d'8~ d'4 c'8[ c'8~] | c'1~ | c'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Je" -- "sus," _ "lov" -- _ "er" _ "of" _ "my" _ "soul," _ "Let" "me" _ "to" _ "Thy" _ "bo" -- _ "som" _ "fly," _ "While" "the" "near" -- _ "er" _ "wa" -- _ "ters" _ "roll," _ "While" "the" "tem" -- _ "pest" _ "still" _ "is" "high:" _ "Hide" "me," _ "O" _ "my" _ "Sav" -- _ "ior," _ "hide," _ "Till" "the" "storm" _ "of" _ "life" _ "is" _ "past;" _ "Safe" "in" -- "to" _ "the" _ "ha" -- _ "ven" _ _ "guide;" "O" "re" -- "ceive" _ "my" _ _ "soul" "at" "last." _ _
+  \set ignoreMelismata = ##t \set stanza = "1." "Je" -- "sus," _ "lov" -- _ "er" "of" _ "my" "soul," _ "Let" "me" "to" _ "Thy" "bo" -- _ "som" "fly," _ "While" "the" "near" -- _ "er" "wa" -- _ "ters" "roll," _ "While" "the" "tem" -- _ "pest" "still" _ "is" "high:" _ "Hide" "me," "O" _ "my" "Sav" -- _ "ior," "hide," _ "Till" "the" "storm" _ "of" "life" _ "is" "past;" _ "Safe" "in" -- "to" _ "the" "ha" -- _ "ven" _ "guide;" "O" "re" -- "ceive" _ "my" _ "soul" "at" "last." _ _
 }
 
 \score {

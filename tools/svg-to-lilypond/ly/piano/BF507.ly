@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  a8 d'8[ e'8 fis'8 a'8~] | a'4. fis'8~ fis'8[ e'8~ e'8 d'8~] | d'4. b8 d'8[ e'8 fis'8 e'8~] | e'4. d'8~ d'8[ d'8~ d'8 d'8~] \break | d'4. a8 d'8[ e'8 fis'8 a'8~] | a'4. fis'8~ fis'8[ e'8~ e'8 d'8~] | d'4. b8 d'8[ e'8 fis'8 e'8~] | e'4. d'8~ d'8[ d'8~ d'8 d'8~] \break | d'4. d'8 d''8[ cis''8 d''8 cis''8~] | cis''4. a'8~ a'8[ d'8~ d'8 b'8~] | b'4. d'8 b'8[ a'8 b'8 a'8~] | a'4. fis'8~ fis'8[ d'8~ d'8 g'8~] \break | g'4. b8 g'8[ fis'8 g'8 fis'8~] | fis'4. d'8~ d'8[ a8~ a8 b8~] | b4. a8 d'8[ e'8 fis'8 e'8~] | e'4. d'8~ d'8[ d'8~ d'8 d'8~] | d'1 \bar "|."
+  a8 d'8[ e'8 fis'8 a'8~] | a'4. fis'8~ fis'8 e'4 d'8~ | d'4. b8 d'8[ e'8 fis'8 e'8~] | e'4. d'8~ d'8 d'4 d'8~ \break | d'4. a8 d'8[ e'8 fis'8 a'8~] | a'4. fis'8~ fis'8 e'4 d'8~ | d'4. b8 d'8[ e'8 fis'8 e'8~] | e'4. d'8~ d'8 d'4 d'8~ \break | d'4. d'8 d''8[ cis''8 d''8 cis''8~] | cis''4. a'8~ a'8 d'4 b'8~ | b'4. d'8 b'8[ a'8 b'8 a'8~] | a'4. fis'8~ fis'8 d'4 g'8~ \break | g'4. b8 g'8[ fis'8 g'8 fis'8~] | fis'4. d'8~ d'8 a4 b8~ | b4. a8 d'8[ e'8 fis'8 e'8~] | e'4. d'8~ d'8 d'4 d'8~ | d'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "How" "te" -- "dious" "and" "taste" -- _ "less" _ "the" _ "hours" _ "When" "Je" -- "sus" "no" "long" -- _ "er" _ "I" _ "see!" _ "Sweet" "pros" -- "pects," "sweet" "birds" _ "and" _ _ "sweet" "flow’rs," _ "Have" "all" "lost" "their" "sweet" -- _ "ness" _ "to" _ "me." _ "The" "mid" -- "sum" -- "mer" "sun" _ _ "shines" "but" _ "dim," _ "The" "fields" "strive" "in" "vain" _ "to" _ "look" _ "gay;" _ "But" "when" "I" "am" "hap" -- _ "py" _ "in" _ "Him" _ "De" -- "cem" -- "ber’s" "as" "plea" -- _ "sant" _ "as" _ "May." _
+  \set ignoreMelismata = ##t \set stanza = "1." "How" "te" -- "dious" "and" "taste" -- _ "less" _ "the" "hours" _ "When" "Je" -- "sus" "no" "long" -- _ "er" _ "I" "see!" _ "Sweet" "pros" -- "pects," "sweet" "birds" _ "and" _ "sweet" "flow’rs," _ "Have" "all" "lost" "their" "sweet" -- _ "ness" _ "to" "me." _ "The" "mid" -- "sum" -- "mer" "sun" _ _ "shines" "but" "dim," _ "The" "fields" "strive" "in" "vain" _ "to" _ "look" "gay;" _ "But" "when" "I" "am" "hap" -- _ "py" _ "in" "Him" _ "De" -- "cem" -- "ber’s" "as" "plea" -- _ "sant" _ "as" "May." _
 }
 
 \score {

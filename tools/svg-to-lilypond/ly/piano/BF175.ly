@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  d'4 | fis'8[ a'8~ a'8 a'8~] a'4 fis'4 | g'8[ fis'8~ fis'8 g'8~] g'4 d'4 | fis'8[ a'8~ a'8 a'8~] a'4 fis'4 | g'8[ fis'8~ fis'8 d'8~] d'4 e'4 \break | fis'8[ a'8~ a'8 a'8~] a'4 fis'4 | b'8[ a'8~ a'8 d'8~] d'4 d'4 | e'8[ fis'8] e'4~ e'4 d'4 | d'2. a'4 \break | d''4 d''8[ d''8~] d''4 d''4 | b'8[ a'8~ a'8 g'8~] g'4 d'4 | fis'8[ a'8~ a'8 a'8~] a'4 fis'4 | b'8[ a'8~ a'8 d'8~] d'4 e'4 \break | fis'8[ a'8~ a'8 a'8~] a'4 fis'4 | g'8[ fis'8~ fis'8 d'8~] d'4 d'4 | e'8[ fis'8] e'4~ e'4 d'4 | d'2. r4 \bar "|."
+  d'4 | fis'8 a'4 a'8~ a'4 fis'4 | g'8 fis'4 g'8~ g'4 d'4 | fis'8 a'4 a'8~ a'4 fis'4 | g'8 fis'4 d'8~ d'4 e'4 \break | fis'8 a'4 a'8~ a'4 fis'4 | b'8 a'4 d'8~ d'4 d'4 | e'8[ fis'8] e'4~ e'4 d'4 | d'2. a'4 \break | d''4 d''8[ d''8~] d''4 d''4 | b'8 a'4 g'8~ g'4 d'4 | fis'8 a'4 a'8~ a'4 fis'4 | b'8 a'4 d'8~ d'4 e'4 \break | fis'8 a'4 a'8~ a'4 fis'4 | g'8 fis'4 d'8~ d'4 d'4 | e'8[ fis'8] e'4~ e'4 d'4 | d'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Drawn" "to" "the" _ _ "Cross" "which" "Thou" _ "hast" _ "blest," "With" "heal" -- "ing" _ _ "gifts" "for" "souls" "dis" -- _ _ "trest," "To" "find" "in" _ "Thee" _ "my" "Life," "my" _ "Rest," _ "Christ" "cru" -- "ci" -- "fied," _ "I" "come." "Stained" "with" "the" "sins" _ "which" "I" "have" _ _ "wrought" "In" "word" "and" _ "deed" _ "and" "se" -- "cret" _ _ "thought;" "For" "par" -- "don" _ _ "which" "Thy" "Blood" "hath" _ _ "bought," "Christ" "cru" -- "ci" -- "fied," _ "I" "come."
+  \set ignoreMelismata = ##t \set stanza = "1." "Drawn" "to" "the" _ "Cross" "which" "Thou" "hast" _ "blest," "With" "heal" -- "ing" _ "gifts" "for" "souls" "dis" -- _ "trest," "To" "find" "in" "Thee" _ "my" "Life," "my" "Rest," _ "Christ" "cru" -- "ci" -- "fied," _ "I" "come." "Stained" "with" "the" "sins" _ "which" "I" "have" _ "wrought" "In" "word" "and" "deed" _ "and" "se" -- "cret" _ "thought;" "For" "par" -- "don" _ "which" "Thy" "Blood" "hath" _ "bought," "Christ" "cru" -- "ci" -- "fied," _ "I" "come."
 }
 
 \score {

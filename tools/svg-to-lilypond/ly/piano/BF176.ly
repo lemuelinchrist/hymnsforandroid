@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  f'4 | c'8[ f'8~ f'8 f'8~] f'4 g'4 | a'8[ f'8~ f'8 f'8~] f'4 f'4 | c'8[ f'8~ f'8 f'8~] f'4 g'4 | a'2( g'4.) f'8 | c'8[ f'8~ f'8 f'8~] f'4 g'4 \break | a'8[ f'8~ f'8 f'8~] f'4 f'4 | c''8[ f'8~ f'8 f'8~] f'4 f'4 | c''8[ bes'8~ bes'8 f'8~] f'4 f'4 | d'8[ f'8~ f'8 f'8~] f'4 g'4 \break | g'2. a'4^\markup { \box \bold "Chorus" } | c''4 c''8[ c''8~] c''4 d''4 | c''8[ bes'8~ bes'8 f'8~] f'4 g'4 | a'4 a'8[ a'8~] a'8[ bes'8] g'4~ | g'2. g'4 \break | g'8[ a'8~ a'8 bes'8~] bes'4 a'4 | g'8[ a'8~ a'8 bes'8~] bes'4 a'4 | c''8[ f'8~ f'8 f'8~] f'4 f'4 | e'8[ f'8~ f'8 g'8~] g'4 f'4 | c''4 c''8[ c''8~] c''4 f'4 | g'2. r4 \bar "|."
+  f'4 | c'8 f'4 f'8~ f'4 g'4 | a'8 f'4 f'8~ f'4 f'4 | c'8 f'4 f'8~ f'4 g'4 | a'2( g'4.) f'8 | c'8 f'4 f'8~ f'4 g'4 \break | a'8 f'4 f'8~ f'4 f'4 | c''8 f'4 f'8~ f'4 f'4 | c''8 bes'4 f'8~ f'4 f'4 | d'8 f'4 f'8~ f'4 g'4 \break | g'2. a'4 ^\markup { \box \bold "Chorus" } | c''4 c''8[ c''8~] c''4 d''4 | c''8 bes'4 f'8~ f'4 g'4 | a'4 a'8[ a'8~] a'8[ bes'8] g'4~ | g'2. g'4 \break | g'8 a'4 bes'8~ bes'4 a'4 | g'8 a'4 bes'8~ bes'4 a'4 | c''8 f'4 f'8~ f'4 f'4 | e'8 f'4 g'8~ g'4 f'4 | c''4 c''8[ c''8~] c''4 f'4 | g'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "I" "can" -- "not" _ _ "breathe" "e" -- "nough" "of" _ _ "Thee," "O" "gen" -- "tle" _ _ "breeze" "of" "love;" _ "More" "fra" -- _ "grant" _ "than" "the" "myr" -- "tle" _ "tree" _ "The" "Hen" -- "na" -- _ "flo" -- _ "wer" "is" "to" _ "me," _ "The" "Balm" "of" _ _ "Heaven" "a" -- "bove." \set stanza = "(C)" "I" "can" -- "not" _ "yield" "e" -- "nough" "to" _ _ "Thee," "My" "Sav" -- "ior," "Mas" -- _ "ter," "Friend;" _ "I" "do" "not" _ _ "wish" "to" "go" "out" _ _ "free," "But" "ev" -- "er," _ "al" -- _ "ways," "will" -- "ing" -- _ "ly," _ "To" "serve" "Thee" "to" _ "the" "end."
+  \set ignoreMelismata = ##t \set stanza = "1." "I" "can" -- "not" _ "breathe" "e" -- "nough" "of" _ "Thee," "O" "gen" -- "tle" _ "breeze" "of" "love;" _ "More" "fra" -- "grant" _ "than" "the" "myr" -- "tle" "tree" _ "The" "Hen" -- "na" -- "flo" -- _ "wer" "is" "to" "me," _ "The" "Balm" "of" _ "Heaven" "a" -- "bove." \set stanza = "(C)" "I" "can" -- "not" _ "yield" "e" -- "nough" "to" _ "Thee," "My" "Sav" -- "ior," "Mas" -- _ "ter," "Friend;" _ "I" "do" "not" _ "wish" "to" "go" "out" _ "free," "But" "ev" -- "er," "al" -- _ "ways," "will" -- "ing" -- "ly," _ "To" "serve" "Thee" "to" _ "the" "end."
 }
 
 \score {

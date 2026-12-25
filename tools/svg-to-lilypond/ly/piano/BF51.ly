@@ -50,7 +50,7 @@ global = {
 melody = {
   \clef treble
   \global
-  ees'4 ees'4 ees'2 | r8 ees'8[ d'8 c'8] d'8[ ees'8] f'4 | g'4 g'4 g'2 | r8 g'8[ f'8 ees'8] f'8[ g'8] aes'4 \break | bes'2 ees'2 | r8 c''8[ bes'8 aes'8] g'4 f'4 | ees'4. d'8 c'4. bes8 | aes8[ aes8 aes16 aes16 c'8] bes2 \break | r4 ees'4 bes'4 g'4 | aes'4 g'8[ f'8~] f'2 | r8 g'8[ g'8 f'8] ees'4 ees'4 | aes'8[ aes'8~ aes'8 g'8] f'2 \break | r4 ees'4 bes'4 g'4 | aes'4 g'8[ f'8~] f'8[ ees'8~ ees'8 f'8] | g'8[ ees'8~ ees'8 bes8~] bes4. bes8 | aes8([ bes8) c'8 bes8~] bes2 \break | ees'4 ees'8[ d'8] c'4 c'4 | f'8[ f'8~ f'8 ees'8] d'8[ c'8] bes4 | g'4 g'8[ f'8] ees'4 ees'4 | aes'8[ aes'8~ aes'8 g'8] f'8[ ees'8] d'4 \break | bes'4 bes'8[ aes'8] g'4 g'4 | c''8[ c''8~ c''8 bes'8] aes'8([ g'8)] f'4 | ees'4 ees'4 c'4 c'4 \break | f'4 f'8[ f'8] bes8([ c'8)] d'4 | ees'2 c'2 | aes4.( bes8~ bes2) \bar "|."
+  ees'4 ees'4 ees'2 | r8 ees'8[ d'8 c'8] d'8[ ees'8] f'4 | g'4 g'4 g'2 | r8 g'8[ f'8 ees'8] f'8[ g'8] aes'4 \break | bes'2 ees'2 | r8 c''8[ bes'8 aes'8] g'4 f'4 | ees'4. d'8 c'4. bes8 | aes8[ aes8 aes16 aes16 c'8] bes2 \break | r4 ees'4 bes'4 g'4 | aes'4 g'8[ f'8~] f'2 | r8 g'8[ g'8 f'8] ees'4 ees'4 | aes'8 aes'4 g'8 f'2 \break | r4 ees'4 bes'4 g'4 | aes'4 g'8[ f'8~] f'8 ees'4 f'8 | g'8 ees'4 bes8~ bes4. bes8 | aes8([ bes8) c'8 bes8~] bes2 \break | ees'4 ees'8[ d'8] c'4 c'4 | f'8 f'4 ees'8 d'8[ c'8] bes4 | g'4 g'8[ f'8] ees'4 ees'4 | aes'8 aes'4 g'8 f'8[ ees'8] d'4 \break | bes'4 bes'8[ aes'8] g'4 g'4 | c''8 c''4 bes'8 aes'8([ g'8)] f'4 | ees'4 ees'4 c'4 c'4 \break | f'4 f'8[ f'8] bes8([ c'8)] d'4 | ees'2 c'2 | aes4.( bes8~ bes2) \bar "|."
 }
 
 harmonies = \chordmode {
@@ -59,7 +59,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "I" "love" "God" "with" "all" "my" "heart" "And" "with" "all" "my" "soul." "He" "is" "the" "One" "I" "love" "so" "much." "I" "love" "the" "Lord" "with" "all" "my" "heart" "And" "ev" -- "ery" "part" "of" "my" "soul." "I" "love" "you," "Lord" "Je" -- "sus," _ "With" "all" "my" "heart" "and" "with" "all" _ "my" "soul." "You" "are" "the" "on" -- "ly" "One" _ "in" _ "the" "u" -- "ni" -- _ _ "verse" "For" "me," _ "dear" _ "Lord." "I" "love" "the" "Lord" "and" "He" "loves" _ "me—" "this" "I" "know." "I" "love" "the" "Bi" -- "ble—" "O" "how" _ "it" "helps" "me" "grow." "I" "love" "the" "meet" -- "ings—" "with" "all" _ "the" "chil" -- _ "dren" "Sing" -- "ing," "shar" -- "ing," "lov" -- "ing" "and" "car" -- _ "ing." "I" "love" "God…" _ _
+  \set ignoreMelismata = ##t "I" "love" "God" "with" "all" "my" "heart" "And" "with" "all" "my" "soul." "He" "is" "the" "One" "I" "love" "so" "much." "I" "love" "the" "Lord" "with" "all" "my" "heart" "And" "ev" -- "ery" "part" "of" "my" "soul." "I" "love" "you," "Lord" "Je" -- "sus," _ "With" "all" "my" "heart" "and" "with" "all" "my" "soul." "You" "are" "the" "on" -- "ly" "One" _ "in" "the" "u" -- "ni" -- _ "verse" "For" "me," _ "dear" _ "Lord." "I" "love" "the" "Lord" "and" "He" "loves" "me—" "this" "I" "know." "I" "love" "the" "Bi" -- "ble—" "O" "how" "it" "helps" "me" "grow." "I" "love" "the" "meet" -- "ings—" "with" "all" "the" "chil" -- _ "dren" "Sing" -- "ing," "shar" -- "ing," "lov" -- "ing" "and" "car" -- _ "ing." "I" "love" "God…" _ _
 }
 
 \score {

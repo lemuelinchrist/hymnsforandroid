@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  fis'4 g'4 a'4 | b'4. d'8~ d'4 | cis'4. d'8( e'4) | fis'2. \break | fis'4 g'4 a'4 | b'4. d''8~ d''4 | cis''2 b'4 | a'2. \break | fis'4 g'4 a'4 | b'4. d'8~ d'4 | cis'4. d'8( e'4) | fis'2. \break | fis'4 g'4 a'4 | b'4. d'8~ d'4 | cis'2 d'4 | d'2. \bar "|."
+  fis'4 g'4 a'4 | b'4. d'4. | cis'4. d'8( e'4) | fis'2. \break | fis'4 g'4 a'4 | b'4. d''4. | cis''2 b'4 | a'2. \break | fis'4 g'4 a'4 | b'4. d'4. | cis'4. d'8( e'4) | fis'2. \break | fis'4 g'4 a'4 | b'4. d'4. | cis'2 d'4 | d'2. \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Sun" "of" "my" "soul," "Thou" _ "Sav" -- "ior" _ "dear," "It" "is" "not" "night" "if" _ "Thou" "be" "near;" "Oh," "may" "no" "earth" -- "born" _ "cloud" "a" -- _ "rise" "To" "hide" "Thee" "from" "Thy" _ "ser" -- "vant’s" "eyes."
+  \set ignoreMelismata = ##t \set stanza = "1." "Sun" "of" "my" "soul," "Thou" "Sav" -- "ior" _ "dear," "It" "is" "not" "night" "if" "Thou" "be" "near;" "Oh," "may" "no" "earth" -- "born" "cloud" "a" -- _ "rise" "To" "hide" "Thee" "from" "Thy" "ser" -- "vant’s" "eyes."
 }
 
 \score {

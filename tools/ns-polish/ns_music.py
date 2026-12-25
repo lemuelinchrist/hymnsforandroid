@@ -122,8 +122,10 @@ def parse_chord(text: str) -> Chord | None:
         return None
     r = (PC[m.group(1)] + ALT[m.group(2)]) % 12
     q = m.group(3)
-    if q == 'Maj7':
+    if q in ('Maj7', 'M7'):
         q = 'maj7'
+    elif q == '2':
+        q = 'add9'
     elif q == 'dim':
         q = '°'
     elif q == 'dim7':

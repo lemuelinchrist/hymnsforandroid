@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Did a batch change what the sheets sound like? Compares every NS and CH sheet with the same sheet in an earlier version (git).
+"""Did a batch change what the sheets sound like? Compares every NS, CH, and BF sheet with the same sheet in an earlier version (git).
 
-  python3 tools/ns-polish/check_sound.py [--base v5.16] [NS3 CH111 ...]      (base: HEAD unless given)
+  python3 tools/ns-polish/check_sound.py [--base v5.16] [NS3 CH111 BF12 ...]  (base: HEAD unless given)
 
 Run it after any tool that writes many sheets again (clean_notes, apply, adopt_classic_satb). A notation cleanup must leave all of
 this alone:
@@ -37,7 +37,7 @@ def base_sheets(rev):
     r = subprocess.run(['git', 'archive', rev, '--', REL], capture_output=True, cwd=satb.ROOT, check=True)
     with tarfile.open(fileobj=io.BytesIO(r.stdout), mode='r:') as tf:
         return {os.path.basename(m.name)[:-4]: tf.extractfile(m).read().decode('utf8') for m in tf.getmembers()
-                if re.match(r'(?:NS|CH)\d.*\.mei$', os.path.basename(m.name))}
+                if re.match(r'(?:NS|CH|BF)\d.*\.mei$', os.path.basename(m.name))}
 
 
 def sound(xml):
@@ -135,6 +135,10 @@ def main():
             lost = [b for b in x if any(p[0] not in y.get(b, ([], []))[0] or p[1] not in y[b][0] for p in x[b][1])]
             if lost:
                 bad['flips'].append((hid, lost))
+        b_old = re.search(r'<back>.*?</back>', old, re.S)
+        b_new = re.search(r'<back>.*?</back>', new, re.S)
+        if b_old and (not b_new or len(b_new.group(0)) < len(b_old.group(0))):
+            bad['back'].append((hid, len(b_old.group(0)), len(b_new.group(0)) if b_new else 0))
     print(f'{n} of {len(was)} sheets differ from {base}')
     for title, d in (('four voices since then (listed only)', info), ('CHANGED', bad)):
         for k, v in d.items():

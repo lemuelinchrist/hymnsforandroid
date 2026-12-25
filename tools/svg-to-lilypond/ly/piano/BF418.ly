@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  c'8 | a'8[ a'8~ a'8 a'8~] a'8[ g'8 f'8 a'8] | a'8[ g'8~ g'8 g'8~] g'4. c'8 | g'8[ g'8~ g'8 g'8~] g'8[ f'8 e'8 g'8] \break | g'8[ f'8~ f'8 c'8~] c'4. c'8 | d'8[ f'8~ f'8 f'8~] f'8[ f'8 f'8 g'8] | a'8[ f'8~ f'8 f'8~] f'4. c'8 | d'8[ g'8~ g'8 g'8~] g'8[ f'8 f'8 a'8] \break | a'8[ g'8~ g'8 g'8~] g'4 a'8([ bes'8)] | c''4 c''8[ f'8~] f'8[ f'8 f'8 g'8] | a'4 a'8[ f'8~] f'4. c'8 \break | d'4 f'8[ c'8~] c'8[ f'8~ f'8 d'8~] | d'8[ f'8] a'4 g'4.( f'8) | f'1~ | f'2. r4 \bar "|."
+  c'8 | a'8 a'4 a'8~ a'8[ g'8 f'8 a'8] | a'8 g'4 g'8~ g'4. c'8 | g'8 g'4 g'8~ g'8[ f'8 e'8 g'8] \break | g'8 f'4 c'8~ c'4. c'8 | d'8 f'4 f'8~ f'8[ f'8 f'8 g'8] | a'8 f'4 f'8~ f'4. c'8 | d'8 g'4 g'8~ g'8[ f'8 f'8 a'8] \break | a'8 g'4 g'8~ g'4 a'8([ bes'8)] | c''4 c''8[ f'8~] f'8[ f'8 f'8 g'8] | a'4 a'8[ f'8~] f'4. c'8 \break | d'4 f'8[ c'8~] c'8 f'4 d'8~ | d'8[ f'8] a'4 g'4.( f'8) | f'1~ | f'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "My" "home" "is" _ "God" _ "Him" -- "self;" "Christ" "brought" "me" _ _ "there," "And" "bade" "me" _ "dwell" _ "in" "Him," "re" -- "joic" -- "ing" _ _ "there;" "He" "bore" "me" _ _ "where" "no" "foot" "but" "His" _ "hath" _ "trod," "With" -- "in" "the" _ "ho" -- _ "li" -- "est" "at" "home" "with" _ "God." _ "O" _ "ho" -- "ly" "place!" _ "O" "home" "div" -- "ine" -- "ly" "fair!" _ "And" "we," "God’s" "lit" -- _ "tle" _ "ones," _ "a" -- "bid" -- "ing" _ "there." _
+  \set ignoreMelismata = ##t \set stanza = "1." "My" "home" "is" "God" _ "Him" -- "self;" "Christ" "brought" "me" _ "there," "And" "bade" "me" "dwell" _ "in" "Him," "re" -- "joic" -- "ing" _ "there;" "He" "bore" "me" _ "where" "no" "foot" "but" "His" "hath" _ "trod," "With" -- "in" "the" "ho" -- _ "li" -- "est" "at" "home" "with" "God." _ "O" _ "ho" -- "ly" "place!" _ "O" "home" "div" -- "ine" -- "ly" "fair!" _ "And" "we," "God’s" "lit" -- _ "tle" "ones," _ "a" -- "bid" -- "ing" _ "there." _
 }
 
 \score {

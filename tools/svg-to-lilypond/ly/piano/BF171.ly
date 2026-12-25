@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r4 c''8[ c''8~] c''4 c''4 | b'4 c''8[ b'8~] b'4 a'4 | g'1 | r4 c'8[ c'8~] c'4 d'4 | e'4 g'8[ g'8~(] g'2~ | g'1) \break | r4 c''8[ c''8~] c''4 c''4 | b'4 c''8[ b'8~] b'4 a'4 | g'1 | r4 c'8[ c'8~] c'4 d'4 | e'4 g'8[ g'8~(] g'2 \break | g'2.) c'4 | a'2. c'4 | g'2. c'4 | g'4 f'8[ f'8~] f'8[ f'8 f'8 f'8] | f'8[ e'8~ e'8 e'8~] e'4 c'4 \break | a'2. c'4 | g'2. c'4 | g'4 f'8[ f'8~] f'4 e'4 | e'8[ d'8~] d'4 c'4 b4 | c'1~ | c'2. r4 \bar "|."
+  r4 c''8[ c''8~] c''4 c''4 | b'4 c''8[ b'8~] b'4 a'4 | g'1 | r4 c'8[ c'8~] c'4 d'4 | e'4 g'8[ g'8~(] g'2~ | g'1) \break | r4 c''8[ c''8~] c''4 c''4 | b'4 c''8[ b'8~] b'4 a'4 | g'1 | r4 c'8[ c'8~] c'4 d'4 | e'4 g'8[ g'8~(] g'2 \break | g'2.) c'4 | a'2. c'4 | g'2. c'4 | g'4 f'8[ f'8~] f'8[ f'8 f'8 f'8] | f'8 e'4 e'8~ e'4 c'4 \break | a'2. c'4 | g'2. c'4 | g'4 f'8[ f'8~] f'4 e'4 | e'8 d'4. c'4 b4 | c'1~ | c'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "O" _ "God," "Thou" "art" "the" _ "source" "of" "life," "Di" -- _ "vine," "and" "rich" "and" _ "free!" _ "As" "liv" -- _ "ing" "wa" -- "ter" "flow" -- _ "ing" "out" "Un" -- "to" _ "e" -- "ter" -- "ni" -- "ty!" _ _ "In" "love" "Thou" "in" "the" "Son" "didst" "flow" _ "A" -- "mong" "the" "hu" -- "man" _ "race;" _ "Thou" "dost" "as" "Spir" -- "it" "al" -- "so" "flow" _ "With" -- "in" "us" _ "thru" "Thy" "grace." _
+  \set ignoreMelismata = ##t \set stanza = "1." "O" _ "God," "Thou" "art" "the" _ "source" "of" "life," "Di" -- _ "vine," "and" "rich" "and" _ "free!" _ "As" "liv" -- _ "ing" "wa" -- "ter" "flow" -- _ "ing" "out" "Un" -- "to" _ "e" -- "ter" -- "ni" -- "ty!" _ _ "In" "love" "Thou" "in" "the" "Son" "didst" "flow" _ "A" -- "mong" "the" "hu" -- "man" "race;" _ "Thou" "dost" "as" "Spir" -- "it" "al" -- "so" "flow" _ "With" -- "in" "us" "thru" "Thy" "grace." _
 }
 
 \score {

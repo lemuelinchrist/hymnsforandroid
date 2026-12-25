@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  c'4 | f'4 g'8[ a'8~] a'4 f'4 | g'4 a'8[ bes'8~] bes'4. g'8 \break | a'4 bes'8[ c''8~] c''4 a'4 | g'4 a'8[ f'8~] f'4 c'4 | f'4 g'8[ a'8~] a'4 f'4 \break | g'4 a'8[ bes'8~] bes'4. g'8 | a'4 bes'8[ c''8~] c''4 a'4 | g'4 a'8[ bes'8~(] bes'2 \break | c''2.) c''4^\markup { \box \bold "Chorus" } | c''4 bes'8[ a'8~] a'4 f'4 | g'4 a'8[ g'8~] g'4 c''4 \break | c''4 bes'8[ a'8~] a'8[ f'8~ f'8 e'8~] | e'8[ f'8~ f'8 c'8~] c'4 c''4 | c''4 bes'8[ a'8~] a'4 f'4 \break | g'4 a'8[ g'8~] g'4 f'4 | f'2. a'4 | g'4 f'8[ e'8~] e'4 f'8[ f'8~] | f'1~ | f'2. r4 \bar "|."
+  c'4 | f'4 g'8[ a'8~] a'4 f'4 | g'4 a'8[ bes'8~] bes'4. g'8 \break | a'4 bes'8[ c''8~] c''4 a'4 | g'4 a'8[ f'8~] f'4 c'4 | f'4 g'8[ a'8~] a'4 f'4 \break | g'4 a'8[ bes'8~] bes'4. g'8 | a'4 bes'8[ c''8~] c''4 a'4 | g'4 a'8[ bes'8~(] bes'2 \break | c''2.) c''4 ^\markup { \box \bold "Chorus" } | c''4 bes'8[ a'8~] a'4 f'4 | g'4 a'8[ g'8~] g'4 c''4 \break | c''4 bes'8[ a'8~] a'8 f'4 e'8~ | e'8 f'4 c'8~ c'4 c''4 | c''4 bes'8[ a'8~] a'4 f'4 \break | g'4 a'8[ g'8~] g'4 f'4 | f'2. a'4 | g'4 f'8[ e'8~] e'4 f'8[ f'8~] | f'1~ | f'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Not" "now," "but" "in" _ "the" "com" -- "ing" "years," _ "It" "may" "be" "when" _ "with" "Christ" "we" _ "stand," "We’ll" "read" "the" "mean" -- _ "ing" "of" "our" "tears," _ "And" "there," "some" -- "time," _ "we’ll" "un" -- "der" -- "stand." _ _ \set stanza = "(C)" "Then" "trust" "in" "God" _ "through" "all" "thy" "days;" _ "Fear" "not," "for" "He" _ "doth" _ "hold" _ "thy" _ "hand;" _ "Though" "dark" "thy" "way," _ "still" "sing" "and" _ "praise," "Some" -- "time," "some" -- "time," "we’ll" "un" -- _ "der" -- "stand." _ _
+  \set ignoreMelismata = ##t \set stanza = "1." "Not" "now," "but" "in" _ "the" "com" -- "ing" "years," _ "It" "may" "be" "when" _ "with" "Christ" "we" _ "stand," "We’ll" "read" "the" "mean" -- _ "ing" "of" "our" "tears," _ "And" "there," "some" -- "time," _ "we’ll" "un" -- "der" -- "stand." _ _ \set stanza = "(C)" "Then" "trust" "in" "God" _ "through" "all" "thy" "days;" _ "Fear" "not," "for" "He" _ "doth" "hold" _ "thy" "hand;" _ "Though" "dark" "thy" "way," _ "still" "sing" "and" _ "praise," "Some" -- "time," "some" -- "time," "we’ll" "un" -- _ "der" -- "stand." _ _
 }
 
 \score {

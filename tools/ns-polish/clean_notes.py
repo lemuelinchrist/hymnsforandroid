@@ -391,14 +391,26 @@ def clean_song_ly(txt: str) -> tuple[str, int]:
 
 
 def keep_sheet_data(hid: str, old: str):
-    """A sheet written again from its .ly has only what the .ly knows: put back the <identifier>s it had (hands, ...) and its
-    Medium and Hard chords (ly_to_mei itself keeps the tempo; mark_lines, run at the end, the line ends)."""
+    """A sheet written again from its .ly has only what the .ly knows: put back the <identifier>s it had (hands, ...),
+    any richer <back> verses block, and its Medium and Hard chords (ly_to_mei itself keeps the tempo; mark_lines, run at
+    the end, the line ends)."""
     path = os.path.join(MEI_DIR, hid + '.mei')
     new = open(path, encoding='utf8').read()
+    changed = False
     ids = [m.group(0) for m in re.finditer(r'<identifier type="([^"]+)">[^<]*</identifier>', old)
            if m.group(1) not in ('hymn', 'number')]
     if ids:
         new = new.replace('</pubStmt>', ''.join(ids) + '</pubStmt>', 1)
+        changed = True
+    old_back = re.search(r'<back>.*?</back>', old, re.S)
+    new_back = re.search(r'<back>.*?</back>', new, re.S)
+    if old_back and (not new_back or len(old_back.group(0)) > len(new_back.group(0))):
+        if new_back:
+            new = new[:new_back.start()] + old_back.group(0) + new[new_back.end():]
+        else:
+            new = new.replace('</body>', '</body>\n' + old_back.group(0), 1)
+        changed = True
+    if changed:
         open(path, 'w', encoding='utf8').write(new)
     if os.path.exists(os.path.join(arrange_ns.MED_DIR, hid + '.txt')):
         arrange_ns.cmd_apply([hid], quiet=True)

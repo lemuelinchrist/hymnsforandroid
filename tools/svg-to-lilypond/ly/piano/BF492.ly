@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  d'8 | a'8[ g'8 a'8 b'8] g'4 d'8[ a'8~] | a'2. r8 d'8 \break | g'8[ fis'8 g'8 a'8] b'4 g'8[ e'8~] | e'2. r8 d'8 | a'8[ g'8 a'8 b'8] g'4 d'8[ a'8~] \break | a'2. r8 d'8 | g'8[ fis'8 g'8 a'8] b'4 g'8[ e'8~] | e'2. r4 \break | a'4 a'8[ a'8] fis'16[ fis'16~ fis'16 fis'16~ fis'8 fis'8] | g'2. r8 d'8 \break | e'8[ e'8 e'8 g'8] fis'4 g'8[ g'8~] | g'2. r4 \bar "|."
+  d'8 | a'8[ g'8 a'8 b'8] g'4 d'8[ a'8~] | a'2. r8 d'8 \break | g'8[ fis'8 g'8 a'8] b'4 g'8[ e'8~] | e'2. r8 d'8 | a'8[ g'8 a'8 b'8] g'4 d'8[ a'8~] \break | a'2. r8 d'8 | g'8[ fis'8 g'8 a'8] b'4 g'8[ e'8~] | e'2. r4 \break | a'4 a'8[ a'8] fis'16[ fis'8 fis'16~ fis'8 fis'8] | g'2. r8 d'8 \break | e'8[ e'8 e'8 g'8] fis'4 g'8[ g'8~] | g'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "O" "Lord," "Thy" "bound" -- "less" "love" "to" "me" _ "No" "thought" "can" "reach," "no" "tongue" "de" -- "clare;" _ "Oh," "knit" "my" "thank" -- "ful" "heart" "to" "Thee," _ "And" "reign" "with" -- "out" "a" "ri" -- "val" "there;" _ "Thine" "whol" -- "ly," "Thine" "a" -- _ "lone" _ "I" "am;" "Lord," "with" "Thy" "love" "my" "heart" "in" -- "flame." _
+  \set ignoreMelismata = ##t \set stanza = "1." "O" "Lord," "Thy" "bound" -- "less" "love" "to" "me" _ "No" "thought" "can" "reach," "no" "tongue" "de" -- "clare;" _ "Oh," "knit" "my" "thank" -- "ful" "heart" "to" "Thee," _ "And" "reign" "with" -- "out" "a" "ri" -- "val" "there;" _ "Thine" "whol" -- "ly," "Thine" "a" -- "lone" _ "I" "am;" "Lord," "with" "Thy" "love" "my" "heart" "in" -- "flame." _
 }
 
 \score {

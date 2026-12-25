@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  c'4 | e'4. e'8~ e'4 d'4 | c'4. d'8~ d'4 e'4 | f'4. f'8~ f'4 g'4 | e'8([ d'8~ d'8) d'8~] d'4 c'4 | e'4. e'8~ e'4 d'4 | c'4. d'8~ d'4 e'4 | f'4. f'8~ f'4 e'4 \break | d'2. c'4 | e'4. e'8~ e'4 d'4 | c'4. d'8~ d'4 e'4 | f'4. f'8~ f'4 g'4 | e'8([ d'8~ d'8) d'8~] d'4 c'4 | e'4. e'8~ e'4 d'4 | c'4. d'8~ d'4 e'4 | f'2. e'4 | d'2( c'8[ b8~] b4) | c'1~ \break | c'2. g'4 | g'4.^\markup { \box \bold "Chorus" } e'8~ e'4 g'4 | b'4. a'8~ a'4 a'4 | a'4. f'8~ f'4 a'4 | c''4. b'8~ b'4 a'4 | g'4. e'8~ e'4 g'4 | b'4 c''8[ a'8~] a'2 | r4 c''4 c''4 d''4 \break | b'8([ a'8~ a'8 g'8~] g'4) g'4 | c''4. c''8~ c''4 a'4 | c''4. c''8~ c''4 a'4 | c''4. c''8~ c''4 d''4 \break | b'8([ a'8~ a'8) g'8~] g'4 f'4 | g'4. g'8~ g'4 f'4 | e'4. f'8~ f'4 g'4 | f'2.( e'4) | d'2 c'8( b4.) | c'1~ | c'2. r4 \bar "|."
+  c'4 | e'4. e'8~ e'4 d'4 | c'4. d'8~ d'4 e'4 | f'4. f'8~ f'4 g'4 | e'8( d'4) d'8~ d'4 c'4 | e'4. e'8~ e'4 d'4 | c'4. d'8~ d'4 e'4 | f'4. f'8~ f'4 e'4 \break | d'2. c'4 | e'4. e'8~ e'4 d'4 | c'4. d'8~ d'4 e'4 | f'4. f'8~ f'4 g'4 | e'8( d'4) d'8~ d'4 c'4 | e'4. e'8~ e'4 d'4 | c'4. d'8~ d'4 e'4 | f'2. e'4 | d'2( c'8 b4.) | c'1~ \break | c'2. g'4 | g'4. ^\markup { \box \bold "Chorus" } e'8~ e'4 g'4 | b'4. a'8~ a'4 a'4 | a'4. f'8~ f'4 a'4 | c''4. b'8~ b'4 a'4 | g'4. e'8~ e'4 g'4 | b'4 c''8[ a'8~] a'2 | r4 c''4 c''4 d''4 \break | b'8( a'4 g'8~ g'4) g'4 | c''4. c''8~ c''4 a'4 | c''4. c''8~ c''4 a'4 | c''4. c''8~ c''4 d''4 \break | b'8( a'4) g'8~ g'4 f'4 | g'4. g'8~ g'4 f'4 | e'4. f'8~ f'4 g'4 | f'2.( e'4) | d'2 c'8( b4.) | c'1~ | c'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "He" "giv" -- "eth" _ "more" "grace" _ "when" "the" "bur" -- _ "dens" "grow" _ "great" -- _ "er," _ "He" "send" -- "eth" _ "more" "strength" _ "when" "the" "la" -- _ "bors" "in" -- "crease," "To" "add" -- "ed" _ "af" -- "flic" -- _ "tion" "He" "add" -- "eth" _ "His" _ "mer" -- _ "cy," _ "To" "mul" -- "ti" -- _ "plied" "tri" -- _ "als," "His" "mul" -- "ti" -- "plied" _ _ _ "peace." _ \set stanza = "(C)" "His" "love" _ "has" "no" "li" -- _ "mit," "His" "grace" _ "has" "no" "mea" -- _ "sure," "His" "pow" -- "er" _ "no" "boun" -- "da" -- "ry" _ "known" "un" -- "to" "men," _ _ _ _ "For" "out" "of" _ "His" "in" -- "fi" -- _ "nite" "rich" -- "es" _ "in" "Je" -- _ _ _ "sus," "He" "giv" -- "eth" _ "and" "giv" -- "eth" _ "and" "giv" -- _ "eth" "a" -- _ "gain." _
+  \set ignoreMelismata = ##t \set stanza = "1." "He" "giv" -- "eth" _ "more" "grace" _ "when" "the" "bur" -- _ "dens" "grow" _ "great" -- "er," _ "He" "send" -- "eth" _ "more" "strength" _ "when" "the" "la" -- _ "bors" "in" -- "crease," "To" "add" -- "ed" _ "af" -- "flic" -- _ "tion" "He" "add" -- "eth" _ "His" _ "mer" -- "cy," _ "To" "mul" -- "ti" -- _ "plied" "tri" -- _ "als," "His" "mul" -- "ti" -- "plied" _ _ "peace." _ \set stanza = "(C)" "His" "love" _ "has" "no" "li" -- _ "mit," "His" "grace" _ "has" "no" "mea" -- _ "sure," "His" "pow" -- "er" _ "no" "boun" -- "da" -- "ry" _ "known" "un" -- "to" "men," _ _ _ "For" "out" "of" _ "His" "in" -- "fi" -- _ "nite" "rich" -- "es" _ "in" "Je" -- _ _ "sus," "He" "giv" -- "eth" _ "and" "giv" -- "eth" _ "and" "giv" -- _ "eth" "a" -- _ "gain." _
 }
 
 \score {

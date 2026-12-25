@@ -26,7 +26,11 @@ MEI_DIR = os.path.join(ROOT, 'app', 'src', 'main', 'assets', 'sheetMei')
 HARD_DIR = os.path.join(HERE, 'hard')
 MED_DIR = os.path.join(HERE, 'medium')
 ORIG_DIR = os.path.join(HERE, 'orig')     # the original chords of sheets newer than BASE_REV (written by `draft`)
-BASE_REV = 'v5.16'                        # the last version whose lead sheets had their original chords (one set, no Hard)
+BASE_REV = 'v5.16'                        # last version whose NS/CH lead sheets had their original chords
+BASE_REVS = (
+    ('v5.16', re.compile(r'^(?:NS|CH)\d')),
+    ('v5.17', re.compile(r'^BF\d')),
+)
 
 sys.path.insert(0, HERE)
 from ns_music import (  # noqa: E402
@@ -37,13 +41,14 @@ _BASE_CACHE: dict[str, list[list[tuple[float, str]]]] | None = None
 
 
 def all_group_ids(group: str = 'NS') -> list[str]:
-    """Return all non-voiced (lead-sheet) MEI IDs for a hymn group (e.g. NS, CH)."""
+    """Return all non-voiced melody lead-sheet MEI IDs for a hymn group (e.g. NS, CH, BF)."""
     pat = re.compile(rf'^{re.escape(group)}\d.*\.mei$')
     ids = []
     for f in os.listdir(MEI_DIR):
         if not pat.match(f):
             continue
-        if 'staff n="2"' in open(os.path.join(MEI_DIR, f), encoding='utf8').read():
+        xml = open(os.path.join(MEI_DIR, f), encoding='utf8').read()
+        if 'staff n="2"' in xml or '<identifier type="kind">chords</identifier>' in xml:
             continue
         ids.append(f[:-4])
     def sort_key(h):
@@ -75,36 +80,37 @@ def _extract_harms(xml: str) -> list[list[tuple[float, str]]]:
 
 
 def load_all_base_chords() -> dict[str, list[list[tuple[float, str]]]]:
-    """Read all original NS and CH chords (BASE_REV: the sheets of later versions have Medium in their place) in one git archive call."""
+    """Read all original NS/CH (v5.16) and BF (v5.17) chords from git archive."""
     global _BASE_CACHE
     if _BASE_CACHE is not None:
         return _BASE_CACHE
     cache: dict[str, list[list[tuple[float, str]]]] = {}
-    r = subprocess.run(
-        ['git', 'archive', BASE_REV, '--', 'app/src/main/assets/sheetMei'],
-        capture_output=True, cwd=ROOT,
-    )
-    if r.returncode != 0:
-        sys.exit(f'Cannot read the original chords from {BASE_REV} (git fetch --tags?): {r.stderr.decode()[:200]}')
-    if r.stdout:
-        with tarfile.open(fileobj=io.BytesIO(r.stdout), mode='r:') as tf:
-            for mem in tf.getmembers():
-                base = os.path.basename(mem.name)
-                if base.endswith('.mei') and re.match(r'^(?:NS|CH)\d', base):
-                    f = tf.extractfile(mem)
-                    if f:
-                        cache[base[:-4]] = _extract_harms(f.read().decode('utf8'))
+    for rev, pat in BASE_REVS:
+        r = subprocess.run(
+            ['git', 'archive', rev, '--', 'app/src/main/assets/sheetMei'],
+            capture_output=True, cwd=ROOT,
+        )
+        if r.returncode != 0:
+            sys.exit(f'Cannot read the original chords from {rev} (git fetch --tags?): {r.stderr.decode()[:200]}')
+        if r.stdout:
+            with tarfile.open(fileobj=io.BytesIO(r.stdout), mode='r:') as tf:
+                for mem in tf.getmembers():
+                    base = os.path.basename(mem.name)
+                    if base.endswith('.mei') and pat.match(base):
+                        f = tf.extractfile(mem)
+                        if f:
+                            cache[base[:-4]] = _extract_harms(f.read().decode('utf8'))
     _BASE_CACHE = cache
     return cache
 
 
 def get_base_chords(hid: str, sheet: Sheet) -> list[list[tuple[float, str]]]:
-    base = load_all_base_chords().get(hid)
-    if base is not None and len(base) == len(sheet.bars):
-        return base
     path = os.path.join(ORIG_DIR, hid + '.txt')
     if os.path.exists(path):
         return read_chord_file(path, len(sheet.bars))
+    base = load_all_base_chords().get(hid)
+    if base is not None and len(base) == len(sheet.bars):
+        return base
     if any(b.hard_chords for b in sheet.bars):
         raise SystemExit(f'{hid}: its original chords are not in {BASE_REV} nor in orig/{hid}.txt; the sheet now has Medium chords')
     return [b.chords for b in sheet.bars]
@@ -879,7 +885,7 @@ def ns_tune_groups(ids: list[str]) -> dict[str, list[str]]:
     db.executescript(open(os.path.join(ROOT, 'sqlite', 'hymns.sql'), encoding='utf8').read())
     id_set = set(ids)
     groups: dict[str, list[str]] = {}
-    for hid, tune in db.execute("SELECT _id, ifnull(tune, '') FROM hymns WHERE _id LIKE 'NS%'").fetchall():
+    for hid, tune in db.execute("SELECT _id, ifnull(tune, '') FROM hymns WHERE ifnull(tune, '') != ''").fetchall():
         if hid in id_set:
             key = tune or hid
             groups.setdefault(key, []).append(hid)
@@ -918,7 +924,7 @@ def propagate_handmade_tunemates(ids: list[str]):
 
 # ------------------------------------------------------------------ CLI commands
 
-def cmd_draft(ids: list[str], force: bool = False):
+def cmd_draft(ids: list[str], force: bool = False, from_sheet: bool = False):
     os.makedirs(HARD_DIR, exist_ok=True)
     os.makedirs(MED_DIR, exist_ok=True)
     load_all_base_chords()
@@ -927,9 +933,15 @@ def cmd_draft(ids: list[str], force: bool = False):
 
     for hid in ids:
         sheet = load_orig_sheet(hid)
-        orig = get_base_chords(hid, sheet)
-        if hid not in load_all_base_chords() and not os.path.exists(os.path.join(ORIG_DIR, hid + '.txt')):
+        if from_sheet:
+            if any(b.hard_chords for b in sheet.bars):
+                raise SystemExit(f'{hid}: --from-sheet refused because the sheet already has <harm type="hard">')
+            orig = [b.chords for b in sheet.bars]
             write_chord_file(os.path.join(ORIG_DIR, hid + '.txt'), f'# {hid}: original chords ({sheet.title})', orig)
+        else:
+            orig = get_base_chords(hid, sheet)
+            if hid not in load_all_base_chords() and not os.path.exists(os.path.join(ORIG_DIR, hid + '.txt')):
+                write_chord_file(os.path.join(ORIG_DIR, hid + '.txt'), f'# {hid}: original chords ({sheet.title})', orig)
 
         h_path = os.path.join(HARD_DIR, hid + '.txt')
         m_path = os.path.join(MED_DIR, hid + '.txt')
@@ -1083,6 +1095,7 @@ def main():
     cmd = args[0]
     rest = args[1:]
     force = '--force' in rest
+    from_sheet = '--from-sheet' in rest
     use_all = '--all' in rest
     group = 'NS'
     ids = []
@@ -1100,7 +1113,7 @@ def main():
         ids = all_group_ids(group)
 
     if cmd == 'draft':
-        cmd_draft(ids, force=force)
+        cmd_draft(ids, force=force, from_sheet=from_sheet)
     elif cmd == 'derive':
         cmd_derive(ids, force=force)
     elif cmd == 'apply':

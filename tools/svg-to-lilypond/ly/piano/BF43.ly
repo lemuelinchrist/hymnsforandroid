@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r8 g'8~[ g'8 f'8] ees'8~[ ees'8 bes8 aes'8~] | aes'8[ g'8~ g'8 f'8~] f'8 ees'4. | r8 g'8~[ g'8 f'8] ees'8~[ ees'8 bes8 bes'8~] | bes'8[ c''8~ c''8 bes'8~] bes'2 \break | r8 g'8~[ g'8 f'8] ees'8~[ ees'8 bes8 aes'8~] | aes'8[ g'8~ g'8 f'8~] f'8 ees'4. | r8 ees'8~[ ees'8 ees'8] ees'8~[ ees'8 g'8 f'8~] | f'8[ ees'8~ ees'8 f'8~] f'2 \break | r8 aes'8~[ aes'8 g'8] f'8~[ f'8 ees'8 ees'8~] | ees'8[ d'8~ d'8 ees'8~] ees'8 f'4. | r8 aes'8~[ aes'8 g'8] f'8~[ f'8 ees'8 bes'8~] | bes'8[ c''8~ c''8 bes'8~] bes'2 \break | r8 bes'8~[ bes'8 bes'8] bes'8~[ bes'8 bes'8 ees''8~] | ees''8[ d''8~ d''8 c''8~] c''8 bes'4. | r8 aes'8~[ aes'8 g'8] f'8~[ f'8 ees'8 ees'8~] | ees'8[ d'8~ d'8 ees'8~] ees'2 \bar "|."
+  r8 g'4 f'8 ees'4 bes8 aes'8~ | aes'8 g'4 f'8~ f'8 ees'4. | r8 g'4 f'8 ees'4 bes8 bes'8~ | bes'8 c''4 bes'8~ bes'2 \break | r8 g'4 f'8 ees'4 bes8 aes'8~ | aes'8 g'4 f'8~ f'8 ees'4. | r8 ees'4 ees'8 ees'4 g'8 f'8~ | f'8 ees'4 f'8~ f'2 \break | r8 aes'4 g'8 f'4 ees'8 ees'8~ | ees'8 d'4 ees'8~ ees'8 f'4. | r8 aes'4 g'8 f'4 ees'8 bes'8~ | bes'8 c''4 bes'8~ bes'2 \break | r8 bes'4 bes'8 bes'4 bes'8 ees''8~ | ees''8 d''4 c''8~ c''8 bes'4. | r8 aes'4 g'8 f'4 ees'8 ees'8~ | ees'8 d'4 ees'8~ ees'2 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t _ \set stanza = "1." "What" "a" "vic" -- _ "tory!" "What" _ "a" _ "tri" -- _ "umph!" "God" _ "Him" -- "self" _ "be" -- "came" _ "a" _ _ "man," _ "Clothed" "Him" -- "self" _ "in" "hu" -- _ "man" _ "na" -- _ "ture" "To" _ "ful" -- "fill" _ "His" "migh" -- _ "ty" _ _ "plan." "He" _ "through" _ "death" "de" -- "stroyed" _ "the" _ "dev" -- _ "il;" "Ris" -- _ "en" "now," _ "the" "Son" _ "of" _ _ "Man!" "He" _ "through" _ "death" "de" -- _ "stroyed" "the" _ "dev" -- _ "il;" "Ris" -- _ "en" "now," _ "the" "Son" _ "of" _ _ "Man!"
+  \set ignoreMelismata = ##t "What" \set stanza = "1." "a" "vic" -- "tory!" "What" _ "a" "tri" -- _ "umph!" "God" "Him" -- "self" "be" -- "came" _ "a" _ "man," "Clothed" "Him" -- "self" "in" "hu" -- _ "man" "na" -- _ "ture" "To" "ful" -- "fill" "His" "migh" -- _ "ty" _ "plan." "He" "through" "death" "de" -- "stroyed" _ "the" "dev" -- _ "il;" "Ris" -- "en" "now," "the" "Son" _ "of" _ "Man!" "He" "through" "death" "de" -- _ "stroyed" "the" "dev" -- _ "il;" "Ris" -- "en" "now," "the" "Son" _ "of" _ "Man!"
 }
 
 \score {

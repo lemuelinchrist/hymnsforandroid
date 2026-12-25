@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  c'2 des'4 ees'4 | aes'4 g'4 f'8 ees'4. | c'4 des'4 aes'8[ g'8] g'8[ aes'8] | ees'1 | c''4. bes'8 c''4. bes'8 | c''8[ c''8] c''8[ bes'8] aes'4. ees'8 | aes'4. aes'8 g'4. g'8 | f'2. r8 c'8 | aes'4. aes'8 g'4. g'8 \break | aes'2 r4 aes'4^\markup { \box \bold "Chorus" } | c''2 c''8[ bes'8~] bes'8[ c''8] | f'8 aes'4.~ aes'2 | c''2 c''8[ bes'8] bes'8[ c''8] | aes'2. r4 | c''4. bes'8 c''4. bes'8 | c''8[ c''8] c''8[ bes'8] aes'4. ees'8 | aes'4. aes'8 g'4. g'8~ | g'8 f'4.~ f'4 r8 c'8 | aes'4. aes'8 g'4. g'8 | aes'2. r4 \bar "|."
+  c'2 des'4 ees'4 | aes'4 g'4 f'8 ees'4. | c'4 des'4 aes'8[ g'8] g'8[ aes'8] | ees'1 | c''4. bes'8 c''4. bes'8 | c''8[ c''8] c''8[ bes'8] aes'4. ees'8 | aes'4. aes'8 g'4. g'8 | f'2. r8 c'8 | aes'4. aes'8 g'4. g'8 \break | aes'2 r4 aes'4 ^\markup { \box \bold "Chorus" } | c''2 c''8 bes'4 c''8 | f'8 aes'4.~ aes'2 | c''2 c''8[ bes'8] bes'8[ c''8] | aes'2. r4 | c''4. bes'8 c''4. bes'8 | c''8[ c''8] c''8[ bes'8] aes'4. ees'8 | aes'4. aes'8 g'4. g'8~ | g'8 f'4.~ f'4 r8 c'8 | aes'4. aes'8 g'4. g'8 | aes'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t "Give" "me" "a" "sight," "O" "Sav" -- "ior," "Of" "Thy" "won" -- "drous" "love" "to" "me," "Of" "the" "love" "that" "brought" "Thee" "down" "to" "earth," "To" "die" "on" "Cal" -- "va" -- "ry," "To" "die" "on" "Cal" -- "va" -- "ry." "Oh," "make" "me" "un" -- _ "der" -- "stand" "it," _ "Help" "me" "to" "take" "it" "in," "What" "it" "meant" "to" "Thee," "the" "Ho" -- "ly" "One," "To" "bear" "a" -- "way" "my" _ "sin," _ "To" "bear" "a" -- "way" "my" "sin."
+  \set ignoreMelismata = ##t "Give" "me" "a" "sight," "O" "Sav" -- "ior," "Of" "Thy" "won" -- "drous" "love" "to" "me," "Of" "the" "love" "that" "brought" "Thee" "down" "to" "earth," "To" "die" "on" "Cal" -- "va" -- "ry," "To" "die" "on" "Cal" -- "va" -- "ry." "Oh," "make" "me" "un" -- "der" -- "stand" "it," _ "Help" "me" "to" "take" "it" "in," "What" "it" "meant" "to" "Thee," "the" "Ho" -- "ly" "One," "To" "bear" "a" -- "way" "my" _ "sin," _ "To" "bear" "a" -- "way" "my" "sin."
 }
 
 \score {

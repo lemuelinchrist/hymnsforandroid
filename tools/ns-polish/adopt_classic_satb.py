@@ -43,8 +43,9 @@ BASE_REV = 'v5.16'
 
 def load_master_meis(group: str = 'NS') -> dict[str, str]:
     out = {}
+    rev = 'v5.17' if group == 'BF' else BASE_REV
     r = subprocess.run(
-        ['git', 'archive', BASE_REV, '--', 'app/src/main/assets/sheetMei'],
+        ['git', 'archive', rev, '--', 'app/src/main/assets/sheetMei'],
         capture_output=True, cwd=ROOT, check=True,
     )
     pat = re.compile(rf'^{re.escape(group)}\d.*\.mei$')
@@ -54,7 +55,9 @@ def load_master_meis(group: str = 'NS') -> dict[str, str]:
             if pat.match(base):
                 f = tf.extractfile(mem)
                 if f:
-                    out[base[:-4]] = f.read().decode('utf8')
+                    xml = f.read().decode('utf8')
+                    if '<identifier type="kind">chords</identifier>' not in xml:
+                        out[base[:-4]] = xml
     return out
 
 

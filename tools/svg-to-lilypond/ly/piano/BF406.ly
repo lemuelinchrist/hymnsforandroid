@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  a'8 | a'4 a'2 a'4 | g'4 g'8[ fis'8] g'8[ a'8~ a'8 e'8] | fis'1~ | fis'2. r8 d'8 | b'4 b'8[ b'8] b'8 b'4 b'8 | b'4 a'2 g'4 | fis'1~ \break | fis'2 r8 fis'8[ g'8 a'8] | b'4 b'4 b'4 b'4 | b'8[ a'8 a'8 a'8~] a'2 | fis'4 g'4 fis'4 e'4 | e'4 d'2. | d'2. e'4 | d'2 fis'4 e'4~ | e'1~ \break | e'2. r8 d'8 | b'4 b'2 b'4 | b'4( a'2.) | fis'4 fis'4 fis'8[ a'8~ a'8 fis'8] | d'2. r8 d'8 | b'4 b'2 b'4 | b'4( a'2) g'4 | fis'4 fis'4 fis'4 g'4 \break | a'2. r8 d'8 | b'4 b'2 b'4 | b'4 cis''2 cis''4 | d''2 d''4 a'4 | b'2 r8 d'8[ e'8 fis'8] | fis'4 g'8[ e'8~] e'2 | r4 fis'8[ e'8] d'4 cis'4 | d'1~ | d'2. r4 \bar "|."
+  a'8 | a'4 a'2 a'4 | g'4 g'8[ fis'8] g'8 a'4 e'8 | fis'1~ | fis'2. r8 d'8 | b'4 b'8[ b'8] b'8 b'4 b'8 | b'4 a'2 g'4 | fis'1~ \break | fis'2 r8 fis'8[ g'8 a'8] | b'4 b'4 b'4 b'4 | b'8[ a'8 a'8 a'8~] a'2 | fis'4 g'4 fis'4 e'4 | e'4 d'2. | d'2. e'4 | d'2 fis'4 e'4~ | e'1~ \break | e'2. r8 d'8 | b'4 b'2 b'4 | b'4( a'2.) | fis'4 fis'4 fis'8 a'4 fis'8 | d'2. r8 d'8 | b'4 b'2 b'4 | b'4( a'2) g'4 | fis'4 fis'4 fis'4 g'4 \break | a'2. r8 d'8 | b'4 b'2 b'4 | b'4 cis''2 cis''4 | d''2 d''4 a'4 | b'2 r8 d'8[ e'8 fis'8] | fis'4 g'8[ e'8~] e'2 | r4 fis'8[ e'8] d'4 cis'4 | d'1~ | d'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Lord" "Je" -- "sus," "I" "long" "in" "Thy" "pre" -- _ "sence" "to" "live," _ "From" "morn" -- "ing" "to" "eve" -- "ning" "my" "one" "world" "Thou" "art;" _ "O" "let" "not" "my" "heart" "be" "con" -- "tent" -- "ed" "or" _ "rest" "When" "lov" -- "ing" "or" "seek" -- "ing" "what" "with" "Thee" "doth" "part." _ _ "Each" "mo" "ment," "each" _ "day," "through" "out" "suf" _ "f’ring" "and" "pain," "When" "nought" "in" "the" _ "world" "can" "give" "com" "fort" "or" "cheer," "When" "sigh" "ing" "and" "weep" "ing" "en" -- "com" "pass" "es" "me," "Lord," "still" "all" "my" "sigh" _ "ing" "and" "wipe" "ev" "ery" "tear." _
+  \set ignoreMelismata = ##t \set stanza = "1." "Lord" "Je" -- "sus," "I" "long" "in" "Thy" "pre" -- "sence" "to" "live," _ "From" "morn" -- "ing" "to" "eve" -- "ning" "my" "one" "world" "Thou" "art;" _ "O" "let" "not" "my" "heart" "be" "con" -- "tent" -- "ed" "or" _ "rest" "When" "lov" -- "ing" "or" "seek" -- "ing" "what" "with" "Thee" "doth" "part." _ _ "Each" "mo" "ment," "each" _ "day," "through" "out" "suf" "f’ring" "and" "pain," "When" "nought" "in" "the" _ "world" "can" "give" "com" "fort" "or" "cheer," "When" "sigh" "ing" "and" "weep" "ing" "en" -- "com" "pass" "es" "me," "Lord," "still" "all" "my" "sigh" _ "ing" "and" "wipe" "ev" "ery" "tear." _
 }
 
 \score {

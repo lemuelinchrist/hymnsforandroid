@@ -1,7 +1,7 @@
 # Lead Sheet Polish (Hard / Medium / Easy Chords & Notation Cleanup)
 
-Tools for cleaning tied subdivisions in `NS*` and `CH*` lead sheets and maintaining three chord levels
-in `app/src/main/assets/sheetMei/{NS,CH}*.mei`:
+Tools for cleaning tied subdivisions in `NS*`, `CH*`, and `BF*` lead sheets and maintaining three chord levels
+in `app/src/main/assets/sheetMei/{NS,CH,BF}*.mei`:
 
 - **Hard** (`<harm type="hard">`): enriched harmony (bass walks, inversions, secondary dominants,
   passing chords, color extensions, plagal tags), kept in `hard/<id>.txt`.
@@ -14,29 +14,31 @@ in `app/src/main/assets/sheetMei/{NS,CH}*.mei`:
 ## Files
 
 - `ns_music.py`: MEI parser, key-aware chord speller, and melody-clash analyzer.
-- `clean_notes.py`: safe, playback-identical tied-subdivision cleanup on `tools/svg-to-lilypond/ly/piano/{NS,CH}*.ly`
+- `clean_notes.py`: safe, playback-identical tied-subdivision cleanup on `tools/svg-to-lilypond/ly/piano/{NS,CH,BF}*.ly`
   (skips sheets referenced by `app/src/main/assets/sheetLyrics/*.json` so translation overlays stay aligned).
-- `adopt_classic_satb.py`: copies Classic English (`E1`–`E1360`) four-part SATB sheets into `{NS,CH}*.mei` for hymns
+- `adopt_classic_satb.py`: copies Classic English (`E1`–`E1360`) four-part SATB sheets into `{NS,CH,BF}*.mei` for hymns
   that share an exact classic tune, fitting syllables onto the soprano voice (every word must stay on its beat), remapping any `sheetLyrics` overlays,
   and setting Chorale as default accompaniment on skipped classic-tune lead sheets.
-- `arrange_ns.py`: Hard arranger, Medium deriver, MEI injector, and validator (skips 4-part voiced sheets). The original chords are
-  read from the tag `v5.16` (`BASE_REV`): later versions of the sheets have Medium in their place. For a sheet newer than that,
-  `draft` keeps them in `orig/<id>.txt` first.
+- `arrange_ns.py`: Hard arranger, Medium deriver, MEI injector, and validator (skips 4-part voiced sheets and `kind="chords"`
+  lyrics-only chord sheets). The original chords are read from `orig/<id>.txt` first, then `v5.16` (`NS`/`CH`) or `v5.17` (`BF`):
+  later versions of the sheets have Medium in their place. For a brand-new sheet, `draft` saves its chords to `orig/<id>.txt`
+  automatically; when re-importing an existing sheet with new chords (e.g. from the lead-sheet editor), pass `--from-sheet`
+  (plus `--force` if overwriting hand-made files) to update `orig/<id>.txt` from the newly written `.mei`.
 - `check_sound.py`: compares the sheets with an earlier version (tempo, key, melody with ties, words, slurs, major/minor changes).
 - `hard/<id>.txt`, `medium/<id>.txt`: one line per bar (`bar: beat chord, beat chord`). Any file
   whose header does not start with `# <id>: draft` is treated as hand-crafted and never overwritten.
 
 ## Commands (run from `hymnsforandroid/`)
 
-Pass `--group NS` (default) or `--group CH` to operate on New Songs or Children's sheets:
+Pass `--group NS` (default), `--group CH`, or `--group BF` to operate on New Songs, Children's, or Be Filled sheets:
 
 ```bash
-python3 tools/ns-polish/clean_notes.py [--group CH] [--write] [NS19 NS858 ...]
-python3 tools/ns-polish/adopt_classic_satb.py [--group CH] [--write]
-python3 tools/ns-polish/arrange_ns.py draft [--group CH] --all
-python3 tools/ns-polish/arrange_ns.py derive [--group CH] --all
-python3 tools/ns-polish/arrange_ns.py apply [--group CH] --all
-python3 tools/ns-polish/arrange_ns.py check [--group CH] --all
+python3 tools/ns-polish/clean_notes.py [--group CH|BF] [--write] [NS19 NS858 ...]
+python3 tools/ns-polish/adopt_classic_satb.py [--group CH|BF] [--write]
+python3 tools/ns-polish/arrange_ns.py draft [--group CH|BF] --all
+python3 tools/ns-polish/arrange_ns.py derive [--group CH|BF] --all
+python3 tools/ns-polish/arrange_ns.py apply [--group CH|BF] --all
+python3 tools/ns-polish/arrange_ns.py check [--group CH|BF] --all
 python3 tools/ns-polish/arrange_ns.py view NS11 NS19
 ```
 

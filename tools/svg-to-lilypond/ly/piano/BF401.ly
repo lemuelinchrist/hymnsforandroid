@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  g'4 g'8[ g'8] g'4 e'4 | a'8[ a'8~ a'8 a'8~] a'2 | g'4 g'8[ g'8] g'4 e'4 | f'8[ f'8~ f'8 f'8~] f'2 \break | g'8[ g'8] g'4 g'4 e'4 | a'4 a'8[ a'8~] a'2 | g'4 g'8[ g'8~] g'8[ g'8 g'8 g'8] | b'4 b'2. \break | c''4 c''8[ c''8~] c''8[ c''8 c''8 c''8] | c''4 c''2. \bar "|."
+  g'4 g'8[ g'8] g'4 e'4 | a'8 a'4 a'8~ a'2 | g'4 g'8[ g'8] g'4 e'4 | f'8 f'4 f'8~ f'2 \break | g'8[ g'8] g'4 g'4 e'4 | a'4 a'8[ a'8~] a'2 | g'4 g'8[ g'8~] g'8[ g'8 g'8 g'8] | b'4 b'2. \break | c''4 c''8[ c''8~] c''8[ c''8 c''8 c''8] | c''4 c''2. \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Cleansed" "in" "our" "Sav" -- "ior’s" "pre" -- _ "cious" _ "blood," "Filled" "with" "the" "ful" -- "ness" "of" "our" _ _ "God," "Walk" -- "ing" "by" "faith" "the" "path" "He" "trod," _ "Hal" -- "le" -- "lu" -- _ "jah!" "Hal" -- "le" -- "lu" -- "jah!" "Hal" -- "le" -- "lu" -- _ "jah!" "Hal" -- "le" -- "lu" -- "jah!"
+  \set ignoreMelismata = ##t \set stanza = "1." "Cleansed" "in" "our" "Sav" -- "ior’s" "pre" -- "cious" _ "blood," "Filled" "with" "the" "ful" -- "ness" "of" "our" _ "God," "Walk" -- "ing" "by" "faith" "the" "path" "He" "trod," _ "Hal" -- "le" -- "lu" -- _ "jah!" "Hal" -- "le" -- "lu" -- "jah!" "Hal" -- "le" -- "lu" -- _ "jah!" "Hal" -- "le" -- "lu" -- "jah!"
 }
 
 \score {

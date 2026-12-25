@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  fis'2 fis'4 g'4 | fis'2. d'4 | b'2. a'4 | a'1 | r2. g'4 | fis'4. e'8 fis'4 g'4 | fis'2. d'4 \break | b'4. a'8 a'4. g'8 | g'4. fis'8 fis'8([ e'8~ e'8) a'8] | a'8([ g'8~ g'8) fis'8] e'8([ fis'8~ fis'8) g'8] | fis'2. r8 e'8 | e'4 e'4 a'4. g'8 | fis'1 \bar "|."
+  fis'2 fis'4 g'4 | fis'2. d'4 | b'2. a'4 | a'1 | r2. g'4 | fis'4. e'8 fis'4 g'4 | fis'2. d'4 \break | b'4. a'8 a'4. g'8 | g'4. fis'8 fis'8( e'4) a'8 | a'8( g'4) fis'8 e'8( fis'4) g'8 | fis'2. r8 e'8 | e'4 e'4 a'4. g'8 | fis'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Search" "me," "O" "God," "my" "ac" -- "tions" "try," "And" "let" "my" "life" "ap" -- "pear" "As" "seen" "by" "Thine" "all-" -- "search" -- "ing" _ "eye—" _ "To" _ "mine" _ "my" _ "ways" _ "make" "clear." "To" "mine" "my" "ways" "make" "clear."
+  \set ignoreMelismata = ##t \set stanza = "1." "Search" "me," "O" "God," "my" "ac" -- "tions" "try," "And" "let" "my" "life" "ap" -- "pear" "As" "seen" "by" "Thine" "all-" -- "search" -- "ing" _ "eye—" "To" _ "mine" "my" _ "ways" "make" "clear." "To" "mine" "my" "ways" "make" "clear."
 }
 
 \score {

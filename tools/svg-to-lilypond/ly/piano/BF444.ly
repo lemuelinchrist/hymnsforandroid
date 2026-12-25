@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  a'2 a'4 g'4 | a'8([ g'8~ g'8) f'8~] f'2 | bes'2 bes'4 a'4 | g'1 \break | bes'2 bes'4 a'4 | g'8([ f'8~ f'8) e'8~] e'2 | a'2 a'4 c''4 | f'1 \break | bes'2 bes'4 a'4 | g'8([ f'8~ f'8) g'8~] g'2 | a'2 a'4 g'4 | f'1 \break | d'2 d'4 f'4 | e'8([ d'8~ d'8) c'8~] c'2 | d'2 f'4 e'4 | f'1~ | f'2. r4 \bar "|."
+  a'2 a'4 g'4 | a'8( g'4) f'8~ f'2 | bes'2 bes'4 a'4 | g'1 \break | bes'2 bes'4 a'4 | g'8( f'4) e'8~ e'2 | a'2 a'4 c''4 | f'1 \break | bes'2 bes'4 a'4 | g'8( f'4) g'8~ g'2 | a'2 a'4 g'4 | f'1 \break | d'2 d'4 f'4 | e'8( d'4) c'8~ c'2 | d'2 f'4 e'4 | f'1~ | f'2. r4 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Have" "Thine" "own" "way," _ _ _ "Lord," "Have" "Thine" "own" "way;" "Thou" "art" "the" "Pot" -- _ _ "ter," _ "I" "am" "the" "clay." "Mould" "me" "and" _ "make" _ "me" _ "Af" -- "ter" "Thy" "will," "While" "I" "am" "wait" -- _ _ "ing," _ "Yield" -- "ed" "and" "still." _
+  \set ignoreMelismata = ##t \set stanza = "1." "Have" "Thine" "own" "way," _ _ "Lord," "Have" "Thine" "own" "way;" "Thou" "art" "the" "Pot" -- _ "ter," _ "I" "am" "the" "clay." "Mould" "me" "and" _ "make" "me" _ "Af" -- "ter" "Thy" "will," "While" "I" "am" "wait" -- _ "ing," _ "Yield" -- "ed" "and" "still." _
 }
 
 \score {

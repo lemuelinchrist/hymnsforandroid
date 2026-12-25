@@ -49,7 +49,7 @@ global = {
 melody = {
   \clef treble
   \global
-  r8 a'8[ a'8 a'8] a'8[ b'8~ b'8 g'8~] | g'1 | r8 a'8[ a'8 a'8] a'8[ b'8~ b'8 g'8~] | g'1 \break | r8 a'8[ a'8 a'8] a'8 b'4. | g'4 b'4 c''4. c'8 | f'4. g'8 e'4 d'4 | c'1 \bar "|."
+  r8 a'8[ a'8 a'8] a'8 b'4 g'8~ | g'1 | r8 a'8[ a'8 a'8] a'8 b'4 g'8~ | g'1 \break | r8 a'8[ a'8 a'8] a'8 b'4. | g'4 b'4 c''4. c'8 | f'4. g'8 e'4 d'4 | c'1 \bar "|."
 }
 
 harmonies = \chordmode {
@@ -58,7 +58,7 @@ harmonies = \chordmode {
 }
 
 verseOne = \lyricmode {
-  \set ignoreMelismata = ##t \set stanza = "1." "Come" "and" "re" -- "joice" "with" _ "me!" _ "For" "once" "my" "heart" "was" _ "poor," _ "And" "I" "have" "found" "a" "trea" -- "su" -- "ry" "Of" "love," "a" "bound" -- "less" "store."
+  \set ignoreMelismata = ##t \set stanza = "1." "Come" "and" "re" -- "joice" "with" "me!" _ "For" "once" "my" "heart" "was" "poor," _ "And" "I" "have" "found" "a" "trea" -- "su" -- "ry" "Of" "love," "a" "bound" -- "less" "store."
 }
 
 \score {
