@@ -3,11 +3,12 @@
 Tools for cleaning tied subdivisions in `NS*`, `CH*`, and `BF*` lead sheets and maintaining three chord levels
 in `app/src/main/assets/sheetMei/{NS,CH,BF}*.mei`:
 
-- **Hard** (`<harm type="hard">`): enriched harmony (bass walks, inversions, secondary dominants,
-  passing chords, color extensions, plagal tags), kept in `hard/<id>.txt`.
-- **Medium** (default `<harm>`): balanced harmony preserving the original harmonic skeleton with
-  smooth diatonic walks, clash fixes, hold breakers, and warm sevenths, kept in `medium/<id>.txt`
-  (derived from original + Hard, or hand-crafted).
+- **Hard**: computed live by `tools/web/src/enrich.js` on every 1-staff melody lead sheet (bass walks,
+  secondary dominants, color extensions like `m9`/`9`/`13`/`maj7`/`add9`/`7sus4`, plagal tags).
+  Static `<harm type="hard">` overrides in `hard/<id>.txt` are kept for `NS`/`CH`.
+- **Medium** (default `<harm>`): clean harmony preserving the song's chord skeleton with Pachelbel
+  descending bass lines and smooth 1st/2nd triad inversions (no added `maj7`, `m7`, `9`/`13`, or
+  secondary dominants; `NS`/`CH` keep their existing `medium/<id>.txt`).
 - **Easy**: computed live in the viewer by `tools/web/src/simplify.js` (no bass walks, simple
   dominant sevenths only, 1–2 strum slots per bar, or one per beat where the beat is long).
 
@@ -35,10 +36,11 @@ Pass `--group NS` (default), `--group CH`, or `--group BF` to operate on New Son
 ```bash
 python3 tools/ns-polish/clean_notes.py [--group CH|BF] [--write] [NS19 NS858 ...]
 python3 tools/ns-polish/adopt_classic_satb.py [--group CH|BF] [--write]
-python3 tools/ns-polish/arrange_ns.py draft [--group CH|BF] --all
-python3 tools/ns-polish/arrange_ns.py derive [--group CH|BF] --all
-python3 tools/ns-polish/arrange_ns.py apply [--group CH|BF] --all
-python3 tools/ns-polish/arrange_ns.py check [--group CH|BF] --all
+python3 tools/ns-polish/arrange_ns.py medium [--dry-run] BF680 ...    # clean Medium polish for new/live-Hard lead sheets (+ syncs .ly)
+python3 tools/ns-polish/arrange_ns.py draft [--group CH] --all
+python3 tools/ns-polish/arrange_ns.py derive [--group CH] --all
+python3 tools/ns-polish/arrange_ns.py apply [--group CH] --all
+python3 tools/ns-polish/arrange_ns.py check [--group CH] --all
 python3 tools/ns-polish/arrange_ns.py view NS11 NS19
 ```
 

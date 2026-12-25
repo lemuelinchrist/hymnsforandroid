@@ -5,6 +5,7 @@ Workflow:
   python3 tools/ns-polish/arrange_ns.py draft [--all | NS3 NS11 ...]   # draft Hard & Medium files
   python3 tools/ns-polish/arrange_ns.py derive [--all | NS3 NS11 ...]  # re-derive Medium from Original + Hard
   python3 tools/ns-polish/arrange_ns.py apply [--all | NS3 NS11 ...]   # write Medium (<harm>) + Hard (<harm type="hard">) into sheetMei
+  python3 tools/ns-polish/arrange_ns.py medium [--dry-run] BF680 ...   # clean Medium polish (Pachelbel + 1st/2nd triad inversions, live Hard)
   python3 tools/ns-polish/arrange_ns.py check [--all | NS3 NS11 ...]   # validate chords, clashes, and music.js parsing
   python3 tools/ns-polish/arrange_ns.py view NS11                      # bar-by-bar inspection
 
@@ -984,6 +985,232 @@ def cmd_derive(ids: list[str], force: bool = False):
     print(f'Derived {derived} medium files (kept {skipped} hand-made)')
 
 
+def draft_clean_medium(sheet: Sheet, orig_bars: list[list[tuple[float, str]]]) -> list[list[tuple[float, str]]]:
+    """Clean Medium polish for 1-staff lead sheets (when Hard is generated live by enrich.js):
+    keeps original chord skeleton + Pachelbel descending bass + smooth 1st/2nd triad inversions
+    and triad-inversion hold-breakers. No added maj7, m7, 9/13, sus4, or secondary dominants."""
+    n = len(sheet.bars)
+    work: list[list[tuple[float, str]]] = []
+    for i, cs in enumerate(orig_bars):
+        b = sheet.bars[i]
+        row = []
+        for t, txt in cs:
+            c = parse_chord(txt)
+            row.append((t, c.format(b.fifths) if c else txt))
+        work.append(row)
+
+    # 1. Pachelbel descending bass (I - V/7 - vi - iii/1 - IV - I/3)
+    if not sheet.minor:
+        for i in range(n - 3):
+            if not all(len(work[i + d]) == 1 for d in range(4)):
+                continue
+            cs = [parse_chord(work[i + d][0][1]) for d in range(4)]
+            if not all(cs):
+                continue
+            rels = [(c.root - sheet.tonic) % 12 for c in cs]
+            if rels == [0, 7, 9, 4]:
+                if cs[1].bass is None:
+                    cv = Chord(cs[1].root, cs[1].qual, scale_pc(sheet, 11))
+                    if try_upgrade(sheet.bars[i + 1], 1.0, 1.0 + sheet.bars[i + 1].length, cs[1], cv):
+                        work[i + 1] = [(1.0, cv.format(sheet.bars[i + 1].fifths))]
+                if cs[3].bass is None:
+                    ciii = Chord(cs[3].root, cs[3].qual, sheet.tonic)
+                    if try_upgrade(sheet.bars[i + 3], 1.0, 1.0 + sheet.bars[i + 3].length, cs[3], ciii):
+                        work[i + 3] = [(1.0, ciii.format(sheet.bars[i + 3].fifths))]
+            if i + 5 < n and rels[2] == 9 and rels[3] == 4 and len(work[i + 4]) == 1 and len(work[i + 5]) == 1:
+                c4 = parse_chord(work[i + 4][0][1])
+                c5 = parse_chord(work[i + 5][0][1])
+                if c4 and c5 and (c4.root - sheet.tonic) % 12 == 5 and (c5.root - sheet.tonic) % 12 == 0 and c5.bass is None:
+                    ci3 = Chord(c5.root, c5.qual, scale_pc(sheet, 4))
+                    if try_upgrade(sheet.bars[i + 5], 1.0, 1.0 + sheet.bars[i + 5].length, c5, ci3):
+                        work[i + 5] = [(1.0, ci3.format(sheet.bars[i + 5].fifths))]
+
+    # 2. Break 2+ bar holds (not final cadence) with 1st or 2nd inversions only
+    i = 0
+    while i < n:
+        if not work[i]:
+            i += 1
+            continue
+        j = i + 1
+        while j < n and not work[j]:
+            j += 1
+        if j - i >= 2 and j < n:
+            base_c = parse_chord(work[i][-1][1])
+            nxt_c = next_chord_after(work, j - 1)
+            if base_c and base_c.qual in ('', 'm', '7'):
+                for k in range(i + 1, j):
+                    bk = sheet.bars[k]
+                    if not span_notes(bk, 1.0, 1.0 + bk.length):
+                        continue
+                    third = (base_c.root + (3 if base_c.qual == 'm' else 4)) % 12
+                    fifth = (base_c.root + 7) % 12
+                    cands: list[Chord] = []
+                    if k == j - 1 and nxt_c:
+                        if bass_step(third, nxt_c.eff_bass):
+                            cands.append(Chord(base_c.root, base_c.qual, third))
+                        if bass_step(fifth, nxt_c.eff_bass):
+                            cands.append(Chord(base_c.root, base_c.qual, fifth))
+                    cands.append(Chord(base_c.root, base_c.qual, third))
+                    cands.append(Chord(base_c.root, base_c.qual, fifth))
+                    prev_s = work[k - 1][-1][1] if work[k - 1] else ''
+                    for cand in cands:
+                        s = cand.format(bk.fifths)
+                        if s == prev_s:
+                            continue
+                        if chord_fits_cleanly(bk, 1.0, 1.0 + bk.length, cand, max_clash=0.45):
+                            work[k] = [(1.0, s)]
+                            break
+        i = j
+
+    # 3. Smooth 1st & 2nd triad inversions on multi-chord and single-chord bars (no added 7ths/maj7s)
+    for i, b in enumerate(sheet.bars):
+        if b.is_pickup or not work[i]:
+            continue
+        is_final_bar = (i == n - 1) or (i == n - 2 and not work[n - 1])
+        if is_final_bar:
+            continue
+        t_end = 1.0 + b.length
+        mid = b.mid_beat
+        nxt = next_chord_after(work, i)
+
+        if len(work[i]) >= 2 or b.count == 3:
+            upgraded = []
+            for idx, (t, txt) in enumerate(work[i]):
+                c = parse_chord(txt)
+                if not c or c.bass is not None:
+                    upgraded.append((t, txt))
+                    continue
+                seg_end = work[i][idx + 1][0] if idx + 1 < len(work[i]) else t_end
+                next_c = parse_chord(work[i][idx + 1][1]) if idx + 1 < len(work[i]) else nxt
+                nc = c
+                if next_c and not sheet.minor:
+                    rel = (c.root - sheet.tonic) % 12
+                    nrel = (next_c.root - sheet.tonic) % 12
+                    if rel == 0 and c.qual == '' and nrel == 5 and next_c.eff_bass == scale_pc(sheet, 5):
+                        cand = Chord(c.root, '', scale_pc(sheet, 4))
+                        if try_upgrade(b, t, seg_end, c, cand):
+                            nc = cand
+                    elif rel == 7 and c.qual in ('', '7') and nrel == 9 and next_c.eff_bass == scale_pc(sheet, 9):
+                        cand = Chord(c.root, c.qual, scale_pc(sheet, 11))
+                        if try_upgrade(b, t, seg_end, c, cand):
+                            nc = cand
+                upgraded.append((t, nc.format(b.fifths)))
+            work[i] = upgraded
+
+        if len(work[i]) != 1 or i + 1 >= n or not work[i + 1]:
+            continue
+        nxt_b = parse_chord(work[i + 1][0][1])
+        if not nxt_b:
+            continue
+        t0, txt = work[i][0]
+        if abs(t0 - 1.0) > 0.05:
+            continue
+        c = parse_chord(txt)
+        if not c or c.bass is not None:
+            continue
+        split = mid if mid is not None else (3.0 if b.count == 3 and b.unit == 4 and b.length >= 2.95 else None)
+        if split is None:
+            continue
+        rel = (c.root - sheet.tonic) % 12
+        nxt_rel = (nxt_b.root - sheet.tonic) % 12
+        cands2: list[Chord] = []
+        if not sheet.minor:
+            if rel == 0 and c.qual == '' and nxt_rel == 5:
+                cands2.append(Chord(c.root, '', scale_pc(sheet, 4)))
+            elif rel == 0 and c.qual == '' and nxt_rel == 9:
+                cands2.append(Chord(scale_pc(sheet, 7), '', scale_pc(sheet, 11)))
+            elif rel == 0 and c.qual == '' and nxt_rel == 2:
+                cands2.append(Chord(c.root, '', scale_pc(sheet, 4)))
+            elif rel == 5 and c.qual == '' and nxt_rel == 7 and b.count == 4:
+                cands2.append(Chord(c.root, '', scale_pc(sheet, 9)))
+            elif rel == 7 and c.qual in ('', '7') and nxt_rel == 9:
+                cands2.append(Chord(c.root, c.qual, scale_pc(sheet, 11)))
+            elif rel == 7 and c.qual in ('', '7') and nxt_rel == 0 and b.count == 4 and nxt_b.eff_bass == sheet.tonic:
+                cands2.append(Chord(c.root, c.qual, scale_pc(sheet, 11)))
+        else:
+            if rel == 0 and c.qual == 'm' and nxt_rel == 5:
+                cands2.append(Chord(c.root, 'm', scale_pc(sheet, 3)))
+            elif rel == 0 and c.qual == 'm' and (nxt_rel == 8 or nxt_b.eff_bass == scale_pc(sheet, 8)):
+                cands2.append(Chord(c.root, 'm', scale_pc(sheet, 7)))
+
+        for cand2 in cands2:
+            if cand2 == c:
+                continue
+            if chord_fits_cleanly(b, 1.0, split, c, max_clash=0.4) and chord_fits_cleanly(b, split, t_end, cand2, max_clash=0.35):
+                old_sc = melody_clash_score(b, 1.0, t_end, c)
+                new_sc = melody_clash_score(b, 1.0, split, c) + melody_clash_score(b, split, t_end, cand2)
+                if new_sc <= old_sc + 0.15:
+                    work[i] = [(1.0, c.format(b.fifths)), (split, cand2.format(b.fifths))]
+                    break
+
+    # 4. Final-cadence guard: never end on an added hanging slash bass or embellished tonic
+    orig_last = next((parse_chord(row[-1][1]) for row in reversed(orig_bars) if row), None)
+    last_i = next((idx for idx in range(n - 1, -1, -1) if work[idx]), None)
+    if last_i is not None:
+        t_last, txt_last = work[last_i][-1]
+        c_last = parse_chord(txt_last)
+        if c_last is not None:
+            fixed = c_last
+            if (orig_last is None or orig_last.bass is None) and fixed.bass is not None:
+                fixed = Chord(fixed.root, fixed.qual, None)
+            if orig_last and orig_last.root == sheet.tonic and orig_last.qual in ('', 'm') and orig_last.bass is None and fixed.root == sheet.tonic:
+                fixed = Chord(sheet.tonic, orig_last.qual, None)
+            if fixed != c_last:
+                work[last_i][-1] = (t_last, fixed.format(sheet.bars[last_i].fifths))
+
+    return work
+
+
+def cmd_medium(ids: list[str], dry_run: bool = False):
+    """Apply clean Medium polish (Pachelbel + 1st/2nd triad inversions, no static Hard) to 1-staff lead sheets
+    and sync any matching .ly file so chord_edits.py stays consistent."""
+    ly_dir = os.path.join(ROOT, 'tools', 'svg-to-lilypond', 'ly', 'piano')
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'svg-to-lilypond', 'tools'))
+    import chord_edits as CE  # noqa: E402
+
+    improved = bars_changed = ly_synced = skipped = 0
+    for hid in ids:
+        mei_path = os.path.join(MEI_DIR, hid + '.mei')
+        if not os.path.exists(mei_path):
+            continue
+        xml = open(mei_path, encoding='utf8').read()
+        if 'staff n="2"' in xml or '<identifier type="kind">chords</identifier>' in xml:
+            skipped += 1
+            continue
+        sheet = load_orig_sheet(hid)
+        orig = [b.chords for b in sheet.bars]
+        med = draft_clean_medium(sheet, orig)
+        diffs = [i for i in range(len(med)) if med[i] != orig[i]]
+        if not diffs:
+            continue
+        improved += 1
+        bars_changed += len(diffs)
+        if dry_run:
+            print(f'  {hid}: {len(diffs)} bar(s) -> ' + ', '.join(f'b{i+1}:{med[i]}' for i in diffs[:4]))
+            continue
+        inject_mei(hid, med, [[] for _ in med])
+        ly_path = os.path.join(ly_dir, hid + '.ly')
+        if os.path.exists(ly_path) and 'type="source">Hymns For Android<' not in xml:
+            ly_txt = open(ly_path, encoding='utf8').read()
+            try:
+                lb = CE.bar_info(ly_txt)
+                if len(lb) == len(med):
+                    new_ly = ly_txt
+                    changed_ly = False
+                    for bi in range(len(lb) - 1, -1, -1):
+                        want = [(CE.as_fraction(t), c) for t, c in med[bi]]
+                        if lb[bi]['chords'] != want:
+                            new_ly = new_ly[:lb[bi]['start']] + CE.new_bar_source(lb[bi], want) + new_ly[lb[bi]['end']:]
+                            changed_ly = True
+                    if changed_ly:
+                        open(ly_path, 'w', encoding='utf8').write(new_ly)
+                        ly_synced += 1
+            except Exception as e:
+                print(f'  WARN {hid}.ly not synced: {e}')
+    mode = 'Would improve' if dry_run else 'Improved'
+    print(f'{mode} {improved}/{len(ids)} sheets ({bars_changed} bars, {ly_synced} .ly synced, {skipped} voiced/chords-only skipped)')
+
+
 def cmd_apply(ids: list[str], quiet: bool = False):
     applied = 0
     for hid in ids:
@@ -1096,6 +1323,7 @@ def main():
     rest = args[1:]
     force = '--force' in rest
     from_sheet = '--from-sheet' in rest
+    dry_run = '--dry-run' in rest
     use_all = '--all' in rest
     group = 'NS'
     ids = []
@@ -1118,6 +1346,8 @@ def main():
         cmd_derive(ids, force=force)
     elif cmd == 'apply':
         cmd_apply(ids)
+    elif cmd == 'medium':
+        cmd_medium(ids, dry_run=dry_run)
     elif cmd == 'check':
         cmd_check(ids)
     elif cmd == 'view':
