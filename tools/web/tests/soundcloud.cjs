@@ -171,36 +171,48 @@ async function main() {
           assert(!r.cut && r.id && r.room >= r.bar && r.room <= r.bar + 10, width + ' px: ' + JSON.stringify(r));
         }
       }),
-      test('Recordings screen: Albums & Accounts browse, drill-down, live search, and Batch-50 Load more', async () => {
+      test('Browse & Search hub dialog: no extra toolbar button, 5 tabs, Recordings drill-down, live search, and Batch-50 Load more', async () => {
         const page = await open(browser, '#/h/E1');
-        await page.click('#recordingsTop');
-        await page.waitForSelector('.recordings .rec-list .rec-item', {timeout: 10000});
-        // Albums tab is default, SoundCloud only (no YouTube)
-        const firstAlbum = await page.textContent('.recordings .rec-list .rec-title');
+        assert(!(await page.$('#recordingsTop')), 'no extra button in toolbar');
+        // Open the supercharged hymnal picker dialog
+        await page.click('#hymnalBtn');
+        await page.waitForSelector('#hymnalDialog[open] #hymnalChoices .hymnal-card', {timeout: 10000});
+        // Check Hymns tab browse + live search inside dialog
+        await page.click('#hubTabs [data-tab="hymns"]');
+        await page.waitForSelector('#hubBody .numbers a', {timeout: 5000});
+        await page.fill('#hubSearch', 'blessings flow');
+        await wait(200);
+        const firstHit = await page.textContent('#hubBody .hymn-row .chip');
+        assert(firstHit === 'E8', 'hymn search inside dialog: ' + firstHit);
+        // Switch to Recordings tab
+        await page.click('#hubTabs [data-tab="recordings"]');
+        await page.waitForSelector('#hubBody .rec-list .rec-item', {timeout: 10000});
+        const firstAlbum = await page.textContent('#hubBody .rec-list .rec-title');
         assert(firstAlbum === '100 Selected Hymns', 'first album: ' + firstAlbum);
         const onlySc = await page.evaluate(() => import('./db.js').then((m) => m.soundCloudCatalog().entries.every((e) => e.url.includes('soundcloud.com') && !e.url.includes('youtube.com'))));
         assert(onlySc, 'SoundCloud only');
-        // Switch to Accounts tab and drill into @hymnstream -> album -> Back
-        await page.click('.recordings .seg a:nth-child(2)');
-        await page.waitForSelector('.rec-icon-sc');
-        const firstAcc = await page.textContent('.recordings .rec-list .rec-title');
+        // Switch to Accounts and drill into @hymnstream -> album -> Back
+        await page.click('#hubBody .seg button:nth-child(2)');
+        await page.waitForSelector('#hubBody .rec-icon-sc');
+        const firstAcc = await page.textContent('#hubBody .rec-list .rec-title');
         assert(firstAcc === '@hymnstream', 'first account: ' + firstAcc);
-        await page.click('.recordings .rec-list .rec-row');
-        await page.waitForSelector('.rec-drill h1');
-        assert((await page.textContent('.rec-drill h1')) === '@hymnstream', 'account drill');
-        await page.click('.recordings .rec-list .rec-row');
-        await page.waitForSelector('.rec-actions .rec-btn:nth-child(2)');   // album has "In order"
-        await page.click('.rec-back');
-        await page.waitForSelector('.rec-drill h1');
-        assert((await page.textContent('.rec-drill h1')) === '@hymnstream', 'back to account');
-        // Live search finds albums, accounts, and recordings
-        await page.fill('.rec-search-input', 'something');
+        await page.click('#hubBody .rec-list .rec-row');
+        await page.waitForSelector('#hubBody .rec-drill h1');
+        assert((await page.textContent('#hubBody .rec-drill h1')) === '@hymnstream', 'account drill');
+        await page.click('#hubBody .rec-list .rec-row');
+        await page.waitForSelector('#hubBody .rec-actions .rec-btn:nth-child(2)');
+        await page.click('#hubBody .rec-back');
+        await page.waitForSelector('#hubBody .rec-drill h1');
+        assert((await page.textContent('#hubBody .rec-drill h1')) === '@hymnstream', 'back to account');
+        // Live search inside shared #hubSearch finds albums, accounts, and recordings
+        await page.fill('#hubSearch', 'something');
         await wait(200);
-        const secHeads = await page.$$eval('.rec-sec-head span:first-child', (l) => l.map((x) => x.textContent));
+        const secHeads = await page.$$eval('#hubBody .rec-sec-head span:first-child', (l) => l.map((x) => x.textContent));
         assert(secHeads.includes('Albums') && secHeads.includes('SoundCloud Accounts') && secHeads.includes('Recordings'), JSON.stringify(secHeads));
-        // Quick-shuffle @hymns-for-android loads 50 / 228 and Load 50 more updates to 100 / 228
-        await page.click('.rec-list .rec-icon-sc >> xpath=ancestor::li >> .rec-play');
+        // Quick-shuffle @hymns-for-android closes dialog, navigates to hymn, loads 50 / 228, Load 50 more -> 100 / 228
+        await page.click('#hubBody .rec-list .rec-icon-sc >> xpath=ancestor::li >> .rec-play');
         await wait(500);
+        assert(!(await page.$('#hymnalDialog[open]')), 'dialog closed after play');
         assert(page.url().includes('#/h/'), 'navigated to hymn: ' + page.url());
         await page.click('.sc-info'); await wait(200);
         assert((await page.textContent('.sc-count')) === '50 / 228', 'count: ' + await page.textContent('.sc-count'));

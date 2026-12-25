@@ -479,6 +479,13 @@ const ZH_HANT = {
   "{0} albums": "{0} 張專輯",
   "No SoundCloud recordings available": "目前沒有可用的 SoundCloud 錄音",
   "No matching SoundCloud recordings": "找不到符合的 SoundCloud 錄音",
+  "Browse and search": "瀏覽與搜尋",
+  "Search hymnals or hymns": "搜尋詩歌本或詩歌",
+  "Number, ID, or lyrics": "號碼、編號或歌詞",
+  "Search hymns for “{0}”": "在詩歌中搜尋「{0}」",
+  "History": "紀錄",
+  "Manage": "管理",
+  "No recently opened hymns.": "目前沒有最近打開的詩歌。",
 };
 
 const ZH_HANS = {
@@ -956,6 +963,13 @@ const ZH_HANS = {
   "{0} albums": "{0} 张专辑",
   "No SoundCloud recordings available": "目前没有可用的 SoundCloud 录音",
   "No matching SoundCloud recordings": "找不到匹配的 SoundCloud 录音",
+  "Browse and search": "浏览与搜索",
+  "Search hymnals or hymns": "搜索诗歌本或诗歌",
+  "Number, ID, or lyrics": "号码、编号或歌词",
+  "Search hymns for “{0}”": "在诗歌中搜索“{0}”",
+  "History": "历史记录",
+  "Manage": "管理",
+  "No recently opened hymns.": "目前没有最近打开的诗歌。",
 };
 
 export const STRINGS = {'zh-Hant': ZH_HANT, 'zh-Hans': ZH_HANS};

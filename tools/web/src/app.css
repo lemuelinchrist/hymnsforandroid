@@ -745,6 +745,68 @@ body.editing-chords .sc-player, body.piano-open .sc-player, body.piano-peek .sc-
 .rec-btn.primary:hover { filter: brightness(1.06); background: var(--g); }
 :root[data-theme="dark"] .rec-btn.primary, :root[data-theme="black"] .rec-btn.primary { color: #121316; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rec-btn.primary { color: #121316; } }
+
+/* ---- Supercharged Browse & Search Hub (#hymnalDialog) ---- */
+dialog.hub-dialog[open] {
+  display: flex; flex-direction: column; overflow: hidden;
+  width: min(780px, calc(100vw - 20px)); height: min(84dvh, 720px); max-height: calc(100dvh - 28px);
+}
+.hub-top {
+  flex: none; background: var(--surface); border-bottom: 1px solid var(--line);
+  padding: 12px 12px 0; display: flex; flex-direction: column; gap: 10px;
+}
+.hub-search-row { display: flex; align-items: center; gap: 8px; }
+.hub-search-box {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px;
+  height: 40px; padding: 0 6px 0 12px; border-radius: 20px;
+  background: var(--paper); border: 1px solid var(--line);
+}
+.hub-search-box:focus-within { border-color: var(--g); box-shadow: 0 0 0 2px color-mix(in srgb, var(--g) 18%, transparent); }
+.hub-search-ic { color: var(--muted); flex: none; }
+.hub-search-box input {
+  flex: 1; min-width: 0; height: 100%; border: 0; background: transparent;
+  color: var(--ink); font: 15px var(--ui); outline: none;
+}
+.hub-search-box input::-webkit-search-cancel-button { display: none; }
+.hub-search-box input::placeholder { color: var(--muted); }
+.hub-clear { width: 30px; height: 30px; font-size: 14px; color: var(--muted); flex: none; }
+.hub-tabs {
+  display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin: 0 -4px; padding: 0 4px;
+}
+.hub-tabs::-webkit-scrollbar { display: none; }
+.hub-tab {
+  flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 9px 12px 10px; border: 0; border-bottom: 2.5px solid transparent; background: none;
+  color: var(--muted); font: 600 13.5px var(--ui); cursor: pointer; white-space: nowrap;
+}
+.hub-tab:hover { color: var(--ink); }
+.hub-tab[aria-selected="true"] { color: var(--g); border-bottom-color: var(--g); }
+.hub-tab .icon svg { width: 17px; height: 17px; }
+.hub-body {
+  flex: 1; min-height: 0; overflow-y: auto; padding: 14px 16px 20px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.hub-body .hymnal-grid { padding: 0; }
+.hub-body .dialog-hint { margin: 0; padding: 0; }
+.hub-sec-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.hub-sec-head h3 { margin: 0; font-size: 14px; color: var(--muted); font-weight: 600; }
+.hub-jump {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
+  padding: 11px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface);
+  color: var(--g); font: 600 14.5px var(--ui); cursor: pointer; text-align: left;
+}
+.hub-jump:hover { background: var(--hover); }
+.hub-body .numbers { padding: 4px 0; }
+.hub-body .cats { display: flex; flex-direction: column; gap: 8px; }
+.hub-body .cats details { padding: 2px 6px; }
+.hub-body .empty { padding: 36px 16px; }
+@media (max-width: 600px) {
+  dialog.hub-dialog[open] { width: calc(100vw - 12px); height: min(88dvh, 760px); max-height: calc(100dvh - 16px); border-radius: 14px; }
+  .hub-tab { flex-direction: column; gap: 2px; padding: 7px 8px 8px; font-size: 11.5px; }
+  .hub-body { padding: 12px 12px 18px; }
+}
 /* a phone held upright: the credit line has a row of its own under the buttons, so the artist is not cut */
 @media (max-width: 559px) {
   :root { --sc-h: 82px; }

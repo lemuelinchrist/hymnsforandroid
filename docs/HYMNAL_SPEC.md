@@ -713,11 +713,12 @@ types the number. So Search always opens on Hymn Numbers (never "the last tab"),
 | 3 | **Recordings** (Android) | text | sung SoundCloud **Albums** and **Accounts** (most songs or A–Z), with drill-down into tracks/albums | live search across sung SoundCloud albums, accounts and tracks (never YouTube or instrumentals) |
 | 4 | **History** | none | history | not searchable |
 
-#### 9.1.2 Recordings (SoundCloud only — Android tab 3 & web `#/recordings`)
+#### 9.1.2 Recordings (SoundCloud only — Android tab 3 & web Browse/Search dialog)
 
 Browses and searches sung SoundCloud recordings in the `link` table (`kind = 'soundcloud'`, `ifnull(instrumental, 0) = 0`),
 omitting recordings linked only to disabled hymn books (`disableLanguages` on Android, `hidden` on web). On the web app
-it opens from the topbar headphones icon (`#/recordings`, with its own search input so the topbar box stays instant hymn lookup):
+it lives in the topbar hymnal picker popup (`#hymnalDialog`, alongside **Hymnals**, **Hymns** browse & search, **Favorites**,
+and **History**, with a shared search box — no extra toolbar button) and is also directly reachable at `#/recordings`:
 
 - **Browse (empty box):** two choices, **Albums** (default) and **Accounts** (`@handle`), plus a sort toggle (**Most songs** / **A–Z**).
 - **Drill-down:** tapping an album shows its tracks (with book-coloured hymn pills) plus **Shuffle album** (default) and **In order** buttons. Tapping an account shows **Shuffle** plus its albums and any un-albumed singles; tapping an album inside an account drills one level deeper. System Back and toolbar Up pop one drill-down level before closing the search screen.
