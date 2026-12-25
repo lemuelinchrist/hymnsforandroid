@@ -4,7 +4,7 @@
 <title type="subordinate">Scriptures for Singing</title>
 </titleStmt><pubStmt><identifier type="hymn">NS734</identifier><identifier type="number"></identifier></pubStmt></fileDesc></meiHead>
 <music><body><mdiv><score>
-<scoreDef key.sig="5f" meter.count="3" meter.unit="4"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
+<scoreDef key.sig="5f" meter.count="3" meter.unit="4" midi.bpm="120"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
 <section>
 <measure n="1"><staff n="1"><layer n="1">
 <rest xml:id="r1" dur="4"/>
@@ -498,7 +498,6 @@
 <verse n="1"><syl>Him</syl></verse></note>
 </layer></staff>
 <tie startid="#n118" endid="#n119"/>
-<slur startid="#n118" endid="#n119"/>
                   <harm staff="1" tstamp="1" place="above">D♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D♭</harm>
                </measure>
@@ -541,7 +540,6 @@
 <verse n="1"><syl>Him</syl></verse></note>
 </layer></staff>
 <tie startid="#n128" endid="#n129"/>
-<slur startid="#n128" endid="#n129"/>
                   <harm staff="1" tstamp="1" place="above">D♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D♭</harm>
                </measure>
@@ -779,6 +777,7 @@
 <verse n="1"><syl>Him,</syl></verse></note>
 </layer></staff>
 <tie startid="#n188" endid="#n189"/>
+<slur startid="#n188" endid="#n191"/>
                   <harm staff="1" tstamp="1" place="above">D♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D♭</harm>
                </measure>
@@ -810,7 +809,6 @@
 <verse n="1"><syl>Him</syl></verse></note>
 </layer></staff>
 <tie startid="#n195" endid="#n196"/>
-<slur startid="#n195" endid="#n196"/>
                   <harm staff="1" tstamp="1" place="above">D♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D♭</harm>
                </measure>
@@ -852,6 +850,7 @@
 <note xml:id="n205" pname="a" oct="4" dur="4" dots="1">
 <verse n="1"><syl>Him,</syl></verse></note>
 </layer></staff>
+<slur startid="#n205" endid="#n208"/>
                   <harm staff="1" tstamp="1" place="above">D♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D♭</harm>
                </measure>
@@ -1025,6 +1024,6 @@
 <note xml:id="n241" pname="d" oct="4" dur="4"/>
 <rest xml:id="r242" dur="2"/>
 </layer></staff>
-               </measure>
+</measure>
 </section></score></mdiv></body>
 </music></mei>

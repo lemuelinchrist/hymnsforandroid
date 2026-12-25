@@ -4,7 +4,7 @@
 <title type="subordinate">Gospel — Freedom</title>
 </titleStmt><pubStmt><identifier type="hymn">NS941</identifier><identifier type="number"></identifier></pubStmt></fileDesc></meiHead>
 <music><body><mdiv><score>
-<scoreDef key.sig="0" meter.count="4" meter.unit="4" meter.sym="common"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
+<scoreDef key.sig="0" meter.count="4" meter.unit="4" meter.sym="common" midi.bpm="144"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
 <section>
 <measure n="1"><staff n="1"><layer n="1">
 <rest xml:id="r1" dur="4"/>
@@ -93,7 +93,6 @@
 </layer></staff>
 <tie startid="#n26" endid="#n27"/>
 <tie startid="#n27" endid="#n28"/>
-<slur startid="#n26" endid="#n28"/>
                   <harm staff="1" tstamp="1" place="above">C</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C</harm>
                </measure>

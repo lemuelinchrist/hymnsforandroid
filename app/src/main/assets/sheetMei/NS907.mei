@@ -4,7 +4,7 @@
 <title type="subordinate">Encouragement — For Running the Race</title>
 </titleStmt><pubStmt><identifier type="hymn">NS907</identifier><identifier type="number"></identifier></pubStmt></fileDesc></meiHead>
 <music><body><mdiv><score>
-<scoreDef key.sig="3s" meter.count="4" meter.unit="4" meter.sym="common"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
+<scoreDef key.sig="3s" meter.count="4" meter.unit="4" meter.sym="common" midi.bpm="120"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
 <section>
 <measure n="1" metcon="false"><staff n="1"><layer n="1">
 <note xml:id="n1" pname="e" oct="4" dur="4">
@@ -60,7 +60,6 @@
 </layer></staff>
 <tie startid="#n15" endid="#n16"/>
 <tie startid="#n16" endid="#n17"/>
-<slur startid="#n15" endid="#n17"/>
                   <harm staff="1" tstamp="1" place="above">A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A</harm>
                </measure>
@@ -120,7 +119,6 @@
 </layer></staff>
 <tie startid="#n31" endid="#n32"/>
 <tie startid="#n32" endid="#n33"/>
-<slur startid="#n31" endid="#n33"/>
                   <harm staff="1" tstamp="1" place="above">A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A</harm>
                </measure>
@@ -288,7 +286,6 @@
 </layer></staff>
 <tie startid="#n76" endid="#n77"/>
 <tie startid="#n77" endid="#n78"/>
-<slur startid="#n76" endid="#n78"/>
                   <harm staff="1" tstamp="1" place="above">A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A</harm>
                </measure>
@@ -349,7 +346,6 @@
 </layer></staff>
 <tie startid="#n92" endid="#n93"/>
 <tie startid="#n93" endid="#n94"/>
-<slur startid="#n92" endid="#n94"/>
                   <harm staff="1" tstamp="1" place="above">A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A</harm>
                </measure>

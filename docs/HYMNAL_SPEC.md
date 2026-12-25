@@ -1053,7 +1053,7 @@ On the guitar sheet, there is no Both hands or Strumming switch in the toolbar: 
 
 Both apps also **play the sheet** with multi-sampled Salamander Grand Piano audio (`vendor/piano/*.mp3`, 22 minor-3rd samples `A1`–`C7`, loaded progressively in two stages with an automatic oscillator fallback), expressive metrical/contour dynamics, clean pedal lifts, and subtle chord rolling: the web app's hymn header's Play button plays the sheet while it is shown, the tune otherwise (the Android viewer and the web app's sheet alone have a ▶ in the toolbar); the notes come from the same reading of the sheet (melody with tied notes
 joined, the left hand and the added notes, or the chords softly when Both hands is off), in the order the repeats and endings
-give; the tempo is the sheet's `scoreDef/@midi.bpm` (computed by `ly_to_mei.py` from the dominant sounding tempo of the hymn's MIDI file and adjusted for 2×/½× beat-unit differences, or from `leadsheetData/<id>.json` `verseBpm`, or set by the lead-sheet editor), falling back to the tune's MIDI file (`parseMidi` dominant sounding tempo) or 110. The elements of the notes that
+give; the tempo is the sheet's `scoreDef/@midi.bpm` (computed by `ly_to_mei.py` from the dominant sounding tempo of the hymn's MIDI file and adjusted for 2×/½× beat-unit differences; the MIDI files are gone, so a sheet written again keeps the tempo it had; or from `leadsheetData/<id>.json` `verseBpm`, or set by the lead-sheet editor), falling back to the tune's MIDI file (`parseMidi` dominant sounding tempo) or 110. The elements of the notes that
 sound are marked in the drawn sheet and the bar that sounds is shaded (in Chords only, the word that sounds is shaded with its chord; a held or slurred note keeps its word lit); tapping a measure or note highlights that starting measure in red (kept across Stop/Play until "From the start" or closing) and starts there, while Loop wraps back to the beginning of the sheet on subsequent passes; the page follows the music until the reader scrolls;
 the tempo goes from half to one and a half times the tune's; the sheet can be saved as a MIDI file. In the sheet
 toolbar (both apps) the controls used most are in front (Piano | Guitar, Chords only, Jianpu, key, Both hands, zoom, Sheet only for a music
@@ -1152,7 +1152,8 @@ feature, file format and rules as the web app (`tools/web/README.md`, "Chord edi
   Bars and chords that are not well formed are left out. A chord edits file tapped in another app (email, Drive,
   Files) opens the same import question (`RestoreFavoritesActivity`, which also takes favorites backups).
 - **Into the sheets:** an exported file sent in goes through `tools/svg-to-lilypond/tools/chord_edits.py import`
-  (`tools/web/README.md`), which changes the `.ly` and MEI files for everyone.
+  (`tools/web/README.md`), which changes the sources and MEI files for everyone.
+- **On a lead sheet with Hard chords** the edits are made on its Medium chords; an edited bar shows and plays them at Hard too.
 
 ### 11.6 Sheet lyrics overlay (`sheetLyrics/<hymnId>.json`)
 

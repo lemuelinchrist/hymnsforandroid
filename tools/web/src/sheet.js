@@ -333,25 +333,30 @@ function applyPlan(doc, plan) {
   }
 }
 
-// replace the chords of the edited bars; the harms that are not in the original get type="edit"
+// replace the chords of the edited bars; the harms that are not in the original get type="edit". On a lead sheet with Hard chords the
+// edits are made on Medium, and an edited bar has them at Hard too (type "hard" or "hard-edit"), in place of its Hard chords
 function applyEdits(doc, bars, edits) {
-  const only = editsMedium(doc);
+  const only = editsMedium(doc), levels = hasHard(doc);
   for (const [key, e] of Object.entries(edits)) {
     const bar = bars[parseInt(key, 10) - 1];
     if (!bar) continue;
     const staff = (mei(bar.el, 'staff')[0] || {getAttribute: () => '1'}).getAttribute('n') || '1';
-    kids(bar.el).forEach((c) => { if (isEditable(c, only)) bar.el.removeChild(c); });
+    kids(bar.el).forEach((c) => { if (isEditable(c, only) || (levels && c.localName === 'harm')) bar.el.removeChild(c); });
     const had = new Set(bar.chords.map((c) => c[0] + ' ' + c[1]));
-    e.chords.forEach(([t, text]) => {
+    const add = ([t, text], isHard) => {
       const h = doc.createElementNS(MEI_NS, 'harm');
       h.setAttribute('staff', staff);
       h.setAttribute('tstamp', String(t));
       h.setAttribute('place', 'above');
-      if (only) h.setAttribute('type', had.has(t + ' ' + text) ? 'medium' : 'medium-edit');
-      else if (!had.has(t + ' ' + text)) h.setAttribute('type', 'edit');
+      const same = had.has(t + ' ' + text);
+      if (only) h.setAttribute('type', same ? 'medium' : 'medium-edit');
+      else if (isHard) h.setAttribute('type', same ? 'hard' : 'hard-edit');
+      else if (!same) h.setAttribute('type', 'edit');
       h.textContent = text;
       bar.el.appendChild(h);
-    });
+    };
+    e.chords.forEach((c) => add(c, false));
+    if (levels) e.chords.forEach((c) => add(c, true));
   }
 }
 
@@ -386,6 +391,7 @@ export function chordLevel(doc, level) {
   for (const h of Array.from(mei(doc, 'harm'))) {
     const isH = HARD.test(h.getAttribute('type') || '');
     if (hard !== isH) h.parentNode.removeChild(h);
+    else if (h.getAttribute('type') === 'hard-edit') h.setAttribute('type', 'edit');
     else if (isH) h.removeAttribute('type');
   }
   return doc;

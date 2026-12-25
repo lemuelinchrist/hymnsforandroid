@@ -4,7 +4,7 @@
 <title type="subordinate">Scriptures for Singing</title>
 </titleStmt><pubStmt><identifier type="hymn">NS1026</identifier><identifier type="number"></identifier></pubStmt></fileDesc></meiHead>
 <music><body><mdiv><score>
-<scoreDef key.sig="3f" meter.count="4" meter.unit="4" meter.sym="common"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
+<scoreDef key.sig="3f" meter.count="4" meter.unit="4" meter.sym="common" midi.bpm="120"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
 <section>
 <measure n="1" metcon="false"><staff n="1"><layer n="1">
 <note xml:id="n1" pname="e" oct="4" dur="4">
@@ -60,7 +60,6 @@
 </layer></staff>
 <tie startid="#n13" endid="#n14"/>
 <tie startid="#n14" endid="#n15"/>
-<slur startid="#n13" endid="#n15"/>
                   <harm staff="1" tstamp="1" place="above">A♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A♭</harm>
                </measure>
@@ -144,7 +143,7 @@
 <note xml:id="n37" pname="e" oct="4" dur="2"/>
 </layer></staff>
 <tie startid="#n36" endid="#n37"/>
-<slur startid="#n36" endid="#n38"/>
+<tie startid="#n37" endid="#n38"/>
                   <harm staff="1" tstamp="1" place="above">A♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A♭</harm>
                </measure>
@@ -260,7 +259,6 @@
 </layer></staff>
 <tie startid="#n65" endid="#n66"/>
 <tie startid="#n66" endid="#n67"/>
-<slur startid="#n65" endid="#n67"/>
                   <harm staff="1" tstamp="1" place="above">Cm7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Cm7</harm>
                </measure>
@@ -313,7 +311,6 @@
 </layer></staff>
 <tie startid="#n79" endid="#n80"/>
 <tie startid="#n80" endid="#n81"/>
-<slur startid="#n79" endid="#n81"/>
                   <harm staff="1" tstamp="1" place="above">Cm7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Cm7</harm>
                </measure>
@@ -362,7 +359,6 @@
 </layer></staff>
 <tie startid="#n90" endid="#n91"/>
 <tie startid="#n91" endid="#n92"/>
-<slur startid="#n90" endid="#n92"/>
                   <harm staff="1" tstamp="1" place="above">E♭</harm>
                   <harm staff="1" tstamp="3" place="above">B♭/D</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">E♭</harm>

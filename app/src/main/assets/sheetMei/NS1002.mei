@@ -4,7 +4,7 @@
 <title type="subordinate">Hope of Glory — Preparing for Christ’s Return</title>
 </titleStmt><pubStmt><identifier type="hymn">NS1002</identifier><identifier type="number"></identifier></pubStmt></fileDesc></meiHead>
 <music><body><mdiv><score>
-<scoreDef key.sig="4f" meter.count="4" meter.unit="4" meter.sym="common"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
+<scoreDef key.sig="4f" meter.count="4" meter.unit="4" meter.sym="common" midi.bpm="140"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
 <section>
 <measure n="1" metcon="false"><staff n="1"><layer n="1">
 <note xml:id="n1" pname="c" oct="4" dur="4">
@@ -26,7 +26,6 @@
 </layer></staff>
 <tie startid="#n4" endid="#n5"/>
 <tie startid="#n5" endid="#n6"/>
-<slur startid="#n4" endid="#n6"/>
                   <harm staff="1" tstamp="1" place="above">Fm7/E♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Fm7/E♭</harm>
                </measure>
@@ -51,7 +50,6 @@
 </layer></staff>
 <tie startid="#n10" endid="#n11"/>
 <tie startid="#n11" endid="#n12"/>
-<slur startid="#n10" endid="#n12"/>
                   <harm staff="1" tstamp="1" place="above">C7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C7</harm>
                </measure>
@@ -64,7 +62,7 @@
 <note xml:id="n15" pname="a" oct="4" dur="8">
 <verse n="1"><syl>loved</syl></verse></note>
 </layer></staff>
-<slur startid="#n15" endid="#n17"/>
+<tie startid="#n15" endid="#n16"/>
                   <harm staff="1" tstamp="1" place="above">C7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C7/G</harm>
                </measure>
@@ -176,7 +174,7 @@
 </layer></staff>
 <tie startid="#n44" endid="#n45"/>
 <tie startid="#n45" endid="#n46"/>
-<slur startid="#n44" endid="#n48"/>
+<tie startid="#n47" endid="#n48"/>
                   <harm staff="1" tstamp="1" place="above">Fm7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Fm7</harm>
                </measure>
@@ -280,7 +278,7 @@
 <note xml:id="n70" pname="a" oct="4" dur="2"/>
 </layer></staff>
 <tie startid="#n69" endid="#n70"/>
-<slur startid="#n69" endid="#n71"/>
+<tie startid="#n70" endid="#n71"/>
                   <harm staff="1" tstamp="1" place="above">A♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A♭</harm>
                </measure>

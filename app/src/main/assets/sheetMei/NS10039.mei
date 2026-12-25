@@ -4,7 +4,7 @@
 <title type="subordinate">Experience of Christ—Love for Him</title>
 </titleStmt><pubStmt><identifier type="hymn">NS10039</identifier><identifier type="number"></identifier></pubStmt></fileDesc></meiHead>
 <music><body><mdiv><score>
-<scoreDef key.sig="3f" meter.count="4" meter.unit="4" meter.sym="common"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
+<scoreDef key.sig="3f" meter.count="4" meter.unit="4" meter.sym="common" midi.bpm="110"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
 <section>
 <measure n="1"><staff n="1"><layer n="1">
 <note xml:id="n1" pname="b" oct="4" dur="2">
@@ -13,7 +13,8 @@
 <verse n="1"><syl wordpos="t">sus,</syl></verse></note>
 </layer></staff>
 <tie startid="#n2" endid="#n3"/>
-                  <harm staff="1" tstamp="1" place="above">E♭m7</harm>
+                  <harm staff="1" tstamp="1" place="above">E♭</harm>
+                  <harm staff="1" tstamp="3" place="above">E♭m7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">E♭</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">E♭m7</harm>
                </measure>
@@ -113,7 +114,8 @@
 <verse n="1"><syl wordpos="t">sus,</syl></verse></note>
 </layer></staff>
 <tie startid="#n25" endid="#n26"/>
-                  <harm staff="1" tstamp="1" place="above">E♭m7</harm>
+                  <harm staff="1" tstamp="1" place="above">E♭</harm>
+                  <harm staff="1" tstamp="3" place="above">E♭m7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">E♭</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">E♭m7</harm>
                </measure>
@@ -190,7 +192,8 @@
 <tie startid="#n43" endid="#n44"/>
 <tie startid="#n44" endid="#n45"/>
 <slur startid="#n43" endid="#n45"/>
-                  <harm staff="1" tstamp="1" place="above">E♭m7</harm>
+                  <harm staff="1" tstamp="1" place="above">E♭</harm>
+                  <harm staff="1" tstamp="3" place="above">E♭m7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">E♭add9</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">E♭m7</harm>
                </measure>
@@ -198,7 +201,7 @@
 <note xml:id="n45" pname="e" oct="4" dur="2" dots="1"/>
 <rest xml:id="r46" dur="4"/>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">E♭m7</harm>
+                  <harm staff="1" tstamp="1" place="above">E♭</harm>
                   <harm staff="1" tstamp="3" place="above">E♭m7/G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">E♭</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">E♭m7/G</harm>
@@ -316,7 +319,8 @@
 <tie startid="#n81" endid="#n82"/>
 <tie startid="#n82" endid="#n83"/>
 <slur startid="#n81" endid="#n83"/>
-                  <harm staff="1" tstamp="1" place="above">E♭m7</harm>
+                  <harm staff="1" tstamp="1" place="above">E♭</harm>
+                  <harm staff="1" tstamp="3" place="above">E♭m7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">E♭</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">E♭m7</harm>
                </measure>
@@ -324,7 +328,8 @@
 <note xml:id="n83" pname="e" oct="4" dur="2" dots="1"/>
 <rest xml:id="r84" dur="4"/>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">E♭m7</harm>
+                  <harm staff="1" tstamp="1" place="above">E♭</harm>
+                  <harm staff="1" tstamp="3" place="above">E♭m7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">E♭</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">E♭m7</harm>
                </measure>
@@ -351,7 +356,8 @@
 </beam>
 </layer></staff>
 <tie startid="#n92" endid="#n93"/>
-                  <harm staff="1" tstamp="1" place="above">E♭m7</harm>
+                  <harm staff="1" tstamp="1" place="above">E♭</harm>
+                  <harm staff="1" tstamp="3" place="above">E♭m7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">E♭</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">E♭m7</harm>
                </measure>
@@ -390,7 +396,8 @@
 <verse n="1"><syl wordpos="i" con="d">Per</syl></verse></note>
 </beam>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">E♭m7</harm>
+                  <harm staff="1" tstamp="1" place="above">E♭</harm>
+                  <harm staff="1" tstamp="3" place="above">E♭m7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">E♭</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">E♭m7</harm>
                </measure>
@@ -443,7 +450,8 @@
 </layer></staff>
 <tie startid="#n114" endid="#n115"/>
 <tie startid="#n115" endid="#n116"/>
-                  <harm staff="1" tstamp="1" place="above">E♭m7</harm>
+                  <harm staff="1" tstamp="1" place="above">E♭</harm>
+                  <harm staff="1" tstamp="3" place="above">E♭m7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">E♭add9</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">E♭m7</harm>
                </measure>
@@ -451,7 +459,8 @@
 <note xml:id="n116" pname="e" oct="4" dur="2" dots="1"/>
 <rest xml:id="r117" dur="4"/>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">E♭m7</harm>
+                  <harm staff="1" tstamp="1" place="above">E♭</harm>
+                  <harm staff="1" tstamp="3" place="above">E♭m7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">E♭</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">E♭m7</harm>
                </measure>

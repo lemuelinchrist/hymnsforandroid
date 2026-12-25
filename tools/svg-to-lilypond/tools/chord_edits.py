@@ -2,12 +2,17 @@
 
 The web app (tools/web) lets a pianist change the chords of a piano sheet and export them as a file
 (`hymns-chord-edits-<date>.json`, format in tools/web/README.md). This tool takes such a file and changes the chords in
-our LilyPond sources (ly/piano/<id>.ly, the `harmonies` block), then writes the sheet's MEI again
+our LilyPond sources (ly/piano/<id>.ly, the `harmonies` block), then the chords of those bars in the sheet's MEI
 (app/src/main/assets/sheetMei/<id>.mei, what the Android app and the web app show).
 
 The .ly files are generated (ly/README.md: a converter refresh rewrites them), so the accepted edits are also kept as
 data in chord_edits/<id>.json, and `apply` puts them in again after a refresh. A bar is only changed when its chords are
 still the ones the edit was made on (`was`); otherwise it is reported and left alone.
+
+A lead sheet with chord levels (NS, CH: Medium and Hard, tools/ns-polish) keeps its chords in tools/ns-polish/medium/<id>.txt, not
+in the .ly (that has the original ones). Its edits are made on Medium, so they go into that file, which counts as hand-made from
+then on (`arrange_ns.py derive` leaves it alone), and from there into the sheet; the Hard chords stay as they are. A sheet with four
+voices is refused: its Medium chords are set with tools/classicHymnsMigration/tools/set_medium.py.
 
 usage:
   python3 tools/chord_edits.py import EXPORT.json [--dry-run]   take the edits of an exported file (all its sheets)
@@ -30,6 +35,8 @@ from xml.sax.saxutils import unescape
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ly_to_mei as L  # noqa: E402
 from guitar_from_piano import block  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'ns-polish'))
+import arrange_ns as A  # noqa: E402
 
 HERE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 LY_DIR = os.path.join(HERE, 'ly', 'piano')
@@ -214,13 +221,52 @@ def save_stored(hymn, rec):
         f.write('\n')
 
 
+def sheet_text(hymn):
+    path = os.path.join(MEI_DIR, hymn + '.mei')
+    return open(path, encoding='utf-8').read() if os.path.exists(path) else ''
+
+
+def has_levels(hymn):
+    """A lead sheet with Medium and Hard chords (tools/ns-polish)."""
+    return os.path.exists(os.path.join(A.MED_DIR, hymn + '.txt')) and 'type="hard"' in sheet_text(hymn)
+
+
+def level_bars(hymn):
+    """The bars of such a sheet with its Medium chords, as plan() needs them."""
+    med = A.read_chord_file(os.path.join(A.MED_DIR, hymn + '.txt'), len(mei_bars(sheet_text(hymn))))
+    return [dict(chords=[(as_fraction(b), t) for b, t in cs]) for cs in med]
+
+
+def write_levels(hymn, bars, steps):
+    """The edited bars into medium/<id>.txt and the sheet; checked like write_sheet."""
+    path, mei_path = os.path.join(A.MED_DIR, hymn + '.txt'), os.path.join(MEI_DIR, hymn + '.mei')
+    old_file, old_mei = open(path, encoding='utf-8').read(), sheet_text(hymn)
+    changed = {n: want for n, action, want in steps if action == 'apply'}
+    A.write_chord_file(path, '# %s: Medium with chord edits from readers (chord_edits/%s.json)' % (hymn, hymn),
+                       [[(round(float(b), 3), t) for b, t in sorted(changed.get(i, bar['chords']))] for i, bar in enumerate(bars, 1)])
+    try:
+        A.cmd_apply([hymn], quiet=True)
+        check(hymn, old_mei, sheet_text(hymn), changed)
+        hard = lambda s: re.findall(r'<harm [^>]*type="hard"[^>]*>[^<]*', s)  # noqa: E731
+        if hard(old_mei) != hard(sheet_text(hymn)):
+            raise EditError('%s: the Hard chords changed' % hymn)
+    except Exception:
+        for p, s in ((path, old_file), (mei_path, old_mei)):
+            with open(p, 'w', encoding='utf-8') as f:
+                f.write(s)
+        raise
+
+
 def plan(hymn, edits):
     """For each edited bar: 'apply', 'done' (already in) or 'conflict'/'error' with a reason. -> (text, bars, notes)."""
     path = os.path.join(LY_DIR, hymn + '.ly')
     if not os.path.exists(path):
         raise EditError('no ly/piano/%s.ly (only accepted sheets have one)' % hymn)
+    if 'staff n="2"' in sheet_text(hymn):
+        raise EditError('a sheet with four voices: set its Medium chords with set_medium.py')
+    levels = has_levels(hymn)
     text = open(path, encoding='utf-8').read()
-    bars = bar_info(text)
+    bars = level_bars(hymn) if levels else bar_info(text)
     steps = []
     for key in sorted(edits, key=int):
         e = edits[key]
@@ -238,7 +284,10 @@ def plan(hymn, edits):
             steps.append((n, 'done', None))
         elif same(bar['chords'], [(as_fraction(b), t) for b, t in e.get('was', [])]):
             try:
-                new_bar_source(bar, want)                   # can it be written? (a beat inside a triplet cannot)
+                for _, t in want:
+                    chord_to_ly(t)                          # a chord we know
+                if not levels:
+                    new_bar_source(bar, want)               # can it be written? (a beat inside a triplet cannot)
                 steps.append((n, 'apply', want))
             except EditError as err:
                 steps.append((n, 'error', str(err)))
@@ -252,34 +301,35 @@ def fmt(chords):
     return ' '.join('%s@%s' % (t, float(b) if F(b).denominator != 1 else int(b)) for b, t in chords) or '(no chords)'
 
 
-NOTE_BLOCK = re.compile(r'<note\b[^>]*\bxml:id="([^"]+)"[^>]*?(?<!/)>(?:(?!</note>).)*?</note>', re.S)
-
-
-def keep_eol(old_mei, mei):
-    """Preserve eol="1" line-break marks from `old_mei` (set by mark_lines.py) when regenerating MEI."""
-    ends = {
-        m.group(1)
-        for m in NOTE_BLOCK.finditer(old_mei)
-        if re.search(r'<verse\b[^>]*\bn="1"[^>]*>(?:(?!</verse>).)*?<syl\b[^>]*\beol="1"', m.group(0), re.S)
-    }
-    if not ends:
-        return mei
+def put_chords(old_mei, new_mei, bars):
+    """`old_mei` with the chords of these bars (1 = the first) as `new_mei` has them. Only those <harm>s are touched: a sheet has
+    corrections that its .ly does not know (words, more stanzas, the piano part it starts with, line ends)."""
+    new = re.findall(r'<measure [^>]*>.*?</measure>', new_mei, re.S)
+    n = [0]
 
     def put(m):
-        if m.group(1) not in ends:
+        n[0] += 1
+        if n[0] not in bars:
             return m.group(0)
-        note = m.group(0)
-        v = re.search(r'<verse\b[^>]*\bn="1"[^>]*>.*?</verse>', note, re.S)
-        if not v or ' eol="1"' in v.group(0):
-            return note
-        return note[:v.start()] + re.sub(r'<syl\b', '<syl eol="1"', v.group(0), count=1) + note[v.end():]
+        harms = '\n'.join(h.group(0) for h in HARM.finditer(new[n[0] - 1]))
+        body = HARM.sub('\x00', m.group(0))
+        if '\x00' in body:
+            head, rest = body.split('\x00', 1)
+            return head + harms + re.sub(r'\n?\x00', '', rest)
+        return re.sub(r'\s*</measure>$', '\n' + harms + '\n</measure>', body) if harms else body
 
-    return NOTE_BLOCK.sub(put, mei)
+    out = re.sub(r'<measure [^>]*>.*?</measure>', put, old_mei, flags=re.S)
+    if n[0] != len(new):
+        raise EditError('the sheet has %d bars, its .ly %d' % (n[0], len(new)))
+    return out
 
 
 def write_sheet(hymn, text, bars, steps):
-    """Change the .ly, write the MEI again and check it: the edited bars have exactly the new chords, every other bar and
+    """Change the .ly, put the new chords into the MEI and check it: the edited bars have exactly the new chords, every other bar and
     every note id is as before."""
+    if has_levels(hymn):
+        write_levels(hymn, bars, steps)
+        return
     old_mei_path = os.path.join(MEI_DIR, hymn + '.mei')
     old_mei = open(old_mei_path, encoding='utf-8').read() if os.path.exists(old_mei_path) else L.convert(text, hymn)[0]
     new = text
@@ -288,8 +338,9 @@ def write_sheet(hymn, text, bars, steps):
             continue
         bar = bars[n - 1]
         new = new[:bar['start']] + new_bar_source(bar, want) + new[bar['end']:]
-    mei = keep_eol(old_mei, L.convert(new, hymn)[0])
-    check(hymn, old_mei, mei, {n: want for n, action, want in steps if action == 'apply'})
+    changed = {n: want for n, action, want in steps if action == 'apply'}
+    mei = put_chords(old_mei, L.convert(new, hymn)[0], changed)
+    check(hymn, old_mei, mei, changed)
     with open(os.path.join(LY_DIR, hymn + '.ly'), 'w', encoding='utf-8') as f:
         f.write(new)
     with open(old_mei_path, 'w', encoding='utf-8') as f:
@@ -318,7 +369,7 @@ def check(hymn, old_mei, mei, changed):
         elif not same(x, y):
             raise EditError('%s bar %d changed by itself: %s -> %s' % (hymn, i, fmt(x), fmt(y)))
     ids = lambda s: re.findall(r'<note xml:id="([^"]+)"', s)  # noqa: E731
-    strip = lambda s: re.sub(r'<harm [^>]*>[^<]*</harm>\n?', '', s)  # noqa: E731
+    strip = lambda s: re.sub(r'\s+', ' ', re.sub(r'\s*<harm [^>]*>[^<]*</harm>\s*', '', s)).replace(' </measure>', '</measure>')  # noqa: E731
     if ids(old_mei) != ids(mei) or strip(old_mei) != strip(mei):
         raise EditError('%s: something besides the chords changed in the MEI' % hymn)
 

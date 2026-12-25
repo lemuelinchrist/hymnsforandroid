@@ -4,7 +4,7 @@
 <title type="subordinate">Scriptures for Singing</title>
 </titleStmt><pubStmt><identifier type="hymn">NS718</identifier><identifier type="number"></identifier></pubStmt></fileDesc></meiHead>
 <music><body><mdiv><score>
-<scoreDef key.sig="1f" meter.count="3" meter.unit="4"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
+<scoreDef key.sig="1f" meter.count="3" meter.unit="4" midi.bpm="120"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
 <section>
 <measure n="1" metcon="false"><staff n="1"><layer n="1">
 <beam>
@@ -197,7 +197,7 @@
 <verse n="1"><syl wordpos="t">ers;</syl></verse></note>
 </layer></staff>
 <tie startid="#n45" endid="#n46"/>
-<slur startid="#n45" endid="#n48"/>
+<tie startid="#n47" endid="#n48"/>
                   <harm staff="1" tstamp="1" place="above">F</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">F</harm>
                </measure>
@@ -402,7 +402,7 @@
 <verse n="1"><syl wordpos="t">fied.</syl></verse></note>
 </layer></staff>
 <tie startid="#n90" endid="#n91"/>
-<slur startid="#n90" endid="#n93"/>
+<tie startid="#n92" endid="#n93"/>
                   <harm staff="1" tstamp="1" place="above">F</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">F</harm>
                </measure>
@@ -471,7 +471,7 @@
 <verse n="1"><syl>good</syl></verse></note>
 </layer></staff>
 <tie startid="#n104" endid="#n105"/>
-<slur startid="#n104" endid="#n107"/>
+<tie startid="#n106" endid="#n107"/>
                   <harm staff="1" tstamp="1" place="above">F</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">F</harm>
                </measure>
@@ -623,7 +623,7 @@
 <verse n="1"><syl>know.</syl></verse></note>
 </layer></staff>
 <tie startid="#n137" endid="#n138"/>
-<slur startid="#n137" endid="#n140"/>
+<tie startid="#n139" endid="#n140"/>
                   <harm staff="1" tstamp="1" place="above">F</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">F</harm>
                </measure>
@@ -692,7 +692,7 @@
 <verse n="1"><syl>good</syl></verse></note>
 </layer></staff>
 <tie startid="#n151" endid="#n152"/>
-<slur startid="#n151" endid="#n154"/>
+<tie startid="#n153" endid="#n154"/>
                   <harm staff="1" tstamp="1" place="above">F</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">F</harm>
                </measure>

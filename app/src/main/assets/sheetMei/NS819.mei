@@ -4,7 +4,7 @@
 <title type="subordinate">Hope of Glory — Preparing for Christ’s Return</title>
 </titleStmt><pubStmt><identifier type="hymn">NS819</identifier><identifier type="number"></identifier></pubStmt></fileDesc></meiHead>
 <music><body><mdiv><score>
-<scoreDef key.sig="3f" meter.count="4" meter.unit="4" meter.sym="common"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
+<scoreDef key.sig="3f" meter.count="4" meter.unit="4" meter.sym="common" midi.bpm="128"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
 <section>
 <measure n="1" metcon="false"><staff n="1"><layer n="1">
 <beam>
@@ -281,7 +281,6 @@
 </layer></staff>
 <tie startid="#n66" endid="#n67"/>
 <tie startid="#n68" endid="#n69"/>
-<slur startid="#n68" endid="#n69"/>
                   <harm staff="1" tstamp="3" place="above">E♭</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">E♭</harm>
                </measure>
@@ -354,7 +353,7 @@
 <verse n="1"><syl eol="1" wordpos="t">self.</syl></verse></note>
 </layer></staff>
 <tie startid="#n86" endid="#n87"/>
-<slur startid="#n88" endid="#n89"/>
+<tie startid="#n88" endid="#n89"/>
                   <harm staff="1" tstamp="3" place="above">E♭</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">E♭</harm>
                </measure>

@@ -25,6 +25,8 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 MEI_DIR = os.path.join(ROOT, 'app', 'src', 'main', 'assets', 'sheetMei')
 HARD_DIR = os.path.join(HERE, 'hard')
 MED_DIR = os.path.join(HERE, 'medium')
+ORIG_DIR = os.path.join(HERE, 'orig')     # the original chords of sheets newer than BASE_REV (written by `draft`)
+BASE_REV = 'v5.16'                        # the last version whose lead sheets had their original chords (one set, no Hard)
 
 sys.path.insert(0, HERE)
 from ns_music import (  # noqa: E402
@@ -73,16 +75,18 @@ def _extract_harms(xml: str) -> list[list[tuple[float, str]]]:
 
 
 def load_all_base_chords() -> dict[str, list[list[tuple[float, str]]]]:
-    """Read all original NS chords from master in one fast git archive call."""
+    """Read all original NS and CH chords (BASE_REV: the sheets of later versions have Medium in their place) in one git archive call."""
     global _BASE_CACHE
     if _BASE_CACHE is not None:
         return _BASE_CACHE
     cache: dict[str, list[list[tuple[float, str]]]] = {}
     r = subprocess.run(
-        ['git', 'archive', 'master', '--', 'app/src/main/assets/sheetMei'],
+        ['git', 'archive', BASE_REV, '--', 'app/src/main/assets/sheetMei'],
         capture_output=True, cwd=ROOT,
     )
-    if r.returncode == 0 and r.stdout:
+    if r.returncode != 0:
+        sys.exit(f'Cannot read the original chords from {BASE_REV} (git fetch --tags?): {r.stderr.decode()[:200]}')
+    if r.stdout:
         with tarfile.open(fileobj=io.BytesIO(r.stdout), mode='r:') as tf:
             for mem in tf.getmembers():
                 base = os.path.basename(mem.name)
@@ -98,6 +102,11 @@ def get_base_chords(hid: str, sheet: Sheet) -> list[list[tuple[float, str]]]:
     base = load_all_base_chords().get(hid)
     if base is not None and len(base) == len(sheet.bars):
         return base
+    path = os.path.join(ORIG_DIR, hid + '.txt')
+    if os.path.exists(path):
+        return read_chord_file(path, len(sheet.bars))
+    if any(b.hard_chords for b in sheet.bars):
+        raise SystemExit(f'{hid}: its original chords are not in {BASE_REV} nor in orig/{hid}.txt; the sheet now has Medium chords')
     return [b.chords for b in sheet.bars]
 
 
@@ -793,7 +802,10 @@ def derive_medium(
             else:
                 # If Hard flipped mode ON beat 1 (e.g., E7/G# on beat 3 of Em bar was caught above,
                 # or Em -> E7/G# at beat 1), revert to original quality if not fixing a clash
+                # (a bar that itself goes from major to minor on one root has both: the original chord at this beat counts)
                 mc = simplify_qual_for_medium(hc, orig_match, b, t, seg_end)
+                if orig_match is not None and orig_match.root == hc.root:
+                    same_root_orig = orig_match
                 if same_root_orig and is_minor_qual(same_root_orig.qual) != is_minor_qual(mc.qual):
                     if melody_clash_score(b, t, seg_end, same_root_orig) < 1.2:
                         mc = same_root_orig
@@ -916,6 +928,8 @@ def cmd_draft(ids: list[str], force: bool = False):
     for hid in ids:
         sheet = load_orig_sheet(hid)
         orig = get_base_chords(hid, sheet)
+        if hid not in load_all_base_chords() and not os.path.exists(os.path.join(ORIG_DIR, hid + '.txt')):
+            write_chord_file(os.path.join(ORIG_DIR, hid + '.txt'), f'# {hid}: original chords ({sheet.title})', orig)
 
         h_path = os.path.join(HARD_DIR, hid + '.txt')
         m_path = os.path.join(MED_DIR, hid + '.txt')
@@ -958,7 +972,7 @@ def cmd_derive(ids: list[str], force: bool = False):
     print(f'Derived {derived} medium files (kept {skipped} hand-made)')
 
 
-def cmd_apply(ids: list[str]):
+def cmd_apply(ids: list[str], quiet: bool = False):
     applied = 0
     for hid in ids:
         h_path = os.path.join(HARD_DIR, hid + '.txt')
@@ -970,7 +984,8 @@ def cmd_apply(ids: list[str]):
         hard = read_chord_file(h_path, len(sheet.bars))
         inject_mei(hid, med, hard)
         applied += 1
-    print(f'Applied Medium + Hard chords to {applied} MEI files')
+    if not quiet:
+        print(f'Applied Medium + Hard chords to {applied} MEI files')
 
 
 def cmd_check(ids: list[str]):

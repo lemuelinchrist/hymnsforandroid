@@ -7,7 +7,11 @@ and <back> verses, aligns the NS verse-1 syllables onto the donor soprano notes 
 melody-step matching, cleans conflicting slurs/chorus markers, remaps any sheetLyrics/*.json
 overlays pointing to the NS hymn, and removes the now-redundant lead-sheet Hard/Medium txt files.
 
-Only adopts sheets with a 100% lossless syllable fit (0 unplaced syllables, 0 collisions).
+Only adopts sheets with a 100% lossless syllable fit (0 unplaced syllables, 0 collisions, every word on its beat, see
+`word_drift`). A word that fell on the second of two repeated notes goes back to the first (`settle_words`).
+
+The lead sheets are read from BASE_REV, the last version that had them; a sheet that has four voices already is left alone
+(some were corrected by hand after the fit) unless its hymn is named on the command line.
 
 Usage:
   python3 tools/ns-polish/adopt_classic_satb.py [--write] [NS1 NS151 ...]
@@ -22,6 +26,7 @@ import subprocess
 import sys
 import tarfile
 import xml.etree.ElementTree as ET
+from fractions import Fraction as F
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -33,12 +38,13 @@ MED_DIR = os.path.join(HERE, 'medium')
 X = '{http://www.music-encoding.org/ns/mei}'
 ID = '{http://www.w3.org/XML/1998/namespace}id'
 PN = 'cdefgab'
+BASE_REV = 'v5.16'
 
 
 def load_master_meis(group: str = 'NS') -> dict[str, str]:
     out = {}
     r = subprocess.run(
-        ['git', 'archive', 'master', '--', 'app/src/main/assets/sheetMei'],
+        ['git', 'archive', BASE_REV, '--', 'app/src/main/assets/sheetMei'],
         capture_output=True, cwd=ROOT, check=True,
     )
     pat = re.compile(rf'^{re.escape(group)}\d.*\.mei$')
@@ -84,10 +90,10 @@ def parse_soprano(xml_str: str):
                     if n.get('grace'):
                         continue
                     nid = n.get(ID)
-                    if nid in tied and events:
+                    vs = note_verses.get(nid, [])
+                    if nid in tied and events and not vs:      # (a tie with a syllable on its end is sung: a note of its own)
                         continue
                     step = int(n.get('oct')) * 7 + PN.index(n.get('pname'))
-                    vs = note_verses.get(nid, [])
                     has_c = any('<label>(C)</label>' in v for v in vs)
                     events.append((nid, step, vs, has_c))
     return ks, has_chorus, events
@@ -222,6 +228,95 @@ def build_adopted_mei(ns_xml: str, e_xml: str, lead, eng, mp: dict[int, int], ns
     return out, old_to_new
 
 
+def soprano_bars(xml: str):
+    """Per bar the first voice's notes and rests: [onset as a fraction of the bar's meter, length, step or None, id, words]."""
+    root = ET.fromstring(xml)
+    sd = root.find('.//' + X + 'scoreDef')
+    whole = F(int(sd.get('meter.count')), int(sd.get('meter.unit')))
+    bars = []
+    for m in root.iter(X + 'measure'):
+        row, pos = [], F(0)
+
+        def walk(e, scale):
+            nonlocal pos
+            for c in e:
+                g = c.tag[len(X):]
+                if g == 'tuplet':
+                    walk(c, scale * F(int(c.get('numbase')), int(c.get('num'))))
+                elif g == 'beam':
+                    walk(c, scale)
+                elif g in ('note', 'rest', 'space') and not c.get('grace'):
+                    ln = F(1, int(c.get('dur'))) * (2 - F(1, 2 ** int(c.get('dots', '0')))) * scale
+                    step = int(c.get('oct')) * 7 + PN.index(c.get('pname')) if g == 'note' else None
+                    words = {v.get('n'): ''.join(''.join(s.itertext()) for s in v.findall(X + 'syl')).strip('\u2800 ')
+                             for v in c.findall(X + 'verse')}
+                    row.append([pos / whole, ln / whole, step, c.get(ID), {k: w for k, w in words.items() if w}])
+                    pos += ln
+
+        staff = next(s for s in m.findall(X + 'staff') if s.get('n', '1') == '1')
+        walk(staff.find(X + 'layer'), F(1))
+        bars.append(row)
+    return bars
+
+
+def settle_words(xml: str, lead_xml: str) -> tuple[str, dict[str, str]]:
+    """A word that stands on the second of two notes of one pitch, while the lead sheet sings it where the first one starts,
+    goes to the first, and the second is tied to it. Returns (xml, {note the words left: note they are on now})."""
+    new, lead = soprano_bars(xml), soprano_bars(lead_xml)
+    moved: dict[str, str] = {}
+    if len(new) != len(lead):
+        return xml, moved
+    for row, was in zip(new, lead):
+        starts = {(r[0], w) for r in was for w in r[4].values()}
+        for a, b in zip(row, row[1:]):
+            if a[2] is None or a[2] != b[2] or a[4] or not b[4]:
+                continue
+            if any((a[0], w) in starts and (b[0], w) not in starts for w in b[4].values()):
+                xml = move_words(xml, b[3], a[3])
+                moved[b[3]] = a[3]
+    return xml, moved
+
+
+def note_tag(xml: str, nid: str):
+    return re.search(rf'<note\b[^>]*xml:id="{re.escape(nid)}"[^>]*?(?:/>|>.*?</note>)', xml, re.S)
+
+
+def move_words(xml: str, src: str, dst: str) -> str:
+    """The verses of note `src` go to the note `dst` just before it (one pitch), and the two are tied."""
+    m = note_tag(xml, src)
+    verses = re.findall(r'\s*<verse\b[^>]*>.*?</verse>', m.group(0), re.S)
+    bare = m.group(0)
+    for v in verses:
+        bare = bare.replace(v, '', 1)
+    bare = re.sub(r'>\s*</note>$', '/>', bare)
+    xml = xml[:m.start()] + bare + xml[m.end():]
+    d = note_tag(xml, dst)
+    tag = d.group(0)
+    tag = tag[:-2] + '>' + ''.join(verses) + '</note>' if tag.endswith('/>') else tag[:-7] + ''.join(verses) + '</note>'
+    xml = xml[:d.start()] + tag + xml[d.end():]
+    return tie_notes(xml, dst, src)
+
+
+def tie_notes(xml: str, a: str, b: str) -> str:
+    """Tie note a to note b, written in a's bar; a slur between the two is taken out."""
+    xml = re.sub(rf'\s*<slur\b(?=[^>]*startid="#{re.escape(a)}")(?=[^>]*endid="#{re.escape(b)}")[^>]*/>', '', xml)
+    end = xml.index('</measure>', note_tag(xml, a).start())
+    return xml[:end] + f'<tie startid="#{a}" endid="#{b}"/>\n' + xml[end:]
+
+
+def word_drift(xml: str, lead_xml: str, most: F = F(1, 6)) -> list[str]:
+    """The words of verse 1 that are missing, or not where the lead sheet sings them (further off than `most` of a bar: a
+    classic tune's own rhythm may differ a little, a fit that slipped by a note does not come back)."""
+    def words(s):
+        return [(i + float(r[0]), r[4]['1']) for i, row in enumerate(soprano_bars(s)) for r in row if '1' in r[4]]
+    new, lead = words(xml), words(lead_xml)
+    if [w for _, w in new] != [w for _, w in lead]:
+        return [f'{len(lead)} words, {len(new)} in the new sheet']
+    if len(soprano_bars(xml)) != len(soprano_bars(lead_xml)):
+        return []
+    return [f'bar {int(b) + 1} {w}' for (a, w), (b, _) in zip(lead, new) if abs(a - b) > most]
+
+
 def remap_overlays(ns_hid: str, old_to_new: dict[str, str], valid_e_nids: set[str], write: bool) -> list[str]:
     updated = []
     for fn in sorted(os.listdir(SL_DIR)):
@@ -298,6 +393,8 @@ def main():
             continue
         if tune not in e_by_tune or hid not in master_src:
             continue
+        if not only_ids and 'staff n="2"' in open(os.path.join(MEI_DIR, hid + '.mei'), encoding='utf8').read():
+            continue
         ns_xml = master_src[hid]
         n_ks, n_ch, lead = parse_soprano(ns_xml)
 
@@ -327,6 +424,12 @@ def main():
             continue
 
         new_xml, old_to_new = build_adopted_mei(ns_xml, e_xml, lead, eng, mp, n_ch)
+        new_xml, moved = settle_words(new_xml, ns_xml)
+        old_to_new = {k: moved.get(v, v) for k, v in old_to_new.items()}
+        drift = word_drift(new_xml, ns_xml)
+        if drift:
+            skipped.append((hid, eid, 'words off their beat', drift[:4], len(lead), len(eng)))
+            continue
         # Validate XML well-formedness immediately
         root_check = ET.fromstring(new_xml)
         valid_e_nids = {n.get(ID) for n in root_check.iter(X + 'note') if n.get(ID)}

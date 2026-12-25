@@ -375,6 +375,7 @@
 <verse n="1"><syl wordpos="t">es.</syl></verse></note>
 </layer></staff>
 <tie startid="#n96" endid="#n97"/>
+<slur startid="#n97" endid="#n98"/>
 <tie startid="#n99" endid="#n100"/>
                   <harm staff="1" tstamp="1" place="above">Fm7</harm>
                   <harm staff="1" tstamp="3" place="above">Fm7/E♭</harm>
@@ -706,6 +707,6 @@
 <note xml:id="n178" pname="e" oct="4" dur="2" dots="1"/>
 <rest xml:id="r179" dur="4"/>
 </layer></staff>
-               </measure>
+</measure>
 </section></score></mdiv></body>
 </music></mei>

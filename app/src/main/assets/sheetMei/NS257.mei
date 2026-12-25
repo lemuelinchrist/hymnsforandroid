@@ -171,9 +171,9 @@
 <harm staff="1" tstamp="3.5" place="above">E/B</harm>
 </measure>
 <measure n="12"><staff n="1"><layer n="1">
-<note xml:id="n31" pname="c" oct="5" dur="4"/>
-<note xml:id="n32" pname="c" oct="5" dur="4">
+<note xml:id="n31" pname="c" oct="5" dur="4">
 <verse n="1"><syl wordpos="i" con="d">god</syl></verse></note>
+<note xml:id="n32" pname="c" oct="5" dur="4"/>
 <note xml:id="n33" pname="b" oct="4" dur="4">
 <verse n="1"><syl wordpos="m" con="d">li</syl></verse></note>
 </layer>
@@ -185,6 +185,7 @@
 <harm staff="1" tstamp="1" place="above">Am</harm>
 <harm staff="1" tstamp="2" place="above">D7/F♯</harm>
 <harm staff="1" tstamp="3" place="above">G</harm>
+<tie startid="#n31" endid="#n32"/>
 </measure>
 <sb/>
 <measure n="13"><staff n="1"><layer n="1">

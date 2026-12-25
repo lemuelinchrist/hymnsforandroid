@@ -4,7 +4,7 @@
 <title type="subordinate">Scriptures for Singing</title>
 </titleStmt><pubStmt><identifier type="hymn">NS380</identifier><identifier type="number"></identifier></pubStmt></fileDesc></meiHead>
 <music><body><mdiv><score>
-<scoreDef key.sig="1f" meter.count="4" meter.unit="4" meter.sym="common"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
+<scoreDef key.sig="1f" meter.count="4" meter.unit="4" meter.sym="common" midi.bpm="128"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
 <section>
 <measure n="1"><staff n="1"><layer n="1">
 <rest xml:id="r1" dur="4"/>
@@ -105,7 +105,6 @@
 </layer></staff>
 <tie startid="#n28" endid="#n29"/>
 <tie startid="#n29" endid="#n30"/>
-<slur startid="#n28" endid="#n30"/>
                   <harm staff="1" tstamp="1" place="above">Dm7</harm>
                   <harm staff="1" tstamp="3" place="above">F/C</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Dm7</harm>
@@ -304,7 +303,6 @@
 </layer></staff>
 <tie startid="#n78" endid="#n79"/>
 <tie startid="#n79" endid="#n80"/>
-<slur startid="#n78" endid="#n80"/>
                   <harm staff="1" tstamp="1" place="above">F</harm>
                   <harm staff="1" tstamp="3" place="above">B♭/F</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Fadd9</harm>

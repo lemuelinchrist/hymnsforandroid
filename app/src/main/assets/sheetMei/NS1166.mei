@@ -4,7 +4,7 @@
 <title type="subordinate">Experience of Christ — As the Indwelling One</title>
 </titleStmt><pubStmt><identifier type="hymn">NS1166</identifier><identifier type="number"></identifier></pubStmt></fileDesc></meiHead>
 <music><body><mdiv><score>
-<scoreDef key.sig="0" meter.count="4" meter.unit="4" meter.sym="common"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
+<scoreDef key.sig="0" meter.count="4" meter.unit="4" meter.sym="common" midi.bpm="114"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
 <section>
 <measure n="1"><staff n="1"><layer n="1">
 <rest xml:id="r1" dur="4"/>
@@ -211,7 +211,8 @@
 </layer></staff>
 <slur startid="#n51" endid="#n52"/>
 <tie startid="#n52" endid="#n53"/>
-<slur startid="#n53" endid="#n55"/>
+<slur startid="#n53" endid="#n54"/>
+<slur startid="#n54" endid="#n55"/>
 <tie startid="#n55" endid="#n56"/>
                   <harm staff="1" tstamp="1" place="above">Am7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Am7</harm>
@@ -274,7 +275,8 @@
 </layer></staff>
 <slur startid="#n67" endid="#n69"/>
 <tie startid="#n69" endid="#n70"/>
-<slur startid="#n70" endid="#n72"/>
+<slur startid="#n70" endid="#n71"/>
+<slur startid="#n71" endid="#n72"/>
 <tie startid="#n72" endid="#n73"/>
                   <harm staff="1" tstamp="1" place="above">Am7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Am7</harm>
@@ -451,8 +453,10 @@
 <note xml:id="n115" pname="b" oct="4" dur="4"/>
 <note xml:id="n116" pname="c" oct="5" dur="8"/>
 </layer></staff>
+<slur startid="#n112" endid="#n113"/>
 <tie startid="#n113" endid="#n114"/>
-<slur startid="#n114" endid="#n116"/>
+<slur startid="#n114" endid="#n115"/>
+<slur startid="#n115" endid="#n116"/>
 <tie startid="#n116" endid="#n117"/>
                   <harm staff="1" tstamp="1" place="above">G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G</harm>
@@ -523,7 +527,8 @@
 </layer></staff>
 <slur startid="#n132" endid="#n133"/>
 <tie startid="#n133" endid="#n134"/>
-<slur startid="#n134" endid="#n136"/>
+<slur startid="#n134" endid="#n135"/>
+<slur startid="#n135" endid="#n136"/>
 <tie startid="#n136" endid="#n137"/>
                   <harm staff="1" tstamp="1" place="above">Am7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Am7</harm>
@@ -586,7 +591,8 @@
 </layer></staff>
 <slur startid="#n148" endid="#n150"/>
 <tie startid="#n150" endid="#n151"/>
-<slur startid="#n151" endid="#n153"/>
+<slur startid="#n151" endid="#n152"/>
+<slur startid="#n152" endid="#n153"/>
 <tie startid="#n153" endid="#n154"/>
                   <harm staff="1" tstamp="1" place="above">Am7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Am7</harm>
@@ -706,7 +712,8 @@
 </layer></staff>
 <slur startid="#n179" endid="#n180"/>
 <tie startid="#n180" endid="#n181"/>
-<slur startid="#n181" endid="#n183"/>
+<slur startid="#n181" endid="#n182"/>
+<slur startid="#n182" endid="#n183"/>
 <tie startid="#n183" endid="#n184"/>
                   <harm staff="1" tstamp="1" place="above">Am7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Am7</harm>
@@ -843,7 +850,8 @@
 </layer></staff>
 <slur startid="#n216" endid="#n218"/>
 <tie startid="#n218" endid="#n219"/>
-<slur startid="#n219" endid="#n221"/>
+<slur startid="#n219" endid="#n220"/>
+<slur startid="#n220" endid="#n221"/>
 <tie startid="#n221" endid="#n222"/>
                   <harm staff="1" tstamp="1" place="above">Am7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Am7</harm>
@@ -1098,8 +1106,10 @@
 <note xml:id="n286" pname="b" oct="4" dur="4"/>
 <note xml:id="n287" pname="c" oct="5" dur="8"/>
 </layer></staff>
+<slur startid="#n283" endid="#n284"/>
 <tie startid="#n284" endid="#n285"/>
-<slur startid="#n285" endid="#n287"/>
+<slur startid="#n285" endid="#n286"/>
+<slur startid="#n286" endid="#n287"/>
 <tie startid="#n287" endid="#n288"/>
                   <harm staff="1" tstamp="1" place="above">G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G</harm>
@@ -1170,7 +1180,8 @@
 </layer></staff>
 <slur startid="#n303" endid="#n304"/>
 <tie startid="#n304" endid="#n305"/>
-<slur startid="#n305" endid="#n307"/>
+<slur startid="#n305" endid="#n306"/>
+<slur startid="#n306" endid="#n307"/>
 <tie startid="#n307" endid="#n308"/>
                   <harm staff="1" tstamp="1" place="above">Am7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Am7</harm>
@@ -1233,7 +1244,8 @@
 </layer></staff>
 <slur startid="#n319" endid="#n321"/>
 <tie startid="#n321" endid="#n322"/>
-<slur startid="#n322" endid="#n324"/>
+<slur startid="#n322" endid="#n323"/>
+<slur startid="#n323" endid="#n324"/>
 <tie startid="#n324" endid="#n325"/>
                   <harm staff="1" tstamp="1" place="above">Am7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Am7</harm>
@@ -1353,7 +1365,8 @@
 </layer></staff>
 <slur startid="#n350" endid="#n351"/>
 <tie startid="#n351" endid="#n352"/>
-<slur startid="#n352" endid="#n354"/>
+<slur startid="#n352" endid="#n353"/>
+<slur startid="#n353" endid="#n354"/>
 <tie startid="#n354" endid="#n355"/>
                   <harm staff="1" tstamp="1" place="above">Am7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Am7</harm>
@@ -1490,7 +1503,8 @@
 </layer></staff>
 <slur startid="#n387" endid="#n389"/>
 <tie startid="#n389" endid="#n390"/>
-<slur startid="#n390" endid="#n392"/>
+<slur startid="#n390" endid="#n391"/>
+<slur startid="#n391" endid="#n392"/>
 <tie startid="#n392" endid="#n393"/>
                   <harm staff="1" tstamp="1" place="above">Am7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Am7</harm>
@@ -1645,7 +1659,8 @@
 <note xml:id="n434" pname="f" oct="4" dur="8"/>
 </layer></staff>
 <tie startid="#n431" endid="#n432"/>
-<slur startid="#n432" endid="#n434"/>
+<slur startid="#n432" endid="#n433"/>
+<slur startid="#n433" endid="#n434"/>
 <tie startid="#n434" endid="#n435"/>
                   <harm staff="1" tstamp="1" place="above">Am7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Am7</harm>
@@ -1680,6 +1695,7 @@
 <note xml:id="n446" pname="b" oct="3" dur="8">
 <verse n="1"><syl>or</syl></verse></note>
 </layer></staff>
+<slur startid="#n444" endid="#n445"/>
 <tie startid="#n446" endid="#n447"/>
                   <harm staff="1" tstamp="1" place="above">G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G</harm>
@@ -1698,6 +1714,6 @@
 <measure n="104" right="end"><staff n="1"><layer n="1">
 <note xml:id="n450" pname="c" oct="4" dur="1"/>
 </layer></staff>
-               </measure>
+</measure>
 </section></score></mdiv></body>
 </music></mei>

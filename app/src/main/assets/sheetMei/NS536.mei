@@ -4,7 +4,7 @@
 <title type="subordinate">Longings — For Christ</title>
 </titleStmt><pubStmt><identifier type="hymn">NS536</identifier><identifier type="number"></identifier></pubStmt></fileDesc></meiHead>
 <music><body><mdiv><score>
-<scoreDef key.sig="0" meter.count="4" meter.unit="4" meter.sym="common"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
+<scoreDef key.sig="0" meter.count="4" meter.unit="4" meter.sym="common" midi.bpm="114"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
 <section>
 <measure n="1"><staff n="1"><layer n="1">
 <rest xml:id="r1" dur="8"/>
@@ -231,7 +231,6 @@
 </layer></staff>
 <tie startid="#n58" endid="#n59"/>
 <tie startid="#n59" endid="#n60"/>
-<slur startid="#n58" endid="#n60"/>
                   <harm staff="1" tstamp="1" place="above">Am7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Am7</harm>
                </measure>
@@ -321,7 +320,6 @@
 </layer></staff>
 <tie startid="#n81" endid="#n82"/>
 <tie startid="#n82" endid="#n83"/>
-<slur startid="#n81" endid="#n83"/>
                   <harm staff="1" tstamp="1" place="above">Am7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Am7</harm>
                </measure>

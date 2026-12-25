@@ -17,9 +17,12 @@ in `app/src/main/assets/sheetMei/{NS,CH}*.mei`:
 - `clean_notes.py`: safe, playback-identical tied-subdivision cleanup on `tools/svg-to-lilypond/ly/piano/{NS,CH}*.ly`
   (skips sheets referenced by `app/src/main/assets/sheetLyrics/*.json` so translation overlays stay aligned).
 - `adopt_classic_satb.py`: copies Classic English (`E1`–`E1360`) four-part SATB sheets into `{NS,CH}*.mei` for hymns
-  that share an exact classic tune, fitting syllables onto the soprano voice, remapping any `sheetLyrics` overlays,
+  that share an exact classic tune, fitting syllables onto the soprano voice (every word must stay on its beat), remapping any `sheetLyrics` overlays,
   and setting Chorale as default accompaniment on skipped classic-tune lead sheets.
-- `arrange_ns.py`: Hard arranger, Medium deriver, MEI injector, and validator (skips 4-part voiced sheets).
+- `arrange_ns.py`: Hard arranger, Medium deriver, MEI injector, and validator (skips 4-part voiced sheets). The original chords are
+  read from the tag `v5.16` (`BASE_REV`): later versions of the sheets have Medium in their place. For a sheet newer than that,
+  `draft` keeps them in `orig/<id>.txt` first.
+- `check_sound.py`: compares the sheets with an earlier version (tempo, key, melody with ties, words, slurs, major/minor changes).
 - `hard/<id>.txt`, `medium/<id>.txt`: one line per bar (`bar: beat chord, beat chord`). Any file
   whose header does not start with `# <id>: draft` is treated as hand-crafted and never overwritten.
 
@@ -37,9 +40,13 @@ python3 tools/ns-polish/arrange_ns.py check [--group CH] --all
 python3 tools/ns-polish/arrange_ns.py view NS11 NS19
 ```
 
-After running `clean_notes.py --write` or `apply --all`, verify with:
+A hymn that takes a classic sheet in another key or time needs its `key` and `time` in `sqlite/hymns.sql` changed with it
+(`adopt_classic_satb.py` lists the key changes).
+
+After running any of these with `--write`, or `apply --all`, verify with:
 
 ```bash
+python3 tools/ns-polish/check_sound.py                 # against HEAD: must say the sound is the same (--base <tag> for another)
 python3 tools/tune-sheets/verify.py
 node tools/lead-sheet-editor/test_music.js
 node tools/web/tests/simplify.mjs

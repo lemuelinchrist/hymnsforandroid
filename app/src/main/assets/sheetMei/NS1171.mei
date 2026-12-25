@@ -4,7 +4,7 @@
 <title type="subordinate">Longings — For Growth in Christ</title>
 </titleStmt><pubStmt><identifier type="hymn">NS1171</identifier><identifier type="number"></identifier></pubStmt></fileDesc></meiHead>
 <music><body><mdiv><score>
-<scoreDef key.sig="2s" meter.count="4" meter.unit="4" meter.sym="common"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
+<scoreDef key.sig="2s" meter.count="4" meter.unit="4" meter.sym="common" midi.bpm="110"><staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp></scoreDef>
 <section>
 <measure n="1"><staff n="1"><layer n="1">
 <note xml:id="n1" pname="b" oct="4" dur="4" dots="1">
@@ -202,7 +202,6 @@
 </layer></staff>
 <tie startid="#n51" endid="#n52"/>
 <tie startid="#n52" endid="#n53"/>
-<slur startid="#n51" endid="#n53"/>
                   <harm staff="1" tstamp="1" place="above">D</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Dadd9</harm>
                </measure>
@@ -255,7 +254,6 @@
 </layer></staff>
 <tie startid="#n65" endid="#n66"/>
 <tie startid="#n66" endid="#n67"/>
-<slur startid="#n65" endid="#n67"/>
                   <harm staff="1" tstamp="1" place="above">D</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D</harm>
                </measure>
@@ -310,7 +308,6 @@
 </layer></staff>
 <tie startid="#n80" endid="#n81"/>
 <tie startid="#n81" endid="#n82"/>
-<slur startid="#n80" endid="#n82"/>
                   <harm staff="1" tstamp="1" place="above">D</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D</harm>
                </measure>
@@ -522,7 +519,6 @@
 </layer></staff>
 <tie startid="#n139" endid="#n140"/>
 <tie startid="#n140" endid="#n141"/>
-<slur startid="#n139" endid="#n141"/>
                   <harm staff="1" tstamp="1" place="above">D</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D</harm>
                </measure>

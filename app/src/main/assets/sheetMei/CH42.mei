@@ -170,9 +170,9 @@
 <harm staff="1" tstamp="1" place="above">D</harm>
 </measure>
 <measure n="12"><staff n="1"><layer n="1">
-<note xml:id="n36" pname="b" oct="4" dur="4"/>
-<note xml:id="n37" pname="b" oct="4" dur="4">
+<note xml:id="n36" pname="b" oct="4" dur="4">
 <verse n="1"><syl>you</syl></verse></note>
+<note xml:id="n37" pname="b" oct="4" dur="4"/>
 <note xml:id="n38" pname="c" oct="5" dur="4">
 <verse n="1"><syl>are</syl></verse></note>
 </layer>
@@ -182,6 +182,7 @@
 <harm type="medium" staff="1" tstamp="3" place="above">B7</harm>
 <harm staff="1" tstamp="1" place="above">Bm</harm>
 <harm staff="1" tstamp="3" place="above">B7</harm>
+<tie startid="#n36" endid="#n37"/>
 </measure>
 <sb/>
 <measure n="13"><staff n="1"><layer n="1">

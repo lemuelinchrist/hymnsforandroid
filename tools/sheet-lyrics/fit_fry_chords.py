@@ -295,7 +295,8 @@ def extract_mei_slots_and_harms(mei_path):
     slots, harms, pending_harms = [], [], []
     for meas in root.findall('.//m:measure', ns):
         mn = meas.get('n', '')
-        m_harms = sorted((float(h.get('tstamp', '1')), ''.join(h.itertext()).strip()) for h in meas.findall('./m:harm', ns))
+        m_harms = sorted((float(h.get('tstamp', '1')), ''.join(h.itertext()).strip()) for h in meas.findall('./m:harm', ns)
+                         if not (h.get('type') or '').startswith('hard'))   # (Hard: a second set of chords)
         staff = meas.find('./m:staff[@n="1"]', ns)
         events = []
         if staff is not None:

@@ -55,6 +55,7 @@
 <verse n="1"><syl>the</syl></verse></note>
 </beam>
 </layer></staff>
+<slur startid="#n11" endid="#n13"/>
                   <harm staff="1" tstamp="1" place="above">F</harm>
                   <harm staff="1" tstamp="3" place="above">G7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Fadd9</harm>
@@ -110,10 +111,10 @@
 <note xml:id="n32" pname="g" oct="4" dur="16"/>
 </beam>
 </layer></staff>
+<slur startid="#n25" endid="#n26"/>
 <tie startid="#n27" endid="#n28"/>
 <slur startid="#n31" endid="#n32"/>
 <tie startid="#n32" endid="#n33"/>
-<slur startid="#n25" endid="#n45"/>
                   <harm staff="1" tstamp="1" place="above">Fmaj7</harm>
                   <harm staff="1" tstamp="3" place="above">G7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Fmaj7</harm>
@@ -167,6 +168,7 @@
 <verse n="1"><syl>the</syl></verse></note>
 </beam>
 </layer></staff>
+<slur startid="#n43" endid="#n45"/>
                   <harm staff="1" tstamp="1" place="above">F</harm>
                   <harm staff="1" tstamp="3" place="above">G7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Fadd9</harm>
@@ -217,10 +219,10 @@
 <note xml:id="n62" pname="g" oct="4" dur="8"/>
 </beam>
 </layer></staff>
+<slur startid="#n57" endid="#n58"/>
 <tie startid="#n59" endid="#n60"/>
 <dir startid="#n61" place="above" staff="1"><rend rend="box" fontweight="bold">Verse 2</rend></dir>
 <slur startid="#n61" endid="#n62"/>
-<slur startid="#n57" endid="#n181"/>
                   <harm staff="1" tstamp="1" place="above">Fmaj7</harm>
                   <harm staff="1" tstamp="3" place="above">G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Fmaj7</harm>
@@ -652,6 +654,7 @@
 <note xml:id="n182" pname="g" oct="4" dur="2">
 <verse n="1"><syl wordpos="t">ly,</syl></verse></note>
 </layer></staff>
+<slur startid="#n180" endid="#n181"/>
                   <harm staff="1" tstamp="1" place="above">Em7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Em7</harm>
                </measure>
@@ -684,6 +687,7 @@
 <note xml:id="n192" pname="g" oct="4" dur="4" dots="1"/>
 <note xml:id="n193" pname="e" oct="4" dur="8"/>
 </layer></staff>
+<slur startid="#n190" endid="#n194"/>
                   <harm staff="1" tstamp="1" place="above">Gsus4</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Gsus4</harm>
                </measure>

@@ -32,6 +32,8 @@ RAW_DIR = os.path.join(ROOT, 'app', 'src', 'main', 'res', 'raw')
 LEADSHEET_DIR = os.path.join(ROOT, 'databaseProvisioner', 'data', 'leadsheetData')
 sys.path.insert(0, os.path.dirname(__file__))
 from guitar_from_piano import block, parse_note  # noqa: E402
+sys.path.insert(0, os.path.join(HERE, '..', 'classicHymnsMigration', 'tools'))
+import slur_to_tie  # noqa: E402
 
 _TUNES = None
 _MIDIS = {}
@@ -666,6 +668,16 @@ def doc_quarters(doc):
     return sum(bars[idx][0] for idx in order), sum(b[0] for b in bars)
 
 
+def app_sheet_bpm(hymn):
+    """The tempo the app's present sheet of this hymn has (midi.bpm), or None: the tunes' MIDI files the tempos were first read
+    from are gone (no res/raw since 2026-11-26), so a sheet written again keeps the tempo it had."""
+    p = os.path.join(HERE, '..', '..', 'app', 'src', 'main', 'assets', 'sheetMei', hymn + '.mei')
+    if not os.path.exists(p):
+        return None
+    m = re.search(r'<scoreDef\b[^>]*\bmidi\.bpm="([\d.]+)"', open(p, encoding='utf-8').read())
+    return int(round(float(m.group(1)))) if m else None
+
+
 def hymn_bpm(doc, hymn):
     """Quarter-note BPM for the sheet: explicit \\tempo, leadsheetData verseBpm, or the tune's MIDI file."""
     for m in doc['measures']:
@@ -704,7 +716,7 @@ def build_mei(doc, hymn):
     g = doc['glob']
     fifths = key_sig(*g['key'])
     num, den = g['time']
-    bpm = hymn_bpm(doc, hymn)
+    bpm = hymn_bpm(doc, hymn) or app_sheet_bpm(hymn)
     measures, harm = doc['measures'], doc['harm']
     tail = []
     if harm and len(harm) == len(measures) + 1:          # chords printed after the staff ends (DESIGN.md §18)
@@ -895,7 +907,8 @@ def build_mei(doc, hymn):
         w('</back>')
     w('</music></mei>')
     out = [('\n'.join(ctrls[int(x[5:])]) if x.startswith('\x00CTRL') else x) for x in out]
-    return '\n'.join(x for x in out if x) + '\n'
+    # a slur over notes of one pitch, the later ones without a syllable, is a tie: the player holds the note
+    return slur_to_tie.convert('\n'.join(x for x in out if x) + '\n')[0]
 
 
 def word_positions(doc):

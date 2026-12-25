@@ -76,6 +76,7 @@ def main(src, out, bpm=110):
         walk(layer, 1.0)
         mlen = pos
         for h in m.findall('harm'):
+            if (h.get('type') or '').startswith(('hard', 'medium')): continue   # the other chord levels of the sheet
             chords.append(((beat + (float(h.get('tstamp', 1)) - 1) * 4.0 / unit), mi, ''.join(h.itertext()).strip()))
         beat += mlen
         # ties given as <tie startid endid> elements

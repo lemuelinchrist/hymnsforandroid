@@ -30,6 +30,7 @@ SL_DIR = os.path.join(ROOT, 'app', 'src', 'main', 'assets', 'sheetLyrics')
 
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'svg-to-lilypond', 'tools'))
 import ly_to_mei  # noqa: E402
+import arrange_ns  # noqa: E402
 
 NOTE_FULL = re.compile(
     r'^([a-g](?:isis|eses|is|es|s)?)([\',]*)(\d+)(\.*)([~\[\]()\\]*)(.*)$'
@@ -89,15 +90,13 @@ def strip_beam(art: str) -> str:
 
 
 def merge_art(a1: str, a2: str, keep_tie_out: bool) -> str:
+    """The marks of two tied notes written as one: every slur that ends or starts on either note is kept, except one
+    that starts on the first and ends on the second (it has no length any more)."""
     out = ''
-    if '(' in a1 and ')' not in a1:
-        out += '('
-    if '\\(' in a1:
-        out += '\\('
-    if ')' in a2 and '(' not in a2:
-        out += ')'
-    if '\\)' in a2:
-        out += '\\)'
+    for o, c in (('\\(', '\\)'), ('(', ')')):
+        x1, x2 = (a1, a2) if o != '(' else (re.sub(r'\\[()]', '', a1), re.sub(r'\\[()]', '', a2))
+        inside = min(x1.count(o), x2.count(c))
+        out += c * (x1.count(c) + x2.count(c) - inside) + o * (x1.count(o) - inside + x2.count(o))
     if keep_tie_out and '~' in a2:
         out += '~'
     return out
@@ -391,6 +390,20 @@ def clean_song_ly(txt: str) -> tuple[str, int]:
     return new_txt, changes
 
 
+def keep_sheet_data(hid: str, old: str):
+    """A sheet written again from its .ly has only what the .ly knows: put back the <identifier>s it had (hands, ...) and its
+    Medium and Hard chords (ly_to_mei itself keeps the tempo; mark_lines, run at the end, the line ends)."""
+    path = os.path.join(MEI_DIR, hid + '.mei')
+    new = open(path, encoding='utf8').read()
+    ids = [m.group(0) for m in re.finditer(r'<identifier type="([^"]+)">[^<]*</identifier>', old)
+           if m.group(1) not in ('hymn', 'number')]
+    if ids:
+        new = new.replace('</pubStmt>', ''.join(ids) + '</pubStmt>', 1)
+        open(path, 'w', encoding='utf8').write(new)
+    if os.path.exists(os.path.join(arrange_ns.MED_DIR, hid + '.txt')):
+        arrange_ns.cmd_apply([hid], quiet=True)
+
+
 def main():
     write = '--write' in sys.argv
     group = 'NS'
@@ -438,6 +451,7 @@ def main():
             if write:
                 open(ly_path, 'w', encoding='utf8').write(cur)
                 mei_path = os.path.join(MEI_DIR, hid + '.mei')
+                old_mei = open(mei_path, encoding='utf8').read() if os.path.exists(mei_path) else ''
                 r = subprocess.run(
                     [sys.executable, os.path.join(ROOT, 'tools', 'svg-to-lilypond', 'tools', 'ly_to_mei.py'),
                      ly_path, '-o', mei_path],
@@ -447,6 +461,7 @@ def main():
                     open(ly_path, 'w', encoding='utf8').write(orig)
                     print(f'REVERT {hid}: ly_to_mei failed: {r.stderr.strip()[:120]}')
                     continue
+                keep_sheet_data(hid, old_mei)
             changed_ids.append((hid, tot))
             total_changes += tot
 

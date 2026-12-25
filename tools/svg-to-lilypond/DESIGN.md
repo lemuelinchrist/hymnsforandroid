@@ -1075,10 +1075,11 @@ melody playback is unchanged (MIDI).
 The web app (`tools/web`) lets a pianist change a piano sheet's chords and export them. `tools/chord_edits.py` puts an
 exported file into the sheets: per edited bar it checks the bar still has the chords the edit was made on, rewrites that
 bar of the `.ly` `harmonies` block (commands kept, chords at their beats as chordmode tokens with `s` spacers, triplet
-brackets dropped since chord positions are absolute; new chord types get a written-out name), writes the MEI with
-`ly_to_mei.py` and checks that only those bars' `<harm>`s changed. The edits are kept in `chord_edits/<id>.json`, the
+brackets dropped since chord positions are absolute; new chord types get a written-out name), and puts that bar's `<harm>`s, as
+`ly_to_mei.py` writes them, into the MEI; the rest of the MEI stays, since it has corrections the `.ly` lacks. A lead sheet with
+Medium and Hard chords gets the edit in `tools/ns-polish/medium/<id>.txt` and its Medium chords (the `.ly` has its original ones). The edits are kept in `chord_edits/<id>.json`, the
 source to re-apply after a converter refresh rewrites `ly/` (`chord_edits.py apply`). Tests (`tools/test_chord_edits.py
---corpus`): every bar of all 3,345 sheets rewritten with its own chords gives back the same MEI.
+--corpus`): every bar of every sheet that still has its chords from the `.ly` (560) rewritten with its own chords gives back the same MEI.
 
 ## 16. Tools & data in this folder
 
