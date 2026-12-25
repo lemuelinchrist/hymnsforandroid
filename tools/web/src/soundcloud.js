@@ -188,7 +188,10 @@ function prev() {
   if (!widget) return;
   widget.getPosition((ms) => { if (ms > 3000 || pos === 0) widget.seekTo(0); else playAt(pos - 1); });
 }
-function next() { if (pos < queue.length - 1) playAt(pos + 1); }
+function next() {
+  if (pos < queue.length - 1) playAt(pos + 1);
+  else if (pool.length) { queue.push(...pool.splice(0, ACCOUNT_BATCH_SIZE)); playAt(pos + 1); }
+}
 
 function close() {
   run++;
@@ -258,7 +261,7 @@ function drawNow() {
   ui.play.replaceChildren(icon(playing ? 'pause' : 'play'));
   ui.play.title = playing ? tr('Pause') : tr('Play');
   ui.play.setAttribute('aria-label', ui.play.title);
-  ui.next.disabled = pos >= queue.length - 1;
+  ui.next.disabled = pos >= queue.length - 1 && !pool.length;
   if (!playing && !started) ui.progress.style.width = '0';
 }
 

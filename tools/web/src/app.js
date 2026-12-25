@@ -397,10 +397,11 @@ async function render() {
   if (screen !== 'search' && screen !== 'recordings') {
     $('#q').value = '';
     searchFromHymn = null;
+    if (window.matchMedia('(pointer: coarse)').matches) $('#kbToggle').hidden = false;
   }
   shownDepth = depth();
   $('#backBtn').hidden = !screen || shownDepth === 0;
-  const tab = !screen ? 'home' : ['browse', 'favorites', 'recordings', 'settings'].includes(screen) ? screen : null;
+  const tab = !screen ? 'home' : ['browse', 'favorites', 'settings'].includes(screen) ? screen : null;
   $('#favoritesTop').classList.toggle('current', tab === 'favorites');
   $('#settingsTop').classList.toggle('current', tab === 'settings');
   window.scrollTo(0, 0);
@@ -633,6 +634,7 @@ async function searchScreen(view, q, seq) {
   if (window.matchMedia('(pointer: coarse)').matches) {
     $('#q').inputMode = activeTab === 'recordings' ? 'search'
       : (store.get('keyboard', 'numbers') === 'numbers' ? 'numeric' : 'search');
+    $('#kbToggle').hidden = activeTab === 'recordings';
   }
 
   const TABS = [

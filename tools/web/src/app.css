@@ -686,21 +686,7 @@ body.editing-chords .sc-player, body.piano-open .sc-player, body.piano-peek .sc-
 }
 .sc-more:hover { background: color-mix(in srgb, var(--g) 18%, transparent); }
 
-/* ---- Recordings screen (#/recordings: SoundCloud Albums & Accounts) ---- */
-.recordings { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
-.rec-search {
-  position: relative; display: flex; align-items: center;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0 6px 0 12px;
-  box-shadow: var(--shadow);
-}
-.rec-search > .icon { color: var(--muted); flex: none; }
-.rec-search-input {
-  flex: 1; min-width: 0; height: 44px; padding: 0 8px; border: 0; background: transparent;
-  color: var(--ink); font: 15.5px var(--ui); outline: none;
-}
-.rec-search-input::-webkit-search-cancel-button { display: none; }
-.rec-search-input::placeholder { color: var(--muted); }
-.rec-clear { width: 34px; height: 34px; color: var(--muted); }
+/* ---- Recordings tab inside #/search (SoundCloud Albums & Accounts) ---- */
 .rec-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .rec-sort {
   padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface);

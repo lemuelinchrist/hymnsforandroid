@@ -313,7 +313,12 @@ public final class SoundCloudPlayer {
     }
 
     public void next() {
-        if (pos < queue.size() - 1) playAt(pos + 1);
+        if (pos < queue.size() - 1) {
+            playAt(pos + 1);
+        } else if (!pool.isEmpty()) {
+            loadMore(ACCOUNT_BATCH_SIZE);
+            if (pos < queue.size() - 1) playAt(pos + 1);
+        }
     }
 
     public void previous() {
@@ -377,7 +382,7 @@ public final class SoundCloudPlayer {
     }
 
     public boolean hasNext() {
-        return pos < queue.size() - 1;
+        return pos < queue.size() - 1 || !pool.isEmpty();
     }
 
     public String getAlbum() {

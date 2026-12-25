@@ -171,18 +171,21 @@ public class RecordingsTabFragment extends TabFragment implements RecordingsAdap
         final Set<String> hidden = new HashSet<>(PreferenceManager.getDefaultSharedPreferences(appContext)
                 .getStringSet("disableLanguages", new HashSet<>()));
         loader.execute(() -> {
-            SoundCloudCatalog built;
+            SoundCloudCatalog built = null;
             HymnsDao bgDao = new HymnsDao(appContext);
             try {
                 bgDao.open();
                 built = bgDao.getSoundCloudCatalog(hidden);
+            } catch (RuntimeException e) {
+                built = SoundCloudCatalog.build(new ArrayList<>(), hidden);
             } finally {
                 bgDao.close();
             }
+            final SoundCloudCatalog ready = built;
             main.post(() -> {
                 loading = false;
                 if (!isAdded()) return;
-                catalog = built;
+                catalog = ready;
                 render();
             });
         });
