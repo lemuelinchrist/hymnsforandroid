@@ -198,6 +198,10 @@ if (!BY_CODE[currentGroup]) currentGroup = firstGroup();
 function updateSearchPlaceholder() {
   const q = $('#q');
   if (!q || !BY_CODE[currentGroup]) return;
+  if (route && route.parts[0] === 'search' && route.params.get('tab') === 'recordings') {
+    q.placeholder = tr('Search albums & accounts');
+    return;
+  }
   if (window.innerWidth <= 720) {
     q.placeholder = document.activeElement === q ? tr('Number or words') : tr('Search');
   } else if (window.innerWidth < 1080) {
@@ -261,6 +265,12 @@ let repeatChorus = store.get('repeatChorus', true);
 
 // keep the screen on while the app is open (Screen Wake Lock; iOS 18.4+ for a home-screen app)
 let keepAwake = store.get('keepAwake', false);
+// the hymn the reader opened Search/Browse from (for translating via the Hymnals tab)
+let searchFromHymn = null;
+const savedSearchQueries = {hymns: '', recordings: ''};
+let searchHymnsBrowse = 'no';   // 'no' | 'cat'
+let searchRecMode = 'albums';   // 'albums' | 'accounts'
+let searchRecSort = 'most';     // 'most' | 'az'
 // the button on the lower right after a switch to another language: {back: the hymn just left, at: the hymn shown now}.
 // It goes as soon as any other hymn is shown (the Android app's back-to-hymn button).
 let swapBack = null;
@@ -384,7 +394,10 @@ async function render() {
   document.body.classList.remove('sheet-only');
   const [screen, arg] = route.parts;
   if (screen !== 'h' && screen !== 'sheet') swapBack = null;   // a detour (home, search, settings) ends the back-to-hymn button
-  if (screen !== 'search') $('#q').value = '';
+  if (screen !== 'search' && screen !== 'recordings') {
+    $('#q').value = '';
+    searchFromHymn = null;
+  }
   shownDepth = depth();
   $('#backBtn').hidden = !screen || shownDepth === 0;
   const tab = !screen ? 'home' : ['browse', 'favorites', 'recordings', 'settings'].includes(screen) ? screen : null;
@@ -398,7 +411,14 @@ async function render() {
       homeScreen(view, seq);
     } else if (screen === 'search') {
       await searchScreen(view, route.params.get('q') || '', seq);
-      title = tr('Search') + ' · ' + title;
+      const st = route.params.get('tab') || 'hymns';
+      title = tr(st === 'hymnals' ? 'Hymnals' : st === 'favorites' ? 'Favorites' : st === 'recordings' ? 'Recordings' : st === 'history' ? 'History' : 'Search') + ' · ' + title;
+    } else if (screen === 'recordings') {
+      const p = Object.fromEntries(route.params);
+      p.tab = 'recordings';
+      quietly(href('/search', p));
+      await searchScreen(view, route.params.get('q') || '', seq);
+      title = tr('Recordings') + ' · ' + title;
     } else if (screen === 'browse' && (!arg || BY_CODE[arg.toUpperCase()])) {
       const code = arg ? arg.toUpperCase() : currentGroup;
       if (!DB.isFull() && !await waitForFullDb(view, seq)) return;
@@ -407,10 +427,6 @@ async function render() {
     } else if (screen === 'favorites') {
       await favoritesScreen(view, seq);
       title = tr('Favorites') + ' · ' + title;
-    } else if (screen === 'recordings') {
-      if (!DB.isFull() && !await waitForFullDb(view, seq)) return;
-      recordingsScreen(view);
-      title = tr('Recordings') + ' · ' + title;
     } else if (screen === 'settings') {
       settingsScreen(view, seq);
       title = tr('Settings') + ' · ' + title;
@@ -605,26 +621,168 @@ function whyLine(r, words) {
 }
 
 async function searchScreen(view, q, seq) {
+  const validTabs = ['hymns', 'hymnals', 'favorites', 'recordings', 'history'];
+  const activeTab = validTabs.includes(route.params.get('tab')) ? route.params.get('tab') : 'hymns';
+  if (activeTab === 'hymns' || activeTab === 'recordings') {
+    savedSearchQueries[activeTab] = q;
+    if ($('#q').value.trim() !== q) $('#q').value = q;
+  } else {
+    $('#q').value = '';
+  }
+  updateSearchPlaceholder();
+  if (window.matchMedia('(pointer: coarse)').matches) {
+    $('#q').inputMode = activeTab === 'recordings' ? 'search'
+      : (store.get('keyboard', 'numbers') === 'numbers' ? 'numeric' : 'search');
+  }
+
+  const TABS = [
+    ['hymns', 'search', 'Hymns'],
+    ['hymnals', 'book', 'Hymnals'],
+    ['favorites', 'star', 'Favorites'],
+    ['recordings', 'headphones', 'Recordings'],
+    ['history', 'history', 'History'],
+  ];
+
+  const box = h('div', {class: 'search search-hub'});
+  const tabBar = h('nav', {class: 'hub-tabs', role: 'tablist'}, ...TABS.map(([id, ic, label]) =>
+    h('button', {
+      type: 'button', class: 'hub-tab', role: 'tab', 'data-tab': id,
+      'aria-selected': String(activeTab === id),
+      onclick: () => {
+        if (activeTab === id) return;
+        const nextQ = (id === 'hymns' || id === 'recordings') ? (savedSearchQueries[id] || '') : '';
+        $('#q').value = nextQ;
+        quietly(href('/search', {tab: id === 'hymns' ? null : id, q: nextQ || null}));
+        rerenderSearch();
+      },
+    }, icon(ic), h('span', null, tr(label)))));
+  const content = h('div', {class: 'rec-body'});
+  box.append(tabBar, content);
+  view.replaceChildren(box);
+
+  // ---- Hymnals tab (browse only; typing in #q redirects to Hymns search) ----
+  if (activeTab === 'hymnals') {
+    const counts = DB.groupCounts();
+    const onHymn = searchFromHymn ? DB.hymn(searchFromHymn) : null;
+    const hint = h('p', {id: 'hymnalHint', class: 'dialog-hint muted small', hidden: !onHymn},
+      onHymn ? tr('Opens {0} in the hymnal you pick, where it has it.', onHymn.id) : '');
+    const grid = h('div', {id: 'hymnalChoices', class: 'hymnal-grid'});
+    for (const g of shownGroups()) {
+      const there = onHymn && g.code !== onHymn.group ? DB.relatedIn(onHymn.id, g.code) : null;
+      grid.appendChild(h('button', {type: 'button', class: 'hymnal-card' + (g.code === currentGroup ? ' current' : ''),
+        style: groupStyle(g.code), onclick: () => {
+          if (onHymn && g.code === onHymn.group) { goBack(); return; }
+          setGroup(g.code);
+          if (there) {
+            swapBack = {back: onHymn.id, at: there};
+            quietly('#/h/' + there);   // replace #/search so Back returns straight to the original hymn
+            render();
+          } else {
+            quietly(href('/search', {tab: null}));
+            rerenderSearch();
+          }
+        }},
+      h('span', {class: 'code'}, g.code), h('span', {class: 'name', dir: 'auto'}, g.name),
+      h('span', {class: 'count'}, there ? tr('Has this hymn: {0}', splitId(there).no) : bookSubtitle(g.code, tn('{0} hymn', '{0} hymns', counts[g.code])))));
+    }
+    setKids(content, hint, grid);
+    return;
+  }
+
+  // ---- Favorites tab ----
+  if (activeTab === 'favorites') {
+    const raw = favorites();
+    if (!DB.isComplete() && raw.some((id) => !DB.hymn(id))) {
+      await DB.ensureHymns(raw);
+      if (seq !== renderSeq) return;
+    }
+    const favs = raw.filter((id) => DB.exists(id));
+    const head = h('div', {class: 'hub-sec-head'},
+      h('h3', null, tn('{0} hymn', '{0} hymns', favs.length)),
+      h('a', {class: 'link small', href: '#/favorites'}, favs.length ? tr('Manage') : tr('Import')));
+    if (!favs.length) {
+      setKids(content, head, h('div', {class: 'empty'},
+        h('p', null, tr('Tap the star on a hymn to keep it here, or import your favorites from the Android app.'))));
+      return;
+    }
+    setKids(content, head, h('section', {class: 'card list-card'},
+      h('ul', {class: 'hymn-list'}, favs.map((id) => DB.hymn(id)).filter(Boolean).map((hm) => hymnRow(hm)))));
+    return;
+  }
+
+  // ---- History tab ----
+  if (activeTab === 'history') {
+    const raw = store.get('recent', []);
+    if (!DB.isComplete() && raw.some((id) => !DB.hymn(id))) {
+      await DB.ensureHymns(raw);
+      if (seq !== renderSeq) return;
+    }
+    const recent = raw.filter((id) => DB.exists(id));
+    const head = h('div', {class: 'hub-sec-head'},
+      h('h3', null, tr('Recently opened')),
+      recent.length ? h('button', {type: 'button', class: 'link small', onclick: () => { store.set('recent', []); rerenderSearch(); }}, tr('Clear')) : null);
+    if (!recent.length) {
+      setKids(content, head, h('div', {class: 'empty'}, h('p', null, tr('No recently opened hymns.'))));
+      return;
+    }
+    setKids(content, head, h('section', {class: 'card list-card'},
+      h('ul', {class: 'hymn-list'}, recent.map((id) => DB.hymn(id)).filter(Boolean).map((hm) => hymnRow(hm)))));
+    return;
+  }
+
+  // ---- Recordings tab (SoundCloud only, driven by main #q search box) ----
+  if (activeTab === 'recordings') {
+    if (!DB.isFull() && !await waitForFullDb(content, seq)) return;
+    const mode = route.params.get('mode') || searchRecMode;
+    const sort = route.params.get('sort') || searchRecSort;
+    searchRecMode = mode === 'accounts' ? 'accounts' : 'albums';
+    searchRecSort = sort === 'az' ? 'az' : 'most';
+    const albumKey = route.params.get('album') || '';
+    const accountHandle = route.params.get('account') || '';
+
+    renderRecordingsBody(content, {
+      query: q,
+      mode: searchRecMode,
+      sort: searchRecSort,
+      albumKey,
+      accountHandle,
+      onMode: (m) => { searchRecMode = m; quietly(href('/search', {tab: 'recordings', mode: m === 'accounts' ? 'accounts' : null, sort: searchRecSort === 'az' ? 'az' : null})); rerenderSearch(); },
+      onSort: (s) => { searchRecSort = s; quietly(href('/search', {tab: 'recordings', mode: searchRecMode === 'accounts' ? 'accounts' : null, sort: s === 'az' ? 'az' : null})); rerenderSearch(); },
+      onOpenAlbum: (alb, parentAccount) => {
+        savedSearchQueries.recordings = '';
+        $('#q').value = '';
+        go(href('/search', {tab: 'recordings', account: parentAccount || null, album: alb.key}));
+      },
+      onOpenAccount: (acc) => {
+        savedSearchQueries.recordings = '';
+        $('#q').value = '';
+        go(href('/search', {tab: 'recordings', account: acc.handle}));
+      },
+      onBack: () => {
+        if (depth() > 0) goBack();
+        else go(accountHandle && albumKey ? href('/search', {tab: 'recordings', account: accountHandle}) : href('/search', {tab: 'recordings'}));
+      },
+    });
+    return;
+  }
+
+  // ---- Hymns tab (browse current book when empty; live search when typing) ----
   const singleBook = route.params.get('all') === '0';
   const only = ['music', 'people'].includes(route.params.get('in')) ? route.params.get('in') : null;
-  // keep what is being typed (a space at the end); the URL has the text trimmed
-  if ($('#q').value.trim() !== q) $('#q').value = q;
   const pq = DB.parseQuery(q, currentGroup);
 
   if (pq.id) {
     const main = DB.hymn(pq.id) || await DB.ensureHymn(pq.id);
     if (seq !== renderSeq) return;
-    const box = h('div', {class: 'search'});
-    view.replaceChildren(box);
-    box.appendChild(h('h1', {class: 'results-title'}, main ? tr('Go to {0}', main.id) : tr('No hymn {0}', pq.id)));
-    if (main) box.appendChild(h('section', {class: 'card list-card'}, h('ul', {class: 'hymn-list big'}, hymnRow(main, h('span', {class: 'enter'}, 'Enter ↵')))));
+    content.appendChild(h('h1', {class: 'results-title'}, main ? tr('Go to {0}', main.id) : tr('No hymn {0}', pq.id)));
+    if (main) content.appendChild(h('section', {class: 'card list-card'}, h('ul', {class: 'hymn-list big'}, hymnRow(main, h('span', {class: 'enter'}, 'Enter ↵')))));
     if (pq.number) {
       if (DB.isFull()) {
         const no = pq.id.replace(/^\D+/, '');
         const others = shownGroups().filter((g) => g.code !== currentGroup).map((g) => DB.hymn(g.code + no)).filter(Boolean);
         if (others.length) {
-          box.appendChild(h('h2', {class: 'results-sub'}, tr('Number {0} in other hymnals', no)));
-          box.appendChild(h('section', {class: 'card list-card'}, h('ul', {class: 'hymn-list'}, others.map((o) => hymnRow(o)))));
+          content.appendChild(h('h2', {class: 'results-sub'}, tr('Number {0} in other hymnals', no)));
+          content.appendChild(h('section', {class: 'card list-card'}, h('ul', {class: 'hymn-list'}, others.map((o) => hymnRow(o)))));
         }
       } else {
         DB.whenFull().then(() => { if (seq === renderSeq) searchScreen(view, q, seq); }, () => {});
@@ -632,16 +790,36 @@ async function searchScreen(view, q, seq) {
     }
     return;
   }
+
   if (!pq.words.length) {
-    const box = h('div', {class: 'search'});
-    view.replaceChildren(box);
-    box.appendChild(h('div', {class: 'empty'}, h('p', null, tr('Type a number or some words.'))));
+    if (!DB.isFull() && !await waitForFullDb(content, seq)) return;
+    const g = BY_CODE[currentGroup];
+    const hymns = DB.list(currentGroup);
+    const bmode = route.params.get('browse') === 'cat' ? 'cat' : (route.params.get('browse') === 'no' ? 'no' : searchHymnsBrowse);
+    searchHymnsBrowse = bmode;
+    const controls = h('div', {class: 'rec-controls'},
+      h('div', {class: 'seg', role: 'group'},
+        h('button', {type: 'button', class: bmode === 'no' ? 'on' : '', onclick: () => { searchHymnsBrowse = 'no'; quietly(href('/search')); rerenderSearch(); }}, tr('By number')),
+        h('button', {type: 'button', class: bmode === 'cat' ? 'on' : '', onclick: () => { searchHymnsBrowse = 'cat'; quietly(href('/search', {browse: 'cat'})); rerenderSearch(); }}, tr('By category'))),
+      h('span', {class: 'muted small'}, g.name + ' · ' + tn('{0} hymn', '{0} hymns', hymns.length)));
+
+    if (bmode === 'no') {
+      setKids(content, controls, h('div', {class: 'numbers', dir: 'ltr'}, hymns.map((x) =>
+        h('a', {href: '#/h/' + x.id, title: x.first || ''}, x.no))));
+    } else {
+      const cats = DB.categories(currentGroup);
+      setKids(content, controls, h('div', {class: 'cats', dir: g.rtl ? 'rtl' : null, lang: langOf(currentGroup)}, cats.map((c) =>
+        h('details', {class: 'card', open: cats.length <= 3 ? true : null},
+          h('summary', null, c.name, h('span', {class: 'n'}, c.subs.reduce((n, s) => n + s.hymns.length, 0))),
+          c.subs.map((s) => [
+            s.name ? h('h3', null, s.name) : null,
+            h('ul', {class: 'hymn-list'}, s.hymns.map((x) => hymnRow({id: x.id, group: currentGroup, first: x.first}))),
+          ])))));
+    }
     return;
   }
-  if (!DB.isFull() && !await waitForFullDb(view, seq)) return;
-  const box = h('div', {class: 'search'});
-  view.appendChild(box);
 
+  if (!DB.isFull() && !await waitForFullDb(content, seq)) return;
   const t0 = performance.now();
   const found = DB.search(pq.words, pq.phrase, currentGroup, 3000, only).filter((r) => isShown(r.group) || r.group === currentGroup);
   const inGroup = found.filter((r) => r.group === currentGroup);
@@ -649,7 +827,7 @@ async function searchScreen(view, q, seq) {
   const results = showAll ? found : inGroup;
   const ms = Math.round(performance.now() - t0);
 
-  box.appendChild(h('div', {class: 'results-head'},
+  content.appendChild(h('div', {class: 'results-head'},
     h('div', {class: 'seg', role: 'group'},
       h('a', {href: href('/search', {q, in: only}), class: showAll ? 'on' : ''}, tr('All hymnals'),
         h('span', {class: 'n'}, found.length)),
@@ -658,11 +836,11 @@ async function searchScreen(view, q, seq) {
     h('span', {class: 'muted small', title: ms + ' ms'}, found.length >= 3000 ? tr('showing the first {0}', num(3000)) : '')));
 
   if (!results.length) {
-    box.appendChild(h('div', {class: 'empty'}, h('p', null, tr('Nothing found for “{0}”.', q))));
+    content.appendChild(h('div', {class: 'empty'}, h('p', null, tr('Nothing found for “{0}”.', q))));
     return;
   }
   const ul = h('ul', {class: 'hymn-list results'});
-  box.appendChild(h('section', {class: 'card list-card'}, ul));
+  content.appendChild(h('section', {class: 'card list-card'}, ul));
   let shown = 0;
   const more = h('button', {class: 'more', onclick: () => page()}, tr('Show more'));
   function page() {
@@ -681,7 +859,7 @@ async function searchScreen(view, q, seq) {
     if (shown >= results.length) more.remove();
   }
   page();
-  if (shown < results.length) box.appendChild(more);
+  if (shown < results.length) content.appendChild(more);
 }
 
 // ---- browse ----
@@ -928,53 +1106,6 @@ function renderRecordingsBody(body, {query = '', mode = 'albums', sort = 'most',
       ? h('section', {class: 'card list-card'}, h('ul', {class: 'rec-list'}, list.map((a) => accountRow(a, []))))
       : h('div', {class: 'empty'}, h('p', null, tr('No SoundCloud recordings available'))));
   }
-}
-
-function recordingsScreen(view) {
-  let mode = route.params.get('tab') === 'accounts' ? 'accounts' : 'albums';
-  let sort = route.params.get('sort') === 'az' ? 'az' : 'most';
-  const qInit = (route.params.get('q') || '').trim();
-  const albumKey = route.params.get('album') || '';
-  const accountHandle = route.params.get('account') || '';
-
-  const page = h('div', {class: 'recordings'});
-  view.appendChild(page);
-
-  const searchInput = h('input', {
-    type: 'search', class: 'rec-search-input', value: qInit,
-    placeholder: tr('Search albums & accounts'), autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false',
-    'aria-label': tr('Search albums & accounts'),
-  });
-  const clearBtn = h('button', {
-    type: 'button', class: 'icon-btn rec-clear', 'aria-label': tr('Clear'), hidden: !qInit,
-    onclick: () => { searchInput.value = ''; clearBtn.hidden = true; quietly(href('/recordings', {tab: mode === 'accounts' ? 'accounts' : null, sort: sort === 'az' ? 'az' : null})); draw(); searchInput.focus(); },
-  }, icon('close'));
-  const body = h('div', {class: 'rec-body'});
-  page.append(h('div', {class: 'rec-search'}, icon('search'), searchInput, clearBtn), body);
-
-  function draw() {
-    renderRecordingsBody(body, {
-      query: searchInput.value, mode, sort, albumKey, accountHandle,
-      onMode: (m) => { mode = m; go(href('/recordings', {tab: m === 'accounts' ? 'accounts' : null, sort: sort === 'az' ? 'az' : null})); },
-      onSort: (s) => { sort = s; go(href('/recordings', {tab: mode === 'accounts' ? 'accounts' : null, sort: s === 'az' ? 'az' : null})); },
-      onOpenAlbum: (alb, parentAccount) => go(href('/recordings', {account: parentAccount || null, album: alb.key})),
-      onOpenAccount: (acc) => go(href('/recordings', {account: acc.handle})),
-      onBack: () => { if (depth() > 0) goBack(); else go(accountHandle && albumKey ? href('/recordings', {account: accountHandle}) : '#/recordings'); },
-    });
-  }
-
-  let timer = null;
-  searchInput.addEventListener('input', () => {
-    clearBtn.hidden = !searchInput.value;
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      const q = searchInput.value.trim();
-      if (q) quietly(href('/recordings', {q}));
-      else quietly(href('/recordings', {tab: mode === 'accounts' ? 'accounts' : null, sort: sort === 'az' ? 'az' : null, account: accountHandle || null, album: albumKey || null}));
-      draw();
-    }, 80);
-  });
-  draw();
 }
 
 // ---- a hymn ----
@@ -2075,7 +2206,13 @@ function setupSearch() {
   const q = $('#q');
   let timer = null;
   setupKeyboardToggle(q);
-  q.addEventListener('focus', updateSearchPlaceholder);
+  q.addEventListener('focus', () => {
+    updateSearchPlaceholder();
+    if (!route || route.parts[0] !== 'search') {
+      searchFromHymn = route && route.parts[0] === 'h' ? route.parts[1] : null;
+      go('#/search');
+    }
+  });
   q.addEventListener('blur', updateSearchPlaceholder);
   window.addEventListener('resize', updateSearchPlaceholder, {passive: true});
   q.addEventListener('input', () => {
@@ -2083,9 +2220,27 @@ function setupSearch() {
     timer = setTimeout(() => {
       const text = q.value.trim();
       const onSearch = route && route.parts[0] === 'search';
-      if (!text) { if (onSearch) go('#/'); return; }
-      if (onSearch && route.params.get('q') === text) return;
-      const url = href('/search', {q: text, all: onSearch && route.params.get('all') === '0' ? 0 : null});
+      const curTab = onSearch ? (route.params.get('tab') || 'hymns') : 'hymns';
+      if (curTab === 'recordings') {
+        const url = href('/search', {
+          tab: 'recordings', q: text || null,
+          mode: !text && searchRecMode === 'accounts' ? 'accounts' : null,
+          sort: !text && searchRecSort === 'az' ? 'az' : null,
+        });
+        quietly(url);
+        rerenderSearch();
+        return;
+      }
+      // On Hymnals, Favorites or History, typing immediately switches to Hymns and searches
+      if (!text) {
+        if (onSearch && curTab === 'hymns') {
+          quietly(href('/search', {browse: searchHymnsBrowse === 'cat' ? 'cat' : null}));
+          rerenderSearch();
+        }
+        return;
+      }
+      if (onSearch && curTab === 'hymns' && route.params.get('q') === text) return;
+      const url = href('/search', {q: text, all: onSearch && curTab === 'hymns' && route.params.get('all') === '0' ? 0 : null});
       if (onSearch) { quietly(url); rerenderSearch(); } else { go(url); $('#q').focus(); }
     }, 100);
   });
@@ -2095,11 +2250,18 @@ function setupSearch() {
       clearTimeout(timer);
       const text = q.value.trim();
       if (!text) return;
+      const onSearch = route && route.parts[0] === 'search';
+      if (onSearch && route.params.get('tab') === 'recordings') {
+        quietly(href('/search', {tab: 'recordings', q: text}));
+        rerenderSearch();
+        q.blur();
+        return;
+      }
       const pq = DB.parseQuery(text, currentGroup);
       if (pq.id && (DB.exists(pq.id) || (!DB.isFull() && splitId(pq.id)))) { q.blur(); go('#/h/' + pq.id); return; }
-      if (route.parts[0] !== 'search') {
+      if (!onSearch) {
         go(href('/search', {q: text}));
-      } else if (route.params.get('q') !== text) {
+      } else if (route.params.get('tab') || route.params.get('q') !== text) {
         quietly(href('/search', {q: text}));
         rerenderSearch();
       }
@@ -2109,9 +2271,18 @@ function setupSearch() {
       const first = $('#view a.hymn-row');
       if (first) { e.preventDefault(); first.focus(); }
     } else if (e.key === 'Escape') {
-      q.value = '';
-      q.blur();
-      if (route.parts[0] === 'search') go('#/');
+      if (q.value) {
+        q.value = '';
+        const onSearch = route && route.parts[0] === 'search';
+        if (onSearch) {
+          const curTab = route.params.get('tab') || 'hymns';
+          quietly(href('/search', {tab: curTab === 'hymns' ? null : curTab}));
+          rerenderSearch();
+        }
+      } else {
+        q.blur();
+        if (route && route.parts[0] === 'search') goBack();
+      }
     }
   });
   // arrow keys move through the results
@@ -2161,372 +2332,8 @@ function rerenderSearch() {
   const view = $('#view');
   view.innerHTML = '';
   searchScreen(view, route.params.get('q') || '', seq);
-  document.title = tr('Search') + ' · ' + tr('Hymns');
-}
-
-// ---- the supercharged Browse & Search Hub (#hymnalDialog) ----
-// Opened from the hymnal button in the top bar: combines Android's SearchActivity tabs (Hymnals, Hymns browse/search,
-// Favorites, Recordings, History) with a shared search bar, keeping the toolbar clean.
-
-const hubState = {
-  wired: false,
-  tab: 'hymnals',
-  queries: {hymnals: '', hymns: '', recordings: ''},
-  hymnsBrowse: 'no',       // 'no' | 'cat'
-  hymnsAll: true,          // All hymnals vs current hymnal in search results
-  recMode: 'albums',       // 'albums' | 'accounts'
-  recSort: 'most',         // 'most' | 'az'
-  recStack: [],            // [{type: 'album'|'account', id, parentAccount?}]
-};
-
-function setupHymnalPicker(initialTab = 'hymnals') {
-  const dlg = $('#hymnalDialog');
-  const input = $('#hubSearch');
-  const clearBtn = $('#hubClear');
-  const tabsEl = $('#hubTabs');
-  const body = $('#hubBody');
-  if (!hubState.hint) {
-    hubState.hint = $('#hymnalHint') || h('p', {id: 'hymnalHint', class: 'dialog-hint muted small', hidden: true});
-    hubState.grid = $('#hymnalChoices') || h('div', {id: 'hymnalChoices', class: 'hymnal-grid'});
-  }
-  const hint = hubState.hint;
-  const grid = hubState.grid;
-
-  dlg.setAttribute('style', groupStyle(currentGroup));
-  hubState.tab = initialTab;
-  hubState.queries.hymnals = '';
-  hubState.recStack = [];
-
-  const TABS = [
-    ['hymnals', 'book', 'Hymnals'],
-    ['hymns', 'search', 'Hymns'],
-    ['favorites', 'star', 'Favorites'],
-    ['recordings', 'headphones', 'Recordings'],
-    ['history', 'history', 'History'],
-  ];
-
-  const closeAndGo = (url) => { dlg.close(); go(url); };
-
-  const placeholderFor = (t) => t === 'hymnals' ? tr('Search hymnals or hymns')
-    : t === 'recordings' ? tr('Search albums & accounts')
-      : tr('Number, ID, or lyrics');
-
-  const syncSearchBox = () => {
-    const q = hubState.queries[hubState.tab] || '';
-    input.value = q;
-    input.placeholder = placeholderFor(hubState.tab);
-    clearBtn.hidden = !q;
-  };
-
-  const drawTabs = () => {
-    setKids(tabsEl, ...TABS.map(([id, ic, label]) =>
-      h('button', {
-        type: 'button', class: 'hub-tab', role: 'tab', 'data-tab': id,
-        'aria-selected': String(hubState.tab === id),
-        onclick: () => {
-          if (hubState.tab === id) return;
-          hubState.tab = id;
-          drawTabs();
-          syncSearchBox();
-          drawBody();
-          body.scrollTop = 0;
-        },
-      }, icon(ic), h('span', null, tr(label)))));
-  };
-
-  const dialogHymnRow = (hm, extra) => h('li', null,
-    h('a', {href: '#/h/' + hm.id, class: 'hymn-row', onclick: (e) => { e.preventDefault(); closeAndGo('#/h/' + hm.id); }},
-      chip(hm.group || splitId(hm.id).group, hm.id),
-      h('span', {class: 'first', lang: langOf(hm.group || splitId(hm.id).group)}, hm.first || hm.line || ''),
-      extra));
-
-  function drawHymnalsTab() {
-    const counts = DB.groupCounts();
-    const onHymn = route && route.parts[0] === 'h' && DB.hymn(route.parts[1]);
-    const q = (hubState.queries.hymnals || '').trim();
-    const qNorm = DB.norm(q);
-    hint.hidden = !onHymn || !!q;
-    if (onHymn) hint.textContent = tr('Opens {0} in the hymnal you pick, where it has it.', onHymn.id);
-
-    const groups = shownGroups().filter((g) => !qNorm || DB.norm(g.code + ' ' + g.name + ' ' + (g.long || '')).includes(qNorm));
-    grid.innerHTML = '';
-    for (const g of groups) {
-      const there = onHymn && g.code !== onHymn.group ? DB.relatedIn(onHymn.id, g.code) : null;
-      grid.appendChild(h('button', {type: 'button', class: 'hymnal-card' + (g.code === currentGroup ? ' current' : ''),
-        style: groupStyle(g.code), onclick: () => {
-          dlg.close();
-          if (onHymn && g.code === onHymn.group) return;
-          setGroup(g.code);
-          if (there) swapBack = {back: onHymn.id, at: there};
-          go(there ? '#/h/' + there : '#/browse/' + g.code);
-        }},
-      h('span', {class: 'code'}, g.code), h('span', {class: 'name', dir: 'auto'}, g.name),
-      h('span', {class: 'count'}, there ? tr('Has this hymn: {0}', splitId(there).no) : bookSubtitle(g.code, tn('{0} hymn', '{0} hymns', counts[g.code])))));
-    }
-    const jumpBtn = q ? h('button', {type: 'button', class: 'hub-jump', onclick: () => {
-      hubState.queries.hymns = q;
-      hubState.tab = 'hymns';
-      drawTabs();
-      syncSearchBox();
-      drawBody();
-    }}, h('span', null, tr('Search hymns for “{0}”', q)), icon('next')) : null;
-
-    setKids(body, jumpBtn, hint, groups.length ? grid : null);
-  }
-
-  function drawHymnsTab() {
-    if (!DB.isFull()) {
-      setKids(body, h('div', {class: 'empty'}, h('p', null, tr('Loading hymns…'))));
-      DB.whenFull().then(() => { if (dlg.open && hubState.tab === 'hymns') drawBody(); }, () => {});
-      return;
-    }
-    const q = (hubState.queries.hymns || '').trim();
-    if (!q) {
-      const g = BY_CODE[currentGroup];
-      const hymns = DB.list(currentGroup);
-      const controls = h('div', {class: 'rec-controls'},
-        h('div', {class: 'seg', role: 'group'},
-          h('button', {type: 'button', class: hubState.hymnsBrowse === 'no' ? 'on' : '', onclick: () => { hubState.hymnsBrowse = 'no'; drawBody(); }}, tr('By number')),
-          h('button', {type: 'button', class: hubState.hymnsBrowse === 'cat' ? 'on' : '', onclick: () => { hubState.hymnsBrowse = 'cat'; drawBody(); }}, tr('By category'))),
-        h('span', {class: 'muted small'}, g.name + ' · ' + tn('{0} hymn', '{0} hymns', hymns.length)));
-
-      if (hubState.hymnsBrowse === 'no') {
-        const nums = h('div', {class: 'numbers', dir: 'ltr'}, hymns.map((x) =>
-          h('a', {href: '#/h/' + x.id, title: x.first || '', onclick: (e) => { e.preventDefault(); closeAndGo('#/h/' + x.id); }}, x.no)));
-        setKids(body, controls, nums);
-      } else {
-        const cats = DB.categories(currentGroup);
-        const catList = h('div', {class: 'cats', dir: g.rtl ? 'rtl' : null, lang: langOf(currentGroup)}, cats.map((c) =>
-          h('details', {class: 'card', open: cats.length <= 3 ? true : null},
-            h('summary', null, c.name, h('span', {class: 'n'}, c.subs.reduce((n, s) => n + s.hymns.length, 0))),
-            c.subs.map((s) => [
-              s.name ? h('h3', null, s.name) : null,
-              h('ul', {class: 'hymn-list'}, s.hymns.map((x) => dialogHymnRow({id: x.id, group: currentGroup, first: x.first}))),
-            ]))));
-        setKids(body, controls, catList);
-      }
-      return;
-    }
-
-    const pq = DB.parseQuery(q, currentGroup);
-    if (pq.id) {
-      const main = DB.hymn(pq.id);
-      const nodes = [h('div', {class: 'hub-sec-head'}, h('h3', null, main ? tr('Go to {0}', main.id) : tr('No hymn {0}', pq.id)))];
-      if (main) nodes.push(h('section', {class: 'card list-card'}, h('ul', {class: 'hymn-list big'}, dialogHymnRow(main))));
-      if (pq.number) {
-        const no = pq.id.replace(/^\D+/, '');
-        const others = shownGroups().filter((g) => g.code !== currentGroup).map((g) => DB.hymn(g.code + no)).filter(Boolean);
-        if (others.length) {
-          nodes.push(
-            h('div', {class: 'hub-sec-head'}, h('h3', null, tr('Number {0} in other hymnals', no))),
-            h('section', {class: 'card list-card'}, h('ul', {class: 'hymn-list'}, others.map((o) => dialogHymnRow(o)))));
-        }
-      }
-      setKids(body, ...nodes);
-      return;
-    }
-    if (!pq.words.length) {
-      setKids(body, h('div', {class: 'empty'}, h('p', null, tr('Type a number or some words.'))));
-      return;
-    }
-    const found = DB.search(pq.words, pq.phrase, currentGroup, 1000).filter((r) => isShown(r.group) || r.group === currentGroup);
-    const inGroup = found.filter((r) => r.group === currentGroup);
-    const showAll = hubState.hymnsAll || !inGroup.length;
-    const results = showAll ? found : inGroup;
-
-    const head = h('div', {class: 'rec-controls'},
-      h('div', {class: 'seg', role: 'group'},
-        h('button', {type: 'button', class: showAll ? 'on' : '', onclick: () => { hubState.hymnsAll = true; drawBody(); }},
-          tr('All hymnals'), h('span', {class: 'n'}, found.length)),
-        h('button', {type: 'button', class: !showAll ? 'on' : '', disabled: !inGroup.length || null, onclick: () => { hubState.hymnsAll = false; drawBody(); }},
-          BY_CODE[currentGroup].name, h('span', {class: 'n'}, inGroup.length))));
-
-    if (!results.length) {
-      setKids(body, head, h('div', {class: 'empty'}, h('p', null, tr('Nothing found for “{0}”.', q))));
-      return;
-    }
-    const ul = h('ul', {class: 'hymn-list results'});
-    let shown = 0;
-    const more = h('button', {type: 'button', class: 'more', onclick: () => page()}, tr('Show more'));
-    function page() {
-      const next = results.slice(shown, shown + 60);
-      for (const r of next) {
-        const first = r.line || '';
-        const why = whyLine(r, pq.words);
-        ul.appendChild(h('li', null, h('a', {href: '#/h/' + r.id, class: 'hymn-row', onclick: (e) => { e.preventDefault(); closeAndGo('#/h/' + r.id); }},
-          chip(r.group, r.id),
-          h('span', {class: 'first', lang: langOf(r.group)}, highlight(first, pq.words)),
-          why && DB.norm(why.text) !== DB.norm(first)
-            ? h('span', {class: 'snippet', lang: langOf(r.group)}, why.lyrics ? '… ' : '', highlight(why.text, pq.words), why.lyrics ? ' …' : '')
-            : null)));
-      }
-      shown += next.length;
-      if (shown >= results.length) more.remove();
-    }
-    page();
-    setKids(body, head, h('section', {class: 'card list-card'}, ul), shown < results.length ? more : null);
-  }
-
-  function drawFavoritesTab() {
-    const raw = favorites();
-    if (!DB.isComplete() && raw.some((id) => !DB.hymn(id))) {
-      DB.ensureHymns(raw).then(() => { if (dlg.open && hubState.tab === 'favorites') drawBody(); }, () => {});
-    }
-    const favs = raw.filter((id) => DB.exists(id));
-    const head = h('div', {class: 'hub-sec-head'},
-      h('h3', null, tn('{0} hymn', '{0} hymns', favs.length)),
-      h('a', {class: 'link small', href: '#/favorites', onclick: (e) => { e.preventDefault(); closeAndGo('#/favorites'); }},
-        favs.length ? tr('Manage') : tr('Import')));
-    if (!favs.length) {
-      setKids(body, head, h('div', {class: 'empty'},
-        h('p', null, tr('Tap the star on a hymn to keep it here, or import your favorites from the Android app.'))));
-      return;
-    }
-    setKids(body, head, h('section', {class: 'card list-card'},
-      h('ul', {class: 'hymn-list'}, favs.map((id) => DB.hymn(id)).filter(Boolean).map((hm) => dialogHymnRow(hm)))));
-  }
-
-  function drawRecordingsTab() {
-    if (!DB.isFull()) {
-      setKids(body, h('div', {class: 'empty'}, h('p', null, tr('Loading hymns…'))));
-      DB.whenFull().then(() => { if (dlg.open && hubState.tab === 'recordings') drawBody(); }, () => {});
-      return;
-    }
-    const top = hubState.recStack[hubState.recStack.length - 1] || null;
-    renderRecordingsBody(body, {
-      query: hubState.queries.recordings || '',
-      mode: hubState.recMode,
-      sort: hubState.recSort,
-      albumKey: top && top.type === 'album' ? top.id : '',
-      accountHandle: top && top.type === 'account' ? top.id : (top && top.parentAccount ? top.parentAccount : ''),
-      onMode: (m) => { hubState.recMode = m; drawBody(); body.scrollTop = 0; },
-      onSort: (s) => { hubState.recSort = s; drawBody(); body.scrollTop = 0; },
-      onOpenAlbum: (alb, parentAccount) => {
-        if ((hubState.queries.recordings || '').trim()) {
-          hubState.queries.recordings = '';
-          hubState.recStack = [];
-          syncSearchBox();
-        }
-        hubState.recStack.push({type: 'album', id: alb.key, parentAccount: parentAccount || ''});
-        drawBody();
-        body.scrollTop = 0;
-      },
-      onOpenAccount: (acc) => {
-        if ((hubState.queries.recordings || '').trim()) {
-          hubState.queries.recordings = '';
-          hubState.recStack = [];
-          syncSearchBox();
-        }
-        hubState.recStack.push({type: 'account', id: acc.handle});
-        drawBody();
-        body.scrollTop = 0;
-      },
-      onBack: () => {
-        hubState.recStack.pop();
-        drawBody();
-        body.scrollTop = 0;
-      },
-      onAfterPlay: () => dlg.close(),
-    });
-  }
-
-  function drawHistoryTab() {
-    const raw = store.get('recent', []);
-    if (!DB.isComplete() && raw.some((id) => !DB.hymn(id))) {
-      DB.ensureHymns(raw).then(() => { if (dlg.open && hubState.tab === 'history') drawBody(); }, () => {});
-    }
-    const recent = raw.filter((id) => DB.exists(id));
-    const head = h('div', {class: 'hub-sec-head'},
-      h('h3', null, tr('Recently opened')),
-      recent.length ? h('button', {type: 'button', class: 'link small', onclick: () => { store.set('recent', []); drawBody(); }}, tr('Clear')) : null);
-    if (!recent.length) {
-      setKids(body, head, h('div', {class: 'empty'}, h('p', null, tr('No recently opened hymns.'))));
-      return;
-    }
-    setKids(body, head, h('section', {class: 'card list-card'},
-      h('ul', {class: 'hymn-list'}, recent.map((id) => DB.hymn(id)).filter(Boolean).map((hm) => dialogHymnRow(hm)))));
-  }
-
-  function drawBody() {
-    if (hubState.tab === 'hymnals') drawHymnalsTab();
-    else if (hubState.tab === 'hymns') drawHymnsTab();
-    else if (hubState.tab === 'favorites') drawFavoritesTab();
-    else if (hubState.tab === 'recordings') drawRecordingsTab();
-    else drawHistoryTab();
-  }
-
-  hubState.drawTabs = drawTabs;
-  hubState.syncSearchBox = syncSearchBox;
-  hubState.drawBody = drawBody;
-  hubState.closeAndGo = closeAndGo;
-
-  // Wire dialog input/events once (always delegating through hubState so re-opening works cleanly)
-  if (!hubState.wired) {
-    hubState.wired = true;
-    let timer = null;
-    input.addEventListener('focus', () => {
-      if (hubState.tab === 'favorites' || hubState.tab === 'history') {
-        hubState.tab = 'hymns';
-        hubState.drawTabs();
-        hubState.syncSearchBox();
-        hubState.drawBody();
-      }
-    });
-    input.addEventListener('input', () => {
-      if (hubState.tab === 'favorites' || hubState.tab === 'history') {
-        hubState.tab = 'hymns';
-        hubState.drawTabs();
-      }
-      hubState.queries[hubState.tab] = input.value;
-      clearBtn.hidden = !input.value;
-      clearTimeout(timer);
-      timer = setTimeout(() => hubState.drawBody(), 80);
-    });
-    input.addEventListener('keydown', (e) => {
-      if (e.key !== 'Enter') return;
-      e.preventDefault();
-      clearTimeout(timer);
-      const q = input.value.trim();
-      if (!q) return;
-      if (hubState.tab === 'hymnals') {
-        const pq = DB.parseQuery(q, currentGroup);
-        if (pq.id && DB.exists(pq.id)) { hubState.closeAndGo('#/h/' + pq.id); return; }
-        hubState.queries.hymns = q;
-        hubState.tab = 'hymns';
-        hubState.drawTabs();
-        hubState.syncSearchBox();
-        hubState.drawBody();
-        return;
-      }
-      if (hubState.tab === 'hymns') {
-        const pq = DB.parseQuery(q, currentGroup);
-        if (pq.id && DB.exists(pq.id)) { hubState.closeAndGo('#/h/' + pq.id); return; }
-        hubState.drawBody();
-        const first = body.querySelector('a.hymn-row');
-        if (first) first.click();
-      }
-    });
-    clearBtn.addEventListener('click', () => {
-      hubState.queries[hubState.tab] = '';
-      input.value = '';
-      clearBtn.hidden = true;
-      hubState.drawBody();
-      input.focus();
-    });
-    dlg.addEventListener('cancel', (e) => {
-      if (hubState.tab === 'recordings' && hubState.recStack.length) {
-        e.preventDefault();
-        hubState.recStack.pop();
-        hubState.drawBody();
-        body.scrollTop = 0;
-      }
-    });
-  }
-
-  drawTabs();
-  syncSearchBox();
-  drawBody();
-  body.scrollTop = 0;
+  const st = route.params.get('tab') || 'hymns';
+  document.title = tr(st === 'hymnals' ? 'Hymnals' : st === 'favorites' ? 'Favorites' : st === 'recordings' ? 'Recordings' : st === 'history' ? 'History' : 'Search') + ' · ' + tr('Hymns');
 }
 
 function openBookColorDialog(code, onSaved) {
@@ -3004,7 +2811,16 @@ async function start() {
   if (cached) document.body.classList.add('db-ready');
   if (!isShown(currentGroup) || !DB.groupCounts()[currentGroup]) currentGroup = shownGroups()[0].code;
   setGroup(currentGroup);
-  $('#hymnalBtn').addEventListener('click', () => { setupHymnalPicker(); $('#hymnalDialog').showModal(); });
+  $('#hymnalBtn').addEventListener('click', () => {
+    if (route && route.parts[0] === 'h') searchFromHymn = route.parts[1];
+    $('#q').blur();
+    if (route && route.parts[0] === 'search') {
+      quietly(href('/search', {tab: 'hymnals'}));
+      rerenderSearch();
+    } else {
+      go(href('/search', {tab: 'hymnals'}));
+    }
+  });
   setupSearch();
   document.addEventListener('keydown', onKey);
   // a link was followed (a new entry has no depth yet) or Back/Forward: draw the screen of the new address

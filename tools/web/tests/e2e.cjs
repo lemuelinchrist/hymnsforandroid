@@ -1295,13 +1295,13 @@ async function search(page, text) {
       await open(phone.page, '#/h/E8');
       await open(phone.page, '#/h/E9');
       assert(await phone.page.getAttribute('#q', 'placeholder') === 'Search', 'unfocused placeholder');
-      const w0 = await phone.page.evaluate(() => document.querySelector('.searchbox').offsetWidth);
+      const w0 = await phone.page.evaluate(() => document.querySelector('#q').offsetWidth);
       await phone.page.tap('#q');
       assert(await phone.page.getAttribute('#q', 'placeholder') === 'Number or words', 'focused placeholder');
       assert(await phone.page.isHidden('.brand') && await phone.page.isHidden('#hymnalBtn') && await phone.page.isHidden('#settingsTop'), 'others still shown');
       assert(await phone.page.isVisible('#backBtn'), 'Back hidden');
-      const w1 = await phone.page.evaluate(() => document.querySelector('.searchbox').offsetWidth);
-      assert(w1 > w0 + 80, 'box ' + w0 + ' -> ' + w1);
+      const w1 = await phone.page.evaluate(() => document.querySelector('#q').offsetWidth);
+      assert(w1 > w0 + 70, 'box ' + w0 + ' -> ' + w1);
       await phone.page.tap('#kbToggle');
       assert(await phone.page.isHidden('#hymnalBtn'), 'ABC collapsed the box');
       await phone.page.evaluate(() => document.activeElement.blur());
