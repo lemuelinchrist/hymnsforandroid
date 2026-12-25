@@ -710,8 +710,8 @@ types the number. So Search always opens on Hymn Numbers (never "the last tab"),
 | 0 | **Hymn Numbers** (first, default) | number keypad | current book by number, or by category (§9.1.1) | `no` (word filter, §9.4) in all enabled books; order `CAST(no AS int)`, then the same number's books in the drawer's RECENT order (the current book, then the books of the latest hymns in History, up to 4 in all), then the other books in drawer order. **Submit** (Enter) jumps straight to `<book><typed number>`. Rows `<ID> - <first stanza line>`. |
 | 1 | **Search** | text | the current book's lists (§9.2) | one list of hymns from everything (§9.3) |
 | 2 | **Favorites** | none | favorites, with Back up / Restore (§8.4) | not searchable |
-| 3 | **History** | none | history | not searchable |
-| 4 | **Recordings** (Android) | text | sung SoundCloud **Albums** and **Accounts** (most songs or A–Z), with drill-down into tracks/albums | live search across sung SoundCloud albums, accounts and tracks (never YouTube or instrumentals) |
+| 3 | **Recordings** (Android) | text | sung SoundCloud **Albums** and **Accounts** (most songs or A–Z), with drill-down into tracks/albums | live search across sung SoundCloud albums, accounts and tracks (never YouTube or instrumentals) |
+| 4 | **History** | none | history | not searchable |
 
 #### 9.1.2 Recordings tab (Android, SoundCloud only)
 

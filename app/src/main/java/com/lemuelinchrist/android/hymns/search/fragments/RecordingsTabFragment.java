@@ -468,7 +468,7 @@ public class RecordingsTabFragment extends TabFragment implements RecordingsAdap
 
     @Override
     public int getSearchTabIndex() {
-        return 4;
+        return 3;
     }
 
     @Override
