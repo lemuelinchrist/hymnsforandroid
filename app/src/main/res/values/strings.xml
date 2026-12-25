@@ -442,5 +442,7 @@
     <string name="soundcloud_offline">SoundCloud needs an internet connection</string>
     <string name="soundcloud_error">This recording could not be played</string>
     <string name="soundcloud_unreachable">SoundCloud could not be reached. Are you online?</string>
+    <!-- the name of the notification's channel in the phone's settings -->
+    <string name="soundcloud_channel">SoundCloud recordings</string>
 
 </resources>

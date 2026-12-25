@@ -6,6 +6,7 @@ import android.os.Bundle;
 import androidx.preference.PreferenceManager;
 import com.lemuelinchrist.android.hymns.content.YoutubeButton;
 import com.lemuelinchrist.android.hymns.content.soundcloud.SoundCloudPlayer;
+import com.lemuelinchrist.android.hymns.content.soundcloud.SoundCloudService;
 import com.lemuelinchrist.android.hymns.style.Theme;
 
 /**
@@ -32,7 +33,8 @@ public class HymnsApplication extends Application {
             public void onActivityStopped(Activity activity) {
                 started--;
                 // a screen that is only made again (a turn, a theme) is no going away
-                if (started <= 0 && !activity.isChangingConfigurations()) SoundCloudPlayer.pauseIfActive();
+                // with its service SoundCloud plays on; without it (it could not start) Android would cut it off
+                if (started <= 0 && !activity.isChangingConfigurations() && !SoundCloudService.isRunning()) SoundCloudPlayer.pauseIfActive();
             }
 
             @Override public void onActivityCreated(Activity activity, Bundle state) { }
