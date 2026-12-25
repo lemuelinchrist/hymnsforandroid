@@ -6,6 +6,7 @@
 //   #/h/E8             a hymn: lyrics and sheet (&tab=sheet on a phone; &v=guitar&t=2&staff=0&z=50&j=both for the sheet; &sheet=E8_a1 opens on another tune)
 //   #/sheet/E8         the sheet only, for a music stand
 //   #/favorites        favorites, with import/export in the Android app's format
+//   #/recordings       SoundCloud recordings: browse Albums & Accounts, drill down, and search
 //   #/settings         settings, chord edits, offline, about
 import * as DB from './db.js';
 import {GROUPS, BY_CODE, splitId, langOf, currentCode, currentId, bookName, languageName, bookSubtitle, firstGroup} from './groups.js';
@@ -386,8 +387,9 @@ async function render() {
   if (screen !== 'search') $('#q').value = '';
   shownDepth = depth();
   $('#backBtn').hidden = !screen || shownDepth === 0;
-  const tab = !screen ? 'home' : ['browse', 'favorites', 'settings'].includes(screen) ? screen : null;
+  const tab = !screen ? 'home' : ['browse', 'favorites', 'recordings', 'settings'].includes(screen) ? screen : null;
   $('#favoritesTop').classList.toggle('current', tab === 'favorites');
+  $('#recordingsTop').classList.toggle('current', tab === 'recordings');
   $('#settingsTop').classList.toggle('current', tab === 'settings');
   window.scrollTo(0, 0);
 
@@ -406,6 +408,10 @@ async function render() {
     } else if (screen === 'favorites') {
       await favoritesScreen(view, seq);
       title = tr('Favorites') + ' · ' + title;
+    } else if (screen === 'recordings') {
+      if (!DB.isFull() && !await waitForFullDb(view, seq)) return;
+      recordingsScreen(view);
+      title = tr('Recordings') + ' · ' + title;
     } else if (screen === 'settings') {
       settingsScreen(view, seq);
       title = tr('Settings') + ' · ' + title;
@@ -708,6 +714,255 @@ function browseScreen(view, code) {
         s.name ? h('h3', null, s.name) : null,
         h('ul', {class: 'hymn-list'}, s.hymns.map((x) => hymnRow({id: x.id, group: code, first: x.first}))),
       ])))));
+}
+
+function shuffleCopy(list) {
+  const arr = list.slice();
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function buildShuffledQueue(tracks, startUrl, startHymn) {
+  if (!tracks.length) return [];
+  if (!startUrl) return shuffleCopy(tracks);
+  const found = tracks.find((t) => t.url === startUrl);
+  const rest = shuffleCopy(tracks.filter((t) => t.url !== startUrl));
+  if (!found) return rest;
+  const hymns = startHymn ? [startHymn, ...found.hymns.filter((x) => x !== startHymn)] : found.hymns;
+  return [Object.assign({}, found, {hymns}), ...rest];
+}
+
+async function playAlbumFromCatalog(album, {startUrl = null, startHymn = null, shuffle = true} = {}) {
+  const all = album.toTracks();
+  if (!all.length) return;
+  const tracks = shuffle ? buildShuffledQueue(all, startUrl, startHymn) : all;
+  const started = await SC.playQueue(tracks, {album: album.name, artist: album.displayArtist});
+  if (started && tracks[0] && tracks[0].hymns[0]) go('#/h/' + tracks[0].hymns[0]);
+}
+
+async function playAccountFromCatalog(account, {startUrl = null, startHymn = null} = {}) {
+  const all = account.toTracks();
+  if (!all.length) return;
+  const tracks = buildShuffledQueue(all, startUrl, startHymn);
+  const started = await SC.playBatched(tracks, {album: '', artist: account.displayName}, SC.ACCOUNT_BATCH_SIZE);
+  if (started && tracks[0] && tracks[0].hymns[0]) go('#/h/' + tracks[0].hymns[0]);
+}
+
+// ---- recordings (SoundCloud browse & search) ----
+
+function recordingsScreen(view) {
+  const catalog = DB.soundCloudCatalog((code) => isShown(code));
+  const mode = route.params.get('tab') === 'accounts' ? 'accounts' : 'albums';
+  const sort = route.params.get('sort') === 'az' ? 'az' : 'most';
+  const qInit = (route.params.get('q') || '').trim();
+  const albumKey = route.params.get('album') || '';
+  const accountHandle = route.params.get('account') || '';
+
+  const page = h('div', {class: 'recordings'});
+  view.appendChild(page);
+
+  const searchInput = h('input', {
+    type: 'search', class: 'rec-search-input', value: qInit,
+    placeholder: tr('Search albums & accounts'), autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false',
+    'aria-label': tr('Search albums & accounts'),
+  });
+  const clearBtn = h('button', {
+    type: 'button', class: 'icon-btn rec-clear', 'aria-label': tr('Clear'), hidden: !qInit,
+    onclick: () => { searchInput.value = ''; clearBtn.hidden = true; quietly(href('/recordings', {tab: mode === 'accounts' ? 'accounts' : null, sort: sort === 'az' ? 'az' : null})); drawBody(); searchInput.focus(); },
+  }, icon('close'));
+  const searchWrap = h('div', {class: 'rec-search'}, icon('search'), searchInput, clearBtn);
+  const body = h('div', {class: 'rec-body'});
+  page.append(searchWrap, body);
+
+  const albumRow = (alb, tokens, parentAccount) => {
+    const songs = tn('{0} song', '{0} songs', alb.entries.length);
+    const sub = alb.displayArtist ? alb.displayArtist + ' · ' + songs : songs;
+    const target = href('/recordings', {account: parentAccount || null, album: alb.key});
+    return h('li', {class: 'rec-item'},
+      h('a', {class: 'rec-row', href: target},
+        h('span', {class: 'rec-icon rec-icon-album'}, icon('album')),
+        h('span', {class: 'rec-text'},
+          h('span', {class: 'rec-title'}, tokens.length ? highlight(alb.name, tokens) : alb.name),
+          h('span', {class: 'rec-sub'}, tokens.length ? highlight(sub, tokens) : sub))),
+      h('button', {
+        type: 'button', class: 'icon-btn rec-play',
+        title: tr('Shuffle album {0}', alb.name), 'aria-label': tr('Shuffle album {0}', alb.name),
+        onclick: () => playAlbumFromCatalog(alb, {shuffle: true}),
+      }, icon('shuffle')));
+  };
+
+  const accountRow = (acc, tokens) => {
+    const songs = tn('{0} song', '{0} songs', acc.entries.length);
+    const sub = acc.albums.length ? tn('{0} album', '{0} albums', acc.albums.length) + ' · ' + songs : songs;
+    return h('li', {class: 'rec-item'},
+      h('a', {class: 'rec-row', href: href('/recordings', {account: acc.handle})},
+        h('span', {class: 'rec-icon rec-icon-sc'}, icon('soundcloud')),
+        h('span', {class: 'rec-text'},
+          h('span', {class: 'rec-title'}, tokens.length ? highlight(acc.displayName, tokens) : acc.displayName),
+          h('span', {class: 'rec-sub'}, sub))),
+      h('button', {
+        type: 'button', class: 'icon-btn rec-play',
+        title: tr('Shuffle account {0}', acc.displayName), 'aria-label': tr('Shuffle account {0}', acc.displayName),
+        onclick: () => playAccountFromCatalog(acc),
+      }, icon('shuffle')));
+  };
+
+  const trackRow = (entry, sub, tokens, onPlay) => {
+    const hid = entry.hymns[0] || '';
+    const s = splitId(hid);
+    return h('li', {class: 'rec-item'},
+      h('button', {type: 'button', class: 'rec-row rec-track-btn', onclick: onPlay},
+        s ? chip(s.group, hid) : h('span', {class: 'chip'}, hid),
+        h('span', {class: 'rec-text'},
+          h('span', {class: 'rec-title', lang: s ? langOf(s.group) : null}, tokens.length ? highlight(entry.title, tokens) : entry.title),
+          sub ? h('span', {class: 'rec-sub'}, tokens.length ? highlight(sub, tokens) : sub) : null),
+        h('span', {class: 'rec-play-hint', 'aria-hidden': 'true'}, icon('play'))));
+  };
+
+  function drawSearch(query) {
+    const res = catalog.search(query);
+    const tokens = DB.norm(query).split(' ').filter(Boolean);
+    if (!res.albums.length && !res.accounts.length && !res.tracks.length) {
+      setKids(body, h('div', {class: 'empty'}, h('p', null, tr('No matching SoundCloud recordings'))));
+      return;
+    }
+    const sections = [];
+    if (res.albums.length) {
+      sections.push(
+        h('div', {class: 'rec-sec-head'}, h('span', null, tr('Albums')), h('span', null, String(res.albums.length))),
+        h('section', {class: 'card list-card'}, h('ul', {class: 'rec-list'}, res.albums.map((a) => albumRow(a, tokens, null)))));
+    }
+    if (res.accounts.length) {
+      sections.push(
+        h('div', {class: 'rec-sec-head'}, h('span', null, tr('SoundCloud Accounts')), h('span', null, String(res.accounts.length))),
+        h('section', {class: 'card list-card'}, h('ul', {class: 'rec-list'}, res.accounts.map((a) => accountRow(a, tokens)))));
+    }
+    if (res.tracks.length) {
+      sections.push(
+        h('div', {class: 'rec-sec-head'}, h('span', null, tr('Recordings')), h('span', null, String(res.totalTracks))),
+        h('section', {class: 'card list-card'}, h('ul', {class: 'rec-list'}, res.tracks.map((e) => {
+          const sub = e.album ? (e.displayArtist ? e.displayArtist + ' · ' + e.album : e.album) : e.displayArtist;
+          return trackRow(e, sub, tokens, () => {
+            const alb = e.albumKey && catalog.albumByKey.get(e.albumKey);
+            if (alb) { playAlbumFromCatalog(alb, {startUrl: e.url, startHymn: e.hymns[0], shuffle: true}); return; }
+            const acc = e.account && catalog.accountByHandle.get(e.account);
+            if (acc) { playAccountFromCatalog(acc, {startUrl: e.url, startHymn: e.hymns[0]}); return; }
+            SC.playQueue([e.toTrack()], {album: e.album, artist: e.displayArtist}).then((ok) => { if (ok && e.hymns[0]) go('#/h/' + e.hymns[0]); });
+          });
+        }))));
+    }
+    setKids(body, ...sections);
+  }
+
+  function drawAlbumDetail(alb) {
+    const songs = tn('{0} song', '{0} songs', alb.entries.length);
+    const sub = alb.displayArtist ? alb.displayArtist + ' · ' + songs : songs;
+    const backHref = accountHandle ? href('/recordings', {account: accountHandle}) : '#/recordings';
+    const header = h('section', {class: 'card rec-drill'},
+      h('div', {class: 'rec-drill-top'},
+        h('a', {class: 'icon-btn rec-back', href: backHref, 'aria-label': tr('Back'), onclick: (e) => { if (depth() > 0) { e.preventDefault(); goBack(); } }}, icon('prev')),
+        h('div', {class: 'rec-drill-info'}, h('h1', null, alb.name), h('p', {class: 'muted small'}, sub))),
+      h('div', {class: 'rec-actions'},
+        h('button', {type: 'button', class: 'rec-btn primary', onclick: () => playAlbumFromCatalog(alb, {shuffle: true})},
+          icon('shuffle'), tr('Shuffle album ({0})', alb.entries.length)),
+        h('button', {type: 'button', class: 'rec-btn', onclick: () => playAlbumFromCatalog(alb, {shuffle: false})},
+          tr('In order'))));
+    const listCard = h('section', {class: 'card list-card'},
+      h('ul', {class: 'rec-list'}, alb.entries.map((e) => {
+        const line = e.firstLine && e.firstLine.toLowerCase() !== e.title.toLowerCase() ? e.firstLine : '';
+        return trackRow(e, line, [], () => playAlbumFromCatalog(alb, {startUrl: e.url, startHymn: e.hymns[0], shuffle: true}));
+      })));
+    setKids(body, header, listCard);
+  }
+
+  function drawAccountDetail(acc) {
+    const songs = tn('{0} song', '{0} songs', acc.entries.length);
+    const sub = acc.albums.length ? tn('{0} album', '{0} albums', acc.albums.length) + ' · ' + songs : songs;
+    const shuffleLabel = acc.entries.length > SC.ACCOUNT_BATCH_SIZE
+      ? tr('Shuffle {0} of {1}', SC.ACCOUNT_BATCH_SIZE, acc.entries.length)
+      : tr('Shuffle all ({0})', acc.entries.length);
+    const header = h('section', {class: 'card rec-drill'},
+      h('div', {class: 'rec-drill-top'},
+        h('a', {class: 'icon-btn rec-back', href: '#/recordings?tab=accounts', 'aria-label': tr('Back'), onclick: (e) => { if (depth() > 0) { e.preventDefault(); goBack(); } }}, icon('prev')),
+        h('div', {class: 'rec-drill-info'}, h('h1', null, acc.displayName), h('p', {class: 'muted small'}, sub))),
+      h('div', {class: 'rec-actions'},
+        h('button', {type: 'button', class: 'rec-btn primary', onclick: () => playAccountFromCatalog(acc)},
+          icon('shuffle'), shuffleLabel)));
+    const nodes = [header];
+    if (acc.albums.length) {
+      nodes.push(
+        h('div', {class: 'rec-sec-head'}, h('span', null, tr('Albums')), h('span', null, String(acc.albums.length))),
+        h('section', {class: 'card list-card'}, h('ul', {class: 'rec-list'}, acc.albums.map((a) => albumRow(a, [], acc.handle)))));
+    }
+    if (acc.singles.length) {
+      nodes.push(
+        h('div', {class: 'rec-sec-head'}, h('span', null, acc.albums.length ? tr('Singles') : tr('Recordings')), h('span', null, String(acc.singles.length))),
+        h('section', {class: 'card list-card'}, h('ul', {class: 'rec-list'}, acc.singles.map((e) => {
+          const line = e.firstLine && e.firstLine.toLowerCase() !== e.title.toLowerCase() ? e.firstLine : '';
+          return trackRow(e, line, [], () => playAccountFromCatalog(acc, {startUrl: e.url, startHymn: e.hymns[0]}));
+        }))));
+    }
+    setKids(body, ...nodes);
+  }
+
+  function drawTopLevel() {
+    const nextSort = sort === 'most' ? 'az' : 'most';
+    const controls = h('div', {class: 'rec-controls'},
+      h('div', {class: 'seg', role: 'group'},
+        h('a', {href: href('/recordings', {sort: sort === 'az' ? 'az' : null}), class: mode === 'albums' ? 'on' : ''},
+          tr('Albums'), h('span', {class: 'n'}, catalog.albums.length)),
+        h('a', {href: href('/recordings', {tab: 'accounts', sort: sort === 'az' ? 'az' : null}), class: mode === 'accounts' ? 'on' : ''},
+          tr('Accounts'), h('span', {class: 'n'}, catalog.accounts.length))),
+      h('a', {class: 'rec-sort', href: href('/recordings', {tab: mode === 'accounts' ? 'accounts' : null, sort: nextSort === 'az' ? 'az' : null})},
+        sort === 'most' ? tr('Most songs') + ' ▾' : tr('A–Z') + ' ▾'));
+
+    if (mode === 'albums') {
+      const list = sort === 'az'
+        ? catalog.albums.slice().sort((a, b) => a.name.localeCompare(b.name, undefined, {sensitivity: 'base'}))
+        : catalog.albums;
+      setKids(body, controls, list.length
+        ? h('section', {class: 'card list-card'}, h('ul', {class: 'rec-list'}, list.map((a) => albumRow(a, [], null))))
+        : h('div', {class: 'empty'}, h('p', null, tr('No SoundCloud recordings available'))));
+    } else {
+      const list = sort === 'az'
+        ? catalog.accounts.slice().sort((a, b) => a.handle.localeCompare(b.handle, undefined, {sensitivity: 'base'}))
+        : catalog.accounts;
+      setKids(body, controls, list.length
+        ? h('section', {class: 'card list-card'}, h('ul', {class: 'rec-list'}, list.map((a) => accountRow(a, []))))
+        : h('div', {class: 'empty'}, h('p', null, tr('No SoundCloud recordings available'))));
+    }
+  }
+
+  function drawBody() {
+    const q = searchInput.value.trim();
+    if (q) { drawSearch(q); return; }
+    if (albumKey) {
+      const alb = catalog.albumByKey.get(albumKey);
+      if (alb) { drawAlbumDetail(alb); return; }
+    }
+    if (accountHandle) {
+      const acc = catalog.accountByHandle.get(accountHandle);
+      if (acc) { drawAccountDetail(acc); return; }
+    }
+    drawTopLevel();
+  }
+
+  let timer = null;
+  searchInput.addEventListener('input', () => {
+    clearBtn.hidden = !searchInput.value;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const q = searchInput.value.trim();
+      if (q) quietly(href('/recordings', {q}));
+      else quietly(href('/recordings', {tab: mode === 'accounts' ? 'accounts' : null, sort: sort === 'az' ? 'az' : null, account: accountHandle || null, album: albumKey || null}));
+      drawBody();
+    }, 80);
+  });
+
+  drawBody();
 }
 
 // ---- a hymn ----
@@ -2372,6 +2627,7 @@ async function start() {
   }
   for (const b of document.querySelectorAll('[data-close]')) b.addEventListener('click', () => b.closest('dialog').close());
   $('#favoritesTop').appendChild(icon('star'));
+  $('#recordingsTop').appendChild(icon('headphones'));
   $('#settingsTop').appendChild(icon('settings'));
   $('#backBtn').addEventListener('click', goBack);
   window.addEventListener('beforeinstallprompt', (e) => {

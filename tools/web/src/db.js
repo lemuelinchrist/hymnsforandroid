@@ -167,6 +167,7 @@ export function whenFull() {
       cache.clear();
       shardHymns.clear();
       listCache.clear();
+      scCatalogCache = null;
       counts = null;
       db = opened;
       outdated = older;
@@ -514,6 +515,158 @@ function soundCloudTracks(where, args) {
     byUrl.set(url, t);
   }
   return [...byUrl.values()];
+}
+
+const SC_PLACEHOLDER_LABEL = /^soundcloud(\s+\d+)?$/i;
+const HYMN_ID_PARTS = /^([A-Za-z]+)(\d+)$/;
+let scCatalogCache = null;
+
+function compareHymnIds(a, b) {
+  const ma = HYMN_ID_PARTS.exec(a || ''), mb = HYMN_ID_PARTS.exec(b || '');
+  if (ma && mb) {
+    if (ma[1] !== mb[1]) return ma[1].localeCompare(mb[1]);
+    return Number(ma[2]) - Number(mb[2]);
+  }
+  return (a || '').localeCompare(b || '');
+}
+
+function extractScHandle(url) {
+  const m = /^https:\/\/soundcloud\.com\/([^/?#]+)\//.exec(url || '');
+  return m ? m[1] : '';
+}
+
+// Sung SoundCloud catalog for the Recordings screen (never YouTube, never instrumentals), grouped into Albums and
+// SoundCloud Accounts. Omitting recordings only linked to hidden hymn books.
+export function soundCloudCatalog(shown = () => true) {
+  if (!db) return {entries: [], albums: [], accounts: [], albumByKey: new Map(), accountByHandle: new Map(), search: () => ({albums: [], accounts: [], tracks: [], totalTracks: 0})};
+  const key = GROUPS.filter((g) => !shown(g.code)).map((g) => g.code).join(',');
+  if (scCatalogCache && scCatalogCache.key === key) return scCatalogCache.value;
+
+  const byUrl = new Map();
+  for (const x of rows(
+    "select l.hymn_id, l.url, l.album, l.artist, l.label,"
+    + " coalesce(nullif(trim(l.track), ''), nullif(trim(h.title), ''), h.first_stanza_line) as name,"
+    + " h.first_stanza_line as firstLine, h.hymn_group as grp"
+    + " from link l left join hymns h on h._id = l.hymn_id"
+    + " where l.kind = 'soundcloud' and ifnull(l.instrumental, 0) = 0"
+    + " order by l.hymn_id, l.id")) {
+    const url = (x.url || '').trim();
+    if (!url) continue;
+    const grp = (x.grp || '').trim();
+    if (grp && BY_CODE[grp] && !shown(grp)) continue;
+    let e = byUrl.get(url);
+    if (!e) {
+      const rawArtist = (x.artist || '').trim();
+      const rawLabel = (x.label || '').trim();
+      const cleanLabel = SC_PLACEHOLDER_LABEL.test(rawLabel) ? '' : rawLabel;
+      const account = extractScHandle(url);
+      const displayArtist = rawArtist || cleanLabel || (account ? '@' + account : '');
+      const album = (x.album || '').trim();
+      const title = (x.name || '').trim() || (x.hymn_id || '').trim();
+      e = {
+        url, hymns: [], books: new Set(), title,
+        firstLine: (x.firstLine || '').trim(),
+        album, rawArtist, displayArtist, account,
+        albumKey: album ? album + '::' + displayArtist : '',
+      };
+      byUrl.set(url, e);
+    }
+    if (x.hymn_id && !e.hymns.includes(x.hymn_id)) e.hymns.push(x.hymn_id);
+    if (grp) e.books.add(grp);
+  }
+
+  const entries = [];
+  const albumMap = new Map();
+  const accountMap = new Map();
+
+  for (const e of byUrl.values()) {
+    e.hymns.sort(compareHymnIds);
+    e.books = [...e.books];
+    e.normTitleAndHymns = norm(e.hymns.join(' ') + ' ' + e.title + ' ' + e.firstLine);
+    e.normSearch = norm(e.hymns.join(' ') + ' ' + e.title + ' ' + e.firstLine + ' ' + e.album + ' ' + e.displayArtist + ' ' + e.account);
+    e.toTrack = () => ({url: e.url, hymns: e.hymns, title: e.title, artist: e.displayArtist});
+    entries.push(e);
+    if (e.albumKey) {
+      let a = albumMap.get(e.albumKey);
+      if (!a) {
+        a = {key: e.albumKey, name: e.album, displayArtist: e.displayArtist, rawArtist: e.rawArtist, account: e.account, entries: [], books: new Set()};
+        albumMap.set(e.albumKey, a);
+      }
+      a.entries.push(e);
+      for (const b of e.books) a.books.add(b);
+    }
+    if (e.account) {
+      let acc = accountMap.get(e.account);
+      if (!acc) {
+        acc = {handle: e.account, displayName: '@' + e.account, entries: [], albums: [], singles: [], books: new Set(), _albumKeys: new Set()};
+        accountMap.set(e.account, acc);
+      }
+      acc.entries.push(e);
+      for (const b of e.books) acc.books.add(b);
+    }
+  }
+
+  const byHymn = (a, b) => compareHymnIds(a.hymns[0], b.hymns[0]) || a.title.localeCompare(b.title);
+  const albumMost = (a, b) => b.entries.length - a.entries.length || a.name.localeCompare(b.name, undefined, {sensitivity: 'base'});
+  const accountMost = (a, b) => b.entries.length - a.entries.length || a.handle.localeCompare(b.handle, undefined, {sensitivity: 'base'});
+
+  const albums = [];
+  const albumByKey = new Map();
+  for (const a of albumMap.values()) {
+    a.entries.sort(byHymn);
+    a.books = [...a.books];
+    a.normName = norm(a.name);
+    a.normSearch = norm(a.name + ' ' + a.displayArtist + ' ' + a.account);
+    a.toTracks = () => a.entries.map((e) => e.toTrack());
+    albums.push(a);
+    albumByKey.set(a.key, a);
+  }
+  albums.sort(albumMost);
+
+  const accounts = [];
+  const accountByHandle = new Map();
+  for (const acc of accountMap.values()) {
+    acc.entries.sort(byHymn);
+    acc.books = [...acc.books];
+    for (const e of acc.entries) {
+      if (e.albumKey) {
+        if (!acc._albumKeys.has(e.albumKey)) {
+          acc._albumKeys.add(e.albumKey);
+          const a = albumByKey.get(e.albumKey);
+          if (a) acc.albums.push(a);
+        }
+      } else {
+        acc.singles.push(e);
+      }
+    }
+    delete acc._albumKeys;
+    acc.albums.sort(albumMost);
+    acc.normHandle = norm(acc.handle);
+    acc.normSearch = norm(acc.handle + ' ' + acc.albums.map((a) => a.name + ' ' + a.displayArtist).join(' '));
+    acc.toTracks = () => acc.entries.map((e) => e.toTrack());
+    accounts.push(acc);
+    accountByHandle.set(acc.handle, acc);
+  }
+  accounts.sort(accountMost);
+
+  const scoreField = (field, phrase) => field.startsWith(phrase) ? 2 : field.includes(phrase) ? 1 : 0;
+  const searchCatalog = (query) => {
+    const q = norm(query);
+    if (!q) return {albums: [], accounts: [], tracks: [], totalTracks: 0};
+    const tokens = q.split(' ').filter(Boolean);
+    const hasAll = (s) => tokens.every((t) => s.includes(t));
+    const mAlbums = albums.filter((a) => hasAll(a.normSearch))
+      .sort((a, b) => scoreField(b.normName, q) - scoreField(a.normName, q) || albumMost(a, b));
+    const mAccounts = accounts.filter((a) => hasAll(a.normSearch))
+      .sort((a, b) => scoreField(b.normHandle, q) - scoreField(a.normHandle, q) || accountMost(a, b));
+    const mTracks = entries.filter((e) => hasAll(e.normSearch))
+      .sort((a, b) => scoreField(b.normTitleAndHymns, q) - scoreField(a.normTitleAndHymns, q) || byHymn(a, b));
+    return {albums: mAlbums, accounts: mAccounts, tracks: mTracks.slice(0, 40), totalTracks: mTracks.length};
+  };
+
+  const value = {entries, albums, accounts, albumByKey, accountByHandle, search: searchCatalog};
+  scCatalogCache = {key, value};
+  return value;
 }
 
 // Universal instrumental recordings keyed by the hymn's trimmed tune code (shared across all languages; HymnsDao.getInstrumentals)

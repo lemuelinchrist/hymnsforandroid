@@ -15,6 +15,8 @@ import * as Player from './player.js';
 
 const API = 'https://w.soundcloud.com/player/api.js';
 const LOAD_TIMEOUT = 20000;   // ms a recording may take to load before SoundCloud counts as out of reach
+export const ACCOUNT_BATCH_SIZE = 50;
+const AUTO_APPEND_THRESHOLD = 3;
 // bindEvents starts a recording once it is ready, as the reader may have paused it meanwhile
 const WIDGET_OPTIONS = {auto_play: false, visual: false, show_artwork: true, hide_related: true, show_comments: false,
   show_user: true, show_reposts: false, show_teaser: false, buying: false, sharing: false, download: false};
@@ -24,7 +26,7 @@ const CHEVRON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" str
 const SKIP_NEXT = SVG('<path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/>');
 
 let root = null, frame = null, widget = null, api = null;
-let queue = [], pos = -1, playing = false, sound = null, album = null, open = false, started = false, nudge = null;
+let queue = [], pool = [], pos = -1, playing = false, sound = null, album = null, open = false, started = false, nudge = null;
 let wanted = false;   // the reader wants to hear it: false from a pause, also while it still loads
 let run = 0;          // counts the queues, so one replaced or closed while api.js loads does not start
 let skip = null, loadTimer = null, pausedAt = 0;
@@ -57,12 +59,14 @@ export const isActive = () => !!root && pos >= 0;
 Player.onStart(() => pause());
 
 // tracks: [{url, hymns: [id], title, artist}], the first one plays first; from: {album, artist} for the queue's header
-export async function playQueue(tracks, from) {
-  if (!tracks.length || saidOffline()) return;
+export async function playQueue(tracks, from, {batchSize = Infinity} = {}) {
+  if (!tracks.length || saidOffline()) return false;
   const mine = ++run;
   if (widget) pause();
   wanted = true;
-  queue = tracks;
+  const take = Math.min(tracks.length, Math.max(1, batchSize));
+  queue = tracks.slice(0, take);
+  pool = take < tracks.length ? tracks.slice(take) : [];
   album = from || null;
   pos = -1;
   build();
@@ -70,12 +74,26 @@ export async function playQueue(tracks, from) {
   try {
     api = api || (await loadScript(API), window.SC);
   } catch (e) {
-    if (mine !== run) return;
+    if (mine !== run) return false;
     toast(UNREACHABLE());
     close();
-    return;
+    return false;
   }
   if (mine === run) playAt(0, wanted);
+  return true;
+}
+
+export function playBatched(tracks, from, batchSize = ACCOUNT_BATCH_SIZE) {
+  return playQueue(tracks, from, {batchSize});
+}
+
+export function loadMore(count = ACCOUNT_BATCH_SIZE) {
+  if (!pool.length || count <= 0) return 0;
+  const take = pool.splice(0, count);
+  queue.push(...take);
+  drawNow();
+  drawQueue();
+  return take.length;
 }
 
 const UNREACHABLE = () => tr('SoundCloud could not be reached. Are you online?');
@@ -103,6 +121,9 @@ function playAt(i, play = true) {
   clearTimers();
   if (saidOffline()) { wanted = playing; drawNow(); return; }   // the bar stays on the recording it has, which may play to its end
   pos = i;
+  if (pool.length && pos >= queue.length - AUTO_APPEND_THRESHOLD) {
+    queue.push(...pool.splice(0, ACCOUNT_BATCH_SIZE));
+  }
   wanted = play;
   playing = false;
   sound = null;
@@ -175,7 +196,7 @@ function close() {
   if (widget) { try { widget.pause(); } catch (e) { /* gone */ } }
   if (root) root.remove();
   root = frame = widget = null;
-  queue = []; pos = -1; playing = wanted = false; sound = null; open = false;
+  queue = []; pool = []; pos = -1; playing = wanted = false; sound = null; open = false;
   document.body.classList.remove('sc-open', 'sc-queue-open');
 }
 
@@ -193,7 +214,8 @@ function build() {
   frame = newFrame();
   ui.head = h('div', {class: 'sc-head'});
   ui.list = h('ol', {class: 'sc-list'});
-  const panel = h('div', {class: 'sc-panel', role: 'region', 'aria-label': tr('Queue')}, ui.head, frame, ui.list);
+  ui.more = h('button', {type: 'button', class: 'sc-more', hidden: true, onclick: () => loadMore(ACCOUNT_BATCH_SIZE)});
+  const panel = h('div', {class: 'sc-panel', role: 'region', 'aria-label': tr('Queue')}, ui.head, frame, ui.list, ui.more);
   ui.progress = h('i');
   ui.art = h('img', {class: 'sc-art', alt: '', onclick: () => setOpen(!open)});
   ui.t1 = h('span', {class: 'sc-t1'});
@@ -240,12 +262,14 @@ function drawNow() {
   if (!playing && !started) ui.progress.style.width = '0';
 }
 
-// the queue's title: the album and who made it, or for an artist's recordings the artist
+// the queue's title: the album and who made it, or for an artist's/account's recordings the name
 function drawHead() {
   const {album: name, artist} = album || {};
+  const total = queue.length + pool.length;
+  const count = pool.length ? `${queue.length} / ${total}` : String(queue.length);
   ui.head.replaceChildren(
     h('span', {class: 'sc-album'}, name || artist || (sound && sound.user && sound.user.username) || tr('Queue')),
-    h('span', {class: 'sc-count'}, name && artist ? artist + ' · ' + queue.length : String(queue.length)));
+    h('span', {class: 'sc-count'}, name && artist ? artist + ' · ' + count : count));
 }
 
 // the queue: its title, then each recording with its hymn (a tap plays it; the hymn number opens the hymn)
@@ -255,4 +279,13 @@ function drawQueue() {
   ui.list.replaceChildren(...queue.map((t, i) => h('li', {class: i === pos ? 'now' : null, style: bookStyle(t.hymns[0])},
     h('a', {class: 'sc-hymn', href: '#/h/' + t.hymns[0], onclick: () => setOpen(false)}, t.hymns[0]),
     h('button', {type: 'button', class: 'sc-track', onclick: () => playAt(i)}, t.title || t.url))));
+  if (ui.more) {
+    if (pool.length) {
+      const nextN = Math.min(ACCOUNT_BATCH_SIZE, pool.length);
+      ui.more.textContent = tr('Load {0} more ({1} remaining)', nextN, pool.length);
+      ui.more.hidden = false;
+    } else {
+      ui.more.hidden = true;
+    }
+  }
 }

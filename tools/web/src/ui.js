@@ -57,6 +57,9 @@ export const ICONS = {
   note: '<path d="M12 4v11.5a3 3 0 1 1-2-2.83V4h6v3h-4z"/>',
   // SoundCloud's mark made simple (three sound bars and the cloud): the Android app's (res/drawable/ic_set_soundcloud.xml), filled
   soundcloud: '<path fill="currentColor" stroke="none" d="M0.8,13.15a0.95,0.95 0,0 1,1.9 0v2.9a0.95,0.95 0,0 1,-1.9 0zM4,10.55a0.95,0.95 0,0 1,1.9 0v6.5a0.95,0.95 0,0 1,-1.9 0zM7.2,8.35a0.95,0.95 0,0 1,1.9 0v8.7a0.95,0.95 0,0 1,-1.9 0zM10.4,7.3c0,-0.35 0.2,-0.65 0.5,-0.8 1,-0.5 2,-0.75 3.1,-0.75 3,0 5.5,2.1 6.1,4.95 0.2,-0.03 0.4,-0.05 0.6,-0.05a3.68,3.68 0,0 1,0 7.35h-9.4a0.9,0.9 0,0 1,-0.9 -0.9z"/>',
+  headphones: '<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>',
+  album: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="0.8" fill="currentColor"/>',
+  shuffle: '<path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
   guitar: '<circle cx="8.5" cy="15.5" r="4.5"/><path d="M12 12l7-7M17.5 3.5l3 3"/><circle cx="8.5" cy="15.5" r="1" fill="currentColor"/>',
   staff: '<path d="M3 6h18M3 9h18M3 12h18M3 15h18M3 18h18"/>',
   piano: '<rect x="3.5" y="5" width="17" height="14" rx="1.5"/><path d="M9.2 5v14M14.8 5v14M7.2 5v7M12 5v7M16.8 5v7"/>',

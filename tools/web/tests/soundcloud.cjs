@@ -171,6 +171,44 @@ async function main() {
           assert(!r.cut && r.id && r.room >= r.bar && r.room <= r.bar + 10, width + ' px: ' + JSON.stringify(r));
         }
       }),
+      test('Recordings screen: Albums & Accounts browse, drill-down, live search, and Batch-50 Load more', async () => {
+        const page = await open(browser, '#/h/E1');
+        await page.click('#recordingsTop');
+        await page.waitForSelector('.recordings .rec-list .rec-item', {timeout: 10000});
+        // Albums tab is default, SoundCloud only (no YouTube)
+        const firstAlbum = await page.textContent('.recordings .rec-list .rec-title');
+        assert(firstAlbum === '100 Selected Hymns', 'first album: ' + firstAlbum);
+        const onlySc = await page.evaluate(() => import('./db.js').then((m) => m.soundCloudCatalog().entries.every((e) => e.url.includes('soundcloud.com') && !e.url.includes('youtube.com'))));
+        assert(onlySc, 'SoundCloud only');
+        // Switch to Accounts tab and drill into @hymnstream -> album -> Back
+        await page.click('.recordings .seg a:nth-child(2)');
+        await page.waitForSelector('.rec-icon-sc');
+        const firstAcc = await page.textContent('.recordings .rec-list .rec-title');
+        assert(firstAcc === '@hymnstream', 'first account: ' + firstAcc);
+        await page.click('.recordings .rec-list .rec-row');
+        await page.waitForSelector('.rec-drill h1');
+        assert((await page.textContent('.rec-drill h1')) === '@hymnstream', 'account drill');
+        await page.click('.recordings .rec-list .rec-row');
+        await page.waitForSelector('.rec-actions .rec-btn:nth-child(2)');   // album has "In order"
+        await page.click('.rec-back');
+        await page.waitForSelector('.rec-drill h1');
+        assert((await page.textContent('.rec-drill h1')) === '@hymnstream', 'back to account');
+        // Live search finds albums, accounts, and recordings
+        await page.fill('.rec-search-input', 'something');
+        await wait(200);
+        const secHeads = await page.$$eval('.rec-sec-head span:first-child', (l) => l.map((x) => x.textContent));
+        assert(secHeads.includes('Albums') && secHeads.includes('SoundCloud Accounts') && secHeads.includes('Recordings'), JSON.stringify(secHeads));
+        // Quick-shuffle @hymns-for-android loads 50 / 228 and Load 50 more updates to 100 / 228
+        await page.click('.rec-list .rec-icon-sc >> xpath=ancestor::li >> .rec-play');
+        await wait(500);
+        assert(page.url().includes('#/h/'), 'navigated to hymn: ' + page.url());
+        await page.click('.sc-info'); await wait(200);
+        assert((await page.textContent('.sc-count')) === '50 / 228', 'count: ' + await page.textContent('.sc-count'));
+        assert((await queue(page)).length === 50, 'loaded 50');
+        await page.click('.sc-more'); await wait(150);
+        assert((await page.textContent('.sc-count')) === '100 / 228', 'after load more: ' + await page.textContent('.sc-count'));
+        assert((await queue(page)).length === 100, 'loaded 100');
+      }),
       ...(process.argv.includes('--real') ? [test('SoundCloud itself plays (network)', async () => {
         const page = await open(browser, '#/h/E238', {api: null});
         await tap(page); await page.waitForFunction(() => parseFloat((document.querySelector('.sc-progress i') || {style: {}}).style.width) > 0.3, null, {timeout: 25000});
