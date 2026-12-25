@@ -2,7 +2,7 @@ PRAGMA foreign_keys=OFF;
 BEGIN TRANSACTION;
 CREATE TABLE SEQUENCE (SEQ_NAME VARCHAR(50) NOT NULL, SEQ_COUNT NUMBER(19), PRIMARY KEY (SEQ_NAME));
 INSERT INTO SEQUENCE VALUES('SEQ_GEN',X'3530');
-INSERT INTO SEQUENCE VALUES('stanza',434970);
+INSERT INTO SEQUENCE VALUES('stanza',434971);
 INSERT INTO SEQUENCE VALUES('link',186185);
 INSERT INTO SEQUENCE VALUES('related',X'36323439');
 CREATE TABLE IF NOT EXISTS "hymns" (
@@ -16782,7 +16782,7 @@ INSERT INTO hymns VALUES('BF573',NULL,NULL,'He’s the rock who’s following me
 INSERT INTO hymns VALUES('BF574',NULL,NULL,NULL,'I’m standing on the shore!','BF','Bb Major','Experience of Christ',NULL,'574',NULL,NULL,NULL,NULL,NULL,'',NULL,NULL);
 INSERT INTO hymns VALUES('BF575',NULL,NULL,NULL,'This common faith of mine,','BF','E Major','Experience of God',NULL,'575',NULL,'4/4','5555613333215611',NULL,NULL,'',NULL,NULL);
 INSERT INTO hymns VALUES('BF576',NULL,NULL,'Hallelujah!!, Hallelujah!!','You are awesome, O God,','BF','E Major','Scriptures for Singing',NULL,'576',NULL,NULL,NULL,NULL,'Psalms 68:35,','',NULL,NULL);
-INSERT INTO hymns VALUES('BF577',NULL,NULL,NULL,'Jehovah bless you and keep you;','BF',NULL,'Scriptures for Singing',NULL,'577',NULL,NULL,NULL,NULL,'Numbers 6:24-26,','',NULL,NULL);
+INSERT INTO hymns VALUES('BF577',NULL,NULL,NULL,'Jehovah bless you and keep you;','BF','D Major','Scriptures for Singing',NULL,'577',NULL,'4/4','1355413432135541',NULL,'Numbers 6:24-27,','',NULL,NULL);
 INSERT INTO hymns VALUES('BF578',NULL,NULL,NULL,'Let us rise up early for the vineyards;','BF','G Major','Scriptures for Singing',NULL,'578',NULL,NULL,NULL,NULL,'Song of Songs 7:12,','',NULL,'Let us rise up early (Song of Songs 7:12)');
 INSERT INTO hymns VALUES('BF579',NULL,NULL,NULL,'Matthew!','BF','G Major','Ministry Outlines and Excerpts',NULL,'579',NULL,NULL,NULL,NULL,NULL,'',NULL,NULL);
 INSERT INTO hymns VALUES('BF580',NULL,NULL,'He gets sweeter and sweeter as the days go by','I keep falling in love with Him','BF','D Major','Experience of Christ',NULL,'580','Loving Him',NULL,NULL,NULL,NULL,'',NULL,NULL);
@@ -107923,7 +107923,7 @@ INSERT INTO stanza VALUES('BF575','2','He became a man,<br/>Jesus is His name!<b
 INSERT INTO stanza VALUES('BF575','3','He was lifted up,<br/>Now He’s on the throne.<br/>Repent and believe,<br/>Then you shall receive.<br/>The Lord is coming back,<br/>Coming back for us.<br/>We believe, we believe, common faith!<br/>',NULL,420633,3);
 INSERT INTO stanza VALUES('BF576','1','You are awesome, O God,<br/>From Your sanctuaries.<br/>The God of Israel,<br/>He gives strength and power<br/>To the people.<br/>Blessed be God! - Hallelujah!!<br/>',NULL,420634,1);
 INSERT INTO stanza VALUES('BF576','chorus','Hallelujah!!, Hallelujah!!<br/>Hallelujah!!, Hallelujah!!<br/>',NULL,420635,2);
-INSERT INTO stanza VALUES('BF577','1','Jehovah bless you and keep you;<br/>Jehovah make His face shine—shine upon you<br/>And be gracious to you;<br/>Jehovah lift up His countenance<br/>Upon you and give you peace.<br/>Jehovah lift up His countenance<br/>Upon you and give you peace.<br/>',NULL,420636,1);
+INSERT INTO stanza VALUES('BF577','1','Jehovah bless you and keep you;<br/>Jehovah make His face shine upon you<br/>And be gracious to you;<br/>Jehovah lift up His countenance<br/>Upon you and give you peace.<br/>',NULL,420636,1);
 INSERT INTO stanza VALUES('BF578','1','Let us rise up early for the vineyards;<br/>Let us see if the vine has budded,<br/>If the blossom is open,<br/>If the pomegranates are in bloom;<br/>There I will give you my love.<br/>There I will give you my love.<br/>',NULL,420637,1);
 INSERT INTO stanza VALUES('BF579','1','Matthew!<br/>Here we talk about: The Gospel of the Kingdom<br/>Proving That Jesus Christ Is the King-Savior—<br/>',NULL,420638,1);
 INSERT INTO stanza VALUES('BF579','2','In the gospel of Mark,<br/>We talk about the Gospel of God—<br/>',NULL,420639,2);
@@ -117198,6 +117198,7 @@ INSERT INTO stanza VALUES('BF702','chorus','So measure me and possess me!<br/>Oh
 INSERT INTO stanza VALUES('BF702','2','Lord, I confess, I’m always compensating<br/>The lack of grace with all my efforts vain.<br/>I should have turned to find the grace for timely<br/>Help by the infusing of Your eyes.<br/>',NULL,434968,3);
 INSERT INTO stanza VALUES('BF702','3','Toward the east, this flow is toward the glory,<br/>Preeminent within our lives.<br/>Out of the op’ning and the consecration<br/>Shall flow a stream to irrigate the land.<br/>',NULL,434969,4);
 INSERT INTO stanza VALUES('BF702','4','A golden girdle is upon His breast and<br/>It means His judgment is in love.<br/>It’s not for me, it is all for the Body,<br/>This river flows back to the house.<br/>',NULL,434970,5);
+INSERT INTO stanza VALUES('BF577','2','So shall they put My name<br/>Upon the children of Israel,<br/>That I Myself may bless them,<br/>That I Myself may bless them.<br/>',NULL,434971,2);
 CREATE TABLE IF NOT EXISTS "link"
 (
 	"id" INTEGER NOT NULL,
