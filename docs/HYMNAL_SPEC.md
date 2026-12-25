@@ -982,8 +982,7 @@ viewer/index.html?id=<sheetId>&variant=piano|guitar&theme=light|dark|black[&pape
 - Header: MEI main title (centred), subtitle (bold), the hymn ID at top-right (the overlay's ID when lyrics are
   swapped); verses 2+ below the music as text in columns; no credit footer (since v5.17). A
   sheet made for this app (transcribed from a recording) still names its source in its MEI head
-  (`<identifier type="source">Hymns For Android</identifier>` in `pubStmt`). The web app
-  shows the same line under its sheets.
+  (`<identifier type="source">Hymns For Android</identifier>` in `pubStmt`).
 - Music: Verovio renders the MEI to SVG at page width, `scale` 40, `breaks: auto`, `lyricWordSpace` 3,
   `lyricSize` 4.5, `fontTextLiberation` true, margins 20, no Verovio header/footer.
 - **Chords-only sheets.** A song we have words and chords for but no notes yet (15 Be Filled songs on 2026-11-14 and 4 more on 2026-11-19,
