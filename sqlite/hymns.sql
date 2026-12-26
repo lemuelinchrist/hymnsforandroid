@@ -119839,9 +119839,9 @@ INSERT INTO link VALUES(185029,'BF530','soundcloud','Cambridge & Boston','https:
 INSERT INTO link VALUES(185030,'NS397','soundcloud','Cambridge & Boston','https://soundcloud.com/hymnstream/set-me-as',1,'Lord I Love You More Today',NULL,'Cambridge & Boston','Set Me As / C&B');
 INSERT INTO link VALUES(185031,'NS667','soundcloud','Cambridge & Boston','https://soundcloud.com/hymnstream/peace-like-a-river',1,'Lord I Love You More Today',NULL,'Cambridge & Boston','Peace Like A River / C&B');
 INSERT INTO link VALUES(185032,'NS360','soundcloud','Cambridge & Boston','https://soundcloud.com/hymnstream/confessedly-great-is-the-mystery-1-tim-315-16',2,'Lord I Love You More Today',NULL,'Cambridge & Boston','Confessedly, Great Is The Mystery (1 Tim. 3:15-16) / C&B');
-INSERT INTO link VALUES(185033,'BF618','soundcloud','YouTube 1','https://soundcloud.com/hymnstream/lets-enjoy',1,NULL,NULL,NULL,'Let''s Enjoy');
-INSERT INTO link VALUES(185034,'NS707','soundcloud','YouTube 1','https://soundcloud.com/hymnstream/recover-my-heart-p-cho',2,NULL,NULL,NULL,'Recover My Heart / P. Cho');
-INSERT INTO link VALUES(185035,'BF624','soundcloud','YouTube 1','https://soundcloud.com/hymnstream/i-planted-apollos-watered-1-cor-36-7-andy-chung',1,NULL,NULL,NULL,'I Planted Apollos Watered (1 Cor. 3:6-7) / AC');
+INSERT INTO link VALUES(185033,'BF618','soundcloud',NULL,'https://soundcloud.com/hymnstream/lets-enjoy',1,NULL,NULL,NULL,'Let''s Enjoy');
+INSERT INTO link VALUES(185034,'NS707','soundcloud',NULL,'https://soundcloud.com/hymnstream/recover-my-heart-p-cho',2,NULL,NULL,NULL,'Recover My Heart / P. Cho');
+INSERT INTO link VALUES(185035,'BF624','soundcloud',NULL,'https://soundcloud.com/hymnstream/i-planted-apollos-watered-1-cor-36-7-andy-chung',1,NULL,NULL,NULL,'I Planted Apollos Watered (1 Cor. 3:6-7) / AC');
 INSERT INTO link VALUES(185036,'5556354444523','soundcloud',NULL,'https://soundcloud.com/hymnstream/oh-from-myself-deliver',1,'God is Love',1,NULL,'Oh, From Myself Deliver');
 INSERT INTO link VALUES(185037,'17564325511235322','soundcloud',NULL,'https://soundcloud.com/hymnstream/i-long-for-fellowship-in-spirit',1,'God is Love',1,NULL,'I Long For Fellowship in Spirit');
 INSERT INTO link VALUES(185038,'32313235','soundcloud',NULL,'https://soundcloud.com/hymnstream/something-every-heart-is-loving',1,'God is Love',1,NULL,'Something Every Heart is Loving');
