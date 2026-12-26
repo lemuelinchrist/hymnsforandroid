@@ -546,6 +546,16 @@ function extractScHandle(url) {
 
 // Sung SoundCloud catalog for the Recordings screen (never YouTube, never instrumentals), grouped into Albums and
 // SoundCloud Accounts. Omitting recordings only linked to hidden hymn books.
+// the colour of an account's icon: always the same one for an account, and the same as in the Android app
+// (SoundCloudCatalog.Account.color: Java's hashCode of the handle)
+const ACCOUNT_COLORS = ['#c62828', '#ad1457', '#7b1fa2', '#512da8', '#303f9f', '#1565c0',
+  '#00758a', '#00796b', '#2e7d32', '#827717', '#bf5300', '#6d4c41'];
+export function accountColor(handle) {
+  let hash = 0;
+  for (let i = 0; i < handle.length; i++) hash = (Math.imul(hash, 31) + handle.charCodeAt(i)) | 0;
+  return ACCOUNT_COLORS[(hash & 0x7fffffff) % ACCOUNT_COLORS.length];
+}
+
 export function soundCloudCatalog(shown = () => true) {
   if (!db) return {entries: [], albums: [], accounts: [], albumByKey: new Map(), accountByHandle: new Map(), search: () => ({albums: [], accounts: [], tracks: [], totalTracks: 0})};
   const key = GROUPS.filter((g) => !shown(g.code)).map((g) => g.code).join(',');

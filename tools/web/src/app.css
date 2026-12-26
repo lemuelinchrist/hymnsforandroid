@@ -714,7 +714,7 @@ body.editing-chords .sc-player, body.piano-open .sc-player, body.piano-peek .sc-
 .rec-art { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rec-drill-art { width: 48px; height: 48px; border-radius: 12px; }
 .rec-icon-album { background: color-mix(in srgb, var(--g) 12%, transparent); color: var(--g); }
-.rec-icon-sc { background: rgba(255, 85, 0, .12); color: #ff5500; }
+.rec-icon-sc { color: #fff; }   /* its background is the account's colour (app.js) */
 .rec-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .rec-title { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rec-sub { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

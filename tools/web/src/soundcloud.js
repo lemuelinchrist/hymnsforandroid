@@ -256,7 +256,7 @@ function drawNow() {
       title: tr('Open on SoundCloud'), 'aria-label': tr('Open on SoundCloud')}, icon('soundcloud'), 'SoundCloud'),
     artist ? ' · ' : '',
     artist ? h('a', {href: user ? user.permalink_url : t.url, target: '_blank', rel: 'noopener'}, artist) : '');
-  const art = sound && (sound.artwork_url || (user && user.avatar_url));
+  const art = sound && sound.artwork_url;   // never the uploader's own picture, often a photo of a person
   ui.art.hidden = !art;
   if (art) ui.art.src = art;
   ui.play.replaceChildren(icon(playing ? 'pause' : 'play'));

@@ -1,0 +1,20 @@
+# The SoundCloud accounts whose profile picture the apps may show in the Recordings list, one handle per line.
+# Every other account gets a coloured icon: a profile picture is often a photo of a person.
+# After a change: python3 tools/youtube-monitor/fetch_soundcloud_art.py, then :sqlite:exportSql.
+hymnstream
+nycypcd
+hymns-for-android
+livingstreamministry
+loving-the-lord
+puget-sound-young-people
+user-132341707
+oralia-hernandez-501143941
+singtothelordnet
+melodyoflilies
+joseph-huang-11
+nwscds
+singing-to-the-lord
+rnbwnj
+grace-notes-brothers
+churchlifemusic
+bethannemo

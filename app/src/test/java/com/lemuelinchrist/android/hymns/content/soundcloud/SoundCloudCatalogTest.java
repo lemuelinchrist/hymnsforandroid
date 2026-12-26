@@ -6,6 +6,9 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+
 import androidx.test.core.app.ApplicationProvider;
 import com.lemuelinchrist.android.hymns.dao.HymnsDao;
 import org.junit.After;
@@ -15,6 +18,8 @@ import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
 
+import java.io.File;
+import java.nio.file.Files;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
@@ -99,6 +104,30 @@ public class SoundCloudCatalogTest {
         SoundCloudCatalog catalog = SoundCloudCatalog.build(rows, Collections.emptySet());
         assertEquals(2, catalog.getAlbums(SoundCloudCatalog.SortOrder.ALPHABETICAL).size());
         assertEquals(2, catalog.getAccounts(SoundCloudCatalog.SortOrder.ALPHABETICAL).size());
+    }
+
+    @Test
+    public void onlyTheListedAccountsHaveAPicture() throws Exception {
+        Set<String> allowed = new HashSet<>();
+        for (String line : Files.readAllLines(new File("../tools/youtube-monitor/account_pictures.txt").toPath())) {
+            if (!line.trim().isEmpty() && !line.startsWith("#")) allowed.add(line.trim());
+        }
+        Set<String> pictures = new HashSet<>();
+        try (SQLiteDatabase db = SQLiteDatabase.openDatabase("src/main/assets/hymns.sqlite", null, SQLiteDatabase.OPEN_READONLY);
+             Cursor c = db.rawQuery("select key from soundcloud_art where kind = 'account'", null)) {
+            while (c.moveToNext()) pictures.add(c.getString(0));
+        }
+        assertEquals(allowed, pictures);
+    }
+
+    @Test
+    public void anAccountKeepsItsColor() {   // the web app's db.js accountColor gives the same ones
+        List<SoundCloudCatalog.Row> rows = Arrays.asList(
+                new SoundCloudCatalog.Row("E1", "https://soundcloud.com/acct1/a", "", "", "", "Song A", "Line A", "E"),
+                new SoundCloudCatalog.Row("E2", "https://soundcloud.com/some-longer-handle-501143941/b", "", "", "", "Song B", "Line B", "E"));
+        List<SoundCloudCatalog.Account> accounts = SoundCloudCatalog.build(rows, Collections.emptySet()).getAccounts(SoundCloudCatalog.SortOrder.ALPHABETICAL);
+        assertEquals(0xFFBF5300, accounts.get(0).color());
+        assertEquals(0xFF7B1FA2, accounts.get(1).color());
     }
 
     @Test

@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Handler;
 import android.os.Looper;
@@ -56,7 +57,6 @@ public class RecordingsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHol
     private static final int TYPE_ACCOUNT = 2;
     private static final int TYPE_TRACK = 3;
 
-    private static final int SOUNDCLOUD_ORANGE = 0xFFFF5500;
     private static final int MAX_ART_CACHE = 160;
     private static final ExecutorService ART_POOL = Executors.newFixedThreadPool(4);
     private static final LruCache<String, Bitmap> ART_CACHE = new LruCache<>(MAX_ART_CACHE);
@@ -173,8 +173,8 @@ public class RecordingsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHol
             } else {
                 SoundCloudCatalog.Account account = (SoundCloudCatalog.Account) o;
                 h.icon.setImageResource(R.drawable.ic_set_soundcloud);
-                h.icon.setImageTintList(ColorStateList.valueOf(SOUNDCLOUD_ORANGE));
-                h.iconBox.getBackground().mutate().setTint(ColorUtils.setAlphaComponent(SOUNDCLOUD_ORANGE, 28));
+                h.icon.setImageTintList(ColorStateList.valueOf(Color.WHITE));
+                h.iconBox.getBackground().mutate().setTint(account.color());
                 bindArtwork(h, account.artworkUrl);
                 h.title.setText(highlight(account.displayName()));
                 String songs = Texts.quantity(context, R.plurals.recordings_song_count, account.trackCount(), account.trackCount());

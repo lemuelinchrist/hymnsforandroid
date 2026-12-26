@@ -2,7 +2,7 @@
 // unable to play a recording when the test says so. Needs a built dist/ (python3 tools/web/build.py) and Playwright:
 //   node tools/web/tests/soundcloud.cjs          --real also plays one recording from SoundCloud itself
 const {spawn, execSync} = require('child_process');
-const path = require('path');
+const fs = require('fs'), path = require('path');
 function loadPlaywright() {
   try { return require('playwright'); } catch (e) { /* not installed here */ }
   if (process.env.PW) return require(process.env.PW);
@@ -26,7 +26,7 @@ window.SC = {Widget: function (frame) {
       window.sounding = url; startedAt = Date.now(); setTimeout(() => { if (window.sounding) fire(E.PLAY); }, 10); },
     pause: () => { if (!window.sounding || Date.now() - startedAt < fake.deaf) return; window.sounding = null; setTimeout(() => fire(E.PAUSE), 5); },
     seekTo: () => {}, getPosition: (f) => f(0),
-    getCurrentSound: (f) => f({title: 'x', permalink_url: url, user: {username: 'Someone', permalink_url: 'https://soundcloud.com/someone'}}),
+    getCurrentSound: (f) => f({title: 'x', permalink_url: url, user: {username: 'Someone', permalink_url: 'https://soundcloud.com/someone', avatar_url: 'https://i1.sndcdn.com/avatars-x.jpg'}}),
   };
   setInterval(() => { if (window.sounding === url) fire(E.PLAY_PROGRESS, {relativePosition: .1}); }, 100);
   if (!fake.silent) setTimeout(() => fire(E.READY), fake.delay);
@@ -73,6 +73,7 @@ async function main() {
       test('a recording with an album: the album is the queue', async () => {
         const page = await open(browser, '#/h/E1');
         await tap(page); await wait(400);
+        assert(await page.isHidden('.sc-art'), 'no artwork: nothing, never the picture of the uploader');
         const q = await queue(page);
         assert(q.length === 12 && q[0].hymn === 'E1' && q[0].now, JSON.stringify(q));
         assert(await page.textContent('.sc-album') === 'The Triune God Has Now Become Our All', 'title');
@@ -197,6 +198,13 @@ async function main() {
         // Switch to Accounts and drill into @hymnstream -> album -> Back
         await page.click('.search-hub .seg button:nth-child(2)');
         await page.waitForSelector('.search-hub .rec-icon-sc');
+        // only the accounts of the list show their picture, the others an icon in several colours
+        const allowed = fs.readFileSync(path.join(__dirname, '..', '..', 'youtube-monitor', 'account_pictures.txt'), 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+        const accs = await page.$$eval('.search-hub .rec-list .rec-item', (l) => l.map((x) => ({handle: x.querySelector('.rec-title').textContent.slice(1),
+          picture: x.querySelector('.rec-icon').classList.contains('rec-art-wrap'), color: getComputedStyle(x.querySelector('.rec-icon')).backgroundColor})));
+        const wrong = accs.filter((a) => a.picture !== allowed.includes(a.handle));
+        assert(accs.length > 50 && !wrong.length, 'pictures: ' + JSON.stringify(wrong.slice(0, 5)));
+        assert(new Set(accs.filter((a) => !a.picture).map((a) => a.color)).size > 6, 'colours of the icons');
         const firstAcc = await page.textContent('.search-hub .rec-list .rec-title');
         assert(firstAcc === '@hymnstream', 'first account: ' + firstAcc);
         await page.click('.search-hub .rec-list .rec-row');

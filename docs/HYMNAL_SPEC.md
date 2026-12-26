@@ -592,7 +592,7 @@ not by a hymn) plays it in the app:
   recording could not be played` and the next one plays after 1.2 s, unless another is chosen or it is paused meanwhile.
 - **What SoundCloud's page can do** (Android): it runs in a frame of the app's page and cannot call the app (only the
   app's page is given the message port), and only `https` addresses of `soundcloud.com` (links) and `sndcdn.com`
-  (artwork) are taken from it.
+  (artwork) are taken from it. A recording without artwork shows none: the bar never uses the uploader's profile picture.
 - **Web app**: the same bar (`tools/web/src/soundcloud.js`) at the bottom of every screen of the app; it steps aside
   (and keeps playing) while the chord editor or the piano panel is open, and the floating jukebox dock, the
   back-to-hymn button and the toasts move up over it. It is not printed, and while a queue is open the page does not
@@ -702,7 +702,7 @@ A web build SHOULD map this onto browser history (`#/E1` style URLs) so the brow
 
 ## 9. Search / Index
 
-Opened from the toolbar search icon. One search box shared by 5 tabs (with icons); each tab remembers its own query.
+Opened from the toolbar search icon. One search box shared by 5 tabs (with icons; 12 sp text and 20 dp icons, so that all five fit on a phone); each tab remembers its own query.
 Tapping a result returns to the reader and opens the hymn (open and remember). Scrolling the list hides the
 keyboard. Tabs that can't be searched (Favorites, History): when the search box gets focus there, jump to Search.
 
@@ -730,7 +730,7 @@ albums, accounts, and tracks; `#/recordings` aliases to `#/search?tab=recordings
 
 - **Browse (empty box):** two choices, **Albums** (default) and **Accounts** (`@handle`), plus a sort toggle (**Most songs** / **A–Z**).
 - **Drill-down:** tapping an album shows its tracks (with book-coloured hymn pills) plus **Shuffle album** (default) and **In order** buttons. Tapping an account shows **Shuffle** plus its albums and any un-albumed singles; tapping an album inside an account drills one level deeper. System Back and toolbar Up pop one drill-down level before closing the search screen (Android: from search results typed inside an album or account, the first Back clears the search and returns to it).
-- **Covers:** an album row shows its SoundCloud cover and an account row its picture, loaded from SoundCloud's picture server when the row comes on screen (addresses: the `soundcloud_art` table, `database_spec.md`; no picture is bundled). Until it is there, or with no address or no network, the row keeps its album or SoundCloud icon. Android keeps the last 160 in memory; a cover that could not be reached is tried again the next time its row is shown, one the server does not have is not asked for again until the app restarts.
+- **Covers:** an album row shows its SoundCloud cover and an account row its picture, but only for the accounts listed in `tools/youtube-monitor/account_pictures.txt`: a profile picture is often a photo of a person, so any other account has a white SoundCloud icon on a colour of its own (chosen from 12 by its handle, the same in both apps). The pictures are loaded from SoundCloud's picture server when the row comes on screen (addresses: the `soundcloud_art` table, `database_spec.md`; no picture is bundled). Until it is there, or with no address or no network, the row keeps its icon. Android keeps the last 160 in memory; a cover that could not be reached is tried again the next time its row is shown, one the server does not have is not asked for again until the app restarts.
 - **Queueing:** tapping an album's quick-play or Shuffle loads the **entire album** shuffled and returns to the reader on the first track's hymn. Tapping a specific track inside an album loads the whole album starting from that track (rest shuffled). Tapping an account's quick-play or Shuffle shuffles all tracks in that account and loads them in **batches of 50**, keeping the rest in the player's pool (with **Load more** in the queue sheet and automatic append near the end of the batch).
 - **Search (typing):** live, accent-insensitive (`SearchText.norm`) search showing grouped **Albums**, **SoundCloud Accounts**, and matching **Recordings**, from everywhere, also when typed inside an album or account. Tapping a recording found plays it first, then the rest of its own album (with no album: of its account).
 

@@ -25,9 +25,13 @@
         <com.google.android.material.tabs.TabLayout
                 android:id="@+id/tabs"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="62dp"
                 android:background="@color/search_bar"
                 app:tabMode="scrollable"
+                app:tabMinWidth="0dp"
+                app:tabPaddingStart="8dp"
+                app:tabPaddingEnd="8dp"
+                app:tabTextAppearance="@style/SearchTabText"
                 app:tabGravity="center"/>
     </com.google.android.material.appbar.AppBarLayout>
     <com.lemuelinchrist.android.hymns.utils.SafeViewPager

@@ -107,6 +107,10 @@
         <item name="android:textColor">@color/set_muted</item>
         <item name="android:textSize">13.5sp</item>
     </style>
+    <!-- the search screen's tabs: small enough for all five to fit on a phone -->
+    <style name="SearchTabText" parent="TextAppearance.Design.Tab">
+        <item name="android:textSize">12sp</item>
+    </style>
     <style name="SettingsButton" parent="Widget.AppCompat.Button.Borderless">
         <item name="android:textAllCaps">false</item>
         <item name="android:textSize">14sp</item>

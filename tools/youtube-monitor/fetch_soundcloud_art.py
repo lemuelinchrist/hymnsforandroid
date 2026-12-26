@@ -6,6 +6,9 @@ Stores direct `i1.sndcdn.com` thumbnail URLs (`-t200x200.jpg` when available) in
 covers and account avatars in the Recordings browse/search screens without bundling
 images into the repository or APK.
 
+Only the accounts in `account_pictures.txt` get their picture; the row of any other account is
+removed, and the apps show a coloured icon for it.
+
 Usage (from hymnsforandroid/):
     python3 tools/youtube-monitor/fetch_soundcloud_art.py [--refresh] [--db path]
 """
@@ -23,10 +26,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 DEFAULT_DB = os.path.join(ROOT, 'app', 'src', 'main', 'assets', 'hymns.sqlite')
 
+ALLOWED = os.path.join(HERE, 'account_pictures.txt')
 OEMBED = 'https://soundcloud.com/oembed?format=json&url='
 UA = {'User-Agent': 'Mozilla/5.0'}
 PLACEHOLDER_LABEL = re.compile(r'^soundcloud(\s+\d+)?$', re.IGNORECASE)
 SC_HANDLE = re.compile(r'^https?://(?:www\.|m\.)?soundcloud\.com/([^/?#]+)/', re.IGNORECASE)
+
+
+def allowed_accounts():
+    with open(ALLOWED, encoding='utf-8') as f:
+        return {line.strip() for line in f if line.strip() and not line.startswith('#')}
 
 
 def extract_handle(url):
@@ -108,6 +117,10 @@ def main():
         'url TEXT NOT NULL, '
         'PRIMARY KEY (kind, key))'
     )
+    allowed = allowed_accounts()
+    for (handle,) in conn.execute("select key from soundcloud_art where kind = 'account'").fetchall():
+        if handle not in allowed:
+            conn.execute("delete from soundcloud_art where kind = 'account' and key = ?", (handle,))
     conn.commit()
 
     existing = set()
@@ -115,6 +128,7 @@ def main():
         existing = {(k, key) for k, key in conn.execute('select kind, key from soundcloud_art')}
 
     albums, accounts = collect_targets(conn)
+    accounts = {h: url for h, url in accounts.items() if h in allowed}
     tasks = []
     for key, url in sorted(albums.items()):
         if ('album', key) not in existing:

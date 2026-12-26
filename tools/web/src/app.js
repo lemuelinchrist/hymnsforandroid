@@ -942,14 +942,17 @@ function renderRecordingsBody(body, {query = '', mode = 'albums', sort = 'most',
   onMode, onSort, onOpenAlbum, onOpenAccount, onBack, onAfterPlay}) {
   const catalog = DB.soundCloudCatalog((code) => isShown(code));
 
-  const artIcon = (url, fallbackClass, fallbackIcon) => {
-    if (!url) return h('span', {class: 'rec-icon ' + fallbackClass}, icon(fallbackIcon));
-    const wrap = h('span', {class: 'rec-icon ' + fallbackClass + ' rec-art-wrap'});
+  const artIcon = (url, fallbackClass, fallbackIcon, style = null) => {
+    if (!url) return h('span', {class: 'rec-icon ' + fallbackClass, style}, icon(fallbackIcon));
+    const wrap = h('span', {class: 'rec-icon ' + fallbackClass + ' rec-art-wrap', style});
     const img = h('img', {class: 'rec-art', src: url, alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer'});
     img.onerror = () => { img.remove(); wrap.appendChild(icon(fallbackIcon)); };
     wrap.appendChild(img);
     return wrap;
   };
+
+  // only the accounts of tools/youtube-monitor/account_pictures.txt have a picture; the others have an icon in a colour of their own
+  const accountIcon = (acc, more = '') => artIcon(acc.artworkUrl, 'rec-icon-sc' + more, 'soundcloud', 'background:' + DB.accountColor(acc.handle));
 
   const albumRow = (alb, tokens, parentAccount) => {
     const songs = tn('{0} song', '{0} songs', alb.entries.length);
@@ -972,7 +975,7 @@ function renderRecordingsBody(body, {query = '', mode = 'albums', sort = 'most',
     const sub = acc.albums.length ? tn('{0} album', '{0} albums', acc.albums.length) + ' · ' + songs : songs;
     return h('li', {class: 'rec-item'},
       h('button', {type: 'button', class: 'rec-row', onclick: () => onOpenAccount(acc)},
-        artIcon(acc.artworkUrl, 'rec-icon-sc', 'soundcloud'),
+        accountIcon(acc),
         h('span', {class: 'rec-text'},
           h('span', {class: 'rec-title'}, tokens.length ? highlight(acc.displayName, tokens) : acc.displayName),
           h('span', {class: 'rec-sub'}, sub))),
@@ -1070,7 +1073,7 @@ function renderRecordingsBody(body, {query = '', mode = 'albums', sort = 'most',
       const header = h('section', {class: 'card rec-drill'},
         h('div', {class: 'rec-drill-top'},
           h('button', {type: 'button', class: 'icon-btn rec-back', 'aria-label': tr('Back'), onclick: onBack}, icon('prev')),
-          acc.artworkUrl ? artIcon(acc.artworkUrl, 'rec-icon-sc rec-drill-art', 'soundcloud') : null,
+          accountIcon(acc, ' rec-drill-art'),
           h('div', {class: 'rec-drill-info'}, h('h1', null, acc.displayName), h('p', {class: 'muted small'}, sub))),
         h('div', {class: 'rec-actions'},
           h('button', {type: 'button', class: 'rec-btn primary', onclick: () => playAccountFromCatalog(acc, {onStart: onAfterPlay})},

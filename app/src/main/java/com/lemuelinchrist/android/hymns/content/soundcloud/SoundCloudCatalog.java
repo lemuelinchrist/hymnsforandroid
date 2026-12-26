@@ -131,6 +131,11 @@ public final class SoundCloudCatalog {
         }
     }
 
+    /** White shows well on each of these, in light and dark. */
+    private static final int[] ACCOUNT_COLORS = {
+            0xFFC62828, 0xFFAD1457, 0xFF7B1FA2, 0xFF512DA8, 0xFF303F9F, 0xFF1565C0,
+            0xFF00758A, 0xFF00796B, 0xFF2E7D32, 0xFF827717, 0xFFBF5300, 0xFF6D4C41};
+
     /** A SoundCloud account handle (e.g. {@code hymnstream}), with its albums and any un-albumed singles. */
     public static final class Account {
         public final String handle;
@@ -157,6 +162,11 @@ public final class SoundCloudCatalog {
 
         public String displayName() {
             return "@" + handle;
+        }
+
+        /** The colour of the account's icon: always the same one for an account, and the same as in the web app (db.js accountColor). */
+        public int color() {
+            return ACCOUNT_COLORS[(handle.hashCode() & 0x7fffffff) % ACCOUNT_COLORS.length];
         }
 
         public int trackCount() {

@@ -171,7 +171,7 @@ Populated by `tools/tune-sheets/populate_hymn_tunes.py --write` from `tools/tune
 
 ### `soundcloud_art`
 
-The addresses of the SoundCloud covers in the Recordings list (`HYMNAL_SPEC.md` §9.1.2); the pictures themselves are not stored. Primary key `(kind, key)`. An album or account without a row shows an icon.
+The addresses of the SoundCloud covers in the Recordings list (`HYMNAL_SPEC.md` §9.1.2); the pictures themselves are not stored. Primary key `(kind, key)`. An album or account without a row shows an icon. Only the accounts in `tools/youtube-monitor/account_pictures.txt` have a row (the script removes the others).
 
 | Column | Type | Description |
 |---|---|---|

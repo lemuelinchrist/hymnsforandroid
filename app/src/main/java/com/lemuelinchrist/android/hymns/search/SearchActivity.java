@@ -10,6 +10,7 @@ import android.text.InputType;
 import android.util.Log;
 import android.view.*;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.ImageView;
 import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.ActionBar;
@@ -33,6 +34,7 @@ import com.lemuelinchrist.android.hymns.search.fragments.*;
 
 public class SearchActivity extends AppCompatActivity  {
 
+    private static final int TAB_ICON_DP = 20;
     /** Intent extra: words to search for as soon as the screen opens (on the Search tab, in all books). */
     public static final String EXTRA_QUERY = "query";
     /** Intent extra, with the query: the one column of the search table ("music", "people") to look in. */
@@ -107,8 +109,9 @@ public class SearchActivity extends AppCompatActivity  {
         tabLayout.setupWithViewPager(mViewPager);
         // Set Icons
         for(int position = 0; position < mSearchTabsPagerAdapter.getCount(); position++) {
-            tabLayout.getTabAt(position).setIcon(mSearchTabsPagerAdapter.getTab(position).getIcon());
-
+            TabLayout.Tab tab = tabLayout.getTabAt(position);
+            tab.setIcon(mSearchTabsPagerAdapter.getTab(position).getIcon());
+            setIconSize(tab.view, Math.round(TAB_ICON_DP * getResources().getDisplayMetrics().density));
         }
 
 
@@ -288,6 +291,17 @@ public class SearchActivity extends AppCompatActivity  {
 
 
         return true;
+    }
+
+    /** TabLayout has no attribute for the size of a tab's icon (24 dp). */
+    private static void setIconSize(ViewGroup tab, int size) {
+        for (int i = 0; i < tab.getChildCount(); i++) {
+            View child = tab.getChildAt(i);
+            if (!(child instanceof ImageView)) continue;
+            ViewGroup.LayoutParams params = child.getLayoutParams();
+            params.width = params.height = size;
+            child.setLayoutParams(params);
+        }
     }
 
     private void goToSearchTabIfNotSearchable() {

@@ -52,7 +52,7 @@
       if (!s) return;
       const user = s.user || {};
       tell('sound', {title: s.title || '', url: s.permalink_url || '', user: user.username || '',
-        userUrl: user.permalink_url || '', artwork: s.artwork_url || user.avatar_url || ''});
+        userUrl: user.permalink_url || '', artwork: s.artwork_url || ''});   // never the uploader's own picture, often a photo of a person
     });
   }
 
