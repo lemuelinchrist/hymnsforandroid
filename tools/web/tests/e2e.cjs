@@ -1268,6 +1268,27 @@ async function search(page, text) {
       const t = await phone.page.evaluate(() => document.querySelector('.hymn-id').innerText.replace(/\s+/g, ''));
       assert(t === 'E8', 'shows ' + t);
     });
+    await test('narrow phones: the whole hymn number is shown, and all five search tabs', async () => {
+      for (const width of [320, 360, 375, 390]) {
+        const q = await newPage(browser, {viewport: {width, height: 700}, hasTouch: true, isMobile: true});
+        for (const id of ['NS10061', 'E1340', 'FRY123', 'E8']) {
+          await open(q.page, '#/h/' + id);
+          await q.page.waitForFunction((x) => (document.querySelector('.hymn-id') || {}).innerText?.replace(/\s+/g, '') === x, id);
+          const r = await q.page.evaluate(() => {
+            const a = document.querySelector('.hymn-id'), n = a.querySelector('.num').getBoundingClientRect(), b = a.getBoundingClientRect(), card = document.querySelector('.hymn-head').getBoundingClientRect();
+            const others = [...document.querySelectorAll('.hymn-nav > :not(.hymn-id)')].map((x) => x.getBoundingClientRect()).filter((x) => x.width);
+            const over = others.some((x) => x.left < n.right - 1 && x.right > n.left + 1 && x.top < n.bottom - 1 && x.bottom > n.top + 1);
+            return {cut: n.right > b.right + 1 || others.some((x) => x.right > card.right + 1), over, page: document.documentElement.scrollWidth - innerWidth};
+          });
+          assert(!r.cut && !r.over && r.page <= 0, width + ' px ' + id + ': ' + JSON.stringify(r));
+        }
+        await open(q.page, '#/search');
+        await q.page.waitForSelector('.hub-tab');
+        const right = await q.page.evaluate(() => Math.max(...[...document.querySelectorAll('.hub-tab')].map((x) => x.getBoundingClientRect().right)));
+        assert(right <= width + 1, width + ' px: the last tab ends at ' + Math.round(right));
+        await q.ctx.close();
+      }
+    });
     await test('phone: a hymn with short lines has its lyrics block in the middle', async () => {
       await open(phone.page, '#/h/J55');
       const r = await phone.page.evaluate(() => { const b = document.querySelector('.lyrics').getBoundingClientRect(); return [b.left, innerWidth - b.right]; });

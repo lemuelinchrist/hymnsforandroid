@@ -134,10 +134,18 @@ public class RecordingsTabFragment extends TabFragment implements RecordingsAdap
         root.addView(drillHeader);
 
         adapter = new RecordingsAdapter(container.getContext(), this);
+        if (getUserVisibleHint()) adapter.loadPictures();
         View list = super.onCreateView(inflater, container, savedInstanceState);
         root.addView(list, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         setAdapter(adapter);
         return root;
+    }
+
+    /** The pager tells whether this tab is the one shown. */
+    @Override
+    public void setUserVisibleHint(boolean visible) {
+        super.setUserVisibleHint(visible);
+        if (visible && adapter != null) adapter.loadPictures();
     }
 
     @Override

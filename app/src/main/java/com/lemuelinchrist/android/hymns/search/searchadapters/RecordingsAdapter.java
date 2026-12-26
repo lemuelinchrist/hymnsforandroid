@@ -67,6 +67,8 @@ public class RecordingsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHol
     private static final Map<String, Set<CollectionHolder>> WAITING = new HashMap<>();
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
 
+    private boolean picturesWanted;
+
     public interface Listener {
         void onOpenAlbum(SoundCloudCatalog.Album album);
 
@@ -212,13 +214,24 @@ public class RecordingsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHol
         }
     }
 
+    /** Covers are only asked for once the tab is seen: the pager also makes it when the reader is on the tab beside it. */
+    public void loadPictures() {
+        if (picturesWanted) return;
+        picturesWanted = true;
+        notifyDataSetChanged();
+    }
+
+    public boolean loadsPictures() {
+        return picturesWanted;
+    }
+
     /** Shows the row's cover, or its icon until the cover is there. A cover that could not be reached is tried again the next time a row needs it. */
     private void bindArtwork(CollectionHolder h, String url) {
         h.art.setTag(url);
         boolean wanted = url != null && !url.isEmpty() && !NO_PICTURE.contains(url);
         Bitmap cached = wanted ? ART_CACHE.get(url) : null;
         showArtwork(h, cached);
-        if (!wanted || cached != null) return;
+        if (!wanted || cached != null || !picturesWanted) return;
         Set<CollectionHolder> waiting = WAITING.get(url);
         if (waiting != null) {   // already loading
             waiting.add(h);

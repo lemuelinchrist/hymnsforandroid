@@ -251,6 +251,7 @@ public final class SoundCloudPlayer {
         handler.removeCallbacks(skip);
         if (saidOffline()) {   // the bar stays on the recording it has, which may still play to its end
             wanted = playing;
+            loading = false;   // else the notification and the locks stay for a recording that never comes
             changed();
             return;
         }

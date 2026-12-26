@@ -19,6 +19,7 @@ import com.lemuelinchrist.android.hymns.content.soundcloud.SoundCloudCatalog;
 import com.lemuelinchrist.android.hymns.content.soundcloud.SoundCloudPlayer;
 import com.lemuelinchrist.android.hymns.dao.HymnsDao;
 import com.lemuelinchrist.android.hymns.search.fragments.RecordingsTabFragment;
+import com.lemuelinchrist.android.hymns.search.searchadapters.RecordingsAdapter;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -85,6 +86,20 @@ public class RecordingsTabTest {
     private SoundCloudCatalog.Entry outside(SoundCloudCatalog.Album album) {
         for (SoundCloudCatalog.Entry e : catalog.getEntries()) if (!e.albumKey.isEmpty() && !e.albumKey.equals(album.key)) return e;
         throw new AssertionError("no other album");
+    }
+
+    @Test
+    public void coversAreOnlyAskedForOnceTheTabIsSeen() throws InterruptedException {
+        SearchActivity other = Robolectric.buildActivity(SearchActivity.class).setup().get();
+        ViewPager pager = other.findViewById(R.id.viewpager);
+        pager.setCurrentItem(2, false);   // Favorites: the pager makes the Recordings tab beside it
+        ShadowLooper.idleMainLooper();
+        RecordingsTabFragment beside = (RecordingsTabFragment) pager.getAdapter().instantiateItem(pager, 3);
+        RecyclerView list = beside.getView().findViewById(R.id.indexView);
+        assertFalse(((RecordingsAdapter) list.getAdapter()).loadsPictures());
+        pager.setCurrentItem(3, false);
+        ShadowLooper.idleMainLooper();
+        assertTrue(((RecordingsAdapter) list.getAdapter()).loadsPictures());
     }
 
     @Test

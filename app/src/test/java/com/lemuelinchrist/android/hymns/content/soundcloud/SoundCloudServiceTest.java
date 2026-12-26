@@ -71,6 +71,16 @@ public class SoundCloudServiceTest {
     }
 
     @Test
+    public void nextWithNoNetworkDoesNotWaitForever() {
+        assertTrue("the first one loads", player.isSounding());
+        ConnectivityManager cm = (ConnectivityManager) ApplicationProvider.getApplicationContext().getSystemService(Context.CONNECTIVITY_SERVICE);
+        Shadows.shadowOf(cm).setNetworkCapabilities(cm.getActiveNetwork(), ShadowNetworkCapabilities.newInstance());
+        player.next();
+        assertFalse("nothing is on its way", player.isSounding());
+        assertEquals(List.of("Play", "Next", "Close the player"), buttons());
+    }
+
+    @Test
     public void nextAfterAPausePlays() {
         player.pause();
         assertEquals(List.of("Play", "Next", "Close the player"), buttons());

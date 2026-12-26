@@ -363,7 +363,10 @@ body:not(.ready) .topbar .searchbox, body:not(.ready) .hymnal-btn { visibility: 
   .sheet { font-size: 14px; }
   .hero { padding-top: 12px; }
   .hymn-nav .print { display: none; }
-  .hymn-id { overflow: hidden; gap: 3px; }
+  .hymn-nav { flex-wrap: wrap; gap: 4px 1px; }   /* the number is never cut (NS 1006 is another hymn): the buttons go under it first */
+  .hymn-nav .grow { display: none; }
+  .hymn-nav .action-pill { margin-left: auto; }
+  .hymn-id { flex: none; gap: 3px; }
   .hymn-id .hymnal { display: none; }   /* phones: the hymnal shows in the top bar and the language row */
   .hymn-id .hcode { display: inline; color: var(--g); font: 700 20px var(--ui); letter-spacing: .02em; }   /* but its code stays beside the number: CS258 */
 }
@@ -766,6 +769,10 @@ body.editing-chords .sc-player, body.piano-open .sc-player, body.piano-peek .sc-
 @media (max-width: 600px) {
   .hub-tabs { margin: -4px calc(var(--gutter) * -1) 0; border-radius: 0; border-left: 0; border-right: 0; padding: 2px 4px 0; }
   .hub-tab { flex-direction: column; gap: 2px; padding: 8px 8px 9px; font-size: 11.5px; }
+}
+@media (max-width: 374px) {
+  .hub-tabs { padding: 2px 0 0; gap: 0; }
+  .hub-tab { padding: 8px 3px 9px; font-size: 10.5px; }
 }
 /* a phone held upright: the credit line has a row of its own under the buttons, so the artist is not cut */
 @media (max-width: 559px) {

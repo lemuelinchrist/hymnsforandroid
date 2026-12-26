@@ -595,7 +595,8 @@ export function soundCloudCatalog(shown = () => true) {
         url, hymns: [], books: new Set(), title,
         firstLine: (x.firstLine || '').trim(),
         album, rawArtist, displayArtist, account,
-        albumKey: album ? album + '::' + displayArtist : '',
+        // by the artist, else the account: a label may name a tune ("Loving the Lord (Sweet Hour)") and would split the album
+        albumKey: album ? album + '::' + (rawArtist || '@' + account) : '',
       };
       byUrl.set(url, e);
     }
@@ -617,7 +618,7 @@ export function soundCloudCatalog(shown = () => true) {
     if (e.albumKey) {
       let a = albumMap.get(e.albumKey);
       if (!a) {
-        a = {key: e.albumKey, name: e.album, displayArtist: e.displayArtist, rawArtist: e.rawArtist, account: e.account, artworkUrl: albumArt.get(e.albumKey) || '', entries: [], books: new Set()};
+        a = {key: e.albumKey, name: e.album, rawArtist: e.rawArtist, account: e.account, entries: [], books: new Set()};
         albumMap.set(e.albumKey, a);
       }
       a.entries.push(e);
@@ -643,6 +644,10 @@ export function soundCloudCatalog(shown = () => true) {
   for (const a of albumMap.values()) {
     a.entries.sort(byHymn);
     a.books = [...a.books];
+    const labels = new Map();   // what most of its recordings are labelled with; the first of equals
+    for (const e of a.entries) labels.set(e.displayArtist, (labels.get(e.displayArtist) || 0) + 1);
+    a.displayArtist = [...labels].reduce((x, y) => (y[1] > x[1] ? y : x))[0];
+    a.artworkUrl = albumArt.get(a.name + '::' + a.displayArtist) || '';
     a.normName = norm(a.name);
     a.normSearch = norm(a.name + ' ' + a.displayArtist + ' ' + a.account);
     a.toTracks = () => a.entries.map((e) => e.toTrack());

@@ -42,7 +42,7 @@ async function test(name, fn) {
 function assert(cond, msg) { if (!cond) throw new Error(msg); }
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function open(browser, hash, {api = FAKE_API, before} = {}) {
+async function open(browser, hash, {api = FAKE_API, before, ready = '.links-card a[href*="soundcloud.com/"]:not([href*="/search"])'} = {}) {
   const ctx = await browser.newContext({viewport: {width: 1000, height: 800}, serviceWorkers: 'block'});
   const page = await ctx.newPage();
   if (api !== null) {
@@ -52,7 +52,7 @@ async function open(browser, hash, {api = FAKE_API, before} = {}) {
   }
   if (before) await page.addInitScript(before);
   await page.goto(BASE + hash);
-  await page.waitForSelector('.links-card a[href*="soundcloud.com/"]:not([href*="/search"])', {timeout: 30000});
+  await page.waitForSelector(ready, {timeout: 30000});
   await page.evaluate(() => import('./db.js').then((m) => m.whenFull()));   // the queue needs every hymn's links
   return page;
 }
@@ -235,6 +235,24 @@ async function main() {
         await page.click('.sc-more'); await wait(150);
         assert((await page.textContent('.sc-count')).trim() === `100 / ${total}`, 'after load more: ' + await page.textContent('.sc-count'));
         assert((await queue(page)).length === 100, 'loaded 100');
+      }),
+      test('phone: after Recordings the search box has the number pad again', async () => {
+        const ctx = await browser.newContext({viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true, serviceWorkers: 'block'});
+        const page = await ctx.newPage();
+        const mode = () => page.$eval('#q', (q) => q.inputMode);
+        await page.goto(BASE + '#/search?tab=recordings');
+        await page.waitForSelector('.search-hub .rec-row', {timeout: 30000});
+        assert(await mode() === 'search', 'letters in Recordings: ' + await mode());
+        await page.evaluate(() => { location.hash = '#/h/E1'; });
+        await page.waitForSelector('.links-card', {timeout: 30000});
+        assert(await mode() === 'numeric', 'numbers on the hymn: ' + await mode());
+        await ctx.close();
+      }),
+      test('an album is listed once, whatever tune a label names', async () => {
+        const page = await open(browser, '#/search?tab=recordings', {ready: '.search-hub .rec-row'});
+        const names = await page.$$eval('.search-hub .rec-item', (l) => l.map((x) => x.querySelector('.rec-title').textContent + ' | ' + x.querySelector('.rec-sub').textContent));
+        const light = names.filter((n) => n.startsWith('And the Light Shines (Remastered'));
+        assert(light.length === 1 && light[0].includes('18 songs'), JSON.stringify(light));
       }),
       test('the player closed while SoundCloud still loads: the reader stays where they are', async () => {
         const page = await open(browser, '#/h/E1');

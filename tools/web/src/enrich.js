@@ -87,6 +87,27 @@ export function formatChord(c, fifths) {
   return out;
 }
 
+// The chords of a bar with the names the sheet writes: A♭ stays A♭ in C major, where the table of the key says G♯. A chord
+// that did not change keeps its text; of a changed one, the root and the bass keep their names.
+function asWritten(row, orig) {
+  return row.map(([t, text]) => {
+    const c = parseChord(text);
+    if (!c) return [t, text];
+    const near = orig.map(([at, x]) => ({at, x, c: parseChord(x), m: CHORD_RE.exec((x || '').trim().replace(/\s+/g, ''))}))
+      .filter((o) => o.c).sort((a, z) => Math.abs(a.at - t) - Math.abs(z.at - t));
+    const same = near.find((o) => sameChord(o.c, c));
+    if (same) return [t, same.x];
+    const [, letter, sign, , bassLetter, bassSign] = CHORD_RE.exec(text);
+    const root = near.find((o) => o.c.root === c.root);
+    let out = (root ? root.m[1] + root.m[2] : letter + sign) + c.qual;
+    if (c.bass != null) {
+      const bass = near.find((o) => o.c.bass === c.bass), asRoot = near.find((o) => o.c.root === c.bass);
+      out += '/' + (bass ? bass.m[4] + bass.m[5] : asRoot ? asRoot.m[1] + asRoot.m[2] : bassLetter + bassSign);
+    }
+    return [t, out];
+  });
+}
+
 const effBass = (c) => (c.bass == null ? c.root : c.bass);
 const sameChord = (a, b) => a && b && a.root === b.root && a.qual === b.qual && a.bass === b.bass;
 const bassStep = (b1, b2) => { const d = mod12(b2 - b1); return d === 1 || d === 2 || d === 10 || d === 11; };
@@ -558,7 +579,7 @@ export function enrichBars(bars, skip) {
   // Emit only bars that differ from the input Medium chords
   for (let i = 0; i < n; i++) {
     if (skip.has(i)) continue;
-    const o = orig[i], w = work[i];
+    const o = orig[i], w = asWritten(work[i], o);
     if (w.length !== o.length || w.some(([t, x], k) => x !== o[k][1] || Math.abs(t - o[k][0]) > 1e-6)) out[i] = w;
   }
   return out;

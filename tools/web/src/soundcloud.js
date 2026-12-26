@@ -49,6 +49,7 @@ export function pause() {
 // It sounds though it was paused: SoundCloud's player does not hear a pause while a recording is just starting, so it is
 // paused again. Not when it was started in SoundCloud's own player, which takes the queue being open.
 function pausedAgain() {
+  if (!widget) return true;   // closed meanwhile
   if (wanted || (open && Date.now() - pausedAt > 1500)) return false;
   widget.pause();
   return true;

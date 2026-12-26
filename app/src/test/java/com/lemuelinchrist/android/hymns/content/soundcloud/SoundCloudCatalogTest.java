@@ -107,6 +107,19 @@ public class SoundCloudCatalogTest {
     }
 
     @Test
+    public void aLabelThatNamesATuneDoesNotSplitTheAlbum() {
+        List<SoundCloudCatalog.Row> rows = Arrays.asList(
+                new SoundCloudCatalog.Row("E1", "https://soundcloud.com/acct1/a", "Light", "", "Group (Sweet Hour)", "Song A", "Line A", "E"),
+                new SoundCloudCatalog.Row("E2", "https://soundcloud.com/acct1/b", "Light", "", "Group", "Song B", "Line B", "E"),
+                new SoundCloudCatalog.Row("E3", "https://soundcloud.com/acct1/c", "Light", "", "Group", "Song C", "Line C", "E"),
+                new SoundCloudCatalog.Row("E4", "https://soundcloud.com/acct2/d", "Light", "", "Group", "Song D", "Line D", "E"));
+        List<SoundCloudCatalog.Album> albums = SoundCloudCatalog.build(rows, Collections.emptySet()).getAlbums(SoundCloudCatalog.SortOrder.MOST_SONGS);
+        assertEquals("one album for each account", 2, albums.size());
+        assertEquals(3, albums.get(0).trackCount());
+        assertEquals("Group", albums.get(0).displayArtist);
+    }
+
+    @Test
     public void onlyTheListedAccountsHaveAPicture() throws Exception {
         Set<String> allowed = new HashSet<>();
         for (String line : Files.readAllLines(new File("../tools/youtube-monitor/account_pictures.txt").toPath())) {

@@ -53,6 +53,7 @@ function readLeadSheet(xml) {
   return {bars, staticHard};
 }
 
+const ROOT = /^[A-G][♯#♭b]?/, respelled = new Set();
 const fmt = (cs) => cs.map(([t, c]) => `${t}:${c}`).join(', ') || '·';
 
 const args = process.argv.slice(2);
@@ -136,6 +137,15 @@ for (const f of files) {
     for (const [, txt] of row) if (!M.chordInfo(txt)) badSymbols.add(`${f}:${txt}`);
   }
 
+  // The sheet's own chords keep the names it writes (A♭ in C major, not the G♯ of the key's table)
+  data.bars.forEach((b, i) => {
+    if (!plan[i]) return;
+    for (const [, txt] of plan[i]) {
+      const c = parseChord(txt), root = b.chords.filter(([, x]) => (parseChord(x) || {}).root === c.root).map(([, x]) => ROOT.exec(x)[0]);
+      if (root.length && !root.includes(ROOT.exec(txt)[0])) respelled.add(`${f} bar ${i + 1}: ${root[0]} -> ${txt}`);
+    }
+  });
+
   // Final cadence check
   const mLast = [...data.bars].reverse().find((b) => b.chords.length);
   const lLast = [...live].reverse().find((r) => r.length);
@@ -167,3 +177,4 @@ console.log(`NS/CH/BF clashes (>=1.5): Medium=${medClashes}  StaticHard=${static
 console.log(`Exact bar match (LiveHard == StaticHard across NS/CH/BF): ${exactMatchBars}/${totalStaticBars} (${(100 * exactMatchBars / totalStaticBars).toFixed(1)}%)`);
 check('0 unparsed chord symbols across entire corpus', badSymbols.size === 0);
 check('0 added final-cadence slash chords', slashEnds === 0);
+check('0 of the sheets\' own chords respelled ' + [...respelled].slice(0, 5).join('; '), respelled.size === 0);

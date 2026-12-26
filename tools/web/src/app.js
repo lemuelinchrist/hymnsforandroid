@@ -397,7 +397,10 @@ async function render() {
   if (screen !== 'search' && screen !== 'recordings') {
     $('#q').value = '';
     searchFromHymn = null;
-    if (window.matchMedia('(pointer: coarse)').matches) $('#kbToggle').hidden = false;
+    if (window.matchMedia('(pointer: coarse)').matches) {
+      $('#kbToggle').hidden = false;
+      $('#q').inputMode = chosenKeyboard();   // Recordings had the letters
+    }
   }
   shownDepth = depth();
   $('#backBtn').hidden = !screen || shownDepth === 0;
@@ -632,8 +635,7 @@ async function searchScreen(view, q, seq) {
   }
   updateSearchPlaceholder();
   if (window.matchMedia('(pointer: coarse)').matches) {
-    $('#q').inputMode = activeTab === 'recordings' ? 'search'
-      : (store.get('keyboard', 'numbers') === 'numbers' ? 'numeric' : 'search');
+    $('#q').inputMode = activeTab === 'recordings' ? 'search' : chosenKeyboard();
     $('#kbToggle').hidden = activeTab === 'recordings';
   }
 
@@ -2320,13 +2322,14 @@ function setupSearch() {
 
 // On touch screens the box opens the number pad first, as hymns are called by number in meetings; the 123 / ABC
 // button switches to the letters (the iPhone number pad has no key for that), and the choice is remembered.
+const chosenKeyboard = () => (store.get('keyboard', 'numbers') === 'numbers' ? 'numeric' : 'search');
 function setupKeyboardToggle(q) {
   if (!window.matchMedia('(pointer: coarse)').matches) return;
   const btn = $('#kbToggle');
   let wasFocused = false;
   const show = () => {
     const numbers = store.get('keyboard', 'numbers') === 'numbers';
-    q.inputMode = numbers ? 'numeric' : 'search';
+    q.inputMode = chosenKeyboard();
     btn.textContent = numbers ? 'ABC' : '123';   // like the iPhone's own key: what it switches to
     btn.setAttribute('aria-label', numbers ? tr('Type letters') : tr('Type numbers'));
   };

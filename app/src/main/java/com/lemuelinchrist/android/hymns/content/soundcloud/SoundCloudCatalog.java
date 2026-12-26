@@ -270,7 +270,7 @@ public final class SoundCloudCatalog {
                 if (list == null) {
                     list = new ArrayList<>();
                     albumEntries.put(e.albumKey, list);
-                    albumMeta.put(e.albumKey, new String[]{e.album, e.displayArtist, e.rawArtist, e.account});
+                    albumMeta.put(e.albumKey, new String[]{e.album, e.rawArtist, e.account});
                 }
                 list.add(e);
             }
@@ -293,8 +293,9 @@ public final class SoundCloudCatalog {
             Set<String> books = new LinkedHashSet<>();
             for (Entry e : list) books.addAll(e.books);
             String[] meta = albumMeta.get(key);
-            String artKey = meta[0] + "::" + meta[1];
-            Album album = new Album(key, meta[0], meta[1], meta[2], meta[3],
+            String shownArtist = mostCommonArtist(list);
+            String artKey = meta[0] + "::" + shownArtist;
+            Album album = new Album(key, meta[0], shownArtist, meta[1], meta[2],
                     safeAlbumArt.get(artKey), list, new ArrayList<>(books));
             albumList.add(album);
             builtAlbums.put(key, album);
@@ -325,6 +326,21 @@ public final class SoundCloudCatalog {
         }
 
         return new SoundCloudCatalog(allEntries, albumList, accountList);
+    }
+
+    /** What most of an album's recordings are labelled with; the first of equals. */
+    private static String mostCommonArtist(List<Entry> entries) {
+        Map<String, Integer> counts = new LinkedHashMap<>();
+        for (Entry e : entries) counts.merge(e.displayArtist, 1, Integer::sum);
+        String best = "";
+        int most = 0;
+        for (Map.Entry<String, Integer> c : counts.entrySet()) {
+            if (c.getValue() > most) {
+                best = c.getKey();
+                most = c.getValue();
+            }
+        }
+        return best;
     }
 
     public List<Entry> getEntries() {
@@ -456,7 +472,9 @@ public final class SoundCloudCatalog {
             String displayArtist = !rawArtist.isEmpty() ? rawArtist
                     : !label.isEmpty() ? label
                     : !account.isEmpty() ? "@" + account : "";
-            String albumKey = album.isEmpty() ? "" : (album + "\u0000" + displayArtist);
+            // by the artist, else the account: a label may name a tune ("Loving the Lord (Sweet Hour)") and would split the album
+            String owner = !rawArtist.isEmpty() ? rawArtist : "@" + account;
+            String albumKey = album.isEmpty() ? "" : (album + "\u0000" + owner);
             return new Entry(url, new ArrayList<>(hymns), new ArrayList<>(books),
                     title, firstLine, album, rawArtist, displayArtist, account, albumKey);
         }
