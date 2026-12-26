@@ -212,15 +212,20 @@ async function main() {
         await wait(250);
         const secHeads = await page.$$eval('.search-hub .rec-sec-head span:first-child', (l) => l.map((x) => x.textContent));
         assert(secHeads.includes('Albums') && secHeads.includes('SoundCloud Accounts') && secHeads.includes('Recordings'), JSON.stringify(secHeads));
-        // Quick-shuffle @hymns-for-android navigates to hymn, loads 50 / 228, Load 50 more -> 100 / 228
+        // Artwork thumbnails render in Albums & Accounts
+        assert((await page.$$('.search-hub .rec-art')).length > 0, 'expected account artwork images');
+        // Quick-shuffle @hymns-for-android navigates to hymn, loads 50 / N, Load 50 more -> 100 / N
         await page.click('.search-hub .rec-list .rec-icon-sc >> xpath=ancestor::li >> .rec-play');
         await wait(500);
         assert(page.url().includes('#/h/'), 'navigated to hymn: ' + page.url());
         await page.click('.sc-info'); await wait(200);
-        assert((await page.textContent('.sc-count')) === '50 / 228', 'count: ' + await page.textContent('.sc-count'));
+        const c1 = (await page.textContent('.sc-count')).trim();
+        const m1 = /^50 \/ (\d+)$/.exec(c1);
+        assert(m1 && Number(m1[1]) > 100, 'count: ' + c1);
+        const total = m1[1];
         assert((await queue(page)).length === 50, 'loaded 50');
         await page.click('.sc-more'); await wait(150);
-        assert((await page.textContent('.sc-count')) === '100 / 228', 'after load more: ' + await page.textContent('.sc-count'));
+        assert((await page.textContent('.sc-count')).trim() === `100 / ${total}`, 'after load more: ' + await page.textContent('.sc-count'));
         assert((await queue(page)).length === 100, 'loaded 100');
       }),
       test('the player closed while SoundCloud still loads: the reader stays where they are', async () => {

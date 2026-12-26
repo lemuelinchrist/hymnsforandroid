@@ -942,12 +942,21 @@ function renderRecordingsBody(body, {query = '', mode = 'albums', sort = 'most',
   onMode, onSort, onOpenAlbum, onOpenAccount, onBack, onAfterPlay}) {
   const catalog = DB.soundCloudCatalog((code) => isShown(code));
 
+  const artIcon = (url, fallbackClass, fallbackIcon) => {
+    if (!url) return h('span', {class: 'rec-icon ' + fallbackClass}, icon(fallbackIcon));
+    const wrap = h('span', {class: 'rec-icon ' + fallbackClass + ' rec-art-wrap'});
+    const img = h('img', {class: 'rec-art', src: url, alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer'});
+    img.onerror = () => { img.remove(); wrap.appendChild(icon(fallbackIcon)); };
+    wrap.appendChild(img);
+    return wrap;
+  };
+
   const albumRow = (alb, tokens, parentAccount) => {
     const songs = tn('{0} song', '{0} songs', alb.entries.length);
     const sub = alb.displayArtist ? alb.displayArtist + ' · ' + songs : songs;
     return h('li', {class: 'rec-item'},
       h('button', {type: 'button', class: 'rec-row', onclick: () => onOpenAlbum(alb, parentAccount)},
-        h('span', {class: 'rec-icon rec-icon-album'}, icon('album')),
+        artIcon(alb.artworkUrl, 'rec-icon-album', 'album'),
         h('span', {class: 'rec-text'},
           h('span', {class: 'rec-title'}, tokens.length ? highlight(alb.name, tokens) : alb.name),
           h('span', {class: 'rec-sub'}, tokens.length ? highlight(sub, tokens) : sub))),
@@ -963,7 +972,7 @@ function renderRecordingsBody(body, {query = '', mode = 'albums', sort = 'most',
     const sub = acc.albums.length ? tn('{0} album', '{0} albums', acc.albums.length) + ' · ' + songs : songs;
     return h('li', {class: 'rec-item'},
       h('button', {type: 'button', class: 'rec-row', onclick: () => onOpenAccount(acc)},
-        h('span', {class: 'rec-icon rec-icon-sc'}, icon('soundcloud')),
+        artIcon(acc.artworkUrl, 'rec-icon-sc', 'soundcloud'),
         h('span', {class: 'rec-text'},
           h('span', {class: 'rec-title'}, tokens.length ? highlight(acc.displayName, tokens) : acc.displayName),
           h('span', {class: 'rec-sub'}, sub))),
@@ -1033,6 +1042,7 @@ function renderRecordingsBody(body, {query = '', mode = 'albums', sort = 'most',
       const header = h('section', {class: 'card rec-drill'},
         h('div', {class: 'rec-drill-top'},
           h('button', {type: 'button', class: 'icon-btn rec-back', 'aria-label': tr('Back'), onclick: onBack}, icon('prev')),
+          alb.artworkUrl ? artIcon(alb.artworkUrl, 'rec-icon-album rec-drill-art', 'album') : null,
           h('div', {class: 'rec-drill-info'}, h('h1', null, alb.name), h('p', {class: 'muted small'}, sub))),
         h('div', {class: 'rec-actions'},
           h('button', {type: 'button', class: 'rec-btn primary', onclick: () => playAlbumFromCatalog(alb, {shuffle: true, onStart: onAfterPlay})},
@@ -1060,6 +1070,7 @@ function renderRecordingsBody(body, {query = '', mode = 'albums', sort = 'most',
       const header = h('section', {class: 'card rec-drill'},
         h('div', {class: 'rec-drill-top'},
           h('button', {type: 'button', class: 'icon-btn rec-back', 'aria-label': tr('Back'), onclick: onBack}, icon('prev')),
+          acc.artworkUrl ? artIcon(acc.artworkUrl, 'rec-icon-sc rec-drill-art', 'soundcloud') : null,
           h('div', {class: 'rec-drill-info'}, h('h1', null, acc.displayName), h('p', {class: 'muted small'}, sub))),
         h('div', {class: 'rec-actions'},
           h('button', {type: 'button', class: 'rec-btn primary', onclick: () => playAccountFromCatalog(acc, {onStart: onAfterPlay})},

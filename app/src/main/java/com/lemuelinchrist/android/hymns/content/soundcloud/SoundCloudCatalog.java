@@ -100,18 +100,20 @@ public final class SoundCloudCatalog {
         public final String displayArtist;
         public final String rawArtist;
         public final String account;
+        public final String artworkUrl;
         public final List<Entry> entries;
         public final List<String> books;
         final String normName;
         final String normSearch;
 
         Album(String key, String name, String displayArtist, String rawArtist, String account,
-              List<Entry> entries, List<String> books) {
+              String artworkUrl, List<Entry> entries, List<String> books) {
             this.key = key;
             this.name = name;
             this.displayArtist = displayArtist;
             this.rawArtist = rawArtist;
             this.account = account;
+            this.artworkUrl = artworkUrl == null ? "" : artworkUrl;
             this.entries = Collections.unmodifiableList(entries);
             this.books = Collections.unmodifiableList(books);
             this.normName = SearchText.norm(name);
@@ -132,6 +134,7 @@ public final class SoundCloudCatalog {
     /** A SoundCloud account handle (e.g. {@code hymnstream}), with its albums and any un-albumed singles. */
     public static final class Account {
         public final String handle;
+        public final String artworkUrl;
         public final List<Entry> entries;
         public final List<Album> albums;
         public final List<Entry> singles;
@@ -139,8 +142,9 @@ public final class SoundCloudCatalog {
         final String normHandle;
         final String normSearch;
 
-        Account(String handle, List<Entry> entries, List<Album> albums, List<Entry> singles, List<String> books) {
+        Account(String handle, String artworkUrl, List<Entry> entries, List<Album> albums, List<Entry> singles, List<String> books) {
             this.handle = handle;
+            this.artworkUrl = artworkUrl == null ? "" : artworkUrl;
             this.entries = Collections.unmodifiableList(entries);
             this.albums = Collections.unmodifiableList(albums);
             this.singles = Collections.unmodifiableList(singles);
@@ -217,9 +221,17 @@ public final class SoundCloudCatalog {
 
     /** Builds the catalog from raw sung SoundCloud rows, omitting recordings only linked to disabled hymn books. */
     public static SoundCloudCatalog build(List<Row> rows, Set<String> disabledLanguages) {
+        return build(rows, disabledLanguages, Collections.emptyMap(), Collections.emptyMap());
+    }
+
+    /** Builds the catalog with optional album/account artwork URLs keyed as in {@code soundcloud_art}. */
+    public static SoundCloudCatalog build(List<Row> rows, Set<String> disabledLanguages,
+                                          Map<String, String> albumArt, Map<String, String> accountArt) {
         if (rows == null || rows.isEmpty()) {
             return new SoundCloudCatalog(Collections.emptyList(), Collections.emptyList(), Collections.emptyList());
         }
+        Map<String, String> safeAlbumArt = albumArt == null ? Collections.emptyMap() : albumArt;
+        Map<String, String> safeAccountArt = accountArt == null ? Collections.emptyMap() : accountArt;
 
         // Deduplicate by URL, collecting all enabled hymns linked to each recording.
         Map<String, EntryBuilder> byUrl = new LinkedHashMap<>();
@@ -271,7 +283,9 @@ public final class SoundCloudCatalog {
             Set<String> books = new LinkedHashSet<>();
             for (Entry e : list) books.addAll(e.books);
             String[] meta = albumMeta.get(key);
-            Album album = new Album(key, meta[0], meta[1], meta[2], meta[3], list, new ArrayList<>(books));
+            String artKey = meta[0] + "::" + meta[1];
+            Album album = new Album(key, meta[0], meta[1], meta[2], meta[3],
+                    safeAlbumArt.get(artKey), list, new ArrayList<>(books));
             albumList.add(album);
             builtAlbums.put(key, album);
         }
@@ -297,7 +311,7 @@ public final class SoundCloudCatalog {
                 }
             }
             accAlbums.sort(ALBUM_MOST_SONGS);
-            accountList.add(new Account(handle, list, accAlbums, singles, new ArrayList<>(books)));
+            accountList.add(new Account(handle, safeAccountArt.get(handle), list, accAlbums, singles, new ArrayList<>(books)));
         }
 
         return new SoundCloudCatalog(allEntries, albumList, accountList);

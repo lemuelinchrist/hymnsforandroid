@@ -319,7 +319,20 @@ public class HymnsDao {
         } catch (Exception e) {
             // none then
         }
-        return SoundCloudCatalog.build(rows, disabledLanguages);
+        java.util.HashMap<String, String> albumArt = new java.util.HashMap<>();
+        java.util.HashMap<String, String> accountArt = new java.util.HashMap<>();
+        try (Cursor cursor = database.rawQuery("select kind, key, url from soundcloud_art", null)) {
+            while (cursor.moveToNext()) {
+                String kind = cursor.getString(0);
+                String key = cursor.getString(1);
+                String url = cursor.getString(2);
+                if ("album".equals(kind)) albumArt.put(key, url);
+                else if ("account".equals(kind)) accountArt.put(key, url);
+            }
+        } catch (Exception e) {
+            // older DB without soundcloud_art
+        }
+        return SoundCloudCatalog.build(rows, disabledLanguages, albumArt, accountArt);
     }
 
     /**

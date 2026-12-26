@@ -2,10 +2,15 @@ package com.lemuelinchrist.android.hymns.search.searchadapters;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Typeface;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.style.StyleSpan;
+import android.util.LruCache;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -28,8 +33,16 @@ import com.lemuelinchrist.android.hymns.style.BookColors;
 import com.lemuelinchrist.android.hymns.style.ScriptFont;
 import com.lemuelinchrist.android.hymns.utils.Texts;
 
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /**
  * RecyclerView adapter for the Recordings tab: displays section headers, SoundCloud albums, SoundCloud accounts,
@@ -43,6 +56,12 @@ public class RecordingsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHol
     private static final int TYPE_TRACK = 3;
 
     private static final int SOUNDCLOUD_ORANGE = 0xFFFF5500;
+    private static final int MAX_ART_CACHE = 160;
+    private static final ExecutorService ART_POOL = Executors.newFixedThreadPool(4);
+    private static final LruCache<String, Bitmap> ART_CACHE = new LruCache<>(MAX_ART_CACHE);
+    private static final Set<String> FAILED_URLS = Collections.newSetFromMap(new ConcurrentHashMap<>());
+    private static final Set<String> IN_FLIGHT_URLS = Collections.newSetFromMap(new ConcurrentHashMap<>());
+    private static final Handler MAIN = new Handler(Looper.getMainLooper());
 
     public interface Listener {
         void onOpenAlbum(SoundCloudCatalog.Album album);
@@ -137,6 +156,7 @@ public class RecordingsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHol
                 h.icon.setImageResource(R.drawable.ic_album_24dp);
                 h.icon.setImageTintList(ColorStateList.valueOf(teal));
                 h.iconBox.getBackground().mutate().setTint(ColorUtils.setAlphaComponent(teal, 30));
+                bindArtwork(h, album.artworkUrl);
                 h.title.setText(highlight(album.name));
                 String songs = Texts.quantity(context, R.plurals.recordings_song_count, album.trackCount(), album.trackCount());
                 String sub = album.displayArtist.isEmpty() ? songs
@@ -151,6 +171,7 @@ public class RecordingsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHol
                 h.icon.setImageResource(R.drawable.ic_set_soundcloud);
                 h.icon.setImageTintList(ColorStateList.valueOf(SOUNDCLOUD_ORANGE));
                 h.iconBox.getBackground().mutate().setTint(ColorUtils.setAlphaComponent(SOUNDCLOUD_ORANGE, 28));
+                bindArtwork(h, account.artworkUrl);
                 h.title.setText(highlight(account.displayName()));
                 String songs = Texts.quantity(context, R.plurals.recordings_song_count, account.trackCount(), account.trackCount());
                 String sub;
@@ -185,6 +206,56 @@ public class RecordingsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHol
             }
             h.itemView.setOnClickListener(v -> listener.onPlayTrack(entry));
         }
+    }
+
+    private void bindArtwork(CollectionHolder h, String url) {
+        h.art.setTag(url);
+        if (url == null || url.isEmpty() || FAILED_URLS.contains(url)) {
+            h.art.setImageDrawable(null);
+            h.art.setVisibility(View.GONE);
+            h.icon.setVisibility(View.VISIBLE);
+            return;
+        }
+        Bitmap cached = ART_CACHE.get(url);
+        if (cached != null) {
+            h.art.setImageBitmap(cached);
+            h.art.setVisibility(View.VISIBLE);
+            h.icon.setVisibility(View.GONE);
+            return;
+        }
+        h.art.setImageDrawable(null);
+        h.art.setVisibility(View.GONE);
+        h.icon.setVisibility(View.VISIBLE);
+        if (!IN_FLIGHT_URLS.add(url)) return;
+        ART_POOL.execute(() -> {
+            Bitmap loaded = null;
+            try {
+                HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+                c.setConnectTimeout(6000);
+                c.setReadTimeout(6000);
+                try (InputStream in = c.getInputStream()) {
+                    loaded = BitmapFactory.decodeStream(in);
+                } finally {
+                    c.disconnect();
+                }
+            } catch (Exception ignored) {
+                // fall back to icon
+            }
+            IN_FLIGHT_URLS.remove(url);
+            if (loaded != null) {
+                ART_CACHE.put(url, loaded);
+            } else {
+                FAILED_URLS.add(url);
+            }
+            final Bitmap result = loaded;
+            MAIN.post(() -> {
+                if (result != null && url.equals(h.art.getTag())) {
+                    h.art.setImageBitmap(result);
+                    h.art.setVisibility(View.VISIBLE);
+                    h.icon.setVisibility(View.GONE);
+                }
+            });
+        });
     }
 
     private CharSequence highlight(String text) {
@@ -224,7 +295,7 @@ public class RecordingsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHol
     static final class CollectionHolder extends RecyclerView.ViewHolder {
         final View rowContent;
         final FrameLayout iconBox;
-        final ImageView icon;
+        final ImageView icon, art;
         final TextView title, subtitle;
         final ImageButton quickPlay;
 
@@ -233,9 +304,11 @@ public class RecordingsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHol
             rowContent = view.findViewById(R.id.recordingRowContent);
             iconBox = view.findViewById(R.id.recordingIconBox);
             icon = view.findViewById(R.id.recordingIcon);
+            art = view.findViewById(R.id.recordingArt);
             title = view.findViewById(R.id.recordingTitle);
             subtitle = view.findViewById(R.id.recordingSubtitle);
             quickPlay = view.findViewById(R.id.recordingQuickPlay);
+            iconBox.setClipToOutline(true);
         }
     }
 

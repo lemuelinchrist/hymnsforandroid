@@ -504,6 +504,15 @@ export function artistTracks(url, artist) {
 // order; one with no title in the link table is named after its hymn. [] before the full database is open.
 function soundCloudTracks(where, args) {
   if (!db) return [];
+  const albumArt = new Map();
+  const accountArt = new Map();
+  try {
+    for (const a of rows('select kind, key, url from soundcloud_art')) {
+      if (a.kind === 'album') albumArt.set(a.key, a.url);
+      else if (a.kind === 'account') accountArt.set(a.key, a.url);
+    }
+  } catch (e) { /* older DB without soundcloud_art */ }
+
   const byUrl = new Map();
   for (const x of rows("select l.hymn_id, l.url, coalesce(nullif(trim(l.track), ''), nullif(trim(h.title), ''), h.first_stanza_line) as name, l.artist"
     + " from link l left join hymns h on h._id = l.hymn_id where l.kind = 'soundcloud' and ifnull(l.instrumental, 0) = 0 and " + where
@@ -541,6 +550,15 @@ export function soundCloudCatalog(shown = () => true) {
   if (!db) return {entries: [], albums: [], accounts: [], albumByKey: new Map(), accountByHandle: new Map(), search: () => ({albums: [], accounts: [], tracks: [], totalTracks: 0})};
   const key = GROUPS.filter((g) => !shown(g.code)).map((g) => g.code).join(',');
   if (scCatalogCache && scCatalogCache.key === key) return scCatalogCache.value;
+
+  const albumArt = new Map();
+  const accountArt = new Map();
+  try {
+    for (const a of rows('select kind, key, url from soundcloud_art')) {
+      if (a.kind === 'album') albumArt.set(a.key, a.url);
+      else if (a.kind === 'account') accountArt.set(a.key, a.url);
+    }
+  } catch (e) { /* older DB without soundcloud_art */ }
 
   const byUrl = new Map();
   for (const x of rows(
@@ -589,7 +607,7 @@ export function soundCloudCatalog(shown = () => true) {
     if (e.albumKey) {
       let a = albumMap.get(e.albumKey);
       if (!a) {
-        a = {key: e.albumKey, name: e.album, displayArtist: e.displayArtist, rawArtist: e.rawArtist, account: e.account, entries: [], books: new Set()};
+        a = {key: e.albumKey, name: e.album, displayArtist: e.displayArtist, rawArtist: e.rawArtist, account: e.account, artworkUrl: albumArt.get(e.albumKey) || '', entries: [], books: new Set()};
         albumMap.set(e.albumKey, a);
       }
       a.entries.push(e);
@@ -598,7 +616,7 @@ export function soundCloudCatalog(shown = () => true) {
     if (e.account) {
       let acc = accountMap.get(e.account);
       if (!acc) {
-        acc = {handle: e.account, displayName: '@' + e.account, entries: [], albums: [], singles: [], books: new Set(), _albumKeys: new Set()};
+        acc = {handle: e.account, displayName: '@' + e.account, artworkUrl: accountArt.get(e.account) || '', entries: [], albums: [], singles: [], books: new Set(), _albumKeys: new Set()};
         accountMap.set(e.account, acc);
       }
       acc.entries.push(e);

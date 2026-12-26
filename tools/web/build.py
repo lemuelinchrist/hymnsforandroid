@@ -187,6 +187,10 @@ def build_db(assets):
         db.execute('insert into hymn_tunes select * from src.hymn_tunes')
         db.execute('create index if not exists hymn_tunes_hymn on hymn_tunes (hymn_id, ord)')
         db.execute('create index if not exists hymn_tunes_tune on hymn_tunes (tune)')
+    art_sql = db.execute("select sql from src.sqlite_master where type='table' and name='soundcloud_art'").fetchone()
+    if art_sql:
+        db.execute(art_sql[0])
+        db.execute('insert into soundcloud_art select * from src.soundcloud_art')
     # the old name and shape of the piano videos (table `tune`), for pages still running the previous build while the new
     # data downloads; they reload into the new build within seconds. Safe to remove in a later version.
     db.execute("create view tune as select hymn_id as _id, label as comment,"
