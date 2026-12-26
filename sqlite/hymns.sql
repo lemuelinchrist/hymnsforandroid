@@ -16743,7 +16743,7 @@ INSERT INTO hymns VALUES('BF487',NULL,NULL,NULL,'He who does not love has not kn
 INSERT INTO hymns VALUES('BF489',NULL,NULL,NULL,'Being empowered with all power,','BF','C Major','Scriptures for Singing',NULL,'489',NULL,'4/4','5433213342345433',NULL,'Colossians 1:11-12,',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF490',NULL,NULL,NULL,'And leaving them,','BF','C Major','Experience of Christ',NULL,'490',NULL,'4/4','1133332213332132',NULL,'Matthew 21:17,Matthew 26:6-7,John 12:1-3,',NULL,NULL,'In Bethany');
 INSERT INTO hymns VALUES('BF491',NULL,NULL,NULL,'Lord, I pursue, forgetting the things behind,','BF','A Major','Experience of Christ',NULL,'491',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);
-INSERT INTO hymns VALUES('BF493',NULL,NULL,NULL,'I count it privilege supreme','BF','C Major','Consecration',NULL,'493',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);
+INSERT INTO hymns VALUES('BF493',NULL,NULL,NULL,'I count it privilege supreme','BF','C Major','Consecration',NULL,'493',NULL,'4/4','3332345312112133',NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF494',NULL,NULL,NULL,'Lord, today cover me','BF','G Major','Consecration',NULL,'494',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF496',NULL,NULL,'I know you love me, but','Don’t give me a secondhand saviour','BF','Bb Major','Longings',NULL,'496',NULL,'4/4','2312332312334554',NULL,NULL,NULL,NULL,'Secondhand Savior');
 INSERT INTO hymns VALUES('BF497',NULL,NULL,NULL,'When we live the Godman life','BF','D Major','Experience of Christ',NULL,'497',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'The Godman Life');
