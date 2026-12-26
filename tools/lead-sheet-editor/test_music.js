@@ -777,5 +777,15 @@ const verovio = require(vfile);
     assert.strictEqual(M.scaleDurations(base, 0.5).ok, true);
     assert.strictEqual(base.tempo, 81);
   });
+  test('a fermata sits over its note, on the last piece of a note over a bar line', () => {
+    const s = {key: 'C', mode: 'major', time: [4, 4], tempo: 100, pickup: 0, notes: [
+      {p: 60, d: 12, w: ['a']}, {p: 62, d: 8, w: ['b'], fermata: true}, {p: 64, d: 12, w: ['c']}]};
+    const x = M.toMei(s), f = x.match(/<fermata [^>]*>/g) || [];
+    assert.strictEqual(f.length, 1);
+    const id = f[0].match(/startid="#([^"]+)"/)[1], tie = x.match(/<tie startid="#[^"]+" endid="#([^"]+)"/);
+    assert.strictEqual(id, tie[1]);
+    delete s.notes[1].fermata;
+    assert.ok(!M.toMei(s).includes('<fermata'));
+  });
   console.log(count + ' tests passed');
 })();

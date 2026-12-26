@@ -1742,6 +1742,7 @@
             }
           });
           if (many) layer += '<chord' + attrs + '>' + inner + verses + '</chord>';
+          if (o.lead && !o.voice2 && n.fermata && at === ids.length - 1) extra += '<fermata staff="1" place="above" startid="#' + it.id + '"/>';   // on the last of its tied pieces
           // a note without a syllable is sung on the syllable before it: a slur from that note to the last such note
           if (first && hasWords && n.w && n.w[0]) {
             var last = it.idx;

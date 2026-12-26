@@ -310,6 +310,7 @@ sheet is shown: "Both hands", `tools/web/README.md`. It does not read `piano.mei
 | `tie` | `true`: this note is the note before it held on (same pitch): drawn tied, not played again |
 | `ch`, `c`, `e` | chord symbol above the note; a comment; `true` to spell the note the other way (D♭ for C♯) |
 | `mark` | a marker over this note, a boxed word ("Chorus"), written as a `<dir>` |
+| `fermata` | `true`: a fermata over this note, written as a `<fermata>` (no button for it yet). The editor's own Play does not wait on it; the apps do when the sheet has `<identifier type="requiredFermata">` with how many times its length the note lasts (`5` = an eighth held for two and a half beats) |
 | `bpm` | the tempo (♩ a minute) from this note on, written as a `<tempo midi.bpm>`; both apps play it |
 | `dirs` | words over the sheet by bar number, `{"bar": 17, "beat": 1, "text": "D.S.", "box": true}`; the editor turns a boxed one over the start of a note into that note's `mark` when it opens the sheet |
 | `acc` | the left hand's pattern for the whole song: `{"pat": "1 5 8 5", "rate": 2, "low": 36, "pedal": true, "end": false, "style": "arp/open"}`. `pat` as in step 8; `rate` the length of a step in sixteenths (0 = one held step); `low` the lowest bass note (MIDI, 40 = E2 is the default: the bass is the first such note from there up; below it the sound is muddy and distorts); `end: false` plays the pattern to the end in place of a held last chord; `style` only tells the page which button to light. No `acc`: no left hand |
