@@ -120316,7 +120316,7 @@ INSERT INTO link VALUES(185600,'BF464','soundcloud',NULL,'https://soundcloud.com
 INSERT INTO link VALUES(185601,'E1086','soundcloud',NULL,'https://soundcloud.com/hymns-for-android/04-how-we-love-the-glorious-name1086-4',5,'Pressing On 1999',NULL,NULL,'How we love the glorious name');
 INSERT INTO link VALUES(185602,'E1340','soundcloud',NULL,'https://soundcloud.com/hymns-for-android/11-therefore-with-joy1340-11',5,'Pressing On 1999',NULL,NULL,'Therefore with joy');
 INSERT INTO link VALUES(185603,'E1341','soundcloud',NULL,'https://soundcloud.com/hymns-for-android/12-therefore-the-redeemed1341-12',1,'Pressing On 1999',NULL,NULL,'Therefore the redeemed');
-INSERT INTO link VALUES(185604,'E173','soundcloud',NULL,'https://soundcloud.com/hymns-for-android/09-thou-art-fairer-than-thee-morning173-9',1,'Pressing On 1999',NULL,NULL,'Thou art fairer than thee morning');
+INSERT INTO link VALUES(185604,'E173','soundcloud',NULL,'https://soundcloud.com/hymns-for-android/09-thou-art-fairer-than-thee-morning173-9',1,'Pressing On 1999',NULL,NULL,'Thou art fairer than the morning');
 INSERT INTO link VALUES(185605,'E211','soundcloud',NULL,'https://soundcloud.com/hymns-for-android/14-i-nothing-am-yet-all-possess211-14',1,'Pressing On 1999',NULL,NULL,'I nothing am, yet all possess');
 INSERT INTO link VALUES(185606,'E324','soundcloud',NULL,'https://soundcloud.com/hymns-for-android/02-christ-our-land324-1',1,'Pressing On 1999',NULL,NULL,'Christ our land');
 INSERT INTO link VALUES(185607,'E357','soundcloud',NULL,'https://soundcloud.com/hymns-for-android/10-come-jesus-lord-with-holy-fire357-10',1,'Pressing On 1999',NULL,NULL,'Come, Jesus, Lord with holy fire');
@@ -120582,7 +120582,7 @@ INSERT INTO link VALUES(185874,'BF401','soundcloud','Something New Series','http
 INSERT INTO link VALUES(185875,'BF703','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/13-hymn-356-13',1,'Something New 1995 - 1996',NULL,'Something New Series','Hymn #356');
 INSERT INTO link VALUES(185876,'BF511','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/21-hymn-545-20',2,'Something New 1995 - 1996',NULL,'Something New Series','Hymn #545');
 INSERT INTO link VALUES(185877,'BF422','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/01-hymn-857-1',1,'Something New 1995 - 1996',NULL,'Something New Series','Hymn #857');
-INSERT INTO link VALUES(185878,'BF425','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/28-hyymn-513-28',3,'Something New 1995 - 1996',NULL,'Something New Series','Hyymn #513');
+INSERT INTO link VALUES(185878,'BF425','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/28-hyymn-513-28',3,'Something New 1995 - 1996',NULL,'Something New Series','Hymn #513');
 INSERT INTO link VALUES(185879,'NS603','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/22-i-am-the-vine-22',3,'Something New 1995 - 1996',NULL,'Something New Series','I am the vine');
 INSERT INTO link VALUES(185880,'BF316','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/14-if-i-would-only-stray-a-bit-14',1,'Something New 1995 - 1996',NULL,'Something New Series','If I would only stray a bit');
 INSERT INTO link VALUES(185881,'BF351','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/12-let-the-north-wind-blow-12',1,'Something New 1995 - 1996',NULL,'Something New Series','Let the north wind blow');
