@@ -32,7 +32,7 @@ import com.lemuelinchrist.android.hymns.R;
  * Keeps the SoundCloud recordings playing with the screen off or another app in front: Android freezes an app that is
  * not seen unless a foreground service says what it is doing, and that service shows a notification. It plays nothing
  * itself: {@link SoundCloudPlayer} (its WebView, its queue) goes on as it does on the screen, and this service only
- * follows it. The notification names the recording, SoundCloud and the artist, with Play/Pause and Close; the
+ * follows it. The notification names the recording, SoundCloud and the artist, with Play/Pause, Next and Close; the
  * media session gives the same to the lock screen and to headphone buttons.
  * <p>
  * It starts with a recording, from the reader's tap. After a pause it stays {@link #KEEP_PAUSED_MS}, so the reader can
@@ -41,6 +41,7 @@ import com.lemuelinchrist.android.hymns.R;
 public class SoundCloudService extends Service implements SoundCloudPlayer.Listener {
     static final String ACTION_PLAY = "com.lemuelinchrist.hymns.SOUNDCLOUD_PLAY";
     static final String ACTION_PAUSE = "com.lemuelinchrist.hymns.SOUNDCLOUD_PAUSE";
+    static final String ACTION_NEXT = "com.lemuelinchrist.hymns.SOUNDCLOUD_NEXT";
     static final String ACTION_CLOSE = "com.lemuelinchrist.hymns.SOUNDCLOUD_CLOSE";
     static final String CHANNEL = "soundcloud";
     static final int NOTIFICATION = 1;
@@ -108,6 +109,11 @@ public class SoundCloudService extends Service implements SoundCloudPlayer.Liste
             }
 
             @Override
+            public void onSkipToNext() {
+                player.next();
+            }
+
+            @Override
             public void onStop() {
                 player.close();
             }
@@ -138,6 +144,7 @@ public class SoundCloudService extends Service implements SoundCloudPlayer.Liste
         String action = intent == null ? null : intent.getAction();
         if (ACTION_PLAY.equals(action)) play();
         else if (ACTION_PAUSE.equals(action)) player.pause();
+        else if (ACTION_NEXT.equals(action)) player.next();
         else if (ACTION_CLOSE.equals(action)) player.close();
         follow();
         return START_NOT_STICKY;   // the queue is in the app's memory: with the app gone there is nothing to play
@@ -198,7 +205,7 @@ public class SoundCloudService extends Service implements SoundCloudPlayer.Liste
             unlock();
         }
         sounding = now;
-        String says = now + "\n" + player.isPlaying() + "\n" + title() + "\n" + credit();
+        String says = now + "\n" + player.isPlaying() + "\n" + player.hasNext() + "\n" + title() + "\n" + credit();
         if (says.equals(shown)) return;
         shown = says;
         toForeground();
@@ -248,7 +255,8 @@ public class SoundCloudService extends Service implements SoundCloudPlayer.Liste
         session.setPlaybackState(new PlaybackState.Builder()
                 .setState(state, PlaybackState.PLAYBACK_POSITION_UNKNOWN, 1)
                 .setActions(PlaybackState.ACTION_PLAY_PAUSE | PlaybackState.ACTION_STOP
-                        | (now ? PlaybackState.ACTION_PAUSE : PlaybackState.ACTION_PLAY))
+                        | (now ? PlaybackState.ACTION_PAUSE : PlaybackState.ACTION_PLAY)
+                        | (player.hasNext() ? PlaybackState.ACTION_SKIP_TO_NEXT : 0))
                 .addCustomAction(ACTION_CLOSE, getString(R.string.soundcloud_close), R.drawable.ic_close_24dp)
                 .build());
         startForeground(NOTIFICATION, notification(now));
@@ -258,6 +266,7 @@ public class SoundCloudService extends Service implements SoundCloudPlayer.Liste
     private Notification notification(boolean now) {
         Notification.Builder b = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
                 ? new Notification.Builder(this, CHANNEL) : new Notification.Builder(this).setPriority(Notification.PRIORITY_LOW);
+        boolean next = player.hasNext();   // not on the last recording of the queue
         b.setSmallIcon(R.drawable.ic_set_note)
                 .setContentTitle(title())
                 .setContentText(credit())
@@ -269,9 +278,11 @@ public class SoundCloudService extends Service implements SoundCloudPlayer.Liste
                 .setShowWhen(false)
                 .setOngoing(now)
                 .addAction(now ? action(ACTION_PAUSE, R.drawable.ic_pause_white_48dp, R.string.soundcloud_pause)
-                        : action(ACTION_PLAY, R.drawable.ic_play_arrow_white_48dp, R.string.soundcloud_play))
-                .addAction(action(ACTION_CLOSE, R.drawable.ic_close_24dp, R.string.soundcloud_close))
-                .setStyle(new Notification.MediaStyle().setMediaSession(session.getSessionToken()).setShowActionsInCompactView(0, 1));
+                        : action(ACTION_PLAY, R.drawable.ic_play_arrow_white_48dp, R.string.soundcloud_play));
+        if (next) b.addAction(action(ACTION_NEXT, R.drawable.ic_skip_next_24dp, R.string.soundcloud_next));
+        Notification.MediaStyle style = new Notification.MediaStyle().setMediaSession(session.getSessionToken());
+        b.addAction(action(ACTION_CLOSE, R.drawable.ic_close_24dp, R.string.soundcloud_close))
+                .setStyle(next ? style.setShowActionsInCompactView(0, 1, 2) : style.setShowActionsInCompactView(0, 1));
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) b.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE);
         return b.build();
     }

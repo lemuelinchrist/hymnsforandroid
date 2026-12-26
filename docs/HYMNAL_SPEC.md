@@ -580,7 +580,8 @@ not by a hymn) plays it in the app:
   still loading (it is then ready, paused), and is said again if SoundCloud's player, just starting, did not hear it.
 - **Background** (Android): the recordings play on, one after the other, with the screen off or another app in front.
   While one plays, a notification (also on the lock screen) shows the hymn number and title, `SoundCloud · <artist>`,
-  Play/Pause and Close; a tap on it returns to the app. Headphone buttons play and pause. After a pause, or the end of
+  Play/Pause, Next (not on the last recording of the queue) and Close; a tap on it returns to the app. Headphone
+  buttons play, pause and skip to the next. After a pause, or the end of
   the queue, the notification stays 10 minutes, then goes (the bar in the app stays). Swiping the app away from the
   recent apps closes the player. Another app that plays sound, or a call, pauses it, and so does pulling out the headphones.
   Google Play asks for a declaration of the media playback service (App content, Foreground service permissions).
