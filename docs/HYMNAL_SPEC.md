@@ -39,7 +39,8 @@ displayed, how search works, how navigation works), the screens, and the sheet-m
 
 A fully **offline** digital hymnal for the hymns used in the Lord's recovery, in 31 books (languages and
 collections). No account, no tracking. The only network use is the SoundCloud bar (§7.7), when the reader taps a
-SoundCloud recording; for it the Android app asks the `INTERNET` and `ACCESS_NETWORK_STATE` permissions (normal
+SoundCloud recording; for it the Android app asks the `INTERNET` and `ACCESS_NETWORK_STATE` permissions, and to play on
+with the screen off `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK` and `WAKE_LOCK` (all normal
 permissions: granted at install, no prompt). Everything else works without a network.
 
 Features:
@@ -577,8 +578,12 @@ not by a hymn) plays it in the app:
 - **One player at a time**: the hymn's own players (Play, the jukebox, the sheet music viewer's playback) pause the
   SoundCloud recording, and a SoundCloud recording that starts stops them. A pause also holds for a recording that is
   still loading (it is then ready, paused), and is said again if SoundCloud's player, just starting, did not hear it.
-- **Background**: when the app goes to the background the recording pauses (there is no media service or lock-screen
-  control yet). A screen made again by a turn or a theme change does not count.
+- **Background** (Android): the recordings play on, one after the other, with the screen off or another app in front.
+  While one plays, a notification (also on the lock screen) shows the hymn number and title, `SoundCloud · <artist>`,
+  Play/Pause and Close; a tap on it returns to the app. Headphone buttons play and pause. After a pause, or the end of
+  the queue, the notification stays 10 minutes, then goes (the bar in the app stays). Swiping the app away from the
+  recent apps closes the player. Another app that plays sound, or a call, pauses it, and so does pulling out the headphones.
+  Google Play asks for a declaration of the media playback service (App content, Foreground service permissions).
 - **No network**: a tap, Next or the end of a recording says `SoundCloud needs an internet connection` and the bar stays
   on the recording it has. When SoundCloud's player does not load (a network that blocks it, or nothing within 20 s) it
   says `SoundCloud could not be reached. Are you online?` and the queue stops there; Play or a tap on a recording tries

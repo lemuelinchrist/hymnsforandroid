@@ -46,7 +46,8 @@ import java.util.concurrent.CopyOnWriteArrayList;
  * The sound is SoundCloud's own embedded player (the Widget API) in a WebView of the application
  * (assets/soundcloud/player.html), played unseen and shown in the bar's queue. One player at a time: the hymn's own
  * players (the sheet, the jukebox, the sheet music viewer) pause it ({@link #pauseIfActive()}), and a recording that
- * starts stops them. It pauses when the app goes to the background (HymnsApplication): there is no media service yet.
+ * starts stops them. {@link SoundCloudService} runs while it plays, so it goes on with the screen off or another app in
+ * front.
  * A recording takes a moment to load, so {@link #wanted} keeps whether it is still to be heard when it is ready.
  * <p>
  * The page and the app talk through a message port that only the page is given: SoundCloud's frame inside it cannot
@@ -100,6 +101,7 @@ public final class SoundCloudPlayer {
     private WebMessagePort port;   // the page's, kept while the page lives
     private String pending;   // the address to load as soon as the page is ready
     private boolean wanted;   // the reader wants to hear it: false from a pause, also while it still loads
+    private boolean loading;   // a recording was chosen and does not sound yet
     private long pausedAt;
     private final Runnable skip = this::next;   // after a recording that cannot be played
     private final Runnable loadTimeout = this::unreachable;
@@ -123,8 +125,7 @@ public final class SoundCloudPlayer {
     }
 
     /**
-     * Pauses the recording, playing or still loading: another player of the app starts, or the app goes to the
-     * background.
+     * Pauses the recording, playing or still loading: another player of the app starts, or the headphones come out.
      */
     public static synchronized void pauseIfActive() {
         if (instance != null && (instance.playing || instance.wanted)) instance.pause();
@@ -262,6 +263,7 @@ public final class SoundCloudPlayer {
         }
         playing = false;
         wanted = true;
+        loading = true;
         handler.removeCallbacks(loadTimeout);
         handler.postDelayed(loadTimeout, LOAD_TIMEOUT_MS);
         progress = 0;
@@ -277,6 +279,7 @@ public final class SoundCloudPlayer {
         }
         changed();
         tellProgress();
+        SoundCloudService.start(context);
     }
 
     public void togglePlay() {
@@ -288,6 +291,7 @@ public final class SoundCloudPlayer {
         } else {
             wanted = true;
             run("scPlay()");
+            SoundCloudService.start(context);
         }
     }
 
@@ -296,8 +300,9 @@ public final class SoundCloudPlayer {
         pausedAt = SystemClock.elapsedRealtime();
         handler.removeCallbacks(skip);
         if (webview != null) run("scPause()");
-        if (playing) {
+        if (playing || loading) {
             playing = false;
+            loading = false;
             changed();
         }
     }
@@ -356,6 +361,7 @@ public final class SoundCloudPlayer {
         pending = null;
         playing = false;
         wanted = false;
+        loading = false;
     }
 
     // ---- what the bar shows ----
@@ -366,6 +372,11 @@ public final class SoundCloudPlayer {
 
     public boolean isPlaying() {
         return playing;
+    }
+
+    /** It plays, or a recording that will play is on its way. */
+    public boolean isSounding() {
+        return playing || loading;
     }
 
     public List<Track> getQueue() {
@@ -577,6 +588,8 @@ public final class SoundCloudPlayer {
                 if (pausedAgain()) return;
                 wanted = true;
                 playing = true;
+                loading = false;
+                SoundCloudService.start(context);   // started in SoundCloud's own player, after the service had ended
                 // one player at a time: the hymn's own stop
                 SheetPlayer.stopIfActive();
                 PlayButton.stopCurrentlyPlayingButton();
@@ -588,8 +601,12 @@ public final class SoundCloudPlayer {
                 break;
             case "finished":
                 playing = false;
-                if (wanted && hasNext()) playAt(pos + 1);
-                else changed();
+                if (wanted && hasNext()) {
+                    playAt(pos + 1);
+                } else {
+                    wanted = false;
+                    changed();
+                }
                 break;
             case "failed":
                 handler.removeCallbacks(loadTimeout);
@@ -597,7 +614,8 @@ public final class SoundCloudPlayer {
                 playing = false;
                 if (wanted) {
                     Toast.makeText(context, online() ? R.string.soundcloud_error : R.string.soundcloud_offline, Toast.LENGTH_SHORT).show();
-                    if (hasNext() && online()) handler.postDelayed(skip, 1200);
+                    loading = wanted = hasNext() && online();   // the next one is on its way: the phone stays awake for it
+                    if (loading) handler.postDelayed(skip, 1200);
                 }
                 changed();
                 break;
