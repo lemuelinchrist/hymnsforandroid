@@ -936,7 +936,7 @@ async function playAccountFromCatalog(account, {startUrl = null, startHymn = nul
   }
 }
 
-// ---- recordings (SoundCloud browse & search: shared by #hymnalDialog's Recordings tab and #/recordings) ----
+// ---- recordings (SoundCloud browse & search: the Recordings tab of #/search, also #/recordings) ----
 
 function renderRecordingsBody(body, {query = '', mode = 'albums', sort = 'most', albumKey = '', accountHandle = '',
   onMode, onSort, onOpenAlbum, onOpenAccount, onBack, onAfterPlay}) {
@@ -2196,7 +2196,7 @@ function onKey(e) {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if ($('dialog[open]')) return;
   if (typing) return;
-  if (e.key === '/') { e.preventDefault(); $('#q').focus(); $('#q').select(); return; }
+  if (e.key === '/') { e.preventDefault(); openSearch(); $('#q').focus(); $('#q').select(); return; }
   if (e.key === '?') { $('#helpDialog').showModal(); return; }
   const fn = keys[e.key];
   if (fn) { e.preventDefault(); fn(); }
@@ -2204,17 +2204,20 @@ function onKey(e) {
 
 // ---- the search box ----
 
+// the Search screen, remembering the hymn it was opened from (for the Hymnals tab)
+function openSearch(url = '#/search') {
+  if (route && route.parts[0] === 'search') return;
+  searchFromHymn = route && route.parts[0] === 'h' ? route.parts[1] : null;
+  go(url);
+}
+
 function setupSearch() {
   const q = $('#q');
   let timer = null;
   setupKeyboardToggle(q);
-  q.addEventListener('focus', () => {
-    updateSearchPlaceholder();
-    if (!route || route.parts[0] !== 'search') {
-      searchFromHymn = route && route.parts[0] === 'h' ? route.parts[1] : null;
-      go('#/search');
-    }
-  });
+  q.addEventListener('focus', updateSearchPlaceholder);
+  // a tap or click opens the Search screen; the focus alone does not, so the Tab key can pass the box and stay on the hymn
+  q.addEventListener('click', () => openSearch());
   q.addEventListener('blur', updateSearchPlaceholder);
   window.addEventListener('resize', updateSearchPlaceholder, {passive: true});
   q.addEventListener('input', () => {
@@ -2243,7 +2246,7 @@ function setupSearch() {
       }
       if (onSearch && curTab === 'hymns' && route.params.get('q') === text) return;
       const url = href('/search', {q: text, all: onSearch && curTab === 'hymns' && route.params.get('all') === '0' ? 0 : null});
-      if (onSearch) { quietly(url); rerenderSearch(); } else { go(url); $('#q').focus(); }
+      if (onSearch) { quietly(url); rerenderSearch(); } else { openSearch(url); $('#q').focus(); }
     }, 100);
   });
   q.addEventListener('keydown', (e) => {
@@ -2251,7 +2254,7 @@ function setupSearch() {
       e.preventDefault();
       clearTimeout(timer);
       const text = q.value.trim();
-      if (!text) return;
+      if (!text) { openSearch(); return; }
       const onSearch = route && route.parts[0] === 'search';
       if (onSearch && route.params.get('tab') === 'recordings') {
         quietly(href('/search', {tab: 'recordings', q: text}));

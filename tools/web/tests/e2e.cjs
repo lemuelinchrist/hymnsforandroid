@@ -249,6 +249,24 @@ async function search(page, text) {
       await page.waitForURL(new RegExp('#/h/' + focused + '$'));
     });
 
+    await test('the Tab key passes the search box and stays on the hymn; "/", typing and a click open Search', async () => {
+      const at = () => page.evaluate(() => location.hash), inBox = () => page.evaluate(() => document.activeElement.id === 'q');
+      await open(page, '#/h/E8');
+      await page.focus('.brand'); await page.keyboard.press('Tab');
+      assert(await inBox() && await at() === '#/h/E8', 'Tab: ' + await at());
+      await page.keyboard.press('Tab');
+      assert(!(await inBox()) && await at() === '#/h/E8', 'Tab again: ' + await at());
+      await page.keyboard.press('/');
+      assert(await inBox() && await at() === '#/search', '/: ' + await at());
+      await open(page, '#/h/E8');
+      await page.focus('#q'); await page.keyboard.type('grace');
+      await page.waitForURL(/#\/search\?q=grace$/);
+      assert(await inBox() && await page.inputValue('#q') === 'grace', 'typed: ' + await page.inputValue('#q'));
+      await open(page, '#/h/E8');
+      await page.click('#q');
+      assert(await inBox() && await at() === '#/search', 'click: ' + await at());
+    });
+
     console.log('Hymn page');
     await test('a hymn shows numbered stanzas, chorus and footer', async () => {
       await open(page, '#/h/E1');

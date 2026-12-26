@@ -223,6 +223,14 @@ async function main() {
         assert((await page.textContent('.sc-count')) === '100 / 228', 'after load more: ' + await page.textContent('.sc-count'));
         assert((await queue(page)).length === 100, 'loaded 100');
       }),
+      test('the player closed while SoundCloud still loads: the reader stays where they are', async () => {
+        const page = await open(browser, '#/h/E1');
+        await page.route('https://w.soundcloud.com/player/api.js', async (r) => { await wait(1200); await r.fulfill({contentType: 'text/javascript', body: FAKE_API}); });
+        await page.evaluate(() => { location.hash = '#/search?tab=recordings'; });
+        await page.click('.rec-play'); await page.click('.sc-btn[title="Close"]');
+        await page.evaluate(() => { location.hash = '#/favorites'; }); await wait(1800);
+        assert(page.url().endsWith('#/favorites') && !(await page.$('.sc-player')), 'taken to ' + page.url());
+      }),
       ...(process.argv.includes('--real') ? [test('SoundCloud itself plays (network)', async () => {
         const page = await open(browser, '#/h/E238', {api: null});
         await tap(page); await page.waitForFunction(() => parseFloat((document.querySelector('.sc-progress i') || {style: {}}).style.width) > 0.3, null, {timeout: 25000});

@@ -79,7 +79,8 @@ export async function playQueue(tracks, from, {batchSize = Infinity} = {}) {
     close();
     return false;
   }
-  if (mine === run) playAt(0, wanted);
+  if (mine !== run) return false;   // closed, or another queue was chosen, while api.js loaded
+  playAt(0, wanted);
   return true;
 }
 

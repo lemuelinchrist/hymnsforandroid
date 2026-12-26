@@ -722,15 +722,15 @@ types the number. So Search always opens on Hymn Numbers (never "the last tab"),
 
 Browses and searches sung SoundCloud recordings in the `link` table (`kind = 'soundcloud'`, `ifnull(instrumental, 0) = 0`),
 omitting recordings linked only to disabled hymn books (`disableLanguages` on Android, `hidden` on web). On the web app,
-tapping the main topbar search bar (or the merged hymnal chip inside it) opens the full-screen 5-tab Search & Browse screen
+tapping or typing in the main topbar search bar (or tapping the merged hymnal chip inside it; the keyboard focus alone does not, so Tab can pass the box) opens the full-screen 5-tab Search & Browse screen
 (`#/search`: **Hymns · Hymnals · Favorites · Recordings · History**) driven directly by the main search box (typing on
 **Hymnals**, **Favorites**, or **History** redirects straight to **Hymns** search; typing on **Recordings** searches SoundCloud
 albums, accounts, and tracks; `#/recordings` aliases to `#/search?tab=recordings`):
 
 - **Browse (empty box):** two choices, **Albums** (default) and **Accounts** (`@handle`), plus a sort toggle (**Most songs** / **A–Z**).
-- **Drill-down:** tapping an album shows its tracks (with book-coloured hymn pills) plus **Shuffle album** (default) and **In order** buttons. Tapping an account shows **Shuffle** plus its albums and any un-albumed singles; tapping an album inside an account drills one level deeper. System Back and toolbar Up pop one drill-down level before closing the search screen.
+- **Drill-down:** tapping an album shows its tracks (with book-coloured hymn pills) plus **Shuffle album** (default) and **In order** buttons. Tapping an account shows **Shuffle** plus its albums and any un-albumed singles; tapping an album inside an account drills one level deeper. System Back and toolbar Up pop one drill-down level before closing the search screen (Android: from search results typed inside an album or account, the first Back clears the search and returns to it).
 - **Queueing:** tapping an album's quick-play or Shuffle loads the **entire album** shuffled and returns to the reader on the first track's hymn. Tapping a specific track inside an album loads the whole album starting from that track (rest shuffled). Tapping an account's quick-play or Shuffle shuffles all tracks in that account and loads them in **batches of 50**, keeping the rest in the player's pool (with **Load more** in the queue sheet and automatic append near the end of the batch).
-- **Search (typing):** live, accent-insensitive (`SearchText.norm`) search showing grouped **Albums**, **SoundCloud Accounts**, and matching **Recordings**.
+- **Search (typing):** live, accent-insensitive (`SearchText.norm`) search showing grouped **Albums**, **SoundCloud Accounts**, and matching **Recordings**, from everywhere, also when typed inside an album or account. Tapping a recording found plays it first, then the rest of its own album (with no album: of its account).
 
 Every row shows the book icon of the hymn on the left. The title bar, search box and tabs stay at the top while a
 list scrolls.

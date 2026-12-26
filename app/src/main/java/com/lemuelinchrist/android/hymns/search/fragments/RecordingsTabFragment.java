@@ -62,6 +62,7 @@ public class RecordingsTabFragment extends TabFragment implements RecordingsAdap
 
     private final ExecutorService loader = Executors.newSingleThreadExecutor();
     private final Handler main = new Handler(Looper.getMainLooper());
+    private final Runnable renderSearchLater = this::render;
 
     private View bar;
     private LinearLayout choices;
@@ -143,7 +144,7 @@ public class RecordingsTabFragment extends TabFragment implements RecordingsAdap
     public void setSearchFilter(String filter) {
         String next = filter == null ? "" : filter;
         this.filter = next;
-        main.removeCallbacksAndMessages(null);
+        main.removeCallbacks(renderSearchLater);   // only this one: the catalog just loaded may be waiting in the same queue
         if (catalog == null) {
             ensureCatalogLoaded();
             return;
@@ -151,17 +152,36 @@ public class RecordingsTabFragment extends TabFragment implements RecordingsAdap
         if (next.trim().isEmpty()) {
             render();
         } else {
-            main.postDelayed(this::render, SEARCH_DELAY_MS);
+            main.postDelayed(renderSearchLater, SEARCH_DELAY_MS);
         }
     }
 
-    /** Pops one level of the drill-down stack; returns true if handled, false if already at the top level. */
+    /**
+     * One step back inside the tab: from search results typed inside an album or account to that album or account, else
+     * up one level of the drill-down. Returns false if already at the top level.
+     */
     public boolean popBack() {
         if (drillStack.isEmpty()) return false;
+        if (isSearching()) {
+            leaveSearch();
+            render();
+            if (mRecyclerView != null) mRecyclerView.scrollToPosition(0);
+            return true;
+        }
         drillStack.remove(drillStack.size() - 1);
         render();
         if (mRecyclerView != null) mRecyclerView.scrollToPosition(0);
         return true;
+    }
+
+    private boolean isSearching() {
+        return !filter.trim().isEmpty();
+    }
+
+    private void leaveSearch() {
+        filter = "";
+        setSavedQuery("");
+        if (getActivity() instanceof SearchActivity) ((SearchActivity) getActivity()).clearSearchQuery();
     }
 
     private void ensureCatalogLoaded() {
@@ -385,8 +405,9 @@ public class RecordingsTabFragment extends TabFragment implements RecordingsAdap
     @Override
     public void onPlayTrack(SoundCloudCatalog.Entry entry) {
         if (catalog == null) return;
-        // If inside an album drill-down or the track belongs to an album, load the entire album starting from this track.
-        if (!drillStack.isEmpty()) {
+        // On the page of an album or account, the queue is that album or account. Search results come from everywhere, also
+        // when typed on such a page, so there the track's own album decides.
+        if (!isSearching() && !drillStack.isEmpty()) {
             DrillTarget top = drillStack.get(drillStack.size() - 1);
             if (TYPE_ALBUM.equals(top.type)) {
                 SoundCloudCatalog.Album album = catalog.getAlbum(top.id);
@@ -424,17 +445,8 @@ public class RecordingsTabFragment extends TabFragment implements RecordingsAdap
     }
 
     private void openTarget(DrillTarget target) {
-        boolean fromSearch = !filter.trim().isEmpty();
-        if (fromSearch) {
-            drillStack.clear();
-            filter = "";
-            setSavedQuery("");
-            if (getActivity() instanceof SearchActivity) {
-                ((SearchActivity) getActivity()).clearSearchQuery();
-            }
-        } else if (getActivity() instanceof SearchActivity) {
-            ((SearchActivity) getActivity()).clearSearchQuery();
-        }
+        if (isSearching()) drillStack.clear();
+        leaveSearch();
         drillStack.add(target);
         render();
         if (mRecyclerView != null) mRecyclerView.scrollToPosition(0);
