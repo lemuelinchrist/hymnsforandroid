@@ -38,8 +38,8 @@ displayed, how search works, how navigation works), the screens, and the sheet-m
 ## 1. Product summary
 
 A fully **offline** digital hymnal for the hymns used in the Lord's recovery, in 31 books (languages and
-collections). No account, no tracking. The only network use is the SoundCloud bar (§7.7), when the reader taps a
-SoundCloud recording; for it the Android app asks the `INTERNET` and `ACCESS_NETWORK_STATE` permissions, and to play on
+collections). No account, no tracking. The app uses the network only for SoundCloud: the SoundCloud bar (§7.7), when the reader taps a
+SoundCloud recording, and the covers in the Recordings list (§9.1.2), when that list is open; for these the Android app asks the `INTERNET` and `ACCESS_NETWORK_STATE` permissions, and to play on
 with the screen off `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK` and `WAKE_LOCK` (all normal
 permissions: granted at install, no prompt). Everything else works without a network.
 
@@ -730,6 +730,7 @@ albums, accounts, and tracks; `#/recordings` aliases to `#/search?tab=recordings
 
 - **Browse (empty box):** two choices, **Albums** (default) and **Accounts** (`@handle`), plus a sort toggle (**Most songs** / **A–Z**).
 - **Drill-down:** tapping an album shows its tracks (with book-coloured hymn pills) plus **Shuffle album** (default) and **In order** buttons. Tapping an account shows **Shuffle** plus its albums and any un-albumed singles; tapping an album inside an account drills one level deeper. System Back and toolbar Up pop one drill-down level before closing the search screen (Android: from search results typed inside an album or account, the first Back clears the search and returns to it).
+- **Covers:** an album row shows its SoundCloud cover and an account row its picture, loaded from SoundCloud's picture server when the row comes on screen (addresses: the `soundcloud_art` table, `database_spec.md`; no picture is bundled). Until it is there, or with no address or no network, the row keeps its album or SoundCloud icon. Android keeps the last 160 in memory; a cover that could not be reached is tried again the next time its row is shown, one the server does not have is not asked for again until the app restarts.
 - **Queueing:** tapping an album's quick-play or Shuffle loads the **entire album** shuffled and returns to the reader on the first track's hymn. Tapping a specific track inside an album loads the whole album starting from that track (rest shuffled). Tapping an account's quick-play or Shuffle shuffles all tracks in that account and loads them in **batches of 50**, keeping the rest in the player's pool (with **Load more** in the queue sheet and automatic append near the end of the batch).
 - **Search (typing):** live, accent-insensitive (`SearchText.norm`) search showing grouped **Albums**, **SoundCloud Accounts**, and matching **Recordings**, from everywhere, also when typed inside an album or account. Tapping a recording found plays it first, then the rest of its own album (with no album: of its account).
 

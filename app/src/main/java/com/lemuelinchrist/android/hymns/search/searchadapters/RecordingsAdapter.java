@@ -37,10 +37,11 @@ import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
-import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -59,8 +60,11 @@ public class RecordingsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHol
     private static final int MAX_ART_CACHE = 160;
     private static final ExecutorService ART_POOL = Executors.newFixedThreadPool(4);
     private static final LruCache<String, Bitmap> ART_CACHE = new LruCache<>(MAX_ART_CACHE);
-    private static final Set<String> FAILED_URLS = Collections.newSetFromMap(new ConcurrentHashMap<>());
-    private static final Set<String> IN_FLIGHT_URLS = Collections.newSetFromMap(new ConcurrentHashMap<>());
+    // both used on the main thread only
+    /** Addresses that answered without a picture: not asked again. One that could not be reached (offline) is not kept here. */
+    private static final Set<String> NO_PICTURE = new HashSet<>();
+    /** The rows waiting for each picture that is loading. */
+    private static final Map<String, Set<CollectionHolder>> WAITING = new HashMap<>();
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
 
     public interface Listener {
@@ -208,54 +212,61 @@ public class RecordingsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHol
         }
     }
 
+    /** Shows the row's cover, or its icon until the cover is there. A cover that could not be reached is tried again the next time a row needs it. */
     private void bindArtwork(CollectionHolder h, String url) {
         h.art.setTag(url);
-        if (url == null || url.isEmpty() || FAILED_URLS.contains(url)) {
-            h.art.setImageDrawable(null);
-            h.art.setVisibility(View.GONE);
-            h.icon.setVisibility(View.VISIBLE);
+        boolean wanted = url != null && !url.isEmpty() && !NO_PICTURE.contains(url);
+        Bitmap cached = wanted ? ART_CACHE.get(url) : null;
+        showArtwork(h, cached);
+        if (!wanted || cached != null) return;
+        Set<CollectionHolder> waiting = WAITING.get(url);
+        if (waiting != null) {   // already loading
+            waiting.add(h);
             return;
         }
-        Bitmap cached = ART_CACHE.get(url);
-        if (cached != null) {
-            h.art.setImageBitmap(cached);
-            h.art.setVisibility(View.VISIBLE);
-            h.icon.setVisibility(View.GONE);
-            return;
-        }
-        h.art.setImageDrawable(null);
-        h.art.setVisibility(View.GONE);
-        h.icon.setVisibility(View.VISIBLE);
-        if (!IN_FLIGHT_URLS.add(url)) return;
+        waiting = new HashSet<>();
+        waiting.add(h);
+        WAITING.put(url, waiting);
         ART_POOL.execute(() -> {
             Bitmap loaded = null;
+            boolean noPicture = false;
             try {
                 HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
                 c.setConnectTimeout(6000);
                 c.setReadTimeout(6000);
-                try (InputStream in = c.getInputStream()) {
-                    loaded = BitmapFactory.decodeStream(in);
+                try {
+                    int status = c.getResponseCode();
+                    if (status == HttpURLConnection.HTTP_OK) {
+                        try (InputStream in = c.getInputStream()) {
+                            loaded = BitmapFactory.decodeStream(in);
+                        }
+                    } else {
+                        noPicture = status >= 400 && status < 500;
+                    }
                 } finally {
                     c.disconnect();
                 }
             } catch (Exception ignored) {
-                // fall back to icon
-            }
-            IN_FLIGHT_URLS.remove(url);
-            if (loaded != null) {
-                ART_CACHE.put(url, loaded);
-            } else {
-                FAILED_URLS.add(url);
+                // offline or too slow: the icon stays for now
             }
             final Bitmap result = loaded;
+            final boolean gone = noPicture;
             MAIN.post(() -> {
-                if (result != null && url.equals(h.art.getTag())) {
-                    h.art.setImageBitmap(result);
-                    h.art.setVisibility(View.VISIBLE);
-                    h.icon.setVisibility(View.GONE);
+                if (result != null) ART_CACHE.put(url, result);
+                else if (gone) NO_PICTURE.add(url);
+                Set<CollectionHolder> rows = WAITING.remove(url);
+                if (result == null || rows == null) return;
+                for (CollectionHolder row : rows) {
+                    if (url.equals(row.art.getTag())) showArtwork(row, result);
                 }
             });
         });
+    }
+
+    private static void showArtwork(CollectionHolder h, Bitmap cover) {
+        h.art.setImageBitmap(cover);
+        h.art.setVisibility(cover == null ? View.GONE : View.VISIBLE);
+        h.icon.setVisibility(cover == null ? View.VISIBLE : View.GONE);
     }
 
     private CharSequence highlight(String text) {

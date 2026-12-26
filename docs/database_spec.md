@@ -169,6 +169,18 @@ Lists additional tunes for a hymn beyond its primary sheet (`sheetMei/<hymnId>.m
 
 Populated by `tools/tune-sheets/populate_hymn_tunes.py --write` from `tools/tune-sheets/extra_tunes.tsv` (classic alternates and custom entries) plus existing `BF` New Tunes with `.mei` sheets; verified by `tools/tune-sheets/verify.py`.
 
+### `soundcloud_art`
+
+The addresses of the SoundCloud covers in the Recordings list (`HYMNAL_SPEC.md` §9.1.2); the pictures themselves are not stored. Primary key `(kind, key)`. An album or account without a row shows an icon.
+
+| Column | Type | Description |
+|---|---|---|
+| `kind` | TEXT | `album` or `account`. |
+| `key` | TEXT | Album: `<album>::<artist as shown>`; account: the SoundCloud handle. |
+| `url` | TEXT | Address of the picture (200 × 200). |
+
+Filled by `tools/youtube-monitor/fetch_soundcloud_art.py` (run it after a new album or account is linked, then `:sqlite:exportSql`).
+
 ### `SEQUENCE`
 
 | Column    | Type    | Description                           |
