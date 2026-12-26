@@ -2841,7 +2841,7 @@ INSERT INTO hymns VALUES('BF347','','',NULL,'The Lord is my light and salvation,
 INSERT INTO hymns VALUES('BF348','','','I''M LOVING JESUS, THIS LOVELY PERSON','There is a song within me;','BF',NULL,NULL,NULL,'348',NULL,NULL,NULL,'NS119',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF349','','',NULL,'If we would love the Lord and care for His unique Body,','BF',NULL,NULL,NULL,'349',NULL,NULL,NULL,'NS586',NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF350','','','LORD, I LOVE YOU BECAUSE YOU LOVE ME.','Lord, I''ve set my heart; Lord, I just love You.','BF',NULL,NULL,NULL,'350',NULL,NULL,NULL,'NS10018',NULL,NULL,NULL,NULL);
-INSERT INTO hymns VALUES('BF351','','',NULL,'Let the north wind blow —','BF','D Major','Spiritual Warfare',NULL,'351',NULL,NULL,NULL,NULL,NULL,'',NULL,NULL);
+INSERT INTO hymns VALUES('BF351','','',NULL,'Let the north wind blow —','BF','D Major','Spiritual Warfare',NULL,'351',NULL,'4/4','1131111611113333',NULL,NULL,'',NULL,NULL);
 INSERT INTO hymns VALUES('BF352','','',NULL,'Make a joyful noise unto the Lord,','BF','E Major','Scriptures for Singing',NULL,'352',NULL,'4/4','3321333321321332',NULL,'Psalms 100:1-5,','SY275,',NULL,'Make a Joyful Noise');
 INSERT INTO hymns VALUES('BF353','','',NULL,'Holding to truth in love,','BF','C Major','The Church',NULL,'353',NULL,'4/4','2535665465535532',NULL,'Ephesians 4:14-16,','',NULL,NULL);
 INSERT INTO hymns VALUES('BF354','','',NULL,'Come with me from Lebanon, my bride','BF','G Major','Scriptures for Singing',NULL,'354',NULL,'4/4','3513451556554332',NULL,'Song of Songs 4:8,','',NULL,NULL);
@@ -20245,7 +20245,7 @@ INSERT INTO stanza VALUES('E249','3','Flow through me, Lord, till sin in all its
 INSERT INTO stanza VALUES('E249','4','Flow through me, Lord, till lagging souls are quickened,<br/>Till lives of failure sing the victory song,<br/>Till praise from lips long dumb and silent, open,<br/>And join with rapture earth''s glad, cleansed throng.<br/>',NULL,1295,1295);
 INSERT INTO stanza VALUES('E249','5','Flow through me, Lord, till waters from Thy fountain<br/>Shall slake the thirst of souls in deserts drear.<br/>Flow through me, Lord, till arid places blossom<br/>With roses fresh and sweet, and wondrous fair.<br/>',NULL,1296,1296);
 INSERT INTO stanza VALUES('E249','6','Flow through me, Lord, set all my heart-strings thrilling,<br/>With Thine own love, so matchless, perfect, free.<br/>Flow through me, Lord, till naught in earth or heaven,<br/>Can satisfy my being, Lord, but Thee.<br/>',NULL,1297,1297);
-INSERT INTO stanza VALUES('E250','1','Spring up, well, with water;<br/>Dig Thou, Lord, completely"<br/>Dig away all barriers<br/>That Thy stream flow through me.<br/>',NULL,1298,1298);
+INSERT INTO stanza VALUES('E250','1','Spring up, well, with water;<br/>Dig Thou, Lord, completely;<br/>Dig away all barriers<br/>That Thy stream flow through me.<br/>',NULL,1298,1298);
 INSERT INTO stanza VALUES('E250','2','Christ, the Rock, is riven;<br/>Living water''s flowing;<br/>But within my heart now<br/>It is blocked from going.<br/>',NULL,1299,1299);
 INSERT INTO stanza VALUES('E250','3','I will dig by praying,<br/>Dig the dirt entirely,<br/>Thus release the Spirit,<br/>Let the stream flow freely.<br/>',NULL,1300,1300);
 INSERT INTO stanza VALUES('E250','4','There''s no need again that<br/>Christ, the Rock, be riven,<br/>But unto the digging<br/>That I should be given.<br/>',NULL,1301,1301);
@@ -33123,7 +33123,7 @@ INSERT INTO stanza VALUES('BF350','2','On the entire earth, in the whole univers
 INSERT INTO stanza VALUES('BF350','3','Thank You, dearest Lord; You''ve predestinated me.<br/>You''ve called me and saved me and, Lord, preserved me.<br/>You have brought me, Lord, to this day.<br/>',NULL,15376,15376);
 INSERT INTO stanza VALUES('BF351','1','Let the north wind blow —<br/>Let the south wind blow —<br/>Let the north and the south wind<br/>come and blow my way!<br/>',NULL,15377,15377);
 INSERT INTO stanza VALUES('BF351','2','Look to the east;<br/>Look to the west;<br/>North, south, east, west —<br/>All this land you see is ours to take!<br/>',NULL,15378,15378);
-INSERT INTO stanza VALUES('BF351','3','Arise,<br/>Walk the land!<br/>He is the One who is leading us to fight;<br/>The giants there —<br/>They''re food for us!<br/>Let''s go at once and possess it,<br/>For we are well able to overcome it!<br/>',NULL,15379,15379);
+INSERT INTO stanza VALUES('BF351','3','Arise,<br/>Walk the land!<br/>He is the One who’s leading us to fight;<br/>The giants there —<br/>They’re food for us!<br/>Let’s go at once and possess it,<br/>For we are well able to overcome it!<br/>',NULL,15379,15379);
 INSERT INTO stanza VALUES('BF352','1','Make a joyful noise unto the Lord,<br/>All ye, all ye lands.<br/>Serve the Lord, the Lord with gladness:<br/>Come before His presence with singing.<br/>',NULL,15380,15380);
 INSERT INTO stanza VALUES('BF352','2','Know ye that the Lord He is God:<br/>It is He that hath made us,<br/>And not we ourselves;<br/>We are His people, and the sheep of His pasture.<br/>',NULL,15381,15381);
 INSERT INTO stanza VALUES('BF352','3','Enter into His gates with thanksgiving,<br/>And into His courts with praise:<br/>Be thankful unto Him,<br/>And bless, and bless His name.<br/>',NULL,15382,15382);
