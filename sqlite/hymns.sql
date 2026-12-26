@@ -16735,7 +16735,7 @@ INSERT INTO hymns VALUES('BF472',NULL,NULL,NULL,'Spring up, well, with water;','
 INSERT INTO hymns VALUES('BF473','Edith Gilling Cherry (1872-1897)',NULL,NULL,'We rest on Thee, our Shield and our Defender;','BF','G Major','Spiritual Warfare',NULL,'473','In Faith','4/4','5431171667132345','E881',NULL,NULL,1,NULL);
 INSERT INTO hymns VALUES('BF476',NULL,NULL,NULL,'Take my life, and let it be','BF','C Major',NULL,NULL,'476',NULL,'4/4','3156717655315543','E1359',NULL,NULL,1,NULL);
 INSERT INTO hymns VALUES('BF477',NULL,NULL,'SING TO HIM, SING PSALMS TO HIM','Give thanks unto the Lord, call upon His name,','BF','D Major','Scriptures for Singing',NULL,'477',NULL,'3/4','5334455435423453',NULL,'1 Chronicles 16:8-36,',NULL,NULL,NULL);
-INSERT INTO hymns VALUES('BF478',NULL,NULL,NULL,'Lord, this light my heart''s longing for,','BF','C Major','Longings',NULL,'478',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);
+INSERT INTO hymns VALUES('BF478',NULL,NULL,NULL,'Lord, this light my heart''s longing for,','BF','C Major','Longings',NULL,'478',NULL,'4/4','3432334332123733',NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF481',NULL,NULL,NULL,'Come and rejoice with me!','BF','B Major',NULL,NULL,'481',NULL,'6/8','5117654321112345','E285',NULL,NULL,1,NULL);
 INSERT INTO hymns VALUES('BF482',NULL,NULL,NULL,'As for me, I will call upon God,','BF','Db Major','Scriptures for Singing',NULL,'482',NULL,'3/4','3453335555556316',NULL,'Psalms 55:16-18,',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF485',NULL,NULL,NULL,'If therefore you were raised together with our Christ,','BF','C Major','Scriptures for Singing',NULL,'485',NULL,'4/4','3556321335563355',NULL,'Colossians 3:1-3,',NULL,NULL,NULL);
