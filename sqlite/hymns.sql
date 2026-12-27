@@ -16845,7 +16845,7 @@ INSERT INTO hymns VALUES('BF617',NULL,NULL,'Singing of it; musing on it;','Choos
 INSERT INTO hymns VALUES('BF618',NULL,NULL,'Jesus can be my everything,','I don’t want to live a life','BF','C Major','Experience of God',NULL,'618',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'Let’s Enjoy the Triune God');
 INSERT INTO hymns VALUES('BF619',NULL,NULL,NULL,'The Lamb of God takes away our sin,','BF','Eb Major','Ministry Outlines and Excerpts',NULL,'619',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'The All-Inclusive Death of Christ');
 INSERT INTO hymns VALUES('BF620',NULL,NULL,NULL,'The heavens declare','BF','G Major','Scriptures for Singing',NULL,'620',NULL,NULL,NULL,NULL,'Psalm 19:1-3; Romans 1:20,',NULL,NULL,'The heavens declare the glory of God (Psalm 19:1-3; Romans 1:20)');
-INSERT INTO hymns VALUES('BF621','Jessie Brown Pounds (1861-1921)',NULL,'ANYWHERE! ANYWHERE! FEAR I CANNOT KNOW.','Anywhere with Jesus I can safely go,','BF','D Major','Experience of Christ',NULL,'621','Following Him',NULL,NULL,'E584',NULL,NULL,1,NULL);
+INSERT INTO hymns VALUES('BF621','Jessie Brown Pounds (1861-1921)',NULL,'ANYWHERE! ANYWHERE! FEAR I CANNOT KNOW.','Anywhere with Jesus I can safely go,','BF','C Major','Experience of Christ',NULL,'621','Following Him','4/4','3456134323213456','E584',NULL,NULL,1,NULL);
 INSERT INTO hymns VALUES('BF622',NULL,NULL,'These things I have spoken','Therefore you also now have sorrow,','BF','D Major','Scriptures for Singing',NULL,'622',NULL,NULL,NULL,NULL,'John 16:22, 33,',NULL,NULL,'Therefore you also now have sorrow (John 16:22, 33)');
 INSERT INTO hymns VALUES('BF623',NULL,NULL,NULL,'And blessed be His glorious name','BF','C Major','Scriptures for Singing',NULL,'623',NULL,'3/4','3353133531432113',NULL,'Psalm 72:19,',NULL,NULL,'And blessed be His glorious name (Psalm 72:19)');
 INSERT INTO hymns VALUES('BF624',NULL,NULL,NULL,'I planted, Apollos watered,','BF','Eb Major','Scriptures for Singing',NULL,'624',NULL,'4/4','5522432116112116',NULL,'1 Corinthians 3:6-7,',NULL,NULL,'I planted, Apollos watered (1 Corinthians 3:6-7)');
@@ -121099,7 +121099,7 @@ INSERT INTO hymn_tunes VALUES('E560','BF515','new',1,'5555555565434431',NULL);
 INSERT INTO hymn_tunes VALUES('E563','BF75','new',1,'5453211712354535',NULL);
 INSERT INTO hymn_tunes VALUES('E575','BF136','new',1,'5555556543',NULL);
 INSERT INTO hymn_tunes VALUES('E578','BF109','new',1,'33235567114411765',NULL);
-INSERT INTO hymn_tunes VALUES('E584','BF621','new',1,NULL,NULL);
+INSERT INTO hymn_tunes VALUES('E584','BF621','new',1,'3456134323213456',NULL);
 INSERT INTO hymn_tunes VALUES('E599','BF106','new',1,'1235356113517655',NULL);
 INSERT INTO hymn_tunes VALUES('E600','BF78','new',1,'51212353567653',NULL);
 INSERT INTO hymn_tunes VALUES('E605','BF418','new',1,'5333213322',NULL);
