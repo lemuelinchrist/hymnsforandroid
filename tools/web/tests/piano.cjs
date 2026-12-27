@@ -4,7 +4,7 @@
 //   python3 tools/web/build.py && node tools/web/tests/piano.cjs            every 12th sheet (about half a minute)
 //   node tools/web/tests/piano.cjs --all                                    all of them (a few minutes)
 //   node tools/web/tests/piano.cjs --only E8,NS151                          these, with what was added
-//   node tools/web/tests/piano.cjs --ui                                     only the player and toolbar checks on E8 and BF530
+//   node tools/web/tests/piano.cjs --ui                                     only the player and toolbar checks on E8 and BF528
 const {spawn, execSync} = require('child_process');
 const path = require('path');
 
@@ -131,7 +131,7 @@ async function inPage({file, step, only}) {
   return out;
 }
 
-// the sheet's own player and toolbar, on E8 and BF530. The tests of the old Both hands panel (which became the Bottom Dock
+// the sheet's own player and toolbar, on E8 and BF528. The tests of the old Both hands panel (which became the Bottom Dock
 // on 2026-11-27) were retired on 2026-12-18; the Dock's own tests are still to be written.
 async function ui(page) {
   let failed = 0;
@@ -244,12 +244,12 @@ async function ui(page) {
     assert(!await page.evaluate(() => document.documentElement.classList.contains('print-sheet') || !!document.querySelector('.print-path')), 'the page is back');
     assert(await page.locator('.sheet-music svg').count() === before, 'laid out for the screen again');
   });
-  await test('a chords-only sheet (BF530) has its Play button disabled', async () => {
+  await test('a chords-only sheet (BF528) has its Play button disabled', async () => {
     await page.setViewportSize({width: 800, height: 900});
-    await page.goto(BASE + '#/h/BF530'); await page.waitForSelector('.hymn'); await settle();
+    await page.goto(BASE + '#/h/BF528'); await page.waitForSelector('.hymn'); await settle();
     const play = page.locator('.hymn-nav .icon-btn.play');
-    assert(await play.isDisabled(), 'BF530: Play is disabled');
-    assert(await play.getAttribute('title') === 'No tune for this hymn', 'BF530 title: ' + await play.getAttribute('title'));
+    assert(await play.isDisabled(), 'BF528: Play is disabled');
+    assert(await play.getAttribute('title') === 'No tune for this hymn', 'BF528 title: ' + await play.getAttribute('title'));
   });
   return failed;
 }
