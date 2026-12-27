@@ -16728,7 +16728,7 @@ INSERT INTO hymns VALUES('BF463',NULL,NULL,NULL,'Here I am, the least of all,','
 INSERT INTO hymns VALUES('BF464',NULL,NULL,NULL,'Jesus Lord, my Beloved,','BF','D Major','Experience of Christ',NULL,'464','Loving Him','4/4','71232112333343212',NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF466',NULL,NULL,NULL,'I have a Savior, He''s pleading in glory,','BF','A Major',NULL,NULL,'466',NULL,'4/4','5635555635555635','E933',NULL,NULL,1,NULL);
 INSERT INTO hymns VALUES('BF467',NULL,NULL,NULL,'While we pray and while we plead,','BF','Eb Major',NULL,NULL,'467',NULL,'4/4','1175556671111234','E1042',NULL,NULL,1,'Why Not Now');
-INSERT INTO hymns VALUES('BF468',NULL,NULL,NULL,'Once I was dead in sin,','BF','C Major',NULL,NULL,'468',NULL,NULL,NULL,'E502',NULL,NULL,1,'And Can It Be That He Loved Me');
+INSERT INTO hymns VALUES('BF468',NULL,NULL,NULL,'Once I was dead in sin,','BF','C Major',NULL,NULL,'468',NULL,'4/4','5555323123321555','E502',NULL,NULL,1,'And Can It Be That He Loved Me');
 INSERT INTO hymns VALUES('BF470',NULL,NULL,NULL,'How can I ever stay away','BF','C Major',NULL,NULL,'470',NULL,'4/4','5345321153451763','E471',NULL,NULL,1,NULL);
 INSERT INTO hymns VALUES('BF471',NULL,NULL,NULL,'O the riches of my Savior,','BF','D Major',NULL,NULL,'471',NULL,'4/4','3333217277776565','E542',NULL,NULL,1,NULL);
 INSERT INTO hymns VALUES('BF472',NULL,NULL,NULL,'Spring up, well, with water;','BF','F Major',NULL,NULL,'472',NULL,'6/8','1112321212343211','E250',NULL,NULL,1,NULL);
@@ -107782,8 +107782,8 @@ INSERT INTO stanza VALUES('BF493','3','Oh, who am I that Thou chose me<br/>And s
 INSERT INTO stanza VALUES('BF493','4','I count it privilege supreme<br/>To serve Him till the end.<br/>I count my life of no esteem<br/>That I could be poured out<br/>To fight and finish full this course<br/>For His own heart’s desire.<br/>',NULL,420491,420491);
 INSERT INTO stanza VALUES('BF493','5','Henceforth there is laid up for me<br/>The crown of righteousness<br/>Not for reward do I serve Him<br/>Or for the praise of men<br/>But His constraining love drives me<br/>By grace I follow Him.<br/>',NULL,420492,420492);
 INSERT INTO stanza VALUES('BF494','1','Lord, today cover me<br/>With Your precious blood.<br/>That I may be one with You,<br/>Enjoying ceaseless floods<br/>Of Your salvation flowing free.<br/>Lord, today cover me.<br/>',NULL,420493,420493);
-INSERT INTO stanza VALUES('BF494','2','Lord, today be my love<br/>The centre of my heart.<br/>Every moment fixed on you,<br/>Never to depart.<br/>So great a love from God above.<br/>Lord, today be my love.<br/>',NULL,420494,420494);
-INSERT INTO stanza VALUES('BF494','3','Lord, today be my grace<br/>And endless supply.<br/>Minister life to my being<br/>On You I rely.<br/>Dispense Yourself in every place.<br/>Lord, today, be my grace.<br/>',NULL,420495,420495);
+INSERT INTO stanza VALUES('BF494','2','Lord, today be my love<br/>The centre of my heart.<br/>Every moment fixed on You,<br/>Never to depart.<br/>So great a love from God above.<br/>Lord, today be my love.<br/>',NULL,420494,420494);
+INSERT INTO stanza VALUES('BF494','3','Lord, today be my grace<br/>And endless supply.<br/>Minister life to my being<br/>On You I rely.<br/>Dispense Yourself in every place.<br/>Lord, today be my grace.<br/>',NULL,420495,420495);
 INSERT INTO stanza VALUES('BF496','1','Don’t give me a<br/>Secondhand saviour<br/>Won’t you let me<br/>Taste Him firsthand?<br/>',NULL,420496,420496);
 INSERT INTO stanza VALUES('BF496','chorus','I know you love me, but<br/>I need to go.<br/>You know I love you, but<br/>I need to go.<br/>Won’t you send me?<br/>Won’t you bless my way?<br/>Won’t you let me seek and find,<br/>Let me seek and find my God?<br/>Let me offer up myself<br/>Offer up myself to Him.<br/>',NULL,420497,420497);
 INSERT INTO stanza VALUES('BF496','2','Don’t make my way<br/>Don’t take my chance<br/>Don’t make my choice<br/>Let me choose this way.<br/>',NULL,420498,420498);
@@ -121076,7 +121076,7 @@ INSERT INTO hymn_tunes VALUES('E477','BF415','new',1,'3355442345433',NULL);
 INSERT INTO hymn_tunes VALUES('E477','BF501','new',2,'511223211765',NULL);
 INSERT INTO hymn_tunes VALUES('E496','BF445','new',1,'51765335313321143432',NULL);
 INSERT INTO hymn_tunes VALUES('E498','BF433','new',1,'3345434176556512',NULL);
-INSERT INTO hymn_tunes VALUES('E502','BF468','new',1,NULL,NULL);
+INSERT INTO hymn_tunes VALUES('E502','BF468','new',1,'5555323123321555',NULL);
 INSERT INTO hymn_tunes VALUES('E504','BF458','new',1,'1234321132111233',NULL);
 INSERT INTO hymn_tunes VALUES('E509','BF503','new',1,'5213761732121612',NULL);
 INSERT INTO hymn_tunes VALUES('E512','BF426','new',1,'55556543555565',NULL);
