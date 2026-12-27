@@ -16746,7 +16746,7 @@ INSERT INTO hymns VALUES('BF491',NULL,NULL,NULL,'Lord, I pursue, forgetting the 
 INSERT INTO hymns VALUES('BF493',NULL,NULL,NULL,'I count it privilege supreme','BF','C Major','Consecration',NULL,'493',NULL,'4/4','3332345312112133',NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF494',NULL,NULL,NULL,'Lord, today cover me','BF','G Major','Consecration',NULL,'494',NULL,'4/4','3335666777665333',NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF496',NULL,NULL,'I know you love me, but','Don’t give me a secondhand saviour','BF','Bb Major','Longings',NULL,'496',NULL,'4/4','2312332312334554',NULL,NULL,NULL,NULL,'Secondhand Savior');
-INSERT INTO hymns VALUES('BF497',NULL,NULL,NULL,'When we live the Godman life','BF','D Major','Experience of Christ',NULL,'497',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'The Godman Life');
+INSERT INTO hymns VALUES('BF497',NULL,NULL,NULL,'When we live a God-man life','BF','D Major','Experience of Christ',NULL,'497',NULL,'4/4','3211775775713211',NULL,NULL,NULL,NULL,'The Godman Life');
 INSERT INTO hymns VALUES('BF498',NULL,NULL,NULL,'Lord, You are my joy','BF','C Major','Experience of Christ',NULL,'498','Loving Him',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF499',NULL,NULL,NULL,'Blanket me dear Lord','BF','C Major','Experience of Christ',NULL,'499','Loving Him',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF500',NULL,NULL,NULL,'By the rivers of Babylon','BF','D Major','Scriptures for Singing',NULL,'500',NULL,'4/4','5511233423455345',NULL,'Psalms 137:1-6,',NULL,NULL,NULL);
@@ -107791,7 +107791,7 @@ INSERT INTO stanza VALUES('BF496','chorus','You know and I know that the road is
 INSERT INTO stanza VALUES('BF496','3','Don’t give me a<br/>Secondhand saviour<br/>Won’t you let me<br/>Taste Him firsthand?<br/>',NULL,420500,420500);
 INSERT INTO stanza VALUES('BF496','chorus','I can’t assure you how the path will be<br/>I cannot tell you what a sacrifice<br/>But if you would let<br/>You would let me fall<br/>Let me fall into His mercy<br/>Let me fall into His grace<br/>Let me fall into His will<br/>Then everything will be alright.<br/>',NULL,420501,420501);
 INSERT INTO stanza VALUES('BF496','4','Don’t make my way<br/>Don’t take my chance<br/>Don’t make my choice<br/>Let me choose this way.<br/>',NULL,420502,420502);
-INSERT INTO stanza VALUES('BF497','1','When we live the Godman life<br/>We can reign as kings.<br/>Godman reigning life of Christ<br/>To conquer all persons, matters and things,<br/>That are contrary to God<br/>And be the overcomers of the Lord,<br/>The overcomers in this age.<br/>',NULL,420503,420503);
+INSERT INTO stanza VALUES('BF497','1','When we live a God-man life<br/>We can reign as kings.<br/>By the reigning life of Christ<br/>To conquer all persons, matters and things,<br/>That are contrary to God<br/>And be the overcomers of the Lord,<br/>The overcomers in this age.<br/>',NULL,420503,420503);
 INSERT INTO stanza VALUES('BF498','1','Lord, You are my joy<br/>In sorrow<br/>Lord, You give me hope<br/>For tomorrow<br/>For You have promised me<br/>That You will always be<br/>Close to me<br/>Til the end of time<br/>',NULL,420504,420504);
 INSERT INTO stanza VALUES('BF498','2','And I tell<br/>You Lord<br/>It’s a joy through and through<br/>To be filled with You<br/>To be one with You<br/>',NULL,420505,420505);
 INSERT INTO stanza VALUES('BF499','1','Blanket me dear Lord,<br/>With Your<br/>heavenly peace.<br/>Love me tenderly,<br/>Oh, Lord,<br/>Win me absolutely.<br/>',NULL,420506,420506);
