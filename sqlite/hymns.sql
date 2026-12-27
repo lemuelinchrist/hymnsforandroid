@@ -16746,7 +16746,7 @@ INSERT INTO hymns VALUES('BF491',NULL,NULL,NULL,'Lord, I pursue, forgetting the 
 INSERT INTO hymns VALUES('BF493',NULL,NULL,NULL,'I count it privilege supreme','BF','C Major','Consecration',NULL,'493',NULL,'4/4','3332345312112133',NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF494',NULL,NULL,NULL,'Lord, today cover me','BF','G Major','Consecration',NULL,'494',NULL,'4/4','3335666777665333',NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF496',NULL,NULL,'I know you love me, but','Don’t give me a secondhand saviour','BF','Bb Major','Longings',NULL,'496',NULL,'4/4','2312332312334554',NULL,NULL,NULL,NULL,'Secondhand Savior');
-INSERT INTO hymns VALUES('BF497',NULL,NULL,NULL,'When we live a God-man life','BF','D Major','Experience of Christ',NULL,'497',NULL,'4/4','3211775775713211',NULL,NULL,NULL,NULL,'The Godman Life');
+INSERT INTO hymns VALUES('BF497',NULL,NULL,NULL,'When we live a God-man life','BF','D Major','Experience of Christ',NULL,'497',NULL,'4/4','3211775775713211',NULL,NULL,NULL,NULL,'The God-man Life');
 INSERT INTO hymns VALUES('BF498',NULL,NULL,NULL,'Lord, You are my joy','BF','C Major','Experience of Christ',NULL,'498','Loving Him',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF499',NULL,NULL,NULL,'Blanket me dear Lord','BF','C Major','Experience of Christ',NULL,'499','Loving Him',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF500',NULL,NULL,NULL,'By the rivers of Babylon','BF','D Major','Scriptures for Singing',NULL,'500',NULL,'4/4','5511233423455345',NULL,'Psalms 137:1-6,',NULL,NULL,NULL);
@@ -120618,7 +120618,7 @@ INSERT INTO link VALUES(185910,'BF490','soundcloud','Something New Series','http
 INSERT INTO link VALUES(185911,'BF493','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/17-i-count-it-privilege-supreme-17',1,'Something New 1998',NULL,'Something New Series','I Count It Privilege Supreme');
 INSERT INTO link VALUES(185912,'BF494','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/09-lord-today-cover-me-9',1,'Something New 1998',NULL,'Something New Series','Lord, Today Cover Me');
 INSERT INTO link VALUES(185913,'BF496','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/14-secondhand-savior-14',1,'Something New 1998',NULL,'Something New Series','Secondhand Savior');
-INSERT INTO link VALUES(185914,'BF497','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/11-the-godman-life-11',1,'Something New 1998',NULL,'Something New Series','The Godman Life');
+INSERT INTO link VALUES(185914,'BF497','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/11-the-godman-life-11',1,'Something New 1998',NULL,'Something New Series','The God-man Life');
 INSERT INTO link VALUES(185915,'BF516','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/06-one-with-thee-6',1,'Something New 1997',NULL,'Something New Series','One with Thee');
 INSERT INTO link VALUES(185916,'BF517','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/07-therefore-watch-matthew-24-7',1,'Something New 1997',NULL,'Something New Series','Therefore Watch');
 INSERT INTO link VALUES(185917,'BF518','soundcloud','Something New Series','https://soundcloud.com/hymns-for-android/06-come-leave-your-foolish-ways-galatians-6',1,'Something New 1998',NULL,'Something New Series','Come, Leave Your Foolish Ways');
