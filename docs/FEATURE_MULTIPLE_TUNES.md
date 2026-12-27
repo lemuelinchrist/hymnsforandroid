@@ -184,8 +184,10 @@ linked on E673 with the tune's name in its label.
 
 NS544's sheet has four voices (the hymnal setting of the tune), so both hymns offer Original, Medium and Easy; Medium keeps the chords
 of the lead sheet. A voiced sheet has no Hard level: `tools/ns-polish/hard/NS544.txt` stays as a record only.
-C578 sings the same 67 notes, so since 2026-12-24 it has no sheet of its own: the apps find NS544's by the tune code, and
-`sheetLyrics/C578.json` and `Z578.json` (made with `fit_melody.py --sheet NS544`) put the Chinese words under the four voices.
+C578 sings the same 67 notes. Since 2026-12-27 it has a sheet of its own again, made from the printed Chinese hymnal (3/8, with its
+fermatas and four voices: `tools/classicHymnsMigration/pages/voices/C578.py`), and Z578 puts its words on that sheet
+(`sheetLyrics/Z578.json`). NS544 stays in 6/8 and has the same printed voices (`pages/voices/NS544.py` pairs C578's bars), in place
+of the ones from a MIDI; E673 shows them too.
 
 **Changing a sheet that others borrow.** `sheetLyrics/<hymn>.json` puts its words on the sheet's notes by their `xml:id`. Chords, tempo and
 layout can change freely. When notes are added, removed, split or renumbered, or a syllable moves to another note, fit the borrowers again

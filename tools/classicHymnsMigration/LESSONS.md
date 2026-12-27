@@ -733,3 +733,21 @@ after the deploy workflow, which runs from a separate session.
   octaves of the bass and fifths stay.
 - Then E448 was bare again ("lots of bars with no chords, they're just begging for bass walks"). The reader allows I-V-I and fifths, not
   new minor chords: two passes now give every drafted hymn inversion walks and a V in long stretches of I (medium/README.md).
+
+## 43. The printed Chinese hymnal: C28, C39, C578 (2026-12-27)
+
+- The book prints the staff with all four parts and the melody in jianpu above it: the digits check the soprano. The three pages' melodies
+  are our sheets' note for note. Of the 788 C hymns 639 borrow a four-voice English sheet; the others are melody only. 65 of those have
+  the melody of a sheet that has voices already (matched by script: listen before copying them), the rest want a page.
+- `pages/check_page.py` works on these photos (OK for C28 and C39). `pages/read_page.py` does not: thirds of touching heads, the clef read as
+  heads, curved line ends. What worked: each system cut in two halves, enlarged to about 1600 pixels a half, and read by eye against the
+  staff lines at that place; then `build_page.py`, whose bar lengths and chord names show a slip at once.
+- `build_page.py` writes no accidental on a note of the key. A reminder accidental of the page (C39 bar 6, the alto's C sharp after a C natural
+  in bar 5) is put in by hand: `accid="s"` in place of `accid.ges="s"`. Look for them on every page.
+- hymnal.net's C sheets have the page's fermatas already: look before adding any.
+- In 3/8 and 6/8 the chords' places in `polished.tsv` and `medium/` count eighths; `build_page.py`'s first chord names count quarters (they are
+  replaced by the polished ones).
+- C578 has its own sheet again (3/8, from the page) and NS544, the same tune in 6/8, takes its voices (`pages/voices/NS544.py`); the
+  MIDI's voices it had differed in six notes. Both at 60. NS544 keeps its Medium chords; C28, C39 and C578 have Medium from the Original's.
+- A hymn without a sheet or a parent may still borrow one by its tune code (`findSheetByTune`), with its words in
+  `sheetLyrics/<hymn>.json`. When it gets a sheet of its own, remove that file and point its translations' files at the new sheet.
