@@ -100,7 +100,16 @@ public class HymnTunesTest {
 
     @Test
     public void chordsOnlyNewTuneNeverPlaysTheOriginalTune() {
-        Hymn bf528 = dao.get("BF528");
+        Hymn real = dao.get("BF528");
+        Hymn bf528 = new Hymn(ApplicationProvider.<Context>getApplicationContext()) {   // as if it had only chords (no such New Tune is left)
+            @Override
+            protected String readSheetHead(String id) {
+                return "BF528".equals(id) ? "<identifier type=\"kind\">chords</identifier>" : super.readSheetHead(id);
+            }
+        };
+        bf528.setHymnId("BF528");
+        bf528.setOwnTune(true);
+        bf528.setFamilyTunes(real.getFamilyTunes());
         assertTrue(bf528.hasMultipleTunes());
         assertNull(bf528.getSheetToPlay());
         assertTrue(bf528.getPlayableTunes().isEmpty());

@@ -883,8 +883,10 @@ export class SheetView {
 
   // Chord labels that the drawing put on top of each other (several chords under one long note): the less important one is
   // hidden: a chord off the beat before one on a beat, before the one that starts a bar; of two alike, the later one (all
-  // still sound; editing shows them all)
+  // still sound; editing shows them all). Measured again when the sheet's font is in: every drawing brings its own font, and
+  // the stand-in the browser uses until then is wider (it hid labels that do not touch, BF641's Emaj7)
   declutter() {
+    this.music.querySelectorAll('g.harm-hidden').forEach((g) => g.classList.remove('harm-hidden'));
     const systems = Array.from(this.music.querySelectorAll('g.system'));
     const all = Array.from(this.music.querySelectorAll('g.harm')).map((g) => ({g, r: g.getBoundingClientRect(), rank: +(/-(\d)$/.exec(g.id) || [0, 1])[1], s: systems.indexOf(g.closest('g.system'))}))
       .filter((h) => h.r.width > 0).sort((a, b) => a.s - b.s || a.r.left - b.r.left);   // line by line, left to right
@@ -896,6 +898,8 @@ export class SheetView {
       }
       prev = h;
     }
+    const drawn = this.music.firstElementChild;
+    if (drawn && document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { if (drawn.isConnected && !this.editing) this.declutter(); });
   }
 
   // ---- editing the chords ----

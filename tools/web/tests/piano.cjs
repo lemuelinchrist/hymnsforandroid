@@ -246,6 +246,10 @@ async function ui(page) {
   });
   await test('a chords-only sheet (BF528) has its Play button disabled', async () => {
     await page.setViewportSize({width: 800, height: 900});
+    await page.evaluate(async () => {   // as if BF528 had only chords (no such New Tune is left)
+      const {host} = await import('./host.js'), mei = host.mei;
+      host.mei = async (id) => { const x = await mei(id); return id === 'BF528' ? x.replace('</identifier>', '</identifier><identifier type="kind">chords</identifier>') : x; };
+    });
     await page.goto(BASE + '#/h/BF528'); await page.waitForSelector('.hymn'); await settle();
     const play = page.locator('.hymn-nav .icon-btn.play');
     assert(await play.isDisabled(), 'BF528: Play is disabled');

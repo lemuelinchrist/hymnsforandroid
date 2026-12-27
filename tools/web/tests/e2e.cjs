@@ -410,9 +410,19 @@ async function search(page, text) {
       await open(page, '#/h/SK643');
       assert(!(await labels()).length, 'SK643: ' + await labels());
       // a chords-only New Tune has nothing to play: no Play on any of its tunes, so it never sings the original tune by mistake
+      await page.evaluate(async () => {   // as if BF528 had only chords (no such New Tune is left)
+        const {host} = await import('./host.js'), mei = host.mei;
+        host.mei = async (id) => { const x = await mei(id); return id === 'BF528' ? x.replace('</identifier>', '</identifier><identifier type="kind">chords</identifier>') : x; };
+      });
       await open(page, '#/h/BF528');
       assert((await labels())[0] === 'This tune - BF528', 'BF528: ' + await labels());
       await page.waitForFunction(() => { const b = [...document.querySelectorAll('.st-mini-btn')].filter((x) => x.textContent.trim() === 'Play'); return b.length && b.every((x) => x.hidden); }, null, {timeout: 20000});
+      await page.reload();
+    });
+    await test('chord labels that fit are all shown, also after the sheet\'s font has loaded (BF641)', async () => {
+      await open(page, '#/sheet/BF641');
+      await page.waitForSelector('g.harm');
+      await page.waitForFunction(() => document.fonts.status === 'loaded' && !document.querySelector('g.harm-hidden') && document.querySelectorAll('g.harm').length > 20, null, {timeout: 20000});
     });
     await test('the header of a New Tune ends with "(New Tune)", other hymns have none (BF171, E12)', async () => {
       await open(page, '#/h/BF171');

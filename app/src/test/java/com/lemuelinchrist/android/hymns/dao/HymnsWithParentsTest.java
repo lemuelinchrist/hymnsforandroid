@@ -108,6 +108,10 @@ public class HymnsWithParentsTest {
         String own = " from hymns h join hymns p on p._id = h.parent_hymn join " + HymnsDao.HYMNS_WITH_PARENTS + " v on v._id = h._id"
                 + " where h.new_tune = 1 and ifnull(p.new_tune, 0) != 1";
         assertTrue("New Tunes to look at", number("select count(*)" + own) > 50);
+        // since every New Tune has its sheet, one without any music is made here, in a temporary copy that stands in for the table
+        db.execSQL("create temp table hymns as select * from main.hymns");
+        db.execSQL("create index temp.hymns_id on hymns (_id)");
+        db.execSQL("update temp.hymns set tune = null, key = null, composer = null where _id = 'BF528'");
         for (String column : new String[]{"tune", "key", "composer"}) {
             assertEquals(column + " taken from the parent", 0, number("select count(*)" + own
                     + " and ifnull(v." + column + ", '') != ifnull(h." + column + ", '')"));
