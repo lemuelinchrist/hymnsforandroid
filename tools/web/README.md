@@ -72,7 +72,9 @@ slot's first beat counts most; the chord that goes on from before wins a tie), s
 that carries into the next moves to the next bar's first beat. One exception, anywhere in the hymn: **V to I**, when the I comes
 on a slot's first beat (or is the hymn's last chord), keeps its V on the V's own beat (the classic hymns' cadence, and an easy
 change to strum); not an I V I inside one bar (a neighbour, not a cadence) unless the first I has the fifth in the bass (`C/G G C`), and at most one chord more than the bar's slots allow
-(where two would crowd a bar, the V that ends a phrase wins). Every chord is on a beat (in 3/2 and 4/2 that V may be on a quarter), and the hymn ends on its last chord. No
+(where two would crowd a bar, the V that ends a phrase wins). A **2-5-1** of the home key (the chord on the 2nd degree,
+major or minor, then V, then I) stays whole, each on its beat (2026-12-28: with a chord a half bar one of the three was often
+lost), with the same limit on a bar, and not where the I is an anticipation. Every chord is on a beat (in 3/2 and 4/2 that V may be on a quarter), and the hymn ends on its last chord. No
 chord is added that Medium does not have.
 `node tools/web/tests/simplify.mjs E12 E1` shows sheets bar by bar (Original/Medium chords, Medium, Easy); `--stats` the
 chords a bar per level over all English sheets (2026-12-25: Medium 1.79, Easy 1.24). The **guitar sheet** opens on Easy

@@ -1047,7 +1047,8 @@ viewer/index.html?id=<sheetId>&variant=piano|guitar&theme=light|dark|black[&pape
     nearest of I ii IV V vi. Each slot keeps the Medium chord that best holds its melody, so a
     chord written on the last beat that carries into the next bar moves to that bar's first beat; a V that goes to an I on a slot's
     first beat (or to the hymn's last chord) keeps its own beat anywhere in the hymn (on a quarter in 3/2 and 4/2; not an I V I inside one bar unless the first I has the fifth in the bass; one chord more
-    than the slots at most); every chord is on a beat and the hymn ends on its last chord. What plays stays the Medium chords.
+    than the slots at most); a 2-5-1 of the home key (the 2nd-degree chord, major or minor, V, I) stays whole, each chord on its
+    beat, within the same limit and not where the I is an anticipation; every chord is on a beat and the hymn ends on its last chord. What plays stays the Medium chords.
   - Show `(Guitar: Capo N)` or `(Guitar)`; for Chinese sheets (`C…`, `CS…`) `(吉他: Capo N)` / `(吉他)`.
   - After transposing, the capo is recomputed from the new key.
 - **Hide staff (chord chart)**: built from the MEI by the page: each note/rest gets a start beat (meter unit, dots,

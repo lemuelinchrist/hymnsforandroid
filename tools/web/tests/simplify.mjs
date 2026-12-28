@@ -68,6 +68,8 @@ if (!args.length) {   // the rules that broke once
   eq('3/2: the V on its quarter', (simplifyBars(half, 'easy')[0] || half[0].chords).map((x) => x.join(' ')), '1 C|3.5 G');
   const close = (first) => shown([C(), tune(4, 4, [[1, first], [2, 'G'], [3, 'C']], [[1, 1, 4], [2, 1, 2], [3, 2, 0]])]);
   eq('I/5 V I is a cadence', close('C/G'), 'C|G C');
+  // a 2-5-1 of the home key stays whole (2026-12-28): the D on a last beat was lost, and the G went on through two bars
+  eq('a 2-5-1 stays', shown([C(), tune(4, 4, [[1, 'G'], [2, 'Am'], [3, 'G'], [4, 'D']], [[1, 1, 2], [2, 1, 0], [3, 2, 2]]), tune(4, 4, [[1, 'G'], [4, 'C']], [[1, 3, 7], [4, 1, 7]])]), 'C|G D|G C');
   eq('I V I is not', close('C'), 'C|');
   // a long beat (a half note, a dotted quarter) may have its own chord; three quarters are beats 1 and 3
   const three = (unit, count, step, chords, pcs) => ({count, unit, len: count, chords: chords.map((c, i) => [1 + step * i, c]), events: pcs.map((pc, i) => ({onset: 1 + step * i, len: step, pc}))});
