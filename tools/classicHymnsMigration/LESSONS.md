@@ -751,3 +751,13 @@ after the deploy workflow, which runs from a separate session.
   MIDI's voices it had differed in six notes. Both at 60. NS544 keeps its Medium chords; C28, C39 and C578 have Medium from the Original's.
 - A hymn without a sheet or a parent may still borrow one by its tune code (`findSheetByTune`), with its words in
   `sheetLyrics/<hymn>.json`. When it gets a sheet of its own, remove that file and point its translations' files at the new sheet.
+
+## 44. Voices copied from another hymn's sheet: C113, C302, C622, C641, C643, C712 (2026-12-28)
+
+- A Chinese sheet whose tune another voiced sheet has needs no photo: `tools/copy_voices.py <target> <source>` puts that sheet's voices,
+  Original and Medium chords on it. The target keeps its melody, words, tempo and fermatas; its own chords are replaced.
+- It refuses unless key and meter agree and the two melodies sound the same pitch at every moment of every bar. Comparing the steps of
+  the pitches only (how the candidates were found) is not enough: look at bars and pickup too.
+- Where the target holds a note that the source strikes again (C712 on E1077, more English syllables), the voices hold too.
+- A tune that is only the source's chorus: `--from <bar>` (C643 on E1017 from bar 10); the chord in effect there is carried into bar 1.
+- About 57 more melody-only C sheets have the tune of a voiced sheet (by pitch steps): candidates for the same tool.

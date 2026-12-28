@@ -38,6 +38,7 @@ Daily: photos from the scanner -> `pages/check_page.py` -> read -> build with th
 ## Now: the Chinese hymnal (from 2026-12-27)
 The C hymns whose sheets have the melody only get their four voices from photos of the printed Chinese hymnal, the same way (LESSONS.md section 43).
 Done: C28, C39, C578 (and NS544, the same tune as C578).
+A tune that a voiced sheet already has needs no photo: `tools/copy_voices.py` (LESSONS.md section 44; done: C113, C302, C622, C641, C643, C712).
 
 ## Next
 After this project: one sheet per tune (each hymn only its words for it), then hymns with more than one tune.
