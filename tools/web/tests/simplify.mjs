@@ -72,6 +72,12 @@ if (!args.length) {   // the rules that broke once
   eq('a 2-5-1 stays', shown([C(), tune(4, 4, [[1, 'G'], [2, 'Am'], [3, 'G'], [4, 'D']], [[1, 1, 2], [2, 1, 0], [3, 2, 2]]), tune(4, 4, [[1, 'G'], [4, 'C']], [[1, 3, 7], [4, 1, 7]])]), 'C|G D|G C');
   // and so does a 4-5-1: the F on the last beat was lost
   eq('a 4-5-1 stays', shown([C(), tune(4, 4, [[1, 'C'], [2, 'Am'], [3, 'C'], [4, 'F']], [[1, 1, 4], [2, 1, 0], [3, 2, 4]]), tune(4, 4, [[1, 'G'], [3, 'C']], [[1, 2, 7], [3, 2, 0]])]), 'C|F|G C');
+  // a chord of a 2-5-1 that starts between beats is not moved onto one: it would cover the sheet's chord there (E788's D), be
+  // shown a beat early (6/8, E1122) or sit between beats (3/2, E149); the V still goes to its I
+  const late = (chords) => shown([C(), tune(4, 4, chords, [[1, 4, 4]]), C()]);
+  eq('a 2 after the beat does not cover the chord there', late([[1, 'Am'], [3, 'C'], [3.5, 'D7'], [4, 'G']]).slice(1, 2).map((x) => (/D7/.test(x) ? x : 'no D7')), 'no D7');
+  const six = simplifyBars([tune(8, 6, [[1, 'C'], [6, 'Dm']], [[1, 6, 4]]), tune(8, 6, [[1, 'G'], [4, 'C']], [[1, 3, 7], [4, 3, 0]])], 'easy');
+  eq('6/8: a late 2 is not shown early', [String((six[0] || [[1, 'C'], [6, 'Dm']]).every(([t, x]) => x !== 'Dm' || t === 6))], 'true');
   eq('I V I is not', close('C'), 'C|');
   // a long beat (a half note, a dotted quarter) may have its own chord; three quarters are beats 1 and 3
   const three = (unit, count, step, chords, pcs) => ({count, unit, len: count, chords: chords.map((c, i) => [1 + step * i, c]), events: pcs.map((pc, i) => ({onset: 1 + step * i, len: step, pc}))});

@@ -25,8 +25,8 @@
 //            to strum); not an I V I inside one bar, unless the first I has the fifth in the bass (C/G G C: a cadence), and one
 //            chord more than the slots at most. Every chord is on a beat (in 3/2 and 4/2 that V may be on a quarter), the hymn
 //            ends on its last chord, and no chord is added that the sheet does not have. A 2-5-1 or 4-5-1 of the home key
-//            (the chord on the 2nd or 4th degree, major or minor, then V, then I) stays whole, each chord on its beat, where the
-//            sheet has it: with a chord a half bar one of the three was often lost (C28: D G C read as G).
+//            (a chord on the 2nd or 4th degree, then V or V7, then I) stays whole, each chord on its beat, where the sheet has
+//            the three on beats: with a chord a half bar one of them was often lost (C28: D G C read as G).
 
 export const LEVELS = ['medium', 'easy'];
 
@@ -325,8 +325,9 @@ function easyBars(bars, flat, key, skip, out) {
     if (!one.own && !chosen[ib].some(([s0]) => Math.abs(start[ib] + s0 - one.from) < 1e-6)) chosen[ib] = chosen[ib].concat([[one.from - start[ib], one.out]]).sort((x, y) => x[0] - y[0]);
     if (changes(vb) > cap(vb) || (!one.own && changes(ib) > cap(ib))) { chosen[vb] = saved[0]; chosen[ib] = saved[1]; }
   }
-  // 2-5-1 and 4-5-1 in the home key: the three stay, each on its beat until the next; not where it would crowd a bar (one chord more
-  // than the slots at most), nor where the I is an anticipation (on a weak beat and going on into the next bar). The chords
+  // 2-5-1 and 4-5-1 in the home key: the three stay, each on its beat until the next; not where one of them starts between
+  // beats, where it would crowd a bar (one chord more than the slots at most), nor where the I is an anticipation (on a weak
+  // beat and going on into the next bar). The chords
   // of the bars left as they are count too (as for V to I), so that editing a bar does not change the bars before it
   const two = (key.tonic + 2) % 12, four = (key.tonic + 5) % 12;
   const barEnd = (j) => start[j] + bars[j].len * 4 / bars[j].unit;
@@ -338,11 +339,14 @@ function easyBars(bars, flat, key, skip, out) {
   for (let k = seen.length - 1; k > 1; k--) {   // from the end, as above
     const seq = [seen[k - 2], seen[k - 1], seen[k]], [ii, v, one] = seq;
     if ((ii.pc !== two && ii.pc !== four) || v.pc !== dom || (v.type !== 'M' && v.type !== '7') || one.pc !== key.tonic) continue;
-    const at = seq.map((c) => {
-      const j = barAt(c.from), pq = j < 0 || bars[j].unit === 2 ? 1 : pulseQ(bars[j]);
-      return {j, t: j < 0 ? c.from : start[j] + Math.floor((c.from - start[j]) / pq + 1e-6) * pq, c};
-    });
-    if (at.some((x) => x.j < 0) || at[0].t >= at[1].t - 1e-6 || at[1].t >= at[2].t - 1e-6) continue;   // two of them on one beat
+    const at = seq.map((c) => ({j: barAt(c.from), t: c.from, c}));
+    // only where all three start on a beat (in 3/2 and 4/2 the V may be on a quarter, as above): moved back to a beat, a chord
+    // was shown before it sounds, over the chord that the sheet has there
+    const onBeat = (x, i) => {
+      const b = bars[x.j], beats = (x.t - start[x.j]) / (i === 1 && b.unit === 2 && b.count > 2 ? 1 : pulseQ(b));
+      return Math.abs(beats - Math.round(beats)) < 1e-6;
+    };
+    if (at.some((x) => x.j < 0) || !at.every(onBeat)) continue;
     const next = seen[k + 1];
     if (!onSlot(at[2].j, one.from) && (next ? next.from : end) > barEnd(at[2].j) + 1e-6) continue;
     const saved = chosen.slice(), written = [];
