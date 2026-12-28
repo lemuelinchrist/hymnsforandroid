@@ -789,3 +789,6 @@ after the deploy workflow, which runs from a separate session.
 - A sharp or natural on the melody's beat usually means the chord there is right as drafted: `medium_view.py --check` showed it (C206,
   `Am7/C` taken for a 6th and simplified).
 - C189's second photo dots the last tenor and bass notes of a full bar: one beat in the sheet.
+- Reminder accidentals (found by the reader, C107 bar 8): a sheet that only writes the signs a bar needs reads wrong beside the book,
+  which prints a flat again in the bar after a natural. `tools/courtesy.py` writes them (build_page.py runs it; section 43's by-hand
+  step is no longer needed). A sign the page prints for no reason (C107 bar 12, a natural on the tenor) is still added by hand.

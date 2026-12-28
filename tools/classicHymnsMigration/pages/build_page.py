@@ -11,7 +11,7 @@ usage: python3 pages/build_page.py pages/voices/<file>.py <hymn>... [--write]   
 import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
-import add_voices as A, midi_to_sheet as M
+import add_voices as A, courtesy, midi_to_sheet as M
 
 
 def bar(*notes):
@@ -132,6 +132,7 @@ def build(HYMN, write):
     new = new.replace('<staffGrp>', '<staffGrp symbol="brace" bar.thru="true">', 1)
     new = re.sub(r'(<staffDef n="1"[^>]*/>)', r'\1<staffDef n="2" lines="5" clef.shape="F" clef.line="4"/>', new, count=1)
     new = new.replace('</pubStmt>', '<identifier type="parts">SATB</identifier></pubStmt>', 1)
+    new = courtesy.mark(new)[0]   # the reminder accidentals the printed page shows
     if write: open(PATH, 'w', encoding='utf8').write(new)
     for bi, o in enumerate(original): print(bi + 1, ' '.join('%g:%s' % (t, c) for t, c in o))
     return new
