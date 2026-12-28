@@ -117782,7 +117782,6 @@ INSERT INTO link VALUES(566,'E1170','piano','1st tune','https://www.youtube.com/
 INSERT INTO link VALUES(567,'E1174','piano','1st tune','https://www.youtube.com/watch?v=_3aRrTywphY',1,NULL,NULL,NULL,NULL);
 INSERT INTO link VALUES(568,'E1175','piano','1st tune','https://www.youtube.com/watch?v=7p_LGMljIQU',1,NULL,NULL,NULL,NULL);
 INSERT INTO link VALUES(569,'E1178','piano','1st tune','https://www.youtube.com/watch?v=gpDg8mDnnEI',1,NULL,NULL,NULL,NULL);
-INSERT INTO link VALUES(570,'E1179','piano','1st tune','https://www.youtube.com/watch?v=0WbIjL_Yru4',1,NULL,NULL,NULL,NULL);
 INSERT INTO link VALUES(571,'E1180','piano','1st tune','https://www.youtube.com/watch?v=gpDg8mDnnEI',1,NULL,NULL,NULL,NULL);
 INSERT INTO link VALUES(572,'E1181','piano','1st tune','https://www.youtube.com/watch?v=4V-jpUUqLNo',1,NULL,NULL,NULL,NULL);
 INSERT INTO link VALUES(573,'E1187','piano','1st tune','https://www.youtube.com/watch?v=9iKkBeP0Qh0',1,NULL,NULL,NULL,NULL);

@@ -31,7 +31,7 @@ The scripts that read this file ignore the soundcloud rows because they look up 
 
 ## Piano videos (`kind` = `piano`)
 
-Since 2026-12-28 the file also lists the piano videos (644 videos, 674 links), so that it accounts for every link of the app. The last column, `kind`,
+Since 2026-12-28 the file also lists the piano videos (643 videos, 673 links), so that it accounts for every link of the app. The last column, `kind`,
 is `piano` for them and blank for a recording. They are not recordings: the import writes them as links of kind `piano` (the "Piano videos" section),
 never as sung or instrumental ones, and the caps, `priority`, `language` and `label_map.tsv` do not apply. `build_recordings.py` keeps the rows as they are.
 
