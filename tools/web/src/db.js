@@ -131,6 +131,16 @@ export function onFullProgress(fn) {
   return () => progressListeners.delete(fn);
 }
 
+// Whether a database has every column this build's has. An earlier build's may not (link.artist came in v5.15), and the
+// queries here would fail on it.
+function hasColumns(database, columns) {
+  return Object.entries(columns || {}).every(([table, names]) => {
+    const res = database.exec('pragma table_info(' + table + ')')[0];
+    const got = new Set(res ? res.values.map((r) => r[1]) : []);
+    return names.every((n) => got.has(n));
+  });
+}
+
 // Stage 2 (background or on-demand for search/browse): load sql.js WASM, unpack SQLite, keep saving to IndexedDB non-blocking
 export function whenFull() {
   if (db) return Promise.resolve(version);
@@ -151,16 +161,22 @@ export function whenFull() {
       let [SQL, bytes] = await Promise.all([sqlReady, idbGet(key)]);
       let older = false;
       if (!bytes && staleKey) { bytes = await idbGet(staleKey); older = !!bytes; }   // the last visit's database: open at once, update afterwards
-      if (!bytes) {
+      const asBytes = (b) => (b instanceof Uint8Array ? b : new Uint8Array(b));
+      const download = async () => {
         staleKey = null;
-        bytes = await gunzip(await fetchBytes(version.dbFile, version.dbGzSize, notify));
-        const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+        const u8 = asBytes(await gunzip(await fetchBytes(version.dbFile, version.dbGzSize, notify)));
         savedPromise = idbPut(key, u8).then((saved) => saved && clearOld(key));   // never drop the old copy when the new one was not stored
-      } else {
-        savedPromise = Promise.resolve();
-      }
+        return u8;
+      };
+      if (!bytes) bytes = await download();
+      else savedPromise = Promise.resolve();
       const ix = await indexPromise;
-      const opened = new SQL.Database(bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes));
+      let opened = new SQL.Database(asBytes(bytes));
+      if (older && !hasColumns(opened, version.columns)) {   // too old for these queries: wait for the new one after all
+        opened.close();
+        older = false;
+        opened = new SQL.Database(await download());
+      }
       sheetIds = new Set(ix.sheets);
       lyricIds = new Set(ix.lyrics);
       tunes = ix.tunes || {};

@@ -241,6 +241,8 @@ def build_db(assets):
                      norm(h['time'] + ' ' + h['key'] + ' ' + h['tune'] + ' ' + h['meter']), h['body']))
     db.executemany('insert into search values (?, ?, ?, ?, ?, ?, ?, ?, ?)', rows)
     groups_in_db = sorted({r[1] for r in rows})
+    # what the queries of db.js may read: an earlier build's database lacking any of it is not opened (db.js hasColumns)
+    columns = {t: [r[1] for r in db.execute('pragma main.table_info(%s)' % t)] for t in ('hymns', 'stanza', 'link', 'hymn_tunes')}
     db.commit()
     db.execute('detach src')
     db.execute('vacuum')
@@ -253,7 +255,7 @@ def build_db(assets):
     name = 'data/hymns-%s.sqlite.gz' % h
     packed = gzip.compress(data, 9, mtime=0)
     write(os.path.join(DIST, name), packed)
-    return {'db': h, 'dbFile': name, 'dbSize': len(data), 'dbGzSize': len(packed), 'hymns': len(rows)}, groups_in_db
+    return {'db': h, 'dbFile': name, 'dbSize': len(data), 'dbGzSize': len(packed), 'hymns': len(rows), 'columns': columns}, groups_in_db
 
 
 def split_id(hid, group_order):

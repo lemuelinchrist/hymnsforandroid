@@ -1,6 +1,7 @@
 // Update test: a new build (a new database name) must open on the previous database at once, fetch the new one in
 // the background (~15 s later), and a slow data/version.json must fall back to the kept copy after 4 s. A first visit has no
-// copy and waits; a hymn the previous database lacks opens from its shard, also after the new one was stored.
+// copy and waits; a hymn the previous database lacks opens from its shard, also after the new one was stored. A previous
+// database without a column the queries read (link.artist, v5.14 and older) is not opened: the new one is fetched instead.
 // Run: python3 tools/web/build.py && node tools/web/tests/update.cjs   (Playwright as for e2e.cjs: PW=/path/to/playwright)
 const zlib=require('zlib'),os=require('os'),{execFileSync}=require('child_process');
 const http=require('http'),fs=require('fs'),path=require('path');
@@ -42,7 +43,22 @@ let ok=true;const check=(n,c)=>{console.log((c?'PASS':'FAIL')+' '+n);if(!c)ok=fa
   await hasIt('after the new one was stored');
   await ctx.close();
  };
- const first=newHymns();
+ const olderShape=async()=>{
+  // a previous build from before link.artist and link.track
+  const old=zlib.gzipSync(sqlEdit('alter table link drop column artist; alter table link drop column track'),{level:1});
+  const hymn=execDb("select hymn_id from link where kind='youtube' and hymn_id like 'E%' order by id limit 1");
+  const ctx=await b.newContext({serviceWorkers:'block'}),page=await ctx.newPage();
+  const file='**/'+real.dbFile.split('/').pop();
+  await ctx.route('**/data/version.json',r=>r.fulfill({json:{...real,db:'oldshape'}}));
+  await ctx.route(file,r=>r.fulfill({body:old,contentType:'application/gzip'}));
+  await page.goto('http://localhost:8099/');await page.waitForSelector('body.db-ready',{timeout:60000});await page.waitForTimeout(1500);
+  await ctx.unroute('**/data/version.json');await ctx.unroute(file);
+  await page.goto('about:blank');await page.goto('http://localhost:8099/#/h/'+hymn);await page.waitForSelector('body.db-ready',{timeout:60000});await page.waitForTimeout(1500);
+  const seen=await page.evaluate(()=>document.body.innerText);
+  check('a previous database without link.artist: '+hymn+' opens',!/Something went wrong|no such column/.test(seen));
+  await ctx.close();
+ };
+ const first=newHymns(),second=olderShape();
  const ctx=await b.newContext({serviceWorkers:'block'});
  const page=await ctx.newPage();
  const url='http://localhost:8099/';
@@ -79,6 +95,6 @@ let ok=true;const check=(n,c)=>{console.log((c?'PASS':'FAIL')+' '+n);if(!c)ok=fa
  // next visit: no download, no stale
  dbReq=0;await page.reload();await page.waitForSelector('body.db-ready',{timeout:60000});await page.waitForTimeout(18000);
  check('next visit: no further download',dbReq===0);
- await first;
+ await first;await second;
  await b.close();srv.close();console.log(ok?'ALL OK':'FAILURES');process.exit(ok?0:1);
 })().catch(e=>{console.error(e);process.exit(2);});
