@@ -765,3 +765,14 @@ after the deploy workflow, which runs from a separate session.
 - Match candidates with the sounding pitches (key signature and accidentals carried through the bar): a first matcher that read only the
   written accidentals missed C174, C315 and C604.
 - Real differences, left for the page: C385 (bars 10 and 11 against E379/E393), C450 (E1012), C617 (E562).
+
+## 45. Five more from the printed Chinese hymnal: C47, C67, C68, C89, C90 (2026-12-28)
+
+- The book's key is the Key in the hymn's details. All five sheets are lower than the page (B♭ for C, F for G, A♭ for A, G for B♭, C for
+  D). The sheet keeps its key and `SHIFT` moves the voices down. A sheet in another key than the details is not a wrong detail: check a
+  page before changing either.
+- A semitone between the same letters (A to A♭) needs `STEPS = 0` in the voices file, or the notes are spelled a letter too low.
+- A sheet's barlines may not be the page's (C47: a one-beat pickup the page does not have). The voices file then holds the page's bars and
+  cuts them to the sheet's.
+- Where the last chord has three notes on the bass staff, the tenor takes the one the chord needs (C89: the third).
+- Read by eye from enlarged half-lines; the chords named from the four voices are the check (a misread note usually names a strange chord).

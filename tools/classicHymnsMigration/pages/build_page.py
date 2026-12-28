@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Puts the alto, tenor and bass read from a printed page (a table file, pages/voices/<hymn>.py) on our sheet of a hymn (2026-12-02).
 
-A table file holds SHIFT (semitones from the page's key to our sheet's) and ALTO, TENOR, BASS: one bar('...') per bar of our sheet,
+A table file holds SHIFT (semitones from the page's key to our sheet's; STEPS, the letters to move by, when SHIFT alone guesses wrong) and ALTO, TENOR, BASS: one bar('...') per bar of our sheet,
 the page's notes as printed ('Eb4', 'F#3'; '/2' for two beats, '/.5' for an eighth); pages/read_page.py prints them in this form.
 Like pages/build_E66.py: the sheet's own chords become the Medium level, the Original chords are named from the four voices (to be
 polished with tools/polish_auto.py and tools/apply_polish.py), the staff of the lower voices is added.
@@ -75,7 +75,8 @@ class P(int):
 def n(name):
     L = name[0]; acc = -1 if name[1] == 'b' else 0 if name[1].isdigit() else 1; o = int(name[-1])
     p = P({'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11}[L] + acc + 12 * (o + 1) + SHIFT)
-    p.letter = 'cdefgab'['CDEFGAB'.index(L) + round(SHIFT * 7 / 12) - 7 * (('CDEFGAB'.index(L) + round(SHIFT * 7 / 12)) // 7)]
+    k = 'CDEFGAB'.index(L) + (round(SHIFT * 7 / 12) if STEPS is None else STEPS)
+    p.letter = 'cdefgab'[k % 7]
     return p
 
 
@@ -95,6 +96,7 @@ M.spell = spell
 TABLES = sys.argv[1]; HYMNS = [a for a in sys.argv[2:] if not a.startswith('--')]
 _g = {'bar': bar}; exec(open(TABLES, encoding='utf8').read(), _g)
 SHIFT, ALTO, TENOR, BASS = _g['SHIFT'], _g['ALTO'], _g['TENOR'], _g['BASS']
+STEPS = _g.get('STEPS')   # letters to move by; give it where SHIFT alone guesses wrong (A to A-flat: SHIFT -1, STEPS 0)
 
 
 def build(HYMN, write):
