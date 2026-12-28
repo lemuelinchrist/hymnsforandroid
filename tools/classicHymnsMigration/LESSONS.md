@@ -776,3 +776,16 @@ after the deploy workflow, which runs from a separate session.
   cuts them to the sheet's.
 - Where the last chord has three notes on the bass staff, the tenor takes the one the chord needs (C89: the third).
 - Read by eye from enlarged half-lines; the chords named from the four voices are the check (a misread note usually names a strange chord).
+
+## 46. Eleven more from the printed hymnal: C107, C111, C114, C128, C136, C183, C189, C191, C195, C206, C239 (2026-12-28)
+
+- All eleven melodies are the page's note for note. C114, C195 and C206 are in the page's key; the other eight are lower.
+- Reading each system as two enlarged halves (one picture a system) was enough; only a few bass pairs needed a closer zoom.
+- A scan for inner voices leaping a sixth or more, and for crossed voices, is a quick test of a reading: every one it raised was on the
+  page.
+- `polish_auto.py --take` with a bar's chords replaces the whole bar: a chord carried in the draft from the bar before is lost unless the
+  new one starts with it (C206 bars 6 and 14). Give a bar its first beat again. It also redrafts from the sheet, so give all the hymn's
+  corrected bars every time.
+- A sharp or natural on the melody's beat usually means the chord there is right as drafted: `medium_view.py --check` showed it (C206,
+  `Am7/C` taken for a 6th and simplified).
+- C189's second photo dots the last tenor and bass notes of a full bar: one beat in the sheet.
