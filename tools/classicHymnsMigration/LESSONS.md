@@ -760,4 +760,8 @@ after the deploy workflow, which runs from a separate session.
   the pitches only (how the candidates were found) is not enough: look at bars and pickup too.
 - Where the target holds a note that the source strikes again (C712 on E1077, more English syllables), the voices hold too.
 - A tune that is only the source's chorus: `--from <bar>` (C643 on E1017 from bar 10); the chord in effect there is carried into bar 1.
-- About 57 more melody-only C sheets have the tune of a voiced sheet (by pitch steps): candidates for the same tool.
+- 58 more the same day, 64 in all. A source in another key is moved to the target's (C174, C315); a source that splits a bar at a line
+  end is joined (C174 on E460_a1, whose stray D/A on the joined bar was left out of C174).
+- Match candidates with the sounding pitches (key signature and accidentals carried through the bar): a first matcher that read only the
+  written accidentals missed C174, C315 and C604.
+- Real differences, left for the page: C385 (bars 10 and 11 against E379/E393), C450 (E1012), C617 (E562).

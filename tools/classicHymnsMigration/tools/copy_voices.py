@@ -2,7 +2,8 @@
 """Puts the four voices and the chords of a voiced sheet on another hymn's sheet of the same tune (2026-12-28, LESSONS.md section 44).
 
 The target sheet keeps its melody, words, tempo and fermatas; its own chords are replaced. From the source come the alto (staff 1
-layer 2), the tenor and bass (staff 2) and the Original and Medium chords. Nothing is written unless the two have the same key and meter
+layer 2), the tenor and bass (staff 2) and the Original and Medium chords. A source in another key is moved to the
+target's. Nothing is written unless the two have the same meters
 and their melodies sound the same pitch at every moment of every bar (a note held in one and struck twice in the other passes;
 the voices then hold their note too).
 
@@ -21,10 +22,10 @@ ACC = {'s': 1, 'f': -1, 'n': 0, 'ss': 2, 'x': 2, 'ff': -2}
 
 
 def sig(x):
-    """the key and meter of a sheet (a sheet that changes them is refused)"""
+    """the key of a sheet and its meters in order (a sheet that changes its key is refused)"""
     found = {k: re.findall(k.replace('.', r'\.') + r'="([^"]*)"', x) for k in ('key.sig', 'meter.count', 'meter.unit')}
-    assert all(len(set(v)) == 1 for v in found.values()), ('a sheet that changes its key or meter', found)
-    return {k: v[0] for k, v in found.items()}
+    assert len(set(found['key.sig'])) == 1, ('a sheet that changes its key', found)
+    return {'key.sig': found['key.sig'][0], 'meter': list(zip(found['meter.count'], found['meter.unit']))}
 
 
 def key_alters(key):
@@ -52,9 +53,9 @@ def melody(measure, key):
     return t, out
 
 
-def differs(a, b):
-    """why two bars' melodies differ, or None"""
-    if abs(a[0] - b[0]) > 1e-6: return 'length %g vs %g' % (a[0], b[0])
+def differs(a, b, last=False):
+    """why two bars' melodies differ, or None (the last bar of the target may go on with a rest)"""
+    if abs(a[0] - b[0]) > 1e-6 and not (last and a[0] - b[0] in VALUES): return 'length %g vs %g' % (a[0], b[0])
     at = lambda notes, t: next((n[2:] for n in notes if n[0] - 1e-6 <= t < n[1] - 1e-6), None)
     for t in sorted({n[0] for n in a[1]} | {n[0] for n in b[1]}):
         if at(a[1], t) != at(b[1], t): return 'beat %g: %s vs %s' % (t + 1, at(a[1], t), at(b[1], t))
@@ -66,8 +67,7 @@ VALUES = {4.0: ('1', 0), 3.0: ('2', 1), 2.0: ('2', 0), 1.5: ('4', 1), 1.0: ('4',
 
 def hold(layers, onsets):
     """a voice's note struck again (same pitch) while the target's melody holds one note is one longer note"""
-    def layer(ly):
-        xml = ly.group(0)
+    def once(xml):
         if re.search(r'<(beam|tuplet)\b', xml): return xml
         parts = re.split(r'(<(?:note|rest|space)\b[^>]*/>)', xml)
         t = 0.0; prev = None   # (index in parts, attributes, length)
@@ -86,7 +86,111 @@ def hold(layers, onsets):
                 prev = (k, pitch, d) if pitch else None
             t += d
         return ''.join(parts)
+
+    def layer(ly):
+        xml = ly.group(0)
+        while once(xml) != xml: xml = once(xml)
+        return xml
     return re.sub(r'<layer\b[^>]*>.*?</layer>', layer, layers, flags=re.S)
+
+
+STEPS = 'cdefgab'
+SEMI = {'c': 0, 'd': 2, 'e': 4, 'f': 5, 'g': 7, 'a': 9, 'b': 11}
+
+
+def tonic(key):
+    """(letter index, pitch class) of a key signature's major tonic"""
+    n = 0 if key == '0' else int(key[:-1]) * (1 if key.endswith('s') else -1)
+    return (4 * n) % 7, (7 * n) % 12
+
+
+def move(x, to, low):
+    """the sheet x in the key signature `to`, every note and chord moved by the same interval (low: an octave further down)"""
+    frm = sig(x)['key.sig']
+    (l0, p0), (l1, p1) = tonic(frm), tonic(to)
+    semis = (p1 - p0 + 6) % 12 - 6
+    steps = (l1 - l0 + 3) % 7 - 3
+    semis -= 12 * low; steps -= 7 * low
+    a0, a1 = key_alters(frm), key_alters(to)
+    NAMES = {1: 's', -1: 'f', 0: 'n', 2: 'x', -2: 'ff'}
+
+    def bar(mm):
+        def staff(st):
+            seg = st.group(0); notes = []
+            for ly in re.finditer(r'<layer\b[^>]*>.*?</layer>', seg, re.S):
+                t = 0.0; scale = 1.0
+                for tok in re.finditer(r'<(/?)(note|rest|space|tuplet)\b([^>]*)>', ly.group(0)):
+                    a = dict(re.findall(r'([\w.:]+)="([^"]*)"', tok.group(3)))
+                    if tok.group(2) == 'tuplet':
+                        scale = 1.0 if tok.group(1) else float(a['numbase']) / float(a['num']); continue
+                    if 'dur' not in a: continue
+                    if tok.group(2) == 'note':
+                        assert not re.search(r'<accid\b', ly.group(0)), 'an accidental written as an element'
+                        notes.append((t, ly.start() + tok.start(), ly.start() + tok.end(), a))
+                    t += 4.0 / float(a['dur']) * (2 - 0.5 ** int(a.get('dots', 0))) * scale
+            was, now, new = {}, {}, {}
+            for t, i, j, a in sorted(notes, key=lambda n: (n[0], n[1])):
+                k = (a['pname'], int(a['oct']))
+                if 'accid' in a: was[k] = ACC[a['accid']]
+                alt = ACC[a['accid']] if 'accid' in a else ACC[a['accid.ges']] if 'accid.ges' in a else was.get(k, a0[a['pname']])
+                d = STEPS.index(a['pname']) + 7 * k[1] + steps
+                pname, octv = STEPS[d % 7], d // 7
+                alt2 = SEMI[k[0]] + 12 * k[1] + alt + semis - SEMI[pname] - 12 * octv
+                tag = re.sub(r'\s(?:accid|accid\.ges)="[^"]*"', '', seg[i:j])
+                tag = tag.replace('pname="%s"' % a['pname'], 'pname="%s"' % pname).replace('oct="%s"' % a['oct'], 'oct="%d"' % octv)
+                if alt2 != now.get((pname, octv), a1[pname]):
+                    tag = tag.replace('<note ', '<note accid="%s" ' % NAMES[alt2], 1); now[(pname, octv)] = alt2
+                elif alt2:
+                    tag = tag.replace('<note ', '<note accid.ges="%s" ' % NAMES[alt2], 1)
+                new[i] = (j, tag)
+            for i in sorted(new, reverse=True):
+                seg = seg[:i] + new[i][1] + seg[new[i][0]:]
+            return seg
+        return re.sub(r'<staff\b[^>]*>.*?</staff>', staff, mm.group(0), flags=re.S)
+
+    def note_name(m):
+        letter = m.group(1).lower(); alt = {'♯': 1, '♭': -1, '': 0}[m.group(2)]
+        d = STEPS.index(letter) + steps
+        name = STEPS[d % 7]
+        alt2 = (SEMI[letter] + alt + semis - SEMI[name] + 6) % 12 - 6
+        return name.upper() + {1: '♯', -1: '♭', 0: '', 2: '𝄪', -2: '𝄫'}[alt2]
+
+    def chord(m):
+        return m.group(1) + re.sub(r'(^|/)([A-G])([♭♯]?)', lambda g: g.group(1) + note_name(re.match(r'(.)(.?)', g.group(2) + g.group(3))),
+                                   m.group(2)) + m.group(3)
+
+    x = MEAS.sub(bar, x)
+    x = re.sub(r'(<harm\b[^>]*>)([^<]*)(</harm>)', chord, x)
+    return x.replace('key.sig="%s"' % frm, 'key.sig="%s"' % to)
+
+
+def pitch_of(x):
+    """octave of the first melody note, counted in semitones"""
+    n = melody(MEAS.search(x).group(0), sig(x)['key.sig'])[1][0]
+    return int(n[3]) * 12 + SEMI[n[2]] + n[4]
+
+
+def join(bars, want, key):
+    """the source's bars put together where it splits one of the target's (a line that ends in the middle of a bar)"""
+    out = []; i = 0
+    for n in want:
+        got = [bars[i]]; t = melody(bars[i], key)[0]; i += 1
+        while t < n - 1e-6 and i < len(bars):
+            got.append(bars[i]); t += melody(bars[i], key)[0]; i += 1
+        m = got[0]; at = melody(got[0], key)[0]
+        for more in got[1:]:
+            for s in ('1', '2'):
+                for ly in ('1', '2'):
+                    find = r'(<staff n="%s">(?:(?!</staff>).)*?<layer n="%s">(?:(?!</layer>).)*)(</layer>)' % (s, ly)
+                    add = re.search(r'<staff n="%s">(?:(?!</staff>).)*?<layer n="%s">((?:(?!</layer>).)*)</layer>' % (s, ly), more, re.S)
+                    if add: m = re.sub(find, lambda g: g.group(1) + add.group(1) + g.group(2), m, count=1, flags=re.S)
+            size = melody(more, key)[0]   # (a beat past a short bar's end already counts from the whole bar's start: E460_a1)
+            place = lambda g: 'tstamp="%g"' % (float(g.group(1)) + (at if float(g.group(1)) < 1 + size else 0))
+            extra = ''.join(re.sub(r'tstamp="([\d.]+)"', place, e.strip()) + '\n' for e in HARM.findall(more)) + ''.join(e + '\n' for e in re.findall(r'<(?:slur|tie)\b[^>]*/>', more))
+            m = m.replace('</measure>', extra + '</measure>')
+            at += size
+        out.append(m)
+    return out + bars[i:]
 
 
 def harms(measure, medium):
@@ -103,12 +207,16 @@ def copy(target, source, start):
     s = open(os.path.join(SHEETS, source + '.mei'), encoding='utf8').read()
     if 'type="parts"' in x: raise SystemExit(target + ' has its voices already')
     if 'type="parts"' not in s: raise SystemExit(source + ' has no voices')
-    if sig(x) != sig(s): raise SystemExit('key or meter differ: %s vs %s' % (sig(x), sig(s)))
+    if sig(x)['meter'] != sig(s)['meter']: raise SystemExit('meter differs: %s vs %s' % (sig(x), sig(s)))
+    if sig(x)['key.sig'] != sig(s)['key.sig']:   # the same tune in another key: the source is moved to the target's
+        gap = lambda low: abs(pitch_of(move(s, sig(x)['key.sig'], low)) - pitch_of(x))
+        s = move(s, sig(x)['key.sig'], min((0, 1, -1), key=gap))
     key = sig(x)['key.sig']
     mt, ms = MEAS.findall(x), MEAS.findall(s)
+    if start == 1 and len(ms) > len(mt): ms = join(ms, [melody(m, key)[0] for m in mt], key)
     part = ms[start - 1:start - 1 + len(mt)]
     if len(part) != len(mt) or (start == 1 and len(ms) != len(mt)): raise SystemExit('bars %d vs %d' % (len(mt), len(ms)))
-    bad = ['bar %d: %s' % (i + 1, w) for i, (a, b) in enumerate(zip(mt, part)) for w in [differs(melody(a, key), melody(b, key))] if w]
+    bad = ['bar %d: %s' % (i + 1, w) for i, (a, b) in enumerate(zip(mt, part)) for w in [differs(melody(a, key), melody(b, key), i == len(mt) - 1)] if w]
     if bad: raise SystemExit('the melodies differ\n' + '\n'.join(bad))
     held = {}   # a part of a longer sheet: the chord in effect where it starts
     for med in (True, False):
@@ -122,6 +230,11 @@ def copy(target, source, start):
         lower = re.search(r'<staff n="2">.*?</staff>', sm, re.S).group(0)
         onsets = [n[0] for n in melody(mm.group(0), key)[1]]
         alto, lower = hold(alto, onsets), hold(lower, onsets)
+        rest = melody(mm.group(0), key)[0] - melody(sm, key)[0]
+        if rest > 1e-6:   # the voices are silent where the target's last bar rests
+            dur, dots = VALUES[rest]
+            pad = lambda v: v.replace('</layer>', '<rest dur="%s"%s/></layer>' % (dur, ' dots="1"' if dots else ''))
+            alto, lower = pad(alto), pad(lower)
         ids = set(re.findall(r'xml:id="([^"]+)"', alto + lower))
         links = [e for e in re.findall(r'<(?:slur|tie)\b[^>]*/>', sm) if set(re.findall(r'(?:start|end)id="#([^"]+)"', e)) & ids]
         add = []
