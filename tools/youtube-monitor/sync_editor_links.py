@@ -70,10 +70,12 @@ def main():
         seen = set()
         for (kind, k), (_, url, hymns) in listed.items():
             r = by_key.get(k) or (by_twin.get(k) if kind == "soundcloud" else None)
+            if r is not None and r[18] == "piano":
+                log.append("%s: %s is a piano video in recordings.tsv, not a recording: skipped (%s)" % (book, k, " ".join(sorted(hymns)))); continue
             if r is None:
                 r = [k, "linked", " ".join(sorted(hymns)), "", "", "", "Editor file (%s)" % book, "", "", "from the %s file" % book,
                      kind, ("https://www.youtube.com/watch?v=" + k) if kind == "youtube" else url, "", lang, "1",
-                     url if kind == "soundcloud" else "", "", " ".join(sorted(hymns))]
+                     url if kind == "soundcloud" else "", "", " ".join(sorted(hymns)), ""]
                 data.append(r); by_key[k] = r
                 log.append("%s: new %s row for %s" % (book, kind, " ".join(sorted(hymns))))
             else:

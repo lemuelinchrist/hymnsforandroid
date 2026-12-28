@@ -228,6 +228,14 @@ public class Dao {
         em.getTransaction().commit();
     }
 
+    /** Deletes every piano video link: ImportNycypcdYoutube writes them all again from the `kind` = piano rows of recordings.tsv. */
+    public void deletePianoLinks() {
+        em.getTransaction().begin();
+        rememberLinkIds("kind = 'piano'");
+        em.createNativeQuery("delete from link where kind = 'piano'").executeUpdate();
+        em.getTransaction().commit();
+    }
+
     /** Trimmed tune codes that already have a non-imported instrumental link (e.g. SoundCloud). */
     public Set<String> existingInstrumentalTunes() {
         Set<String> tunes = new HashSet<>();

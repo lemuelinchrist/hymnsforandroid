@@ -22,7 +22,9 @@ import com.lemuelinchrist.hymns.lib.beans.LinkEntity
  * Limits (Lemuel, 2026-12-13): at most {@link #MAX_SUNG} sung recordings per hymn (the ones kept by hand count too; the first by the order above win) and one
  * instrumental per tune code (piano videos are `piano` links, not instrumental ones, and do not count). A row with priority {@link #SKIP_PRIORITY} or more
  * is imported only when its hymn has no other sung recording (an instrumental one: no other instrumental of its tune); otherwise it stays in recordings.tsv unused.
- * It starts by deleting every imported youtube/soundcloud row that has a publisher or an album (the rows of a book's editor have neither, and
+ * A row with `piano` in the `kind` column is a piano video (the "Piano videos" section), not a recording: {@link #importPiano} writes it as a link of
+ * kind `piano`, always from YouTube, outside the caps, the priorities and the tune codes above.
+ * It starts by deleting every piano link and every imported youtube/soundcloud row that has a publisher or an album (the rows of a book's editor have neither, and
  * hand-added "SoundCloud N" rows stay), so it can be run again.
  */
 class ImportNycypcdYoutube {
@@ -56,6 +58,42 @@ class ImportNycypcdYoutube {
             cur = parent
         }
         throw new Exception("Hymn '$hymnOrTune' has no tune code")
+    }
+
+    /**
+     * Writes the piano videos: one link per hymn of the row. `link label` is the text shown ("1st tune"); when it differs per hymn it has one label
+     * for each hymn, in the order of `hymns`, separated by " | ". A hymn's videos are ordered by `link order`.
+     */
+    static int importPiano(Dao dao, List<String> lines) {
+        def header = lines[0].split("\t", -1).toList()
+        int cKind = header.indexOf("kind")
+        if (cKind < 0) throw new Exception("recordings.tsv has no column kind")
+        def cell = { String[] c, String name -> c[header.indexOf(name)].trim() }
+        def rows = lines.drop(1).findAll { it.trim() }.collect { it.split("\t", -1) }
+                .findAll { it.length > cKind && it[cKind].trim() == "piano" && cell(it, "status") == "linked" }
+        if (rows.isEmpty()) throw new Exception("recordings.tsv has no piano videos: nothing deleted")
+        def links = []
+        def order = [:]
+        rows.sort { a, b -> cell(a, "link order").toInteger() <=> cell(b, "link order").toInteger() }.each { c ->
+            def hymns = cell(c, "hymns").split("\\s+").toList()
+            def labels = cell(c, "link label").split(" \\| ", -1).toList()
+            if (labels.size() != 1 && labels.size() != hymns.size()) throw new Exception("Piano video ${cell(c, "video id")}: ${labels.size()} labels for ${hymns.size()} hymns")
+            hymns.eachWithIndex { String h, int i ->
+                if (dao.find(h) == null) throw new Exception("Hymn $h does not exist")
+                int n = (order[h] ?: 0) + 1
+                order[h] = n
+                LinkEntity link = new LinkEntity()
+                link.setHymnId(h)
+                link.setKind("piano")
+                link.setLabel(labels.size() == 1 ? labels[0] : labels[i])
+                link.setUrl("https://www.youtube.com/watch?v=" + cell(c, "video id"))
+                link.setOrder(n)
+                links << link
+            }
+        }
+        dao.deletePianoLinks()
+        links.each { dao.save(it) }
+        return links.size()
     }
 
     static void main(String[] args) {
@@ -118,11 +156,13 @@ class ImportNycypcdYoutube {
         def col = { String n -> int i = header.indexOf(n); if (i < 0) throw new Exception("recordings.tsv has no column $n"); i }
         int cVid = col("video id"), cStatus = col("status"), cHymns = col("hymns"), cLabel = col("link label"), cAlbum = col("album / playlist"),
             cPlat = col("platform"), cInst = col("instrumental"), cSc = header.indexOf("soundcloud url"), cOrd = header.indexOf("link order"),
-            cUrl = header.indexOf("url"), cEd = header.indexOf("editor file"), cPub = header.indexOf("publisher / studio"), cTitle = header.indexOf("title")
+            cUrl = header.indexOf("url"), cEd = header.indexOf("editor file"), cPub = header.indexOf("publisher / studio"), cTitle = header.indexOf("title"), cKind = header.indexOf("kind")
+        println "Piano videos saved: ${importPiano(dao, lines)}"
         int skipped = 0, heldBack = 0
         lines.drop(1).each { l ->
             if (!l.trim()) return
             def c = l.split("\t", -1)
+            if (cKind >= 0 && c.length > cKind && c[cKind].trim() == "piano") return      // a piano video, not a recording: importPiano
             // a row the book's editor lists (column `editor file`) is imported on either platform, with or without publisher and album
             boolean editor = cEd >= 0 && c.length > cEd && c[cEd].trim()
             String label = c[cLabel].trim()

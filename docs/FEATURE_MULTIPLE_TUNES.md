@@ -114,7 +114,7 @@ Index: `hymn_tunes_hymn (hymn_id, ord)` and `hymn_tunes_tune (tune)`.
 3. **Traditional tune names (`printed_tunes.tsv`):**
    - Desirable for display (Details card / tune labels) once OCR'd single-hymn entries are audited, but **keep out of Search** for now.
 4. **Additional alternate-tune source in DB:**
-   - `link` (`kind = 'piano'`, from `pianohymns202112.txt`) also documents 25 `"Alt tune: <hymnNo>"` pairings (e.g. `E10`→`E295`, `E31`→`E177`, `E45`→`E43`, `E53`/`E54`→`E50`) whose donor sheets all exist in `sheetMei/`.
+   - `link` (`kind = 'piano'`, from the `kind` = `piano` rows of `tools/youtube-monitor/recordings.tsv`) also documents 25 `"Alt tune: <hymnNo>"` pairings (e.g. `E10`→`E295`, `E31`→`E177`, `E45`→`E43`, `E53`/`E54`→`E50`) whose donor sheets all exist in `sheetMei/`.
 
 ---
 

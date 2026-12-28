@@ -29,6 +29,17 @@ with all the hymns. A row whose database `url` is empty is keyed `(no url)/<hymn
 The scripts that read this file ignore the soundcloud rows because they look up YouTube video ids, channels and album ids
 (`link_meta.py`, `update_descriptions.py`, `download_albums.py` on the media host: keep it that way).
 
+## Piano videos (`kind` = `piano`)
+
+Since 2026-12-28 the file also lists the piano videos (644 videos, 674 links), so that it accounts for every link of the app. The last column, `kind`,
+is `piano` for them and blank for a recording. They are not recordings: the import writes them as links of kind `piano` (the "Piano videos" section),
+never as sung or instrumental ones, and the caps, `priority`, `language` and `label_map.tsv` do not apply. `build_recordings.py` keeps the rows as they are.
+
+- `link label` is the text the app shows ("1st tune", "Alt tune: 295"). When one video has another label on each of its hymns, it holds one label
+  per hymn, in the order of `hymns`, separated by ` | ` (`E25 E51 E52`: `1st tune | Alt tune: 52 | As written`).
+- `link order` (needed, a number) orders the videos of a hymn: a new second video of a hymn gets a higher number than the first.
+- To add, change or remove one, edit its row and run `runImportNycypcdYoutube` and `:sqlite:exportSql`.
+
 ## Links the book's editor writes in the book's text file
 
 `Video:` / `Soundcloud:` lines under a hymn in `Spanish2026.txt`, the Spanish Youth, German Youth, Portuguese and Polish files are not saved by

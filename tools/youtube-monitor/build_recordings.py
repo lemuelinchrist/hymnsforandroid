@@ -12,7 +12,8 @@ hymns and the link label of a row are edited here by hand (or by the review tool
 Columns: video id, status, hymns, link label, album, album id, channel, publisher/studio (blank when unknown), title, note,
 platform (youtube / soundcloud), url, instrumental (1 or empty), language (the language the recording is sung in, English name; see guess_language:
 filled once and then kept, so a hand-set value stays; blank = not known yet), priority (1 = LSM/NYCYPCD/TWGBR, 2 = Melody of Lilies / Grace Notes Brothers / North Western Saints, 3 = others, 5 = low-quality; filled once and kept),
-editor file (the hymns for which a book's editor lists this recording in the book's text file; written by sync_editor_links.py, which
+kind (blank = a recording, sung or instrumental; `piano` = a piano video, the "Piano videos" section of the link card: see README; this script keeps
+those rows as they are), editor file (the hymns for which a book's editor lists this recording in the book's text file; written by sync_editor_links.py, which
 also keeps `hymns` and `priority` of the row in line with the file; see docs/EDITOR_LINKS.md), link order (a number: the position among the links of a hymn when priority and sung/instrumental tie, set once from the old
 NycypcdYoutube.txt and kept; blank = after the numbered ones, in file order),
 soundcloud url (Lemuel 2026-11-23: the SoundCloud track that is the same recording as this YouTube row, the same album and title; kept as it is, blank =
@@ -36,7 +37,7 @@ R = os.path.dirname(os.path.abspath(__file__)) + "/"
 REPO = os.path.dirname(os.path.dirname(R.rstrip("/")))
 OUT = R + "recordings.tsv"
 HEAD = ["video id", "status", "hymns", "link label", "album / playlist", "album id", "youtube channel", "publisher / studio", "title", "note",
-        "platform", "url", "instrumental", "language", "priority", "soundcloud url", "link order", "editor file"]
+        "platform", "url", "instrumental", "language", "priority", "soundcloud url", "link order", "editor file", "kind"]
 LABEL_MAP = R + "label_map.tsv"
 DB = os.environ.get("HYMNS_DB") or REPO + "/app/src/main/assets/hymns.sqlite"
 
@@ -150,7 +151,7 @@ def soundcloud_rows(old_hymns=None):
             hymn = old_hymns[path]
         user = path.split("/")[0]
         title = track or path.split("/")[-1].replace("-", " ")
-        out.append([path, "linked", hymn, label or "", album or "", "", "SoundCloud: " + user, artist or "", title, note, "soundcloud", url, "1" if inst else "", "", "", url, "", ""])
+        out.append([path, "linked", hymn, label or "", album or "", "", "SoundCloud: " + user, artist or "", title, note, "soundcloud", url, "1" if inst else "", "", "", url, "", "", ""])
     return out
 
 
@@ -186,6 +187,7 @@ def main():
             if p[10] != "soundcloud" or p[1] != "linked":      # the linked soundcloud rows are rebuilt from the database below; the others (unmatched, duplicate...) are kept
                 rows[p[0]] = p
     for v, r in rows.items():
+        if r[18] == "piano": continue           # piano videos: kept as they are
         if r[10] == "soundcloud": continue      # unmatched soundcloud rows: kept as they are
         note_inst = r[9].strip().lower() == "instrumental"
         if note_inst:
@@ -202,10 +204,12 @@ def main():
         else: rows[r[0]] = r
     lmap = load_label_map(); fresh = collections.Counter()
     for v, r in rows.items():
+        if r[18] == "piano": continue
         if not apply_label_map(r, lmap) and r[1] == "linked" and r[10] == "soundcloud" and v not in old_lang:
             fresh[r[6]] += 1
     if fresh: print("WARNING: new SoundCloud account(s) with no entry in label_map.tsv (a personal name would show on the link card):", dict(fresh))
     for v, r in rows.items():
+        if r[18] == "piano": continue           # no language, priority or editor: nothing is sung and nothing is capped
         r[13] = old_lang.get(v) or r[13] or guess_language(r)
         r[14] = old_prio.get(v) or r[14] or default_priority(r)
         r[16] = old_order.get(v) or r[16]
