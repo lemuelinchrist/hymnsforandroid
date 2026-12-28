@@ -109,7 +109,7 @@ The database contains the following tables:
 | `first_chorus_line` | VARCHAR | The first line of the chorus.                     |
 | `first_stanza_line` | VARCHAR | The first line of the first stanza.               |
 | `hymn_group`        | VARCHAR | The group of the hymn (e.g., "E" for English).    |
-| `key`               | VARCHAR | The key of the hymn (e.g., "Ab Major").           |
+| `key`               | VARCHAR | The key of the hymn (e.g., "Ab Major"). It names the key of the hymn's sheet, which may be lower than a printed book's (the Chinese hymnal's often are too high to sing together).           |
 | `main_category`     | VARCHAR | The main category of the hymn.                    |
 | `meter`             | VARCHAR | The meter of the hymn.                            |
 | `no`                | VARCHAR | The number of the hymn within its group.          |

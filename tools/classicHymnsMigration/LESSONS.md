@@ -768,9 +768,9 @@ after the deploy workflow, which runs from a separate session.
 
 ## 45. Five more from the printed Chinese hymnal: C47, C67, C68, C89, C90 (2026-12-28)
 
-- The book's key is the Key in the hymn's details. All five sheets are lower than the page (B♭ for C, F for G, A♭ for A, G for B♭, C for
-  D). The sheet keeps its key and `SHIFT` moves the voices down. A sheet in another key than the details is not a wrong detail: check a
-  page before changing either.
+- All five sheets are lower than the page (B♭ for C, F for G, A♭ for A, G for B♭, C for D), on purpose: the printed keys are often too
+  high for singing together. The sheet keeps its key and `SHIFT` moves the voices down, and the Key in the hymn's details names the
+  sheet's key, not the book's (changed for the Chinese hymns with a sheet of their own on 2026-12-28).
 - A semitone between the same letters (A to A♭) needs `STEPS = 0` in the voices file, or the notes are spelled a letter too low.
 - A sheet's barlines may not be the page's (C47: a one-beat pickup the page does not have). The voices file then holds the page's bars and
   cuts them to the sheet's.
