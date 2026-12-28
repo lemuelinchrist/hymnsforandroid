@@ -2,8 +2,9 @@
 """A review page for the sheets made from the MIDI: the old sheet and the new sheet side by side, each in its own copy of the
 web app (play them in Chorale style), with OK / Problem buttons whose answers are kept in review/verdicts.json.
 
-usage: python3 review_server.py --old <dist of a build with the old sheets> --new <dist of the current build> [--port 8094]
-It serves the page and the answers on --port, the old build on port+1 and the new build on port+2 (a copy of the app each,
+usage: python3 review_server.py [--old <dist of a build with the old sheets>] --new <dist of the current build> [--port 8094]
+Without --old there is one panel, the current app. REVIEW_NOTES (a TSV: hymn, note) shows each hymn's notes above it, and
+REVIEW_TITLE names the list. It serves the page and the answers on --port, the old build on port+1 and the new build on port+2 (a copy of the app each,
 so that their service workers and settings stay apart)."""
 import argparse, json, os, re, threading
 from functools import partial
@@ -12,9 +13,11 @@ HERE = os.path.dirname(os.path.abspath(__file__)); PROJ = os.path.dirname(HERE)
 REVIEW = os.environ.get('REVIEW_DIR') or os.path.join(PROJ, 'review')   # REVIEW_DIR: another folder for the answers (and only.txt)
 VERDICTS = os.path.join(REVIEW, 'verdicts.json')
 GROUPS = os.environ.get('REVIEW_GROUPS')   # a TSV (hymn, group): the list shows the hymns under these headings, in only.txt's order
+NOTES = os.environ.get('REVIEW_NOTES')   # a TSV (hymn, note), one line a note, shown above the hymn (read on every request)
 COMPARE = os.environ.get('REVIEW_DIFFS')   # a TSV (hymn, bar, beat, before, after): compare two builds hymn by hymn, the chord changes as notes
 LABELS = {'old': os.environ.get('REVIEW_OLD_LABEL', 'OLD sheet'), 'new': os.environ.get('REVIEW_NEW_LABEL', 'NEW sheet (from the MIDI) — plays in Chorale style'),
-          'diffs': os.environ.get('REVIEW_DIFFS_LABEL', 'Notes that follow the MIDI:')}
+          'diffs': os.environ.get('REVIEW_DIFFS_LABEL', 'Notes:' if NOTES else 'Notes that follow the MIDI:'),
+          'title': os.environ.get('REVIEW_TITLE', 'Sheets from the MIDI')}
 
 class Static(SimpleHTTPRequestHandler):
     extensions_map = dict(SimpleHTTPRequestHandler.extensions_map, **{'.js': 'text/javascript', '.mjs': 'text/javascript', '.wasm': 'application/wasm',
@@ -39,7 +42,13 @@ def hymns():
             for l in open(GROUPS, encoding='utf8').read().split('\n'):
                 c = l.split('\t')
                 if len(c) >= 2: grp[c[0]] = c[1]
-        return [dict(seen.get(i) or _bare(i), first=True, group=grp.get(i, '')) for i in dict.fromkeys(ids)]
+        notes = {}
+        if NOTES:
+            for l in open(NOTES, encoding='utf8').read().split('\n'):
+                c = l.split('\t')
+                if len(c) >= 2: notes.setdefault(c[0], []).append(c[1])
+        out = [dict(seen.get(i) or _bare(i), first=True, group=grp.get(i, '')) for i in dict.fromkeys(ids)]
+        return [dict(h, diffs=notes.get(h['id'], [])) for h in out] if NOTES else out
     return [h for h in _cache[0] if h['first'] and ok.get(h['id'], {}).get('verdict') != 'ok']
 
 def _bare(h):
@@ -106,7 +115,7 @@ class Api(SimpleHTTPRequestHandler):
         n = int(self.headers.get('Content-Length', 0)); data = json.loads(self.rfile.read(n) or b'{}')
         v = json.load(open(VERDICTS, encoding='utf8')) if os.path.exists(VERDICTS) else {}
         h = data.get('id')
-        if h and re.match(r'^E\d+$', h):
+        if h and re.match(r'^[A-Z]+\d+(_[an]\d+)?$', h):
             if data.get('verdict') in ('ok', 'problem'): v[h] = {'verdict': data['verdict'], 'note': str(data.get('note', ''))[:500]}
             else: v.pop(h, None)
             os.makedirs(os.path.dirname(VERDICTS), exist_ok=True); json.dump(v, open(VERDICTS, 'w', encoding='utf8'), indent=1, sort_keys=True)
@@ -116,9 +125,11 @@ def serve(handler, port):
     s = ThreadingHTTPServer(('0.0.0.0', port), handler); threading.Thread(target=s.serve_forever, daemon=True).start()
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--old', required=True); ap.add_argument('--new', required=True); ap.add_argument('--port', type=int, default=8094)
+    ap = argparse.ArgumentParser(); ap.add_argument('--old'); ap.add_argument('--new', required=True); ap.add_argument('--port', type=int, default=8094)
     a = ap.parse_args()
-    serve(partial(Static, directory=a.old), a.port + 1); serve(partial(Static, directory=a.new), a.port + 2)
-    hymns(); s = ThreadingHTTPServer(('0.0.0.0', a.port), Api); print('review page on port', a.port, '(old app', a.port + 1, ', new app', a.port + 2, ')', flush=True)
+    if a.old: serve(partial(Static, directory=a.old), a.port + 1)
+    else: LABELS['single'] = True
+    serve(partial(Static, directory=a.new), a.port + 2)
+    hymns(); s = ThreadingHTTPServer(('0.0.0.0', a.port), Api); print('review page on port', a.port, '(old app %d,' % (a.port + 1) if a.old else '(', 'new app', a.port + 2, ')', flush=True)
     s.serve_forever()
 main()
