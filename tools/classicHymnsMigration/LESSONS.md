@@ -843,3 +843,13 @@ after the deploy workflow, which runs from a separate session.
   the voices file, words from the old `sheetLyrics` overlay). The pages differ from the English sheets: C333 is in 6/4 with the
   chorus barred a beat earlier, C465's second half runs its phrases in another order, C78 and C616 end a bar sooner, C417 has
   broken chords in the tenor.
+
+## 50. Voices for other books' sheets of a voiced tune (2026-12-29)
+
+- 43 sheets (CS, NS, CH, BF) took the voices of a voiced sheet with `copy_voices.py --keep-chords`: their own chords stay as
+  Medium, so the default view does not change; Original shows the donor's voices and chords. Their Hard chords are gone (a
+  sheet with voices has Original, Medium and Easy).
+- `--differ N`: a bar whose melody differs by a passing note (CS246, CS742, CS808, CS811, CS513, CS613, CS626, NS1018). Look at
+  the bar: no voice above the tune, and in a unison passage the alto must follow the new note (CS613 and CS626 bar 10).
+- A bare fifth gets a major name from the voices: in a minor tune check it (CS613, CS626: F to Fm).
+- Searching only the donors with a `pages/voices` file missed NS12 (C305 has copied voices): search every voiced sheet.

@@ -9,7 +9,13 @@ the voices then hold their note too).
 
 With --from N the target is the part of the source that starts at its bar N (a tune that is only the source's chorus).
 
-usage: python3 tools/copy_voices.py <target> <source> [--from N] [--write]
+With --keep-chords the target's own chords stay, as its Medium set, and only the voices and the Original chords come from the
+source (a sheet whose chords are its own: nothing changes at the default level). Either way a target's Hard chords go: a sheet
+with voices offers Original, Medium and Easy.
+
+With --differ N[,N] the melodies of those bars may differ (a passing note): look at them, the target keeps its own melody.
+
+usage: python3 tools/copy_voices.py <target> <source> [--from N] [--keep-chords] [--differ N[,N]] [--write]
 Also writes the target's row of polished.tsv and its medium/<target>.txt (from the chords as they land on the sheet).
 """
 import os, re, sys
@@ -202,7 +208,7 @@ def harms(measure, medium):
     return out
 
 
-def copy(target, source, start):
+def copy(target, source, start, keep=False, allow=()):
     x = open(os.path.join(SHEETS, target + '.mei'), encoding='utf8').read()
     s = open(os.path.join(SHEETS, source + '.mei'), encoding='utf8').read()
     if 'type="parts"' in x: raise SystemExit(target + ' has its voices already')
@@ -216,8 +222,10 @@ def copy(target, source, start):
     if start == 1 and len(ms) > len(mt): ms = join(ms, [melody(m, key)[0] for m in mt], key)
     part = ms[start - 1:start - 1 + len(mt)]
     if len(part) != len(mt) or (start == 1 and len(ms) != len(mt)): raise SystemExit('bars %d vs %d' % (len(mt), len(ms)))
-    bad = ['bar %d: %s' % (i + 1, w) for i, (a, b) in enumerate(zip(mt, part)) for w in [differs(melody(a, key), melody(b, key), i == len(mt) - 1)] if w]
+    bad = ['bar %d: %s' % (i + 1, w) for i, (a, b) in enumerate(zip(mt, part)) for w in [differs(melody(a, key), melody(b, key), i == len(mt) - 1)] if w and i + 1 not in allow]
     if bad: raise SystemExit('the melodies differ\n' + '\n'.join(bad))
+    plain = lambda bar: [h.strip() for h in HARM.findall(bar) if 'type=' not in h]
+    keep = keep and any(plain(m) for m in mt)
     held = {}   # a part of a longer sheet: the chord in effect where it starts
     for med in (True, False):
         before = [h for m in ms[:start - 1] for h in harms(m, med)]
@@ -240,6 +248,7 @@ def copy(target, source, start):
         add = []
         for med in (True, False):
             els = ([held[med]] if i == 0 and med in held else []) + [h[2] for h in harms(sm, med)]
+            if med and keep: els = [e.replace('<harm', '<harm type="medium"', 1) for e in plain(mm.group(0))]
             add += els
             chords[med].append([(float(re.search(r'tstamp="([\d.]+)"', e).group(1)), re.search(r'>([^<]*)</harm>', e).group(1)) for e in els])
         m = HARM.sub('', mm.group(0))
@@ -250,7 +259,10 @@ def copy(target, source, start):
     new = ''.join(out) + x[last:]
     new = new.replace('<staffGrp>', '<staffGrp symbol="brace" bar.thru="true">', 1)
     new = re.sub(r'(<staffDef n="1"[^>]*/>)', r'\1<staffDef n="2" lines="5" clef.shape="F" clef.line="4"/>', new, count=1)
-    new = new.replace('</pubStmt>', '<identifier type="parts">SATB</identifier><identifier type="source">Hymns For Android</identifier></pubStmt>', 1)
+    # the Chorale mark too: without it the viewer has no level button, so no way to show the four voices
+    hands = '' if 'type="hands"' in new else '<identifier type="hands">dynamic/chorale/half rh=1:beat</identifier>'
+    source_mark = '' if 'type="source"' in new else '<identifier type="source">Hymns For Android</identifier>'
+    new = new.replace('</pubStmt>', hands + '<identifier type="parts">SATB</identifier>' + source_mark + '</pubStmt>', 1)
     return new, chords
 
 
@@ -259,14 +271,19 @@ if __name__ == '__main__':
     if '--from' in args:
         k = args.index('--from'); start = int(args[k + 1]); del args[k:k + 2]
     write = '--write' in args
+    allow = ()
+    if '--differ' in args:
+        k = args.index('--differ'); allow = tuple(int(n) for n in args[k + 1].split(',')); del args[k:k + 2]
+    keep = '--keep-chords' in args
     target, source = [a for a in args if not a.startswith('--')]
-    new, chords = copy(target, source, start)
+    new, chords = copy(target, source, start, keep, allow)
     if write:
         open(os.path.join(SHEETS, target + '.mei'), 'w', encoding='utf8').write(new)
         row = lambda bars, sep: ['%d:%s' % (i + 1, ' ' + ', '.join('%g %s' % c for c in b) if b else '') for i, b in enumerate(bars)]
         with open(os.path.join(PROJ, 'polished.tsv'), 'a', encoding='utf8') as f:
             f.write('%s\t%s\n' % (target, '; '.join(row(chords[False], ';'))))
         with open(os.path.join(PROJ, 'medium', target + '.txt'), 'w', encoding='utf8') as f:
-            f.write('# %s (same tune and Original chords as %s%s)\n' % (target, source, ', from its bar %d' % start if start > 1 else ''))
+            what = 'its own chords; voices and Original chords as' if keep else 'same tune and Original chords as'
+            f.write('# %s (%s %s%s)\n' % (target, what, source, ', from its bar %d' % start if start > 1 else ''))
             f.write(''.join(l + '\n' for l, b in zip(row(chords[True], '\n'), chords[True]) if b))
     print(target, 'from', source, 'written' if write else 'fits (not written)')
