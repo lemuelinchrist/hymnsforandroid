@@ -853,3 +853,5 @@ after the deploy workflow, which runs from a separate session.
   the bar: no voice above the tune, and in a unison passage the alto must follow the new note (CS613 and CS626 bar 10).
 - A bare fifth gets a major name from the voices: in a minor tune check it (CS613, CS626: F to Fm).
 - Searching only the donors with a `pages/voices` file missed NS12 (C305 has copied voices): search every voiced sheet.
+- The same day, 39 more (33 CS, 4 CH, 2 NS) took voices from any voiced sheet of their tune that fits note for note, English
+  donors in the same key first.
