@@ -1,0 +1,5 @@
+# C430, from the printed Chinese hymnal (photo 2026-12-29). Page in D, sheet in C.
+SHIFT = -2
+ALTO = [bar('D4'), bar('D4/1.5 C#4/.5 D4 F#4'), bar('E4 C#4 D4 D4'), bar('C#4 D4 E4 D4'), bar('A3 D4 C#4 E4'), bar('C#4/1.5 E4/.5 D4 D4'), bar('C#4/3 F#4'), bar('F#4 D4 G4/2'), bar('F#4/3 F#4'), bar('G4/2 G4/2'), bar('F#4/3 F#4'), bar('G4 F#4 G4 C#4'), bar('D4 F#4 F4 F4'), bar('F#4 D4 D4 C#4'), bar('D4/3')]
+TENOR = [bar('F#3'), bar('A3/1.5 G3/.5 F#3 A3'), bar('G3 G3 A3 A3'), bar('A3 A3 A3 A3'), bar('A3 A3/.5 G#3/.5 A3 A3'), bar('A3/1.5 A3/.5 G#3 G#3'), bar('A3/3 A3'), bar('A3 F#3 B3 C#4'), bar('D4 C#4 C4 C4'), bar('B3/2 Bb3/2'), bar('A3/3 A3'), bar('A3 A3 A3 A3'), bar('A3 D4 D4 D4'), bar('D4 A3 G#3 G3'), bar('F#3/3')]
+BASS = [bar('D3'), bar('D3/1.5 D3/.5 D3 D3'), bar('E3 E3 F#3 F#3'), bar('E3 D3 C#3 D3'), bar('C#3 B2 A2 C#3'), bar('E3/1.5 E3/.5 E3 E3'), bar('A2/3 D3'), bar('D3/2 D3/2'), bar('D3/3 D3'), bar('D3/2 D3/2'), bar('D3/3 D3'), bar('C#3 D3 E3 G3'), bar('F#3 A3 G#3 G#3'), bar('A3 A2 B2 A2'), bar('D3/3')]

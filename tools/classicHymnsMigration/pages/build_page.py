@@ -138,7 +138,9 @@ def build(HYMN, write):
     out.append(x[last:]); new = ''.join(out)
     new = new.replace('<staffGrp>', '<staffGrp symbol="brace" bar.thru="true">', 1)
     new = re.sub(r'(<staffDef n="1"[^>]*/>)', r'\1<staffDef n="2" lines="5" clef.shape="F" clef.line="4"/>', new, count=1)
-    new = new.replace('</pubStmt>', '<identifier type="parts">SATB</identifier></pubStmt>', 1)
+    # the Chorale mark too: without it the viewer has no level button, so no way to show the four voices
+    hands = '' if 'type="hands"' in new else '<identifier type="hands">dynamic/chorale/half rh=1:beat</identifier>'
+    new = new.replace('</pubStmt>', hands + '<identifier type="parts">SATB</identifier></pubStmt>', 1)
     new = courtesy.mark(new)[0]   # the reminder accidentals the printed page shows
     if write: open(PATH, 'w', encoding='utf8').write(new)
     for bi, o in enumerate(original): print(bi + 1, ' '.join('%g:%s' % (t, c) for t, c in o))

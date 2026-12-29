@@ -826,3 +826,20 @@ after the deploy workflow, which runs from a separate session.
   three beats, one 2/4 bar more).
 - The fermata line and the tempo are set by hand in the sheet: after rebuilding a sheet from its copy before the voices
   (`git show`), put them back.
+
+## 49. The last pages of the printed Chinese hymnal (2026-12-29)
+
+- Voiced: C430 to C1002, and E1353 and BF69 (pages 476 and 773). C198, C444, C632 and C761 took their tune-mates' voices.
+- C485 has only its first page (our sheet has 4 more bars) and C651 only its first line (4 of 25 bars): both wait for new photos.
+- A voices file must cover the melody only up to its last note in the last bar: no rest after it.
+- C512: bar 9's pickup was two plain eighths; dotted as printed, before the voices were added.
+- C526 bar 13: the flat sign in the bass is read as a G-flat walking down (the note sits on the A line).
+- C617 bar 2: the page prints no lower notes under two beats; the note before is held. C620 has up to five parts.
+- A hymn's sheet is **not** always its `parent_hymn`'s. When its tune code differs from the parent's, the app skips the
+  parent and opens a sheet with the same code (`find_sheet_by_tune` in `tools/web/build.py`, `HymnsDao.findSheetByTune`):
+  C44 opens E187, C78 and C616 E198, C333 E928, C417 C413, C465 E436. All are the printed tunes. Before saying a hymn
+  shows the wrong tune or lacks voices, take its sheet from the built web data (`sheetId` in `tools/web/dist/hymns/`).
+- C44, C78, C333, C417, C465 and C616 then got sheets of their own from the printed pages (`pages/new_sheet.py`: melody from
+  the voices file, words from the old `sheetLyrics` overlay). The pages differ from the English sheets: C333 is in 6/4 with the
+  chorus barred a beat earlier, C465's second half runs its phrases in another order, C78 and C616 end a bar sooner, C417 has
+  broken chords in the tenor.

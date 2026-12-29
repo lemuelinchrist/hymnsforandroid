@@ -17,7 +17,7 @@ its MIDI, the MIDI is archived (`archive/midi/`) and the file leaves the app.
   `set_chords.py` (write chords by hand into a hymn and its same-melody tune-mates); `add_offbeat.py`, `simplify_dim.py`, `tuplet_chords.py` (one-off fixes, see LESSONS.md).
 - `polished.tsv`: the Original chords as polished by hand, one row per hymn (`tools/polish_auto.py`, `tools/apply_polish.py`).
 - `SCANS.tsv`: the hymns that want a photo of the printed page (no usable four-part MIDI); `pages/`: the page reader
-  (`check_page.py` first, then `read_page.py`, `build_page.py`) and `pages/voices/<hymn>.py`, the voices read from each page.
+  (`check_page.py` first, then `read_page.py`, `build_page.py`; `new_sheet.py` when a Chinese hymn needs a sheet of its own first) and `pages/voices/<hymn>.py`, the voices read from each page.
   The photos come from the Hymnal Page Scanner (a phone page; one entry per tune). LESSONS.md sections 28-30.
 
 ## State on 2026-12-02 (on master)
@@ -37,7 +37,7 @@ Daily: photos from the scanner -> `pages/check_page.py` -> read -> build with th
 
 ## Now: the Chinese hymnal (from 2026-12-27)
 The C hymns whose sheets have the melody only get their four voices from photos of the printed Chinese hymnal, the same way (LESSONS.md section 43).
-Done: C28, C39, C578 (and NS544, the same tune as C578), C47, C67, C68, C89, C90, C107, C111, C114, C128, C136, C183, C189, C191, C195, C206, C239, C243, C244, C253, C255, C273, C283, C293, C313, C319, C323, C326, C329, C330, C347, C353, C357, C360, C383, C385, C409 (and E1357, E1359, E1356 and E501, from pages 242, 339, 377 and 382).
+Done: C28, C39, C44, C578 (and NS544, the same tune as C578), C47, C67, C68, C78, C89, C90, C107, C111, C114, C128, C136, C183, C189, C191, C195, C206, C239, C243, C244, C253, C255, C273, C283, C293, C313, C319, C323, C326, C329, C330, C333, C347, C353, C357, C360, C383, C385, C409, C417, C430, C439, C450, C465, C467, C468, C474, C482, C485, C488, C512, C518, C519, C526, C548, C549, C570, C616, C617, C619, C620, C649, C651, C652, C678, C689, C702, C710, C736, C752, C753, C757, C770, C1002 (and E1357, E1359, E1356, E501, E1353 and BF69, from pages 242, 339, 377, 382, 476 and 773). Every printed hymn has been photographed.
 A tune that a voiced sheet already has needs no photo: `tools/copy_voices.py` (LESSONS.md section 44; 64 sheets done that way on 2026-12-28).
 
 ## Next

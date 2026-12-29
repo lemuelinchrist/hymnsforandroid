@@ -1,0 +1,5 @@
+# C710, from the printed Chinese hymnal (photo 2026-12-29). Page and sheet in E-flat.
+SHIFT = 0
+ALTO = [bar('Eb4/.5 Eb4/.5 r Eb4/.5 Eb4/.5 r'), bar('Eb4 Eb4 Eb4 r'), bar('D4/.5 D4/.5 r D4/.5 D4/.5 r'), bar('F4 Eb4 D4 r'), bar('Eb4/.5 Bb3/.5 Eb4 D4'), bar('Eb4/.5 F4/.5 G4 Eb4'), bar('Eb4/.5 D4/.5 Eb4 F4'), bar('G4/.5 Ab4/.5 D4/2'), bar('Eb4/.5 Bb3/.5 Eb4 D4'), bar('Eb4/.5 F4/.5 G4 Eb4'), bar('Bb3/.5 Bb3/.5 C4 C4'), bar('Eb4/.5 D4/.5 Eb4/2')]
+TENOR = [bar('Bb3/.5 Bb3/.5 r Bb3/.5 Bb3/.5 r'), bar('C4 C4 Bb3 r'), bar('Ab3/.5 Ab3/.5 r Ab3/.5 Ab3/.5 r'), bar('Bb3 Bb3 Bb3 r'), bar('G3/.5 Bb3/.5 Bb3 Bb3'), bar('Bb3/.5 Bb3/.5 Bb3 Bb3'), bar('G3/.5 Bb3/.5 Bb3 Bb3'), bar('Bb3/.5 Bb3/.5 Bb3/2'), bar('G3/.5 Bb3/.5 Bb3 Bb3'), bar('Bb3/.5 Bb3/.5 Bb3 Bb3'), bar('Bb3/.5 Bb3/.5 Ab3 C4'), bar('Bb3/.5 Ab3/.5 G3/2')]
+BASS = [bar('Eb3/.5 Eb3/.5 r Eb3/.5 Eb3/.5 r'), bar('Eb3 Eb3 Eb3 r'), bar('Bb2/.5 Bb2/.5 r Bb2/.5 Bb2/.5 r'), bar('Bb2 Bb2 Bb2 r'), bar('Eb3/.5 Eb3/.5 Eb3 Bb2'), bar('Eb3/.5 Eb3/.5 Eb3 Eb3'), bar('Eb3/.5 Bb2/.5 Eb3 Eb3'), bar('Eb3/.5 Eb3/.5 Bb2/2'), bar('Eb3/.5 Eb3/.5 Eb3 Bb2'), bar('Eb3/.5 Eb3/.5 Eb3 Eb3'), bar('G2/.5 G2/.5 Ab2 Ab2'), bar('Bb2/.5 Bb2/.5 Eb3/2')]
