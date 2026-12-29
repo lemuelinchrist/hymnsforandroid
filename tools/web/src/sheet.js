@@ -679,6 +679,8 @@ export class SheetView {
     }
     const back = mei(doc, 'back')[0];
     if (back) back.parentNode.removeChild(back);
+    // 副 stands upright: Verovio sets a label in italics, which leans the character out of its box
+    for (const r of Array.from(mei(doc, 'rend'))) if (r.textContent.trim() === '副') r.setAttribute('fontstyle', 'normal');
     // Drop redundant "(C)" verse labels when the sheet already has a boxed Chorus marker
     // (keep <label>(C)</label> in the MEI file for sheet-lyrics align.py)
     if (Array.from(mei(doc, 'dir')).some((d) => /\bchorus\b|副/i.test(d.textContent || ''))) {

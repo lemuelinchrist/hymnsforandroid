@@ -251,6 +251,8 @@
 <layer n="2"><note xml:id="v205" dur="4" dots="1" pname="f" oct="4"/><note xml:id="v206" dur="8" pname="f" oct="4"/></layer></staff>
 <staff n="2"><layer n="1"><note xml:id="v207" dur="4" dots="1" pname="a" oct="3"/><note xml:id="v208" dur="8" pname="b" oct="3" accid.ges="f"/></layer><layer n="2"><note xml:id="v209" dur="4" dots="1" pname="f" oct="3"/><note xml:id="v210" dur="8" pname="f" oct="3"/></layer></staff>
 <dir startid="#n45" place="above" staff="1"><rend rend="box" fontweight="bold">副</rend></dir>
+<harm type="medium" staff="1" tstamp="1" place="above">F</harm>
+<harm staff="1" tstamp="1" place="above">F</harm>
 </measure>
 <measure n="18"><staff n="1"><layer n="1">
 <note xml:id="n47" pname="c" oct="5" dur="4">

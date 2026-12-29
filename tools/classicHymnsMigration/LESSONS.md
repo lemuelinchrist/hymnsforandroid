@@ -792,3 +792,20 @@ after the deploy workflow, which runs from a separate session.
 - Reminder accidentals (found by the reader, C107 bar 8): a sheet that only writes the signs a bar needs reads wrong beside the book,
   which prints a flat again in the bar after a natural. `tools/courtesy.py` writes them (build_page.py runs it; section 43's by-hand
   step is no longer needed). A sign the page prints for no reason (C107 bar 12, a natural on the tenor) is still added by hand.
+
+## 47. Nine more from the printed hymnal: C243, C244, C253, C255, C273, C283, C293, C313 and page 242 (2026-12-29)
+
+- All nine melodies are the page's note for note. C243, C255, C283 and C313 are in the page's key; C244, C253, C273 and C293 are
+  lower.
+- Page 242 is not four-part: an alto under the melody and a rolling left hand, no tenor. It is the hymnal's setting, so it counts as
+  one of the four-part pages: C242 shows E1357's sheet, and the page went on that (`pages/voices/E1357.py`), in the sheet's D, a half
+  step above the page's D-flat. E1357 keeps hymnal.net's chords as Medium. `build_page.py` writes invisible spacing, not rests, for a
+  voice the page does not have.
+- Where the page's bass staff holds a chord and runs a line above it (C283 bars 4, 8, 12, 16), the tenor takes the moving line.
+- A photo may be upside down (C293's first page): turn it before reading, and in the reviewer too.
+- A printed fill that only the alto sings (C255's triplets) shows its own 3 now.
+- `polish_view.py` carries a sharp from one layer of a staff into the other, even to an earlier note: a chord check or a crossed-voice
+  scan can then report a C-sharp bass where the page and the player have C (C283 bar 19). The sheet is right.
+- The first note of a chorus on a downbeat gets its chord even when it is the chord already sounding (found by the reader, C273): without
+  one the 副 box sits where that chord should be and the next chord reads as pushed aside. The drafter leaves a repeated chord out, so
+  add it by hand in `polished.tsv` and `medium/` (done on C67, C137, C212, C253, C255, C273, C293, C463, C691, C734).
