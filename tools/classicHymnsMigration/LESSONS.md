@@ -830,7 +830,7 @@ after the deploy workflow, which runs from a separate session.
 ## 49. The last pages of the printed Chinese hymnal (2026-12-29)
 
 - Voiced: C430 to C1002, and E1353 and BF69 (pages 476 and 773). C198, C444, C632 and C761 took their tune-mates' voices.
-- C485 has only its first page (our sheet has 4 more bars) and C651 only its first line (4 of 25 bars): both wait for new photos.
+- C485 and C651 were completed from new photos of both pages.
 - A voices file must cover the melody only up to its last note in the last bar: no rest after it.
 - C512: bar 9's pickup was two plain eighths; dotted as printed, before the voices were added.
 - C526 bar 13: the flat sign in the bass is read as a G-flat walking down (the note sits on the A line).
@@ -855,3 +855,6 @@ after the deploy workflow, which runs from a separate session.
 - Searching only the donors with a `pages/voices` file missed NS12 (C305 has copied voices): search every voiced sheet.
 - The same day, 39 more (33 CS, 4 CH, 2 NS) took voices from any voiced sheet of their tune that fits note for note, English
   donors in the same key first.
+- A review the same day found: `copy_voices.py` dropped a tie when it joined a repeated note (C205, CH66, CS410, CS423; fixed),
+  an accidental carried across layers when the viewer changed the key (C273 bar 5, C283 bar 19; `spellOut` and `readBars` in
+  `piano.js` carry it along its own layer now), and D flats over an A chord in NS235 and E1222 (written C sharp now).

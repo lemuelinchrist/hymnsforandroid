@@ -195,7 +195,7 @@
 <verse n="1"><syl eol="1">God,</syl></verse></note>
 </layer>
 <layer n="2"><note accid.ges="f" xml:id="v197" dur="1" pname="e" oct="4" tie="i"/></layer></staff>
-<staff n="2"><layer n="1"><rest xml:id="v198" dur="2"/><note xml:id="v199" dur="2" pname="f" oct="3"/></layer><layer n="2"><rest xml:id="v201" dur="2"/><note xml:id="v202" dur="2" pname="f" oct="3"/></layer></staff>
+<staff n="2"><layer n="1"><rest xml:id="v198" dur="2"/><note xml:id="v199" dur="2" pname="f" oct="3"/></layer><layer n="2"><rest xml:id="v201" dur="2"/><note xml:id="v202" dur="2" pname="f" oct="3" tie="i"/></layer></staff>
 <tie startid="#n34" endid="#n35"/>
                                                    <harm type="medium" staff="1" tstamp="1" place="above">F</harm>
 <harm staff="1" tstamp="1" place="above">B7/D♯</harm>
@@ -242,7 +242,7 @@
 <verse n="1"><syl eol="1">God,</syl></verse></note>
 </layer>
 <layer n="2"><note accid.ges="f" xml:id="v223" dur="1" pname="e" oct="4" tie="i"/></layer></staff>
-<staff n="2"><layer n="1"><note accid.ges="f" xml:id="v224" dur="4" pname="b" oct="3"/><rest xml:id="v225" dur="4"/><note xml:id="v226" dur="4" dots="1" pname="f" oct="3"/><note xml:id="v227" dur="8" pname="g" oct="3"/></layer><layer n="2"><note accid.ges="f" xml:id="v228" dur="4" pname="b" oct="2"/><rest xml:id="v229" dur="4"/><note xml:id="v230" dur="2" pname="f" oct="3"/></layer></staff>
+<staff n="2"><layer n="1"><note accid.ges="f" xml:id="v224" dur="4" pname="b" oct="3"/><rest xml:id="v225" dur="4"/><note xml:id="v226" dur="4" dots="1" pname="f" oct="3"/><note xml:id="v227" dur="8" pname="g" oct="3"/></layer><layer n="2"><note accid.ges="f" xml:id="v228" dur="4" pname="b" oct="2"/><rest xml:id="v229" dur="4"/><note xml:id="v230" dur="2" pname="f" oct="3" tie="i"/></layer></staff>
 <tie startid="#n42" endid="#n43"/>
                                                    <harm type="medium" staff="1" tstamp="1" place="above">F</harm>
 <harm staff="1" tstamp="1" place="above">Cm7/B♭</harm>
@@ -299,7 +299,7 @@
 <verse n="1"><syl eol="1">you,</syl></verse></note>
 </layer>
 <layer n="2"><note accid.ges="f" xml:id="v249" dur="1" pname="e" oct="4" tie="i"/></layer></staff>
-<staff n="2"><layer n="1"><note xml:id="v250" dur="4" pname="c" oct="3"/><rest xml:id="v251" dur="4"/><note xml:id="v252" dur="2" pname="f" oct="3"/></layer><layer n="2"><note xml:id="v254" dur="4" pname="c" oct="3"/><rest xml:id="v255" dur="4"/><note xml:id="v256" dur="2" pname="f" oct="3"/></layer></staff>
+<staff n="2"><layer n="1"><note xml:id="v250" dur="4" pname="c" oct="3"/><rest xml:id="v251" dur="4"/><note xml:id="v252" dur="2" pname="f" oct="3"/></layer><layer n="2"><note xml:id="v254" dur="4" pname="c" oct="3"/><rest xml:id="v255" dur="4"/><note xml:id="v256" dur="2" pname="f" oct="3" tie="i"/></layer></staff>
 <tie startid="#n54" endid="#n55"/>
                                                    <harm type="medium" staff="1" tstamp="1" place="above">F</harm>
 <harm staff="1" tstamp="1" place="above">F7/C</harm>

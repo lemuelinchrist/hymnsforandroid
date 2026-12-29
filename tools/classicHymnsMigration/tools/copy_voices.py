@@ -86,6 +86,9 @@ def hold(layers, onsets):
             if struck_again:
                 dur, dots = VALUES[prev[2] + d]
                 e = re.sub(r'\sdots="\d+"', '', parts[prev[0]])
+                into = re.search(r'\stie="[tm]"', e); on = a.get('tie') in ('i', 'm')   # the joined note is tied in as the first was, on as the second
+                e = re.sub(r'\stie="[imt]"', '', e)
+                if into or on: e = re.sub(r'\s*/>$', ' tie="%s"/>' % ('m' if into and on else 't' if into else 'i'), e)
                 parts[prev[0]] = re.sub(r'dur="\d+"', 'dur="%s"' % dur + (' dots="1"' if dots else ''), e)
                 parts[k] = ''; prev = (prev[0], pitch, prev[2] + d)
             else:
@@ -116,6 +119,7 @@ def move(x, to, low):
     (l0, p0), (l1, p1) = tonic(frm), tonic(to)
     semis = (p1 - p0 + 6) % 12 - 6
     steps = (l1 - l0 + 3) % 7 - 3
+    semis -= 12 * round((semis - steps * 12 / 7) / 12)   # up or down as the letter goes (a tritone, C to C-flat)
     semis -= 12 * low; steps -= 7 * low
     a0, a1 = key_alters(frm), key_alters(to)
     NAMES = {1: 's', -1: 'f', 0: 'n', 2: 'x', -2: 'ff'}
