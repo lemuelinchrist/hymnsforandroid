@@ -27,6 +27,9 @@ test('shiftWords: a syllable moves a note, the ones in its way move on up to a m
   ns = mk('life ^ _ The');                                  // a tied note takes no word
   assert.deepStrictEqual(M.shiftWords(ns, 0, 0, 1), {a: 2, b: 2, pushed: 0});
   assert.strictEqual(words(ns), '_ ^ life The');
+  ns = [{p: 62, d: 4, w: ['']}, {p: 61, d: 16, tie: true}, {p: 62, d: 6, w: ['them,']}];   // a tie left over on a note of another pitch is no tie
+  assert.deepStrictEqual(M.shiftWords(ns, 2, 2, -1), {a: 1, b: 1, pushed: 0});
+  assert.deepStrictEqual(ns, [{p: 62, d: 4, w: ['']}, {p: 61, d: 16, w: ['them,']}, {p: 62, d: 6, w: ['']}]);
   ns = mk('a b c');                                         // no free note that way: nothing changes
   assert.strictEqual(M.shiftWords(ns, 0, 0, 1), null);
   assert.strictEqual(M.shiftWords(ns, 0, 0, -1), null);

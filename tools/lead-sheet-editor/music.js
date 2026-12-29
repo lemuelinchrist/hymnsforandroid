@@ -165,7 +165,7 @@
   // leave becomes a melisma note of the word before. Each verse moves on its own. Changes notes and returns where the
   // chosen syllables are now ({a, b}, and how many other syllables moved: pushed), or null (no free note that way).
   function shiftWords(notes, a, b, dir) {
-    var sung = function (i) { return notes[i] && notes[i].p != null && !notes[i].tie; };
+    var sung = function (i) { return notes[i] && notes[i].p != null && !tied(notes, i); };   // (a tie left over from before a pitch was changed is none)
     var word = function (i, v) { return (notes[i].w && notes[i].w[v]) || ''; };
     var idx = [], nv = 1, m = 0, i, v, k;
     for (i = dir > 0 ? a : b; i >= 0 && i < notes.length; i += dir) if (sung(i)) idx.push(i);
@@ -189,6 +189,7 @@
         var n = notes[idx[k]]; n.w = n.w || [];
         while (n.w.length <= v) n.w.push('');
         n.w[v] = word(idx[k - 1], v);
+        if (n.w[v]) delete n.tie;   // a left-over tie goes, or the word would vanish if the pitches met again
       }
       if (notes[idx[0]].w) notes[idx[0]].w[v] = '';   // (a note whose tie was taken away has no words yet)
     }
