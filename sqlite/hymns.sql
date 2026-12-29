@@ -2,7 +2,7 @@ PRAGMA foreign_keys=OFF;
 BEGIN TRANSACTION;
 CREATE TABLE SEQUENCE (SEQ_NAME VARCHAR(50) NOT NULL, SEQ_COUNT NUMBER(19), PRIMARY KEY (SEQ_NAME));
 INSERT INTO SEQUENCE VALUES('SEQ_GEN',X'3530');
-INSERT INTO SEQUENCE VALUES('stanza',434972);
+INSERT INTO SEQUENCE VALUES('stanza',434973);
 INSERT INTO SEQUENCE VALUES('link',186200);
 INSERT INTO SEQUENCE VALUES('related',X'36323439');
 CREATE TABLE IF NOT EXISTS "hymns" (
@@ -16774,7 +16774,7 @@ INSERT INTO hymns VALUES('BF565',NULL,NULL,NULL,'From eternity past without begi
 INSERT INTO hymns VALUES('BF566',NULL,NULL,'For the composition of','The pneumatic Christ became','BF','D Major','Ministry Outlines and Excerpts',NULL,'566',NULL,'4/4','3455321665433333',NULL,'1 Peter 1:3,Hebrews 2:10,Romans 8:29,1 Timothy 3:15-16,Ephesians 1:22-23,1 Corinthians 12:13,John 3:34,Ephesians 2:22,1 Corinthians 3:16,1 Corinthians 1:30,2 Corinthians 3,','',NULL,NULL);
 INSERT INTO hymns VALUES('BF567',NULL,NULL,NULL,'Through the degradation of the church','BF','D Major','Ministry Outlines and Excerpts',NULL,'567',NULL,NULL,NULL,NULL,'Acts 5,Acts 6,Acts 15,Revelation 2:11,17,26,Revelation 3:5,12,21,','',NULL,NULL);
 INSERT INTO hymns VALUES('BF568',NULL,NULL,'Savior, Savior,','Pass me not, O gentle Savior,','BF','G Major','Longings',NULL,'568',NULL,NULL,NULL,NULL,NULL,'',NULL,NULL);
-INSERT INTO hymns VALUES('BF569',NULL,NULL,NULL,'There is Solomon’s bed,','BF','B Minor','Scriptures for Singing',NULL,'569',NULL,NULL,NULL,NULL,'Song of Songs 3:7-8,','',NULL,NULL);
+INSERT INTO hymns VALUES('BF569',NULL,NULL,NULL,'There is Solomon’s bed,','BF','Bb Minor','Scriptures for Singing',NULL,'569',NULL,'4/4','1232116665465434',NULL,'Song of Songs 3:7-8,','',NULL,NULL);
 INSERT INTO hymns VALUES('BF570',NULL,NULL,'Your old men shall dream dreams, dreams;','And afterward I will pour out My Spirit upon all flesh,','BF','C Minor','Scriptures for Singing',NULL,'570',NULL,'3/4','3667123217176713',NULL,'Joel 2:28,','',NULL,'Your old men shall dream dreams (And afterward I will pour out my Spirit upon all flesh)');
 INSERT INTO hymns VALUES('BF571',NULL,NULL,NULL,'The steadfast love of the Lord never ceases','BF','Eb Major','Scriptures for Singing',NULL,'571',NULL,NULL,NULL,NULL,'Lamentations 3:22-23,','',NULL,NULL);
 INSERT INTO hymns VALUES('BF572',NULL,NULL,NULL,'As the hart pants','BF','D Major','Scriptures for Singing',NULL,'572',NULL,NULL,NULL,NULL,'Psalms 42:1-2,','',NULL,NULL);
@@ -107900,9 +107900,9 @@ INSERT INTO stanza VALUES('BF568','2','Let me at Thy throne of mercy<br/>Find a 
 INSERT INTO stanza VALUES('BF568','3','Trusting only in Thy merit,<br/>Would I seek Thy face;<br/>Heal my wounded, broken spirit,<br/>Save me by Thy grace.<br/>',NULL,420609,4);
 INSERT INTO stanza VALUES('BF568','4','Thou the spring of all my comfort,<br/>More than life to me;<br/>Whom have I on earth beside Thee?<br/>Whom in heaven but Thee?<br/>',NULL,420610,5);
 INSERT INTO stanza VALUES('BF569','1','There is Solomon’s bed,<br/>Sixty mighty men surround it<br/>Of the mighty men of Israel<br/>',NULL,420611,1);
-INSERT INTO stanza VALUES('BF569','2','All of them wield the sword, and are expert in war,<br/>All of them wield the sword, and are expert in war,<br/>Each man has His sword at His thigh, because of the night alarms<br/>',NULL,420612,2);
-INSERT INTO stanza VALUES('BF569','3','In a union of love with Christ,<br/>His lover fights to keep Him at rest,<br/>Keep Him at rest<br/>Christ as the Spirit and the Word<br/>Equips us with a sword<br/>The instant word to defeat<br/>And slay the enemy<br/>In this dark age we fight,<br/>And rest in oneness with Him.<br/>',NULL,420613,3);
-INSERT INTO stanza VALUES('BF569','4','There is Solomon’s bed, sixty mighty men surround it<br/>Of the mighty men of Israel.<br/>',NULL,420614,4);
+INSERT INTO stanza VALUES('BF569','2','All of them wield the sword, and are expert in war,<br/>All of them wield the sword, and are expert in war,<br/>Each man has His sword at His thigh, because of the night alarms<br/>',NULL,420612,3);
+INSERT INTO stanza VALUES('BF569','3','In a union of love with Christ,<br/>His lover fights to keep Him at rest,<br/>Keep Him at rest<br/>Christ as the Spirit and the Word<br/>Equips us with a sword<br/>The instant word to defeat<br/>And slay the enemy<br/>In this dark age we fight,<br/>And rest in oneness with Him.<br/>',NULL,420613,4);
+INSERT INTO stanza VALUES('BF569','4','There is Solomon’s bed, sixty mighty men surround it<br/>Of the mighty men of Israel.<br/>',NULL,420614,5);
 INSERT INTO stanza VALUES('BF570','1','And afterward I will pour out My Spirit upon all flesh,<br/>And afterward I will pour out My Spirit upon all flesh,<br/>',NULL,420616,1);
 INSERT INTO stanza VALUES('BF570','2','Your sons and your daughters shall prophesy;<br/>Your sons and your daughters shall prophesy;<br/>',NULL,420617,2);
 INSERT INTO stanza VALUES('BF570','chorus','Your old men shall dream dreams, dreams;<br/>Your young men shall see visions, visions,<br/>Shall see visions.<br/>',NULL,420618,3);
@@ -117197,6 +117197,7 @@ INSERT INTO stanza VALUES('BF702','3','Toward the east, this flow is toward the 
 INSERT INTO stanza VALUES('BF702','4','A golden girdle is upon His breast and<br/>It means His judgment is in love.<br/>It’s not for me, it is all for the Body,<br/>This river flows back to the house.<br/>',NULL,434970,5);
 INSERT INTO stanza VALUES('BF577','2','So shall they put My name<br/>Upon the children of Israel,<br/>That I Myself may bless them,<br/>That I Myself may bless them.<br/>',NULL,434971,2);
 INSERT INTO stanza VALUES('BF598','end-note','(Repeat stanza 1)<br/>',NULL,434972,2);
+INSERT INTO stanza VALUES('BF569','end-note','(Repeat stanza 1)<br/>',NULL,434973,2);
 CREATE TABLE IF NOT EXISTS "link"
 (
 	"id" INTEGER NOT NULL,
