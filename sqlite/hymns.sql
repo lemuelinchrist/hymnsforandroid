@@ -107900,7 +107900,7 @@ INSERT INTO stanza VALUES('BF568','2','Let me at Thy throne of mercy<br/>Find a 
 INSERT INTO stanza VALUES('BF568','3','Trusting only in Thy merit,<br/>Would I seek Thy face;<br/>Heal my wounded, broken spirit,<br/>Save me by Thy grace.<br/>',NULL,420609,4);
 INSERT INTO stanza VALUES('BF568','4','Thou the spring of all my comfort,<br/>More than life to me;<br/>Whom have I on earth beside Thee?<br/>Whom in heaven but Thee?<br/>',NULL,420610,5);
 INSERT INTO stanza VALUES('BF569','1','There is Solomon’s bed,<br/>Sixty mighty men surround it<br/>Of the mighty men of Israel<br/>',NULL,420611,1);
-INSERT INTO stanza VALUES('BF569','2','All of them wield the sword, and are expert in war,<br/>All of them wield the sword, and are expert in war,<br/>Each man has His sword at His thigh, because of the night alarms<br/>',NULL,420612,3);
+INSERT INTO stanza VALUES('BF569','2','All of them wield the sword, and are expert in war,<br/>All of them wield the sword, and are expert in war,<br/>Each man has his sword at his thigh, because of the night alarms<br/>',NULL,420612,3);
 INSERT INTO stanza VALUES('BF569','3','In a union of love with Christ,<br/>His lover fights to keep Him at rest,<br/>Keep Him at rest<br/>Christ as the Spirit and the Word<br/>Equips us with a sword<br/>The instant word to defeat<br/>And slay the enemy<br/>In this dark age we fight,<br/>And rest in oneness with Him.<br/>',NULL,420613,4);
 INSERT INTO stanza VALUES('BF569','4','There is Solomon’s bed, sixty mighty men surround it<br/>Of the mighty men of Israel.<br/>',NULL,420614,5);
 INSERT INTO stanza VALUES('BF570','1','And afterward I will pour out My Spirit upon all flesh,<br/>And afterward I will pour out My Spirit upon all flesh,<br/>',NULL,420616,1);
