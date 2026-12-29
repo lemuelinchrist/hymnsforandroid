@@ -46,8 +46,9 @@ def triplets(notes):
     return out
 
 
-def retime(xml, plan, show=False):
-    """write the triplet notes of a voice's bar as a triplet (<tuplet>, eighths and quarters) and add the ties"""
+def retime(xml, plan, show=False, tied_in=False):
+    """write the triplet notes of a voice's bar as a triplet (<tuplet>, eighths and quarters) and add the ties (tied_in: the voice's
+    last note of the bar before is tied to this bar's first)"""
     plan = [q for q in plan if q[0] != 'r']   # (rests are not retimed: no rest inside a triplet)
     parts = re.split(r'(<note\b[^>]*/>)', xml)
     notes = [k for k in range(1, len(parts), 2)]
@@ -57,13 +58,18 @@ def retime(xml, plan, show=False):
         if u: e = re.sub(r' dots="1"', '', re.sub(r'dur="\d+"', 'dur="%d"' % (8 if u == 1 else 4), e))
         parts[k] = e
     for i, (k, (name, tk, u, tie, g)) in enumerate(zip(notes, plan)):
-        if tie and i + 1 < len(notes):
-            parts[k] = parts[k].replace('/>', ' tie="i"/>'); nk = notes[i + 1]; parts[nk] = parts[nk].replace('/>', ' tie="t"/>')
+        before = plan[i - 1][3] if i else tied_in
+        if tie or before: parts[k] = parts[k].replace('/>', ' tie="%s"/>' % ('m' if tie and before else 'i' if tie else 't'))
     for i, (k, (name, tk, u, tie, g)) in enumerate(zip(notes, plan)):
         if g is None: continue
         if i == 0 or plan[i - 1][4] != g: parts[k] = '<tuplet num="3" numbase="2" num.visible="%s" bracket.visible="false">' % ('true' if show else 'false') + parts[k]
         if i + 1 == len(plan) or plan[i + 1][4] != g: parts[k] = parts[k] + '</tuplet>'
     return ''.join(parts)
+
+
+def tied(table, bi):
+    """whether a voice's last note of the bar before is tied over the barline"""
+    return bool(bi and table[bi - 1][-1][3])
 
 
 class P(int):
@@ -120,9 +126,9 @@ def build(HYMN, write):
     ids = [100]; ms = list(re.finditer(r'<measure\b.*?</measure>', x, re.S)); out = []; last = 0
     for bi, mm in enumerate(ms):
         m = mm.group(0); b = bars[bi]; acc1, acc2 = {}, {}
-        alto = retime(A.layer_xml(b, vs['A'], balts[bi], kind, ids, acc1), triplets(ALTO[bi]), not any(t[2] for t in TENOR[bi]))   # (the alto's own 3 where the tenor has no triplet: C255)
-        ten = retime(A.layer_xml(b, vs['T'], balts[bi], kind, ids, acc2), triplets(TENOR[bi]), True)   # the 3 once, over the lower staff
-        bas = retime(A.layer_xml(b, vs['B'], balts[bi], kind, ids, dict()), triplets(BASS[bi]))
+        alto = retime(A.layer_xml(b, vs['A'], balts[bi], kind, ids, acc1), triplets(ALTO[bi]), not any(t[2] for t in TENOR[bi]), tied(ALTO, bi))   # (the alto's own 3 where the tenor has no triplet: C255)
+        ten = retime(A.layer_xml(b, vs['T'], balts[bi], kind, ids, acc2), triplets(TENOR[bi]), True, tied(TENOR, bi))   # the 3 once, over the lower staff
+        bas = retime(A.layer_xml(b, vs['B'], balts[bi], kind, ids, dict()), triplets(BASS[bi]), tied_in=tied(BASS, bi))
         if not vs['T']: ten = ten.replace('<rest', '<space')   # a page with no tenor at all (E1357): no rest signs for a voice it lacks
         m = re.sub(r'(<staff n="1">.*?</layer>)', lambda g: g.group(1) + '\n<layer n="2">' + alto + '</layer>', m, count=1, flags=re.S)
         m = m.replace('</staff>', '</staff>\n<staff n="2"><layer n="1">' + ten + '</layer><layer n="2">' + bas + '</layer></staff>', 1)

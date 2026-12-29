@@ -809,3 +809,20 @@ after the deploy workflow, which runs from a separate session.
 - The first note of a chorus on a downbeat gets its chord even when it is the chord already sounding (found by the reader, C273): without
   one the 副 box sits where that chord should be and the next chord reads as pushed aside. The drafter leaves a repeated chord out, so
   add it by hand in `polished.tsv` and `medium/` (done on C67, C137, C212, C253, C255, C273, C293, C463, C691, C734).
+
+## 48. Fifteen more from the printed hymnal: C319 to C409, and E1359, E1356, E501 (2026-12-29)
+
+- All melodies are the page's note for note. No sheet is higher than its page.
+- Pages 339, 377 and 382 are the tunes of the English sheets their hymns show (E1359, E1356, E501), so the voices went on those.
+- E501 was set aside (section 30) because the English book prints another tune for 501 (now E501_a1). Page 382 prints E501's own
+  tune, so E501 has voices now; C413 and E1403 took them with `copy_voices.py`.
+- C347's sheet writes the hymn in double note values, two bars to the page's one: its voices file is written as printed and halves it.
+  The page also drops the last line an octave; the reader chose the page, so the melody (and alto) of bars 27-30 were lowered.
+- A tie over a barline ('~' on a bar's last note) is now written; before, only ties inside a bar were (E1357 bar 11 had lost one).
+- A sheet whose meter changes (C385) gets Medium from `medium_segments.py`, not `medium_draft.py`.
+- `medium_draft.py` leaves out the repeated chord at a chorus's downbeat too (C353): check `medium/` for it after drafting.
+- The reader reviews one sheet per tune: leave the sheets that took its voices out of the reviewer and give them the same corrections.
+- A fermata that should be held: `<identifier type="requiredFermata">3</identifier>` on the sheet (C385: the held quarter sounds
+  three beats, one 2/4 bar more).
+- The fermata line and the tempo are set by hand in the sheet: after rebuilding a sheet from its copy before the voices
+  (`git show`), put them back.

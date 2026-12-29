@@ -189,7 +189,7 @@
 <note xml:id="n43" pname="a" oct="4" dur="4" dots="1">
 <verse n="1"><syl eol="1">part.</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v196" dur="8" pname="f" oct="4" accid.ges="s"/><note xml:id="v197" dur="8" pname="f" oct="4" accid.ges="s"/><note xml:id="v198" dur="8" pname="d" oct="4"/><note xml:id="v199" dur="4" dots="1" pname="f" oct="4" accid.ges="s"/></layer></staff>
+<layer n="2"><note xml:id="v196" dur="8" pname="f" oct="4" accid.ges="s"/><note xml:id="v197" dur="8" pname="f" oct="4" accid.ges="s"/><note xml:id="v198" dur="8" pname="d" oct="4"/><note xml:id="v199" dur="4" dots="1" pname="f" oct="4" accid.ges="s" tie="i"/></layer></staff>
 <staff n="2"><layer n="1"><space xml:id="v200" dur="2" dots="1"/></layer><layer n="2"><note xml:id="v201" dur="8" pname="d" oct="2"/><note xml:id="v202" dur="8" pname="a" oct="2"/><note xml:id="v203" dur="8" pname="d" oct="3"/><note xml:id="v204" dur="4" dots="1" pname="f" oct="3" accid.ges="s"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">D</harm>
 <slur startid="#n43" endid="#n45"/>
@@ -202,7 +202,7 @@
 <note xml:id="n46" pname="f" oct="4" dur="8">
 <verse n="1"><syl>What</syl></verse></note>
 </layer>
-<layer n="2"><note xml:id="v205" dur="4" dots="1" pname="f" oct="4" accid.ges="s" tie="i"/><note xml:id="v206" dur="4" pname="f" oct="4" accid.ges="s" tie="t"/><note xml:id="v207" dur="8" pname="f" oct="4" accid.ges="s"/></layer></staff>
+<layer n="2"><note xml:id="v205" dur="4" dots="1" pname="f" oct="4" accid.ges="s" tie="m"/><note xml:id="v206" dur="4" pname="f" oct="4" accid.ges="s" tie="t"/><note xml:id="v207" dur="8" pname="f" oct="4" accid.ges="s"/></layer></staff>
 <staff n="2"><layer n="1"><space xml:id="v208" dur="2" dots="1"/></layer><layer n="2"><note xml:id="v209" dur="8" pname="d" oct="2"/><note xml:id="v210" dur="8" pname="a" oct="2"/><note xml:id="v211" dur="8" pname="d" oct="3"/><note xml:id="v212" dur="8" pname="f" oct="3" accid.ges="s"/><rest xml:id="v213" dur="4"/></layer></staff>
 <harm type="medium" staff="1" tstamp="1" place="above">D</harm>
 <tie startid="#n44" endid="#n45"/>
