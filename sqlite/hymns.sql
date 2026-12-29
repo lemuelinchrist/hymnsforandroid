@@ -2,7 +2,7 @@ PRAGMA foreign_keys=OFF;
 BEGIN TRANSACTION;
 CREATE TABLE SEQUENCE (SEQ_NAME VARCHAR(50) NOT NULL, SEQ_COUNT NUMBER(19), PRIMARY KEY (SEQ_NAME));
 INSERT INTO SEQUENCE VALUES('SEQ_GEN',X'3530');
-INSERT INTO SEQUENCE VALUES('stanza',434971);
+INSERT INTO SEQUENCE VALUES('stanza',434972);
 INSERT INTO SEQUENCE VALUES('link',186200);
 INSERT INTO SEQUENCE VALUES('related',X'36323439');
 CREATE TABLE IF NOT EXISTS "hymns" (
@@ -16822,7 +16822,7 @@ INSERT INTO hymns VALUES('BF594',NULL,NULL,NULL,'Jesus answered and said to him,
 INSERT INTO hymns VALUES('BF595','Melody of Lilies','Melody of Lilies','So draw me to You.','Lord, I don’t want','BF','Db Major','Consecration',NULL,'595',NULL,'4/4','1554532115611554',NULL,NULL,NULL,NULL,'Lord, I don’t want to love the world');
 INSERT INTO hymns VALUES('BF596','Melody of Lilies','Melody of Lilies','This world is full of darkness,','Lord, I turn my heart.','BF','E Major','Consecration',NULL,'596',NULL,'4/4','6565375151334315',NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF597','Melody of Lilies','Melody of Lilies','I want to see You','Lord, I want to know You','BF','G Major','Longings',NULL,'597',NULL,'4/4','5554433346556554',NULL,NULL,NULL,NULL,NULL);
-INSERT INTO hymns VALUES('BF598',NULL,NULL,NULL,'Oh we will praise!','BF','A Major','Praise of the Lord',NULL,'598',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);
+INSERT INTO hymns VALUES('BF598',NULL,NULL,NULL,'Oh we will praise!','BF','A Major','Praise of the Lord',NULL,'598',NULL,'4/4','5651121332232171',NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF599','Living Stream Ministry','Melody of Lilies',NULL,'As partners of Christ fighting for God’s interest','BF','C Major','Ministry Outlines and Excerpts',NULL,'599',NULL,'4/4','1333211123433322',NULL,NULL,NULL,NULL,'Partners of Christ');
 INSERT INTO hymns VALUES('BF600',NULL,NULL,NULL,'The Spirit is the processed,','BF','C Major','Ministry Outlines and Excerpts',NULL,'600',NULL,NULL,NULL,NULL,NULL,NULL,NULL,'The Definition of the Spirit');
 INSERT INTO hymns VALUES('BF601','Living Stream Ministry','Melody of Lilies',NULL,'God proceeds step by step','BF','C Major','Ministry Outlines and Excerpts',NULL,'601',NULL,'4/4','1345323433456221',NULL,NULL,NULL,NULL,'The Highest Point');
@@ -108022,7 +108022,7 @@ INSERT INTO stanza VALUES('BF597','1','Lord, I want to know You<br/>In a deep su
 INSERT INTO stanza VALUES('BF597','chorus','I want to see You<br/>And enjoy You, Lord,<br/>Partake of Your divine nature,<br/>Everyday.<br/>So constitute me with Christ,<br/>Fill me with Spirit, love,<br/>And light,<br/>To express You<br/>On earth today.<br/>',NULL,420735,2);
 INSERT INTO stanza VALUES('BF597','2','It is God’s good pleasure,<br/>The desire of His heart,<br/>That we would express Him<br/>By the life that He imparts.<br/>You are my Creator,<br/>You’re the sovereign One, I AM,<br/>Triune God dispensing<br/>Your divine life into man.<br/>Carry out Your plan,<br/>Carry out Your plan,<br/>Your eternal plan,<br/>Your eternal plan.<br/>',NULL,420736,3);
 INSERT INTO stanza VALUES('BF598','1','Oh we will praise!<br/>Oh we will praise!<br/>Oh we will always praise the Lord!<br/>',NULL,420737,1);
-INSERT INTO stanza VALUES('BF598','2','John saw the number of the redeemed ones,<br/>Those who were praising the Lord.<br/>Some were singing, some were praying,<br/>But they all were praising the Lord!<br/>',NULL,420738,2);
+INSERT INTO stanza VALUES('BF598','2','John saw the number of the redeemed ones,<br/>Those who were praising the Lord.<br/>Some were singing, some were praying,<br/>But they all were praising the Lord!<br/>',NULL,420738,3);
 INSERT INTO stanza VALUES('BF599','1','As partners of Christ fighting for God’s interest<br/>We need to have faith in God’s word,<br/>Honor God by believing in Him,<br/>Honor God by believing in Him,<br/>See a vision of the all-inclusive Christ,<br/>The all-inclusive Christ typified by the good, good land<br/>Conquer the Satanic chaos, and triumph,<br/>And triumph in the divine economy.<br/>',NULL,420739,1);
 INSERT INTO stanza VALUES('BF600','1','The Spirit is the processed,<br/>Compound, all-inclusive, life-giving,<br/>Indwelling, sevenfold intensified,<br/>Consummated Spirit<br/>As the ultimate consummation of the<br/>Processed Triune God<br/>To be the eternal portion<br/>Of His chosen, redeemed, regenerated,<br/>Sanctified, transformed, and glorified<br/>Tripartite people<br/>As their life, life supply, and everything.<br/>',NULL,420740,1);
 INSERT INTO stanza VALUES('BF601','1','God proceeds step by step<br/>To make a chosen one of God,<br/>A person who is regenerated,<br/>Sanctified, renewed,<br/>Transformed, conformed<br/>To the image of the<br/>Firstborn Son of<br/>God, and even glorified by God.<br/>In this way, we go up,<br/>Level by level<br/>Until we reach<br/>The highest point,<br/>Where we become the same.<br/>',NULL,420741,1);
@@ -117196,6 +117196,7 @@ INSERT INTO stanza VALUES('BF702','2','Lord, I confess, I’m always compensatin
 INSERT INTO stanza VALUES('BF702','3','Toward the east, this flow is toward the glory,<br/>Preeminent within our lives.<br/>Out of the op’ning and the consecration<br/>Shall flow a stream to irrigate the land.<br/>',NULL,434969,4);
 INSERT INTO stanza VALUES('BF702','4','A golden girdle is upon His breast and<br/>It means His judgment is in love.<br/>It’s not for me, it is all for the Body,<br/>This river flows back to the house.<br/>',NULL,434970,5);
 INSERT INTO stanza VALUES('BF577','2','So shall they put My name<br/>Upon the children of Israel,<br/>That I Myself may bless them,<br/>That I Myself may bless them.<br/>',NULL,434971,2);
+INSERT INTO stanza VALUES('BF598','end-note','(Repeat stanza 1)<br/>',NULL,434972,2);
 CREATE TABLE IF NOT EXISTS "link"
 (
 	"id" INTEGER NOT NULL,
