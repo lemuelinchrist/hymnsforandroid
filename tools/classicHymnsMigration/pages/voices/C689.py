@@ -1,0 +1,5 @@
+# C689, from the printed Chinese hymnal (photo 2026-12-29). Page and sheet in D; the sheet writes the repeat out.
+SHIFT = 0
+ALTO = [bar('D4'), bar('D4/2 D4'), bar('E4/2 E4'), bar('A4 A4 G4'), bar('F#4/2 G4/.5 E4/.5'), bar('D4 D4 D4'), bar('F#4 G4 G4'), bar('F#4 E4 C#4'), bar('D4/2 D4'), bar('D4/2 D4'), bar('E4/2 E4'), bar('A4 A4 G4'), bar('F#4/2 G4/.5 E4/.5'), bar('D4 D4 D4'), bar('F#4 G4 G4'), bar('F#4 E4 C#4'), bar('D4/2')]
+TENOR = [bar('A3/.5 G3/.5'), bar('F#3/2 D4'), bar('C#4/2 B3'), bar('A3 D4 D4'), bar('D4/2 D4/.5 A3/.5'), bar('A3 A3 G3'), bar('D4 D4 A3'), bar('A3 A3 A3'), bar('A3/2 A3/.5 G3/.5'), bar('F#3/2 D4'), bar('C#4/2 B3'), bar('A3 D4 D4'), bar('D4/2 D4/.5 A3/.5'), bar('A3 A3 G3'), bar('D4 D4 A3'), bar('A3 A3 A3'), bar('A3/2')]
+BASS = [bar('D3'), bar('D3/2 B2'), bar('A2 A3 G3'), bar('F#3 F#3 G3'), bar('D3/2 G3/.5 G3/.5'), bar('F#3 F#3 G3'), bar('D3 G3 E3'), bar('D3 C#3 A2'), bar('D3/2 D3'), bar('D3/2 B2'), bar('A2 A3 G3'), bar('F#3 F#3 G3'), bar('D3/2 G3/.5 G3/.5'), bar('F#3 F#3 G3'), bar('D3 G3 E3'), bar('D3 C#3 A2'), bar('D3/2')]

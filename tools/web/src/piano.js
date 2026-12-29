@@ -107,7 +107,8 @@ function accidOf(note) {
 }
 
 // Every note gets its sounding accidental written out (accid.ges, not drawn) where the key signature or an accidental earlier in
-// the bar gives it. Verovio's transposing (6.3) ignores the key signature: in D major an F with no accidental of its own came out
+// the bar gives it. An accidental carries along its own layer only, as Verovio plays it: carried across the staff's layers it
+// reached notes of the other voice that come earlier in the bar, which then sounded wrong in another key. Verovio's transposing (6.3) ignores the key signature: in D major an F with no accidental of its own came out
 // a semitone up as G♭, not G, and played so (2026-11-27). Run on the sheet before it is transposed. Returns the number of notes set.
 export function spellOut(doc) {
   let fifths = 0, ka = keyAlter(0), state = {}, set = 0;
@@ -120,7 +121,8 @@ export function spellOut(doc) {
     else if (name === 'note') {
       const pname = e.getAttribute('pname'), oct = e.getAttribute('oct');
       if (!pname || !(pname in ka)) continue;
-      const staff = e.closest ? e.closest('staff') : null, key = (staff ? staff.getAttribute('n') || '1' : '1') + pname + oct, acc = accidOf(e);
+      const up = (tag) => { const a = e.closest ? e.closest(tag) : null; return a ? a.getAttribute('n') || '1' : '1'; };
+      const key = up('staff') + '.' + up('layer') + pname + oct, acc = accidOf(e);
       if (acc.written != null) { state[key] = acc.written; continue; }
       if (acc.sounding != null) continue;
       const alter = key in state ? state[key] : ka[pname];
@@ -161,7 +163,7 @@ function readBars(doc) {
   const voiced = isVoiced(doc);
   const measure = (m) => {
     const per = 16 / unit, nominal = Math.round(count * per), ka = keyAlter(fifths);
-    let state = {};   // the accidentals written so far in the bar, per staff
+    let state = {};   // the accidentals written so far in the bar, per layer
     const bar = {el: m, g, unit, count, fifths, nominal, beat: unit === 8 && count % 3 === 0 ? 6 : Math.max(1, Math.round(per)), notes: [], harms: [], tempos: []};
     const par = m.parentNode;
     bar.ending = par && par.localName === 'ending' ? parseInt(par.getAttribute('n') || '1', 10) || 1 : 0;   // which ending the bar is in
@@ -179,8 +181,9 @@ function readBars(doc) {
           const d = 16 / parseInt(c.getAttribute('dur') || '4', 10) * (2 - Math.pow(0.5, parseInt(c.getAttribute('dots') || '0', 10))) * factor;
           if (name === 'note') {
             const pname = c.getAttribute('pname'), oct = parseInt(c.getAttribute('oct'), 10), key = pname + oct, acc = accidOf(c);
-            const alter = acc.sounding != null ? acc.sounding : acc.written != null ? acc.written : key in state ? state[key] : ka[pname];
-            if (acc.written != null) state[key] = acc.written;
+            const carried = layerN + key;
+            const alter = acc.sounding != null ? acc.sounding : acc.written != null ? acc.written : carried in state ? state[carried] : ka[pname];
+            if (acc.written != null) state[carried] = acc.written;
             const tie = c.getAttribute('tie') || '';
             into.push({el: c, g: g + at, d, p: 12 * (oct + 1) + STEP[pname] + alter, alter, written: acc.written != null, key, pname, layer: layerN,
               tiedTo: tiedTo.has(xmlId(c)) || tie === 'm' || tie === 't'});

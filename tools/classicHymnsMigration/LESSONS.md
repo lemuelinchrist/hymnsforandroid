@@ -826,3 +826,35 @@ after the deploy workflow, which runs from a separate session.
   three beats, one 2/4 bar more).
 - The fermata line and the tempo are set by hand in the sheet: after rebuilding a sheet from its copy before the voices
   (`git show`), put them back.
+
+## 49. The last pages of the printed Chinese hymnal (2026-12-29)
+
+- Voiced: C430 to C1002, and E1353 and BF69 (pages 476 and 773). C198, C444, C632 and C761 took their tune-mates' voices.
+- C485 and C651 were completed from new photos of both pages.
+- A voices file must cover the melody only up to its last note in the last bar: no rest after it.
+- C512: bar 9's pickup was two plain eighths; dotted as printed, before the voices were added.
+- C526 bar 13: the flat sign in the bass is read as a G-flat walking down (the note sits on the A line).
+- C617 bar 2: the page prints no lower notes under two beats; the note before is held. C620 has up to five parts.
+- A hymn's sheet is **not** always its `parent_hymn`'s. When its tune code differs from the parent's, the app skips the
+  parent and opens a sheet with the same code (`find_sheet_by_tune` in `tools/web/build.py`, `HymnsDao.findSheetByTune`):
+  C44 opens E187, C78 and C616 E198, C333 E928, C417 C413, C465 E436. All are the printed tunes. Before saying a hymn
+  shows the wrong tune or lacks voices, take its sheet from the built web data (`sheetId` in `tools/web/dist/hymns/`).
+- C44, C78, C333, C417, C465 and C616 then got sheets of their own from the printed pages (`pages/new_sheet.py`: melody from
+  the voices file, words from the old `sheetLyrics` overlay). The pages differ from the English sheets: C333 is in 6/4 with the
+  chorus barred a beat earlier, C465's second half runs its phrases in another order, C78 and C616 end a bar sooner, C417 has
+  broken chords in the tenor.
+
+## 50. Voices for other books' sheets of a voiced tune (2026-12-29)
+
+- 43 sheets (CS, NS, CH, BF) took the voices of a voiced sheet with `copy_voices.py --keep-chords`: their own chords stay as
+  Medium, so the default view does not change; Original shows the donor's voices and chords. Their Hard chords are gone (a
+  sheet with voices has Original, Medium and Easy).
+- `--differ N`: a bar whose melody differs by a passing note (CS246, CS742, CS808, CS811, CS513, CS613, CS626, NS1018). Look at
+  the bar: no voice above the tune, and in a unison passage the alto must follow the new note (CS613 and CS626 bar 10).
+- A bare fifth gets a major name from the voices: in a minor tune check it (CS613, CS626: F to Fm).
+- Searching only the donors with a `pages/voices` file missed NS12 (C305 has copied voices): search every voiced sheet.
+- The same day, 39 more (33 CS, 4 CH, 2 NS) took voices from any voiced sheet of their tune that fits note for note, English
+  donors in the same key first.
+- A review the same day found: `copy_voices.py` dropped a tie when it joined a repeated note (C205, CH66, CS410, CS423; fixed),
+  an accidental carried across layers when the viewer changed the key (C273 bar 5, C283 bar 19; `spellOut` and `readBars` in
+  `piano.js` carry it along its own layer now), and D flats over an A chord in NS235 and E1222 (written C sharp now).
