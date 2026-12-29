@@ -107966,9 +107966,9 @@ INSERT INTO stanza VALUES('BF532','5','He will drink from the brook by the way<b
 INSERT INTO stanza VALUES('BF532','6','He will drink<br/>From the brook<br/>Lift up His head<br/>Lift up His head<br/>',NULL,420679,6);
 INSERT INTO stanza VALUES('BF533','1','In nothing be anxious, but in everything,<br/>By prayer and petition with thanksgiving,<br/>Let your requests be made known to God.<br/>Let your requests be made known to God.<br/>',NULL,420680,1);
 INSERT INTO stanza VALUES('BF533','2','And the peace of God which surpasses understanding<br/>Will guard your hearts and your thoughts in Christ Jesus<br/>And the peace of God which surpasses understanding<br/>Will guard your hearts and your thoughts in Christ.<br/>',NULL,420681,2);
-INSERT INTO stanza VALUES('BF534','1','To open their eyes,<br/>to turn them from darkness to light<br/>from the authority of Satan to God,<br/>',NULL,420682,1);
-INSERT INTO stanza VALUES('BF534','2','To open their eyes,<br/>to turn them from darkness to light<br/>from the authority of Satan to God,<br/>',NULL,420683,2);
-INSERT INTO stanza VALUES('BF534','3','that they may receive forgiveness of sins<br/>and inheritance among those<br/>who have been sanctified by faith in Me.<br/>Therefore, King Agrippa,<br/>I was not disobedient to the heavenly vision<br/>',NULL,420684,3);
+INSERT INTO stanza VALUES('BF534','1','To open their eyes,<br/>To turn them from darkness to light<br/>From the authority of Satan to God,<br/>',NULL,420682,1);
+INSERT INTO stanza VALUES('BF534','2','To open their eyes,<br/>To turn them from darkness to light<br/>From the authority of Satan to God,<br/>',NULL,420683,2);
+INSERT INTO stanza VALUES('BF534','3','That they may receive forgiveness of sins<br/>And inheritance among those<br/>Who have been sanctified by faith in Me.<br/>Therefore, King Agrippa,<br/>I was not disobedient to the heavenly vision<br/>',NULL,420684,3);
 INSERT INTO stanza VALUES('BF536','1','O Lord, You have been<br/>O Lord, You have been<br/>our dwelling place<br/>our dwelling place<br/>In all generations<br/>In all generations<br/>',NULL,420685,1);
 INSERT INTO stanza VALUES('BF536','2','For You have made Jehovah,<br/>who is my refuge,<br/>Even the Most High,<br/>Your habitation<br/>',NULL,420686,2);
 INSERT INTO stanza VALUES('BF536','3','For You have made Jehovah,<br/>who is my refuge,<br/>Even the Most High,<br/>Your habitation<br/>',NULL,420687,3);
