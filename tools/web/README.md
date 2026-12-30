@@ -71,13 +71,13 @@ chords are never swapped for another (iii, ♭VII or a secondary dominant is oft
 slot's first beat counts most; the chord that goes on from before wins a tie), so a chord written on the last beat of a bar
 that carries into the next moves to the next bar's first beat. One exception, anywhere in the hymn: **V to I**, when the I comes
 on a slot's first beat (or is the hymn's last chord), keeps its V on the V's own beat (the classic hymns' cadence, and an easy
-change to strum); not an I V I inside one bar (a neighbour, not a cadence) unless the first I has the fifth in the bass (`C/G G C`), and at most one chord more than the bar's slots allow
+change to strum); not an I V I inside one bar (a neighbour, not a cadence) unless the first I has the fifth in the bass (`C/G G C`, where V takes the `I/5`'s beat), and at most one chord more than the bar's slots allow
 (where two would crowd a bar, the V that ends a phrase wins). A major **II or II7 to V** half cadence (2026-12-30, e.g. `G → C` in F major) is kept the same way when V lands on a slot's first beat: after a cadential `V/5` in the same bar (`C/G → G → C`), `II(7)` takes `V/5`'s beat so Easy shows `II(7) | V`; otherwise `II(7)` stays on its own beat (only when it starts on a beat, or a quarter in 3/2 and 4/2; skipping intra-bar `V II(7) V` neighbours). A **2-5-1 or 4-5-1** of the home key (a chord on the 2nd or
 4th degree, then V or V7, then I) whose three chords start on beats stays whole, each on its beat (2026-12-28: with a chord a half bar one of the three
-was often lost), with the same limit on a bar, and not where the I is an anticipation. Every chord is on a beat (in 3/2 and 4/2 that V may be on a quarter), and the hymn ends on its last chord. No
+was often lost), with the same limit on a bar, when the I lands on a slot's first beat or is the hymn's last chord. In a full 4/4 bar whose only Easy chord falls on beat 3 (beat 1 holding the bar before), that chord moves to **beat 1** when beats 1–2 don't clash (2026-12-30: cadential 6/4 on beat 1, Medium already starts on that chord, or beats 1–2 melody notes are chord tones or gentle 6th/9th colours). Every chord is on a beat (in 3/2 and 4/2 that V may be on a quarter), and the hymn ends on its last chord. No
 chord is added that Medium does not have.
 `node tools/web/tests/simplify.mjs E12 E1` shows sheets bar by bar (Original/Medium chords, Medium, Easy); `--stats` the
-chords a bar per level over all English sheets (2026-12-30: Medium 1.79, Easy 1.27). The **guitar sheet** opens on Easy
+chords a bar per level over all English sheets (2026-12-30: Medium 1.79, Easy 1.25). The **guitar sheet** opens on Easy
 (Medium can be chosen and is kept for the guitar apart from the piano's level); what plays is the Medium chords at every level.
 
 ## The sheet toolbar

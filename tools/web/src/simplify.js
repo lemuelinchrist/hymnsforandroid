@@ -22,14 +22,15 @@
 //            bar that goes on into the next (an anticipation: D, then A on beat 3 under the note that leads into the next bar)
 //            moves to the next bar's first beat. One exception: V to I, where the I comes on a slot's first beat (or is the
 //            hymn's last chord), keeps its V on the V's own beat, anywhere in the hymn (the classic hymns' cadence, an easy change
-//            to strum); not an I V I inside one bar, unless the first I has the fifth in the bass (C/G G C: a cadence), and one
-//            chord more than the slots at most. Every chord is on a beat (in 3/2 and 4/2 that V may be on a quarter), the hymn
-//            ends on its last chord, and no chord is added that the sheet does not have. A major II or II7 resolving to V on a slot
-//            start (a half cadence, e.g. G -> C in F) is kept the same way: when preceded by V/5 in the same bar (C/G -> G -> C),
-//            II(7) takes V/5's beat so Easy shows II(7) | V instead of V II(7) | V; otherwise II(7) stays on its own beat (not a
-//            V II(7) V neighbour in one bar). A 2-5-1 or 4-5-1 of the home key
-//            (a chord on the 2nd or 4th degree, then V or V7, then I) stays whole, each chord on its beat, where the sheet has
-//            the three on beats: with a chord a half bar one of them was often lost (C28: D G C read as G).
+//            to strum); not an I V I inside one bar, unless the first I has the fifth in the bass (C/G G C: a cadence, where V takes
+//            the I/5's beat), and one chord more than the slots at most. Every chord is on a beat (in 3/2 and 4/2 that V may be on a
+//            quarter), the hymn ends on its last chord, and no chord is added that the sheet does not have. A major II or II7 resolving
+//            to V on a slot start (a half cadence, e.g. G -> C in F) is kept the same way: when preceded by V/5 in the same bar
+//            (C/G -> G -> C), II(7) takes V/5's beat so Easy shows II(7) | V instead of V II(7) | V; otherwise II(7) stays on its own
+//            beat (not a V II(7) V neighbour in one bar). A 2-5-1 or 4-5-1 of the home key (a chord on the 2nd or 4th degree, then V
+//            or V7, then I landing on a slot start or the hymn's last chord) stays whole, each chord on its beat, where the sheet has
+//            the three on beats. In a full 4/4 bar whose only Easy chord is on beat 3, that chord pulls to beat 1 when beats 1-2 don't
+//            clash (cadential 6/4 on beat 1, Medium starts on that chord, or beats 1-2 melody notes are chord tones or soft 6th/9th).
 
 export const LEVELS = ['medium', 'easy'];
 
@@ -321,9 +322,11 @@ function easyBars(bars, flat, key, skip, out) {
     if (!arrives && !slotsOf(bars[ib]).some((s0) => Math.abs(start[ib] + s0 - one.from) < 1e-6)) continue;   // the I on a weak beat (the hymn's last chord is always an arrival)
     const pcOf = (s) => { const c = shapeOf(s); return c ? c.pc : null; };
     if (one.own ? pcOf(shownBefore(ib)) === v.pc : pcOf(shownAt(one.from)) !== one.pc || pcOf(shownAt(one.from - 1e-3)) === v.pc) continue;   // the slot chose another chord there, or the V is shown
-    const before = line[k - 1], sixFour = !!before && before.pc === key.tonic && before.bass === dom;   // I/5 V I
+    const before = line[k - 1], sixFour = !!before && before.pc === key.tonic && before.bass === dom && barAt(before.bassFrom) === vb;   // I/5 V I in the same bar
     if (ib === vb && !sixFour && shownAt(v.from - 1e-3) === one.out) continue;   // I V I in one bar: the V is a neighbour, not a cadence
-    const pq = bars[vb].unit === 2 ? 1 : pulseQ(bars[vb]), q = Math.floor((v.from - start[vb]) / pq + 1e-6) * pq, at = start[vb] + q;   // on its beat, where a guitar strums (a quarter where the beat is a half note: on the half it would come before the tune does)
+    const pq = bars[vb].unit === 2 ? 1 : pulseQ(bars[vb]);
+    const rawAt = sixFour ? before.bassFrom : v.from;
+    const q = Math.floor((rawAt - start[vb]) / pq + 1e-6) * pq, at = start[vb] + q;   // on its beat, where a guitar strums (a quarter where the beat is a half note: on the half it would come before the tune does)
     if (at >= one.from - 1e-6) continue;
     const saved = [chosen[vb], chosen[ib]];
     // the V from its beat up to the I, the I where it comes
@@ -385,8 +388,8 @@ function easyBars(bars, flat, key, skip, out) {
       return Math.abs(beats - Math.round(beats)) < 1e-6;
     };
     if (at.some((x) => x.j < 0) || !at.every(onBeat)) continue;
-    const next = seen[k + 1];
-    if (!onSlot(at[2].j, one.from) && (next ? next.from : end) > barEnd(at[2].j) + 1e-6) continue;
+    const arrives = k === seen.length - 1;
+    if (!arrives && !onSlot(at[2].j, one.from)) continue;
     const saved = chosen.slice(), written = [];
     at.forEach((x, i) => {
       if (x.c.own || !chosen[x.j]) return;   // it shows chords of its own
@@ -398,6 +401,33 @@ function easyBars(bars, flat, key, skip, out) {
       written.push(x.j);
     });
     if (written.some((j) => changes(j) > cap(j))) for (let j = at[0].j; j <= at[2].j; j++) chosen[j] = saved[j];
+  }
+  for (let j = 0; j < chosen.length; j++) if (chosen[j]) chosen[j] = chosen[j].filter((x, i, r) => (i === 0 ? shownBefore(j) !== x[1] : x[1] !== r[i - 1][1]));
+
+  // Pull lone beat-3 chords in full 4/4 bars to beat 1 (2026-12-30): in a sparse bar where beat 1 just holds the bar before
+  // and beat 3 is the bar's only Easy chord, changing on beat 1 is more natural to strum when beats 1-2 don't clash:
+  //   - Tier 1: beat 1 in Medium is a cadential 6/4 over this chord's root (B♭/F -> F in E634_a1 b15), Medium already starts
+  //             the bar on this chord (G/B -> C -> G in E134 b4), or every beat 1-2 melody note is a chord tone.
+  //   - Tier 2: every beat 1-2 melody note is a chord tone or a gentle 6th/9th colour (C -> B♭ over E♭ in E634_a1 b6; on minor
+  //             triads, 9th only, not major 6th).
+  for (let i = 1; i < bars.length; i++) {
+    const b = bars[i], res = chosen[i];
+    if (!res || res.length !== 1 || Math.abs(res[0][0] - 2) > 1e-6) continue;
+    if (b.unit !== 4 || b.count !== 4 || b.len < 4 - 1e-6) continue;
+    const ch = res[0][1], c = shapeOf(ch);
+    if (!c) continue;
+    const t = tones(c);
+    const med1 = b.chords.find(([tt]) => Math.abs(tt - 1) < 1e-6);
+    const m1 = med1 ? shapeOf(med1[1]) : null;
+    const isCad64 = !!m1 && m1.bass === c.pc && ((m1.pc - c.pc + 12) % 12 === 5);
+    const sameMed1 = !!m1 && m1.pc === c.pc;
+    const firstNotes = melodyEvents(b).filter((e) => e.onset < 3 - 1e-6);
+    const softOk = firstNotes.length > 0 && firstNotes.every((n) => {
+      if (t.includes(n.pc)) return true;
+      const iv = ((n.pc - c.pc) % 12 + 12) % 12;
+      return iv === 2 || (c.type !== 'm' && iv === 9);
+    });
+    if (isCad64 || sameMed1 || softOk) chosen[i] = [[0, ch]];
   }
   for (let j = 0; j < chosen.length; j++) if (chosen[j]) chosen[j] = chosen[j].filter((x, i, r) => (i === 0 ? shownBefore(j) !== x[1] : x[1] !== r[i - 1][1]));
 

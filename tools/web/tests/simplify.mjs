@@ -98,6 +98,29 @@ if (!args.length) {   // the rules that broke once
     tune(4, 4, [[1, 'G'], [2, 'D7'], [3, 'G']], [[1, 1, 7], [2, 1, 6], [3, 2, 7]]),
     bar(['Em'], 4),
   ]), 'C|G|Em');
+  // I/5 V I in one bar puts V on beat 1 (E134 bar 16: C/G G7 C -> 1:G7 3:C)
+  const e134end = [C(), tune(4, 4, [[1, 'C/G'], [2, 'G7'], [3, 'C']], [[1, 1, 4], [2, 1, 2], [3, 2, 0]])];
+  eq('I/5 V I puts V on beat 1', (simplifyBars(e134end, 'easy')[1] || e134end[1].chords).map((x) => x.join(' ')), '1 G7|3 C');
+  // 2-5-1 does not rescue a weak-beat passing I (E134 bar 7: G/D D7/C G/B C -> 1:D7 3:G)
+  eq('2-5-1 ignores weak-beat passing I', shown([
+    C(),
+    tune(4, 4, [[1, 'G/D'], [2, 'D7/C'], [3, 'G/B'], [4, 'C']], [[1, 1, 11], [2, 1, 9], [3, 1, 2], [4, 1, 0]]),
+    tune(4, 4, [[1, 'G/D'], [2, 'D7'], [3, 'G']], [[1, 1, 11], [2, 1, 9], [3, 2, 7]]),
+  ]), 'C|D7 G|D7 G');
+  // lone beat-3 chord in 4/4 pulls to beat 1 on cadential 6/4 (E634_a1 bar 15) and soft 6th (E634_a1 bar 6)
+  const ebKey = (b) => Object.assign(b, {fifths: -3});
+  const e634 = [
+    tune(4, 4, [[1, 'A♭']], [[1, 4, 0]]),
+    tune(4, 4, [[3, 'E♭/G']], [[1, 2, 0], [3, 2, 10]]),
+    tune(4, 4, [[1, 'F']], [[1, 4, 9]]),
+  ].map(ebKey);
+  eq('lone beat-3 pulls to beat 1 on soft 6th', (simplifyBars(e634, 'easy')[1] || e634[1].chords).map((x) => x.join(' ')), '1 E♭');
+  const e634b15 = [
+    tune(4, 4, [[1, 'B♭']], [[1, 4, 10]]),
+    tune(4, 4, [[1, 'B♭/F'], [3, 'F'], [4, 'F7']], [[1, 2, 2], [3, 2, 0]]),
+    tune(4, 4, [[1, 'B♭']], [[1, 4, 10]]),
+  ].map(ebKey);
+  eq('lone beat-3 pulls to beat 1 on cadential 6/4', (simplifyBars(e634b15, 'easy')[1] || e634b15[1].chords).map((x) => x.join(' ')), '1 F');
   // a long beat (a half note, a dotted quarter) may have its own chord; three quarters are beats 1 and 3
   const three = (unit, count, step, chords, pcs) => ({count, unit, len: count, chords: chords.map((c, i) => [1 + step * i, c]), events: pcs.map((pc, i) => ({onset: 1 + step * i, len: step, pc}))});
   for (const [unit, count, step, want] of [[2, 3, 1, 'C G F|C'], [8, 9, 3, 'C G F|C'], [4, 3, 1, 'C F|C']]) {
