@@ -569,7 +569,7 @@ not by a hymn) plays it in the app:
   them (opens their SoundCloud page). The sound itself is SoundCloud's own embedded player (the Widget API), which
   the queue shows.
 - **The queue sheet**: a tap on the title (or the artwork) opens it (Android: a bottom sheet; web: a panel above the
-  bar; the sheet opens in full, at most as wide as the bar, and one swipe down closes it): the album's name (clickable to open the album's SoundCloud playlist from `soundcloud_playlist` when known, with a subtle external-link icon; plain text when no playlist exists; for an account or single-account artist queue, clickable to open the SoundCloud account page), its artist
+  bar; the sheet opens in full, at most as wide as the bar, and one swipe down closes it): the album's name (clickable to open the album's SoundCloud playlist from `soundcloud_playlist` when known, with a subtle external-link icon; plain text when no playlist exists; for an account or single-account artist queue, clickable to open the SoundCloud account page; plain text when the recordings come from several accounts), its artist
   and the number of recordings (for an artist's or account's recordings: the name and the number, or `loaded / total` when batched), SoundCloud's player, then every recording as a row:
   its hymn number in a pill of the book's colour, and its title. The row playing is tinted and bold. A tap on a row
   plays it; a tap on the hymn number opens that hymn (Back returns to the hymn being read) and closes the sheet.
@@ -1048,7 +1048,10 @@ viewer/index.html?id=<sheetId>&variant=piano|guitar&theme=light|dark|black[&pape
     chord written on the last beat that carries into the next bar moves to that bar's first beat; a V that goes to an I on a slot's
     first beat (or to the hymn's last chord) keeps its own beat anywhere in the hymn (on a quarter in 3/2 and 4/2; not an I V I inside one bar unless the first I has the fifth in the bass; one chord more
     than the slots at most); a 2-5-1 or 4-5-1 of the home key (a 2nd- or 4th-degree chord, V or V7, I) whose chords all
-    start on a beat (in 3/2 and 4/2 the V may start on a quarter) stays whole, within the same limit and not where the I is an anticipation; every chord is on a beat and the hymn ends on its last chord. What plays stays the Medium chords.
+    start on a beat (in 3/2 and 4/2 the V may start on a quarter) stays whole, within the same limit and not where the I is an anticipation;
+    a half cadence, a major II or II7 to a V on a slot's first beat, keeps its II the same way (after a V/5 in the same bar, `C/G G C`
+    in F, the II takes the V/5's beat); in a full 4/4 bar whose only Easy chord falls on beat 3, that chord moves to beat 1 when
+    beats 1 and 2 do not clash with it (rules in full: `tools/web/README.md`); every chord is on a beat and the hymn ends on its last chord. What plays stays the Medium chords.
   - Show `(Guitar: Capo N)` or `(Guitar)`; for Chinese sheets (`C…`, `CS…`) `(吉他: Capo N)` / `(吉他)`.
   - After transposing, the capo is recomputed from the new key.
 - **Hide staff (chord chart)**: built from the MEI by the page: each note/rest gets a start beat (meter unit, dots,
@@ -1207,7 +1210,7 @@ Applied before rendering (`applyLyrics` in `tools/web/src/sheet.js`), for **vers
   `[text, wordpos, 'u']` = held over the next note (extender, `con="u"`);
   `0` = this note has no syllable (the previous one is held): remove its verse-1 element.
   Note IDs not in `syl` keep the original syllable.
-- Chinese words (any syllable with Chinese characters) under an English sheet also turn the sheet's chorus marks into 副: the `Chorus` box and the `(C)` label before the first word (`(C)` is removed). 副 is drawn upright; other labels stay italic. A Chinese hymn with the same tune as an English one (`tools/sheet-lyrics/fit_melody.py`) uses the English sheet this way; one whose melody differs keeps a one-staff sheet of its own, and its simplified twin (`Z`/`ZS`) is a child of it.
+- Chinese words (any syllable with Chinese characters) under an English sheet also turn the sheet's chorus marks into 副: the `Chorus` box and the `(C)` label before the first word (`(C)` is removed). 副 is drawn upright; other labels stay italic. A Chinese hymn with the same tune as an English one (`tools/sheet-lyrics/fit_melody.py`) uses the English sheet this way; one whose melody differs keeps a sheet of its own (four voices where the printed Chinese hymnal or a tune-mate has them, else one staff), and its simplified twin (`Z`/`ZS`) is a child of it.
 - CJK text: remove the `‿` tie sign (two characters simply sit on one note).
 - Replace main title with `title`, subtitle with `subtitle` (or empty).
 - Replace `<back>` with a new `div[@type='verses']` built from `verses`.

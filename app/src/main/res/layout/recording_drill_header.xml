@@ -13,7 +13,7 @@
             android:gravity="center_vertical"
             android:paddingStart="8dp"
             android:paddingEnd="14dp"
-            android:paddingTop="10dp"
+            android:paddingTop="1dp"
             android:paddingBottom="6dp">
 
         <ImageButton
@@ -36,6 +36,10 @@
                     android:id="@+id/recordingDrillTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:gravity="center_vertical"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp"
                     android:textSize="16.5sp"
                     android:textStyle="bold"
                     android:textColor="@color/drawer_text"/>
@@ -44,7 +48,7 @@
                     android:id="@+id/recordingDrillSub"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
+                    android:layout_marginTop="-7dp"
                     android:textSize="13sp"
                     android:textColor="@color/drawer_muted"/>
         </LinearLayout>

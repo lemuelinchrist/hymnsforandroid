@@ -269,16 +269,22 @@ function drawNow() {
 
 // the queue's title: the album and who made it, or for an artist's/account's recordings the name;
 // clickable to open the album's SoundCloud playlist (or account page) when known
+// a title that opens its page on SoundCloud, with a small icon that stays on the line of the last word
+export function titleLink(cls, text, href) {
+  const last = Array.from(text).pop() || '';
+  return h('a', {class: cls, href, target: '_blank', rel: 'noopener', title: tr('Open on SoundCloud')},
+    text.slice(0, text.length - last.length), h('span', {class: 'nowrap'}, last, icon('external')));
+}
+
 function drawHead() {
   const {album: name, artist, url} = album || {};
   const heading = name || artist || (sound && sound.user && sound.user.username) || tr('Queue');
-  const href = url || (!name && sound && sound.user && sound.user.permalink_url) || '';
+  const href = url || '';   // none: an album without a playlist, or an artist's recordings from several accounts
   const total = queue.length + pool.length;
   const count = pool.length ? `${queue.length} / ${total}` : String(queue.length);
   ui.head.replaceChildren(
     href
-      ? h('a', {class: 'sc-album sc-album-link', href, target: '_blank', rel: 'noopener', title: tr('Open on SoundCloud')},
-          heading, icon('external'))
+      ? titleLink('sc-album sc-album-link', heading, href)
       : h('span', {class: 'sc-album'}, heading),
     h('span', {class: 'sc-count'}, name && artist ? artist + ' · ' + count : count));
 }

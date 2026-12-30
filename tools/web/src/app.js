@@ -1053,8 +1053,7 @@ function renderRecordingsBody(body, {query = '', mode = 'albums', sort = 'most',
           alb.artworkUrl ? artIcon(alb.artworkUrl, 'rec-icon-album rec-drill-art', 'album') : null,
           h('div', {class: 'rec-drill-info'},
             h('h1', null, alb.playlistUrl
-              ? h('a', {class: 'rec-drill-link', href: alb.playlistUrl, target: '_blank', rel: 'noopener', title: tr('Open on SoundCloud')},
-                  alb.name, icon('external'))
+              ? SC.titleLink('rec-drill-link', alb.name, alb.playlistUrl)
               : alb.name),
             h('p', {class: 'muted small'}, sub))),
         h('div', {class: 'rec-actions'},
@@ -1086,8 +1085,7 @@ function renderRecordingsBody(body, {query = '', mode = 'albums', sort = 'most',
           accountIcon(acc, ' rec-drill-art'),
           h('div', {class: 'rec-drill-info'},
             h('h1', null, acc.url
-              ? h('a', {class: 'rec-drill-link', href: acc.url, target: '_blank', rel: 'noopener', title: tr('Open on SoundCloud')},
-                  acc.displayName, icon('external'))
+              ? SC.titleLink('rec-drill-link', acc.displayName, acc.url)
               : acc.displayName),
             h('p', {class: 'muted small'}, sub))),
         h('div', {class: 'rec-actions'},

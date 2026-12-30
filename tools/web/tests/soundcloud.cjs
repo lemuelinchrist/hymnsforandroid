@@ -217,6 +217,17 @@ async function main() {
         await page.waitForSelector('.search-hub .rec-actions .rec-btn:nth-child(2)');
         const drillAlbumHref = await page.getAttribute('.search-hub .rec-drill h1 a', 'href');
         assert(drillAlbumHref && drillAlbumHref.startsWith('https://soundcloud.com/hymnstream/sets/'), 'album drill playlist link: ' + drillAlbumHref);
+        // the link's icon never stands alone on a line, however narrow the title
+        const alone = await page.$eval('.search-hub .rec-drill h1', (el) => {
+          const bad = [];
+          for (let w = 90; w <= 420; w += 6) {
+            el.style.width = `${w}px`;
+            if (el.querySelector('.icon').getBoundingClientRect().left - el.getBoundingClientRect().left < 8) bad.push(w);
+          }
+          el.removeAttribute('style');
+          return bad;
+        });
+        assert(!alone.length, 'icon alone at widths ' + alone);
         await page.click('.search-hub .rec-back');
         await page.waitForSelector('.search-hub .rec-drill h1');
         assert((await page.textContent('.search-hub .rec-drill h1')) === '@hymnstream', 'back to account');

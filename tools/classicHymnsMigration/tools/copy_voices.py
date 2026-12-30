@@ -150,7 +150,7 @@ def move(x, to, low):
                 tag = tag.replace('pname="%s"' % a['pname'], 'pname="%s"' % pname).replace('oct="%s"' % a['oct'], 'oct="%d"' % octv)
                 if alt2 != now.get((pname, octv), a1[pname]):
                     tag = tag.replace('<note ', '<note accid="%s" ' % NAMES[alt2], 1); now[(pname, octv)] = alt2
-                elif alt2:
+                elif alt2 or (pname, octv) in now:   # an accidental drawn in another voice: this one needs its own (each layer is read alone)
                     tag = tag.replace('<note ', '<note accid.ges="%s" ' % NAMES[alt2], 1)
                 new[i] = (j, tag)
             for i in sorted(new, reverse=True):

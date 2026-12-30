@@ -218,8 +218,6 @@ public class SoundCloudBar implements SoundCloudPlayer.Listener {
     public static void bindExternalTitle(TextView view, CharSequence title, String url) {
         Context context = view.getContext();
         view.setText(title == null ? "" : title);
-        int padV = Math.round(4 * context.getResources().getDisplayMetrics().density);
-        view.setPadding(view.getPaddingLeft(), padV, view.getPaddingRight(), padV);
         if (url != null && !url.isEmpty() && title != null && title.length() > 0) {
             Drawable ic = ContextCompat.getDrawable(context, R.drawable.ic_open_in_new_16dp);
             if (ic != null) {
@@ -399,15 +397,8 @@ public class SoundCloudBar implements SoundCloudPlayer.Listener {
         // the album and who made it, or for an artist's/account's recordings the artist/account
         String album = player.getAlbum(), artist = player.getAlbumArtist();
         String heading = !album.isEmpty() ? album : !artist.isEmpty() ? artist : player.getUser();
+        // no address: an album without a playlist, or an artist's recordings from several accounts
         String albumUrl = player.getAlbumUrl();
-        if (albumUrl.isEmpty() && album.isEmpty()) {
-            String u = player.getUserUrl();
-            if (u.equals(player.getSoundUrl())) {
-                String acc = SoundCloudPlayer.accountOf(u);
-                u = acc.isEmpty() ? "" : acc.substring(0, acc.length() - 1);
-            }
-            albumUrl = u;
-        }
         CharSequence titleText = heading.isEmpty() ? activity.getString(R.string.soundcloud_queue) : heading;
         bindExternalTitle(queueName, titleText, heading.isEmpty() ? "" : albumUrl);
         int loaded = queue.size();
