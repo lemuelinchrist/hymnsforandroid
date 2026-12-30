@@ -79,6 +79,25 @@ if (!args.length) {   // the rules that broke once
   const six = simplifyBars([tune(8, 6, [[1, 'C'], [6, 'Dm']], [[1, 6, 4]]), tune(8, 6, [[1, 'G'], [4, 'C']], [[1, 3, 7], [4, 3, 0]])], 'easy');
   eq('6/8: a late 2 is not shown early', [String((six[0] || [[1, 'C'], [6, 'Dm']]).every(([t, x]) => x !== 'Dm' || t === 6))], 'true');
   eq('I V I is not', close('C'), 'C|');
+  // II(7) to V (2026-12-30): V/5 II(7) V collapses V/5 + II(7) onto V/5's beat (C21/E24: Dm C/G G | C F -> Dm G | C F),
+  // plain II(7) -> V stays on its beat (E247: C/E Am D7 | G -> Am D7 | G), V II(7) V in one bar is skipped as a neighbour
+  const fKey = (b) => Object.assign(b, {fifths: -1});
+  eq('V/5 II V collapses onto V/5 beat', shown([
+    tune(4, 4, [[1, 'Dm'], [3, 'C/G'], [4, 'G']], [[1, 2, 2], [3, 1, 0], [4, 1, 11]]),
+    tune(4, 4, [[1, 'C'], [4, 'F']], [[1, 3, 0], [4, 1, 9]]),
+    tune(4, 4, [[1, 'F']], [[1, 4, 5]]),
+  ].map(fKey)), 'Dm G|C F|');
+  eq('plain II7 -> V stays on its beat', shown([
+    C(),
+    tune(4, 4, [[1, 'C/E'], [3, 'Am'], [4, 'D7']], [[1, 2, 4], [3, 1, 4], [4, 1, 6]]),
+    tune(4, 4, [[1, 'G']], [[1, 4, 7]]),
+    C(),
+  ]), 'C|Am D7|G|C');
+  eq('V II7 V in one bar is a neighbour', shown([
+    C(),
+    tune(4, 4, [[1, 'G'], [2, 'D7'], [3, 'G']], [[1, 1, 7], [2, 1, 6], [3, 2, 7]]),
+    bar(['Em'], 4),
+  ]), 'C|G|Em');
   // a long beat (a half note, a dotted quarter) may have its own chord; three quarters are beats 1 and 3
   const three = (unit, count, step, chords, pcs) => ({count, unit, len: count, chords: chords.map((c, i) => [1 + step * i, c]), events: pcs.map((pc, i) => ({onset: 1 + step * i, len: step, pc}))});
   for (const [unit, count, step, want] of [[2, 3, 1, 'C G F|C'], [8, 9, 3, 'C G F|C'], [4, 3, 1, 'C F|C']]) {

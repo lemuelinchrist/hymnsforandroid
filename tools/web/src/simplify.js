@@ -24,7 +24,10 @@
 //            hymn's last chord), keeps its V on the V's own beat, anywhere in the hymn (the classic hymns' cadence, an easy change
 //            to strum); not an I V I inside one bar, unless the first I has the fifth in the bass (C/G G C: a cadence), and one
 //            chord more than the slots at most. Every chord is on a beat (in 3/2 and 4/2 that V may be on a quarter), the hymn
-//            ends on its last chord, and no chord is added that the sheet does not have. A 2-5-1 or 4-5-1 of the home key
+//            ends on its last chord, and no chord is added that the sheet does not have. A major II or II7 resolving to V on a slot
+//            start (a half cadence, e.g. G -> C in F) is kept the same way: when preceded by V/5 in the same bar (C/G -> G -> C),
+//            II(7) takes V/5's beat so Easy shows II(7) | V instead of V II(7) | V; otherwise II(7) stays on its own beat (not a
+//            V II(7) V neighbour in one bar). A 2-5-1 or 4-5-1 of the home key
 //            (a chord on the 2nd or 4th degree, then V or V7, then I) stays whole, each chord on its beat, where the sheet has
 //            the three on beats: with a chord a half bar one of them was often lost (C28: D G C read as G).
 
@@ -212,13 +215,17 @@ function easyBars(bars, flat, key, skip, out) {
   const end = at;
   const barred = (i) => skip.has(i) || !bars[i].chords.every(([, t]) => shapeOf(t));   // an edited bar, or a chord this cannot read: as it is
 
-  // the chords in Easy shape on the hymn's time line: {from, to, out, pc}
+  // the chords in Easy shape on the hymn's time line: {from, to, out, pc, bass, bassFrom}
   const line = [];
   flat.forEach((x) => {
     if (x.unknown || x.bar == null) return;
     const from = start[x.bar] + x.from;
-    if (line.length && line[line.length - 1].out === x.out) { line[line.length - 1].bass = x.c.bass; return; }   // the bass it ends on: C, then C/G
-    line.push({from, out: x.out, pc: x.pcOut, bass: x.c.bass});
+    if (line.length && line[line.length - 1].out === x.out) {
+      line[line.length - 1].bass = x.c.bass;
+      line[line.length - 1].bassFrom = from;
+      return;
+    }   // the bass it ends on: C, then C/G (keep bassFrom so V/5 knows its own onset)
+    line.push({from, out: x.out, pc: x.pcOut, bass: x.c.bass, bassFrom: from});
   });
   line.forEach((c, k) => { c.to = k + 1 < line.length ? line[k + 1].from : end; });
   if (!line.length) return out;
@@ -325,11 +332,42 @@ function easyBars(bars, flat, key, skip, out) {
     if (!one.own && !chosen[ib].some(([s0]) => Math.abs(start[ib] + s0 - one.from) < 1e-6)) chosen[ib] = chosen[ib].concat([[one.from - start[ib], one.out]]).sort((x, y) => x[0] - y[0]);
     if (changes(vb) > cap(vb) || (!one.own && changes(ib) > cap(ib))) { chosen[vb] = saved[0]; chosen[ib] = saved[1]; }
   }
+  // II(7) to V (2026-12-30: secondary dominant half cadence, e.g. G -> C in F major): works like V to I.
+  // Type 1: preceded by cadential V/5 in the same bar (C/G -> G -> C in C21/E24, Eb/Bb -> Bb7 -> Eb in E1):
+  //   II(7) replaces V/5 at V/5's beat so Easy shows II(7) | V instead of V II(7) | V.
+  // Type 2: plain II(7) -> V (no V/5): II(7) stays on its own beat (only when it starts on a beat, or a quarter in 3/2 & 4/2,
+  //   so a late pickup chord is never pulled back over another chord). Skips intra-bar V II(7) V neighbours.
+  const two = (key.tonic + 2) % 12, four = (key.tonic + 5) % 12;
+  const typeOf = (c) => (c.own ? c.type : (shapeOf(c.out) || {}).type);
+  const pcOf = (s) => { const c = shapeOf(s); return c ? c.pc : null; };
+  for (let k = line.length - 1; k >= 0; k--) {
+    const v = line[k], after = own.find((c) => c.from > v.from);
+    const one = after && !(k + 1 < line.length && line[k + 1].from < after.from) ? after : line[k + 1];
+    const vt = typeOf(v), ot = one ? typeOf(one) : null;
+    if (!one || v.pc !== two || (vt !== 'M' && vt !== '7') || one.pc !== dom || (ot !== 'M' && ot !== '7')) continue;
+    const ib = barAt(one.from), vb = barAt(v.from);
+    if (ib < 0 || vb < 0 || !chosen[vb] || (!one.own && !chosen[ib]) || ib - vb > 1) continue;
+    if (!slotsOf(bars[ib]).some((s0) => Math.abs(start[ib] + s0 - one.from) < 1e-6)) continue;
+    if (one.own ? pcOf(shownBefore(ib)) === v.pc : pcOf(shownAt(one.from)) !== one.pc || pcOf(shownAt(one.from - 1e-3)) === v.pc) continue;
+    const before = line[k - 1];
+    const sixFour = !!before && before.pc === dom && before.bass === two && barAt(before.bassFrom) === vb;
+    if (ib === vb && !sixFour && shownAt(v.from - 1e-3) === one.out) continue;
+    const pq = bars[vb].unit === 2 ? 1 : pulseQ(bars[vb]);
+    const rawAt = sixFour ? before.bassFrom : v.from;
+    const beats = (rawAt - start[vb]) / pq;
+    if (!sixFour && Math.abs(beats - Math.round(beats)) > 1e-6) continue;   // Type 2: only when II(7) starts on a beat (or quarter in 3/2, 4/2)
+    const q = Math.floor(beats + 1e-6) * pq, at = start[vb] + q;
+    if (at >= one.from - 1e-6) continue;
+    const saved = [chosen[vb], chosen[ib]];
+    for (const j of new Set(one.own ? [vb] : [vb, ib])) chosen[j] = chosen[j].filter(([s0]) => { const t = start[j] + s0; return t < at - 1e-6 || t > one.from - 1e-6; });
+    chosen[vb] = chosen[vb].concat([[q, v.out]]).sort((x, y) => x[0] - y[0]);
+    if (!one.own && !chosen[ib].some(([s0]) => Math.abs(start[ib] + s0 - one.from) < 1e-6)) chosen[ib] = chosen[ib].concat([[one.from - start[ib], one.out]]).sort((x, y) => x[0] - y[0]);
+    if (changes(vb) > cap(vb) || (!one.own && changes(ib) > cap(ib))) { chosen[vb] = saved[0]; chosen[ib] = saved[1]; }
+  }
   // 2-5-1 and 4-5-1 in the home key: the three stay, each on its beat until the next; not where one of them starts between
   // beats, where it would crowd a bar (one chord more than the slots at most), nor where the I is an anticipation (on a weak
   // beat and going on into the next bar). The chords
   // of the bars left as they are count too (as for V to I), so that editing a bar does not change the bars before it
-  const two = (key.tonic + 2) % 12, four = (key.tonic + 5) % 12;
   const barEnd = (j) => start[j] + bars[j].len * 4 / bars[j].unit;
   const onSlot = (j, t) => slotsOf(bars[j]).some((s0) => Math.abs(start[j] + s0 - t) < 1e-6);
   const seen = [];   // every chord of the hymn, a chord that goes on once
