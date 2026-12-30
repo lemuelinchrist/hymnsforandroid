@@ -2,8 +2,8 @@ PRAGMA foreign_keys=OFF;
 BEGIN TRANSACTION;
 CREATE TABLE SEQUENCE (SEQ_NAME VARCHAR(50) NOT NULL, SEQ_COUNT NUMBER(19), PRIMARY KEY (SEQ_NAME));
 INSERT INTO SEQUENCE VALUES('SEQ_GEN',X'3530');
-INSERT INTO SEQUENCE VALUES('stanza',434975);
-INSERT INTO SEQUENCE VALUES('link',186201);
+INSERT INTO SEQUENCE VALUES('stanza',434976);
+INSERT INTO SEQUENCE VALUES('link',186202);
 INSERT INTO SEQUENCE VALUES('related',X'36323439');
 CREATE TABLE IF NOT EXISTS "hymns" (
 	 "_id" VARCHAR NOT NULL,
@@ -18943,6 +18943,7 @@ INSERT INTO hymns VALUES('BF701',NULL,NULL,NULL,'The Lord’s recovery is God be
 INSERT INTO hymns VALUES('BF702',NULL,NULL,'So measure me and possess me!','The waters reached the ankles and the knees','BF','G Major','Fulness of the Spirit',NULL,'702','As the Living Water',NULL,NULL,NULL,'Ezekiel 47:3-5',NULL,NULL,'The Waters Reached the Ankles and the Knees (Ezekiel 47:3-5)');
 INSERT INTO hymns VALUES('BF703','Margaret E. Barber (1869-1930)',NULL,NULL,'Thou Magnet of my soul!','BF','D Major','Longings','6.6.8.6.','703','For Christ','3/4','3156711761432315','E356',NULL,NULL,1,NULL);
 INSERT INTO hymns VALUES('BF548',NULL,NULL,NULL,'There is a river','BF','E Major','Scriptures for Singing',NULL,'548',NULL,'4/4','2233213535432152',NULL,'Psalms 46:4-5,',NULL,NULL,'There is a river (Psalm 46:4-5)');
+INSERT INTO hymns VALUES('BF631',NULL,NULL,NULL,'He split rocks in the wilderness','BF','A Major','Scriptures for Singing',NULL,'631',NULL,'4/4','3356713566665422',NULL,'Psalms 78:15-16,',NULL,NULL,'He split rocks in the wilderness (Psalm 78:15-16)');
 CREATE TABLE IF NOT EXISTS "stanza" (
 	 "parent_hymn" TEXT NOT NULL,
 	 "no" TEXT NOT NULL,
@@ -117193,6 +117194,7 @@ INSERT INTO stanza VALUES('BF598','end-note','(Repeat stanza 1)<br/>',NULL,43497
 INSERT INTO stanza VALUES('BF569','end-note','(Repeat stanza 1)<br/>',NULL,434973,2);
 INSERT INTO stanza VALUES('BF690','end-note','(Repeat stanza 1)<br/>',NULL,434974,2);
 INSERT INTO stanza VALUES('BF548','1','There is a river<br/>Whose streams gladden the city of God,<br/>The holy place of the tabernacles<br/>Of the Most High.<br/>God is in the midst,<br/>God is in the midst,<br/>God is in the midst of her.<br/>',NULL,434975,1);
+INSERT INTO stanza VALUES('BF631','1','He split rocks in the wilderness<br/>And gave them abundant drink, as from the depths.<br/>He also brought forth streams from the rock<br/>And made water run down like rivers.<br/>And made water run down like rivers.<br/>',NULL,434976,1);
 CREATE TABLE IF NOT EXISTS "link"
 (
 	"id" INTEGER NOT NULL,
@@ -120888,6 +120890,7 @@ INSERT INTO link VALUES(186198,'E1299','soundcloud','Saints'' Singing','https://
 INSERT INTO link VALUES(186199,'BF164','soundcloud','Saints'' Singing','https://soundcloud.com/hymns-for-android/08-jesus-i-come-to-thee-8',2,'This Generation',NULL,'Saints'' Singing','Jesus I Come to Thee');
 INSERT INTO link VALUES(186200,'BF185','soundcloud','Saints'' Singing','https://soundcloud.com/hymns-for-android/10-within-the-veil-10',1,'This Generation',NULL,'Saints'' Singing','Within The Veil');
 INSERT INTO link VALUES(186201,'BF548','soundcloud',NULL,'https://soundcloud.com/hymnstream/psalm-46-4-5',1,'Psalms',NULL,'The Brothers & The Sisters','Psalm 46:4-5');
+INSERT INTO link VALUES(186202,'BF631','soundcloud',NULL,'https://soundcloud.com/hymnstream/psalm-78-15-16',1,'Psalms',NULL,'The Brothers & The Sisters','Psalm 78:15-16');
 CREATE TABLE IF NOT EXISTS "hymn_tunes" (
     "hymn_id" TEXT NOT NULL,
     "sheet" TEXT NOT NULL,
