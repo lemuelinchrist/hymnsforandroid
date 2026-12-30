@@ -23,4 +23,14 @@ public class YouTubeSearchLauncherTest {
                 YouTubeSearchLauncher.searchFor("C", "1", "主耶穌我愛你", "我愛你"));
         assertEquals("Line ", YouTubeSearchLauncher.searchFor("G", "2", "Line", null));
     }
+
+    @Test
+    public void searchUrlStripsPunctuationAndEncodesQuery() {
+        assertEquals("https://soundcloud.com/search/sounds?q=Hymn+313+Christ+the+Rock+the+Rock+eternal",
+                YouTubeSearchLauncher.searchUrlFor("https://soundcloud.com/search/sounds?q=",
+                        "Hymn 313  Christ the Rock, the Rock eternal?"));
+        assertEquals("https://soundcloud.com/search/sounds?q=Grace+%26+Peace",
+                YouTubeSearchLauncher.searchUrlFor("https://soundcloud.com/search/sounds?q=",
+                        "Grace & Peace!"));
+    }
 }

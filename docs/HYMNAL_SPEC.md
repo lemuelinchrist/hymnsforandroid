@@ -481,8 +481,8 @@ Resolve the sheet (§11.1). Hidden when none; otherwise open the viewer with
 
 When the switch is on the button is shown on every hymn; a tap opens a small menu with two choices, each with its
 one-colour icon: Search YouTube (`https://www.youtube.com/results?search_query=`) and Search SoundCloud
-(`https://soundcloud.com/search/sounds?q=`), each followed by
-the query below, with the characters `+ . ; ! " ' : ,` removed and spaces as `+`. (Until v5.8.1 the setting also had a
+(`https://soundcloud.com/search/sounds?q=`, opened in the user's web browser on Android so SoundCloud's App Links do not intercept it and drop the query), each followed by
+the URL-encoded query below, with punctuation (`+ . ; ! ? " ' ’ : ,` and CJK marks) removed and runs of spaces collapsed to `+`. (Until v5.8.1 the setting also had a
 "plays YouTube piano videos" choice; the videos are in the links card now, §6.1. An old setting of "search" becomes on,
 "disabled" and "piano" become off.)
 
