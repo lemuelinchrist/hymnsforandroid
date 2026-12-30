@@ -109,7 +109,7 @@ public final class SoundCloudPlayer {
     private List<Track> queue = new ArrayList<>();
     private final List<Track> pool = new ArrayList<>();
     private int pos = -1;
-    private String album = "", albumArtist = "";
+    private String album = "", albumArtist = "", albumUrl = "";
     private boolean playing;
     private float progress;
     // what SoundCloud says of the recording playing: the credit line
@@ -205,7 +205,12 @@ public final class SoundCloudPlayer {
 
     /** Plays a queue from its first recording; album and artist name the queue. Returns false if empty or offline. */
     public boolean play(List<Track> tracks, String album, String artist) {
-        return playBatched(tracks, Integer.MAX_VALUE, album, artist);
+        return play(tracks, album, artist, "");
+    }
+
+    /** Plays a queue from its first recording with an optional SoundCloud playlist or account URL for the heading. */
+    public boolean play(List<Track> tracks, String album, String artist, String albumUrl) {
+        return playBatched(tracks, Integer.MAX_VALUE, album, artist, albumUrl);
     }
 
     /**
@@ -213,6 +218,10 @@ public final class SoundCloudPlayer {
      * for {@link #loadMore(int)} (and automatic append near the end of the loaded queue). Returns false if empty or offline.
      */
     public boolean playBatched(List<Track> tracks, int batchSize, String album, String artist) {
+        return playBatched(tracks, batchSize, album, artist, "");
+    }
+
+    public boolean playBatched(List<Track> tracks, int batchSize, String album, String artist, String albumUrl) {
         if (tracks == null || tracks.isEmpty() || saidOffline()) return false;
         int take = Math.min(tracks.size(), Math.max(1, batchSize));
         queue = new ArrayList<>(tracks.subList(0, take));
@@ -220,6 +229,7 @@ public final class SoundCloudPlayer {
         if (take < tracks.size()) pool.addAll(tracks.subList(take, tracks.size()));
         this.album = album == null ? "" : album;
         this.albumArtist = artist == null ? "" : artist;
+        this.albumUrl = albumUrl == null ? "" : albumUrl;
         playAt(0);
         return true;
     }
@@ -337,6 +347,7 @@ public final class SoundCloudPlayer {
         queue = new ArrayList<>();
         pool.clear();
         pos = -1;
+        album = albumArtist = albumUrl = "";
         changed();
     }
 
@@ -403,6 +414,10 @@ public final class SoundCloudPlayer {
 
     public String getAlbumArtist() {
         return albumArtist;
+    }
+
+    public String getAlbumUrl() {
+        return albumUrl;
     }
 
     public float getProgress() {

@@ -53,6 +53,7 @@ export const ICONS = {
   // the Share menu's tiles, as the Android app's (res/drawable/ic_set_share.xml, ic_set_link.xml)
   shareNodes: '<circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="5.5" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.3 10.8l7.4-4.2M8.3 13.2l7.4 4.2"/>',
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  external: '<path d="M14 5h5v5M10 14L19 5M19 13v5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 18V7.5A1.5 1.5 0 0 1 6.5 6H11"/>',
   play: '<path d="M8 5.5v13l10.5-6.5z"/>',
   note: '<path d="M12 4v11.5a3 3 0 1 1-2-2.83V4h6v3h-4z"/>',
   // SoundCloud's mark made simple (three sound bars and the cloud): the Android app's (res/drawable/ic_set_soundcloud.xml), filled

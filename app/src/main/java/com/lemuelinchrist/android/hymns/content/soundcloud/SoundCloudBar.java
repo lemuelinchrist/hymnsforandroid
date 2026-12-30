@@ -143,16 +143,31 @@ public class SoundCloudBar implements SoundCloudPlayer.Listener {
     public static void playRecording(Context context, String url, String hymnId, String album, String artist) {
         boolean hasAlbum = album != null && !album.trim().isEmpty();
         List<SoundCloudPlayer.Track> others;
+        String headUrl = "";
         HymnsDao dao = new HymnsDao(context);
         try {
             dao.open();
             others = hasAlbum ? dao.getAlbumTracks(album, artist) : dao.getArtistTracks(url, artist);
+            if (hasAlbum) headUrl = dao.getAlbumPlaylistUrl(url, album);
         } finally {
             dao.close();
         }
         int most = hasAlbum ? Integer.MAX_VALUE : SoundCloudPlayer.MOST_OF_AN_ARTIST;
-        SoundCloudPlayer.get(context).play(SoundCloudPlayer.queueFor(url, hymnId, artist, others, most, new Random()),
-                album, artist);
+        List<SoundCloudPlayer.Track> queue = SoundCloudPlayer.queueFor(url, hymnId, artist, others, most, new Random());
+        if (!hasAlbum) {
+            String account = SoundCloudPlayer.accountOf(url);
+            if (!account.isEmpty() && allUnderAccount(queue, account)) {
+                headUrl = account.substring(0, account.length() - 1);
+            }
+        }
+        SoundCloudPlayer.get(context).play(queue, album, artist, headUrl);
+    }
+
+    private static boolean allUnderAccount(List<SoundCloudPlayer.Track> tracks, String accountPrefix) {
+        for (SoundCloudPlayer.Track t : tracks) {
+            if (t.url == null || !t.url.startsWith(accountPrefix)) return false;
+        }
+        return !tracks.isEmpty();
     }
 
     /**
@@ -161,6 +176,11 @@ public class SoundCloudBar implements SoundCloudPlayer.Listener {
      */
     public static String playAlbum(Context context, List<SoundCloudPlayer.Track> tracks, String album, String artist,
                                    String startUrl, String startHymnId, boolean shuffle) {
+        return playAlbum(context, tracks, album, artist, "", startUrl, startHymnId, shuffle);
+    }
+
+    public static String playAlbum(Context context, List<SoundCloudPlayer.Track> tracks, String album, String artist,
+                                   String playlistUrl, String startUrl, String startHymnId, boolean shuffle) {
         if (tracks == null || tracks.isEmpty()) return null;
         List<SoundCloudPlayer.Track> queue;
         if (shuffle) {
@@ -169,7 +189,7 @@ public class SoundCloudBar implements SoundCloudPlayer.Listener {
             queue = new ArrayList<>(tracks);
         }
         if (queue.isEmpty()) return null;
-        if (!SoundCloudPlayer.get(context).play(queue, album, artist)) return null;
+        if (!SoundCloudPlayer.get(context).play(queue, album, artist, playlistUrl)) return null;
         return queue.get(0).firstHymn();
     }
 
@@ -180,13 +200,52 @@ public class SoundCloudBar implements SoundCloudPlayer.Listener {
      */
     public static String playAccount(Context context, List<SoundCloudPlayer.Track> tracks, String accountTitle,
                                      String startUrl, String startHymnId) {
+        return playAccount(context, tracks, accountTitle, "", startUrl, startHymnId);
+    }
+
+    public static String playAccount(Context context, List<SoundCloudPlayer.Track> tracks, String accountTitle,
+                                     String accountUrl, String startUrl, String startHymnId) {
         if (tracks == null || tracks.isEmpty()) return null;
         List<SoundCloudPlayer.Track> shuffled = SoundCloudPlayer.shuffledQueue(tracks, startUrl, startHymnId, new Random());
         if (shuffled.isEmpty()) return null;
-        if (!SoundCloudPlayer.get(context).playBatched(shuffled, SoundCloudPlayer.ACCOUNT_BATCH_SIZE, "", accountTitle)) {
+        if (!SoundCloudPlayer.get(context).playBatched(shuffled, SoundCloudPlayer.ACCOUNT_BATCH_SIZE, "", accountTitle, accountUrl)) {
             return null;
         }
         return shuffled.get(0).firstHymn();
+    }
+
+    /** Makes a heading open a SoundCloud playlist or account page when a URL is known, or plain unclickable text otherwise. */
+    public static void bindExternalTitle(TextView view, CharSequence title, String url) {
+        Context context = view.getContext();
+        view.setText(title == null ? "" : title);
+        int padV = Math.round(4 * context.getResources().getDisplayMetrics().density);
+        view.setPadding(view.getPaddingLeft(), padV, view.getPaddingRight(), padV);
+        if (url != null && !url.isEmpty() && title != null && title.length() > 0) {
+            Drawable ic = ContextCompat.getDrawable(context, R.drawable.ic_open_in_new_16dp);
+            if (ic != null) {
+                ic = ic.mutate();
+                ic.setTint(ColorUtils.setAlphaComponent(view.getCurrentTextColor(), 150));
+                int size = Math.round(view.getTextSize() * 0.85f);
+                ic.setBounds(0, 0, size, size);
+            }
+            view.setCompoundDrawablesRelative(null, null, ic, null);
+            view.setCompoundDrawablePadding(Math.round(5 * context.getResources().getDisplayMetrics().density));
+            TypedValue tv = new TypedValue();
+            if (context.getTheme().resolveAttribute(android.R.attr.selectableItemBackground, tv, true)) {
+                view.setBackgroundResource(tv.resourceId);
+            }
+            view.setClickable(true);
+            view.setFocusable(true);
+            view.setContentDescription(context.getString(R.string.soundcloud_open_external, title));
+            view.setOnClickListener(v -> openOutside(context, url));
+        } else {
+            view.setCompoundDrawablesRelative(null, null, null, null);
+            view.setBackground(null);
+            view.setClickable(false);
+            view.setFocusable(false);
+            view.setContentDescription(null);
+            view.setOnClickListener(null);
+        }
     }
 
     /** A web address outside the app (the track or the artist on SoundCloud). */
@@ -340,7 +399,17 @@ public class SoundCloudBar implements SoundCloudPlayer.Listener {
         // the album and who made it, or for an artist's/account's recordings the artist/account
         String album = player.getAlbum(), artist = player.getAlbumArtist();
         String heading = !album.isEmpty() ? album : !artist.isEmpty() ? artist : player.getUser();
-        queueName.setText(heading.isEmpty() ? activity.getString(R.string.soundcloud_queue) : heading);
+        String albumUrl = player.getAlbumUrl();
+        if (albumUrl.isEmpty() && album.isEmpty()) {
+            String u = player.getUserUrl();
+            if (u.equals(player.getSoundUrl())) {
+                String acc = SoundCloudPlayer.accountOf(u);
+                u = acc.isEmpty() ? "" : acc.substring(0, acc.length() - 1);
+            }
+            albumUrl = u;
+        }
+        CharSequence titleText = heading.isEmpty() ? activity.getString(R.string.soundcloud_queue) : heading;
+        bindExternalTitle(queueName, titleText, heading.isEmpty() ? "" : albumUrl);
         int loaded = queue.size();
         int total = player.getTotalCount();
         String countText = player.hasMoreInPool()

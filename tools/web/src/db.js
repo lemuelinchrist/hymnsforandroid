@@ -508,6 +508,20 @@ export function albumTracks(album, artist) {
   return album ? soundCloudTracks("l.album = ? and ifnull(l.artist, '') = ?", [album, artist || '']) : [];
 }
 
+// The SoundCloud playlist (/sets/) URL for a linked album, or '' when none is known (HymnsDao.getAlbumPlaylistUrl).
+export function albumPlaylistUrl(accountOrUrl, album) {
+  if (!db || !album) return '';
+  const raw = (accountOrUrl || '').trim();
+  const account = (raw.includes('://') ? extractScHandle(raw) : raw.replace(/^@/, '')).toLowerCase();
+  if (!account) return '';
+  try {
+    const r = rows('select url from soundcloud_playlist where account = ? and album = ?', [account, album.trim()])[0];
+    return (r && r.url) || '';
+  } catch (e) {
+    return '';   // older DB without soundcloud_playlist
+  }
+}
+
 // Everything the app links of the artist of a recording with no album: the same artist name, or when the link names no
 // artist the same SoundCloud account (HymnsDao.getArtistTracks; one account can hold many singers, so the name goes first)
 export function artistTracks(url, artist) {
@@ -586,6 +600,13 @@ export function soundCloudCatalog(shown = () => true) {
     }
   } catch (e) { /* older DB without soundcloud_art */ }
 
+  const albumPlaylists = new Map();
+  try {
+    for (const p of rows('select account, album, url from soundcloud_playlist')) {
+      albumPlaylists.set((p.account || '').toLowerCase() + '\0' + (p.album || ''), p.url || '');
+    }
+  } catch (e) { /* older DB without soundcloud_playlist */ }
+
   const byUrl = new Map();
   for (const x of rows(
     "select l.hymn_id, l.url, l.album, l.artist, l.label,"
@@ -643,7 +664,7 @@ export function soundCloudCatalog(shown = () => true) {
     if (e.account) {
       let acc = accountMap.get(e.account);
       if (!acc) {
-        acc = {handle: e.account, displayName: '@' + e.account, artworkUrl: accountArt.get(e.account) || '', entries: [], albums: [], singles: [], books: new Set(), _albumKeys: new Set()};
+        acc = {handle: e.account, displayName: '@' + e.account, url: 'https://soundcloud.com/' + e.account, artworkUrl: accountArt.get(e.account) || '', entries: [], albums: [], singles: [], books: new Set(), _albumKeys: new Set()};
         accountMap.set(e.account, acc);
       }
       acc.entries.push(e);
@@ -664,6 +685,7 @@ export function soundCloudCatalog(shown = () => true) {
     for (const e of a.entries) labels.set(e.displayArtist, (labels.get(e.displayArtist) || 0) + 1);
     a.displayArtist = [...labels].reduce((x, y) => (y[1] > x[1] ? y : x))[0];
     a.artworkUrl = albumArt.get(a.name + '::' + a.displayArtist) || '';
+    a.playlistUrl = albumPlaylists.get((a.account || '').toLowerCase() + '\0' + a.name) || '';
     a.normName = norm(a.name);
     a.normSearch = norm(a.name + ' ' + a.displayArtist + ' ' + a.account);
     a.toTracks = () => a.entries.map((e) => e.toTrack());

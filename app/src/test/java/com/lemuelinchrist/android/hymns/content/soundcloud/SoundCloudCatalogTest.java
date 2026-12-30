@@ -159,4 +159,36 @@ public class SoundCloudCatalogTest {
         assertEquals("", SoundCloudCatalog.extractHandle("https://on.soundcloud.com/abc"));
         assertEquals("", SoundCloudCatalog.extractHandle("https://soundcloud.com/only-handle"));
     }
+
+    @Test
+    public void albumPlaylistUrlAndAccountProfileUrlAreAttached() {
+        List<SoundCloudCatalog.Row> rows = Arrays.asList(
+                new SoundCloudCatalog.Row("BF536", "https://soundcloud.com/hymnstream/psalm-90", "Psalms", "The Brothers & The Sisters", "", "Psalm 90", "Line", "BF"),
+                new SoundCloudCatalog.Row("E1", "https://soundcloud.com/hymnstream/unlisted", "No Playlist Album", "Someone", "", "Song", "Line", "E")
+        );
+        java.util.Map<String, String> playlists = Collections.singletonMap(
+                "hymnstream\0Psalms", "https://soundcloud.com/hymnstream/sets/psalms-the-brothers-the-sisters");
+        SoundCloudCatalog catalog = SoundCloudCatalog.build(rows, Collections.emptySet(),
+                Collections.emptyMap(), Collections.emptyMap(), playlists);
+        SoundCloudCatalog.Album psalms = catalog.getAlbum("Psalms\u0000The Brothers & The Sisters");
+        SoundCloudCatalog.Album other = catalog.getAlbum("No Playlist Album\u0000Someone");
+        assertEquals("https://soundcloud.com/hymnstream/sets/psalms-the-brothers-the-sisters", psalms.playlistUrl);
+        assertEquals("", other.playlistUrl);
+        assertEquals("https://soundcloud.com/hymnstream", catalog.getAccount("hymnstream").profileUrl());
+    }
+
+    @Test
+    public void playlistTableHasValidSoundCloudSetUrls() {
+        int count = 0;
+        try (SQLiteDatabase db = SQLiteDatabase.openDatabase("src/main/assets/hymns.sqlite", null, SQLiteDatabase.OPEN_READONLY);
+             Cursor c = db.rawQuery("select account, album, url from soundcloud_playlist", null)) {
+            while (c.moveToNext()) {
+                count++;
+                String url = c.getString(2);
+                assertTrue("expected SoundCloud playlist URL: " + url,
+                        url != null && url.startsWith("https://soundcloud.com/") && url.contains("/sets/"));
+            }
+        }
+        assertTrue("expected populated soundcloud_playlist table, got " + count, count >= 150);
+    }
 }

@@ -181,6 +181,18 @@ The addresses of the SoundCloud covers in the Recordings list (`HYMNAL_SPEC.md` 
 
 Filled by `tools/youtube-monitor/fetch_soundcloud_art.py` (run it after a new album or account is linked, then `:sqlite:exportSql`).
 
+### `soundcloud_playlist`
+
+Maps a SoundCloud `(account, album)` pair to its SoundCloud playlist (`/sets/`) URL so the SoundCloud player queue header and the Recordings album detail header can open the album on SoundCloud (`HYMNAL_SPEC.md` §7.7, §9.1.2). Primary key `(account, album)`. An album without a row (no playlist on SoundCloud) stays plain unclickable text.
+
+| Column | Type | Description |
+|---|---|---|
+| `account` | TEXT | SoundCloud account handle in lowercase (e.g. `hymnstream`, `nycypcd`). |
+| `album` | TEXT | Album name as stored in `link.album`. |
+| `url` | TEXT | Full SoundCloud playlist URL (`https://soundcloud.com/<account>/sets/<slug>`). |
+
+Filled by `tools/youtube-monitor/fetch_soundcloud_playlists.py` (run it after a new album is linked, then `:sqlite:exportSql`).
+
 ### `SEQUENCE`
 
 | Column    | Type    | Description                           |

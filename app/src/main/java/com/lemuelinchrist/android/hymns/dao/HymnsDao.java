@@ -332,7 +332,41 @@ public class HymnsDao {
         } catch (Exception e) {
             // older DB without soundcloud_art
         }
-        return SoundCloudCatalog.build(rows, disabledLanguages, albumArt, accountArt);
+        java.util.HashMap<String, String> albumPlaylists = new java.util.HashMap<>();
+        try (Cursor cursor = database.rawQuery("select account, album, url from soundcloud_playlist", null)) {
+            while (cursor.moveToNext()) {
+                String account = cursor.getString(0);
+                String album = cursor.getString(1);
+                String url = cursor.getString(2);
+                if (account != null && album != null && url != null) {
+                    albumPlaylists.put(account.toLowerCase(java.util.Locale.ROOT) + "\0" + album, url);
+                }
+            }
+        } catch (Exception e) {
+            // older DB without soundcloud_playlist
+        }
+        return SoundCloudCatalog.build(rows, disabledLanguages, albumArt, accountArt, albumPlaylists);
+    }
+
+    /** The SoundCloud playlist (/sets/) URL of a linked album, or "" when none is known. */
+    public String getAlbumPlaylistUrl(String accountOrUrl, String album) {
+        if (album == null || album.trim().isEmpty() || accountOrUrl == null || accountOrUrl.trim().isEmpty()) return "";
+        String raw = accountOrUrl.trim();
+        String account = raw.contains("://") ? SoundCloudCatalog.extractHandle(raw)
+                : (raw.startsWith("@") ? raw.substring(1) : raw);
+        account = account.toLowerCase(java.util.Locale.ROOT);
+        if (account.isEmpty()) return "";
+        try (Cursor cursor = database.rawQuery(
+                "select url from soundcloud_playlist where account = ? and album = ?",
+                new String[]{account, album.trim()})) {
+            if (cursor.moveToFirst()) {
+                String url = cursor.getString(0);
+                return url == null ? "" : url.trim();
+            }
+        } catch (Exception e) {
+            // older DB without soundcloud_playlist
+        }
+        return "";
     }
 
     /**

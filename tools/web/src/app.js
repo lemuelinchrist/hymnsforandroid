@@ -920,7 +920,7 @@ async function playAlbumFromCatalog(album, {startUrl = null, startHymn = null, s
   const all = album.toTracks();
   if (!all.length) return;
   const tracks = shuffle ? buildShuffledQueue(all, startUrl, startHymn) : all;
-  const started = await SC.playQueue(tracks, {album: album.name, artist: album.displayArtist});
+  const started = await SC.playQueue(tracks, {album: album.name, artist: album.displayArtist, url: album.playlistUrl || ''});
   if (started) {
     if (onStart) onStart();
     if (tracks[0] && tracks[0].hymns[0]) go('#/h/' + tracks[0].hymns[0]);
@@ -931,7 +931,7 @@ async function playAccountFromCatalog(account, {startUrl = null, startHymn = nul
   const all = account.toTracks();
   if (!all.length) return;
   const tracks = buildShuffledQueue(all, startUrl, startHymn);
-  const started = await SC.playBatched(tracks, {album: '', artist: account.displayName}, SC.ACCOUNT_BATCH_SIZE);
+  const started = await SC.playBatched(tracks, {album: '', artist: account.displayName, url: account.url || ''}, SC.ACCOUNT_BATCH_SIZE);
   if (started) {
     if (onStart) onStart();
     if (tracks[0] && tracks[0].hymns[0]) go('#/h/' + tracks[0].hymns[0]);
@@ -1029,7 +1029,10 @@ function renderRecordingsBody(body, {query = '', mode = 'albums', sort = 'most',
             if (alb) { playAlbumFromCatalog(alb, {startUrl: e.url, startHymn: e.hymns[0], shuffle: true, onStart: onAfterPlay}); return; }
             const acc = e.account && catalog.accountByHandle.get(e.account);
             if (acc) { playAccountFromCatalog(acc, {startUrl: e.url, startHymn: e.hymns[0], onStart: onAfterPlay}); return; }
-            SC.playQueue([e.toTrack()], {album: e.album, artist: e.displayArtist}).then((ok) => {
+            SC.playQueue([e.toTrack()], {
+              album: e.album, artist: e.displayArtist,
+              url: e.album ? DB.albumPlaylistUrl(e.url, e.album) : (e.account ? 'https://soundcloud.com/' + e.account : ''),
+            }).then((ok) => {
               if (ok) { if (onAfterPlay) onAfterPlay(); if (e.hymns[0]) go('#/h/' + e.hymns[0]); }
             });
           });
@@ -1048,7 +1051,12 @@ function renderRecordingsBody(body, {query = '', mode = 'albums', sort = 'most',
         h('div', {class: 'rec-drill-top'},
           h('button', {type: 'button', class: 'icon-btn rec-back', 'aria-label': tr('Back'), onclick: onBack}, icon('prev')),
           alb.artworkUrl ? artIcon(alb.artworkUrl, 'rec-icon-album rec-drill-art', 'album') : null,
-          h('div', {class: 'rec-drill-info'}, h('h1', null, alb.name), h('p', {class: 'muted small'}, sub))),
+          h('div', {class: 'rec-drill-info'},
+            h('h1', null, alb.playlistUrl
+              ? h('a', {class: 'rec-drill-link', href: alb.playlistUrl, target: '_blank', rel: 'noopener', title: tr('Open on SoundCloud')},
+                  alb.name, icon('external'))
+              : alb.name),
+            h('p', {class: 'muted small'}, sub))),
         h('div', {class: 'rec-actions'},
           h('button', {type: 'button', class: 'rec-btn primary', onclick: () => playAlbumFromCatalog(alb, {shuffle: true, onStart: onAfterPlay})},
             icon('shuffle'), tr('Shuffle album ({0})', alb.entries.length)),
@@ -1076,7 +1084,12 @@ function renderRecordingsBody(body, {query = '', mode = 'albums', sort = 'most',
         h('div', {class: 'rec-drill-top'},
           h('button', {type: 'button', class: 'icon-btn rec-back', 'aria-label': tr('Back'), onclick: onBack}, icon('prev')),
           accountIcon(acc, ' rec-drill-art'),
-          h('div', {class: 'rec-drill-info'}, h('h1', null, acc.displayName), h('p', {class: 'muted small'}, sub))),
+          h('div', {class: 'rec-drill-info'},
+            h('h1', null, acc.url
+              ? h('a', {class: 'rec-drill-link', href: acc.url, target: '_blank', rel: 'noopener', title: tr('Open on SoundCloud')},
+                  acc.displayName, icon('external'))
+              : acc.displayName),
+            h('p', {class: 'muted small'}, sub))),
         h('div', {class: 'rec-actions'},
           h('button', {type: 'button', class: 'rec-btn primary', onclick: () => playAccountFromCatalog(acc, {onStart: onAfterPlay})},
             icon('shuffle'), shuffleLabel)));
@@ -1687,7 +1700,13 @@ function playSoundCloud({url, hymn, album, artist}) {
   const rest = all.filter((t) => t.url !== url);
   for (let i = rest.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [rest[i], rest[j]] = [rest[j], rest[i]]; }
   if (!album) rest.splice(MOST_OF_AN_ARTIST - 1);
-  SC.playQueue([first, ...rest], {album, artist});
+  let headUrl = '';
+  if (album) headUrl = DB.albumPlaylistUrl(url, album);
+  else {
+    const m = /^https:\/\/soundcloud\.com\/([^/?#]+)\//.exec(url || '');
+    if (m && [first, ...rest].every((t) => (t.url || '').startsWith(m[0]))) headUrl = 'https://soundcloud.com/' + m[1];
+  }
+  SC.playQueue([first, ...rest], {album, artist, url: headUrl});
 }
 
 function familyNode(hymn) {

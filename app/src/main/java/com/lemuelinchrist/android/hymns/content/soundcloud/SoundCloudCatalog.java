@@ -101,19 +101,21 @@ public final class SoundCloudCatalog {
         public final String rawArtist;
         public final String account;
         public final String artworkUrl;
+        public final String playlistUrl;
         public final List<Entry> entries;
         public final List<String> books;
         final String normName;
         final String normSearch;
 
         Album(String key, String name, String displayArtist, String rawArtist, String account,
-              String artworkUrl, List<Entry> entries, List<String> books) {
+              String artworkUrl, String playlistUrl, List<Entry> entries, List<String> books) {
             this.key = key;
             this.name = name;
             this.displayArtist = displayArtist;
             this.rawArtist = rawArtist;
             this.account = account;
             this.artworkUrl = artworkUrl == null ? "" : artworkUrl;
+            this.playlistUrl = playlistUrl == null ? "" : playlistUrl;
             this.entries = Collections.unmodifiableList(entries);
             this.books = Collections.unmodifiableList(books);
             this.normName = SearchText.norm(name);
@@ -162,6 +164,10 @@ public final class SoundCloudCatalog {
 
         public String displayName() {
             return "@" + handle;
+        }
+
+        public String profileUrl() {
+            return SC_PREFIX + handle;
         }
 
         /** The colour of the account's icon: always the same one for an account, and the same as in the web app (db.js accountColor). */
@@ -237,11 +243,19 @@ public final class SoundCloudCatalog {
     /** Builds the catalog with optional album/account artwork URLs keyed as in {@code soundcloud_art}. */
     public static SoundCloudCatalog build(List<Row> rows, Set<String> disabledLanguages,
                                           Map<String, String> albumArt, Map<String, String> accountArt) {
+        return build(rows, disabledLanguages, albumArt, accountArt, Collections.emptyMap());
+    }
+
+    /** Builds the catalog with optional artwork URLs and playlist URLs (keyed by {@code account + "\0" + album}). */
+    public static SoundCloudCatalog build(List<Row> rows, Set<String> disabledLanguages,
+                                          Map<String, String> albumArt, Map<String, String> accountArt,
+                                          Map<String, String> albumPlaylists) {
         if (rows == null || rows.isEmpty()) {
             return new SoundCloudCatalog(Collections.emptyList(), Collections.emptyList(), Collections.emptyList());
         }
         Map<String, String> safeAlbumArt = albumArt == null ? Collections.emptyMap() : albumArt;
         Map<String, String> safeAccountArt = accountArt == null ? Collections.emptyMap() : accountArt;
+        Map<String, String> safePlaylists = albumPlaylists == null ? Collections.emptyMap() : albumPlaylists;
 
         // Deduplicate by URL, collecting all enabled hymns linked to each recording.
         Map<String, EntryBuilder> byUrl = new LinkedHashMap<>();
@@ -295,8 +309,9 @@ public final class SoundCloudCatalog {
             String[] meta = albumMeta.get(key);
             String shownArtist = mostCommonArtist(list);
             String artKey = meta[0] + "::" + shownArtist;
+            String plKey = meta[2].toLowerCase(Locale.ROOT) + "\0" + meta[0];
             Album album = new Album(key, meta[0], shownArtist, meta[1], meta[2],
-                    safeAlbumArt.get(artKey), list, new ArrayList<>(books));
+                    safeAlbumArt.get(artKey), safePlaylists.get(plKey), list, new ArrayList<>(books));
             albumList.add(album);
             builtAlbums.put(key, album);
         }

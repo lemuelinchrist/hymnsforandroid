@@ -77,6 +77,8 @@ async function main() {
         const q = await queue(page);
         assert(q.length === 12 && q[0].hymn === 'E1' && q[0].now, JSON.stringify(q));
         assert(await page.textContent('.sc-album') === 'The Triune God Has Now Become Our All', 'title');
+        const albumHref = await page.getAttribute('.sc-album', 'href');
+        assert(albumHref === 'https://soundcloud.com/livingstreamministry/sets/the-triune-god-has-now-become-our-all-1', 'album playlist link: ' + albumHref);
         assert(await sounding(page), 'it plays');
       }),
       test('no album: 30 of the artist, the tapped one first', async () => {
@@ -210,8 +212,11 @@ async function main() {
         await page.click('.search-hub .rec-list .rec-row');
         await page.waitForSelector('.search-hub .rec-drill h1');
         assert((await page.textContent('.search-hub .rec-drill h1')) === '@hymnstream', 'account drill');
+        assert((await page.getAttribute('.search-hub .rec-drill h1 a', 'href')) === 'https://soundcloud.com/hymnstream', 'account drill link');
         await page.click('.search-hub .rec-list .rec-row');
         await page.waitForSelector('.search-hub .rec-actions .rec-btn:nth-child(2)');
+        const drillAlbumHref = await page.getAttribute('.search-hub .rec-drill h1 a', 'href');
+        assert(drillAlbumHref && drillAlbumHref.startsWith('https://soundcloud.com/hymnstream/sets/'), 'album drill playlist link: ' + drillAlbumHref);
         await page.click('.search-hub .rec-back');
         await page.waitForSelector('.search-hub .rec-drill h1');
         assert((await page.textContent('.search-hub .rec-drill h1')) === '@hymnstream', 'back to account');
@@ -227,6 +232,8 @@ async function main() {
         await wait(500);
         assert(page.url().includes('#/h/'), 'navigated to hymn: ' + page.url());
         await page.click('.sc-info'); await wait(200);
+        const accHeadHref = await page.getAttribute('.sc-album', 'href');
+        assert(accHeadHref === 'https://soundcloud.com/hymns-for-android', 'account queue link: ' + accHeadHref);
         const c1 = (await page.textContent('.sc-count')).trim();
         const m1 = /^50 \/ (\d+)$/.exec(c1);
         assert(m1 && Number(m1[1]) > 100, 'count: ' + c1);

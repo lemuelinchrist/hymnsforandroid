@@ -294,7 +294,7 @@ public class RecordingsTabFragment extends TabFragment implements RecordingsAdap
         bar.setVisibility(View.GONE);
         drillHeader.setVisibility(View.VISIBLE);
 
-        drillTitle.setText(album.name);
+        SoundCloudBar.bindExternalTitle(drillTitle, album.name, album.playlistUrl);
         String songs = Texts.quantity(requireContext(), R.plurals.recordings_song_count, album.trackCount(), album.trackCount());
         drillSub.setText(album.displayArtist.isEmpty() ? songs
                 : getString(R.string.recordings_meta_pair, album.displayArtist, songs));
@@ -317,7 +317,7 @@ public class RecordingsTabFragment extends TabFragment implements RecordingsAdap
         bar.setVisibility(View.GONE);
         drillHeader.setVisibility(View.VISIBLE);
 
-        drillTitle.setText(account.displayName());
+        SoundCloudBar.bindExternalTitle(drillTitle, account.displayName(), account.profileUrl());
         String songs = Texts.quantity(requireContext(), R.plurals.recordings_song_count, account.trackCount(), account.trackCount());
         if (!account.albums.isEmpty()) {
             String albumsText = Texts.quantity(requireContext(), R.plurals.recordings_album_count, account.albums.size(), account.albums.size());
@@ -464,7 +464,7 @@ public class RecordingsTabFragment extends TabFragment implements RecordingsAdap
                                   @Nullable String startHymnId, boolean shuffle) {
         if (getContext() == null) return;
         String hymnId = SoundCloudBar.playAlbum(getContext(), album.toTracks(),
-                album.name, album.displayArtist, startUrl, startHymnId, shuffle);
+                album.name, album.displayArtist, album.playlistUrl, startUrl, startHymnId, shuffle);
         if (hymnId != null && !hymnId.isEmpty()) exitToHymn(hymnId);
     }
 
@@ -472,7 +472,7 @@ public class RecordingsTabFragment extends TabFragment implements RecordingsAdap
                                     @Nullable String startHymnId) {
         if (getContext() == null) return;
         String hymnId = SoundCloudBar.playAccount(getContext(), account.toTracks(),
-                account.displayName(), startUrl, startHymnId);
+                account.displayName(), account.profileUrl(), startUrl, startHymnId);
         if (hymnId != null && !hymnId.isEmpty()) exitToHymn(hymnId);
     }
 

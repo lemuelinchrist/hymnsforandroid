@@ -13,14 +13,18 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center_vertical">
-        <TextView
-                android:id="@+id/soundcloudAlbum"
+        <FrameLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:textSize="17sp"
-                android:fontFamily="sans-serif-medium"
-                android:textColor="?attr/hymnText"/>
+                android:layout_weight="1">
+            <TextView
+                    android:id="@+id/soundcloudAlbum"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="17sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="?attr/hymnText"/>
+        </FrameLayout>
         <TextView
                 android:id="@+id/soundcloudAlbumCount"
                 android:layout_width="wrap_content"

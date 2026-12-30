@@ -665,6 +665,11 @@ body.editing-chords .sc-player, body.piano-open .sc-player, body.piano-peek .sc-
 }
 .sc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
 .sc-album { font-weight: 700; font-size: 15.5px; }
+.sc-album-link, .rec-drill-link { color: inherit; text-decoration: none; }
+.sc-album-link:hover, .sc-album-link:focus-visible, .rec-drill-link:hover, .rec-drill-link:focus-visible { text-decoration: underline; }
+.sc-album-link .icon, .rec-drill-link .icon { display: inline-flex; vertical-align: -2px; margin-left: 5px; opacity: .55; }
+.sc-album-link .icon svg, .rec-drill-link .icon svg { width: 14px; height: 14px; }
+.sc-album-link:hover .icon, .rec-drill-link:hover .icon { opacity: .95; }
 .sc-count { color: var(--muted); font-size: 13px; white-space: nowrap; }
 .sc-frame { width: 100%; height: 120px; border: 0; border-radius: 10px; display: block; }
 .sc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
