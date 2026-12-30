@@ -2,7 +2,7 @@ PRAGMA foreign_keys=OFF;
 BEGIN TRANSACTION;
 CREATE TABLE SEQUENCE (SEQ_NAME VARCHAR(50) NOT NULL, SEQ_COUNT NUMBER(19), PRIMARY KEY (SEQ_NAME));
 INSERT INTO SEQUENCE VALUES('SEQ_GEN',X'3530');
-INSERT INTO SEQUENCE VALUES('stanza',434973);
+INSERT INTO SEQUENCE VALUES('stanza',434974);
 INSERT INTO SEQUENCE VALUES('link',186200);
 INSERT INTO SEQUENCE VALUES('related',X'36323439');
 CREATE TABLE IF NOT EXISTS "hymns" (
@@ -18929,7 +18929,7 @@ INSERT INTO hymns VALUES('BF686',NULL,NULL,NULL,'Come into every corner of my he
 INSERT INTO hymns VALUES('BF687',NULL,NULL,NULL,'For He is our God,','BF','Ab Major','Scriptures for Singing',NULL,'687',NULL,NULL,NULL,NULL,'Psalms 95:7-8',NULL,NULL,'Do Not Harden Your Heart (Psalms 95:7-8)');
 INSERT INTO hymns VALUES('BF688',NULL,NULL,'What is my part in Your move?','Lord, here I am, what do You see?','BF','C Major','Consecration',NULL,'688','Answering the Lord’s Call',NULL,NULL,NULL,'Revelation 14:1-5',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF689',NULL,NULL,NULL,'When I behold the wonders of Your hand,','BF','Bb Major','Consecration',NULL,'689','Constrained by the Lord’s Love',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
-INSERT INTO hymns VALUES('BF690',NULL,NULL,NULL,'For I had much joy (much joy, much joy)','BF','C Major','Scriptures for Singing',NULL,'690',NULL,NULL,NULL,NULL,'Philemon 7',NULL,NULL,'For I had much joy (Philemon 7)');
+INSERT INTO hymns VALUES('BF690',NULL,NULL,NULL,'For I had much joy (much joy, much joy)','BF','D Major','Scriptures for Singing',NULL,'690',NULL,'4/4','1121553533232132',NULL,'Philemon 7',NULL,NULL,'For I had much joy (Philemon 7)');
 INSERT INTO hymns VALUES('BF691',NULL,NULL,'Thank You, Lord, that You allow me to fail.','Blessed are those who fail;','BF','G Major','Comfort in Trials',NULL,'691','By God’s Sovereignty','4/4','3357166651233357',NULL,NULL,NULL,NULL,'Blessed Are Those Who Fail');
 INSERT INTO hymns VALUES('BF692',NULL,NULL,'Christ has come to cast fire upon the earth;','The life-sap is flowing,','BF','A Major','Experience of Christ',NULL,'692','As Life',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF693',NULL,NULL,'Be ready to move, be ready to go,','The Passover feast, including the lamb,','BF','D Major','Experience of Christ',NULL,'693','As Food',NULL,NULL,NULL,'Exodus 12:3-11',NULL,NULL,'The Passover Feast');
@@ -117153,7 +117153,7 @@ INSERT INTO stanza VALUES('BF689','5','For many years I held back, Lord, from Yo
 INSERT INTO stanza VALUES('BF689','6','I’m opening more than one little part,<br/>I’m opening my whole heart up to You.<br/>Do all that’s in Your heart concerning me, Lord;<br/>I’m not afraid, Lord, I have You.<br/>',NULL,434926,6);
 INSERT INTO stanza VALUES('BF689','7','Lord, gain the worshippers that You desire,<br/>The ones who worship in reality.<br/>Oh, work Yourself into my being until, Lord,<br/>True worship, Lord, is gained for Thee.<br/>',NULL,434927,7);
 INSERT INTO stanza VALUES('BF690','1','For I had much joy (much joy, much joy)<br/>And encouragement (and encouragement)<br/>Over your love (over your love),<br/>Over your love.<br/>',NULL,434928,1);
-INSERT INTO stanza VALUES('BF690','2','Because the inward parts of the saints<br/>Have been refreshed through you, my brother;<br/>Because the inward parts of the saints<br/>Have been refreshed through you, my sister;<br/>Because the inward parts of the saints<br/>Have been refreshed through you, through you!<br/>',NULL,434929,2);
+INSERT INTO stanza VALUES('BF690','2','Because the inward parts of the saints<br/>Have been refreshed through you, my brother;<br/>Because the inward parts of the saints<br/>Have been refreshed through you, my sister;<br/>Because the inward parts of the saints<br/>Have been refreshed through you, through you!<br/>',NULL,434929,3);
 INSERT INTO stanza VALUES('BF691','1','Blessed are those who fail;<br/>Blessed are those who fall.<br/>This is God’s sovereign way,<br/>That He would become our all.<br/>Through failure we can know God,<br/>Experience and enjoy Him.<br/>',NULL,434930,1);
 INSERT INTO stanza VALUES('BF691','chorus','Thank You, Lord, that You allow me to fail.<br/>I was dead, but now I live.<br/>Praise You for not always letting me prevail.<br/>Though my heart be broken, my spirit be broken,<br/>Make these failures precious and sweet to me.<br/>',NULL,434931,2);
 INSERT INTO stanza VALUES('BF691','2','As the younger son,<br/>I was lost but found again.<br/>As the Father, You<br/>Waited for me to return.<br/>Together we’re rejoicing;<br/>Your riches and love now reach me.<br/>',NULL,434932,3);
@@ -117198,6 +117198,7 @@ INSERT INTO stanza VALUES('BF702','4','A golden girdle is upon His breast and<br
 INSERT INTO stanza VALUES('BF577','2','So shall they put My name<br/>Upon the children of Israel,<br/>That I Myself may bless them,<br/>That I Myself may bless them.<br/>',NULL,434971,2);
 INSERT INTO stanza VALUES('BF598','end-note','(Repeat stanza 1)<br/>',NULL,434972,2);
 INSERT INTO stanza VALUES('BF569','end-note','(Repeat stanza 1)<br/>',NULL,434973,2);
+INSERT INTO stanza VALUES('BF690','end-note','(Repeat stanza 1)<br/>',NULL,434974,2);
 CREATE TABLE IF NOT EXISTS "link"
 (
 	"id" INTEGER NOT NULL,
