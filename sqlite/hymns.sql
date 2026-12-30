@@ -18856,7 +18856,7 @@ INSERT INTO hymns VALUES('BF544',NULL,NULL,NULL,'He who overcomes,','BF','D Majo
 INSERT INTO hymns VALUES('BF547',NULL,NULL,NULL,'But an hour is coming,','BF','Bb Major','Scriptures for Singing',NULL,'547',NULL,'4/4','1112152166511666',NULL,'John 4:23-24,',NULL,NULL,'In spirit and truthfulness (John 4:23-24)');
 INSERT INTO hymns VALUES('BF549',NULL,NULL,NULL,'O dear Lord, have your way','BF','C Major','Consecration',NULL,'549','Yielding to the Lord',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF550',NULL,NULL,'God is my strength and song,','Jehovah is a man of war,','BF','Bb Major','Scriptures for Singing',NULL,'550',NULL,NULL,NULL,NULL,'Exodus 15:1-18,',NULL,NULL,NULL);
-INSERT INTO hymns VALUES('BF551',NULL,NULL,NULL,'The Triune God is one in essence','BF','D Major','Experience of God',NULL,'551',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);
+INSERT INTO hymns VALUES('BF551',NULL,NULL,NULL,'The Triune God is one in essence','BF','D Major','Experience of God',NULL,'551',NULL,'4/4','5333327164333123',NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF553',NULL,NULL,'Under the visions of God','The most important matter for a person who serves the Lord','BF','C Major','Banner Song',NULL,'553',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF554',NULL,NULL,NULL,'According to my earnest expectation and hope','BF','G Major','Scriptures for Singing',NULL,'554',NULL,NULL,NULL,NULL,'Philippians 1:20,',NULL,NULL,'According to my earnest expectation and hope (Philippians 1:20)');
 INSERT INTO hymns VALUES('BF555','George Matheson (1842-1906)',NULL,NULL,'Jesus, Fountain of my days,','BF','C Major','Experience of Christ','7.7.7.7.7.7.','555','As Everything','4/4','3322171443213233','E525',NULL,NULL,1,NULL);
@@ -107969,9 +107969,9 @@ INSERT INTO stanza VALUES('BF533','2','And the peace of God which surpasses unde
 INSERT INTO stanza VALUES('BF534','1','To open their eyes,<br/>To turn them from darkness to light<br/>From the authority of Satan to God,<br/>',NULL,420682,1);
 INSERT INTO stanza VALUES('BF534','2','To open their eyes,<br/>To turn them from darkness to light<br/>From the authority of Satan to God,<br/>',NULL,420683,2);
 INSERT INTO stanza VALUES('BF534','3','That they may receive forgiveness of sins<br/>And inheritance among those<br/>Who have been sanctified by faith in Me.<br/>Therefore, King Agrippa,<br/>I was not disobedient to the heavenly vision<br/>',NULL,420684,3);
-INSERT INTO stanza VALUES('BF536','1','O Lord, You have been<br/>O Lord, You have been<br/>our dwelling place<br/>our dwelling place<br/>In all generations<br/>In all generations<br/>',NULL,420685,1);
-INSERT INTO stanza VALUES('BF536','2','For You have made Jehovah,<br/>who is my refuge,<br/>Even the Most High,<br/>Your habitation<br/>',NULL,420686,2);
-INSERT INTO stanza VALUES('BF536','3','For You have made Jehovah,<br/>who is my refuge,<br/>Even the Most High,<br/>Your habitation<br/>',NULL,420687,3);
+INSERT INTO stanza VALUES('BF536','1','O Lord, You have been<br/>O Lord, You have been<br/>Our dwelling place<br/>Our dwelling place<br/>In all generations<br/>In all generations<br/>',NULL,420685,1);
+INSERT INTO stanza VALUES('BF536','2','For You have made Jehovah,<br/>Who is my refuge,<br/>Even the Most High,<br/>Your habitation<br/>',NULL,420686,2);
+INSERT INTO stanza VALUES('BF536','3','For You have made Jehovah,<br/>Who is my refuge,<br/>Even the Most High,<br/>Your habitation<br/>',NULL,420687,3);
 INSERT INTO stanza VALUES('NS360','chorus','And confessedly, great is the mystery,<br/>The mystery of godliness:<br/>',NULL,420688,2);
 INSERT INTO stanza VALUES('BF537','1','Jesus, Name above all names!<br/>Beautiful Savior, glorious Lord!<br/>Emmanuel, God is with us!<br/>Blessed Redeemer, Living Word!<br/>Emmanuel, Emmanuel,<br/>His name is called Emmanuel.<br/>God with us, revealed to us,<br/>His name is called Emmanuel.<br/>',NULL,420689,1);
 INSERT INTO stanza VALUES('BF538','1','Little children, love one another;<br/>As the Father loves us, let us love our brothers.<br/>',NULL,420690,1);
@@ -116977,9 +116977,9 @@ INSERT INTO stanza VALUES('BF550','4','Now ascended to the throne,<br/>Jesus is 
 INSERT INTO stanza VALUES('BF550','chorus','Your lovingkindness led Your people<br/>Into Your holy habitation,<br/>The sanctuary for Your dwelling,<br/>Strengthen by Your hand.<br/>Reign, Lord, for eternity!<br/>',NULL,434749,9);
 INSERT INTO stanza VALUES('BF550','5','Let Your enemies melt away,<br/>Let them be dismayed!<br/>Terror and dread have fallen upon them,<br/>They are still as stone!<br/>',NULL,434750,10);
 INSERT INTO stanza VALUES('BF550','chorus','Our enemies have been defeated—<br/>Nothing we fear, for God has triumphed.<br/>He is enthroned upon our praises,<br/>Lord, we look to You.<br/>Praise now is our victory!<br/>Reign, Lord, for eternity!<br/>',NULL,434751,11);
-INSERT INTO stanza VALUES('BF551','1','The Triune God is one in essence<br/>Yet three in his economy<br/>Co-existing, co-inhering<br/>The eternal God is He!<br/>',NULL,434752,1);
-INSERT INTO stanza VALUES('BF551','2','The grace of our Lord Jesus Christ<br/>The love of God<br/>And the fellowship<br/>Of the Holy Spirit be with you all<br/>',NULL,434753,2);
-INSERT INTO stanza VALUES('BF551','3','God’s goal is to dispense himself<br/>The Triune God in me (and I know Lord that)<br/>Wherever I go, whatever I do<br/>You will never leave me<br/>',NULL,434754,3);
+INSERT INTO stanza VALUES('BF551','1','The Triune God is one in essence<br/>Yet three in His economy<br/>Co-existing, co-inhering<br/>The eternal God is He!<br/>',NULL,434752,1);
+INSERT INTO stanza VALUES('BF551','2','The grace of the Lord Jesus Christ<br/>The love of God<br/>And the fellowship<br/>Of the Holy Spirit be with you all<br/>',NULL,434753,2);
+INSERT INTO stanza VALUES('BF551','3','God’s goal is to dispense Himself<br/>The Triune God in me (and I know Lord that)<br/>Wherever I go, whatever I do<br/>You will never leave me<br/>',NULL,434754,3);
 INSERT INTO stanza VALUES('BF553','1','The most important matter for a person who serves the Lord<br/>Is that he must see visions of God;<br/>The most important matter for a person who serves the Lord<br/>Is that he must see visions of God;<br/>',NULL,434755,1);
 INSERT INTO stanza VALUES('BF553','chorus','Under the visions of God<br/>We are directed toward God’s destination;<br/>And our life is controlled, our life is controlled,<br/>According to God’s economy.<br/>According to God’s economy.<br/>',NULL,434756,2);
 INSERT INTO stanza VALUES('BF554','1','According to my earnest expectation and hope<br/>that in nothing I will be put to shame,<br/>but with all boldness, as always,<br/>even now Christ will be magnified in my body,<br/>whether through life or through death.<br/>',NULL,434757,1);
