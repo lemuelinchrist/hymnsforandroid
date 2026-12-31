@@ -18949,7 +18949,7 @@ INSERT INTO hymns VALUES('BF705',NULL,NULL,NULL,'And walk in love,','BF','E Majo
 INSERT INTO hymns VALUES('BF706',NULL,NULL,'Nothing extraordinary, but living the ordinary','Following the overcoming way','BF','C Major','The Church',NULL,'706','The Overcomers','4/4','3455565433211123',NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF707',NULL,NULL,NULL,'And I also say to you that you are Peter,','BF','G Major','Scriptures for Singing',NULL,'707',NULL,'4/4','3451765654533451',NULL,'Matthew 16:18-19',NULL,NULL,'And I Also Say to You That You Are Peter (Matthew 16:18-19)');
 INSERT INTO hymns VALUES('BF708',NULL,NULL,NULL,'Remind me, Lord,','BF','C Major','Longings',NULL,'708','For a Closer Walk with Christ','4/4','3532265212313532',NULL,NULL,NULL,NULL,NULL);
-INSERT INTO hymns VALUES('BF709',NULL,NULL,'Then we flow out—just who we are,','Through many conversations,','BF','G Major','Experience of God',NULL,'709','Fellowship with Him',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
+INSERT INTO hymns VALUES('BF709',NULL,NULL,'Then we flow out—just who we are,','Through many conversations,','BF','C Major','Experience of God',NULL,'709','Fellowship with Him','4/4','1111123345555432',NULL,NULL,NULL,NULL,NULL);
 CREATE TABLE IF NOT EXISTS "stanza" (
 	 "parent_hymn" TEXT NOT NULL,
 	 "no" TEXT NOT NULL,
