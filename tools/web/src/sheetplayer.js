@@ -24,6 +24,7 @@ const param = (id) => id.replace(/_\d+$/, '');   // an element the left hand's n
 export function createSheetPlayer(view, {tune, store, stopTune, onchange, onprogress}) {
   const prefs = Object.assign({speed: 1, loop: false}, store.get('sheetPlayer', {}), {speed: 1});   // the tempo is not kept: every hymn starts at its own
   const keep = () => store.set('sheetPlayer', {loop: prefs.loop});
+  view.setLoop(prefs.loop);
 
   let score = null, scoreXml = '', scoreChoice = '', ctl = null, from = 0, bpm = DEFAULT_BPM, lastRender = -1, tempoFor = null, lastScroll = 0, starting = 0;
   let open = false, canPlay = true, shownBar = 0, totalBars = 0, barRender = -1, shownStartBar = 0, startRender = -1;
@@ -209,7 +210,7 @@ export function createSheetPlayer(view, {tune, store, stopTune, onchange, onprog
     get currentBpm() { return Math.round((view.baseBpm || bpm) * prefs.speed); },
     get bar() { return lastReportedBar; },
     get bars() { return totalBars; },
-    setLoop(on) { prefs.loop = !!on; keep(); restart(); if (onchange) onchange({}); },
+    setLoop(on) { prefs.loop = !!on; keep(); view.setLoop(prefs.loop); restart(); if (onchange) onchange({}); },
     setSpeed(v, commit = false) {
       prefs.speed = Math.max(MIN_SPEED, Math.min(MAX_SPEED, parseFloat(v) || 1));
       if (commit) { keep(); restart(); }

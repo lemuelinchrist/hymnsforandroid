@@ -9,7 +9,7 @@
 // from is the app's (host.js).
 import {host} from './host.js';
 import {tr} from './i18n.js';
-import {addPiano, isVoiced, melodyOnly, silentChords, spellOut} from './piano.js';
+import {addPiano, isVoiced, melodyOnly, silentChords, spellOut, oneEnding} from './piano.js';
 import {simplifyBars} from './simplify.js';
 import {enrichBars} from './enrich.js';
 import {readJianpu, addJianpuRow, drawJianpuRow, renderJianpuView, drawArcs, keyText, meterText} from './jianpu.js';
@@ -481,6 +481,7 @@ export class SheetView {
     this.baseHands = null;         // the piano part the sheet starts with (handsOf), null when it names none
     this.onSheet = null;           // called when a sheet has been read, before it is drawn
     this.soundXml = null;          // the MEI as it sounds: in this key, with the edits, without the guitar's changes
+    this.loop = false;             // Loop is on: of two endings the sheet shows the loop's (setLoop; the player sets it)
     this.renders = 0;              // how many times the music was drawn (the player lights notes up again after one)
     this.failed = false;
     this.onsound = null;
@@ -718,6 +719,8 @@ export class SheetView {
     let doc = parseXml(xml);
     if (voiced || hard) { chordLevel(doc, level); xml = new XMLSerializer().serializeToString(doc); }
     this.level = level;
+    // of two endings the one that is played now (both while the chords are edited: they count as bars there)
+    if (!this.editing) oneEnding(doc, this.loop);
     // chord symbols that never sound (two on one beat: only the one nearest the beat is played) are marked here and not drawn (taken out
     // below, once the piano part and the capo are made from all the chords); what plays (soundXml) is untouched, and while the chords
     // are being edited every one is shown
@@ -818,6 +821,13 @@ export class SheetView {
     }
     if (this.jianpuShown !== 'both') this.meiText = new XMLSerializer().serializeToString(doc);
     if (this.onsound) this.onsound();
+  }
+
+  // Loop switched on or off: a sheet with an ending for each is drawn again with the other
+  setLoop(on) {
+    if (this.loop === !!on) return;
+    this.loop = !!on;
+    if (this.baseXml && /<measure[^>]* type="(loop|end)"/.test(this.baseXml) && !this.editing) this.update();
   }
 
   // jianpu failed on this sheet: the staff alone, as if it had not been asked for

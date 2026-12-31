@@ -751,6 +751,24 @@ const verovio = require(vfile);
       [66, 8], [69, 16], [64, 24], [66, 8], [69, 16], [64, 24], [66, 8], [69, 16]
     ]);
   });
+  test('two endings: one while the apps loop, one for the end, on the same bar number; the editor plays the one for the end', () => {
+    const s = {title: 'Loop Test', key: 'G', mode: 'major', time: [4, 4], tempo: 120, pickup: 0,
+      notes: [{p: 71, d: 8, ch: 'G', w: ['Thee']}, {p: 67, d: 8, w: ['']}, {p: 67, d: 8, tie: true, ch: 'Am7'}, {p: null, d: 8}, {p: 67, d: 8, ch: 'G', w: ['']}, {p: null, d: 8}]};
+    assert.ok(!M.hasEndings(s) && !M.toMei(s).includes('type="loop"'));
+    assert.strictEqual(M.markEnding(s, 3, 'loop'), 2, 'the mark goes on the first note of the bar');
+    assert.strictEqual(M.markEnding(s, 5, 'end'), 4);
+    assert.strictEqual(M.noteBefore(s.notes, 4), 1, 'the second ending is held on from before the first');
+    s.notes[4].tie = true;
+    const mei = M.toMei(s), id = (n) => mei.split('<measure n="')[n].match(/<note xml:id="([^"]+)"/)[1];
+    assert.ok(mei.includes('<measure n="2" type="loop" right="rptend">') && mei.includes('<measure n="2" type="end" right="end">') && tk.loadData(mei));
+    assert.deepStrictEqual([id(2), id(3)].map(x => (mei.split('<measure n="')[1].match(new RegExp('<tie [^>]*endid="#' + x + '"', 'g')) || []).length), [1, 1], 'a tie into each');
+    assert.ok(!mei.includes('Loop on') && M.toMei(s, {flags: true}).includes('Loop on') && M.toMei(s, {flags: true}).includes('Loop off'));
+    assert.deepStrictEqual(M.expandBars(s, 3), [0, 2]);
+    assert.strictEqual(M.playList(s, {ordered: true}).total, 32);
+    M.markEnding(s, 2, 'loop'); M.markEnding(s, 4, 'end'); assert.ok(!M.hasEndings(s), 'the same button again takes the mark away');
+    const h = {title: 'Held', key: 'G', mode: 'major', time: [4, 4], tempo: 120, pickup: 0, notes: [{p: 67, d: 24, w: ['Thee']}, {p: null, d: 8}]};
+    assert.strictEqual(M.markEnding(h, 1, 'loop'), 1); assert.deepStrictEqual(h.notes.map(n => [n.d, !!n.tie, n.only || '']), [[16, false, ''], [8, true, 'loop'], [8, false, '']], 'a note over the bar line is split there');
+  });
   test('Flowing on a 4/4 sheet in long notes: one figure over two written bars', () => {
   const rh = M.styles({time: [4, 4]}).find((f) => f.id === 'dynamic').kinds.find((x) => x.id === 'adaptive').rhythms[0];
   const run = (bpm) => {   // 16 bars, a chord for two bars each; onsets a second in the left hand (the ending left out)

@@ -58,7 +58,7 @@
     var marks = show && lh ? lh.marks.filter(function (m, i) { return i > 0 || !m.song; }).map(function (m) { return {t: m.t, text: patternLabel(m.a)}; }) : [];
     leadMei = M.toMei(sheet);
     pianoMei = piano ? M.toMei(sheet, {left: left, right: rh, pedal: pedal}) : '';
-    var shown = show ? M.toMei(sheet, {left: left, right: rh, pedal: pedal, marks: marks, countLine: prefs.counts && !!lh}) : leadMei;
+    var shown = show ? M.toMei(sheet, {left: left, right: rh, pedal: pedal, marks: marks, flags: true, countLine: prefs.counts && !!lh}) : M.hasEndings(sheet) ? M.toMei(sheet, {flags: true}) : leadMei;
     drawnBars = M.layout(sheet, sheet.notes, 'n', show && lh ? Math.max(M.total(sheet.notes), M.total(lh.events)) : 0);
     var width = $('music').clientWidth || 800, scale = Math.round(clamp(Math.round(width / 18), 40, 64) * prefs.zoom);
     tk.setOptions({pageWidth: Math.round(width * 100 / scale), pageHeight: 60000, adjustPageHeight: true, scale: scale, breaks: 'auto',
@@ -239,6 +239,8 @@
       document.querySelectorAll('button[data-act="wordleft"]').forEach(function (b) { b.disabled = !wl; });
       document.querySelectorAll('button[data-act="wordright"]').forEach(function (b) { b.disabled = !wr; });
       if (document.activeElement !== $('mark')) $('mark').value = n.mark || '';
+      var ending = M.endings(sheet, 1e4)[place(selTime()).bar - 1], begins = ending && ending.first ? ending.kind : '';
+      $('endLoop').classList.toggle('on', begins === 'loop'); $('endStop').classList.toggle('on', begins === 'end');
       if (document.activeElement !== $('noteTempo')) $('noteTempo').value = n.bpm || '';
       $('markLeft').disabled = !(n.mark || n.bpm) || sel <= 0; $('markRight').disabled = !(n.mark || n.bpm) || sel >= sheet.notes.length - 1;
       if (document.activeElement !== $('comment')) $('comment').value = n.c || '';
@@ -814,8 +816,11 @@
         L.splice(at, 0, m); sel = anchor = at; head = -1;
       });
     }
+    else if (a === 'endloop' || a === 'endstop') {
+      if (hand === 'n' && n) edit(function () { sel = anchor = M.markEnding(sheet, sel, a === 'endloop' ? 'loop' : 'end'); });
+    }
     else if (a === 'tie') {
-      var b = L[sel - 1];
+      var b = L[hand === 'n' ? M.noteBefore(L, sel) : sel - 1];
       if (n && !M.isRest(n) && b && !M.isRest(b)) edit(function () {
         if (n.tie) delete n.tie;
         else { n.tie = true; n.p = hand === 'l' ? M.pitchesOf(b) : b.p; delete n.e; if (b.e) n.e = true; if (hand !== 'l') n.w = (n.w || ['']).map(function () { return ''; }); }

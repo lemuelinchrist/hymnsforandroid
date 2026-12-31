@@ -231,6 +231,30 @@ async function ui(page) {
     const bad = rows.filter((x) => x.first || !x.round || !x.sorted || !x.inLap);
     assert(rows.length > 12 && rows.some((x) => x.id === 'BF704' && x.merged) && rows.some((x) => !x.merged) && !bad.length, rows.length + ' rows, bad: ' + JSON.stringify(bad.slice(0, 6)));
   });
+  await test('of two endings the sheet plays and draws the one that fits Loop, in every key and view (BF484)', async () => {
+    const r = await page.evaluate(async () => {
+      const {jukeboxScore} = await import('./jukebox.js'), {SheetView} = await import('./sheet.js'), {fetchGzJson} = await import('./files.js');
+      const v = await (await fetch('data/version.json')).json(), xml = (await fetchGzJson(v.sheets.BF)).BF484, out = {views: []};
+      for (const loop of [true, false]) {
+        const s = jukeboxScore(xml, null, 'flowing', loop).score, last = s.barAt[s.barAt.length - 1], mel = s.events.filter((e) => e.hand === 'm'), low = s.events.filter((e) => e.hand === 'l').sort((a, b) => b.q - a.q || a.note - b.note)[0];
+        out[loop ? 'on' : 'off'] = {bars: s.bars, last: last.bar, held: mel[mel.length - 1].d, lap: s.loop ? s.loop.lapLen : 0, bass: low.note % 12};
+      }
+      const host = document.createElement('div'); host.style.width = '900px'; document.body.appendChild(host);
+      const view = new SheetView(host), base = {shift: 0, guitar: false, staff: true, hands: false, scale: 40, melody: false};
+      await view.show('BF484', base);
+      const count = () => view.meiDoc.getElementsByTagName('measure').length + '/' + (host.querySelectorAll('g.measure').length || new Set(Array.from(host.querySelectorAll('.jp-bar')).map((e) => e.dataset.bar)).size);
+      for (const ch of [{}, {shift: 2}, {shift: 0, guitar: true}, {guitar: false, jianpu: 'only'}]) {
+        await view.set(ch);
+        view.setLoop(false); const off = count(); view.setLoop(true); const on = count(), kind = () => view.meiDoc.getElementsByTagName('measure')[31].getAttribute('type'), a = kind(); view.setLoop(false);
+        out.views.push([JSON.stringify(ch), off, on, a, count(), kind()].join(' '));
+      }
+      view.destroy(); host.remove();
+      return out;
+    });
+    assert(r.on.bars === 32 && r.on.last === 32 && r.on.held === 4.5 && r.on.lap === 128, 'round again with bar 32: ' + JSON.stringify(r));
+    assert(r.off.bars === 32 && r.off.last === 32 && r.off.held === 4.5 && r.off.bass === 7, 'without it the song ends on its own bar 32, on G: ' + JSON.stringify(r));
+    assert(r.views.length === 4 && r.views.every((t) => / 32\/32 32\/32 loop 32\/32 end$/.test(t)), 'only the one that fits is drawn: ' + JSON.stringify(r.views));
+  });
   await test('the Backbeat strum is offered for four beats in the bar, and the guitar sheet starts on the sheet\'s own guitar style', async () => {
     const r = await page.evaluate(async () => {
       const {strumOfSheet} = await import('./piano.js'), {handsOf} = await import('./sheet.js'), {stylesOf, sheetInfo, jukeboxScore} = await import('./jukebox.js'), {fetchGzJson} = await import('./files.js');

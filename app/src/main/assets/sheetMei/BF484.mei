@@ -103,10 +103,13 @@
 <measure n="30"><staff n="1"><layer n="1"><note xml:id="n88" dur="4" pname="b" oct="3"><verse n="1"><syl wordpos="i" con="d">whol</syl></verse></note><beam><note xml:id="n89" dur="8" pname="d" oct="4"><verse n="1"><syl wordpos="t">ly</syl></verse></note><note xml:id="n90" dur="8" pname="d" oct="4"><verse n="1"><syl>lost</syl></verse></note></beam><note xml:id="n90_1" dur="4" pname="d" oct="4"/><note xml:id="n91" dur="4" pname="b" oct="3"><verse n="1"><syl>in</syl></verse></note></layer></staff><tie startid="#n90" endid="#n90_1"/>
                   <harm staff="1" tstamp="1" place="above">Am7</harm>
                </measure>
-<measure n="31"><staff n="1"><layer n="1"><note xml:id="n92" dur="4" dots="1" pname="b" oct="3"><verse n="1"><syl eol="1">Thee.</syl></verse></note><note xml:id="n93" dur="8" pname="g" oct="3"/><note xml:id="n93_1" dur="2" pname="g" oct="3"/></layer></staff><slur startid="#n92" endid="#n93"/><tie startid="#n93" endid="#n93_1"/>
+<measure n="31"><staff n="1"><layer n="1"><note xml:id="n92" dur="4" dots="1" pname="b" oct="3"><verse n="1"><syl eol="1">Thee.</syl></verse></note><note xml:id="n93" dur="8" pname="g" oct="3"/><note xml:id="n93_1" dur="2" pname="g" oct="3"/></layer></staff><slur startid="#n92" endid="#n93"/><tie startid="#n93" endid="#n93_1"/><tie startid="#n93_1" endid="#n93_2"/><tie startid="#n93_1" endid="#n93_3"/>
                   <harm staff="1" tstamp="1" place="above">G/B</harm>
                </measure>
-<measure n="32" right="end"><staff n="1"><layer n="1"><note xml:id="n93_2" dur="2" pname="g" oct="3"/><rest xml:id="n94" dur="2"/></layer></staff><tie startid="#n93_1" endid="#n93_2"/>
+<measure n="32" type="loop" right="rptend"><staff n="1"><layer n="1"><note xml:id="n93_2" dur="2" pname="g" oct="3"/><rest xml:id="n94" dur="2"/></layer></staff>
+                  <harm staff="1" tstamp="1" place="above">Am7</harm>
+               </measure>
+<measure n="32" type="end" right="end"><staff n="1"><layer n="1"><note xml:id="n93_3" dur="2" pname="g" oct="3"/><rest xml:id="n95" dur="2"/></layer></staff>
                   <harm staff="1" tstamp="1" place="above">G</harm>
                </measure>
 </section>

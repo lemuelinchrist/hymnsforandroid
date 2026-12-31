@@ -38,6 +38,10 @@ file may hold hand edits. The page draws with the app's own Verovio (`app/src/ma
   it, up to the first melisma note, which takes up the shift, so the words after that stay put; the note left behind
   becomes a melisma note of the word before (`M.shiftWords`; each verse on its own). The side panel has the chord
   builder and a card for each hand.
+- **Two endings**, when a song that loops needs another last bar than one that stops: write both bars at the end of the sheet, choose a note
+  in the first and press **Ending: Loop on**, then one in the second and press **Loop off** (the same button again takes the mark away). The
+  apps play and show only the one that fits; the editor shows both, each with its box, and plays the one for the end. The mark is `only`
+  (`loop` or `end`) on the bar's first note; **Tie** on the second ending's first note ties it to the note before both endings.
 - **Markers and tempo changes** sit on a note, as a chord does: choose the note and fill in **Marker** (a boxed word over the
   sheet: Chorus, Stanza 2, Ending) or **Tempo** (the song goes at this ♩ from this note on, drawn as "♩ = 146"; the tempo at
   the top is the one it starts with). They stay with their note when bars before it come or go; the **← / →** buttons beside

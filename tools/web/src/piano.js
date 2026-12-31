@@ -160,6 +160,20 @@ export function melodyOnly(doc) {
   return doc;
 }
 
+// A sheet can end in two ways: with the bars marked <measure type="loop">, which lead back to the beginning, while Loop is on, and with
+// those marked <measure type="end"> while it is off (BF484). This takes the other ones out of a parsed sheet (in place), with the ties
+// into them, so that the sheet drawn and the sheet played have the one ending and nothing shows that there are two.
+export function oneEnding(doc, loop) {
+  const all = Array.from(doc.getElementsByTagNameNS(MEI_NS, 'measure')), out = all.filter((m) => m.getAttribute('type') === (loop ? 'end' : 'loop'));
+  if (!out.length || out.length === all.length) return doc;
+  const ids = new Set();
+  out.forEach((m) => { for (const n of m.getElementsByTagNameNS(MEI_NS, 'note')) ids.add('#' + xmlId(n)); m.parentNode.removeChild(m); });
+  for (const name of ['tie', 'slur']) for (const t of Array.from(doc.getElementsByTagNameNS(MEI_NS, name))) if (ids.has(t.getAttribute('endid'))) t.parentNode.removeChild(t);
+  const last = all.filter((m) => !out.includes(m)).pop();
+  if (!last.getAttribute('right')) last.setAttribute('right', 'end');
+  return doc;
+}
+
 function readBars(doc) {
   const bars = [];
   let unit = 4, count = 4, fifths = 0, g = 0;
@@ -173,7 +187,7 @@ function readBars(doc) {
     const par = m.parentNode;
     bar.ending = par && par.localName === 'ending' ? parseInt(par.getAttribute('n') || '1', 10) || 1 : 0;   // which ending the bar is in
     bar.rptstart = m.getAttribute('left') === 'rptstart';
-    bar.rptend = m.getAttribute('right') === 'rptend';
+    bar.rptend = m.getAttribute('right') === 'rptend' && m.getAttribute('type') !== 'loop';   // after the loop's ending the player goes round by itself
     const staff = kids(m).find((c) => c.localName === 'staff');
     let end = 0;
     bar.parts = [];   // a sheet with its four voices (parts): the alto (staff 1 layer 2), tenor and bass (staff 2), apart from the melody
@@ -477,6 +491,7 @@ export function silentChords(doc) {
 }
 
 export function scoreOf(doc, choice, {hands = false, loop = false, voices = true} = {}) {
+  oneEnding(doc, loop);
   // a sheet with its four voices plays them as written in Chorale (and under the melody alone): the hymnal's own parts, not a
   // part made from the chords; any other style is made from the chords as usual. voices: false (the sheet at its Medium or Easy
   // level) plays the melody with the chords, or the style, as any other sheet does

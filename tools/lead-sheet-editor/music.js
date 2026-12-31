@@ -246,12 +246,42 @@
     return true;
   }
 
+  // ---- two endings: a note's `only` ('loop' or 'end') says that the sheet from its bar on, up to the next such note, is played and shown
+  // only while Loop is on (it leads back to the beginning) or only while it is off. The apps show the one that fits (piano.js oneEnding).
+  function hasEndings(sheet) { return sheet.notes.some(function (n) { return n.only; }); }
+  // bar index -> {kind, no: the bar's number on the page, first: whether the ending begins there}; the two endings have the same numbers
+  function endings(sheet, nBars) {
+    var out = {}, on = onsets(sheet.notes), off = gridOff(sheet), bar = barLen(sheet), marks = [];
+    sheet.notes.forEach(function (n, i) { if (n.only) marks.push([Math.floor((on[i] + off) / bar), n.only]); });
+    marks.forEach(function (m, k) {
+      var to = k + 1 < marks.length ? marks[k + 1][0] : nBars;
+      for (var b = m[0]; b < to; b++) out[b] = {kind: m[1], no: marks[0][0] + 1 + b - m[0], first: b === m[0], last: b === to - 1};
+    });
+    return out;
+  }
+  // Marks the bar of note i as the beginning of an ending, or takes the mark away when it is that already. A note held over the bar line
+  // is split there. -> the index of the bar's first note
+  function markEnding(sheet, i, kind) {
+    var notes = sheet.notes, off = gridOff(sheet), bar = barLen(sheet), on = onsets(notes);
+    var start = Math.max(0, Math.floor((on[i] + off) / bar) * bar - off), k = i;
+    while (k > 0 && on[k] > start) k--;
+    if (on[k] < start) { splitNote(sheet, notes, k, 'n'); k++; }
+    if (notes[k].only === kind) delete notes[k].only; else notes[k].only = kind;
+    return k;
+  }
+  // The note that note i is tied to: the one before it, but for the first note of the second ending the one before both endings.
+  function noteBefore(notes, i) {
+    var f = -1;
+    if (notes[i] && notes[i].only) notes.some(function (n, k) { if (n.only) f = k; return !!n.only; });
+    return f >= 0 && f < i ? f - 1 : i - 1;
+  }
+
   // ---- markers ("Chorus") and tempo changes sit on a note (n.mark, n.bpm), so they go with it when notes before it change
   // The notes that go away hand theirs to `to` (the note that takes their place), unless it has its own.
   function handOn(gone, to) {
     if (!to) return;
     var mark = to.mark, bpm = to.bpm;
-    gone.forEach(function (n) { if (n !== to) { if (!to.mark && n.mark) mark = n.mark; if (!to.bpm && n.bpm) bpm = n.bpm; } });
+    gone.forEach(function (n) { if (n !== to) { if (!to.only && n.only) to.only = n.only; if (!to.mark && n.mark) mark = n.mark; if (!to.bpm && n.bpm) bpm = n.bpm; } });
     if (mark) to.mark = mark; if (bpm) to.bpm = bpm;
   }
   // Moves the marker and the tempo change of note i to the note before or after (dir -1, 1); one that is there changes places.
@@ -1785,7 +1815,7 @@
           // a note without a syllable is sung on the syllable before it: a slur from that note to the last such note
           if (first && hasWords && n.w && n.w[0]) {
             var last = it.idx;
-            while (last + 1 < events.length && events[last + 1].p != null && !(events[last + 1].w && events[last + 1].w[0])) last++;
+            while (last + 1 < events.length && events[last + 1].p != null && !events[last + 1].only && !(events[last + 1].w && events[last + 1].w[0])) last++;
             var slurred = false; for (var q = it.idx + 1; q <= last; q++) if (!tied(events, q)) slurred = true;   // ties alone need no slur
             if (slurred) extra += '<slur startid="#' + it.id + '" endid="#' + piecesOf[last][0] + '"/>';
           }
@@ -1819,6 +1849,7 @@
   // The sheet as MEI, in the form of the app's sheets. opt.right: the right hand's added notes (rightHand), drawn as
   // chords under the melody; opt.left: the left hand's events, for a second staff in the
   // bass clef; opt.marks: [{t, text}] written over that staff (the page shows where a pattern starts); opt.pedal;
+  // opt.flags: which of two endings is which, for the editor's page;
   // opt.countLine: keep a line free under the words (the page writes "1 & 2 &" there, between the staves).
   function toMei(sheet, opt) {
     opt = opt || {};
@@ -1848,7 +1879,14 @@
       (sheet.time[0] === 4 && sheet.time[1] === 4 ? '" meter.sym="common' : '') + '" midi.bpm="' + (sheet.tempo || 90) + '">' +
       (left ? '<staffGrp symbol="brace" bar.thru="true"><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/><staffDef n="2" lines="5" clef.shape="F" clef.line="4"/></staffGrp>'
         : '<staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp>') + '</scoreDef>\n<section>\n';
-    var barMeta = sheet.bars || {}, dirs1 = {};
+    var barMeta = sheet.bars || {}, dirs1 = {}, ends = endings(sheet, bars.length);
+    function idOf(i, last) { var id = null; bars.forEach(function (b) { b.items.forEach(function (it) { if (it.idx === i && (last || !id)) id = it.id; }); }); return id; }
+    notes.forEach(function (n, i) {   // the first note of the second ending, held on from before the first one
+      var from = noteBefore(notes, i);
+      if (!n.only || !n.tie || from === i - 1 || from < 0 || !samePitches(n, notes[from])) return;
+      bars.forEach(function (b, bi) { if (b.items.some(function (it) { return it.idx === from && it.id === idOf(from, true); })) one[bi].extra += '<tie startid="#' + idOf(from, true) + '" endid="#' + idOf(i) + '"/>'; });
+    });
+    if (opt.flags) Object.keys(ends).forEach(function (bi) { if (ends[bi].first) dirs1[bi] = '<dir staff="1" place="above" tstamp="1"><rend rend="box">Loop ' + (ends[bi].kind === 'loop' ? 'on' : 'off') + '</rend></dir>'; });
     (sheet.dirs || []).forEach(function (d) {
       var bi = (d.bar | 0) - 1;
       if (bi < 0 || bi >= bars.length) return;
@@ -1859,13 +1897,13 @@
     var openEnd = 0;
     bars.forEach(function (b, bi) {
       var bm = barMeta[bi + 1] || barMeta[String(bi + 1)] || {};
-      var endN = bm.ending | 0;
+      var endN = bm.ending | 0, only = ends[bi];
       if (openEnd && endN !== openEnd) { x += '</ending>\n'; openEnd = 0; }
       if (endN && endN !== openEnd) { x += '<ending n="' + endN + '" label="' + esc(bm.label || (endN + '.')) + '">\n'; openEnd = endN; }
       var hasV2 = v2bars && v2bars[bi].items.some(function (it) { return !it.rest; });
       var leftAttr = bm.rptstart ? ' left="rptstart"' : '';
-      var rightAttr = bm.rptend ? ' right="rptend"' : (bi === bars.length - 1 ? ' right="end"' : (bm.right ? ' right="' + esc(bm.right) + '"' : ''));
-      x += '<measure n="' + (bi + 1) + '"' + (b.len < bar ? ' metcon="false"' : '') + leftAttr + rightAttr +
+      var rightAttr = bm.rptend || only && only.last && only.kind === 'loop' ? ' right="rptend"' : (bi === bars.length - 1 || only && only.last ? ' right="end"' : (bm.right ? ' right="' + esc(bm.right) + '"' : ''));
+      x += '<measure n="' + (only ? only.no : bi + 1) + '"' + (only ? ' type="' + only.kind + '"' : '') + (b.len < bar ? ' metcon="false"' : '') + leftAttr + rightAttr +
         '><staff n="1"><layer n="1">' + one[bi].layer + '</layer>' + (hasV2 ? '<layer n="2">' + v2m[bi].layer + '</layer>' : '') + '</staff>' +
         (two ? '<staff n="2"><layer n="1">' + two[bi].layer + '</layer></staff>' : '') + one[bi].extra + (dirs1[bi] || '') + (hasV2 ? v2m[bi].extra : '') + (two ? two[bi].extra + (dirs[bi] || '') : '') + '</measure>\n';
     });
@@ -2272,21 +2310,24 @@
 
   function hasRepeats(sheet) {
     if (sheet.playOrder && typeof sheet.playOrder === 'string' && sheet.playOrder.trim()) return true;
-    var bm = sheet.bars;
-    if (!bm) return false;
-    return Object.keys(bm).some(function (k) { var b = bm[k]; return b && (b.rptstart || b.rptend || b.ending); });
+    var bm = sheet.bars || {};
+    return Object.keys(bm).some(function (k) { var b = bm[k]; return b && (b.rptstart || b.rptend || b.ending); }) || hasEndings(sheet);
   }
 
+  // The editor plays the sheet once: with the ending for that (see endings), not the loop's.
   function expandBars(sheet, nBars) {
+    var ends = endings(sheet, nBars);
+    function played(i) { return !(ends[i] && ends[i].kind === 'loop'); }
     if (sheet.playOrder) {
       var custom = expandPlayOrder(sheet.playOrder, nBars);
-      if (custom) return custom;
+      if (custom) return custom.filter(played);
     }
     var bm = sheet.bars || {};
     if (!hasRepeats(sheet)) return null;
     var order = [], start = 0, repeating = false, prevEnding = 0, i = 0, guard = 0, done = {};
     while (i < nBars && guard++ < nBars * 4 + 10) {
       var b = bm[i + 1] || bm[String(i + 1)] || {};
+      if (!played(i)) { i++; continue; }
       var ending = b.ending | 0;
       if (b.rptstart) start = i;
       if (repeating && ending === 1) { i++; continue; }
@@ -2426,7 +2467,7 @@
     splitChord: splitChord, composeChord: composeChord, trChord: trChord, chordInfo: chordInfo, chordPitches: chordPitches,
     tonicPc: tonicPc, fifths: fifths, keyAlter: keyAlter, scalePcs: scalePcs, spell: spell, spellInChord: spellInChord, noteName: noteName, keyChords: keyChords,
     barLen: barLen, beatLen: beatLen, gridOff: gridOff, meter: meter, onsets: onsets, total: total, tied: tied, splitNote: splitNote, scaleDurations: scaleDurations,
-    handOn: handOn, moveMark: moveMark, pinDirs: pinDirs, tempoChanges: tempoChanges, tempoInOrder: tempoInOrder, tempoClock: tempoClock, pieces: pieces, layout: layout,
+    handOn: handOn, hasEndings: hasEndings, endings: endings, markEnding: markEnding, noteBefore: noteBefore, moveMark: moveMark, pinDirs: pinDirs, tempoChanges: tempoChanges, tempoInOrder: tempoInOrder, tempoClock: tempoClock, pieces: pieces, layout: layout,
     chordSpans: chordSpans, chordFit: chordFit, parsePattern: parsePattern, patternText: patternText, voicing: voicing, styles: styles,
     findStyle: findStyle, styleName: styleName, rightHand: rightHand, fillUnder: fillUnder, chordsOnBeat: chordsOnBeat,
     accompany: accompany, accompanyOn: accompanyOn, barMei: barMei, leftHand: leftHand, sliceEvents: sliceEvents, replaceRange: replaceRange,
