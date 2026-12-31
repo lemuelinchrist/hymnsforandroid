@@ -190,7 +190,7 @@ async function ui(page) {
     const r = await page.evaluate(async () => {
       const {scoreOf, strumChoice, presetChoice, PRESETS} = await import('./piano.js'), {jukeboxScore} = await import('./jukebox.js'), {fetchGzJson} = await import('./files.js');
       const v = await (await fetch('data/version.json')).json(), pack = await fetchGzJson(v.sheets.BF);
-      const plain = pack.BF421.replace(/<identifier type="hands">[^<]*<\/identifier>/, '').replace(/midi\.bpm="[^"]*"/, 'midi.bpm="150"');
+      const plain = pack.BF421.replace(/<identifier type="hands">[^<]*<\/identifier>/, '').replace(/midi\.bpm="[^"]*"/, 'midi.bpm="100"');
       const sheet = (hands) => plain.replace('</pubStmt>', '<identifier type="hands">' + hands + '</identifier></pubStmt>');
       const doc = (t) => new DOMParser().parseFromString(t, 'application/xml');
       const strokes = (score) => JSON.stringify(score.events.filter((e) => e.hand === 'l').map((e) => [e.q, e.d, e.p]));
@@ -205,7 +205,7 @@ async function ui(page) {
         return out;
       };
       const eighths = ways(sheet('guitar/folk/8')), quarters = ways(sheet('guitar/folk/4')), none = ways(plain), count = (s) => JSON.parse(s).length;
-      return {bpm: /midi\.bpm="150"/.test(plain), rows: Object.keys(eighths).map((k) => ({k, n8: count(eighths[k]), n4: count(quarters[k]), same: eighths[k] === quarters[k], unmarked: eighths[k] === none[k]}))};
+      return {bpm: /midi\.bpm="100"/.test(plain), rows: Object.keys(eighths).map((k) => ({k, n8: count(eighths[k]), n4: count(quarters[k]), same: eighths[k] === quarters[k], unmarked: eighths[k] === none[k]}))};
     });
     assert(r.bpm && r.rows.every((x) => x.n8 > 0 && x.unmarked), 'eighths unless the sheet says otherwise: ' + JSON.stringify(r));
     assert(r.rows.every((x) => (/folk|ballad/.test(x.k) ? x.n4 < x.n8 : x.same)), 'fewer strokes for the strums, the rest as it was: ' + JSON.stringify(r));

@@ -721,6 +721,9 @@
     }
     return out.map(function (p) { return p == null ? null : p + cp; });
   }
+  // the steady strum (Ballad) by the length of a beat, in seconds: longer than the first (below ♩ = 110) it touches every beat,
+  // from there it strums every other beat at most, in turn with picked strings, and from the second (♩ = 140) every other beat only
+  var STEADY_MIXED = 60 / 110 + 1e-6, STEADY_WIDE = 60 / 140 + 1e-6;
   // a Ballad or Folk strum, in seconds: from the first string to the last at most, and the last string after the beat at most
   var STRUM_MAX = 0.08, STRUM_TAIL = 0.025;
   // Flowing on a 4/4 sheet in long notes (♩ = 170 and up): each mood's figure over two written bars, in quarters
@@ -1238,8 +1241,12 @@
       // figure in one bar, in sixteenths, with the slaps on beats 2 and 4
       if (groove && rate >= 2 && tl.bpm > 0 && (rate / 4) * (60 / tl.bpm) > 0.27) { rate /= 2; useParts = [[].concat.apply([], useParts)]; }
       var halfTimed = !!(acc.pick && rate && tl.bpm > 0 && !isCompoundBar && (rate / 4) * (60 / tl.bpm) < 0.21);
-      var strumOnBeat = !!(strumDyn && !groove && !isCompoundBar && rate >= (bars[bi].beat || 4));   // the "Quarters" strum: the same figures, at any tempo
-      var strumHalfTimed = strumOnBeat || !!(strumDyn && !groove && rate && tl.bpm > 0 && !isCompoundBar && (rate / 4) * (60 / tl.bpm) < 0.175);
+      // the steady strum (Ballad) is for slow songs, so the faster the sheet, the fewer its touches: 0 every beat, 1 every other
+      // beat, in turn with picked strings, 2 every other beat (also as "Quarters")
+      var steady = !!(strumDyn && curMood && curMood.steady), beatSec = tl.bpm > 0 ? (bars[bi].beat || 4) / 4 * (60 / tl.bpm) : 1;
+      var pace = !steady || isCompoundBar ? 0 : rate >= (bars[bi].beat || 4) || beatSec <= STEADY_WIDE ? 2 : beatSec <= STEADY_MIXED ? 1 : 0;
+      var strumOnBeat = !!(strumDyn && !steady && !groove && !isCompoundBar && rate >= (bars[bi].beat || 4));   // the "Quarters" strum: the same figures, at any tempo
+      var strumHalfTimed = strumOnBeat || !!(strumDyn && !steady && !groove && rate && tl.bpm > 0 && !isCompoundBar && (rate / 4) * (60 / tl.bpm) < 0.175);
       var pianoHalfTimed = !!(curMood && !acc.guitar && !acc.chorale && !acc.walking && rate && tl.bpm > 0 && !isCompoundBar && (rate / 4) * (60 / tl.bpm) < (curMood.halfTimeMs || 0.21));
       var walkFast = !!(acc.walking && curMood && !isCompoundBar && tl.bpm >= 170 && rate);
       if (halfTimed) {
@@ -1262,13 +1269,9 @@
         if (!strumOnBeat) rate *= 2;
         var fmId = curMood ? curMood.id : 'campfire';
         var fStr;
-        if (curMood && curMood.softStrum) {
-          fStr = (z - a) <= barL / 2 ? 'D -' : barL === 12 ? 'D - d' : (fresh ? 'D' : 'B') + ' - d -';   // the steady strum at half the pace
-        } else {
-          if ((z - a) <= barL / 2) fStr = fmId === 'bassfolk' || fmId === 'hybrid' ? 'T d' : fmId === 'breathe' ? 'D -' : 'D U';
-          else if (barL === 12) fStr = fmId === 'bassfolk' ? 'T d U' : fmId === 'push' ? 'D - U' : fmId === 'breathe' ? 'D - d' : fmId === 'pocket' ? 'D k U' : fmId === 'hybrid' ? 'T g d' : 'D d U';
-          else fStr = fmId === 'bassfolk' ? 'T d A d' : fmId === 'push' ? 'D - d U' : fmId === 'breathe' ? 'D - d -' : fmId === 'pocket' ? 'D k d U' : fmId === 'hybrid' ? 'T g d U' : (fresh ? 'D d U d' : 'B d U d');
-        }
+        if ((z - a) <= barL / 2) fStr = fmId === 'bassfolk' || fmId === 'hybrid' ? 'T d' : fmId === 'breathe' ? 'D -' : 'D U';
+        else if (barL === 12) fStr = fmId === 'bassfolk' ? 'T d U' : fmId === 'push' ? 'D - U' : fmId === 'breathe' ? 'D - d' : fmId === 'pocket' ? 'D k U' : fmId === 'hybrid' ? 'T g d' : 'D d U';
+        else fStr = fmId === 'bassfolk' ? 'T d A d' : fmId === 'push' ? 'D - d U' : fmId === 'breathe' ? 'D - d -' : fmId === 'pocket' ? 'D k d U' : fmId === 'hybrid' ? 'T g d U' : (fresh ? 'D d U d' : 'B d U d');
         var fParts = parsePattern(fStr); if (fParts.length) useParts = [fParts[0], fParts[0]];
       } else if (pianoHalfTimed) {
         rate *= 2;
@@ -1325,18 +1328,30 @@
         if (!acc.guitar && !curMood) steps.forEach(function (s) { (s.toks || []).forEach(function (t) { if (/^[378t]$/.test(t) && all.indexOf(t) < 0) all.push(t); }); });   // one hand can hold it
         plan.push({toks: all, g: a, d: z - a, ending: true});
       } else if (!rate) plan.push({toks: steps[0].toks || null, g: a, d: z - a});
-      else if (curMood && curMood.steady && !strumHalfTimed) {
-        // the steady strum (Ballad): the chord at a, then a touch on each beat of the bar that is at least a beat away
-        var bt = bars[bi].beat || 4, barEnd = barStart + barL, strokes = [[a, fresh ? 'D' : 'B']];
-        for (var sg = barStart + (Math.floor((a - barStart) / bt + 1e-6) + (isCompoundBar ? 0 : 1)) * bt; sg < z - 1e-6; sg += bt) {
-          if (sg - a >= (isCompoundBar ? rate : bt) - 1e-6) strokes.push([sg, 'd']);
-          if (isCompoundBar && sg + 2 * rate - a >= rate - 1e-6 && sg + 2 * rate < z - 1e-6) strokes.push([sg + 2 * rate, 'U']);
-        }
-        if (bloom >= 0 && !isCompoundBar && z >= barEnd - 1e-6 && rate < bt) {   // the tune holds: an upstroke leads into the next bar
-          var way = varyPick('fill', 3, a, acc.seed | 0), li = strokes.length - 1;
-          if (way === 1 && li >= 2) strokes.splice(li - 1, 1);
-          if (way === 2 && li >= 2) strokes.splice(li, 0, [strokes[li][0] - rate, 'U']);
-          if (barEnd - rate - strokes[strokes.length - 1][0] >= rate - 1e-6) strokes.push([barEnd - rate, 'U']);
+      else if (steady) {
+        // the steady strum (Ballad): the chord at a, then a touch on each beat of the bar (pace 2: every other) that is at least a beat away
+        var beat1 = bars[bi].beat || 4, barEnd = barStart + barL, strokes = [[a, fresh ? 'D' : 'B']], holds = bloom >= 0 && !isCompoundBar && z >= barEnd - 1e-6;
+        var way = holds ? varyPick('fill', 3, a, acc.seed | 0) : -1;   // the tune holds: something light leads into the next bar
+        if (pace === 1) {
+          // strum and picking in turn, four bars: chord and touch | chord and two strings | chord and touch | chord and a string on each beat
+          var turn = (((bi - barAt(first) + (acc.seed | 0)) % 4) + 4) % 4, nb = Math.round(barL / beat1);
+          var line = turn === 1 ? (nb === 3 ? ['', '', 'b'] : ['', '', 'g', 'b']) : turn === 3 ? ['', 'g', 'b', 'e'] : ['', '', 'd'];
+          if (holds && turn % 2 === 0 && !line[nb - 1]) line[nb - 1] = way === 2 ? 'd' : 'b';
+          if (!fresh && turn % 2) strokes[0][1] = 'T';   // the same chord goes on: its bass alone
+          for (var bk = 1; bk < nb; bk++) if (line[bk] && barStart + bk * beat1 >= a + beat1 - 1e-6 && barStart + bk * beat1 < z - 1e-6) strokes.push([barStart + bk * beat1, line[bk]]);
+          if (way === 1 && strokes[strokes.length - 1][0] <= barEnd - beat1 + 1e-6) strokes.push([barEnd - rate, turn === 3 ? 'b' : 'e']);
+        } else {
+          var bt = pace === 2 ? beat1 * 2 : beat1, up = pace === 2 ? beat1 : rate, li;
+          for (var sg = barStart + (Math.floor((a - barStart) / bt + 1e-6) + (isCompoundBar ? 0 : 1)) * bt; sg < z - 1e-6; sg += bt) {
+            if (sg - a >= (isCompoundBar ? rate : beat1) - 1e-6) strokes.push([sg, 'd']);
+            if (isCompoundBar && sg + 2 * rate - a >= rate - 1e-6 && sg + 2 * rate < z - 1e-6) strokes.push([sg + 2 * rate, 'U']);
+          }
+          if (holds) {
+            li = strokes.length - 1;
+            if (!pace && way === 1 && li >= 2) strokes.splice(li - 1, 1);
+            if (!pace && way === 2 && li >= 2) strokes.splice(li, 0, [strokes[li][0] - rate, 'U']);
+            if (!(pace === 2 && way === 1) && barEnd - up - strokes[strokes.length - 1][0] >= up - 1e-6) strokes.push([barEnd - up, 'U']);
+          }
         }
         strokes.forEach(function (st, k) { plan.push({toks: [st[1]], g: st[0], d: (k + 1 < strokes.length ? strokes[k + 1][0] : z) - st[0], isPause: bloom >= 0 && st[0] >= bloom}); });
       } else {

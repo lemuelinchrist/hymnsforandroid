@@ -131,7 +131,7 @@ Hymns written in cut-time or brisk notation (e.g. 4/4 at `♩ = 180–200` or 3/
 | **Walking** (`walkMoods`) | `bpm ≥ 170` | Spacious half-bar walking (`1 - 5 w`, `1 - c w`, `1 - w` in 3/4) |
 | **Fingerpicking** (`guitarPickMoods`) | `< 0.21s` | Relaxed quarter-note thumb/arpeggio/plucked chords (`T+b g A b`, `T g b e`) |
 | **Folk strum** (`guitarFolkMoods`) | `< 0.175s` | Mood-matched quarter strums (`D d U d`, `T d A d`, `D - d U`, `D k d U`, `T g d U`) |
-| **Ballad** (`guitarBalladMoods`) | `< 0.175s` | The steady strum at half the pace (`D - d -`, in 3/4 `D - d`) |
+| **Ballad** (`guitarBalladMoods`) | `♩ ≥ 110` (`STEADY_MIXED`), `♩ ≥ 140` (`STEADY_WIDE`) | The steady strum on every other beat (`D - d -`, in 3/4 `D - d`); below 140 in turn with picked strings |
 
 **Flowing at `♩ ≥ 170` in 4/4** is calmer still: such a sheet is a slow song written in long notes (its beat is the half note, BF526 at `♩ = 180` is felt at 90), so a written bar is half a real bar. Each mood's figure goes over two written bars while the chord stays (`1 - 5 - | c - 8 -`; `LONG_NOTES` in `music.js`), and a chord of half a bar gets its bass only. With the quarter arches in every bar it was twice as busy as other songs of that pace.
 
@@ -230,6 +230,10 @@ Used by both **Folk strum** and **Ballad**:
 #### Ballad `↻` (`guitar/ballad`) — *one steady, gentle strum*
 - The whole chord, slowly, where the chord comes (`D`; `B` when the same chord goes on), then a **light touch on every beat**: `D - d - d - d -`, in 3/4 `D - d - d -`, in 6/8 `D - U d - U`.
 - The strokes stand on the beats of the **bar** (mood flag `steady` in `accompanyOn`), so a chord that comes off the beat does not shift them (the next touch is the next beat at least a beat away).
+- **It is for slow songs, so the faster the sheet, the fewer the touches** (`pace` in `accompanyOn`; not in compound time):
+  - below `♩ = 110`: on every beat, as above;
+  - `♩ = 110` to `139`: **strums and picked strings in turn**, over four bars: chord and a touch on beat 3 | chord, strings on 3 and 4 | chord and a touch | chord, a string on each beat (`D - d - | D - g b | D - d - | D g b e`; where the same chord goes on, a picked bar starts with its bass alone). Where the melody holds, a string (or a touch) on the last beat leads on, now and then with an eighth after it. Shuffle starts the turn at another bar. (BF484, `♩ = 128`: a strum on every beat felt rushed.)
+  - from `♩ = 140`, and in the rhythm Quarters: every other beat only, or it is too busy for a ballad (BF163 at `♩ = 152` had two and a half strokes a second).
 - Only where the melody holds to the end of a bar (`holdFrom`) does an upstroke or two lead into the next bar (three ways; **Shuffle** changes which).
 - `softStrum: true`, `roll: 0.022`: slow, and complete on the beat (see the sweep speeds above). It replaced five phrase-shuffled moods, whose changing rhythms and empty beats sounded unsteady.
 

@@ -410,12 +410,24 @@ test('guitar: open shapes, strums down and up, phrase-shuffled picking, plucked 
   const backbeat = strums(st.kinds.find((k) => k.id === 'backbeat').rhythms[0]);
   assert.ok(backbeat.length && backbeat.every((o) => Math.min(...o) >= 0), 'the Backbeat strum starts on the beat, as recorded');
   // steady: a stroke on every beat while the tune moves, a chord off the beat does not shift them, upstrokes only at a held note
-  const steady = (time, chords, mel, len, beat) => M.accompanyOn({bars: [0, 1, 2].map((b) => ({g: b * len, len, beat})), first: 0, chords: chords.map(([g, end, c]) => ({g, end, info: M.chordInfo(c)})), mel, last: 2 * len, bpm: 100,
+  const steady = (time, chords, mel, len, beat, bpm = 100) => M.accompanyOn({bars: [0, 1, 2].map((b) => ({g: b * len, len, beat})), first: 0, chords: chords.map(([g, end, c]) => ({g, end, info: M.chordInfo(c)})), mel, last: 2 * len, bpm,
     base: Object.assign({style: 'guitar/ballad'}, M.styles({time}).find((f) => f.id === 'guitar').kinds.find((k) => k.id === 'ballad').rhythms[0])}).events.filter((e) => e.p && e.g < len).map((e) => e.g + e.stroke).join(' ');
   const moving = (len) => Array.from({length: 3 * len / 4}, (x, i) => [i * 4, i * 4 + 4, 71 + i % 3]);
   assert.strictEqual(steady([4, 4], [[0, 48, 'G']], moving(16), 16, 4), '0D 4d 8d 12d');
   assert.strictEqual(steady([4, 4], [[0, 6, 'G'], [6, 48, 'C']], moving(16), 16, 4), '0D 4d 6D 12d', 'a chord on the "and" of 2');
   assert.strictEqual(steady([3, 4], [[0, 36, 'G']], moving(12), 12, 4), '0D 4d 8d');
+  // a ballad is slow: from 140 every other beat
+  assert.strictEqual(steady([4, 4], [[0, 48, 'G']], moving(16), 16, 4, 109), '0D 4d 8d 12d');
+  // between 110 and 140: strums and picked strings in turn, two strums in a bar at most (three where the tune holds)
+  const mixed = (mel, seed = 0) => { const ev = M.accompanyOn({bars: Array.from({length: 9}, (x, b) => ({g: b * 16, len: 16, beat: 4})), first: 0, chords: [{g: 0, end: 32, info: M.chordInfo('G')}, {g: 32, end: 144, info: M.chordInfo('C')}], mel, last: 128, bpm: 128, base: Object.assign({style: 'guitar/ballad'}, balladR, {seed})}).events.filter((e) => e.p);
+    return Array.from({length: 8}, (x, b) => ev.filter((e) => e.g >= b * 16 && e.g < b * 16 + 16).map((e) => e.g % 16 + (e.pluck ? 'p' : 's')).join(' ')); };
+  assert.deepStrictEqual(mixed(moving(48)), ['0s 8s', '0p 8p 12p', '0s 8s', '0p 4p 8p 12p', '0s 8s', '0p 8p 12p', '0s 8s', '0p 4p 8p 12p']);
+  const heldMel = Array.from({length: 9}, (x, b) => [b * 16, b * 16 + 16, 71]), held = [0, 1, 2, 3].flatMap((sd) => mixed(heldMel, sd));
+  assert.ok(held.some((t) => /14p$/.test(t)) && held.some((t) => /12p$/.test(t)) && held.every((t) => t.split('s').length <= 4), 'held notes: ' + held);
+  assert.notDeepStrictEqual(mixed(moving(48), 1), mixed(moving(48), 0), 'Shuffle: the turn starts at another bar');
+  assert.strictEqual(steady([4, 4], [[0, 48, 'G']], moving(16), 16, 4, 140), '0D 8d');
+  assert.strictEqual(steady([4, 4], [[0, 48, 'G']], moving(16), 16, 4, 152), '0D 8d');
+  assert.strictEqual(steady([3, 4], [[0, 36, 'G']], moving(12), 12, 4, 158), '0D 8d');
   assert.strictEqual(steady([6, 8], [[0, 36, 'G']], moving(12), 12, 6), '0D 4U 6d 10U');
   assert.ok(/^0D .*14U$/.test(steady([4, 4], [[0, 48, 'G']], [[0, 16, 71], [16, 48, 72]], 16, 4)), 'a held note: an upstroke leads on');
   const fastFolk = runGuitar(folkR, 0, 200).filter((e) => e.p && e.g < 112);
@@ -427,7 +439,7 @@ test('guitar: open shapes, strums down and up, phrase-shuffled picking, plucked 
     const rh = M.styles({time: [4, 4]}).find((f) => f.id === 'guitar').kinds.find((k) => k.id === id).rhythms;
     assert.deepStrictEqual(rh.map((r) => r.id + ' ' + r.name + ' ' + r.rate), ['8 Eighths 2', '4 Quarters 4'], id + ': two speeds of strum');
     const at = (r, bpm) => M.accompany({key: 'G', mode: 'major', time: [4, 4], tempo: bpm, notes: [{p: 67, d: 16, ch: 'G'}, {p: 67, d: 8, ch: 'C'}, {p: 67, d: 8, ch: 'D'}, {p: 67, d: 16, ch: 'G'}, {p: 67, d: 16}], acc: Object.assign({style: 'guitar/' + id}, r)}).events.filter((e) => e.p);
-    assert.ok(at(rh[0], 150).some((e) => e.d < 4), id + ': eighths at 150');
+    assert.ok(at(rh[0], 100).some((e) => e.d < 4), id + ': eighths at 100');
     assert.ok(at(rh[1], 150).every((e) => e.d >= 4), id + ': no stroke shorter than a quarter at 150');
     assert.strictEqual(show(at(rh[1], 200)), show(at(rh[0], 200)), id + ': the strums a fast sheet gets by itself');
   });
