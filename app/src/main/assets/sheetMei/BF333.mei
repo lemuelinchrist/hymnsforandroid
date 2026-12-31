@@ -98,10 +98,11 @@
                   <harm staff="1" tstamp="1" place="above">G7</harm>
                   <harm staff="1" tstamp="3" place="above">G7/B</harm>
                </measure>
-<measure n="30"><staff n="1"><layer n="1"><note xml:id="n72" dur="1" pname="c" oct="4"><verse n="1"><syl eol="1">be</syl></verse></note></layer></staff><tie startid="#n72" endid="#n73"/>
+<measure n="30"><staff n="1"><layer n="1"><note xml:id="n72" dur="1" pname="c" oct="4"><verse n="1"><syl eol="1">be</syl></verse></note></layer></staff><tie startid="#n72" endid="#n73l"/><tie startid="#n72" endid="#n73"/>
                   <harm staff="1" tstamp="1" place="above">C</harm>
                </measure>
-<measure n="31" right="end"><staff n="1"><layer n="1"><note xml:id="n73" dur="1" pname="c" oct="4"/></layer></staff></measure>
+<measure n="31" type="loop" right="rptend"><staff n="1"><layer n="1"><note xml:id="n73l" dur="2" dots="1" pname="c" oct="4"/><rest xml:id="lrsl" dur="4"/></layer></staff><harm staff="1" tstamp="1" place="above">Dm7</harm><harm staff="1" tstamp="3" place="above">G7</harm></measure>
+<measure n="31" type="end" right="end"><staff n="1"><layer n="1"><note xml:id="n73" dur="1" pname="c" oct="4"/></layer></staff></measure>
 </section>
 </score></mdiv></body>
 <back><div type="verses">

@@ -255,6 +255,29 @@ async function ui(page) {
     assert(r.off.bars === 32 && r.off.last === 32 && r.off.held === 4.5 && r.off.bass === 7, 'without it the song ends on its own bar 32, on G: ' + JSON.stringify(r));
     assert(r.views.length === 4 && r.views.every((t) => / 32\/32 32\/32 loop 32\/32 end$/.test(t)), 'only the one that fits is drawn: ' + JSON.stringify(r.views));
   });
+  await test('a bar that leads back keeps its chord to its end: before a first bar with a chord of its own (BF577), under one with only the upbeat (BF163)', async () => {
+    const r = await page.evaluate(async () => {
+      const {oneEnding} = await import('./piano.js'), {jukeboxScore} = await import('./jukebox.js'), {fetchGzJson} = await import('./files.js');
+      const v = await (await fetch('data/version.json')).json(), all = await fetchGzJson(v.sheets.BF);
+      const tryOut = (xml, chord) => {
+      const doc = new DOMParser().parseFromString(xml, 'text/xml');
+      oneEnding(doc, false);   // these songs have two endings by now: the one for the end alone, as a plain sheet
+      const ms = Array.from(doc.getElementsByTagName('measure')), last = ms[ms.length - 1]; last.removeAttribute('type');
+      const text = () => new XMLSerializer().serializeToString(doc);
+      const lapOf = () => { const s = jukeboxScore(text(), null, 'guitar-folk', true).score, from = s.barAt[s.barAt.length - 1].q, L = s.loop, lap = L ? L.lapLen : s.length + s.loopGap;
+        const late = (L ? L.steady.filter((e) => e.hand === 'l' && lap === from && e.q < 4) : s.events.filter((e) => e.hand === 'l' && e.q >= from)).map((e) => e.note % 12);
+        return [lap, s.length, L && L.lapLen === from ? 'under' : 'before', late.every((n) => chord.includes(n))]; };
+      const plain = lapOf();
+      last.setAttribute('type', 'loop');
+      Array.from(last.getElementsByTagName('harm')).forEach((h, k) => { if (k) h.parentNode.removeChild(h); else h.textContent = chord.name; });
+      return {plain, leads: lapOf()};
+      };
+      return {own: tryOut(all.BF577, Object.assign([9, 1, 4, 7], {name: 'A7'})), up: tryOut(all.BF163, Object.assign([9, 0, 4, 7], {name: 'Am7'}))};
+    });
+    assert([r.own, r.up].every((x) => x.plain[0] === x.plain[1] - 4), 'a plain last bar goes under the first one: ' + JSON.stringify(r));
+    assert(r.own.leads[0] === r.own.leads[1], 'one that leads back is played before a first bar with its own chord: ' + JSON.stringify(r));
+    assert(r.up.leads[0] === r.up.leads[1] - 4 && r.up.leads[3], 'and under one with only the upbeat, its chord to the end: ' + JSON.stringify(r));
+  });
   await test('the Backbeat strum is offered for four beats in the bar, and the guitar sheet starts on the sheet\'s own guitar style', async () => {
     const r = await page.evaluate(async () => {
       const {strumOfSheet} = await import('./piano.js'), {handsOf} = await import('./sheet.js'), {stylesOf, sheetInfo, jukeboxScore} = await import('./jukebox.js'), {fetchGzJson} = await import('./files.js');

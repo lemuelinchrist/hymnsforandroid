@@ -43,9 +43,11 @@
 <measure n="14"><staff n="1"><layer n="1"><note xml:id="n47" dur="2" pname="f" oct="4" accid.ges="s"/><note xml:id="n48" dur="4" pname="g" oct="4" accid.ges="s"><verse n="1"><syl>we</syl></verse></note><beam><note xml:id="n49" dur="8" pname="f" oct="4" accid.ges="s"><verse n="1"><syl wordpos="i" con="d">be</syl></verse></note><note xml:id="n50" dur="8" pname="e" oct="4"><verse n="1"><syl wordpos="t">lieve</syl></verse></note></beam></layer></staff><tie startid="#n50" endid="#n51"/>
                   <harm staff="1" tstamp="1" place="above">B7</harm>
                </measure>
-<measure n="15" right="end"><staff n="1"><layer n="1"><note xml:id="n51" dur="1" pname="e" oct="4"/></layer></staff>
+<measure n="15"><staff n="1"><layer n="1"><note xml:id="n51" dur="1" pname="e" oct="4"/></layer></staff>
                   <harm staff="1" tstamp="1" place="above">E</harm>
-               </measure>
+               <tie startid="#n51" endid="#lrln"/><tie startid="#n51" endid="#lren"/></measure>
+<measure n="16" type="loop" right="rptend"><staff n="1"><layer n="1"><note xml:id="lrln" dur="4" pname="e" oct="4"/><rest xml:id="lrlr0" dur="2" dots="1"/></layer></staff><harm staff="1" tstamp="1" place="above">F♯m7</harm></measure>
+<measure n="16" type="end" right="end"><staff n="1"><layer n="1"><note xml:id="lren" dur="4" pname="e" oct="4"/><rest xml:id="lrer0" dur="2" dots="1"/></layer></staff><harm staff="1" tstamp="1" place="above">E</harm></measure>
 </section>
 </score>
 </mdiv></body>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How songs loop</title>
+<style>
+:root{--bg:#f4f1ea;--card:#fffdf8;--ink:#22201b;--dim:#6d675b;--line:#ddd6c8;--acc:#1f5f8b;--soft:#e2edf4;--ok:#2e7d4f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;display:grid;grid-template-columns:250px 1fr;height:100vh}
+aside{border-right:1px solid var(--line);overflow:auto;padding:14px 10px}aside h1{font-size:17px;margin:0 6px 2px}#count{color:var(--dim);font-size:14px;margin:0 6px 10px}
+aside button{display:flex;gap:8px;width:100%;text-align:left;border:0;background:none;padding:6px;border-radius:8px;font:inherit;font-size:14px;cursor:pointer;color:inherit}
+aside button.on{background:var(--soft)}aside b{min-width:52px}aside span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--dim)}aside i{font-style:normal;color:var(--ok);font-weight:700}
+main{overflow:auto;padding:18px 24px 30px}h2{margin:0;font-size:22px}#why{color:var(--dim);margin:2px 0 14px}
+.opt{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:10px;cursor:pointer}.opt.on{border-color:var(--acc);background:#fff}
+.opt.off{opacity:.55;cursor:default}.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.num{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--acc);color:var(--acc);display:grid;place-items:center;font-weight:700}
+.on .num{background:var(--acc);color:#fff}.top strong{font-size:17px}.what{flex:1;min-width:220px}.meas{color:var(--dim);font-size:14px}.sug{background:#fbeecb;border-radius:6px;padding:1px 8px;font-size:13px}
+button.b{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 11px;cursor:pointer}button.b:hover{border-color:var(--acc)}button.b.on,button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.draw{overflow-x:auto;margin-top:6px}.draw svg{height:128px;width:auto;display:block}.cap{font-size:13px;color:var(--dim)}.pair{display:flex;gap:18px;flex-wrap:wrap}
+.foot{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}#note{flex:1;min-width:260px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+kbd{border:1px solid var(--line);border-radius:5px;padding:0 6px;background:#fff;font-size:13px}.keys{color:var(--dim);font-size:14px;margin-top:12px}#saved{color:var(--ok);font-size:14px}a{color:var(--acc)}
+@media(max-width:800px){body{grid-template-columns:1fr;height:auto}aside{display:flex;overflow-x:auto}aside h1,#count,aside span{display:none}}
+</style></head><body><aside><h1>How songs loop</h1><div id="count"></div><div id="list"></div></aside><main id="main">Loading…</main>
+<script src="/music.js"></script>
+<script type="module">
+import {jukeboxScore} from '/jukebox.js';
+import * as Player from '/player.js';
+const $ = (s, r = document) => r.querySelector(s), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const [songs, state] = await Promise.all([fetch('/review/data.json').then((r) => r.json()), fetch('/review/state').then((r) => r.json())]);
+const main = $('#main');
+let at = Math.max(0, songs.findIndex((s) => !(state[s.id] || {}).done)), ctl = null, token = 0, playingKey = '', timer = 0;
+const cur = () => songs[at], ans = (s = cur()) => state[s.id] || (state[s.id] = {pick: s.suggest, chord: (s.options.find((o) => o.pick === s.suggest) || {}).chord || '', note: '', done: false});
+const chosen = (s, pick) => { const o = s.options.find((x) => x.pick === pick); if (!o) return null; const c = ans(s)['chord' + pick] || o.chord; return [o, ...o.others].find((x) => x.chord === c) || o; };
+let saving = Promise.resolve();
+function save() { clearTimeout(timer); timer = setTimeout(() => { saving = saving.then(() => fetch('/review/state', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(state)})).then((r) => { const s = $('#saved'); if (s) s.textContent = r.ok ? 'Saved' : 'Not saved!'; }, () => { const s = $('#saved'); if (s) s.textContent = 'Not saved: is the server running?'; }); }, 150); }
+function stop() { token++; playingKey = ''; if (ctl) { const c = ctl; ctl = null; c.stop(); } marks(); }
+function marks() { document.querySelectorAll('[data-k]').forEach((b) => { const on = b.dataset.k === playingKey; b.classList.toggle('on', on); b.textContent = (on ? '■ ' : '▶ ') + b.dataset.t; }); }
+// the last three bars, and with Loop on straight on into the first two and a half
+function play(pick, loop) {
+  const s = cur(), o = chosen(s, pick), key = pick + (loop ? 'loop' : 'end');
+  if (!o) return;
+  if (playingKey === key) { stop(); return; }
+  stop(); const mine = ++token;
+  Player.unlock();
+  const {score, bpm, mute} = jukeboxScore(o.mei, null, 'own', loop), lap = loop ? (score.loop ? score.loop.lapLen : score.length + (score.loopGap || 0)) : score.length;
+  const from = Math.max(0, lap - 3 * s.bar); let round = false;
+  playingKey = key; marks();
+  ctl = Player.playScore(score, {from, bpm, speed: 1, loop, mute, barsOnly: true, frameGap: 60,
+    onFrame: (q) => { if (mine !== token || !loop) return; if (q < from - 0.5) round = true; if (round && q > Math.min(2.5 * s.bar, from - 0.6)) stop(); },
+    onEnd: () => { if (mine === token) { ctl = null; playingKey = ''; marks(); } }});
+}
+function pick(n, listen = true) { if (!chosen(cur(), n)) return; const a = ans(); a.pick = n; a.chord = chosen(cur(), n).chord || ''; save(); draw(); if (listen) { playingKey = ''; play(n, true); } }
+function go(d) { stop(); at = Math.max(0, Math.min(songs.length - 1, at + d)); draw(); main.scrollTop = 0; }
+function next() { ans().done = true; save(); const k = songs.findIndex((s, i) => i > at && !ans(s).done), j = k >= 0 ? k : songs.findIndex((s) => !ans(s).done); stop(); if (j >= 0) at = j; draw(); main.scrollTop = 0; }
+const NAMES = {1: 'Leave it', 2: 'Breathe', 3: 'Two endings', 4: 'Shorter', 5: 'Swap the last bar'};
+function draw() {
+  const s = cur(), a = ans(), done = songs.filter((x) => (state[x.id] || {}).done).length;
+  $('#count').textContent = done === songs.length ? 'All ' + songs.length + ' done' : done + ' of ' + songs.length + ' done';
+  $('#list').replaceChildren(...songs.map((x, i) => { const b = el('button', i === at ? 'on' : ''); b.append(el('b', '', x.id), el('span', '', x.title), el('i', '', (state[x.id] || {}).done ? '✓' + state[x.id].pick : '')); b.onclick = () => go(i - at); return b; }));
+  main.replaceChildren();
+  main.append(el('h2', '', s.id + ' · ' + s.title));
+  const why = el('div', '', s.why.join(' · ') + ' · ♩ = ' + s.bpm + ' · '); why.id = 'why';
+  const link = el('a', '', 'whole song'); link.href = '/index.html#/sheet/' + s.id; link.target = '_blank'; why.append(link); main.append(why);
+  for (const n of [1, 2, 3, 4, 5]) {
+    const o = chosen(s, n), c = el('div', 'opt' + (o ? '' : ' off') + (a.pick === n && o ? ' on' : '')), top = el('div', 'top');
+    top.append(el('span', 'num', n), el('strong', '', NAMES[n]), el('span', 'what', o ? o.text : 'makes no difference in this song'));
+    c.append(top); main.append(c);
+    if (!o) continue;
+    if (n === s.suggest) top.append(el('span', 'sug', 'my suggestion'));
+    top.append(el('span', 'meas', o.bars + ' bars, ' + (o.sec <= 0.05 ? 'no pause' : o.sec + ' s to breathe')));
+    for (const [loop, t] of [[true, 'Loop'], [false, 'Ending (Loop off)']]) { const b = el('button', 'b'); b.dataset.k = n + (loop ? 'loop' : 'end'); b.dataset.t = t; b.onclick = (e) => { e.stopPropagation(); play(n, loop); }; top.append(b); }
+    const base = s.options.find((x) => x.pick === n), all = [base, ...base.others];
+    if (all.length > 1) { const row = el('div', 'top'); row.style.marginTop = '8px'; row.append(el('span', 'cap', 'Chord that leads back:')); all.forEach((x) => { const b = el('button', 'b' + (x === o ? ' on' : ''), x.chord); b.onclick = (e) => { e.stopPropagation(); a['chord' + n] = x.chord; pick(n); }; row.append(b); }); c.append(row); }
+    const pair = el('div', 'pair');
+    for (const [cap, svg] of o.same || n < 3 || (n === 4 && !/left out/.test(o.text)) ? [['The last bars', o.on]] : [['Loop on', o.on], ['Loop off', o.off]]) { const d = el('div', 'draw'); d.append(el('div', 'cap', cap)); const h = el('div'); h.innerHTML = svg; d.append(h); pair.append(d); }
+    c.append(pair);
+    c.onclick = () => pick(n);
+  }
+  const st = el('div', 'draw'); st.append(el('div', 'cap', 'It goes back to:')); const h = el('div'); h.innerHTML = s.start; st.append(h); main.append(st);
+  const foot = el('div', 'foot'), note = el('input'); note.id = 'note'; note.placeholder = 'Something else? Tell me here'; note.value = a.note || ''; note.oninput = () => { a.note = note.value; save(); };
+  const back = el('button', 'b', '← Back'), ok = el('button', 'b pri', a.done ? 'Next song →' : 'Choose ' + a.pick + ' and next →'), sv = el('span'); sv.id = 'saved'; back.onclick = () => go(-1); ok.onclick = next;
+  foot.append(back, note, ok, sv); main.append(foot);
+  const k = el('div', 'keys'); k.innerHTML = '<kbd>1</kbd>–<kbd>5</kbd> choose and hear it · <kbd>Space</kbd> hear it again, or stop · <kbd>E</kbd> hear the ending with Loop off · <kbd>Enter</kbd> next song · <kbd>←</kbd> <kbd>→</kbd> move'; main.append(k);
+  marks();
+}
+addEventListener('keydown', (e) => {
+  if (e.ctrlKey || e.altKey || e.metaKey) return;
+  if (e.target.id === 'note') { if (e.key === 'Enter') { e.target.blur(); next(); } return; }
+  if (/^[1-5]$/.test(e.key)) pick(+e.key); else if (e.key === ' ') play(ans().pick, true); else if (e.key.toLowerCase() === 'e') play(ans().pick, false);
+  else if (e.key === 'Enter') next(); else if (e.key === 'ArrowLeft') go(-1); else if (e.key === 'ArrowRight') go(1); else return;
+  e.preventDefault();
+});
+draw();
+</script></body></html>

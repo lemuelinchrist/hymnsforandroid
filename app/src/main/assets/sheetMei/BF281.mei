@@ -68,10 +68,12 @@
                   <harm staff="1" tstamp="1" place="above">A♭</harm>
                   <harm staff="1" tstamp="3" place="above">A♭/G</harm>
                </measure>
-<measure n="19" right="end"><staff n="1"><layer n="1"><rest xml:id="n89" dur="2"/><rest xml:id="n90" dur="2"/></layer></staff>
+<measure n="19" type="loop" right="rptend"><staff n="1"><layer n="1"><rest xml:id="n89" dur="2"/><rest xml:id="n90" dur="2"/></layer></staff>
                   <harm staff="1" tstamp="1" place="above">D♭</harm>
                   <harm staff="1" tstamp="3" place="above">E♭7</harm>
                </measure>
+<measure n="19" type="end" right="end"><staff n="1"><layer n="1"><rest xml:id="n89e" dur="2"/><rest xml:id="n90e" dur="2"/></layer></staff>
+                  <harm staff="1" tstamp="1" place="above">A♭</harm></measure>
 </section>
 </score></mdiv></body>
 <back><div type="verses">

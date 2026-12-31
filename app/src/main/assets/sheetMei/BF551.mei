@@ -52,7 +52,8 @@
 <measure n="44"><staff n="1"><layer n="1"><note xml:id="n110" dur="1" pname="b" oct="4"/></layer></staff><harm staff="1" place="above" tstamp="1">Bm</harm></measure>
 <measure n="45"><staff n="1"><layer n="1"><note xml:id="n111" dur="2" pname="d" oct="4"><verse n="1"><syl>You</syl></verse></note><note xml:id="n112" dur="2" pname="f" oct="4" accid.ges="s"><verse n="1"><syl>will</syl></verse></note></layer></staff><harm staff="1" place="above" tstamp="1">G</harm></measure>
 <measure n="46"><staff n="1"><layer n="1"><note xml:id="n113" dur="2" dots="1" pname="e" oct="4"><verse n="1"><syl wordpos="i" con="d">nev</syl></verse></note><note xml:id="n114" dur="4" pname="d" oct="4"><verse n="1"><syl wordpos="t">er</syl></verse></note></layer></staff><harm staff="1" place="above" tstamp="1">A7</harm></measure>
-<measure n="47"><staff n="1"><layer n="1"><note xml:id="n115" dur="4" pname="f" oct="4" accid.ges="s"><verse n="1"><syl>leave</syl></verse></note><note xml:id="n116" dur="2" dots="1" pname="d" oct="4"><verse n="1"><syl eol="1">me.</syl></verse></note></layer></staff><harm staff="1" place="above" tstamp="1">D</harm><tie startid="#n116" endid="#n117"/></measure>
-<measure n="48" right="end"><staff n="1"><layer n="1"><note xml:id="n117" dur="1" pname="d" oct="4"/></layer></staff></measure>
+<measure n="47"><staff n="1"><layer n="1"><note xml:id="n115" dur="4" pname="f" oct="4" accid.ges="s"><verse n="1"><syl>leave</syl></verse></note><note xml:id="n116" dur="2" dots="1" pname="d" oct="4"><verse n="1"><syl eol="1">me.</syl></verse></note></layer></staff><harm staff="1" place="above" tstamp="1">D</harm><tie startid="#n116" endid="#n117l"/><tie startid="#n116" endid="#n117"/></measure>
+<measure n="48" type="loop" right="rptend"><staff n="1"><layer n="1"><note xml:id="n117l" dur="2" dots="1" pname="d" oct="4"/><rest xml:id="lrsl" dur="4"/></layer></staff><harm staff="1" tstamp="1" place="above">A7</harm></measure>
+<measure n="48" type="end" right="end"><staff n="1"><layer n="1"><note xml:id="n117" dur="1" pname="d" oct="4"/></layer></staff></measure>
 </section>
 </score></mdiv></body></music></mei>

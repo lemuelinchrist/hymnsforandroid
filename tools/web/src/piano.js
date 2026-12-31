@@ -187,6 +187,8 @@ function readBars(doc) {
     const par = m.parentNode;
     bar.ending = par && par.localName === 'ending' ? parseInt(par.getAttribute('n') || '1', 10) || 1 : 0;   // which ending the bar is in
     bar.rptstart = m.getAttribute('left') === 'rptstart';
+    bar.leadsBack = m.getAttribute('type') === 'loop';
+    bar.ownChord = m.getElementsByTagNameNS(MEI_NS, 'harm').length > 0;
     bar.rptend = m.getAttribute('right') === 'rptend' && m.getAttribute('type') !== 'loop';   // after the loop's ending the player goes round by itself
     const staff = kids(m).find((c) => c.localName === 'staff');
     let end = 0;
@@ -752,6 +754,10 @@ function loopMerge(A, useParts, order) {
   if (L.len < L.nominal - 1e-6 || F.nominal !== L.nominal || F.len > F.nominal + 1e-6) return null;
   const U = F.len, D = nom - U;                                     // a whole first bar: D is 0
   if (U < 1e-6) return null;
+  // a bar written to lead back keeps its chord to its end. Under a whole first bar that has a chord of its own there is no room for
+  // that: it is played before it (BF577). One that is only rests and an upbeat, without a chord, is sung over it (BF163).
+  const leads = D < 1e-6 && L.leadsBack;
+  if (leads && F.ownChord) return null;
   const all = A.sound.concat(useParts ? soundOf([].concat(...bars.map((b) => b.parts))) : []);
   const heads = all.filter((s) => s[0] >= F.g - 1e-6 && s[0] < F.g + U - 1e-6).map((s) => D + s[0] - F.g);
   const hmin = Math.min(nom, ...heads), breath = L.beat / 2, cut = hmin - breath;
@@ -765,7 +771,7 @@ function loopMerge(A, useParts, order) {
     if (cut - rs < Math.max(0.5 * (re - rs), 1e-6)) return null;       // too little would be left of it
     any = true;
   }
-  const acc = Math.max(D, Math.floor((hmin + 1e-6) / L.beat) * L.beat);
+  const acc = leads ? nom : Math.max(D, Math.floor((hmin + 1e-6) / L.beat) * L.beat);
   return {cut, acc, D, U, cuts: any};
 }
 
