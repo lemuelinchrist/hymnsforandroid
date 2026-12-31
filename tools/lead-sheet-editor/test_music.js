@@ -366,8 +366,8 @@ test('guitar: open shapes, strums down and up, phrase-shuffled picking, plucked 
   assert.deepStrictEqual(['C', 'G', 'D', 'A', 'E', 'Am', 'Em', 'Dm', 'G/B', 'D/F#', 'B7'].map(fr),
     ['x32010', '320003', 'xx0232', 'x02220', '022100', 'x02210', '022000', 'xx0231', 'x20003', '200232', 'x21202']);
   const st = M.styles({time: [4, 4]}).find((f) => f.id === 'guitar');
-  assert.deepStrictEqual(st.kinds.map((k) => k.id), ['folk', 'ballad', 'country', 'pick']);
-  assert.deepStrictEqual(st.kinds.filter((k) => !k.pick).map((k) => k.id), ['folk', 'ballad', 'country']);
+  assert.deepStrictEqual(st.kinds.map((k) => k.id), ['folk', 'ballad', 'backbeat', 'country', 'pick']);
+  assert.deepStrictEqual(st.kinds.filter((k) => !k.pick).map((k) => k.id), ['folk', 'ballad', 'backbeat', 'country']);
   assert.deepStrictEqual(st.kinds.filter((k) => k.pick).map((k) => k.id), ['pick']);
   const g = (kind, chord = 'G', bpm = 100, seed = 0) => {
     const r = Object.assign({}, st.kinds.find((k) => k.id === kind).rhythms[0], seed ? {seed} : {});
@@ -487,6 +487,36 @@ test('playList: the dynamics of the viewer (melodyVel, leftDyn)', () => {
   assert.strictEqual(M.melodyVel(0, 4, 4, 1), 103); assert.strictEqual(M.melodyVel(2, 2, 4, 2), 84);
   assert.deepStrictEqual([0, 1, 2].map(i => M.fillVel(100, 3, i)), [58, 61, 64]);
   assert.ok(!M.playList(song()).guitar && M.playList(Object.assign(song(), {acc: {pat: 'D', rate: 2, style: 'guitar/folk'}})).guitar, 'a guitar sheet plays its melody on the guitar');
+});
+
+test('Backbeat strum: two bars in turn, the slap, the next chord early, never relaxed, 4/4 only', () => {
+  const kind = (time) => M.styles({time}).find((f) => f.id === 'guitar').kinds.find((k) => k.id === 'backbeat');
+  assert.ok(kind([4, 4]) && !kind([3, 4]) && !kind([6, 8]) && !kind([2, 4]), 'in 4/4 only');
+  const acc = Object.assign({style: 'guitar/backbeat'}, kind([4, 4]).rhythms[0]);
+  const run = (chords, base = acc, first = 0) => {
+    const bars = [0, 16, 32, 48, 64].map((g) => ({g, len: 16, beat: 4, fifths: 1}));
+    const spans = chords.map(([g, c], i) => ({g, info: M.chordInfo(c), end: i + 1 < chords.length ? chords[i + 1][0] : 80}));
+    return M.accompanyOn({bars, first, chords: spans, mel: bars.map((b) => [b.g, b.g + 16, 67]), last: 64, base, bpm: 180}).events;
+  };
+  const strokes = (ev, bar) => ev.filter((e) => e.p && e.g >= bar * 16 && e.g < bar * 16 + 16).map((e) => (e.g - bar * 16) / 2 + e.stroke).join(' ');
+  const has = (e, c) => { const t = M.chordInfo(c); return e.p.every((p) => t.tones.some((x) => (t.root + x[0]) % 12 === p % 12)); };
+  const four = [[0, 'G'], [16, 'Em'], [32, 'C'], [48, 'D'], [64, 'G']], ev = run(four), at = (g) => ev.find((e) => e.g === g);
+  assert.deepStrictEqual([0, 1, 2, 3].map((b) => strokes(ev, b)), ['0D 3U 4K 5U 6D 7U', '1U 3U 4K 5U 6d 7U', '0D 3U 4K 5U 6D 7U', '1U 3U 4K 5U 6d 7U'], 'eighths at 180, two bars in turn');
+  assert.ok([8, 24, 40, 56].every((g) => at(g).mute), 'the slap is muted');
+  assert.ok(has(at(14), 'Em') && has(at(30), 'C') && has(at(46), 'D') && has(at(62), 'G'), 'the last upstroke is on the next chord');
+  assert.ok(!has(at(14), 'G') && has(at(12), 'G'), 'and the one before it is not');
+  assert.ok(at(14).ring === 4 && !at(16).p && !at(30).ring, 'it rings over a beat 1 without a stroke');
+  assert.strictEqual(ev.filter((e) => e.g >= 64).length, 1, 'the last bar is one strum');
+  const held = run([[0, 'G'], [64, 'G']]), mid = run([[0, 'G'], [8, 'D'], [16, 'G'], [64, 'G']]);
+  assert.deepStrictEqual([0, 1, 2, 3].map((b) => strokes(held, b)), [0, 1, 2, 3].map((b) => strokes(ev, b)), 'the same with one chord throughout');
+  assert.strictEqual(strokes(mid, 0), '0D 3U 4K 5U 6D 7U', 'a chord in the middle of a bar does not start it again');
+  assert.ok(has(mid.find((e) => e.g === 6), 'D'), 'and comes early too');
+  const saved = {pat: acc.pat, rate: 2, low: 40, style: 'guitar/backbeat'};
+  assert.deepStrictEqual(run(four, saved).map((e) => [e.g, e.d, e.p]), ev.map((e) => [e.g, e.d, e.p]), 'a saved pattern knows it by its style');
+  assert.strictEqual(strokes(run(four, acc, 16), 1), '0D 3U 4K 5U 6D 7U', 'after an upbeat the figure starts at its first bar');
+  const s = {title: 'x', key: 'G', mode: 'major', time: [4, 4], tempo: 180, pickup: 0, acc: saved, notes: four.map(([, c]) => ({p: 67, d: 16, ch: c}))};
+  const vel = (g) => Math.max(...M.playList(s).left.find((l) => l.t === g).notes.map((n) => n.vel));
+  assert.ok(vel(22) > vel(26) && Math.abs(vel(22) - vel(28)) <= 4, 'upstrokes as strong as downstrokes, softer after the slap: ' + [22, 26, 28].map(vel));
 });
 
 test('playList: right-hand fill on a tied note at a chord change gets vels and roll', () => {

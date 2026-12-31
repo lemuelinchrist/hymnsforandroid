@@ -981,6 +981,10 @@
         : {short: ['D - - -', 'D - - U'], calm: ['D - - - B - - U', 'D - - - d - - -', 'D - - - - - d U'], cont: ['B - - - d - - -', 'T - - - d - - U'], fill: ['D - - - - - - -', 'D - - - - - d -'], late: ['d - - -', 'b - - -']}}];
     var folkExtra = {adaptive: true, fillPat: guitarFolkMoods[0].vary.fill[0], latePat: guitarFolkMoods[0].vary.late[0], vary: guitarFolkMoods[0].vary, moods: guitarFolkMoods};
     var balladExtra = {adaptive: true, fillPat: guitarBalladMoods[0].vary.fill[0], latePat: guitarBalladMoods[0].vary.late[0], vary: guitarBalladMoods[0].vary, moods: guitarBalladMoods};
+    // Backbeat strum (`guitar/backbeat`, 4/4), taken from a recording (BF526): one figure over two bars, the hand going down on the
+    // beats and up between them, a muted slap (K) on beat 3 of every bar, no stroke on beat 1 of the second. Its flag `groove` (accompanyOn)
+    // takes the figure's two parts bar by bar, by the place in the bar, and plays the last upstroke before a chord change on the next chord.
+    var BACKBEAT = 'D - - U K U D U | - U - U K U d U';
     // guitar strums and picking, by the time signature: [id, name, hint, pattern, shortPat, extra]
     var GUITAR = m.compound ? [
       ['folk', 'Folk strum', 'phrase-shuffled acoustic folk strumming: campfire, bass-strum, 3-3-2 push, open breathe, soft pocket and pick-strum hybrid', guitarFolkMoods[0].vary.calm[0], guitarFolkMoods[0].vary.short[0], folkExtra],
@@ -1000,6 +1004,7 @@
       : [
       ['folk', 'Folk strum', 'phrase-shuffled acoustic folk strumming: campfire, bass-strum, 3-3-2 push, open breathe, soft pocket and pick-strum hybrid', guitarFolkMoods[0].vary.calm[0], guitarFolkMoods[0].vary.short[0], folkExtra],
       ['ballad', 'Ballad', 'phrase-shuffled acoustic ballad strumming: open swell, bass & brush, arpeggio shimmer, tender sway and rolled chords', guitarBalladMoods[0].vary.calm[0], guitarBalladMoods[0].vary.short[0], balladExtra],
+      ['backbeat', 'Backbeat strum', 'a two-bar strum with a muted slap on beat 3, the next chord coming in early', BACKBEAT, 'D - - U', {groove: true}],
       ['country', 'Country', 'bass, strum, the other bass, strum', 'T - D U A - D U', 'T - D U'],
       ['pick', 'Fingerpicking', 'phrase-shuffled fingerpicking, ballad arches, harp and plucked chords', 'T+b - g - A - e b | T+e - g b A - b -', 'T+b - g -', pickExtra]];
     // Pure 4-part hymnal Chorale (`dynamic/chorale/half`): consistent, reverent bass + voice-led tenor across all meters
@@ -1127,6 +1132,7 @@
         if (src.thumb) e.thumb = true;
         if (src.rings) e.rings = src.rings;
         if (src.strumDyn) e.strumDyn = true;
+        if (src.groove) e.groove = true;
         if (src.stroke) e.stroke = src.stroke;
         if (src.softMute) e.softMute = true;
         if (src.softStrum) e.softStrum = true;
@@ -1227,6 +1233,7 @@
       if (acc && /^guitar\//.test(acc.style || '')) {
         if (!acc.guitar) acc = Object.assign({}, acc, {guitar: true});   // a saved pattern knows its style, not the flag
         if (acc.pick == null && /^guitar\/(pick|travis|arp|harp)/.test(acc.style)) acc = Object.assign({}, acc, {pick: true});
+        if (acc.groove == null && /^guitar\/backbeat/.test(acc.style)) acc = Object.assign({}, acc, {groove: true});
       }
       if (z <= a) return;
       if (acc !== lastA) { marks.push({g: a, a: acc, song: acc === base}); lastA = acc; }
@@ -1239,13 +1246,13 @@
       var loopLast = acc.end === false && lastBar >= 0 && bi >= lastBar;
       if (loopLast && curMood && /^(rolled|velvet|pluck-calm|shimmer|breathe|harp|lyrical)$/.test(curMood.id)) curMood = acc.moods[0];
       var activeVary = curMood ? curMood.vary : acc.vary;
-      var strumDyn = !!(acc.guitar && !acc.pick && (acc.moods || acc.vary));
+      var groove = !!(acc.groove && rate), strumDyn = !!(acc.guitar && !acc.pick && (acc.moods || acc.vary || acc.groove));
       // Fast-notated sheets (e.g. cut-time 4/4 at ♩=200 or fast 3/4 at ♩=180): relax guitar picking, dynamic folk/ballad strums, flowing piano,
       // and brisk quarter-note walking into spacious half-bar pacing so they never sound frantic.
       var isCompoundBar = bars[bi].beat === 6;
       var halfTimed = !!(acc.pick && rate && tl.bpm > 0 && !isCompoundBar && (rate / 4) * (60 / tl.bpm) < 0.21);
-      var strumOnBeat = !!(strumDyn && !isCompoundBar && rate >= (bars[bi].beat || 4));   // the "Quarters" strum: the same figures, at any tempo
-      var strumHalfTimed = strumOnBeat || !!(strumDyn && rate && tl.bpm > 0 && !isCompoundBar && (rate / 4) * (60 / tl.bpm) < 0.175);
+      var strumOnBeat = !!(strumDyn && !groove && !isCompoundBar && rate >= (bars[bi].beat || 4));   // the "Quarters" strum: the same figures, at any tempo
+      var strumHalfTimed = strumOnBeat || !!(strumDyn && !groove && rate && tl.bpm > 0 && !isCompoundBar && (rate / 4) * (60 / tl.bpm) < 0.175);
       var pianoHalfTimed = !!(curMood && !acc.guitar && !acc.chorale && !acc.walking && rate && tl.bpm > 0 && !isCompoundBar && (rate / 4) * (60 / tl.bpm) < (curMood.halfTimeMs || 0.21));
       var walkFast = !!(acc.walking && curMood && !isCompoundBar && tl.bpm >= 170 && rate);
       if (halfTimed) {
@@ -1293,7 +1300,7 @@
       } else if (walkFast) {
         var wfStr = (z - a) <= barL / 2 ? '1 -' : barL === 12 ? (curMood.id === 'stride' ? '1 c w' : '1 - w') : (curMood.id === 'stride' ? '1 - c w' : '1 - 5 w');
         var wfParts = parsePattern(wfStr); if (wfParts.length) useParts = [wfParts[0], wfParts[0]];
-      } else if (rate && acc.shortPat && (z - a) <= barL / 2) {
+      } else if (rate && acc.shortPat && !groove && (z - a) <= barL / 2) {
         // Short-chord adaptation (e.g. 2-beat chord in 4/4), and Adaptive: calm while the melody moves, a fill from where it
         // holds a note or rests (the whole stretch when it holds from the start, else the late fill from that beat)
         var spParts = parsePattern(acc.shortPat); if (spParts.length) useParts = spParts;
@@ -1318,6 +1325,8 @@
       var steps = halfTimed && qStart > 0 && useParts[0].length
         ? useParts[Math.min(useParts.length - 1, Math.floor(qStart / useParts[0].length))]
         : useParts[fresh ? 0 : Math.min(1, useParts.length - 1)];
+      // a groove runs on by the bars, whatever the chords do: its parts are the bars of the figure, and a stretch begins at its place in the bar
+      if (groove) { steps = useParts[(bi - barAt(first)) % useParts.length]; qStart = Math.floor((a - barStart) / rate + 1e-6); }
       // what is played when in this stretch: [{toks | null, g, d}]
       var plan = [], isEnding = acc.end !== false && rate && sp === spans[spans.length - 1] && bi >= lastBar && lastBar >= 0;
       if (isEnding) {
@@ -1331,7 +1340,7 @@
         var t0 = a, q0 = qStart, offGrid = (a - barStart) % rate;
         if (offGrid > 1e-6 && !halfTimed) {
           var s0 = steps[q0 % steps.length], next = Math.min(z, a - offGrid + rate);
-          plan.push({toks: (s0.hold ? steps[0].toks : s0.toks) || null, g: a, d: next - a});
+          plan.push({toks: (s0.hold && !groove ? steps[0].toks : s0.toks) || null, g: a, d: next - a});
           t0 = next; q0++;
         }
         var swapped = false;
@@ -1340,6 +1349,9 @@
           var s = steps[q % steps.length], d = Math.min(rate, z - t), last = plan[plan.length - 1];
           if (s.hold && last && last.toks) last.d += d; else plan.push({toks: s.toks || null, g: t, d: d, isPause: bloom >= 0 && t >= bloom});
         }
+        // the last upstroke before a chord change is already on the next chord, and rings on where the next stretch starts with a hold
+        var lastUp = plan[plan.length - 1], after = groove && z < endG ? spanAt(z) : null;
+        if (after && after !== sp && after.g === z && after.info && lastUp && lastUp.toks && lastUp.toks[0] === 'U' && plan.length > 1) lastUp.early = after;
       }
       // settle: the last beat holds the note before it so the hand/fingers have a beat before jumping to the next chord's bass
       // (preserve an intentional connecting bass step `w`, which steps smoothly into the next chord's bass)
@@ -1395,7 +1407,8 @@
       var pedalLimit = walkSt ? walkSt.g : z;
       plan.forEach(function (st, pi) {
         var o = [];
-        (st.toks || []).forEach(function (t) { v[t].forEach(function (p) { p -= 12 * shift[layer(t)]; if (o.indexOf(p) < 0) o.push(p); }); });
+        var vs = st.early ? voicing(st.early.info, acc.low, [[{toks: st.toks}]], {capo: acc.capo, fifths: bars[bi].fifths}) : v;
+        (st.toks || []).forEach(function (t) { vs[t].forEach(function (p) { p -= 12 * shift[layer(t)]; if (o.indexOf(p) < 0) o.push(p); }); });
         var isWalk = !!(st.toks && st.toks.indexOf('w') >= 0);
         var e = {g: st.g, d: st.d, p: o.length ? o.sort(function (x, y) { return x - y; }) : null};
         if (e.p && !acc.guitar) e.p = clearLow(e.p);
@@ -1426,6 +1439,7 @@
               if (strumDyn) {
                 e.strumDyn = true;
                 e.stroke = st.ending ? 'D' : stroke;
+                if (groove) e.groove = true;
                 if (isSoftStrum) e.softStrum = true;
                 if (!fresh) e.cont = true;
                 if (st.isPause) e.pause = true;
@@ -1471,6 +1485,10 @@
           }
           if (acc.bouncy && !st.ending) e.bouncy = true;
           if (acc.passing && (e.p.length === 2 || (acc.chorale && e.p.length >= 2)) || st.ending) { e.span = sp; e.pass = acc.passing === 2 ? 2 : acc.passing ? 1 : 0; }
+        }
+        if (groove && !e.p && pi === 0 && events.length) {   // no stroke on beat 1: what was struck before the bar line rings on
+          var before = events[events.length - 1];
+          if (before.p && !before.mute && Math.abs(before.g + before.d - e.g) < 1e-6) before.ring = before.d + e.d;
         }
         events.push(e);
       });
@@ -1902,9 +1920,13 @@
           baseVel = (onDownbeat ? 65 : 58) + softAdj + (e.cont && onDownbeat ? -3 : 0);
         } else if (e.stroke === 'U') {
           baseVel = (onBeat ? 50 : 46) + softAdj + (!e.softStrum && (Math.abs(pos - 6) < 0.01 || Math.abs(pos - 10) < 0.01) ? 3 : 0) + (e.pause ? -4 : 0);
+        } else if (e.stroke === 'K') {
+          baseVel = onHalf ? 72 : 62;   // the slap of the Backbeat strum
         } else if (e.stroke === 'k') {
           baseVel = Math.max(38, Math.min(54, (backbeat ? 51 : 47) + (e.cont ? -2 : 0)));
         }
+        // the Backbeat strum's upstrokes are as strong as its downstrokes, but for the one right after the slap (as recorded)
+        if (e.groove && !onDownbeat && e.stroke !== 'K') baseVel = e.stroke === 'U' ? (Math.abs(pos - 10) < 0.01 ? 55 : 64) : 65;
       } else if (e.strumDyn && e.pluck) {
         baseVel = (onDownbeat ? 70 : onHalf ? 64 : onBeat ? 58 : 51) + (e.softStrum ? -3 : 0) + (e.fresh ? 3 : 0) + (e.cont && onDownbeat ? -4 : 0);
       } else if (e.up) {
@@ -2283,7 +2305,7 @@
       lh.events.forEach(function (e, i) {
         if (isRest(e) || tied(lh.events, i)) return;
         var d = len(e); for (var q = i + 1; tied(lh.events, q); q++) d += len(lh.events[q]);
-        left.push({t: lo[i], d: e.ring || d, g: d, ring: e.ring, rings: e.rings, ps: pitchesOf(e), i: i, inst: e.inst, mute: e.mute, up: e.up, roll: e.roll, pluck: e.pluck, thumb: e.thumb, fresh: e.fresh, cont: e.cont, pause: e.pause, walk: e.walk, feather: e.feather, bouncy: e.bouncy, chorale: e.chorale, walking: e.walking, passWalk: e.passWalk, strumDyn: e.strumDyn, stroke: e.stroke, softMute: e.softMute, softStrum: e.softStrum});
+        left.push({t: lo[i], d: e.ring || d, g: d, ring: e.ring, rings: e.rings, ps: pitchesOf(e), i: i, inst: e.inst, mute: e.mute, up: e.up, roll: e.roll, pluck: e.pluck, thumb: e.thumb, fresh: e.fresh, cont: e.cont, pause: e.pause, walk: e.walk, feather: e.feather, bouncy: e.bouncy, chorale: e.chorale, walking: e.walking, passWalk: e.passWalk, strumDyn: e.strumDyn, stroke: e.stroke, softMute: e.softMute, softStrum: e.softStrum, groove: e.groove});
       });
     }
     var off = gridOff(sheet);
@@ -2318,7 +2340,7 @@
     var byBar = {};
     left.forEach(function (l) { (byBar[barOf(l.t)] = byBar[barOf(l.t)] || []).push(l); });
     Object.keys(byBar).forEach(function (bi) {
-      var items = byBar[bi], dyn = leftDyn(items.map(function (l) { return {e: {p: l.ps, d: l.g, ring: l.ring, rings: l.rings, inst: l.inst, up: l.up, roll: l.roll, pluck: l.pluck, thumb: l.thumb, fresh: l.fresh, cont: l.cont, pause: l.pause, walk: l.walk, feather: l.feather, bouncy: l.bouncy, chorale: l.chorale, walking: l.walking, passWalk: l.passWalk, strumDyn: l.strumDyn, stroke: l.stroke, softMute: l.softMute, softStrum: l.softStrum}, pos: posOf(l.t)}; }), {nominal: bar, beat: beat});
+      var items = byBar[bi], dyn = leftDyn(items.map(function (l) { return {e: {p: l.ps, d: l.g, ring: l.ring, rings: l.rings, inst: l.inst, up: l.up, roll: l.roll, pluck: l.pluck, thumb: l.thumb, fresh: l.fresh, cont: l.cont, pause: l.pause, walk: l.walk, feather: l.feather, bouncy: l.bouncy, chorale: l.chorale, walking: l.walking, passWalk: l.passWalk, strumDyn: l.strumDyn, stroke: l.stroke, softMute: l.softMute, softStrum: l.softStrum, groove: l.groove}, pos: posOf(l.t)}; }), {nominal: bar, beat: beat});
       items.forEach(function (l, k) { l.notes = dyn[k] || []; });
     });
     var acc = sheet.acc, guitar = !!(acc && (acc.guitar || /^guitar\//.test(acc.style || '')));

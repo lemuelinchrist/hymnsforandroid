@@ -262,7 +262,7 @@
     {id: 'walking', name: 'Walking', lh: ['dynamic', 'walking', '4'], add: 1},
     {id: 'guitar', name: 'Guitar', lh: ['guitar', 'folk', '8'], add: 0, anyKind: true}
   ];
-  var STYLE_FLAGS = ['shortPat', 'fillPat', 'latePat', 'bassRing', 'chordPedal', 'adaptive', 'roll', 'smooth', 'passing', 'guitar', 'pick', 'settle', 'vary', 'moods', 'feather', 'bouncy'];
+  var STYLE_FLAGS = ['shortPat', 'fillPat', 'latePat', 'bassRing', 'chordPedal', 'adaptive', 'roll', 'smooth', 'passing', 'guitar', 'pick', 'settle', 'vary', 'moods', 'groove', 'feather', 'bouncy'];
   function presetEntry(p) {
     var st = M.styles(sheet), fam = st.filter(function (x) { return x.id === p.lh[0]; })[0];
     if (!fam) return null;

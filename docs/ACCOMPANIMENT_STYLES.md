@@ -41,6 +41,7 @@ Both the Jukebox (`tools/web/src/jukebox.js` & `JukeboxCard.java`) and the Sheet
 | **Guitar** | **Folk strum** *(guitar default)* | `guitar/folk/8` | 1 note | **Yes** | 6 acoustic strum moods |
 | **Guitar** | **Ballad** | `guitar/ballad/8` | 1 note | **Yes** | 5 lyrical ballad moods |
 | **Guitar** | **Country** | `guitar/country/8` | 1 note | No | — |
+| **Guitar** | **Backbeat strum** *(4/4 only; the sheet viewer's and the editor's style lists, and a hymn's own style; not a Jukebox pill)* | `guitar/backbeat/8` | 1 note | No | one two-bar figure |
 | **Melody** | **Melody alone** | No accompaniment (`mute: {c, f, l}`) | 1 note | No | — |
 
 *(The lead sheet editor also exposes the low-level `strike`, `bass`, `arp`, and `dynamic/rolled` families for manual arranging.)*
@@ -230,6 +231,14 @@ All moods set `softStrum: true` and lush `roll` (`20–28 ms`):
 3. **`shimmer`** (`roll: 0.022`): Slow strum answered by shimmering high picked strings (`D - - g b - d U`).
 4. **`sway`** (`roll: 0.021`): Lyrical dotted-quarter ballad sway (`D - - U - - d U`).
 5. **`harp`** (`roll: 0.028`): Extra-slow harp-like rolled acoustic blooms (`D - - - B - - U`).
+
+#### Backbeat strum (`guitar/backbeat`, 4/4) — *one figure over two bars, taken from a recording (BF526)*
+- `D - - U K U D U | - U - U K U d U`: the hand goes down on the beats and up between them, with a muted slap (`K`) on beat 3 of every bar and no stroke on beat 1 of the second.
+- Its flag `groove` changes four things in `accompanyOn`:
+  - The two parts of the pattern are the **bars** of the figure in turn (not "new chord / same chord"), and a chord that comes in the middle of a bar does not start the figure again.
+  - The **last upstroke before a chord change is already on the next chord**, and rings on where the next bar has no stroke on beat 1.
+  - It is never relaxed into quarters on a fast sheet (section 5): it is meant for a song written in long notes (BF526, ♩ = 180), where its eighths are the sixteenths the guitar plays.
+  - Loudness (`leftDyn`): the slap is as strong as beat 1, the upstrokes as strong as the downstrokes, and only the one right after the slap is softer.
 
 #### Country (`guitar/country`)
 - Classic alternating-bass boom-chick (`T - D U A - D U` in 4/4, `T - D U D U | A - D U D U` in 3/4, `T D U A D U` in 6/8, `T D A D` in 2/4).

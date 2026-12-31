@@ -47,6 +47,7 @@ async function inPage({file, step, only}) {
     ['picking', {lh: {family: 'guitar', kind: 'pick', rhythm: '8'}, rh: {add: 1, on: 'chord'}}],
     ['picking-shuffled', {lh: {family: 'guitar', kind: 'pick', rhythm: '8', seed: 42}, rh: {add: 0}}],
     ['country', {lh: {family: 'guitar', kind: 'country', rhythm: '8'}, rh: {add: 0}}],
+    ['backbeat', {lh: {family: 'guitar', kind: 'backbeat', rhythm: '8'}, rh: {add: 0}}],
     ['pop', {lh: {family: 'guitar', kind: 'pop', rhythm: '8'}, rh: {add: 0}}],
     ['right only', {lh: null, rh: {add: 2, on: 'long'}}],
   ];
