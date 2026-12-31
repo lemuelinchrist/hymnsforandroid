@@ -345,7 +345,7 @@ function analyse(doc, choice, loop = false) {
         chords: [Object.assign({}, gapChord, {g: at, end: at + gapG})], mel: [], last: -1, base: gapBase, bpm: sheetBpm}).events;
     }
   }
-  return {M, bars, notes, sound, harms, chords, left, upbeat, first, endG, base, gapG, gapLeft, gapChord};
+  return {M, bars, notes, sound, harms, chords, left, upbeat, first, endG, base, gapG, gapLeft, gapChord, sheetBpm};
 }
 
 // Adds the piano part to a parsed sheet (in place): choice as above. Returns what it added: {left, right} (numbers
@@ -574,6 +574,16 @@ export function scoreOf(doc, choice, {hands = false, loop = false, voices = true
     return found ? found.mood : null;
   });
 
+  const played = (e, q) => {   // a note as the player takes it
+    const out = {q, d: e.dg / 4, note: e.note, vel: e.vel, hand: e.hand, ids: e.ids};
+    if (e.off) out.off = e.off;
+    if (e.inst) out.inst = e.inst;
+    if (e.mute) out.mute = true;
+    if (e.pluck) out.pluck = true;
+    if (e.tone) out.tone = e.tone;
+    return out;
+  };
+
   // the bars in the order they are played
   const order = playOrder(bars, doc), events = [], idQ = {}, barAt = [];
   let at = 0;
@@ -582,13 +592,7 @@ export function scoreOf(doc, choice, {hands = false, loop = false, voices = true
     barAt.push({q: at / 4, bar: bi + 1});
     per[bi].forEach((e) => {
       const q = (at + e.g - b.g) / 4;
-      const out = {q, d: e.dg / 4, note: e.note, vel: e.vel, hand: e.hand, ids: e.ids};
-      if (e.off) out.off = e.off;
-      if (e.inst) out.inst = e.inst;
-      if (e.mute) out.mute = true;
-      if (e.pluck) out.pluck = true;
-      if (e.tone) out.tone = e.tone;
-      events.push(out);
+      events.push(played(e, q));
       e.ids.forEach((id) => { if (!(id in idQ)) idQ[id] = q; });
     });
     at += b.len;
@@ -604,15 +608,7 @@ export function scoreOf(doc, choice, {hands = false, loop = false, voices = true
     per[gi] = [];
     if (gapLeft) putLeft(gapLeft.filter((e) => e.g >= gb.g - 1e-6 && e.g < gb.g + gb.len - 1e-6), gb, gi, true);
     else M.chordPitches(gapChord.ch).forEach((p, k) => put(gi, {g: gb.g, dg: gapG, note: p, vel: k ? 38 : 48, off: k * 0.01, hand: 'c', ids: []}));
-    per[gi].forEach((e) => {
-      const out = {q: (at + e.g - gb.g) / 4, d: e.dg / 4, note: e.note, vel: e.vel, hand: e.hand, ids: e.ids};
-      if (e.off) out.off = e.off;
-      if (e.inst) out.inst = e.inst;
-      if (e.mute) out.mute = true;
-      if (e.pluck) out.pluck = true;
-      if (e.tone) out.tone = e.tone;
-      events.push(out);
-    });
+    per[gi].forEach((e) => events.push(played(e, (at + e.g - gb.g) / 4)));
   }
   // a fermata holds the note, and so what sounds with it: the music waits for as long again as the note lasts (at least a
   // quarter, at most a whole note), then goes on. Everything after moves later; what sounds across it is held through.
@@ -660,11 +656,57 @@ export function scoreOf(doc, choice, {hands = false, loop = false, voices = true
   const score = {events: kept, length: at / 4, order, bars: bars.length, idQ, barAt, loopGap};
   if (barMoods.some(Boolean)) score.moods = barMoods;
   if (tempos.length) { score.tempos = tempos; score.clock = M.tempoClock(tempos); }
-  if (loop && !waits.length) {
-    const merge = loopMerge(A, useParts, order);
-    if (merge) applyLoopMerge(score, merge, useParts);
+  if (loop) {
+    const merge = waits.length ? null : loopMerge(A, useParts, order);
+    const seam = left && order[0] === 0 ? seamBar(A, !!merge) : null, si = bars.length + 1;
+    let evs = [];
+    if (seam) {
+      // without the merge only the upbeat itself is missing; what sounds a beat or more into it is struck again there
+      const cutIn = merge ? seam.events : seam.events.map((e) => {
+        const late = seam.from - e.g;
+        return late < 1e-6 ? e : e.d - late < seam.beat - 1e-6 ? null : Object.assign({}, e, {g: seam.from, d: e.d - late}, e.ring ? {ring: e.ring - late} : {});
+      }).filter(Boolean);
+      per[si] = [];
+      putLeft(cutIn, seam, si, true);
+      evs = per[si].map((e) => played(e, (e.g - seam.g) / 4));
+    }
+    if (merge) applyLoopMerge(score, merge, useParts, evs);
+    else if (evs.length && !waits.some((w) => w.end < bars[0].len / 4 + 1e-6)) {
+      const D = (seam.from - seam.g) / 4, up = evs.map((e) => Object.assign(e, {q: e.q - D}));
+      score.loop = {lapLen: score.length + loopGap, first: kept, steady: kept.concat(up).sort((x, y) => x.q - y.q || x.note - y.note)};
+    }
   }
   return score;
+}
+
+// The left hand of the bar where a round ends and the next one begins: the beats before the upbeat, then the upbeat with its
+// own chords (the upbeat has no left hand the first time, it is sung alone; without this it had none in any round, BF704).
+// onLast: the upbeat is laid over a whole last bar (loopMerge), so the bar begins with the last bar's chords; else it begins
+// with the chord of the rest before the upbeat. -> {g, len, nominal, beat, from, events} (from: where the upbeat begins) or null.
+function seamBar(A, onLast) {
+  const {M, bars, chords, notes, upbeat, base, sheetBpm, gapChord} = A, F = bars[0], L = bars[bars.length - 1];
+  if (!upbeat || !A.left || !base || !(base.rate > 0)) return null;
+  const at = A.endG + 64, U = F.len, D = F.nominal - U, spans = [];
+  const add = (c, g, end) => {
+    const prev = spans[spans.length - 1];
+    if (!c || !c.info || end - g < 1e-6) return;
+    if (prev && prev.ch === c.ch && Math.abs(prev.end - g) < 1e-6) prev.end = end;   // the same chord goes on
+    else spans.push(Object.assign({}, c, {g, end}));
+  };
+  const inUp = chords.filter((c) => c.g < F.g + U - 1e-6), lead = inUp.length ? D + Math.max(0, inUp[0].g - F.g) : F.nominal;
+  if (onLast) chords.filter((c) => c.end > L.g + 1e-6).forEach((c) => {
+    const g = Math.max(0, c.g - L.g), end = c === chords[chords.length - 1] ? lead : Math.min(lead, c.end - L.g);
+    add(c, at + g, at + end);
+  });
+  else add(gapChord, at, at + lead);
+  inUp.forEach((c, k) => add(c, at + D + Math.max(0, c.g - F.g), at + (k + 1 < inUp.length ? D + inUp[k + 1].g - F.g : F.nominal)));
+  if (!spans.length) return null;
+  const mel = notes.filter((n) => n.bar === F).map((n) => [at + D + n.g - F.g, at + D + n.g - F.g + n.d, n.fill ? n.fill[0] : n.p]).sort((a, b) => a[0] - b[0]);
+  // gently moving into the next round, as in the rest before an upbeat (analyse)
+  const b = Object.assign({}, base, {adaptive: false, settle: false});
+  if (b.moods && b.moods.length) b.moods = [b.moods[0]];
+  const events = M.accompanyOn({bars: [{g: at, len: F.nominal, beat: F.beat, fifths: F.fifths}], first: at, chords: spans, mel, last: -1, base: b, bpm: sheetBpm}).events;
+  return {g: at, len: F.nominal, nominal: F.nominal, beat: F.beat, from: at + D, events};
 }
 
 // The sounding notes of a voice list as intervals [from, to] in sixteenths, a tied note one (per layer).
@@ -716,7 +758,8 @@ function loopMerge(A, useParts, order) {
 // each lap after it). A lap is the sheet up to where the next lap begins in the last bar; what is left of the last bar sounds
 // together with the first bar of the next lap, so the steady list has those events moved to the lap's start, and the first
 // bar's accompaniment clipped to start where the last bar's accompaniment stops. Melody notes that sound past the cut are shortened.
-function applyLoopMerge(score, m, useParts) {
+// seam: the left hand of the joined bar (seamBar; q from the start of the last bar), in place of the last bar's.
+function applyLoopMerge(score, m, useParts, seam = []) {
   const Lq = score.barAt[score.barAt.length - 1].q, T = Lq + m.D / 4, W = m.U / 4, cutAt = Lq + m.cut / 4, accAt = Lq + m.acc / 4, accRel = (m.acc - m.D) / 4;
   const mel = (e) => e.hand === 'm' || e.hand === 'f' || (useParts && e.hand === 'l');
   const events = [];
@@ -724,10 +767,13 @@ function applyLoopMerge(score, m, useParts) {
     if (e.q >= score.length - 1e-6) return;                         // the rest an upbeat would have had
     const lim = mel(e) ? cutAt : accAt;
     if (e.q >= lim - 1e-6) return;                                  // the last bar's notes after the cut
+    if (seam.length && e.hand === 'l' && e.q >= Lq - 1e-6) return;  // the joined bar has its own
     const c = Object.assign({}, e);
     if (c.q + c.d > lim + 1e-6) c.d = lim - c.q;
     events.push(c);
   });
+  seam.forEach((e) => events.push(Object.assign({}, e, {q: Lq + e.q})));
+  events.sort((x, y) => x.q - y.q || x.note - y.note);
   const first = events.filter((e) => e.q < T - 1e-6), steady = [];
   events.forEach((e) => {
     if (e.q >= T - 1e-6) { steady.push(Object.assign({}, e, {q: e.q - T})); return; }

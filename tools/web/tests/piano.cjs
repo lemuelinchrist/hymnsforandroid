@@ -210,6 +210,27 @@ async function ui(page) {
     assert(r.bpm && r.rows.every((x) => x.n8 > 0 && x.unmarked), 'eighths unless the sheet says otherwise: ' + JSON.stringify(r));
     assert(r.rows.every((x) => (/folk|ballad/.test(x.k) ? x.n4 < x.n8 : x.same)), 'fewer strokes for the strums, the rest as it was: ' + JSON.stringify(r));
   });
+  await test('an upbeat has its left hand from the second round on (BF704 laid over the last bar, and the others)', async () => {
+    const rows = await page.evaluate(async () => {
+      const {jukeboxScore} = await import('./jukebox.js'), {fetchGzJson} = await import('./files.js');
+      const v = await (await fetch('data/version.json')).json(), out = [];
+      const bf = await fetchGzJson(v.sheets.BF), ns = await fetchGzJson(v.sheets.NS);
+      for (const [pack, id] of [[bf, 'BF704']].concat(Object.keys(ns).filter((k, i) => i % 25 === 0).map((k) => [ns, k]))) {
+        for (const style of ['flowing', 'lively', 'guitar-folk', 'guitar-pick']) {
+          const s = jukeboxScore(pack[id], null, style, true).score, up = s.barAt.length > 1 ? s.barAt[1].q : 0, L = s.loop;
+          const m = /meter\.count="(\d+)"[^>]*meter\.unit="(\d+)"/.exec(pack[id]), whole = m ? m[1] * 4 / m[2] : 4;
+          if (!(up < whole - 0.01) || up < 1) continue;
+          const left = (l, a, z) => l.filter((e) => e.hand === 'l' && e.q >= a - 1e-6 && e.q < z - 1e-6).length;
+          out.push({id, style, up, first: left(s.events, 0, up), round: L ? left(L.steady, 0, up) + L.steady.filter((e) => e.hand === 'l' && e.q + e.d > L.lapLen + 0.9 * Math.min(up, 1)).length : 0,   // struck in it, or held into it
+            merged: !!L && L.lapLen < s.length - 0.01,
+            sorted: !!L && L.steady.every((e, i) => !i || e.q >= L.steady[i - 1].q - 1e-9), inLap: !!L && L.steady.every((e) => e.q >= 0 && e.q < L.lapLen)});
+        }
+      }
+      return out;
+    });
+    const bad = rows.filter((x) => x.first || !x.round || !x.sorted || !x.inLap);
+    assert(rows.length > 12 && rows.some((x) => x.id === 'BF704' && x.merged) && rows.some((x) => !x.merged) && !bad.length, rows.length + ' rows, bad: ' + JSON.stringify(bad.slice(0, 6)));
+  });
   await test('the Backbeat strum is offered for four beats in the bar, and the guitar sheet starts on the sheet\'s own guitar style', async () => {
     const r = await page.evaluate(async () => {
       const {strumOfSheet} = await import('./piano.js'), {handsOf} = await import('./sheet.js'), {stylesOf, sheetInfo, jukeboxScore} = await import('./jukebox.js'), {fetchGzJson} = await import('./files.js');
