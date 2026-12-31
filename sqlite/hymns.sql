@@ -121327,6 +121327,7 @@ INSERT INTO soundcloud_art VALUES('account','rnbwnj','https://i1.sndcdn.com/avat
 INSERT INTO soundcloud_art VALUES('account','singing-to-the-lord','https://i1.sndcdn.com/avatars-jMDOb0oKhINAnDFC-f7y1fQ-t200x200.jpg');
 INSERT INTO soundcloud_art VALUES('account','singtothelordnet','https://i1.sndcdn.com/avatars-32yCzP1oC99Lvc7w-AL63RA-t200x200.jpg');
 INSERT INTO soundcloud_art VALUES('account','user-132341707','https://i1.sndcdn.com/avatars-000329508259-19rzu9-t200x200.jpg');
+INSERT INTO soundcloud_art VALUES('account','sarahsandlin','https://i1.sndcdn.com/avatars-jV98uch8ILDpQhmu-VpEluQ-t200x200.jpg');
 CREATE TABLE soundcloud_playlist (account TEXT NOT NULL, album TEXT NOT NULL, url TEXT NOT NULL, PRIMARY KEY (account, album));
 INSERT INTO soundcloud_playlist VALUES('bethannemo','Good Morning, Lord Jesus','https://soundcloud.com/bethannemo/sets/good-morning-lord-jesus');
 INSERT INTO soundcloud_playlist VALUES('bethannemo','Oh, Come See a Man!','https://soundcloud.com/bethannemo/sets/nyc-students-oh-come-see-a-man');
