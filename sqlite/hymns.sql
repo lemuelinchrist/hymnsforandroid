@@ -2,7 +2,7 @@ PRAGMA foreign_keys=OFF;
 BEGIN TRANSACTION;
 CREATE TABLE SEQUENCE (SEQ_NAME VARCHAR(50) NOT NULL, SEQ_COUNT NUMBER(19), PRIMARY KEY (SEQ_NAME));
 INSERT INTO SEQUENCE VALUES('SEQ_GEN',X'3530');
-INSERT INTO SEQUENCE VALUES('stanza',434993);
+INSERT INTO SEQUENCE VALUES('stanza',434994);
 INSERT INTO SEQUENCE VALUES('link',186219);
 INSERT INTO SEQUENCE VALUES('related',X'36323439');
 CREATE TABLE IF NOT EXISTS "hymns" (
@@ -16829,7 +16829,7 @@ INSERT INTO hymns VALUES('BF602','Living Stream Ministry','Melody of Lilies',NUL
 INSERT INTO hymns VALUES('BF603',NULL,NULL,NULL,'When we call on the Lord,','BF','D Major','Prayer',NULL,'603','The Calling',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF604',NULL,NULL,'Jesus Lord! (Jesus Lord!)','Where your treasure is, there your heart will be,','BF','A Major','Experience of Christ',NULL,'604','Loving Him',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF605',NULL,NULL,'“Follow Me, Follow Me!','While walking beside the Sea of Galilee','BF','D Major','Consecration',NULL,'605','Answering the Lord’s Call',NULL,NULL,NULL,'Matthew 4:18-22; Luke 5:2-11; John 1:43-50; Acts 9:3-19,',NULL,NULL,NULL);
-INSERT INTO hymns VALUES('BF606',NULL,NULL,'And so you must become as little children,','Whoever receives this little child in My name,','BF','G Major','Scriptures for Singing',NULL,'606',NULL,NULL,NULL,NULL,'Luke 9:48; 18:16,',NULL,NULL,'Whoever receives this little child');
+INSERT INTO hymns VALUES('BF606',NULL,NULL,'And so you must become as little children,','Whoever receives this little child in My name,','BF','G Major','Scriptures for Singing',NULL,'606',NULL,'4/4','5123217655211442',NULL,'Luke 9:48; 18:16,',NULL,NULL,'Whoever receives this little child');
 INSERT INTO hymns VALUES('BF607',NULL,NULL,'O Lord, Amen, Hallelujah!','When we exercise our spirit,','BF','G Major','Prayer',NULL,'607','The Calling',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF608','Melody of Lilies','Melody of Lilies','But there’s one thing I know:','I can’t prophesy all the things in my heart,','BF','C Major','Experience of Christ',NULL,'608',NULL,'4/4','4323155123355165',NULL,NULL,NULL,NULL,'Wretched Man That I Am');
 INSERT INTO hymns VALUES('BF609',NULL,NULL,'Restore us;','Let Your hand be upon','BF','Bb Major','Scriptures for Singing',NULL,'609',NULL,'3/4','5176545176545331',NULL,'Psalm 80:17-19,',NULL,NULL,'Let Your hand be upon (Psalm 80:17-19)');
@@ -117218,6 +117218,7 @@ INSERT INTO stanza VALUES('BF709','2','Yet we await His speaking,<br/>Giving Him
 INSERT INTO stanza VALUES('BF709','chorus','Then we flow out—just who we are,<br/>As who we are is increasingly Christ;<br/>When we contact God in our mingled spirit,<br/>We know His heart and mind.<br/>','',434991,3);
 INSERT INTO stanza VALUES('BF709','3','The sense of life directs us<br/>In His gentle anointing each day;<br/>As His life operates<br/>In the choices we make,<br/>We depend ever more on Him.<br/>','',434992,4);
 INSERT INTO stanza VALUES('BF709','4','His written Word is living<br/>When we catch, with the Spirit, the flame;<br/>As we pray with His Word,<br/>Divine language is heard,<br/>And as rhema He motivates.<br/>','',434993,5);
+INSERT INTO stanza VALUES('BF606','end-note','(Repeat stanza 1 and chorus)<br/>',NULL,434994,5);
 CREATE TABLE IF NOT EXISTS "link"
 (
 	"id" INTEGER NOT NULL,
