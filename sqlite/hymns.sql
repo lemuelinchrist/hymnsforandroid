@@ -16794,7 +16794,7 @@ INSERT INTO hymns VALUES('BF522',NULL,NULL,NULL,'Everyone who thirsts,','BF','D 
 INSERT INTO hymns VALUES('BF523',NULL,NULL,NULL,'By faith Abraham, being called,','BF','C Major','Scriptures for Singing',NULL,'523',NULL,'4/4','1351654554432234',NULL,'Hebrews 11:8,',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF524',NULL,NULL,NULL,'Alone with You, I taste of Your love,','BF','D Major','Experience of Christ',NULL,'524','Fellowship with Him',NULL,NULL,NULL,NULL,NULL,NULL,'Alone With You');
 INSERT INTO hymns VALUES('BF525',NULL,NULL,'Jehovah, Savior, reach me with Your mercy now today.','A life of failure is all I have at best,','BF','G Major','Consecration',NULL,'525','Yielding to the Lord','4/4','5544334543422342',NULL,NULL,NULL,NULL,NULL);
-INSERT INTO hymns VALUES('BF526',NULL,NULL,NULL,'Blessed is the man who trusts in Jehovah,','BF','G Major','Scriptures for Singing',NULL,'526',NULL,NULL,NULL,NULL,'Jeremiah 17:7-8,',NULL,NULL,NULL);
+INSERT INTO hymns VALUES('BF526',NULL,NULL,NULL,'Blessed is the man who trusts in Jehovah,','BF','G Major','Scriptures for Singing',NULL,'526',NULL,'4/4','1112117123111211',NULL,'Jeremiah 17:7-8,',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF527','John Newton (1725-1807)',NULL,NULL,'How sweet the Name of Jesus sounds','BF','A Major','Praise of the Lord','8.6.8.6.D.','527','His Name','4/4','3323434521653212','E66',NULL,NULL,1,NULL);
 INSERT INTO hymns VALUES('BF474',NULL,NULL,NULL,'I have a Friend, whose faithful love','BF','D Major',NULL,NULL,'474',NULL,'4/4','5345123432345322','E156',NULL,NULL,1,NULL);
 INSERT INTO hymns VALUES('BF528',NULL,NULL,NULL,'The days may yet grow darker,','BF','Db Major',NULL,NULL,'528',NULL,'4/4','1233322111116567','E710',NULL,NULL,1,NULL);
