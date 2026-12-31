@@ -133,6 +133,8 @@ Hymns written in cut-time or brisk notation (e.g. 4/4 at `♩ = 180–200` or 3/
 | **Folk strum** (`guitarFolkMoods`) | `< 0.175s` | Mood-matched quarter strums (`D d U d`, `T d A d`, `D - d U`, `D k d U`, `T g d U`) |
 | **Ballad** (`guitarBalladMoods`) | `< 0.175s` | Spacious quarter/half swells (`D - d U`, `T - A d`, `D - g b`, `D - B -`) |
 
+**Flowing at `♩ ≥ 170` in 4/4** is calmer still: such a sheet is a slow song written in long notes (its beat is the half note, BF526 at `♩ = 180` is felt at 90), so a written bar is half a real bar. Each mood's figure goes over two written bars while the chord stays (`1 - 5 - | c - 8 -`; `LONG_NOTES` in `music.js`), and a chord of half a bar gets its bass only. With the quarter arches in every bar it was twice as busy as other songs of that pace.
+
 Folk strum and Ballad also offer these quarter strums by choice, at any tempo (except in compound time): the rhythm **Quarters** (`guitar/folk/4`, `guitar/ballad/4`) beside **Eighths** (`…/8`, the default). It is for a sheet written in long notes (a song at `♩ = 75` written out at `♩ = 150` to avoid sixteenths), whose tempo is below the threshold but whose eighth-note strum would be twice as fast as the song's. There is no setting for it in the apps: a sheet whose `<identifier type="hands">` is `guitar/…/4` is strummed on the beat whichever way Folk strum or Ballad is picked for it (Play, the Jukebox, Both hands, the guitar sheet; `strumAsSheet` in `piano.js`). Fingerpicking and Country keep their own rhythm.
 
 ---

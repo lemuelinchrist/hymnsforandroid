@@ -724,7 +724,20 @@ const verovio = require(vfile);
       [66, 8], [69, 16], [64, 24], [66, 8], [69, 16], [64, 24], [66, 8], [69, 16]
     ]);
   });
-  test('markers and tempo changes sit on their note: they move with it, are written into the sheet and set the clock', () => {
+  test('Flowing on a 4/4 sheet in long notes: one figure over two written bars', () => {
+  const rh = M.styles({time: [4, 4]}).find((f) => f.id === 'dynamic').kinds.find((x) => x.id === 'adaptive').rhythms[0];
+  const run = (bpm) => {   // 16 bars, a chord for two bars each; onsets a second in the left hand (the ending left out)
+    const bars = [], chords = [], mel = [];
+    for (let i = 0; i < 16; i++) { bars.push({g: i * 16, len: 16, beat: 4}); mel.push([i * 16, i * 16 + 8, 72], [i * 16 + 8, i * 16 + 16, 74]); }
+    for (let i = 0; i < 8; i++) chords.push({g: i * 32, end: i * 32 + 32, info: M.chordInfo(['G', 'C', 'D', 'Em'][i % 4])});
+    const ev = M.accompanyOn({bars, first: 0, chords, mel, last: 240, bpm, base: rh}).events.filter((e) => e.p && e.g < 224);
+    for (let i = 0; i < 7; i++) assert.ok(ev.some((e) => e.g === i * 32), 'a bass note where chord ' + (i + 1) + ' starts, at ' + bpm);
+    return ev.length / (224 / 4 * 60 / bpm);
+  };
+  const slow = run(90), long = run(180);
+  assert.ok(long < slow * 1.5, 'at 180 (felt at 90) about as calm as at 90: ' + long.toFixed(2) + ' and ' + slow.toFixed(2) + ' a second');
+});
+test('markers and tempo changes sit on their note: they move with it, are written into the sheet and set the clock', () => {
     const make = () => ({key: 'C', mode: 'major', time: [4, 4], tempo: 90, pickup: 4, notes: [
       {p: 60, d: 4, w: ['a']}, {p: 62, d: 16, w: ['b']}, {p: 64, d: 8, w: ['c']}, {p: 65, d: 8, w: ['d'], mark: 'Chorus', bpm: 180}, {p: 67, d: 16, w: ['e'], bpm: 90}]});
     const s = make(), mei = M.toMei(s), bar3 = mei.split('<measure ')[3];

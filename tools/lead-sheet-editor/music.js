@@ -721,6 +721,9 @@
     }
     return out.map(function (p) { return p == null ? null : p + cp; });
   }
+  // Flowing on a 4/4 sheet in long notes (♩ = 170 and up): each mood's figure over two written bars, in quarters
+  var LONG_NOTES = {sway: ['1 - 5 -', 'c - 8 -'], serene: ['1 5 10 -', '8 - 5 -'], velvet: ['1 - 5 -', 'c - - -'], walk: ['1 - 5 -', 'c - w -'],
+    rolled: ['1+5+10 - - -', 'c - 8 -'], ballad: ['1 5 8 -', 'c - 8 -']};
   function meter(sheet) { var bar = barLen(sheet), beat = beatLen(sheet); return {bar: bar, beat: beat, beats: Math.round(bar / beat), compound: compound(sheet)}; }
   // [id, name, hint, {steps: pat}, low, extra]
   var ARP = [
@@ -1298,6 +1301,12 @@
         } else {
           if (curMood.id === 'rolled') pfStr = (z - a) <= barL / 2 ? '1+5+10 -' : barL === 12 ? '1+5+10 c -' : '1+5+10 - c -';
           if (curMood.id === 'walk' && (z - a) > barL / 2) pfStr = barL === 12 ? '1 c w' : '1 5 c w';
+          // 4/4 at 170 and up is a slow song written in long notes (its beat is the half note): a bar is half a real bar,
+          // so one figure goes over two written bars while the chord stays, or Flowing is twice as busy as the song (BF526)
+          if (barL === 16 && tl.bpm >= 170) {
+            var lng = LONG_NOTES[curMood.id] || LONG_NOTES.sway;
+            pfStr = (z - a) <= barL / 2 ? '1 -' : lng[(bi - barAt(Math.max(sp.g, first))) % 2];
+          }
         }
         var pfParts = parsePattern(pfStr); if (pfParts.length) useParts = [pfParts[0], pfParts[0]];
       } else if (walkFast) {
