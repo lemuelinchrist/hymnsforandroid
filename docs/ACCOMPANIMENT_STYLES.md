@@ -39,7 +39,7 @@ Both the Jukebox (`tools/web/src/jukebox.js` & `JukeboxCard.java`) and the Sheet
 | **Piano** | **Walking** | `dynamic/walking/4` (`8` in 6/8) | 2 notes (`chord`) | **Yes** *(Sheet viewer)* | 5 walking moods |
 | **Guitar** | **Fingerpicking** | `guitar/pick/8` | 1 note | **Yes** | 8 fingerstyle moods |
 | **Guitar** | **Folk strum** *(guitar default)* | `guitar/folk/8` | 1 note | **Yes** | 6 acoustic strum moods |
-| **Guitar** | **Ballad** | `guitar/ballad/8` | 1 note | **Yes** | 5 lyrical ballad moods |
+| **Guitar** | **Ballad** | `guitar/ballad/8` | 1 note | **Yes** | one steady strum, varied where the melody holds |
 | **Guitar** | **Country** | `guitar/country/8` | 1 note | No | — |
 | **Guitar** | **Backbeat strum** *(four beats in the bar only)* | `guitar/backbeat/8` | 1 note | No | one two-bar figure |
 | **Melody** | **Melody alone** | No accompaniment (`mute: {c, f, l}`) | 1 note | No | — |
@@ -93,7 +93,7 @@ Patterns are whitespace-separated steps on a grid of `rate` sixteenths (`0` = on
 
 ## 4. Phrase-Shuffled Dynamic Engine (`moods`, `vary`, `seed`)
 
-All six phrase-shuffled styles (**Flowing**, **Lively**, **Walking**, **Fingerpicking**, **Folk strum**, **Ballad**) share one unified phrase-variation engine inside `accompanyOn`:
+All five phrase-shuffled styles (**Flowing**, **Lively**, **Walking**, **Fingerpicking**, **Folk strum**) share one unified phrase-variation engine inside `accompanyOn`:
 
 ### 4.1 Musical Phrase Scheduling (`moodForBar`)
 Instead of picking a random pattern every bar (which sounds scattered) or looping one pattern forever (which sounds robotic), `moodForBar()` groups the song into **2–4 bar musical phrases**:
@@ -131,7 +131,7 @@ Hymns written in cut-time or brisk notation (e.g. 4/4 at `♩ = 180–200` or 3/
 | **Walking** (`walkMoods`) | `bpm ≥ 170` | Spacious half-bar walking (`1 - 5 w`, `1 - c w`, `1 - w` in 3/4) |
 | **Fingerpicking** (`guitarPickMoods`) | `< 0.21s` | Relaxed quarter-note thumb/arpeggio/plucked chords (`T+b g A b`, `T g b e`) |
 | **Folk strum** (`guitarFolkMoods`) | `< 0.175s` | Mood-matched quarter strums (`D d U d`, `T d A d`, `D - d U`, `D k d U`, `T g d U`) |
-| **Ballad** (`guitarBalladMoods`) | `< 0.175s` | Spacious quarter/half swells (`D - d U`, `T - A d`, `D - g b`, `D - B -`) |
+| **Ballad** (`guitarBalladMoods`) | `< 0.175s` | The steady strum at half the pace (`D - d -`, in 3/4 `D - d`) |
 
 **Flowing at `♩ ≥ 170` in 4/4** is calmer still: such a sheet is a slow song written in long notes (its beat is the half note, BF526 at `♩ = 180` is felt at 90), so a written bar is half a real bar. Each mood's figure goes over two written bars while the chord stays (`1 - 5 - | c - 8 -`; `LONG_NOTES` in `music.js`), and a chord of half a bar gets its bass only. With the quarter arches in every bar it was twice as busy as other songs of that pace.
 
@@ -208,8 +208,9 @@ Flags: `smooth`, `adaptive`, `walking`, `roll: 0.010`, `rh: {add: 1, on: 'chord'
 #### Dynamic Strum Articulation (`strumDyn` in `accompanyOn` & `leftDyn`)
 Used by both **Folk strum** and **Ballad**:
 - **Variable sweep speeds (`roll`):**
-  - Folk: `16 ms` on fresh downbeat `D`, `13 ms` on inner `D`, `24 ms` on pause `D`, `9.5 ms` on `d`, `11 ms` on `B`, `7.5 ms` on upward `U`, `5.5 ms` on soft mute `k`, `30 ms` on ending chord.
-  - Ballad (`softStrum: true`): slower, warmer `20–28 ms` on `D`, `11.5 ms` on `d`, `14 ms` on `B`, `9 ms` on `U`, `36 ms` on ending chord.
+  - Folk: `16 ms` on fresh downbeat `D`, `13 ms` on inner `D`, `24 ms` on pause `D`, `9.5 ms` on `d`, `11 ms` on `B`, `7.5 ms` on upward `U`, `5.5 ms` on soft mute `k`, `30 ms` on ending chord (per string; at most `80 ms` for the whole strum, `STRUM_MAX`).
+  - Ballad (`softStrum: true`): slower, warmer `20–28 ms` on `D`, `11.5 ms` on `d`, `14 ms` on `B`, `9 ms` on `U`, `36 ms` on ending chord (same limit).
+  - **A Folk or Ballad strum starts before the beat** (up to `55 ms`), so that its last string sounds at most `25 ms` after it (`STRUM_TAIL`; negative `off` in `leftDyn`): slow, but never late against the melody. In a saved MIDI file it starts on the beat.
 - **String-by-string velocity contour:**
   - `D`: grounded bass strings (`+3` on lowest two), balanced middle (`-1`), light top shimmer (`+1`).
   - `B`: warm lowest string (`+3`), tapered upper two (`-2`).
@@ -226,13 +227,11 @@ Used by both **Folk strum** and **Ballad**:
 5. **`pocket`**: Organic groove with soft palm-damped brush (`D - k U - U d U`).
 6. **`hybrid`**: Picked thumb + treble strings flowing into brushed strums (`T g d U - U d U`).
 
-#### Ballad `↻` (`guitar/ballad`) — *5 Phrase-Shuffled Moods (`guitarBalladMoods`)*
-All moods set `softStrum: true` and lush `roll` (`20–28 ms`):
-1. **`open`** (`roll: 0.022`): Breathing open ballad swells (`D - - - d - d U`).
-2. **`lullaby`** (`roll: 0.020`): Intimate bass-to-brush sway (`T - - d - - d U`).
-3. **`shimmer`** (`roll: 0.022`): Slow strum answered by shimmering high picked strings (`D - - g b - d U`).
-4. **`sway`** (`roll: 0.021`): Lyrical dotted-quarter ballad sway (`D - - U - - d U`).
-5. **`harp`** (`roll: 0.028`): Extra-slow harp-like rolled acoustic blooms (`D - - - B - - U`).
+#### Ballad `↻` (`guitar/ballad`) — *one steady, gentle strum*
+- The whole chord, slowly, where the chord comes (`D`; `B` when the same chord goes on), then a **light touch on every beat**: `D - d - d - d -`, in 3/4 `D - d - d -`, in 6/8 `D - U d - U`.
+- The strokes stand on the beats of the **bar** (mood flag `steady` in `accompanyOn`), so a chord that comes off the beat does not shift them (the next touch is the next beat at least a beat away).
+- Only where the melody holds to the end of a bar (`holdFrom`) does an upstroke or two lead into the next bar (three ways; **Shuffle** changes which).
+- `softStrum: true`, `roll: 0.022`: slow, and complete on the beat (see the sweep speeds above). It replaced five phrase-shuffled moods, whose changing rhythms and empty beats sounded unsteady.
 
 #### Backbeat strum (`guitar/backbeat`, 4/4) — *one figure over two bars, taken from a recording (BF526)*
 - `D - - U K U D U | - U - U K U d U`: the hand goes down on the beats and up between them, with a muted slap (`K`) on beat 3 of every bar and no stroke on beat 1 of the second.

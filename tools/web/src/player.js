@@ -648,7 +648,7 @@ export function toMidi(score, bpm, title = '') {
     const tps = bpm / 60 * DIV, clock = score.clock || EVEN;
     if (tempo) for (const p of score.tempos || []) list.push([Math.round(p.t * DIV), -1, ...usOf(p.f)]);
     for (const e of events) {
-      const shift = Math.round((e.off || 0) * tps * clock.speed(e.q));
+      const shift = Math.max(0, Math.round((e.off || 0) * tps * clock.speed(e.q)));   // never before the beat (a Ballad strum): the same note may still be ending there
       const on = Math.max(0, Math.round(e.q * DIV) + shift), off = Math.max(on + 1, Math.round((e.q + e.d * 0.97) * DIV));
       list.push([on, 1, 0x90 | ch, e.note, Math.max(1, Math.min(127, e.vel))], [off, 0, 0x80 | ch, e.note, 0]);
     }

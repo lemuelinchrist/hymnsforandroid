@@ -721,6 +721,8 @@
     }
     return out.map(function (p) { return p == null ? null : p + cp; });
   }
+  // a Ballad or Folk strum, in seconds: from the first string to the last at most, and the last string after the beat at most
+  var STRUM_MAX = 0.08, STRUM_TAIL = 0.025;
   // Flowing on a 4/4 sheet in long notes (♩ = 170 and up): each mood's figure over two written bars, in quarters
   var LONG_NOTES = {sway: ['1 - 5 -', 'c - 8 -'], serene: ['1 5 10 -', '8 - 5 -'], velvet: ['1 - 5 -', 'c - - -'], walk: ['1 - 5 -', 'c - w -'],
     rolled: ['1+5+10 - - -', 'c - 8 -'], ballad: ['1 5 8 -', 'c - 8 -']};
@@ -954,36 +956,15 @@
         : n === 3 ? {short: ['T g d U'], calm: ['T g d U d U', 'T g b d - U'], cont: ['A g d U d U', 'T g b d - -'], fill: ['T g b e - -', 'T - g b d -'], late: ['g b d -', 'g b - -']}
         : n === 2 ? {short: ['T g'], calm: ['T g d U', 'T b d U'], cont: ['A g d U'], fill: ['T g b -'], late: ['g d']}
         : {short: ['T g d U', 'T - d U'], calm: ['T g d U - U d U', 'T - g b d - U -', 'T g d U A g d U'], cont: ['T g b d - U d U', 'A g d U - U d -', 'T - g b d U - U'], fill: ['T g b e - - d U', 'T - g b d - - -'], late: ['g b d -', 'g b e -']}}];
-    // Dynamic phrase-shuffled Ballad strumming (`guitar/ballad`): weaves five tender, unhurried acoustic ballad moods
-    // across 2–4 bar phrases (open swell, bass & soft brush, gentle arpeggio shimmer, tender sway, and rolled harp bloom)
-    var guitarBalladMoods = [
-      {id: 'open', roll: 0.022, softStrum: true, vary: m.compound
-        ? {short: ['D - -', 'D - U'], calm: ['D - - d - U', 'D - - B - U'], cont: ['B - - d - U', 'B - - d - -'], fill: ['D - - - - U', 'D - - - - -'], late: ['d - U', 'd - -']}
-        : n === 3 ? {short: ['D - - -'], calm: ['D - - - d U', 'D - - - d -', 'T - d - d -'], cont: ['B - - - d U', 'B - - - d -'], fill: ['D - - - - U', 'D - - - - -'], late: ['d - - -', '- - d U']}
-        : n === 2 ? {short: ['D -'], calm: ['D - - U', 'D - d -'], cont: ['B - - U'], fill: ['D - - -'], late: ['- U']}
-        : {short: ['D - - U', 'D - - -'], calm: ['D - - - d - d U', 'D - - - B - d U', 'D - - - d - - U'], cont: ['B - - - d - d U', 'B - - - d - - U', 'D - - - - - d U'], fill: ['D - - - - - d U', 'D - - - d - - -'], late: ['d - - U', 'd - - -']}},
-      {id: 'lullaby', roll: 0.020, softStrum: true, vary: m.compound
-        ? {short: ['T - d'], calm: ['T - - d - U', 'T - d A - U'], cont: ['A - - d - U', 'T - - d - -'], fill: ['T - - A - -', 'T - - - - U'], late: ['d - -', 'A - U']}
-        : n === 3 ? {short: ['T - d -'], calm: ['T - d - d U', 'T - d - d -', 'T - - d - U'], cont: ['A - d - d U', 'A - d - d -'], fill: ['T - d - - -', 'T - - - d -'], late: ['d - - -', 'd - U -']}
-        : n === 2 ? {short: ['T -'], calm: ['T - d -', 'T - d U'], cont: ['A - d -'], fill: ['T - - -'], late: ['d -']}
-        : {short: ['T - d -', 'T - - U'], calm: ['T - - d - - d U', 'T - d - A - d U', 'T - - - A - d U'], cont: ['A - - d - - d U', 'T - d - A - d -', 'A - - - d - - U'], fill: ['T - - - A - - U', 'T - - d - - - -'], late: ['A - d -', 'd - - U']}},
-      {id: 'shimmer', roll: 0.022, softStrum: true, vary: m.compound
-        ? {short: ['D g b'], calm: ['D - g b - e', 'D - - g b U'], cont: ['B - g b - e', 'T - g b - -'], fill: ['D - g b e -', 'T g b e - -'], late: ['g b e', 'b - e']}
-        : n === 3 ? {short: ['D - b -'], calm: ['D - g b - U', 'D - - g b -'], cont: ['B - g b - U', 'T - g b - -'], fill: ['D - g b e -', 'T g b e - -'], late: ['g b - -', 'b - - -']}
-        : n === 2 ? {short: ['D -'], calm: ['D - g b', 'D g b -'], cont: ['B - g b'], fill: ['D - b -'], late: ['g b']}
-        : {short: ['D - b -', 'T g b -'], calm: ['D - - g b - d U', 'D - g b - - d U', 'D - - b e - d -'], cont: ['B - - g b - d U', 'T - g b - - d -', 'B - g b e - - -'], fill: ['D - g b e - - -', 'T g b e - - d -'], late: ['g b e -', 'b - e -']}},
-      {id: 'sway', roll: 0.021, softStrum: true, vary: m.compound
-        ? {short: ['D - U'], calm: ['D - U B - U', 'D - - d - U'], cont: ['B - U d - U', 'T - U d - -'], fill: ['D - - - - U'], late: ['d - U']}
-        : n === 3 ? {short: ['D - - U'], calm: ['D - - U d -', 'D - - d - U'], cont: ['B - - U d -', 'T - - d - U'], fill: ['D - - U - -'], late: ['- U d -']}
-        : n === 2 ? {short: ['D -'], calm: ['D - - U', 'D - d -'], cont: ['B - - U'], fill: ['D - - -'], late: ['- U']}
-        : {short: ['D - - U', 'D - d -'], calm: ['D - - U - - d U', 'D - - d - - d U', 'D - - U d - - U'], cont: ['B - - U - - d U', 'B - - d - - d -', 'T - - U - - d U'], fill: ['D - - U - - - -', 'D - - - d - - -'], late: ['- - d U', 'd - - -']}},
-      {id: 'harp', roll: 0.028, softStrum: true, vary: m.compound
-        ? {short: ['D - -'], calm: ['D - - B - -', 'D - - - - U'], cont: ['B - - d - -', 'T - - - - U'], fill: ['D - - - - -'], late: ['d - -']}
-        : n === 3 ? {short: ['D - - -'], calm: ['D - - - - U', 'D - - - d -'], cont: ['B - - - - U', 'T - - - d -'], fill: ['D - - - - -'], late: ['- - d -']}
-        : n === 2 ? {short: ['D -'], calm: ['D - - -', 'D - - U'], cont: ['B - - -'], fill: ['D - - -'], late: ['- -']}
-        : {short: ['D - - -', 'D - - U'], calm: ['D - - - B - - U', 'D - - - d - - -', 'D - - - - - d U'], cont: ['B - - - d - - -', 'T - - - d - - U'], fill: ['D - - - - - - -', 'D - - - - - d -'], late: ['d - - -', 'b - - -']}}];
+    // Ballad strumming (`guitar/ballad`): one steady, gentle strum the whole song through: the full chord, slowly, where it comes,
+    // then a light touch on every beat (in compound time also on the last eighth of each beat). The strokes stand on the beats of the
+    // bar (`steady`, accompanyOn), also after a chord that comes off the beat; only where the tune holds on to the end of a bar does an
+    // upstroke or two lead on, and Shuffle changes those. (Until 2026-12-31 it went through five moods, and sounded unsteady.)
+    var balladPat = m.compound ? 'D - U d - U' : n === 3 ? 'D - d - d -' : n === 2 ? 'D - d -' : 'D - d - d - d -';
+    var balladShort = m.compound ? 'D - U' : n === 2 ? 'D -' : 'D - d -';
+    var guitarBalladMoods = [{id: 'steady', roll: 0.022, softStrum: true, steady: true}];
     var folkExtra = {adaptive: true, fillPat: guitarFolkMoods[0].vary.fill[0], latePat: guitarFolkMoods[0].vary.late[0], vary: guitarFolkMoods[0].vary, moods: guitarFolkMoods};
-    var balladExtra = {adaptive: true, fillPat: guitarBalladMoods[0].vary.fill[0], latePat: guitarBalladMoods[0].vary.late[0], vary: guitarBalladMoods[0].vary, moods: guitarBalladMoods};
+    var balladExtra = {adaptive: true, fillPat: balladPat, moods: guitarBalladMoods};
     // Backbeat strum (`guitar/backbeat`, 4/4), taken from a recording (BF526): one figure over two bars, the hand going down on the
     // beats and up between them, a muted slap (K) on beat 3 of every bar, no stroke on beat 1 of the second. Its flag `groove` (accompanyOn)
     // takes the figure's two parts bar by bar, by the place in the bar, and plays the last upstroke before a chord change on the next chord.
@@ -991,22 +972,22 @@
     // guitar strums and picking, by the time signature: [id, name, hint, pattern, shortPat, extra]
     var GUITAR = m.compound ? [
       ['folk', 'Folk strum', 'phrase-shuffled acoustic folk strumming: campfire, bass-strum, 3-3-2 push, open breathe, soft pocket and pick-strum hybrid', guitarFolkMoods[0].vary.calm[0], guitarFolkMoods[0].vary.short[0], folkExtra],
-      ['ballad', 'Ballad', 'phrase-shuffled acoustic ballad strumming: open swell, bass & brush, arpeggio shimmer, tender sway and rolled chords', guitarBalladMoods[0].vary.calm[0], guitarBalladMoods[0].vary.short[0], balladExtra],
+      ['ballad', 'Ballad', 'a steady, gentle strum: the chord slowly, then a light touch on every beat', balladPat, balladShort, balladExtra],
       ['country', 'Country', 'bass, then strums, the other bass', 'T D U A D U', 'T D U'],
       ['pick', 'Fingerpicking', 'phrase-shuffled fingerpicking, ballad arches, harp and plucked chords', 'T+b - g A - b | T+e - b g - b', 'T+b - g', pickExtra]]
       : n === 3 ? [
       ['folk', 'Folk strum', 'phrase-shuffled acoustic folk strumming: campfire, bass-strum, 3-3-2 push, open breathe, soft pocket and pick-strum hybrid', guitarFolkMoods[0].vary.calm[0], guitarFolkMoods[0].vary.short[0], folkExtra],
-      ['ballad', 'Ballad', 'phrase-shuffled acoustic ballad strumming: open swell, bass & brush, arpeggio shimmer, tender sway and rolled chords', guitarBalladMoods[0].vary.calm[0], guitarBalladMoods[0].vary.short[0], balladExtra],
+      ['ballad', 'Ballad', 'a steady, gentle strum: the chord slowly, then a light touch on every beat', balladPat, balladShort, balladExtra],
       ['country', 'Country', 'bass, then strums, the other bass', 'T - D U D U | A - D U D U', 'T - D U'],
       ['pick', 'Fingerpicking', 'phrase-shuffled fingerpicking, ballad arches, harp and plucked chords', 'T+b - g - e - | T - g b g -', 'T+b - g -', pickExtra]]
       : n === 2 ? [
       ['folk', 'Folk strum', 'phrase-shuffled acoustic folk strumming: campfire, bass-strum, 3-3-2 push, open breathe, soft pocket and pick-strum hybrid', guitarFolkMoods[0].vary.calm[0], guitarFolkMoods[0].vary.short[0], folkExtra],
-      ['ballad', 'Ballad', 'phrase-shuffled acoustic ballad strumming: open swell, bass & brush, arpeggio shimmer, tender sway and rolled chords', guitarBalladMoods[0].vary.calm[0], guitarBalladMoods[0].vary.short[0], balladExtra],
+      ['ballad', 'Ballad', 'a steady, gentle strum: the chord slowly, then a light touch on every beat', balladPat, balladShort, balladExtra],
       ['country', 'Country', 'bass, strum, the other bass, strum', 'T D A D', 'T D'],
       ['pick', 'Fingerpicking', 'phrase-shuffled fingerpicking, ballad arches, harp and plucked chords', 'T+b - g b', 'T+b -', pickExtra]]
       : [
       ['folk', 'Folk strum', 'phrase-shuffled acoustic folk strumming: campfire, bass-strum, 3-3-2 push, open breathe, soft pocket and pick-strum hybrid', guitarFolkMoods[0].vary.calm[0], guitarFolkMoods[0].vary.short[0], folkExtra],
-      ['ballad', 'Ballad', 'phrase-shuffled acoustic ballad strumming: open swell, bass & brush, arpeggio shimmer, tender sway and rolled chords', guitarBalladMoods[0].vary.calm[0], guitarBalladMoods[0].vary.short[0], balladExtra],
+      ['ballad', 'Ballad', 'a steady, gentle strum: the chord slowly, then a light touch on every beat', balladPat, balladShort, balladExtra],
       ['backbeat', 'Backbeat strum', 'a two-bar strum with a muted slap on beat 3, the next chord coming in early', BACKBEAT, 'D - - U', {groove: true}],
       ['country', 'Country', 'bass, strum, the other bass, strum', 'T - D U A - D U', 'T - D U'],
       ['pick', 'Fingerpicking', 'phrase-shuffled fingerpicking, ballad arches, harp and plucked chords', 'T+b - g - A - e b | T+e - g b A - b -', 'T+b - g -', pickExtra]];
@@ -1282,9 +1263,7 @@
         var fmId = curMood ? curMood.id : 'campfire';
         var fStr;
         if (curMood && curMood.softStrum) {
-          if ((z - a) <= barL / 2) fStr = fmId === 'lullaby' ? 'T -' : 'D -';
-          else if (barL === 12) fStr = fmId === 'lullaby' ? 'T d -' : fmId === 'shimmer' ? 'D g b' : fmId === 'sway' ? 'D - U' : 'D - d';
-          else fStr = fmId === 'lullaby' ? 'T - A d' : fmId === 'shimmer' ? 'D - g b' : fmId === 'sway' ? 'D - - U' : fmId === 'harp' ? 'D - B -' : (fresh ? 'D - d U' : 'B - d -');
+          fStr = (z - a) <= barL / 2 ? 'D -' : barL === 12 ? 'D - d' : (fresh ? 'D' : 'B') + ' - d -';   // the steady strum at half the pace
         } else {
           if ((z - a) <= barL / 2) fStr = fmId === 'bassfolk' || fmId === 'hybrid' ? 'T d' : fmId === 'breathe' ? 'D -' : 'D U';
           else if (barL === 12) fStr = fmId === 'bassfolk' ? 'T d U' : fmId === 'push' ? 'D - U' : fmId === 'breathe' ? 'D - d' : fmId === 'pocket' ? 'D k U' : fmId === 'hybrid' ? 'T g d' : 'D d U';
@@ -1346,7 +1325,21 @@
         if (!acc.guitar && !curMood) steps.forEach(function (s) { (s.toks || []).forEach(function (t) { if (/^[378t]$/.test(t) && all.indexOf(t) < 0) all.push(t); }); });   // one hand can hold it
         plan.push({toks: all, g: a, d: z - a, ending: true});
       } else if (!rate) plan.push({toks: steps[0].toks || null, g: a, d: z - a});
-      else {
+      else if (curMood && curMood.steady && !strumHalfTimed) {
+        // the steady strum (Ballad): the chord at a, then a touch on each beat of the bar that is at least a beat away
+        var bt = bars[bi].beat || 4, barEnd = barStart + barL, strokes = [[a, fresh ? 'D' : 'B']];
+        for (var sg = barStart + (Math.floor((a - barStart) / bt + 1e-6) + (isCompoundBar ? 0 : 1)) * bt; sg < z - 1e-6; sg += bt) {
+          if (sg - a >= (isCompoundBar ? rate : bt) - 1e-6) strokes.push([sg, 'd']);
+          if (isCompoundBar && sg + 2 * rate - a >= rate - 1e-6 && sg + 2 * rate < z - 1e-6) strokes.push([sg + 2 * rate, 'U']);
+        }
+        if (bloom >= 0 && !isCompoundBar && z >= barEnd - 1e-6 && rate < bt) {   // the tune holds: an upstroke leads into the next bar
+          var way = varyPick('fill', 3, a, acc.seed | 0), li = strokes.length - 1;
+          if (way === 1 && li >= 2) strokes.splice(li - 1, 1);
+          if (way === 2 && li >= 2) strokes.splice(li, 0, [strokes[li][0] - rate, 'U']);
+          if (barEnd - rate - strokes[strokes.length - 1][0] >= rate - 1e-6) strokes.push([barEnd - rate, 'U']);
+        }
+        strokes.forEach(function (st, k) { plan.push({toks: [st[1]], g: st[0], d: (k + 1 < strokes.length ? strokes[k + 1][0] : z) - st[0], isPause: bloom >= 0 && st[0] >= bloom}); });
+      } else {
         // a chord that comes off the pattern's grid (on the "and"): its first step sounds there and lasts to the next step of
         // the bar's grid, and the pattern goes on from there in time with the bar
         var t0 = a, q0 = qStart, offGrid = (a - barStart) % rate;
@@ -1916,7 +1909,13 @@
           microOff = onBeat ? 0.002 : (rising ? 0.005 : 0.003);
         }
       }
-      var roll = e.roll != null ? e.roll : (e.p.length > 1 ? 0.012 : 0);
+      var roll = e.roll != null ? e.roll : (e.p.length > 1 ? 0.012 : 0), lead = 0;
+      // a slow strum (Ballad, Folk strum; not the Backbeat, whose timing is a recording's) starts a little before the beat, as a guitarist plays it, so that the chord is complete on the beat:
+      // started on the beat, its top strings came 0.1 s and more after the melody and it sounded late
+      if (e.strumDyn && !e.groove && !e.pluck && roll && e.p.length > 1) {
+        roll = Math.min(roll, STRUM_MAX / (e.p.length - 1));
+        lead = Math.max(0, (e.p.length - 1) * roll - STRUM_TAIL);
+      }
       if (e.strumDyn && !e.pluck) {
         var backbeat = !e.softStrum && ((bar.nominal === 16 && (Math.abs(pos - 4) < 0.01 || Math.abs(pos - 12) < 0.01))
           || (bar.nominal === 12 && Math.abs(pos - 4) < 0.01));
@@ -1969,7 +1968,7 @@
         var d0 = e.rings && e.rings[pi] != null ? e.rings[pi] : dur;
         var minV = e.feather ? 30 : 34, maxV = e.feather ? 82 : 86;
         var vel = Math.max(minV, Math.min(maxV, baseVel + voiceAdj));
-        var off = roll ? (e.up ? e.p.length - 1 - pi : pi) * roll : microOff;
+        var off = roll ? (e.up ? e.p.length - 1 - pi : pi) * roll - lead : microOff;
         if (e.bouncy) {
           if (e.p.length > 1) off = pi * 0.006;
           if (onDownbeat) vel = Math.min(88, vel + 6);

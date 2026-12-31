@@ -377,7 +377,7 @@ test('guitar: open shapes, strums down and up, phrase-shuffled picking, plucked 
   const folkR = st.kinds.find((k) => k.id === 'folk').rhythms[0];
   const balladR = st.kinds.find((k) => k.id === 'ballad').rhythms[0];
   assert.strictEqual(folkR.moods.length, 6, 'dynamic Folk strum weaves 6 acoustic folk moods');
-  assert.strictEqual(balladR.moods.length, 5, 'dynamic Ballad strum weaves 5 lyrical ballad moods');
+  assert.ok(balladR.moods.length === 1 && balladR.moods[0].steady, 'the Ballad strum keeps to one steady strum');
   const folk = g('folk');
   assert.ok(folk.every((e) => e.inst === 'guitar' && e.strumDyn), 'dynamic Folk strum marks acoustic strum dynamics');
   assert.strictEqual(show(folk.slice(-1)), 'G2+B2+D3+G3+B3+G4/16', 'folk last bar: full open strum');
@@ -403,6 +403,21 @@ test('guitar: open shapes, strums down and up, phrase-shuffled picking, plucked 
   const balladEv = runGuitar(balladR, 0).filter((e) => e.p && e.g < 112);
   assert.ok(balladEv.every((e) => e.softStrum), 'ballad strum applies soft lyrical dynamics');
   assert.ok(balladEv.some((e) => e.stroke === 'D' && e.roll >= 0.020), 'ballad down-strums use lush slow rolls');
+  const strums = (r, sd = 0) => M.leftDyn(runGuitar(r, sd).filter((e) => e.p).map((e) => ({e, pos: e.g % 16})), {nominal: 16, beat: 4}).filter((l) => l.length > 2).map((l) => l.map((x) => x.off));
+  const late = Math.max(...strums(balladR).map((o) => Math.max(...o))), early = Math.min(...strums(balladR).map((o) => Math.min(...o))), slow = Math.max(...strums(balladR).map((o) => Math.max(...o) - Math.min(...o)));
+  assert.ok(late <= 0.0251 && early >= -0.056 && early < -0.03 && slow > 0.06, 'a ballad strum is slow but complete on the beat: from ' + early + ' to ' + late + ' s, ' + slow);
+  for (const sd of [0, 1, 2, 3, 4]) strums(folkR, sd).forEach((o) => assert.ok(Math.max(...o) <= 0.0251 && Math.min(...o) >= -0.056, 'a folk strum is complete on the beat too: ' + o));
+  const backbeat = strums(st.kinds.find((k) => k.id === 'backbeat').rhythms[0]);
+  assert.ok(backbeat.length && backbeat.every((o) => Math.min(...o) >= 0), 'the Backbeat strum starts on the beat, as recorded');
+  // steady: a stroke on every beat while the tune moves, a chord off the beat does not shift them, upstrokes only at a held note
+  const steady = (time, chords, mel, len, beat) => M.accompanyOn({bars: [0, 1, 2].map((b) => ({g: b * len, len, beat})), first: 0, chords: chords.map(([g, end, c]) => ({g, end, info: M.chordInfo(c)})), mel, last: 2 * len, bpm: 100,
+    base: Object.assign({style: 'guitar/ballad'}, M.styles({time}).find((f) => f.id === 'guitar').kinds.find((k) => k.id === 'ballad').rhythms[0])}).events.filter((e) => e.p && e.g < len).map((e) => e.g + e.stroke).join(' ');
+  const moving = (len) => Array.from({length: 3 * len / 4}, (x, i) => [i * 4, i * 4 + 4, 71 + i % 3]);
+  assert.strictEqual(steady([4, 4], [[0, 48, 'G']], moving(16), 16, 4), '0D 4d 8d 12d');
+  assert.strictEqual(steady([4, 4], [[0, 6, 'G'], [6, 48, 'C']], moving(16), 16, 4), '0D 4d 6D 12d', 'a chord on the "and" of 2');
+  assert.strictEqual(steady([3, 4], [[0, 36, 'G']], moving(12), 12, 4), '0D 4d 8d');
+  assert.strictEqual(steady([6, 8], [[0, 36, 'G']], moving(12), 12, 6), '0D 4U 6d 10U');
+  assert.ok(/^0D .*14U$/.test(steady([4, 4], [[0, 48, 'G']], [[0, 16, 71], [16, 48, 72]], 16, 4)), 'a held note: an upstroke leads on');
   const fastFolk = runGuitar(folkR, 0, 200).filter((e) => e.p && e.g < 112);
   assert.ok(fastFolk.every((e) => e.d >= 4), 'at ♩=200 folk strum relaxes to quarter-feel pacing');
   const fastBallad = runGuitar(balladR, 0, 200).filter((e) => e.p && e.g < 112);
