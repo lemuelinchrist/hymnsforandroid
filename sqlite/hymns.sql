@@ -2,8 +2,8 @@ PRAGMA foreign_keys=OFF;
 BEGIN TRANSACTION;
 CREATE TABLE SEQUENCE (SEQ_NAME VARCHAR(50) NOT NULL, SEQ_COUNT NUMBER(19), PRIMARY KEY (SEQ_NAME));
 INSERT INTO SEQUENCE VALUES('SEQ_GEN',X'3530');
-INSERT INTO SEQUENCE VALUES('stanza',434976);
-INSERT INTO SEQUENCE VALUES('link',186202);
+INSERT INTO SEQUENCE VALUES('stanza',434993);
+INSERT INTO SEQUENCE VALUES('link',186219);
 INSERT INTO SEQUENCE VALUES('related',X'36323439');
 CREATE TABLE IF NOT EXISTS "hymns" (
 	 "_id" VARCHAR NOT NULL,
@@ -18944,6 +18944,12 @@ INSERT INTO hymns VALUES('BF702',NULL,NULL,'So measure me and possess me!','The 
 INSERT INTO hymns VALUES('BF703','Margaret E. Barber (1869-1930)',NULL,NULL,'Thou Magnet of my soul!','BF','D Major','Longings','6.6.8.6.','703','For Christ','3/4','3156711761432315','E356',NULL,NULL,1,NULL);
 INSERT INTO hymns VALUES('BF548',NULL,NULL,NULL,'There is a river','BF','E Major','Scriptures for Singing',NULL,'548',NULL,'4/4','2233213535432152',NULL,'Psalms 46:4-5,',NULL,NULL,'There is a river (Psalm 46:4-5)');
 INSERT INTO hymns VALUES('BF631',NULL,NULL,NULL,'He split rocks in the wilderness','BF','A Major','Scriptures for Singing',NULL,'631',NULL,'4/4','3356713566665422',NULL,'Psalms 78:15-16,',NULL,NULL,'He split rocks in the wilderness (Psalm 78:15-16)');
+INSERT INTO hymns VALUES('BF704',NULL,NULL,NULL,'For though you have ten thousand guides in Christ,','BF','F# Major','Scriptures for Singing',NULL,'704',NULL,NULL,NULL,NULL,'1 Corinthians 4:15',NULL,NULL,'For Though You Have Ten Thousand Guides in Christ (1 Corinthians 4:15)');
+INSERT INTO hymns VALUES('BF705',NULL,NULL,NULL,'And walk in love,','BF','E Major','Scriptures for Singing',NULL,'705',NULL,NULL,NULL,NULL,'Ephesians 5:1-2',NULL,NULL,'And Walk in Love (Ephesians 5:1-2)');
+INSERT INTO hymns VALUES('BF706',NULL,NULL,'Nothing extraordinary, but living the ordinary','Following the overcoming way','BF','C Major','The Church',NULL,'706','The Overcomers',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
+INSERT INTO hymns VALUES('BF707',NULL,NULL,NULL,'And I also say to you that you are Peter,','BF','G Major','Scriptures for Singing',NULL,'707',NULL,NULL,NULL,NULL,'Matthew 16:18-19',NULL,NULL,'And I Also Say to You That You Are Peter (Matthew 16:18-19)');
+INSERT INTO hymns VALUES('BF708',NULL,NULL,NULL,'Remind me, Lord,','BF','C Major','Longings',NULL,'708','For a Closer Walk with Christ',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
+INSERT INTO hymns VALUES('BF709',NULL,NULL,'Then we flow out—just who we are,','Through many conversations,','BF','G Major','Experience of God',NULL,'709','Fellowship with Him',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
 CREATE TABLE IF NOT EXISTS "stanza" (
 	 "parent_hymn" TEXT NOT NULL,
 	 "no" TEXT NOT NULL,
@@ -117195,6 +117201,23 @@ INSERT INTO stanza VALUES('BF569','end-note','(Repeat stanza 1)<br/>',NULL,43497
 INSERT INTO stanza VALUES('BF690','end-note','(Repeat stanza 1)<br/>',NULL,434974,2);
 INSERT INTO stanza VALUES('BF548','1','There is a river<br/>Whose streams gladden the city of God,<br/>The holy place of the tabernacles<br/>Of the Most High.<br/>God is in the midst,<br/>God is in the midst,<br/>God is in the midst of her.<br/>',NULL,434975,1);
 INSERT INTO stanza VALUES('BF631','1','He split rocks in the wilderness<br/>And gave them abundant drink, as from the depths.<br/>He also brought forth streams from the rock<br/>And made water run down like rivers.<br/>And made water run down like rivers.<br/>',NULL,434976,1);
+INSERT INTO stanza VALUES('BF704','1','For though you have ten thousand guides in Christ,<br/>Yet you do not have many fathers;<br/>For in Christ Jesus I have begotten you<br/>Through the gospel.<br/>','',434977,1);
+INSERT INTO stanza VALUES('BF705','1','And walk in love,<br/>Walk in love,<br/>Even as Christ also loved us<br/>And gave Himself up for us,<br/>An offering and a<br/>Sacrifice to God for a sweet,<br/>A sweet-smelling savor.<br/>','',434978,1);
+INSERT INTO stanza VALUES('BF705','2','Be therefore imitators of God,<br/>Be therefore imitators of God,<br/>Be therefore imitators of God,<br/>As beloved children of God.<br/>','',434979,2);
+INSERT INTO stanza VALUES('BF706','1','Following the overcoming way<br/>Does not mean to forms or doctrines stay,<br/>But aligned, as one with God’s own heart;<br/>Growth in life He will to us impart<br/>To see it’s<br/>','',434980,1);
+INSERT INTO stanza VALUES('BF706','chorus','Nothing extraordinary, but living the ordinary<br/>Daily reality of the Body of Christ, we see it’s<br/>Not for self or rapture, but God’s own heart’s desire.<br/>This is how we want to live,<br/>So Lord, do this in us.<br/>','',434981,2);
+INSERT INTO stanza VALUES('BF706','2','With highways to Zion wrought in us,<br/>Portion rich, daily manna we’ll eat thus;<br/>Hold this view of why you wake each day,<br/>Guard your heart, and ever steadfast pray<br/>To see we’re<br/>','',434982,3);
+INSERT INTO stanza VALUES('BF707','1','And I also say to you that you are Peter,<br/>And upon this rock I will build My church,<br/>And the gates of Hades<br/>Shall not prevail against it,<br/>Shall not prevail against it.<br/>','',434983,1);
+INSERT INTO stanza VALUES('BF707','2','I will give to you the keys of the kingdom of the heavens,<br/>And whatever you bind on the earth shall have been bound in the heavens,<br/>And whatever you loose on the earth shall have been loosed in the heavens,<br/>And whatever you loose on the earth shall have been loosed in the heavens.<br/>','',434984,2);
+INSERT INTO stanza VALUES('BF708','1','Remind me, Lord,<br/>The reason why I live and breathe;<br/>Remind me, Lord,<br/>That I’m a vessel for Your purpose.<br/>Remind me, Lord,<br/>That I can’t make it on my own.<br/>Live through me, I pray.<br/>','',434985,1);
+INSERT INTO stanza VALUES('BF708','2','Forgive me, Lord,<br/>For seeking things apart from You.<br/>Forgive me, Lord,<br/>If I have left my first love for You.<br/>Forgive me, Lord,<br/>My taste for those things still remains!<br/>Deal with this, I pray.<br/>','',434986,2);
+INSERT INTO stanza VALUES('BF708','3','Sustain me, Lord,<br/>To run this race, pursuing You.<br/>Sustain me, Lord,<br/>To cross the waters and possess You.<br/>Sustain me, Lord,<br/>To never cease from eating You!<br/>Feed me every day!<br/>','',434987,3);
+INSERT INTO stanza VALUES('BF708','4','I love You, Lord,<br/>But teach me what it really means.<br/>I love You, Lord,<br/>E’en though it’s hard that I can’t see You.<br/>I love You, Lord,<br/>But I still want to love You more!<br/>Lord, I just love You.<br/>','',434988,4);
+INSERT INTO stanza VALUES('BF709','1','Through many conversations,<br/>Opening up to the Lord in all things,<br/>Whether big things or small,<br/>He is touched with them all<br/>To dispense His supply therein.<br/>','',434989,1);
+INSERT INTO stanza VALUES('BF709','2','Yet we await His speaking,<br/>Giving Him the first place in all things;<br/>As He moves in our heart,<br/>All His burden imparts,<br/>We become letters sealed with Him.<br/>','',434990,2);
+INSERT INTO stanza VALUES('BF709','chorus','Then we flow out—just who we are,<br/>As who we are is increasingly Christ;<br/>When we contact God in our mingled spirit,<br/>We know His heart and mind.<br/>','',434991,3);
+INSERT INTO stanza VALUES('BF709','3','The sense of life directs us<br/>In His gentle anointing each day;<br/>As His life operates<br/>In the choices we make,<br/>We depend ever more on Him.<br/>','',434992,4);
+INSERT INTO stanza VALUES('BF709','4','His written Word is living<br/>When we catch, with the Spirit, the flame;<br/>As we pray with His Word,<br/>Divine language is heard,<br/>And as rhema He motivates.<br/>','',434993,5);
 CREATE TABLE IF NOT EXISTS "link"
 (
 	"id" INTEGER NOT NULL,
@@ -120885,12 +120908,28 @@ INSERT INTO link VALUES(186193,'NS10067','soundcloud','Saints'' Singing','https:
 INSERT INTO link VALUES(186194,'NS10041','soundcloud','Saints'' Singing','https://soundcloud.com/hymns-for-android/07-pursue-him-7',4,'This Generation',NULL,'Saints'' Singing','Pursue Him!');
 INSERT INTO link VALUES(186195,'NS10002','soundcloud','Saints'' Singing','https://soundcloud.com/hymns-for-android/12-lord-i-love-you-lord-i-need-you-12',1,'This Generation',NULL,'Saints'' Singing','Lord, I Love You, Lord, I Need You');
 INSERT INTO link VALUES(186196,'NS223','soundcloud','Saints'' Singing','https://soundcloud.com/hymns-for-android/13-we-are-the-generation-13',1,'This Generation',NULL,'Saints'' Singing','We are the Generation');
-INSERT INTO link VALUES(186197,'NS707','soundcloud','Church Life Music','https://soundcloud.com/churchlifemusic/recover-my-heart',3,'Much More',NULL,NULL,'Recover My Heart');
 INSERT INTO link VALUES(186198,'E1299','soundcloud','Saints'' Singing','https://soundcloud.com/hymns-for-android/02-mans-creator-has-a-purpose-2',3,'This Generation',NULL,'Saints'' Singing','Man''s Creator Has a Purpose');
 INSERT INTO link VALUES(186199,'BF164','soundcloud','Saints'' Singing','https://soundcloud.com/hymns-for-android/08-jesus-i-come-to-thee-8',2,'This Generation',NULL,'Saints'' Singing','Jesus I Come to Thee');
 INSERT INTO link VALUES(186200,'BF185','soundcloud','Saints'' Singing','https://soundcloud.com/hymns-for-android/10-within-the-veil-10',1,'This Generation',NULL,'Saints'' Singing','Within The Veil');
 INSERT INTO link VALUES(186201,'BF548','soundcloud',NULL,'https://soundcloud.com/hymnstream/psalm-46-4-5',1,'Psalms',NULL,'The Brothers & The Sisters','Psalm 46:4-5');
 INSERT INTO link VALUES(186202,'BF631','soundcloud',NULL,'https://soundcloud.com/hymnstream/psalm-78-15-16',1,'Psalms',NULL,'The Brothers & The Sisters','Psalm 78:15-16');
+INSERT INTO link VALUES(186203,'NS707','soundcloud','Church Life Music','https://soundcloud.com/churchlifemusic/recover-my-heart',2,'Much More',NULL,NULL,'Recover My Heart');
+INSERT INTO link VALUES(186204,'NS282','soundcloud','Singing & Psalming','https://soundcloud.com/sarahsandlin/the-lord-is-my-light-and-salvation-psalm-27',4,NULL,NULL,'Singing & Psalming','The Lord Is My Light and Salvation');
+INSERT INTO link VALUES(186205,'BF526','soundcloud','Singing & Psalming','https://soundcloud.com/sarahsandlin/blessedistheman',2,NULL,NULL,'Singing & Psalming','Blessed Is the Man');
+INSERT INTO link VALUES(186206,'BF708','soundcloud','Singing & Psalming','https://soundcloud.com/sarahsandlin/remind-me-lord-with-vessels',1,NULL,NULL,'Singing & Psalming','Remind Me, Lord');
+INSERT INTO link VALUES(186207,'BF709','soundcloud','Singing & Psalming','https://soundcloud.com/sarahsandlin/through-many-conversations',1,NULL,NULL,'Singing & Psalming','Through Many Conversations');
+INSERT INTO link VALUES(186208,'BF606','soundcloud','Singing & Psalming','https://soundcloud.com/sarahsandlin/whoever-receives-this-little-child',2,NULL,NULL,'Singing & Psalming','Whoever Receives This Little Child');
+INSERT INTO link VALUES(186209,'BF705','soundcloud','Singing & Psalming','https://soundcloud.com/sarahsandlin/eph-51-2',1,NULL,NULL,'Singing & Psalming','And Walk in Love');
+INSERT INTO link VALUES(186210,'BF707','soundcloud','Singing & Psalming','https://soundcloud.com/sarahsandlin/matthew-1618',1,NULL,NULL,'Singing & Psalming','You Are Peter');
+INSERT INTO link VALUES(186211,'BF706','soundcloud','Singing & Psalming','https://soundcloud.com/sarahsandlin/following-the-overcoming-way',1,NULL,NULL,'Singing & Psalming','Following the Overcoming Way');
+INSERT INTO link VALUES(186212,'BF449','soundcloud','Singing & Psalming','https://soundcloud.com/sarahsandlin/break-thou-the-bread-of-lifehymn-806',1,NULL,NULL,'Singing & Psalming','Break Thou the Bread of Life');
+INSERT INTO link VALUES(186213,'NS204','soundcloud','Singing & Psalming','https://soundcloud.com/sarahsandlin/when-all-around-my-sky-is-falling',4,NULL,NULL,'Singing & Psalming','When All Around My Sky Is Falling');
+INSERT INTO link VALUES(186214,'NS10006','soundcloud','Singing & Psalming','https://soundcloud.com/sarahsandlin/he-showed-me-a-riveracapella',2,NULL,NULL,'Singing & Psalming','And He Showed Me a River');
+INSERT INTO link VALUES(186215,'BF704','soundcloud','Singing & Psalming','https://soundcloud.com/sarahsandlin/1-cor-415',1,NULL,NULL,'Singing & Psalming','For Though You Have Ten Thousand Guides');
+INSERT INTO link VALUES(186216,'NS538','soundcloud','Singing & Psalming','https://soundcloud.com/sarahsandlin/in-contact-through-the-ages',1,NULL,NULL,'Singing & Psalming','In Contact Through the Ages');
+INSERT INTO link VALUES(186217,'NS537','soundcloud','Singing & Psalming','https://soundcloud.com/sarahsandlin/jude-120-21',2,NULL,NULL,'Singing & Psalming','But You, Beloved');
+INSERT INTO link VALUES(186218,'BF438','soundcloud','Singing & Psalming','https://soundcloud.com/sarahsandlin/hymn-543',3,NULL,NULL,'Singing & Psalming','I Give My Heart to Thee');
+INSERT INTO link VALUES(186219,'NS335','soundcloud','Singing & Psalming','https://soundcloud.com/sarahsandlin/for-im-persuaded-to-believe',2,NULL,NULL,'Singing & Psalming','For I''m Persuaded to Believe');
 CREATE TABLE IF NOT EXISTS "hymn_tunes" (
     "hymn_id" TEXT NOT NULL,
     "sheet" TEXT NOT NULL,
