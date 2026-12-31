@@ -1132,7 +1132,7 @@
         if (src.thumb) e.thumb = true;
         if (src.rings) e.rings = src.rings;
         if (src.strumDyn) e.strumDyn = true;
-        if (src.groove) e.groove = true;
+        if (src.groove) e.groove = src.groove;
         if (src.stroke) e.stroke = src.stroke;
         if (src.softMute) e.softMute = true;
         if (src.softStrum) e.softStrum = true;
@@ -1250,6 +1250,9 @@
       // Fast-notated sheets (e.g. cut-time 4/4 at ♩=200 or fast 3/4 at ♩=180): relax guitar picking, dynamic folk/ballad strums, flowing piano,
       // and brisk quarter-note walking into spacious half-bar pacing so they never sound frantic.
       var isCompoundBar = bars[bi].beat === 6;
+      // the Backbeat strum's strokes come about six a second, as recorded: a slower sheet (below about 110) has the whole
+      // figure in one bar, in sixteenths, with the slaps on beats 2 and 4
+      if (groove && rate >= 2 && tl.bpm > 0 && (rate / 4) * (60 / tl.bpm) > 0.27) { rate /= 2; useParts = [[].concat.apply([], useParts)]; }
       var halfTimed = !!(acc.pick && rate && tl.bpm > 0 && !isCompoundBar && (rate / 4) * (60 / tl.bpm) < 0.21);
       var strumOnBeat = !!(strumDyn && !groove && !isCompoundBar && rate >= (bars[bi].beat || 4));   // the "Quarters" strum: the same figures, at any tempo
       var strumHalfTimed = strumOnBeat || !!(strumDyn && !groove && rate && tl.bpm > 0 && !isCompoundBar && (rate / 4) * (60 / tl.bpm) < 0.175);
@@ -1439,7 +1442,7 @@
               if (strumDyn) {
                 e.strumDyn = true;
                 e.stroke = st.ending ? 'D' : stroke;
-                if (groove) e.groove = true;
+                if (groove) e.groove = pi > 0 && plan[pi - 1].toks && plan[pi - 1].toks[0] === 'K' ? 2 : 1;   // 2: right after the slap
                 if (isSoftStrum) e.softStrum = true;
                 if (!fresh) e.cont = true;
                 if (st.isPause) e.pause = true;
@@ -1921,12 +1924,12 @@
         } else if (e.stroke === 'U') {
           baseVel = (onBeat ? 50 : 46) + softAdj + (!e.softStrum && (Math.abs(pos - 6) < 0.01 || Math.abs(pos - 10) < 0.01) ? 3 : 0) + (e.pause ? -4 : 0);
         } else if (e.stroke === 'K') {
-          baseVel = onHalf ? 72 : 62;   // the slap of the Backbeat strum
+          baseVel = onHalf || e.groove ? 72 : 62;   // the slap of the Backbeat strum
         } else if (e.stroke === 'k') {
           baseVel = Math.max(38, Math.min(54, (backbeat ? 51 : 47) + (e.cont ? -2 : 0)));
         }
         // the Backbeat strum's upstrokes are as strong as its downstrokes, but for the one right after the slap (as recorded)
-        if (e.groove && !onDownbeat && e.stroke !== 'K') baseVel = e.stroke === 'U' ? (Math.abs(pos - 10) < 0.01 ? 55 : 64) : 65;
+        if (e.groove && !onDownbeat && e.stroke !== 'K') baseVel = e.stroke === 'U' ? (e.groove === 2 ? 55 : 64) : 65;
       } else if (e.strumDyn && e.pluck) {
         baseVel = (onDownbeat ? 70 : onHalf ? 64 : onBeat ? 58 : 51) + (e.softStrum ? -3 : 0) + (e.fresh ? 3 : 0) + (e.cont && onDownbeat ? -4 : 0);
       } else if (e.up) {

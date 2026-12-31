@@ -41,7 +41,7 @@ Both the Jukebox (`tools/web/src/jukebox.js` & `JukeboxCard.java`) and the Sheet
 | **Guitar** | **Folk strum** *(guitar default)* | `guitar/folk/8` | 1 note | **Yes** | 6 acoustic strum moods |
 | **Guitar** | **Ballad** | `guitar/ballad/8` | 1 note | **Yes** | 5 lyrical ballad moods |
 | **Guitar** | **Country** | `guitar/country/8` | 1 note | No | — |
-| **Guitar** | **Backbeat strum** *(4/4 only; the sheet viewer's and the editor's style lists, and a hymn's own style; not a Jukebox pill)* | `guitar/backbeat/8` | 1 note | No | one two-bar figure |
+| **Guitar** | **Backbeat strum** *(four beats in the bar only)* | `guitar/backbeat/8` | 1 note | No | one two-bar figure |
 | **Melody** | **Melody alone** | No accompaniment (`mute: {c, f, l}`) | 1 note | No | — |
 
 *(The lead sheet editor also exposes the low-level `strike`, `bass`, `arp`, and `dynamic/rolled` families for manual arranging.)*
@@ -237,7 +237,7 @@ All moods set `softStrum: true` and lush `roll` (`20–28 ms`):
 - Its flag `groove` changes four things in `accompanyOn`:
   - The two parts of the pattern are the **bars** of the figure in turn (not "new chord / same chord"), and a chord that comes in the middle of a bar does not start the figure again.
   - The **last upstroke before a chord change is already on the next chord**, and rings on where the next bar has no stroke on beat 1.
-  - It is never relaxed into quarters on a fast sheet (section 5): it is meant for a song written in long notes (BF526, ♩ = 180), where its eighths are the sixteenths the guitar plays.
+  - Its strokes come about six a second, as recorded. A fast sheet, written in long notes (BF526, ♩ = 180), has them as eighths, never relaxed into quarters (section 5). A sheet below about ♩ = 110 has them as sixteenths: the whole figure in one bar, slaps on beats 2 and 4, the next chord a sixteenth early.
   - Loudness (`leftDyn`): the slap is as strong as beat 1, the upstrokes as strong as the downstrokes, and only the one right after the slap is softer.
 
 #### Country (`guitar/country`)
@@ -272,7 +272,7 @@ Flags: `pick`, `adaptive`, `settle`. Legacy saved picking IDs (`travis`, `pick-f
 ## 8. Persistence, Sheet Overrides & Verification
 
 - **Per-Hymn Storage:** Style choices are stored per hymn in `localStorage` (`handsByHymn` for piano sheet, `strumByHymn` for guitar sheet). Legacy device-wide/Advanced keys are cleared on load (`forgetOldChoices()`).
-- **Sheet Default Override:** A sheet MEI may declare its own default accompaniment via `<identifier type="hands">family/kind/rhythm [rh=add:on]</identifier>` (surfaced under the **Hymn's own** tab). Sheets without one default to **Flowing** on piano and **Folk strum · Warm** on guitar. Every English (`E`), Chinese (`C`) and Simplified Chinese (`CS`) sheet names `dynamic/chorale/half rh=1:beat` (Piano · Chorale), so these hymns open and play in Chorale by default (the dock and the hymn page's Play button); a new `E`, `C` or `CS` sheet gets the same identifier (`finish_mei.py` with `dynamic/chorale/half rh=1:beat`).
+- **Sheet Default Override:** A sheet MEI may declare its own default accompaniment via `<identifier type="hands">family/kind/rhythm [rh=add:on]</identifier>` (surfaced under the **Hymn's own** tab). Sheets without one default to **Flowing** on piano and **Folk strum · Warm** on guitar. The guitar sheet also starts on the sheet's own style when that is a guitar style (`strumOfSheet`), and on Folk strum when it is a piano style. Every English (`E`), Chinese (`C`) and Simplified Chinese (`CS`) sheet names `dynamic/chorale/half rh=1:beat` (Piano · Chorale), so these hymns open and play in Chorale by default (the dock and the hymn page's Play button); a new `E`, `C` or `CS` sheet gets the same identifier (`finish_mei.py` with `dynamic/chorale/half rh=1:beat`).
 - **Verification:**
   - `node tools/lead-sheet-editor/test_music.js` — unit tests covering chord parsing, guitar capo/slash voicings, every time signature, all dynamic moods, deterministic shuffling, fast-tempo relaxation, dynamics, and Verovio MEI output.
   - `python3 tools/web/build.py` — bundles `music.js` and `tools/web/src` into `tools/web/dist/`.

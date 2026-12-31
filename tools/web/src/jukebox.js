@@ -31,6 +31,7 @@ export const STYLES = [
   {id: 'guitar-pick', group: 'guitar', name: 'Fingerpicking', strum: 'pick', random: true},
   {id: 'guitar-folk', group: 'guitar', name: 'Folk strum', strum: 'folk', random: true},
   {id: 'guitar-ballad', group: 'guitar', name: 'Ballad', strum: 'ballad', random: true},
+  {id: 'guitar-backbeat', group: 'guitar', name: 'Backbeat strum', strum: 'backbeat', random: true, four: true},   // for four beats in the bar only
   {id: 'guitar-country', group: 'guitar', name: 'Country', strum: 'country', random: true},
   {id: 'melody', group: 'melody', name: 'Melody alone'},
 ];
@@ -46,16 +47,26 @@ export function styleFor(id, hasOwn) {
   return s.id === 'own' && !hasOwn ? STYLES.find((x) => x.id === FALLBACK_STYLE) : s;
 }
 
+// the styles of a group that go with a sheet (info: sheetInfo's)
+export const stylesOf = (group, info) => STYLES.filter((x) => x.group === group && (!x.four || !info || info.four));
+
 // what the card needs to know of a sheet before it plays: whether there is a melody to play (a sheet of chords only
-// has none), whether it names its own piano part, and its tempo in quarter notes a minute
+// has none), whether it names its own piano part, whether it has four beats
+// in the bar, and its tempo in quarter notes a minute
 export function sheetInfo(xml) {
   const doc = new DOMParser().parseFromString(xml, 'application/xml');
   const ids = Array.from(doc.getElementsByTagName('identifier'));
   return {
     playable: !ids.some((e) => e.getAttribute('type') === 'kind' && e.textContent.trim() === 'chords'),
     own: !!handsOf(doc),
+    four: fourBeats(doc),
     bpm: tempoOf(doc),
   };
+}
+
+function fourBeats(doc) {
+  const e = Array.from(doc.getElementsByTagName('*')).find((x) => x.hasAttribute('meter.count'));
+  return !e || e.getAttribute('meter.count') === '4';
 }
 
 function tempoOf(doc) {

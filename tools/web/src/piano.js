@@ -46,6 +46,11 @@ export function presetOf(choice, time) {
 // the guitar's tones (player.js GUITAR_TONES), as the panels offer them; warm is the usual one
 export const TONES = [['bright', 'Bright'], ['warm', 'Warm'], ['mellow', 'Mellow'], ['soft', 'Soft']];
 export const STRUM_DEFAULT = {kind: 'folk', tone: 'warm'};
+// what the guitar sheet strums until the reader picks something: the sheet's own guitar style when it names one (handsOf), else the folk strum
+export function strumOfSheet(hands) {
+  const lh = hands && hands.lh;
+  return lh && lh.family === 'guitar' ? Object.assign({}, STRUM_DEFAULT, {kind: lh.kind}) : STRUM_DEFAULT;
+}
 
 // Where the choices are kept on the device (ui.js store): per hymn. Older device-wide and Advanced keys are cleared on start
 // so every hymn starts cleanly from its own default unless the user picks a style for that hymn.

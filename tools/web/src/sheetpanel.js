@@ -7,7 +7,7 @@ import {SheetView, MAX_SHIFT, MIN_SCALE, MAX_SCALE, DEFAULT_SCALE, levelOf} from
 import {createEditor} from './editor.js';
 import {createSheetDock} from './pianopanel.js';
 import {createSheetPlayer} from './sheetplayer.js';
-import {DEFAULT as PIANO_DEFAULT, STRUM_DEFAULT, SAVED, forgetOldChoices} from './piano.js';
+import {DEFAULT as PIANO_DEFAULT, strumOfSheet, SAVED, forgetOldChoices} from './piano.js';
 import {host as appHost} from './host.js';
 import * as Player from './player.js';
 import {tr, tn} from './i18n.js';
@@ -226,16 +226,16 @@ export function createSheetPanel(pane, o) {
     view.set({});
   }
   view.piano = pianoChoice().choice;
-  view.onSheet = () => { view.piano = pianoChoice().choice; if (dock) dock.refresh(); };   // the sheet may name its own piano part
+  view.onSheet = () => { view.piano = pianoChoice().choice; view.strum = strumPick().choice; if (dock) dock.refresh(); };   // the sheet may name its own piano part
 
-  // how the guitar strums on the guitar sheet ({kind, tone}): this hymn's own, else the default
+  // how the guitar strums on the guitar sheet ({kind, tone}): this hymn's own, else the sheet's own style or the default
   function strumPick() {
     const own = store.get(SAVED.strumOf, {})[activeSheetId];
-    return {choice: own || STRUM_DEFAULT};
+    return {choice: own || strumOfSheet(view.baseHands)};
   }
   function keepStrum(choice) {
     const all = store.get(SAVED.strumOf, {});
-    if (JSON.stringify(choice) === JSON.stringify(STRUM_DEFAULT)) delete all[activeSheetId];
+    if (JSON.stringify(choice) === JSON.stringify(strumOfSheet(view.baseHands))) delete all[activeSheetId];
     else all[activeSheetId] = choice;
     store.set(SAVED.strumOf, all);
     view.strum = choice;

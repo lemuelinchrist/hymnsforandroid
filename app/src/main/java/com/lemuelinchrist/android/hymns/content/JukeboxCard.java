@@ -51,6 +51,8 @@ public class JukeboxCard extends ContentComponent<View> implements SheetPlayer.L
             {"guitar", R.string.jukebox_guitar},
             {"melody", R.string.jukebox_melody},
     };
+    /** The style for a sheet with four beats in the bar only (`four: true` in jukebox.js). */
+    private static final String FOUR_BEATS_STYLE = "guitar-backbeat";
     /** The styles of jukebox.js STYLES: style id, group id, label string resource, walk flag. */
     private static final Object[][] STYLES = {
             {"own", "own", R.string.jukebox_style_own, false},
@@ -62,18 +64,20 @@ public class JukeboxCard extends ContentComponent<View> implements SheetPlayer.L
             {"guitar-pick", "guitar", R.string.jukebox_style_pick, false},
             {"guitar-folk", "guitar", R.string.jukebox_style_folk, false},
             {"guitar-ballad", "guitar", R.string.jukebox_style_ballad, false},
+            {FOUR_BEATS_STYLE, "guitar", R.string.jukebox_style_backbeat, false},
             {"guitar-country", "guitar", R.string.jukebox_style_country, false},
             {"melody", "melody", R.string.jukebox_style_melody, false},
     };
     // the styles that may be picked at random (as `random: true` in jukebox.js); Plain, Chorale and Melody alone only by hand
     private static final java.util.Set<String> RANDOM_STYLES = new java.util.HashSet<>(java.util.Arrays.asList(
             "flowing", "lively", "walking", "guitar-pick", "guitar-folk",
-            "guitar-ballad", "guitar-country"));
+            "guitar-ballad", FOUR_BEATS_STYLE, "guitar-country"));
     private static final String DEFAULT_STYLE = "own", FALLBACK_STYLE = "flowing";
     private static final String PREF_LOOP = "jukeboxLoop";
     private static final double MIN_SPEED = 0.5, STEP = 0.05;
     private static final int DEFAULT_BPM = 110;
     private static final Pattern BPM = Pattern.compile("midi\\.bpm=\"([0-9.]+)\"");
+    private static final Pattern BEATS = Pattern.compile("meter\\.count=\"([0-9]+)\"");
 
     private final List<HymnTune> playableTunes;
     private String sheetId;
@@ -92,7 +96,7 @@ public class JukeboxCard extends ContentComponent<View> implements SheetPlayer.L
     private int bpm = DEFAULT_BPM;
     private int curBar = 0, curBars = 0;
     private boolean playing, loopOn = true, expanded = true, moreWalk = false;
-    private boolean hasOwn;
+    private boolean hasOwn, fourBeats;
     private String style;
 
     public JukeboxCard(Hymn hymn, Fragment parentFragment, View card) {
@@ -105,6 +109,7 @@ public class JukeboxCard extends ContentComponent<View> implements SheetPlayer.L
         String head = hymn.getSheetHead(sheetId);
         hasOwn = head != null && head.contains("type=\"hands\"");
         bpm = tempoOf(head);
+        fourBeats = hasFourBeats(head);
         setUp(card);
     }
 
@@ -369,9 +374,11 @@ public class JukeboxCard extends ContentComponent<View> implements SheetPlayer.L
             String head = hymn.getSheetHead(sheetId);
             hasOwn = head != null && head.contains("type=\"hands\"");
             bpm = tempoOf(head);
+            fourBeats = hasFourBeats(head);
             if ("own".equals(groupOf(style)) && !hasOwn) {
                 style = FALLBACK_STYLE;
             }
+            if (FOUR_BEATS_STYLE.equals(style) && !fourBeats) style = randomIn("guitar", null);
             curBar = 0;
             curBars = 0;
             progress.setProgress(0);
@@ -518,9 +525,11 @@ public class JukeboxCard extends ContentComponent<View> implements SheetPlayer.L
         return null;
     }
 
-    private static List<Object[]> stylesInGroup(String gid) {
+    private List<Object[]> stylesInGroup(String gid) {
         List<Object[]> out = new ArrayList<>();
-        for (Object[] s : STYLES) if (gid.equals(s[1])) out.add(s);
+        for (Object[] s : STYLES) {
+            if (gid.equals(s[1]) && (fourBeats || !FOUR_BEATS_STYLE.equals(s[0]))) out.add(s);
+        }
         return out;
     }
 
@@ -582,6 +591,11 @@ public class JukeboxCard extends ContentComponent<View> implements SheetPlayer.L
 
     private static int stepOf(double speed) {
         return (int) Math.max(0, Math.min(20, Math.round((speed - MIN_SPEED) / STEP)));
+    }
+
+    private static boolean hasFourBeats(String head) {
+        Matcher m = head == null ? null : BEATS.matcher(head);
+        return m == null || !m.find() || "4".equals(m.group(1));
     }
 
     private static int tempoOf(String head) {

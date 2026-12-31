@@ -210,6 +210,17 @@ async function ui(page) {
     assert(r.bpm && r.rows.every((x) => x.n8 > 0 && x.unmarked), 'eighths unless the sheet says otherwise: ' + JSON.stringify(r));
     assert(r.rows.every((x) => (/folk|ballad/.test(x.k) ? x.n4 < x.n8 : x.same)), 'fewer strokes for the strums, the rest as it was: ' + JSON.stringify(r));
   });
+  await test('the Backbeat strum is offered for four beats in the bar, and the guitar sheet starts on the sheet\'s own guitar style', async () => {
+    const r = await page.evaluate(async () => {
+      const {strumOfSheet} = await import('./piano.js'), {handsOf} = await import('./sheet.js'), {stylesOf, sheetInfo, jukeboxScore} = await import('./jukebox.js'), {fetchGzJson} = await import('./files.js');
+      const v = await (await fetch('data/version.json')).json(), xml = (await fetchGzJson(v.sheets.BF)).BF526;
+      const kind = (hands) => strumOfSheet(handsOf(new DOMParser().parseFromString(xml.replace(/(type="hands">)[^<]*/, '$1' + hands), 'application/xml'))).kind;
+      const offered = (x) => stylesOf('guitar', sheetInfo(x)).some((s) => s.id === 'guitar-backbeat');
+      return {ballad: kind('guitar/ballad/8'), piano: kind('dynamic/adaptive/8 rh=1:chord'), four: offered(xml), three: offered(xml.replace(/meter\.count="4"/g, 'meter.count="3"')),
+        slaps: jukeboxScore(xml, null, 'guitar-backbeat', true).score.events.filter((e) => e.hand === 'l' && e.mute).length};
+    });
+    assert(r.ballad === 'ballad' && r.piano === 'folk' && r.four && !r.three && r.slaps > 100, JSON.stringify(r));
+  });
   await test('the sheet sounds: rendered without a speaker it has body and does not clip', async () => {
     const level = await page.evaluate(async () => {
       const {scoreOf} = await import('./piano.js'), {renderScoreForTest} = await import('./player.js'), {fetchGzJson} = await import('./files.js');

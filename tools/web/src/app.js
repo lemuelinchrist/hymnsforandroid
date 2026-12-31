@@ -1387,7 +1387,7 @@ function jukeboxCard(hymn, stopOthers, onChange) {
 
   function build() {
     prefs.speed = Math.max(J.MIN_SPEED, Math.min(J.MAX_SPEED, +prefs.speed || 1));
-    const subsOf = (gid) => J.STYLES.filter((x) => x.group === gid);
+    const subsOf = (gid) => J.stylesOf(gid, info);
     const randomIn = (gid, not) => {
       let pool = subsOf(gid).filter((x) => x.random && x.id !== not);
       if (!pool.length) pool = subsOf(gid).filter((x) => x.id !== not);
@@ -1579,6 +1579,7 @@ function jukeboxCard(hymn, stopOthers, onChange) {
         activeSheet = nextSheetId;
         info = sheetInfos.get(activeSheet);
         if (curStyle.group === 'own' && !info.own) curStyle = J.styleFor(null, false);
+        if (!subsOf(curStyle.group).includes(curStyle)) curStyle = randomIn(curStyle.group);   // not for this tune's time
         buildCatTabs();
         renderStyles();
         showTempo();
