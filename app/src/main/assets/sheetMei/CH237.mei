@@ -117,7 +117,7 @@
 <slur startid="#n30" endid="#n31"/>
 <slur startid="#n32" endid="#n33"/>
 <slur startid="#n34" endid="#n35"/>
-                  <harm staff="1" tstamp="1" place="above">Gsus4</harm>
+                  <harm staff="1" tstamp="1" place="above">G7</harm>
                   <harm staff="1" tstamp="3" place="above">G7/B</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">G7/B</harm>
@@ -144,7 +144,8 @@
 <note xml:id="n41" pname="f" oct="4" dur="4">
 <verse n="1"><syl wordpos="t">ed</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">C</harm>
+               </measure>
 <measure n="10"><staff n="1"><layer n="1">
 <note xml:id="n42" pname="e" oct="4" dur="4">
 <verse n="1"><syl>and</syl></verse></note>
@@ -227,7 +228,7 @@
 </beam>
 </layer></staff>
 <slur startid="#n64" endid="#n65"/>
-                  <harm staff="1" tstamp="1" place="above">Gsus4</harm>
+                  <harm staff="1" tstamp="1" place="above">G7</harm>
                   <harm staff="1" tstamp="3" place="above">G7/B</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">G7/B</harm>

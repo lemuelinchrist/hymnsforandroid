@@ -57,7 +57,7 @@
 <verse n="1"><syl>my</syl></verse></note>
 </layer></staff>
 <tie startid="#n15" endid="#n16"/>
-                  <harm staff="1" tstamp="1" place="above">Gmaj7</harm>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Gmaj7</harm>
                </measure>
 <measure n="5"><staff n="1"><layer n="1">
@@ -80,7 +80,6 @@
 </beam>
 </layer></staff>
 <tie startid="#n20" endid="#n21"/>
-                  <harm staff="1" tstamp="1" place="above">Gmaj7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Gmaj7</harm>
                </measure>
 <sb/>
@@ -128,7 +127,7 @@
 <verse n="1"><syl>my</syl></verse></note>
 </layer></staff>
 <tie startid="#n37" endid="#n38"/>
-                  <harm staff="1" tstamp="1" place="above">Gmaj7</harm>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Gmaj7</harm>
                </measure>
 <measure n="9"><staff n="1"><layer n="1">
@@ -152,8 +151,6 @@
 <tie startid="#n42" endid="#n43"/>
 <tie startid="#n46" endid="#n47"/>
 <slur startid="#n45" endid="#n47"/>
-                  <harm staff="1" tstamp="1" place="above">Gmaj7</harm>
-                  <harm staff="1" tstamp="3" place="above">Em7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Gmaj7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Em7</harm>
                </measure>
@@ -226,7 +223,8 @@
 <note xml:id="n65" pname="d" oct="4" dur="4">
 <verse n="1"><syl>my</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">G/B</harm>
+               </measure>
 <measure n="16"><staff n="1"><layer n="1">
 <note xml:id="n66" pname="e" oct="4" dur="4" dots="1">
 <verse n="1"><syl>heart</syl></verse></note>
@@ -259,7 +257,8 @@
 </layer></staff>
 <tie startid="#n71" endid="#n72"/>
 <slur startid="#n70" endid="#n72"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">D</harm>
+               </measure>
 <measure n="18"><staff n="1"><layer n="1">
 <note xml:id="n76" pname="b" oct="4" dur="2" dots="1">
 <verse n="1"><syl>You,</syl></verse></note>

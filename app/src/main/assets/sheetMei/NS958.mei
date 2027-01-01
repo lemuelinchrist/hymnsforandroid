@@ -45,7 +45,8 @@
 </beam>
 </layer></staff>
 <tie startid="#n9" endid="#n10"/>
-                  <harm staff="1" tstamp="1" place="above">C/E</harm>
+                  <harm staff="1" tstamp="1" place="above">C</harm>
+                  <harm staff="1" tstamp="3" place="above">C/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C/E</harm>
                </measure>
 <measure n="3"><staff n="1"><layer n="1">
@@ -107,7 +108,8 @@
 </beam>
 </layer></staff>
 <tie startid="#n25" endid="#n26"/>
-                  <harm staff="1" tstamp="1" place="above">C/E</harm>
+                  <harm staff="1" tstamp="1" place="above">C</harm>
+                  <harm staff="1" tstamp="3" place="above">C/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C/E</harm>
                </measure>
 <measure n="7"><staff n="1"><layer n="1">
@@ -183,7 +185,7 @@
 <verse n="1"><syl wordpos="t">er</syl></verse></note>
 </beam>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">B♭</harm>
+                  <harm staff="1" tstamp="1" place="above">B♭/D</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">B♭maj7</harm>
                </measure>
 <measure n="14"><staff n="1"><layer n="1">
@@ -201,7 +203,8 @@
 <note xml:id="n51" pname="c" oct="4" dur="8">
 <verse n="1"><label>1.</label><syl>The</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">F/A</harm>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
+                  <harm staff="1" tstamp="3" place="above">F/A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">F7/A</harm>
                </measure>
 <measure n="16"><staff n="1"><layer n="1">

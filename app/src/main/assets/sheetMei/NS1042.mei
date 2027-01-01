@@ -86,7 +86,6 @@
 <verse n="1"><syl>church,</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">Gm7</harm>
-                  <harm staff="1" tstamp="3" place="above">Gm7/F</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Gm7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Gm7/F</harm>
                </measure>
@@ -139,7 +138,8 @@
 <verse n="1"><syl>the</syl></verse></note>
 </beam>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
+               </measure>
 <measure n="10"><staff n="1"><layer n="1">
 <beam>
 <note xml:id="n41" pname="b" oct="4" dur="8" dots="1">
@@ -231,7 +231,6 @@
 </layer></staff>
 <tie startid="#n68" endid="#n69"/>
                   <harm staff="1" tstamp="1" place="above">Gm7</harm>
-                  <harm staff="1" tstamp="3" place="above">Gm7/F</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Gm7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Gm7/F</harm>
                </measure>

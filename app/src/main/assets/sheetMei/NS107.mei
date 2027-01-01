@@ -99,8 +99,7 @@
 <note xml:id="n25" pname="f" oct="4" dur="4">
 <verse n="1"><syl>me</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Gsus4/B</harm>
-                  <harm staff="1" tstamp="3" place="above">G7/B</harm>
+                  <harm staff="1" tstamp="1" place="above">G/B</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G7sus4/B</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">G7/B</harm>
                </measure>
@@ -150,7 +149,6 @@
 </layer></staff>
 <tie startid="#n36" endid="#n37"/>
                   <harm staff="1" tstamp="1" place="above">Dm7</harm>
-                  <harm staff="1" tstamp="3" place="above">Dm7/C</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Dm7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Dm7/C</harm>
                </measure>
@@ -165,8 +163,8 @@
 <measure n="14"><staff n="1"><layer n="1">
 <note xml:id="n40" pname="d" oct="4" dur="1"/>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Gsus4</harm>
-                  <harm staff="1" tstamp="3" place="above">G7/B</harm>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
+                  <harm staff="1" tstamp="3" place="above">G/B</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">G7/B</harm>
                </measure>
@@ -264,8 +262,7 @@
 <note xml:id="n65" pname="f" oct="4" dur="4">
 <verse n="1"><syl>dear</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Gsus4/B</harm>
-                  <harm staff="1" tstamp="3" place="above">G7/B</harm>
+                  <harm staff="1" tstamp="1" place="above">G/B</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G7sus4/B</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">G7/B</harm>
                </measure>
@@ -315,7 +312,6 @@
 </layer></staff>
 <tie startid="#n76" endid="#n77"/>
                   <harm staff="1" tstamp="1" place="above">Dm7</harm>
-                  <harm staff="1" tstamp="3" place="above">Dm7/C</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Dm7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Dm7/C</harm>
                </measure>
@@ -336,7 +332,7 @@
 <verse n="1"><syl>give</syl></verse></note>
 </layer></staff>
 <dir startid="#n82" place="above" staff="1"><rend rend="box" fontweight="bold">Chorus</rend></dir>
-                  <harm staff="1" tstamp="1" place="above">G/B</harm>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G/B</harm>
                </measure>
 <measure n="29"><staff n="1"><layer n="1">
@@ -428,7 +424,7 @@
 <note xml:id="n106" pname="g" oct="4" dur="4">
 <verse n="1"><syl wordpos="t">fuse</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">G7</harm>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G7</harm>
                </measure>
 <measure n="37"><staff n="1"><layer n="1">
@@ -438,6 +434,7 @@
 <verse n="1"><syl>with</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">F</harm>
+                  <harm staff="1" tstamp="3" place="above">F/A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Fmaj7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Dm7</harm>
                </measure>
@@ -447,7 +444,8 @@
 <note xml:id="n110" pname="g" oct="4" dur="2" dots="1">
 <verse n="1"><syl>self</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">G/B</harm>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
+                  <harm staff="1" tstamp="3" place="above">G/B</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G/B</harm>
                </measure>
 <measure n="39"><staff n="1"><layer n="1">

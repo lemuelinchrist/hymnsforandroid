@@ -26,6 +26,7 @@
 <verse n="1"><syl>nor</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="3" place="above">D/F♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">B7/D♯</harm>
                </measure>
@@ -77,7 +78,7 @@
 <note xml:id="n21" pname="a" oct="4" dur="2">
 <verse n="1"><syl>nor</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="1" place="above">D/F♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Dmaj7</harm>
                </measure>
 <measure n="7"><staff n="1"><layer n="1">
@@ -227,7 +228,6 @@
 </beam>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">A</harm>
-                  <harm staff="1" tstamp="3" place="above">A7/C♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">A7/C♯</harm>
                </measure>
@@ -270,8 +270,7 @@
 <rest xml:id="r72" dur="4"/>
 </layer></staff>
 <slur startid="#n69" endid="#n70"/>
-                  <harm staff="1" tstamp="1" place="above">A7</harm>
-                  <harm staff="1" tstamp="3" place="above">D7/F♯</harm>
+                  <harm staff="1" tstamp="1" place="above">A/C♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A9</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">D7/F♯</harm>
                </measure>
@@ -337,7 +336,6 @@
 </beam>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">A</harm>
-                  <harm staff="1" tstamp="3" place="above">A7/C♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">A7/C♯</harm>
                </measure>
@@ -353,7 +351,7 @@
 <note xml:id="n92" pname="a" oct="4" dur="2" dots="1"/>
 <rest xml:id="r93" dur="4"/>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="1" place="above">D/F♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Dmaj7</harm>
                </measure>
 <sb/>
@@ -379,8 +377,7 @@
 <rest xml:id="r100" dur="4"/>
 </layer></staff>
 <slur startid="#n97" endid="#n98"/>
-                  <harm staff="1" tstamp="1" place="above">A7</harm>
-                  <harm staff="1" tstamp="3" place="above">D7/F♯</harm>
+                  <harm staff="1" tstamp="1" place="above">A/C♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A9</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">D7/F♯</harm>
                </measure>
@@ -446,7 +443,6 @@
 </beam>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">A</harm>
-                  <harm staff="1" tstamp="3" place="above">A7/C♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">A7/C♯</harm>
                </measure>

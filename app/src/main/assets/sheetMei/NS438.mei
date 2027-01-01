@@ -121,7 +121,7 @@
 <verse n="1"><syl>the</syl></verse></note>
 </beam>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">C7</harm>
+                  <harm staff="1" tstamp="1" place="above">C</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C13</harm>
                </measure>
 <measure n="10"><staff n="1"><layer n="1">
@@ -200,6 +200,7 @@
 <verse n="1"><syl>the</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">B♭</harm>
+                  <harm staff="1" tstamp="3" place="above">B♭/D</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">B♭maj7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Gm7</harm>
                </measure>

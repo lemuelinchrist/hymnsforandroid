@@ -83,7 +83,7 @@
 <verse n="1"><syl eol="1">me.</syl></verse></note>
 </layer></staff>
 <tie startid="#n18" endid="#n19"/>
-                  <harm staff="1" tstamp="1" place="above">B7</harm>
+                  <harm staff="1" tstamp="1" place="above">B</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">B7</harm>
                </measure>
 <sb/>
@@ -200,7 +200,7 @@
 <note xml:id="n43" pname="b" oct="4" dur="4">
 <verse n="1"><syl>O</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Em7/G</harm>
+                  <harm staff="1" tstamp="1" place="above">Em/G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Em7/G</harm>
                </measure>
 </ending>
@@ -247,6 +247,7 @@
 </beam>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">Em</harm>
+                  <harm staff="1" tstamp="3" place="above">Em/G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Em</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">E7/G♯</harm>
                </measure>

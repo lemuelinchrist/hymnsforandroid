@@ -57,8 +57,8 @@
 </beam>
 </layer></staff>
 <tie startid="#n17" endid="#n18"/>
-                  <harm staff="1" tstamp="1" place="above">Csus4</harm>
-                  <harm staff="1" tstamp="3" place="above">C7/E</harm>
+                  <harm staff="1" tstamp="1" place="above">C</harm>
+                  <harm staff="1" tstamp="3" place="above">C/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">C7/E</harm>
                </measure>
@@ -73,8 +73,7 @@
 <note xml:id="n21" pname="c" oct="4" dur="2"/>
 </layer></staff>
 <tie startid="#n20" endid="#n21"/>
-                  <harm staff="1" tstamp="1" place="above">Fmaj7</harm>
-                  <harm staff="1" tstamp="3" place="above">C/E</harm>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Fmaj7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">C/E</harm>
                </measure>
@@ -378,8 +377,8 @@
 </layer></staff>
 <tie startid="#n106" endid="#n107"/>
 <tie startid="#n110" endid="#n111"/>
-                  <harm staff="1" tstamp="1" place="above">Csus4</harm>
-                  <harm staff="1" tstamp="3" place="above">C7/E</harm>
+                  <harm staff="1" tstamp="1" place="above">C</harm>
+                  <harm staff="1" tstamp="3" place="above">C/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">C7/E</harm>
                </measure>
@@ -422,7 +421,7 @@
 <note xml:id="n121" pname="d" oct="4" dur="4" dots="1">
 <verse n="1"><syl>His</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">B♭</harm>
+                  <harm staff="1" tstamp="1" place="above">B♭/D</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">B♭maj7</harm>
                </measure>
 <measure n="25"><staff n="1"><layer n="1">

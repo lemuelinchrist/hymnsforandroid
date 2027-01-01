@@ -36,8 +36,7 @@
 </layer></staff>
 <tie startid="#n8" endid="#n9"/>
 <slur startid="#n8" endid="#n10"/>
-                  <harm staff="1" tstamp="1" place="above">D/A</harm>
-                  <harm staff="1" tstamp="3" place="above">A/C♯</harm>
+                  <harm staff="1" tstamp="1" place="above">A/C♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D/A</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">A/C♯</harm>
                </measure>
@@ -140,7 +139,6 @@
 <verse n="1"><syl>not</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">D</harm>
-                  <harm staff="1" tstamp="3" place="above">D/F♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">D7/F♯</harm>
                </measure>
@@ -158,8 +156,7 @@
 <verse n="1"><syl>which</syl></verse></note>
 </layer></staff>
 <tie startid="#n41" endid="#n42"/>
-                  <harm staff="1" tstamp="1" place="above">G/A</harm>
-                  <harm staff="1" tstamp="3" place="above">A/C♯</harm>
+                  <harm staff="1" tstamp="1" place="above">A/C♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G/A</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">A/C♯</harm>
                </measure>
@@ -202,8 +199,7 @@
 <note xml:id="n54" pname="e" oct="4" dur="4" dots="1"/>
 </layer></staff>
 <slur startid="#n53" endid="#n54"/>
-                  <harm staff="1" tstamp="1" place="above">Asus4/C♯</harm>
-                  <harm staff="1" tstamp="3" place="above">A7/C♯</harm>
+                  <harm staff="1" tstamp="1" place="above">A/C♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A7sus4/C♯</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">A13/C♯</harm>
                </measure>
@@ -232,8 +228,8 @@
 <verse n="1"><syl wordpos="t">nal</syl></verse></note>
 </layer></staff>
 <tie startid="#n59" endid="#n60"/>
-                  <harm staff="1" tstamp="1" place="above">Gmaj7</harm>
-                  <harm staff="1" tstamp="3" place="above">A7</harm>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
+                  <harm staff="1" tstamp="3" place="above">A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Gmaj7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">A7</harm>
                </measure>

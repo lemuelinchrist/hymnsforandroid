@@ -69,7 +69,8 @@
 <note xml:id="n17" pname="c" oct="4" dur="4">
 <verse n="1"><syl>I</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">F/A</harm>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
+                  <harm staff="1" tstamp="3" place="above">F/A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">F7/A</harm>
                </measure>
 <measure n="6"><staff n="1"><layer n="1">
@@ -139,8 +140,7 @@
 <note xml:id="n35" pname="f" oct="4" dur="2">
 <verse n="1"><syl eol="1">there.</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">F</harm>
-                  <harm staff="1" tstamp="3" place="above">F7/A</harm>
+                  <harm staff="1" tstamp="1" place="above">F/A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">F</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">F7/A</harm>
                </measure>
@@ -162,7 +162,7 @@
 <note xml:id="n41" pname="f" oct="4" dur="4">
 <verse n="1"><syl wordpos="t">where,</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">B♭</harm>
+                  <harm staff="1" tstamp="1" place="above">F/C</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">B♭maj7</harm>
                </measure>
 <measure n="12"><staff n="1"><layer n="1">
@@ -183,7 +183,7 @@
 <note xml:id="n47" pname="f" oct="4" dur="4">
 <verse n="1"><syl eol="1" wordpos="t">where.</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">F</harm>
+                  <harm staff="1" tstamp="1" place="above">F/A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">F</harm>
                </measure>
 <sb/>

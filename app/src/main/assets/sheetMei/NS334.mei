@@ -25,6 +25,7 @@
 <verse n="1"><syl wordpos="t">el,</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">F</harm>
+                  <harm staff="1" tstamp="3" place="above">F/A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">F</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Dm7</harm>
                </measure>
@@ -37,8 +38,7 @@
 <note xml:id="n9" pname="a" oct="4" dur="8">
 <verse n="1"><syl wordpos="m" con="d">nu</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Gsus4</harm>
-                  <harm staff="1" tstamp="3" place="above">G7</harm>
+                  <harm staff="1" tstamp="1" place="above">G7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">G9</harm>
                </measure>
@@ -90,7 +90,7 @@
 <note xml:id="n25" pname="d" oct="4" dur="8">
 <verse n="1"><syl wordpos="m" con="d">nu</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Gsus4</harm>
+                  <harm staff="1" tstamp="1" place="above">G7</harm>
                   <harm staff="1" tstamp="3" place="above">G7/B</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">G7/B</harm>
@@ -122,6 +122,7 @@
 <verse n="1"><syl>us,</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">F</harm>
+                  <harm staff="1" tstamp="3" place="above">F/A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Fmaj7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Dm7</harm>
                </measure>
@@ -134,8 +135,7 @@
 <note xml:id="n35" pname="a" oct="4" dur="8">
 <verse n="1"><syl>in</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Gsus4</harm>
-                  <harm staff="1" tstamp="3" place="above">G7</harm>
+                  <harm staff="1" tstamp="1" place="above">G7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">G9</harm>
                </measure>

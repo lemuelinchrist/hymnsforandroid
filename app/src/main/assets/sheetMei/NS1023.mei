@@ -56,7 +56,7 @@
 </beam>
 </layer></staff>
 <tie startid="#n11" endid="#n12"/>
-                  <harm staff="1" tstamp="1" place="above">Fmaj7</harm>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Fmaj7</harm>
                </measure>
 <measure n="4"><staff n="1"><layer n="1">
@@ -127,7 +127,7 @@
 <note xml:id="n37" pname="c" oct="4" dur="8">
 <verse n="1"><syl>for</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Fmaj7</harm>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Fmaj7</harm>
                </measure>
 <measure n="8"><staff n="1"><layer n="1">
@@ -156,7 +156,7 @@
 <note xml:id="n45" pname="c" oct="4" dur="8">
 <verse n="1"><syl>I</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Cmaj7</harm>
+                  <harm staff="1" tstamp="1" place="above">C</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Cmaj7</harm>
                </measure>
 <measure n="10"><staff n="1"><layer n="1">
@@ -223,7 +223,8 @@
 <verse n="1"><syl>“the</syl></verse></note>
 </beam>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">Fm</harm>
+               </measure>
 <measure n="14"><staff n="1"><layer n="1">
 <note xml:id="n67" pname="b" oct="4" dur="8">
 <verse n="1"><syl wordpos="i" con="d">kiss</syl></verse></note>

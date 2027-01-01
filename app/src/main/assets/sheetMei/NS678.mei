@@ -138,7 +138,6 @@
 <verse n="1"><syl eol="1">You.</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">Gm7</harm>
-                  <harm staff="1" tstamp="3" place="above">Gm7/F</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Gm7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Gm7/F</harm>
                </measure>
@@ -307,7 +306,7 @@
 <verse n="1"><syl wordpos="m" con="d">a</syl></verse></note>
 </tuplet>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">B♭maj7</harm>
+                  <harm staff="1" tstamp="1" place="above">B♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">B♭maj7</harm>
                </measure>
 <measure n="19"><staff n="1"><layer n="1">
@@ -324,8 +323,7 @@
 <note xml:id="n98" pname="b" oct="4" dur="4">
 <verse n="1"><syl>me</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Csus4/B♭</harm>
-                  <harm staff="1" tstamp="3" place="above">C7</harm>
+                  <harm staff="1" tstamp="1" place="above">C/B♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C7sus4/B♭</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">C13/B♭</harm>
                </measure>
@@ -389,8 +387,7 @@
 <note xml:id="n116" pname="b" oct="4" dur="4">
 <verse n="1"><syl>thus</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Csus4</harm>
-                  <harm staff="1" tstamp="3" place="above">C7</harm>
+                  <harm staff="1" tstamp="1" place="above">C</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">C13</harm>
                </measure>
@@ -433,7 +430,7 @@
 <verse n="1"><syl wordpos="i" con="d">na</syl></verse></note>
 </tuplet>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">B♭maj7</harm>
+                  <harm staff="1" tstamp="1" place="above">B♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">B♭maj7</harm>
                </measure>
 <measure n="27"><staff n="1"><layer n="1">
@@ -450,8 +447,7 @@
 <note xml:id="n132" pname="b" oct="4" dur="4">
 <verse n="1"><syl>me,</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Csus4/B♭</harm>
-                  <harm staff="1" tstamp="3" place="above">C7</harm>
+                  <harm staff="1" tstamp="1" place="above">C/B♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C7sus4/B♭</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">C13/B♭</harm>
                </measure>
@@ -519,8 +515,7 @@
 <verse n="1"><syl wordpos="t">y’s</syl></verse></note>
 </tuplet>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Csus4</harm>
-                  <harm staff="1" tstamp="3" place="above">C7</harm>
+                  <harm staff="1" tstamp="1" place="above">C</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">C13</harm>
                </measure>

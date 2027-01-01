@@ -111,8 +111,8 @@
 <measure n="8"><staff n="1"><layer n="1">
 <note xml:id="n28" pname="c" oct="4" dur="1"/>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Fsus4</harm>
-                  <harm staff="1" tstamp="3" place="above">F7/A</harm>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
+                  <harm staff="1" tstamp="3" place="above">F/A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">F7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">F7/A</harm>
                </measure>
@@ -204,8 +204,7 @@
 <note xml:id="n54" pname="c" oct="5" dur="4">
 <verse n="1"><syl wordpos="i" con="d">pre</syl></verse><verse n="2"><syl>⠀</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Fsus4</harm>
-                  <harm staff="1" tstamp="3" place="above">F7</harm>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">F7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">F7</harm>
                </measure>
@@ -238,7 +237,8 @@
 <note xml:id="n61" pname="a" oct="4" dur="4">
 <verse n="1"><syl wordpos="i" con="d">⠀</syl></verse><verse n="2"><syl wordpos="i" con="d">pre</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">F/A</harm>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
+                  <harm staff="1" tstamp="3" place="above">F/A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">F/A</harm>
                </measure>
 <measure n="18"><staff n="1"><layer n="1">
@@ -303,7 +303,7 @@
 </layer></staff>
 <slur startid="#n76" endid="#n77"/>
                   <harm staff="1" tstamp="1" place="above">Gm7/F</harm>
-                  <harm staff="1" tstamp="3" place="above">E♭maj7</harm>
+                  <harm staff="1" tstamp="3" place="above">E♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Gm7/F</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">E♭maj7</harm>
                </measure>
@@ -311,7 +311,7 @@
 <note xml:id="n78" pname="c" oct="5" dur="1">
 <verse n="1"><syl eol="1">fails.</syl></verse><verse n="2"><syl>⠀</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">F/A</harm>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">F/A</harm>
                </measure>
 <sb/>
@@ -322,7 +322,8 @@
 <note xml:id="n81" pname="c" oct="5" dur="4">
 <verse n="1"><syl wordpos="i" con="d">pre</syl></verse><verse n="2"><syl wordpos="m" con="d">⠀</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
+               </measure>
 <measure n="25"><staff n="1"><layer n="1">
 <note xml:id="n82" pname="b" oct="4" dur="2">
 <verse n="1"><syl wordpos="m" con="d">vails.</syl></verse><verse n="2"><syl wordpos="m" con="d">⠀</syl></verse></note>
@@ -397,8 +398,8 @@
 <note xml:id="n102" pname="c" oct="5" dur="4">
 <verse n="1"><syl wordpos="i" con="d">pre</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Fsus4</harm>
-                  <harm staff="1" tstamp="3" place="above">F7/A</harm>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
+                  <harm staff="1" tstamp="3" place="above">F/A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">F7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">F7/A</harm>
                </measure>

@@ -71,7 +71,7 @@
 <note xml:id="n21" pname="b" oct="3" dur="8">
 <verse n="1"><syl>His</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">C♯m7/B</harm>
+                  <harm staff="1" tstamp="1" place="above">C♯m7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C♯m7/B</harm>
                </measure>
 <measure n="6"><staff n="1"><layer n="1">
@@ -102,7 +102,7 @@
 <note xml:id="n31" pname="b" oct="3" dur="8">
 <verse n="1"><syl>And</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">E7/G♯</harm>
+                  <harm staff="1" tstamp="1" place="above">E/G♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">E7/G♯</harm>
                </measure>
 <measure n="8"><staff n="1"><layer n="1">
@@ -124,7 +124,7 @@
 </layer></staff>
 <tie startid="#n35" endid="#n36"/>
 <tie startid="#n38" endid="#n39"/>
-                  <harm staff="1" tstamp="1" place="above">Amaj7</harm>
+                  <harm staff="1" tstamp="1" place="above">A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Amaj7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">F♯m7</harm>
                </measure>
@@ -135,8 +135,8 @@
 <note xml:id="n41" pname="b" oct="3" dur="8">
 <verse n="1"><syl wordpos="i" con="d">For</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Bsus4</harm>
-                  <harm staff="1" tstamp="3" place="above">B7/D♯</harm>
+                  <harm staff="1" tstamp="1" place="above">B</harm>
+                  <harm staff="1" tstamp="3" place="above">B/D♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">B7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">B7/D♯</harm>
                </measure>
@@ -200,7 +200,7 @@
 <note xml:id="n61" pname="b" oct="3" dur="8">
 <verse n="1"><syl>But</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">C♯m7/B</harm>
+                  <harm staff="1" tstamp="1" place="above">C♯m7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C♯m7/B</harm>
                </measure>
 <measure n="14"><staff n="1"><layer n="1">
@@ -231,7 +231,7 @@
 <note xml:id="n71" pname="b" oct="3" dur="8">
 <verse n="1"><syl wordpos="i" con="d">Ex</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">E7/G♯</harm>
+                  <harm staff="1" tstamp="1" place="above">E/G♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">E7/G♯</harm>
                </measure>
 <measure n="16"><staff n="1"><layer n="1">
@@ -253,7 +253,7 @@
 </layer></staff>
 <tie startid="#n75" endid="#n76"/>
 <tie startid="#n78" endid="#n79"/>
-                  <harm staff="1" tstamp="1" place="above">Amaj7</harm>
+                  <harm staff="1" tstamp="1" place="above">A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Amaj7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">F♯m7</harm>
                </measure>
@@ -272,8 +272,7 @@
 </layer></staff>
 <dir startid="#n80" place="above" staff="1"><rend rend="box" fontweight="bold">Chorus</rend></dir>
 <slur startid="#n82" endid="#n83"/>
-                  <harm staff="1" tstamp="1" place="above">Bsus4</harm>
-                  <harm staff="1" tstamp="3" place="above">B7</harm>
+                  <harm staff="1" tstamp="1" place="above">B</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">B7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">B7</harm>
                </measure>
@@ -323,7 +322,8 @@
 </beam>
 </layer></staff>
 <slur startid="#n94" endid="#n95"/>
-                  <harm staff="1" tstamp="1" place="above">B/D♯</harm>
+                  <harm staff="1" tstamp="1" place="above">B</harm>
+                  <harm staff="1" tstamp="3" place="above">B/D♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">B/D♯</harm>
                </measure>
 <measure n="22"><staff n="1"><layer n="1">
@@ -356,6 +356,7 @@
 </layer></staff>
 <tie startid="#n102" endid="#n103"/>
                   <harm staff="1" tstamp="1" place="above">A</harm>
+                  <harm staff="1" tstamp="3" place="above">A/C♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">F♯m7</harm>
                </measure>
@@ -373,8 +374,7 @@
 </beam>
 </layer></staff>
 <slur startid="#n106" endid="#n107"/>
-                  <harm staff="1" tstamp="1" place="above">Bsus4</harm>
-                  <harm staff="1" tstamp="3" place="above">B7</harm>
+                  <harm staff="1" tstamp="1" place="above">B</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">B7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">B7</harm>
                </measure>
@@ -424,7 +424,8 @@
 </beam>
 </layer></staff>
 <slur startid="#n118" endid="#n119"/>
-                  <harm staff="1" tstamp="1" place="above">B/D♯</harm>
+                  <harm staff="1" tstamp="1" place="above">B</harm>
+                  <harm staff="1" tstamp="3" place="above">B/D♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">B/D♯</harm>
                </measure>
 <measure n="30"><staff n="1"><layer n="1">
@@ -476,8 +477,7 @@
 </beam>
 </layer></staff>
 <slur startid="#n132" endid="#n133"/>
-                  <harm staff="1" tstamp="1" place="above">Bsus4</harm>
-                  <harm staff="1" tstamp="3" place="above">B7</harm>
+                  <harm staff="1" tstamp="1" place="above">B</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">B7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">B7</harm>
                </measure>

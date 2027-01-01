@@ -33,7 +33,7 @@
 <note xml:id="n8" pname="g" oct="4" dur="4">
 <verse n="1"><syl>For</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">C</harm>
+                  <harm staff="1" tstamp="1" place="above">C/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Cmaj7</harm>
                </measure>
 <measure n="4"><staff n="1"><layer n="1">
@@ -58,8 +58,8 @@
 <verse n="1"><syl>of</syl></verse></note>
 </beam>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Gsus4</harm>
-                  <harm staff="1" tstamp="3" place="above">G7/B</harm>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
+                  <harm staff="1" tstamp="3" place="above">G/B</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">G7/B</harm>
                </measure>
@@ -92,7 +92,7 @@
 <note xml:id="n22" pname="e" oct="4" dur="2" dots="1">
 <verse n="1"><syl wordpos="t">it,</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">C</harm>
+                  <harm staff="1" tstamp="1" place="above">C/G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Cmaj7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">A7/C♯</harm>
                </measure>
@@ -445,7 +445,7 @@
 <verse n="1"><syl>But</syl></verse></note>
 </layer></staff>
 <slur startid="#n116" endid="#n117"/>
-                  <harm staff="1" tstamp="1" place="above">C</harm>
+                  <harm staff="1" tstamp="1" place="above">C/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Cmaj7</harm>
                </measure>
 <measure n="30"><staff n="1"><layer n="1">
@@ -466,8 +466,8 @@
 <verse n="1"><syl>through</syl></verse></note>
 </beam>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Gsus4</harm>
-                  <harm staff="1" tstamp="3" place="above">G7/B</harm>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
+                  <harm staff="1" tstamp="3" place="above">G/B</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">G7/B</harm>
                </measure>
@@ -502,7 +502,7 @@
 <rest xml:id="r134" dur="2"/>
 </layer></staff>
 <slur startid="#n132" endid="#n133"/>
-                  <harm staff="1" tstamp="1" place="above">C</harm>
+                  <harm staff="1" tstamp="1" place="above">C/G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Cmaj7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">A7/C♯</harm>
                </measure>

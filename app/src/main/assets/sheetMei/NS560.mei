@@ -85,7 +85,8 @@
 <note xml:id="n24" pname="c" oct="4" dur="4">
 <verse n="1"><syl>say</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
+               </measure>
 <measure n="8"><staff n="1"><layer n="1">
 <note xml:id="n25" pname="d" oct="4" dur="1">
 <verse n="1"><syl eol="1">“Lord!”</syl></verse></note>
@@ -159,7 +160,8 @@
 <note xml:id="n47" pname="a" oct="4" dur="4">
 <verse n="1"><syl>is</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
+               </measure>
 <measure n="14"><staff n="1"><layer n="1">
 <note xml:id="n48" pname="a" oct="4" dur="8">
 <verse n="1"><syl wordpos="i" con="d">noth</syl></verse></note>
@@ -234,7 +236,8 @@
 <note xml:id="n71" pname="b" oct="4" dur="4">
 <verse n="1"><syl>the</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">E♭</harm>
+               </measure>
 <measure n="20"><staff n="1"><layer n="1">
 <note xml:id="n72" pname="b" oct="4" dur="4">
 <verse n="1"><syl wordpos="i" con="d">ver</syl></verse></note>
@@ -266,6 +269,7 @@
 <verse n="1"><syl>“Lord</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">B♭</harm>
+                  <harm staff="1" tstamp="3" place="above">B♭/D</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">B♭maj7</harm>
                </measure>
 <measure n="23"><staff n="1"><layer n="1">
@@ -274,8 +278,7 @@
 <note xml:id="n82" pname="c" oct="5" dur="2" dots="1">
 <verse n="1"><syl eol="1" wordpos="t">sus!”</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">B♭/C</harm>
-                  <harm staff="1" tstamp="3" place="above">C</harm>
+                  <harm staff="1" tstamp="1" place="above">C</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">B♭/C</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">C</harm>
                </measure>
@@ -292,7 +295,6 @@
 </layer></staff>
 <tie startid="#n87" endid="#n88"/>
                   <harm staff="1" tstamp="1" place="above">C7</harm>
-                  <harm staff="1" tstamp="3" place="above">C7/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C9</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">C7/E</harm>
                </measure>

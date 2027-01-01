@@ -50,6 +50,7 @@
 <verse n="1"><syl wordpos="i" con="d">a</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">B♭</harm>
+                  <harm staff="1" tstamp="3" place="above">B♭/D</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">B♭</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Gm7</harm>
                </measure>
@@ -115,6 +116,7 @@
 <verse n="1"><syl wordpos="i" con="d">be</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">B♭</harm>
+                  <harm staff="1" tstamp="3" place="above">B♭/D</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">B♭maj7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Gm7</harm>
                </measure>
@@ -202,7 +204,7 @@
 <verse n="1"><syl eol="1" wordpos="t">thing.</syl></verse></note>
 </layer></staff>
 <tie startid="#n54" endid="#n55"/>
-                  <harm staff="1" tstamp="1" place="above">Csus4</harm>
+                  <harm staff="1" tstamp="1" place="above">C7</harm>
                   <harm staff="1" tstamp="3" place="above">C7/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">C7/E</harm>
@@ -253,6 +255,7 @@
 <verse n="1"><syl wordpos="t">sus,</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">B♭</harm>
+                  <harm staff="1" tstamp="3" place="above">B♭/D</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">B♭</harm>
                </measure>
 <measure n="16"><staff n="1"><layer n="1">
@@ -269,8 +272,7 @@
 <verse n="1"><syl>and</syl></verse></note>
 </layer></staff>
 <tie startid="#n73" endid="#n74"/>
-                  <harm staff="1" tstamp="1" place="above">F/C</harm>
-                  <harm staff="1" tstamp="3" place="above">C7</harm>
+                  <harm staff="1" tstamp="1" place="above">C7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">F/C</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">C13</harm>
                </measure>

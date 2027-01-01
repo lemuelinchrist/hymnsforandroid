@@ -19,7 +19,7 @@
 <note xml:id="n5" pname="b" oct="4" dur="8">
 <verse n="1"><syl>in</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="3" place="above">C/E</harm>
+                  <harm staff="1" tstamp="3" place="above">C</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">C/E</harm>
                </measure>
 <measure n="2"><staff n="1"><layer n="1">
@@ -44,7 +44,7 @@
 <tie startid="#n9" endid="#n10"/>
 <slur startid="#n8" endid="#n10"/>
                   <harm staff="1" tstamp="1" place="above">B♭</harm>
-                  <harm staff="1" tstamp="4" place="above">C7</harm>
+                  <harm staff="1" tstamp="4" place="above">C</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">B♭</harm>
                   <harm staff="1" tstamp="4" place="above" type="hard">C7</harm>
                </measure>
@@ -94,7 +94,7 @@
 <tie startid="#n21" endid="#n22"/>
 <slur startid="#n20" endid="#n22"/>
                   <harm staff="1" tstamp="1" place="above">B♭</harm>
-                  <harm staff="1" tstamp="4" place="above">C7</harm>
+                  <harm staff="1" tstamp="4" place="above">C</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">B♭</harm>
                   <harm staff="1" tstamp="4" place="above" type="hard">C7</harm>
                </measure>
@@ -146,7 +146,7 @@
 <tie startid="#n33" endid="#n34"/>
 <slur startid="#n32" endid="#n34"/>
                   <harm staff="1" tstamp="1" place="above">B♭</harm>
-                  <harm staff="1" tstamp="4" place="above">C7</harm>
+                  <harm staff="1" tstamp="4" place="above">C</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">B♭maj7</harm>
                   <harm staff="1" tstamp="4" place="above" type="hard">C7</harm>
                </measure>
@@ -196,7 +196,7 @@
 <tie startid="#n45" endid="#n46"/>
 <slur startid="#n44" endid="#n46"/>
                   <harm staff="1" tstamp="1" place="above">B♭</harm>
-                  <harm staff="1" tstamp="4" place="above">C7</harm>
+                  <harm staff="1" tstamp="4" place="above">C</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">B♭maj7</harm>
                   <harm staff="1" tstamp="4" place="above" type="hard">C7</harm>
                </measure>
@@ -222,8 +222,8 @@
 <verse n="1"><syl wordpos="t">sing,</syl></verse></note>
 </layer></staff>
 <dir startid="#r49" place="above" staff="1"><rend rend="box" fontweight="bold">Chorus</rend></dir>
-                  <harm staff="1" tstamp="1" place="above">Csus4</harm>
-                  <harm staff="1" tstamp="3" place="above">C7/E</harm>
+                  <harm staff="1" tstamp="1" place="above">C</harm>
+                  <harm staff="1" tstamp="3" place="above">C/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">C7/E</harm>
                </measure>
@@ -266,7 +266,7 @@
 </layer></staff>
 <tie startid="#n65" endid="#n66"/>
                   <harm staff="1" tstamp="1" place="above">C/E</harm>
-                  <harm staff="1" tstamp="3" place="above">C7</harm>
+                  <harm staff="1" tstamp="3" place="above">C</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C/E</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">C7</harm>
                </measure>
@@ -291,7 +291,7 @@
 <verse n="1"><syl wordpos="t">ing,</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">C/E</harm>
-                  <harm staff="1" tstamp="3" place="above">C7</harm>
+                  <harm staff="1" tstamp="3" place="above">C</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C/E</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">C7</harm>
                </measure>
@@ -309,6 +309,7 @@
 <verse n="1"><syl eol="1" wordpos="t">gling</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">F</harm>
+                  <harm staff="1" tstamp="3" place="above">F/A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">F</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">D7/F♯</harm>
                </measure>

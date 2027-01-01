@@ -72,7 +72,6 @@
 </layer></staff>
 <tie startid="#n18" endid="#n19"/>
                   <harm staff="1" tstamp="1" place="above">Gm7</harm>
-                  <harm staff="1" tstamp="3" place="above">Gm7/F</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Gm7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Gm7/F</harm>
                </measure>
@@ -98,7 +97,6 @@
 </layer></staff>
 <tie startid="#n24" endid="#n25"/>
                   <harm staff="1" tstamp="1" place="above">Gm7</harm>
-                  <harm staff="1" tstamp="3" place="above">Gm7/F</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Gm7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Gm7/F</harm>
                </measure>
@@ -179,7 +177,6 @@
 </layer></staff>
 <tie startid="#n47" endid="#n48"/>
                   <harm staff="1" tstamp="1" place="above">Gm7</harm>
-                  <harm staff="1" tstamp="3" place="above">Gm7/F</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Gm7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Gm7/F</harm>
                </measure>
@@ -205,7 +202,6 @@
 </layer></staff>
 <tie startid="#n53" endid="#n54"/>
                   <harm staff="1" tstamp="1" place="above">Gm7</harm>
-                  <harm staff="1" tstamp="3" place="above">Gm7/F</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Gm7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Gm7/F</harm>
                </measure>
@@ -281,7 +277,8 @@
 <note xml:id="n77" pname="c" oct="5" dur="4">
 <verse n="1"><syl>I</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
+               </measure>
 <measure n="22"><staff n="1"><layer n="1">
 <note xml:id="n78" pname="d" oct="5" dur="4" dots="1">
 <verse n="1"><syl wordpos="i" con="d">o</syl></verse></note>
@@ -309,7 +306,7 @@
 </layer></staff>
 <slur startid="#n84" endid="#n85"/>
 <tie startid="#n86" endid="#n87"/>
-                  <harm staff="1" tstamp="1" place="above">Csus4</harm>
+                  <harm staff="1" tstamp="1" place="above">C7</harm>
                   <harm staff="1" tstamp="3" place="above">C7/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">C7/E</harm>

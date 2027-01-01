@@ -33,7 +33,7 @@
 </layer></staff>
 <slur startid="#n4" endid="#n5"/>
 <tie startid="#n8" endid="#n9"/>
-                  <harm staff="1" tstamp="4" place="above">A7</harm>
+                  <harm staff="1" tstamp="4" place="above">A</harm>
                   <harm staff="1" tstamp="7" place="above">D</harm>
                   <harm staff="1" tstamp="4" place="above" type="hard">A7</harm>
                   <harm staff="1" tstamp="7" place="above" type="hard">D</harm>
@@ -56,7 +56,7 @@
 </layer></staff>
 <slur startid="#n11" endid="#n12"/>
 <tie startid="#n14" endid="#n15"/>
-                  <harm staff="1" tstamp="4" place="above">A7</harm>
+                  <harm staff="1" tstamp="4" place="above">A</harm>
                   <harm staff="1" tstamp="7" place="above">D</harm>
                   <harm staff="1" tstamp="4" place="above" type="hard">A7</harm>
                   <harm staff="1" tstamp="7" place="above" type="hard">D</harm>
@@ -81,7 +81,7 @@
 </layer></staff>
 <slur startid="#n19" endid="#n20"/>
 <tie startid="#n23" endid="#n24"/>
-                  <harm staff="1" tstamp="4" place="above">A7</harm>
+                  <harm staff="1" tstamp="4" place="above">A</harm>
                   <harm staff="1" tstamp="7" place="above">D</harm>
                   <harm staff="1" tstamp="4" place="above" type="hard">A7</harm>
                   <harm staff="1" tstamp="7" place="above" type="hard">D</harm>
@@ -104,7 +104,7 @@
 </layer></staff>
 <slur startid="#n26" endid="#n27"/>
 <tie startid="#n29" endid="#n30"/>
-                  <harm staff="1" tstamp="4" place="above">A7</harm>
+                  <harm staff="1" tstamp="4" place="above">A</harm>
                   <harm staff="1" tstamp="7" place="above">D</harm>
                   <harm staff="1" tstamp="4" place="above" type="hard">A7</harm>
                   <harm staff="1" tstamp="7" place="above" type="hard">D</harm>
@@ -308,7 +308,7 @@
 <note xml:id="n85" pname="g" oct="4" dur="4">
 <verse n="1"><syl>The</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Asus4</harm>
+                  <harm staff="1" tstamp="1" place="above">A7</harm>
                   <harm staff="1" tstamp="3" place="above">A7/C♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">A7/C♯</harm>
@@ -381,14 +381,15 @@
 <note xml:id="n99" pname="g" oct="4" dur="4">
 <verse n="1"><syl>The</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">D</harm>
+               </measure>
 <measure n="29"><staff n="1"><layer n="1">
 <note xml:id="n100" pname="f" oct="4" dur="2" dots="1">
 <verse n="1"><syl>Lord</syl></verse></note>
 <note xml:id="n101" pname="d" oct="4" dur="4">
 <verse n="1"><syl>be</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">D7/F♯</harm>
+                  <harm staff="1" tstamp="1" place="above">D/F♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D7/F♯</harm>
                </measure>
 <measure n="30"><staff n="1"><layer n="1">
@@ -452,7 +453,8 @@
 <verse n="1"><label>3.</label><syl>The</syl></verse></note>
 </layer></staff>
 <tie startid="#n112" endid="#n113"/>
-                  <harm staff="1" tstamp="1" place="above">D/F♯</harm>
+                  <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="7" place="above">D/F♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D7/F♯</harm>
                </measure>
 <measure n="37"><staff n="1"><layer n="1">
@@ -493,7 +495,7 @@
 <slur startid="#n124" endid="#n125"/>
 <tie startid="#n128" endid="#n129"/>
                   <harm staff="1" tstamp="1" place="above">D</harm>
-                  <harm staff="1" tstamp="7" place="above">A7</harm>
+                  <harm staff="1" tstamp="7" place="above">A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Dadd9</harm>
                   <harm staff="1" tstamp="7" place="above" type="hard">A7</harm>
                </measure>
@@ -538,7 +540,7 @@
 <slur startid="#n139" endid="#n140"/>
 <tie startid="#n143" endid="#n144"/>
                   <harm staff="1" tstamp="1" place="above">D</harm>
-                  <harm staff="1" tstamp="7" place="above">A7</harm>
+                  <harm staff="1" tstamp="7" place="above">A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Dadd9</harm>
                   <harm staff="1" tstamp="7" place="above" type="hard">A7</harm>
                </measure>
@@ -582,7 +584,7 @@
 <slur startid="#n154" endid="#n155"/>
 <tie startid="#n158" endid="#n159"/>
                   <harm staff="1" tstamp="1" place="above">D</harm>
-                  <harm staff="1" tstamp="7" place="above">A7</harm>
+                  <harm staff="1" tstamp="7" place="above">A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Dadd9</harm>
                   <harm staff="1" tstamp="7" place="above" type="hard">A7</harm>
                </measure>
@@ -627,7 +629,7 @@
 <slur startid="#n169" endid="#n170"/>
 <tie startid="#n173" endid="#n174"/>
                   <harm staff="1" tstamp="1" place="above">D</harm>
-                  <harm staff="1" tstamp="7" place="above">A7</harm>
+                  <harm staff="1" tstamp="7" place="above">A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Dadd9</harm>
                   <harm staff="1" tstamp="7" place="above" type="hard">A7</harm>
                </measure>
@@ -652,7 +654,7 @@
 <slur startid="#n178" endid="#n179"/>
 <tie startid="#n182" endid="#n183"/>
                   <harm staff="1" tstamp="1" place="above">D</harm>
-                  <harm staff="1" tstamp="4" place="above">A7</harm>
+                  <harm staff="1" tstamp="4" place="above">A</harm>
                   <harm staff="1" tstamp="7" place="above">D</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D</harm>
                   <harm staff="1" tstamp="4" place="above" type="hard">A7</harm>
@@ -676,7 +678,7 @@
 </layer></staff>
 <slur startid="#n185" endid="#n186"/>
 <tie startid="#n188" endid="#n189"/>
-                  <harm staff="1" tstamp="4" place="above">A7</harm>
+                  <harm staff="1" tstamp="4" place="above">A</harm>
                   <harm staff="1" tstamp="7" place="above">D</harm>
                   <harm staff="1" tstamp="4" place="above" type="hard">A7</harm>
                   <harm staff="1" tstamp="7" place="above" type="hard">D</harm>
@@ -701,7 +703,7 @@
 </layer></staff>
 <slur startid="#n193" endid="#n194"/>
 <tie startid="#n197" endid="#n198"/>
-                  <harm staff="1" tstamp="4" place="above">A7</harm>
+                  <harm staff="1" tstamp="4" place="above">A</harm>
                   <harm staff="1" tstamp="7" place="above">D</harm>
                   <harm staff="1" tstamp="4" place="above" type="hard">A7</harm>
                   <harm staff="1" tstamp="7" place="above" type="hard">D</harm>
@@ -726,7 +728,7 @@
 <slur startid="#n200" endid="#n201"/>
 <tie startid="#n203" endid="#n204"/>
                   <harm staff="1" tstamp="1" place="above">D</harm>
-                  <harm staff="1" tstamp="4" place="above">A7</harm>
+                  <harm staff="1" tstamp="4" place="above">A</harm>
                   <harm staff="1" tstamp="7" place="above">D</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D</harm>
                   <harm staff="1" tstamp="4" place="above" type="hard">A7</harm>
@@ -850,7 +852,7 @@
 <verse n="1"><syl>with</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">Bm7</harm>
-                  <harm staff="1" tstamp="7" place="above">A7</harm>
+                  <harm staff="1" tstamp="7" place="above">A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Bm7</harm>
                   <harm staff="1" tstamp="7" place="above" type="hard">A7</harm>
                </measure>

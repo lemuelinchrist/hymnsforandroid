@@ -122,8 +122,8 @@
 <verse n="1"><syl>it</syl></verse></note>
 </beam>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Csus4</harm>
-                  <harm staff="1" tstamp="3" place="above">C7/E</harm>
+                  <harm staff="1" tstamp="1" place="above">C</harm>
+                  <harm staff="1" tstamp="3" place="above">C/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">C7/E</harm>
                </measure>
@@ -224,7 +224,7 @@
 <note xml:id="n51" pname="a" oct="4" dur="4">
 <verse n="1"><syl>which</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">F</harm>
+                  <harm staff="1" tstamp="1" place="above">F/A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Fmaj7</harm>
                </measure>
 <measure n="19"><staff n="1"><layer n="1">
@@ -326,7 +326,7 @@
 </beam>
 </layer></staff>
 <slur startid="#n74" endid="#n75"/>
-                  <harm staff="1" tstamp="1" place="above">Csus4</harm>
+                  <harm staff="1" tstamp="1" place="above">C7</harm>
                   <harm staff="1" tstamp="3" place="above">C7/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">C7/E</harm>

@@ -185,8 +185,7 @@
 <verse n="1"><syl eol="1" wordpos="t">tion;</syl></verse></note>
 </layer></staff>
 <slur startid="#n52" endid="#n53"/>
-                  <harm staff="1" tstamp="1" place="above">D♭/E♭</harm>
-                  <harm staff="1" tstamp="3" place="above">E♭7</harm>
+                  <harm staff="1" tstamp="1" place="above">E♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D♭/E♭</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">E♭7</harm>
                </measure>
@@ -250,7 +249,7 @@
 <note xml:id="n71" pname="c" oct="5" dur="2">
 <verse n="1"><syl eol="1" wordpos="t">sel,</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">D♭maj7</harm>
+                  <harm staff="1" tstamp="1" place="above">D♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D♭maj7</harm>
                </measure>
 <measure n="21"><staff n="1"><layer n="1">
@@ -334,7 +333,8 @@
 </layer></staff>
 <slur startid="#n91" endid="#n92"/>
 <tie startid="#n94" endid="#n95"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">A♭</harm>
+               </measure>
 <measure n="27"><staff n="1"><layer n="1">
 <note xml:id="n95" pname="e" oct="5" dur="2"/>
 <note xml:id="n96" pname="c" oct="5" dur="2">

@@ -22,7 +22,7 @@
 <note xml:id="n5" pname="a" oct="4" dur="1">
 <verse n="1"><syl>live,</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">F</harm>
+                  <harm staff="1" tstamp="1" place="above">F/A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Fmaj7</harm>
                </measure>
 <measure n="3"><staff n="1"><layer n="1">
@@ -60,7 +60,8 @@
 <note xml:id="n16" pname="a" oct="4" dur="4">
 <verse n="1"><syl>I</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">Dm7</harm>
+               </measure>
 <measure n="6"><staff n="1"><layer n="1">
 <note xml:id="n17" pname="b" oct="4" dur="1">
 <verse n="1"><syl>live,</syl></verse></note>
@@ -170,7 +171,8 @@
 <verse n="1"><syl eol="1">Me,</syl></verse></note>
 </layer></staff>
 <tie startid="#n46" endid="#n47"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">B♭</harm>
+               </measure>
 <measure n="14"><staff n="1"><layer n="1">
 <note xml:id="n47" pname="a" oct="4" dur="4"/>
 <note xml:id="n48" pname="a" oct="4" dur="4">

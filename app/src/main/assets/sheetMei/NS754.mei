@@ -47,7 +47,8 @@
 <note xml:id="n13" pname="d" oct="4" dur="1">
 <verse n="1"><syl eol="1">couch,</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">G/B</harm>
+               </measure>
 <sb/>
 <measure n="5"><staff n="1"><layer n="1">
 <note xml:id="n14" pname="f" oct="4" dur="4">
@@ -150,6 +151,7 @@
 <verse n="1"><syl wordpos="t">ing,</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">G</harm>
+                  <harm staff="1" tstamp="3" place="above">G/B</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Gmaj7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Em7</harm>
                </measure>
@@ -196,6 +198,7 @@
 </layer></staff>
 <dir startid="#n50" place="above" staff="1"><rend rend="box" fontweight="bold">Chorus</rend></dir>
                   <harm staff="1" tstamp="1" place="above">G</harm>
+                  <harm staff="1" tstamp="3" place="above">G/B</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Gmaj7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Em7</harm>
                </measure>
@@ -225,7 +228,7 @@
 <note xml:id="n60" pname="a" oct="4" dur="1">
 <verse n="1"><syl eol="1">Christ,</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="1" place="above">D/F♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Dmaj7</harm>
                </measure>
 <sb/>

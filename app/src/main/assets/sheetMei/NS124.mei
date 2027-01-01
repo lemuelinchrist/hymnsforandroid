@@ -114,7 +114,8 @@
 <verse n="1"><syl>with</syl></verse></note>
 </beam>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
+               </measure>
 <measure n="8"><staff n="1"><layer n="1">
 <note xml:id="n34" pname="a" oct="4" dur="4">
 <verse n="1"><syl>all</syl></verse></note>

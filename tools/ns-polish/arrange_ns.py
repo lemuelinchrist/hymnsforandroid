@@ -682,170 +682,25 @@ def draft_hard(sheet: Sheet, orig_bars: list[list[tuple[float, str]]]) -> list[l
 
 # ------------------------------------------------------------------ Medium deriver
 
-MED_QUAL_MAP = {
-    'm9': 'm7',
-    'maj9': 'maj7',
-    '9': '7',
-    '11': 'sus4',
-    'm11': 'm7',
-    '13': '7',
-    '7sus4': 'sus4',
-    'add9': '',
-    'm7♭5': 'm',
-    'm6': 'm',
-    '6': '',
-}
-
-
-def is_diatonic(chord: Chord, sheet: Sheet) -> bool:
-    rel = (chord.root - sheet.tonic) % 12
-    qm = is_minor_qual(chord.qual)
-    if sheet.minor:
-        return (rel in (0, 5) and qm) or (rel in (3, 7, 8, 10) and not qm) or (rel == 2 and chord.qual in ('°', 'm7♭5'))
-    return (rel in (0, 5, 7) and not qm) or (rel in (2, 4, 9) and qm)
-
-
-def simplify_qual_for_medium(c: Chord, orig_c: Chord | None, bar: Bar | None = None, t0: float = 1.0, t1: float = 5.0) -> Chord:
-    if orig_c and orig_c.root == c.root and orig_c.qual == c.qual:
-        return c
-    if c.qual == 'maj7' and bar is not None:
-        # Keep maj7 in Medium only if melody actually sings the major 7th; otherwise keep clean triad
-        notes_pcs = {e.pc for e, _ in span_notes(bar, t0, t1)}
-        if (c.root + 11) % 12 not in notes_pcs:
-            return Chord(c.root, '', c.bass)
-    if c.qual in MED_QUAL_MAP:
-        if c.qual == 'm7♭5' and orig_c and orig_c.root == (c.root + 3) % 12:
-            return Chord(orig_c.root, 'm', c.bass if c.bass != c.root else None)
-        return Chord(c.root, MED_QUAL_MAP[c.qual], c.bass)
-    return c
-
 
 def derive_medium(
     sheet: Sheet,
     orig_bars: list[list[tuple[float, str]]],
-    hard_bars: list[list[tuple[float, str]]],
+    hard_bars: list[list[tuple[float, str]]] | None = None,
 ) -> list[list[tuple[float, str]]]:
-    """Derive clean Medium chords from (Original, Hard).
+    """Derive toned-down Medium chords strictly from the original chords.
 
-    Keeps original harmonic skeleton + Hard's clash fixes, hold-breakers, warm 7ths, and
-    gentle diatonic bass walks, while filtering out Hard's aggressive secondary dominants,
-    modal interchange (major<->minor flips like IV->iv or i->V7/iv), chromatic walks,
-    weak-beat passing chords, and 9th/11th/13th/6th/add9 colors.
+    Sticks to the original chord skeleton (never invents new chord roots or adds maj7/sus4/7),
+    while adding Pachelbel descending bass lines, smooth 1st/2nd triad inversions and bass walks,
+    same-chord inversion hold-breakers, and warm minor 7ths (m -> m7) where they fit the melody.
     """
-    n = len(sheet.bars)
-    out: list[list[tuple[float, str]]] = [[] for _ in range(n)]
-
-    for i, b in enumerate(sheet.bars):
-        ocs = [(t, parse_chord(txt), txt) for t, txt in orig_bars[i]]
-        hcs = [(t, parse_chord(txt), txt) for t, txt in hard_bars[i]]
-        if not hcs:
-            continue
-
-        orig_roots = {c.root for _, c, _ in ocs if c}
-        orig_chords = [c for _, c, _ in ocs if c]
-        orig_by_root = {c.root: c for _, c, _ in ocs if c}
-        t_end = 1.0 + b.length
-
-        kept: list[tuple[float, Chord]] = []
-        dropped_late = False
-        for idx, (t, hc, htxt) in enumerate(hcs):
-            if hc is None:
-                continue
-            seg_end = hcs[idx + 1][0] if idx + 1 < len(hcs) else t_end
-
-            orig_match = None
-            for ot, oc, _ in ocs:
-                if oc and abs(ot - t) < 0.5:
-                    orig_match = oc
-                    break
-
-            # Drop weak-beat (beat 4 in 4/4) added passing chords not in original
-            if b.count == 4 and t >= 3.9 and not orig_match:
-                dropped_late = True
-                continue
-
-            # Check if Hard flipped the mode on an original root (e.g., IV -> iv Dbm/Ab, i -> E7/G#, C -> Cm6)
-            same_root_orig = orig_by_root.get(hc.root)
-            mode_flip = (
-                same_root_orig is not None
-                and not orig_match
-                and (is_minor_qual(same_root_orig.qual) != is_minor_qual(hc.qual))
-            )
-            if mode_flip:
-                dropped_late = True
-                continue
-
-            new_root = (hc.root not in orig_roots) if orig_roots else (idx > 0 and not is_diatonic(hc, sheet))
-
-            if new_root and not orig_match:
-                # Allow beat-1 clash fix (e.g. B7 replacing Am over D#, Bm7/A replacing D/A, Db/Ab -> Ab)
-                fixes_clash = False
-                if abs(t - 1.0) < 0.05 and orig_chords:
-                    old_sc = melody_clash_score(b, 1.0, seg_end, orig_chords[0])
-                    new_sc = melody_clash_score(b, 1.0, seg_end, hc)
-                    if old_sc >= 1.2 and new_sc + 0.6 < old_sc:
-                        fixes_clash = True
-                # Allow gentle diatonic V/7 walk (I -> V/7 -> vi) on mid-bar
-                is_gentle_v7_walk = (
-                    not sheet.minor
-                    and idx > 0
-                    and (hc.root - sheet.tonic) % 12 == 7
-                    and hc.bass == scale_pc(sheet, 11)
-                    and hc.qual == ''
-                )
-                # Allow IV/1 plagal pedal on penultimate bar (Medium gets IV/1, Hard gets IV/1 -> iv/1)
-                is_plagal_iv = (
-                    not sheet.minor
-                    and i == n - 2
-                    and (hc.root - sheet.tonic) % 12 == 5
-                    and hc.bass == sheet.tonic
-                    and not is_minor_qual(hc.qual)
-                )
-                if fixes_clash or is_gentle_v7_walk or is_plagal_iv:
-                    kept.append((t, simplify_qual_for_medium(hc, orig_match, b, t, seg_end)))
-                else:
-                    dropped_late = True
-                    continue
-            else:
-                # If Hard flipped mode ON beat 1 (e.g., E7/G# on beat 3 of Em bar was caught above,
-                # or Em -> E7/G# at beat 1), revert to original quality if not fixing a clash
-                # (a bar that itself goes from major to minor on one root has both: the original chord at this beat counts)
-                mc = simplify_qual_for_medium(hc, orig_match, b, t, seg_end)
-                if orig_match is not None and orig_match.root == hc.root:
-                    same_root_orig = orig_match
-                if same_root_orig and is_minor_qual(same_root_orig.qual) != is_minor_qual(mc.qual):
-                    if melody_clash_score(b, t, seg_end, same_root_orig) < 1.2:
-                        mc = same_root_orig
-                # Drop aggressive 3rd-inversion dominants (V7/b7 like B7/A) or V7/5 (B7/F#) not in original
-                if mc.bass is not None and not (orig_match and orig_match.bass == mc.bass):
-                    bass_iv = (mc.bass - mc.root) % 12
-                    if mc.qual == '7' and bass_iv in (7, 10):
-                        mc = Chord(mc.root, mc.qual, None)
-                    # Also strip Hard's secondary-dominant 7th on I/3 if original was plain I (e.g. F -> F/A in Medium, F7/A in Hard)
-                    if not sheet.minor and (mc.root - sheet.tonic) % 12 == 0 and mc.qual == '7' and same_root_orig and same_root_orig.qual == '':
-                        mc = Chord(mc.root, '', mc.bass)
-                kept.append((t, mc))
-
-        # If we kept a sus4 on beat 1 and dropped Hard's beat-3 chord (e.g., NS11 bar 8 Eb7sus4 F7sus4),
-        # resolve the sus4 cleanly to the plain triad on mid_beat!
-        if dropped_late and len(kept) == 1 and kept[0][1].qual == 'sus4' and b.mid_beat:
-            c0 = kept[0][1]
-            kept.append((b.mid_beat, Chord(c0.root, '', c0.bass)))
-
-        if not kept and ocs and ocs[0][1]:
-            if hcs and hcs[0][1]:
-                kept.append((hcs[0][0], simplify_qual_for_medium(hcs[0][1], ocs[0][1])))
-            else:
-                kept.append((ocs[0][0], ocs[0][1]))
-
-        row = []
-        for t, mc in kept:
-            s = mc.format(b.fifths)
-            if not row or row[-1][1] != s:
-                row.append((t, s))
-        out[i] = row
-
-    return out
+    return draft_clean_medium(
+        sheet,
+        orig_bars,
+        allow_m7=True,
+        cleanup_pickup=True,
+        harmonize_blank_tail=True,
+    )
 
 
 # ------------------------------------------------------------------ MEI injection
@@ -985,19 +840,47 @@ def cmd_derive(ids: list[str], force: bool = False):
     print(f'Derived {derived} medium files (kept {skipped} hand-made)')
 
 
-def draft_clean_medium(sheet: Sheet, orig_bars: list[list[tuple[float, str]]]) -> list[list[tuple[float, str]]]:
-    """Clean Medium polish for 1-staff lead sheets (when Hard is generated live by enrich.js):
-    keeps original chord skeleton + Pachelbel descending bass + smooth 1st/2nd triad inversions
-    and triad-inversion hold-breakers. No added maj7, m7, 9/13, sus4, or secondary dominants."""
+def draft_clean_medium(
+    sheet: Sheet,
+    orig_bars: list[list[tuple[float, str]]],
+    allow_m7: bool = False,
+    cleanup_pickup: bool = False,
+    harmonize_blank_tail: bool = False,
+) -> list[list[tuple[float, str]]]:
+    """Clean Medium polish for 1-staff lead sheets:
+    keeps the original chord skeleton (and exact spelling of unchanged chords) + Pachelbel descending
+    bass + smooth 1st/2nd triad inversions / bass walks + same-chord inversion hold-breakers.
+    Optional allow_m7=True warms diatonic minor triads to m7 where they fit the melody.
+    No added maj7, 9/13, sus4, dominant 7ths, or invented chord roots."""
     n = len(sheet.bars)
-    work: list[list[tuple[float, str]]] = []
-    for i, cs in enumerate(orig_bars):
-        b = sheet.bars[i]
-        row = []
-        for t, txt in cs:
-            c = parse_chord(txt)
-            row.append((t, c.format(b.fifths) if c else txt))
-        work.append(row)
+    orig_work = [list(r) for r in orig_bars]
+
+    if harmonize_blank_tail:
+        if not any(orig_work):
+            orig_work = harmonize_empty_sheet(sheet)
+        else:
+            last_non_empty = max(i for i, r in enumerate(orig_work) if r)
+            tail_bars = [i for i in range(last_non_empty + 1, n) if span_notes(sheet.bars[i], 1.0, 1.0 + sheet.bars[i].length)]
+            if len(tail_bars) >= 4:
+                start_e = last_non_empty + 1
+                sub = harmonize_empty_sheet(
+                    Sheet(sheet.hid, sheet.title, sheet.bars[start_e:n], sheet.tonic, sheet.minor, sheet.fifths, sheet.bpm)
+                )
+                for d_i, cs_e in enumerate(sub):
+                    if cs_e:
+                        orig_work[start_e + d_i] = cs_e
+
+    work: list[list[tuple[float, str]]] = [list(cs) for cs in orig_work]
+
+    if cleanup_pickup:
+        if n >= 2 and sheet.bars[0].is_pickup and len(work[0]) == 1 and not work[1]:
+            c0 = parse_chord(work[0][0][1])
+            if c0 and c0.root == sheet.tonic:
+                work[1] = [(1.0, work[0][0][1])]
+                work[0] = []
+        if n >= 1 and len(work[0]) >= 2 and sheet.bars[0].events and sheet.bars[0].events[0].pc is None:
+            if work[0][0][0] <= 1.05 and sheet.bars[0].events[0].dur >= 1.0:
+                work[0] = work[0][1:]
 
     # 1. Pachelbel descending bass (I - V/7 - vi - iii/1 - IV - I/3)
     if not sheet.minor:
@@ -1025,7 +908,7 @@ def draft_clean_medium(sheet: Sheet, orig_bars: list[list[tuple[float, str]]]) -
                     if try_upgrade(sheet.bars[i + 5], 1.0, 1.0 + sheet.bars[i + 5].length, c5, ci3):
                         work[i + 5] = [(1.0, ci3.format(sheet.bars[i + 5].fifths))]
 
-    # 2. Break 2+ bar holds (not final cadence) with 1st or 2nd inversions only
+    # 2. Break 2+ bar holds (not final cadence) with same-chord inversions only
     i = 0
     while i < n:
         if not work[i]:
@@ -1037,19 +920,26 @@ def draft_clean_medium(sheet: Sheet, orig_bars: list[list[tuple[float, str]]]) -
         if j - i >= 2 and j < n:
             base_c = parse_chord(work[i][-1][1])
             nxt_c = next_chord_after(work, j - 1)
-            if base_c and base_c.qual in ('', 'm', '7'):
+            allowed_quals = ('', 'm', 'm7', '7') if allow_m7 else ('', 'm', '7')
+            if base_c and base_c.qual in allowed_quals:
                 for k in range(i + 1, j):
                     bk = sheet.bars[k]
                     if not span_notes(bk, 1.0, 1.0 + bk.length):
                         continue
-                    third = (base_c.root + (3 if base_c.qual == 'm' else 4)) % 12
+                    is_min = base_c.qual in ('m', 'm7')
+                    third = (base_c.root + (3 if is_min else 4)) % 12
                     fifth = (base_c.root + 7) % 12
+                    sev = (base_c.root + 10) % 12
                     cands: list[Chord] = []
                     if k == j - 1 and nxt_c:
+                        if allow_m7 and is_min and bass_step(sev, nxt_c.eff_bass):
+                            cands.append(Chord(base_c.root, 'm7', sev))
                         if bass_step(third, nxt_c.eff_bass):
                             cands.append(Chord(base_c.root, base_c.qual, third))
                         if bass_step(fifth, nxt_c.eff_bass):
                             cands.append(Chord(base_c.root, base_c.qual, fifth))
+                    if allow_m7 and is_min:
+                        cands.append(Chord(base_c.root, 'm7', sev))
                     cands.append(Chord(base_c.root, base_c.qual, third))
                     cands.append(Chord(base_c.root, base_c.qual, fifth))
                     prev_s = work[k - 1][-1][1] if work[k - 1] else ''
@@ -1062,7 +952,7 @@ def draft_clean_medium(sheet: Sheet, orig_bars: list[list[tuple[float, str]]]) -
                             break
         i = j
 
-    # 3. Smooth 1st & 2nd triad inversions on multi-chord and single-chord bars (no added 7ths/maj7s)
+    # 3. Optional warm m7 + smooth 1st & 2nd inversions / bass walks (no added maj7/sus4/7)
     for i, b in enumerate(sheet.bars):
         if b.is_pickup or not work[i]:
             continue
@@ -1073,28 +963,41 @@ def draft_clean_medium(sheet: Sheet, orig_bars: list[list[tuple[float, str]]]) -
         mid = b.mid_beat
         nxt = next_chord_after(work, i)
 
-        if len(work[i]) >= 2 or b.count == 3:
+        if allow_m7 or len(work[i]) >= 2 or b.count == 3:
             upgraded = []
             for idx, (t, txt) in enumerate(work[i]):
                 c = parse_chord(txt)
-                if not c or c.bass is not None:
+                if not c:
                     upgraded.append((t, txt))
                     continue
                 seg_end = work[i][idx + 1][0] if idx + 1 < len(work[i]) else t_end
                 next_c = parse_chord(work[i][idx + 1][1]) if idx + 1 < len(work[i]) else nxt
+                rel = (c.root - sheet.tonic) % 12
                 nc = c
-                if next_c and not sheet.minor:
-                    rel = (c.root - sheet.tonic) % 12
+                if allow_m7:
+                    if not sheet.minor and rel in (2, 4, 9) and nc.qual == 'm':
+                        cand = Chord(nc.root, 'm7', nc.bass)
+                        if try_upgrade(b, t, seg_end, nc, cand):
+                            nc = cand
+                    elif sheet.minor and rel == 5 and nc.qual == 'm':
+                        cand = Chord(nc.root, 'm7', nc.bass)
+                        if try_upgrade(b, t, seg_end, nc, cand):
+                            nc = cand
+                if (len(work[i]) >= 2 or b.count == 3) and nc.bass is None and next_c and not sheet.minor:
                     nrel = (next_c.root - sheet.tonic) % 12
-                    if rel == 0 and c.qual == '' and nrel == 5 and next_c.eff_bass == scale_pc(sheet, 5):
-                        cand = Chord(c.root, '', scale_pc(sheet, 4))
-                        if try_upgrade(b, t, seg_end, c, cand):
+                    if rel == 0 and nc.qual in ('', '7') and nrel == 5 and next_c.eff_bass == scale_pc(sheet, 5):
+                        cand = Chord(nc.root, nc.qual, scale_pc(sheet, 4))
+                        if try_upgrade(b, t, seg_end, nc, cand):
                             nc = cand
-                    elif rel == 7 and c.qual in ('', '7') and nrel == 9 and next_c.eff_bass == scale_pc(sheet, 9):
-                        cand = Chord(c.root, c.qual, scale_pc(sheet, 11))
-                        if try_upgrade(b, t, seg_end, c, cand):
+                    elif rel == 7 and nc.qual in ('', '7') and nrel == 9 and next_c.eff_bass == scale_pc(sheet, 9):
+                        cand = Chord(nc.root, nc.qual, scale_pc(sheet, 11))
+                        if try_upgrade(b, t, seg_end, nc, cand):
                             nc = cand
-                upgraded.append((t, nc.format(b.fifths)))
+                    elif allow_m7 and rel == 9 and nc.qual in ('m', 'm7') and nrel == 5 and next_c.eff_bass == scale_pc(sheet, 5):
+                        cand = Chord(nc.root, 'm7', (nc.root + 10) % 12)
+                        if try_upgrade(b, t, seg_end, nc, cand):
+                            nc = cand
+                upgraded.append((t, txt if nc == c else nc.format(b.fifths)))
             work[i] = upgraded
 
         if len(work[i]) != 1 or i + 1 >= n or not work[i + 1]:
@@ -1115,8 +1018,8 @@ def draft_clean_medium(sheet: Sheet, orig_bars: list[list[tuple[float, str]]]) -
         nxt_rel = (nxt_b.root - sheet.tonic) % 12
         cands2: list[Chord] = []
         if not sheet.minor:
-            if rel == 0 and c.qual == '' and nxt_rel == 5:
-                cands2.append(Chord(c.root, '', scale_pc(sheet, 4)))
+            if rel == 0 and c.qual in ('', '7') and nxt_rel == 5:
+                cands2.append(Chord(c.root, c.qual, scale_pc(sheet, 4)))
             elif rel == 0 and c.qual == '' and nxt_rel == 9:
                 cands2.append(Chord(scale_pc(sheet, 7), '', scale_pc(sheet, 11)))
             elif rel == 0 and c.qual == '' and nxt_rel == 2:
@@ -1127,10 +1030,14 @@ def draft_clean_medium(sheet: Sheet, orig_bars: list[list[tuple[float, str]]]) -
                 cands2.append(Chord(c.root, c.qual, scale_pc(sheet, 11)))
             elif rel == 7 and c.qual in ('', '7') and nxt_rel == 0 and b.count == 4 and nxt_b.eff_bass == sheet.tonic:
                 cands2.append(Chord(c.root, c.qual, scale_pc(sheet, 11)))
+            elif allow_m7 and rel == 9 and c.qual in ('m', 'm7') and nxt_rel == 5:
+                cands2.append(Chord(c.root, 'm7', (c.root + 10) % 12))
         else:
             if rel == 0 and c.qual == 'm' and nxt_rel == 5:
                 cands2.append(Chord(c.root, 'm', scale_pc(sheet, 3)))
             elif rel == 0 and c.qual == 'm' and (nxt_rel == 8 or nxt_b.eff_bass == scale_pc(sheet, 8)):
+                if allow_m7:
+                    cands2.append(Chord(c.root, 'm7', scale_pc(sheet, 10)))
                 cands2.append(Chord(c.root, 'm', scale_pc(sheet, 7)))
 
         for cand2 in cands2:
@@ -1140,11 +1047,11 @@ def draft_clean_medium(sheet: Sheet, orig_bars: list[list[tuple[float, str]]]) -
                 old_sc = melody_clash_score(b, 1.0, t_end, c)
                 new_sc = melody_clash_score(b, 1.0, split, c) + melody_clash_score(b, split, t_end, cand2)
                 if new_sc <= old_sc + 0.15:
-                    work[i] = [(1.0, c.format(b.fifths)), (split, cand2.format(b.fifths))]
+                    work[i] = [(1.0, txt), (split, cand2.format(b.fifths))]
                     break
 
     # 4. Final-cadence guard: never end on an added hanging slash bass or embellished tonic
-    orig_last = next((parse_chord(row[-1][1]) for row in reversed(orig_bars) if row), None)
+    orig_last = next((parse_chord(row[-1][1]) for row in reversed(orig_work) if row), None)
     last_i = next((idx for idx in range(n - 1, -1, -1) if work[idx]), None)
     if last_i is not None:
         t_last, txt_last = work[last_i][-1]

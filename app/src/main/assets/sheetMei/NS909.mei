@@ -104,7 +104,8 @@
 <verse n="1"><syl>me</syl></verse></note>
 </beam>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Dm7/F</harm>
+                  <harm staff="1" tstamp="1" place="above">Dm</harm>
+                  <harm staff="1" tstamp="3" place="above">Dm/F</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Dm7/F</harm>
                </measure>
 <measure n="6"><staff n="1"><layer n="1">
@@ -145,7 +146,7 @@
 <verse n="1"><syl eol="1">sweet!</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">Dm</harm>
-                  <harm staff="1" tstamp="3" place="above">Dm/C</harm>
+                  <harm staff="1" tstamp="3" place="above">Dm7/C</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Dm</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Dm/C</harm>
                </measure>
@@ -200,7 +201,6 @@
 </beam>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">Gm7</harm>
-                  <harm staff="1" tstamp="3" place="above">Gm7/B♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Gm7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Gm7/B♭</harm>
                </measure>
@@ -212,7 +212,7 @@
 <verse n="1"><syl>God</syl></verse></note>
 </layer></staff>
 <tie startid="#n53" endid="#n54"/>
-                  <harm staff="1" tstamp="1" place="above">A7</harm>
+                  <harm staff="1" tstamp="1" place="above">A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A7</harm>
                </measure>
 <sb/>
@@ -270,7 +270,8 @@
 <verse n="1"><syl wordpos="t">ter</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">Gm7</harm>
-                  <harm staff="1" tstamp="3" place="above">A7</harm>
+                  <harm staff="1" tstamp="3" place="above">A</harm>
+                  <harm staff="1" tstamp="4" place="above">A7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Gm7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">A7</harm>
                   <harm staff="1" tstamp="4" place="above" type="hard">A7</harm>

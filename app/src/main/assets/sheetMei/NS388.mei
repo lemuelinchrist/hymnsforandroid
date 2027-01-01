@@ -126,7 +126,7 @@
 <note xml:id="n30" pname="a" oct="3" dur="4">
 <verse n="1"><syl>Let</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">A7</harm>
+                  <harm staff="1" tstamp="1" place="above">A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A7</harm>
                </measure>
 <measure n="10"><staff n="1"><layer n="1">
@@ -138,7 +138,6 @@
 <verse n="1"><syl>in</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">Gm7</harm>
-                  <harm staff="1" tstamp="3" place="above">Gm7/B♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Gm7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Gm7/B♭</harm>
                </measure>
@@ -211,7 +210,7 @@
 <verse n="1"><syl>us</syl></verse></note>
 </beam>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Dm7/A</harm>
+                  <harm staff="1" tstamp="1" place="above">Dm/A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Dm7/A</harm>
                </measure>
 <measure n="16"><staff n="1"><layer n="1">
@@ -314,6 +313,7 @@
 <verse n="1"><syl>bloom;</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">Dm</harm>
+                  <harm staff="1" tstamp="3" place="above">Dm/F</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Dm</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">D7/F♯</harm>
                </measure>
@@ -326,7 +326,6 @@
 <verse n="1"><syl>will</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">Gm7</harm>
-                  <harm staff="1" tstamp="3" place="above">Gm7/B♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Gm7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Gm7/B♭</harm>
                </measure>

@@ -76,8 +76,8 @@
 <verse n="1"><syl eol="1">us!</syl></verse></note>
 <rest xml:id="r21" dur="4"/>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Dsus4</harm>
-                  <harm staff="1" tstamp="3" place="above">D7/F♯</harm>
+                  <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="3" place="above">D/F♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">D7/F♯</harm>
                </measure>
@@ -178,7 +178,8 @@
 <verse n="1"><syl>His</syl></verse></note>
 </beam>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">G/B</harm>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
+                  <harm staff="1" tstamp="3" place="above">G/B</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G7/B</harm>
                </measure>
 <measure n="10"><staff n="1"><layer n="1">
@@ -222,6 +223,7 @@
 </beam>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">G</harm>
+                  <harm staff="1" tstamp="3" place="above">G/B</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">E7/G♯</harm>
                </measure>
@@ -240,7 +242,7 @@
 <verse n="1"><syl eol="1">stay.</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">A7</harm>
-                  <harm staff="1" tstamp="3" place="above">D7</harm>
+                  <harm staff="1" tstamp="3" place="above">D</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">D7</harm>
                </measure>

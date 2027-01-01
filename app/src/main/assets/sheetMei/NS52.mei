@@ -54,6 +54,7 @@
 </beam>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="3" place="above">D/F♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Bm7</harm>
                </measure>
@@ -73,7 +74,7 @@
 <verse n="1"><syl>the</syl></verse></note>
 </layer></staff>
 <tie startid="#n17" endid="#n18"/>
-                  <harm staff="1" tstamp="1" place="above">Esus4</harm>
+                  <harm staff="1" tstamp="1" place="above">E7</harm>
                   <harm staff="1" tstamp="3" place="above">E7/G♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">E7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">E7/G♯</harm>
@@ -144,8 +145,7 @@
 </layer></staff>
 <slur startid="#n36" endid="#n37"/>
 <tie startid="#n38" endid="#n39"/>
-                  <harm staff="1" tstamp="1" place="above">A/E</harm>
-                  <harm staff="1" tstamp="3" place="above">E7</harm>
+                  <harm staff="1" tstamp="1" place="above">E7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A/E</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">E7</harm>
                </measure>
@@ -191,6 +191,7 @@
 </layer></staff>
 <tie startid="#n48" endid="#n49"/>
                   <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="3" place="above">D/F♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Bm7</harm>
                </measure>
@@ -215,7 +216,8 @@
 </beam>
 </layer></staff>
 <tie startid="#n53" endid="#n54"/>
-                  <harm staff="1" tstamp="1" place="above">E/G♯</harm>
+                  <harm staff="1" tstamp="1" place="above">E</harm>
+                  <harm staff="1" tstamp="3" place="above">E/G♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">E/G♯</harm>
                </measure>
 <measure n="13"><staff n="1"><layer n="1">

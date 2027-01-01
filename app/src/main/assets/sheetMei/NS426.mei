@@ -95,7 +95,7 @@
 <note xml:id="n27" pname="e" oct="4" dur="4">
 <verse n="1"><syl>than</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">E♭/G</harm>
+                  <harm staff="1" tstamp="1" place="above">E♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">E♭/G</harm>
                </measure>
 <measure n="6"><staff n="1"><layer n="1">
@@ -133,7 +133,8 @@
 <note xml:id="n36" pname="g" oct="4" dur="4">
 <verse n="1"><syl>and</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">Fm</harm>
+               </measure>
 <measure n="10"><staff n="1"><layer n="1">
 <beam>
 <note xml:id="n37" pname="a" oct="4" dur="8">
@@ -177,7 +178,7 @@
 </beam>
 </layer></staff>
 <slur startid="#n49" endid="#n50"/>
-                  <harm staff="1" tstamp="1" place="above">Fm7/A♭</harm>
+                  <harm staff="1" tstamp="1" place="above">Fm/A♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Fm7/A♭</harm>
                </measure>
 <measure n="12"><staff n="1"><layer n="1">
@@ -218,7 +219,7 @@
 <verse n="1"><syl>joints</syl></verse></note>
 </layer></staff>
 <slur startid="#n60" endid="#n61"/>
-                  <harm staff="1" tstamp="1" place="above">E♭/G</harm>
+                  <harm staff="1" tstamp="1" place="above">E♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">E♭/G</harm>
                </measure>
 <measure n="14"><staff n="1"><layer n="1">
@@ -259,7 +260,7 @@
 </beam>
 </layer></staff>
 <slur startid="#n71" endid="#n72"/>
-                  <harm staff="1" tstamp="1" place="above">Fm7/E♭</harm>
+                  <harm staff="1" tstamp="1" place="above">Fm</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Fm7/E♭</harm>
                </measure>
 <measure n="18"><staff n="1"><layer n="1">

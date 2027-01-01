@@ -80,7 +80,8 @@
 <note xml:id="n24" pname="b" oct="4" dur="4">
 <verse n="1"><syl wordpos="t">ed</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
+               </measure>
 <measure n="6"><staff n="1"><layer n="1">
 <note xml:id="n25" pname="a" oct="4" dur="4">
 <verse n="1"><syl wordpos="i" con="d">some</syl></verse></note>
@@ -188,7 +189,8 @@
 <note xml:id="n56" pname="b" oct="4" dur="4">
 <verse n="1"><syl wordpos="t">sus</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
+               </measure>
 <measure n="14"><staff n="1"><layer n="1">
 <note xml:id="n57" pname="a" oct="4" dur="4" dots="1">
 <verse n="1"><syl>paid</syl></verse></note>

@@ -29,7 +29,7 @@
 <note xml:id="n7" pname="a" oct="4" dur="2">
 <verse n="1"><syl>ground!</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">D7/F♯</harm>
+                  <harm staff="1" tstamp="1" place="above">D/F♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D7/F♯</harm>
                </measure>
 <measure n="3"><staff n="1"><layer n="1">
@@ -56,6 +56,7 @@
 <verse n="1"><syl>ground!</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="3" place="above">D/F♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">B7/D♯</harm>
                </measure>
@@ -156,7 +157,7 @@
 <verse n="1"><syl wordpos="t">na</syl></verse></note>
 </beam>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">D7/F♯</harm>
+                  <harm staff="1" tstamp="1" place="above">D/A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D7/F♯</harm>
                </measure>
 <measure n="11"><staff n="1"><layer n="1">
@@ -186,6 +187,7 @@
 </beam>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="3" place="above">D/F♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">B7/D♯</harm>
                </measure>

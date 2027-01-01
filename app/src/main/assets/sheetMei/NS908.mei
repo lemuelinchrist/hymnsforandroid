@@ -88,7 +88,8 @@
 </beam>
 </layer></staff>
 <slur startid="#n20" endid="#n21"/>
-                  <harm staff="1" tstamp="1" place="above">G/B</harm>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
+                  <harm staff="1" tstamp="4" place="above">G/B</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G/B</harm>
                </measure>
 <sb/>
@@ -122,7 +123,7 @@
 </beam>
 </layer></staff>
 <tie startid="#n26" endid="#n27"/>
-                  <harm staff="1" tstamp="1" place="above">Fmaj7</harm>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Fmaj7</harm>
                </measure>
 <measure n="12"><staff n="1"><layer n="1">
@@ -136,7 +137,8 @@
 </beam>
 </layer></staff>
 <slur startid="#n32" endid="#n33"/>
-                  <harm staff="1" tstamp="1" place="above">G/B</harm>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
+                  <harm staff="1" tstamp="4" place="above">G/B</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G/B</harm>
                </measure>
 <sb/>
@@ -346,7 +348,7 @@
 <note xml:id="n84" pname="b" oct="3" dur="8"/>
 </layer></staff>
 <slur startid="#n83" endid="#n84"/>
-                  <harm staff="1" tstamp="1" place="above">G/B</harm>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G/B</harm>
                </measure>
 <sb/>

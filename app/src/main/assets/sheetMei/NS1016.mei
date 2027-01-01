@@ -54,8 +54,8 @@
 <measure n="4"><staff n="1"><layer n="1">
 <note xml:id="n14" pname="g" oct="4" dur="1"/>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Csus4</harm>
-                  <harm staff="1" tstamp="3" place="above">C7/E</harm>
+                  <harm staff="1" tstamp="1" place="above">C</harm>
+                  <harm staff="1" tstamp="3" place="above">C/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">C7/E</harm>
                </measure>
@@ -105,7 +105,7 @@
 <verse n="2"><syl>knew).</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">C</harm>
-                  <harm staff="1" tstamp="3" place="above">C7/E</harm>
+                  <harm staff="1" tstamp="3" place="above">C/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">C7/E</harm>
                </measure>
@@ -159,8 +159,8 @@
 <note xml:id="n41" pname="g" oct="4" dur="1">
 <verse n="1"><syl>us,</syl></verse><verse n="2"><syl wordpos="t">phans,</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Csus4</harm>
-                  <harm staff="1" tstamp="3" place="above">C7/E</harm>
+                  <harm staff="1" tstamp="1" place="above">C</harm>
+                  <harm staff="1" tstamp="3" place="above">C/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">C7/E</harm>
                </measure>
@@ -188,8 +188,8 @@
 <note xml:id="n50" pname="e" oct="4" dur="4">
 <verse n="1"><syl>could</syl></verse><verse n="2"><syl>live</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">B♭maj7</harm>
-                  <harm staff="1" tstamp="3" place="above">C7</harm>
+                  <harm staff="1" tstamp="1" place="above">B♭</harm>
+                  <harm staff="1" tstamp="3" place="above">C</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">B♭maj7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">C7</harm>
                </measure>
@@ -209,8 +209,7 @@
 </layer></staff>
 <dir startid="#n53" place="above" staff="1"><rend rend="box" fontweight="bold">Chorus</rend></dir>
 <tie startid="#n53" endid="#n54"/>
-                  <harm staff="1" tstamp="1" place="above">F/C</harm>
-                  <harm staff="1" tstamp="3" place="above">C7</harm>
+                  <harm staff="1" tstamp="1" place="above">C</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">F/C</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">C7</harm>
                </measure>
@@ -270,8 +269,8 @@
 <note xml:id="n70" pname="e" oct="4" dur="4">
 <verse n="1"><syl>know</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Csus4</harm>
-                  <harm staff="1" tstamp="3" place="above">C7/E</harm>
+                  <harm staff="1" tstamp="1" place="above">C</harm>
+                  <harm staff="1" tstamp="3" place="above">C/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">C7/E</harm>
                </measure>
@@ -321,7 +320,7 @@
 </layer></staff>
 <tie startid="#n82" endid="#n83"/>
                   <harm staff="1" tstamp="1" place="above">F</harm>
-                  <harm staff="1" tstamp="3" place="above">C7</harm>
+                  <harm staff="1" tstamp="3" place="above">C</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Fadd9</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">C7</harm>
                </measure>
@@ -339,7 +338,7 @@
 <note xml:id="n86" pname="f" oct="4" dur="1">
 <verse n="1"><syl>you.”</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">F7/A</harm>
+                  <harm staff="1" tstamp="1" place="above">F/A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">F7/A</harm>
                </measure>
 <sb/>
@@ -468,7 +467,7 @@
 <note xml:id="n120" pname="a" oct="4" dur="2">
 <verse n="1"><syl>up</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">B♭maj7</harm>
+                  <harm staff="1" tstamp="1" place="above">B♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">B♭maj7</harm>
                </measure>
 <measure n="39"><staff n="1"><layer n="1">
@@ -485,8 +484,7 @@
 <note xml:id="n124" pname="e" oct="4" dur="2">
 <verse n="1"><syl>the</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Csus4</harm>
-                  <harm staff="1" tstamp="3" place="above">C7</harm>
+                  <harm staff="1" tstamp="1" place="above">C</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">C7</harm>
                </measure>
@@ -503,7 +501,7 @@
 <note xml:id="n128" pname="a" oct="4" dur="2">
 <verse n="1"><syl wordpos="t">sive,</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">B♭maj7</harm>
+                  <harm staff="1" tstamp="1" place="above">B♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">B♭maj7</harm>
                </measure>
 <measure n="43"><staff n="1"><layer n="1">
@@ -519,8 +517,7 @@
 <note xml:id="n132" pname="e" oct="4" dur="2">
 <verse n="1"><syl wordpos="m" con="d">giv</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Csus4</harm>
-                  <harm staff="1" tstamp="3" place="above">C7</harm>
+                  <harm staff="1" tstamp="1" place="above">C</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">C7</harm>
                </measure>
@@ -549,8 +546,7 @@
 <verse n="1"><syl>Then</syl></verse></note>
 </layer></staff>
 <tie startid="#n138" endid="#n139"/>
-                  <harm staff="1" tstamp="1" place="above">B♭/C</harm>
-                  <harm staff="1" tstamp="3" place="above">C/E</harm>
+                  <harm staff="1" tstamp="1" place="above">C</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">B♭/C</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">C/E</harm>
                </measure>
@@ -602,7 +598,8 @@
 <verse n="1"><syl wordpos="i" con="d">Re</syl></verse></note>
 </layer></staff>
 <tie startid="#n154" endid="#n155"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">B♭</harm>
+               </measure>
 <measure n="52"><staff n="1"><layer n="1">
 <note xml:id="n157" pname="g" oct="4" dur="4" dots="1">
 <verse n="1"><syl wordpos="t">ceive</syl></verse></note>
@@ -626,7 +623,7 @@
 </layer></staff>
 <tie startid="#n162" endid="#n163"/>
 <slur startid="#n161" endid="#n163"/>
-                  <harm staff="1" tstamp="1" place="above">C7</harm>
+                  <harm staff="1" tstamp="1" place="above">C/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C7</harm>
                </measure>
 <measure n="54"><staff n="1"><layer n="1">
@@ -716,7 +713,7 @@
 <verse n="1"><syl>in</syl></verse></note>
 </layer></staff>
 <tie startid="#n188" endid="#n189"/>
-                  <harm staff="1" tstamp="1" place="above">C7</harm>
+                  <harm staff="1" tstamp="1" place="above">C/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C7</harm>
                </measure>
 <measure n="62"><staff n="1"><layer n="1">

@@ -39,7 +39,7 @@
 <note xml:id="n8" pname="e" oct="4" dur="1">
 <verse n="1"><syl eol="1">You,</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Am7/F</harm>
+                  <harm staff="1" tstamp="1" place="above">Am7/C</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Am7/F</harm>
                </measure>
 <sb/>
@@ -76,7 +76,6 @@
 <verse n="1"><syl wordpos="i" con="d">a</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">Gm7</harm>
-                  <harm staff="1" tstamp="3" place="above">Gm7/F</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Gm7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Gm7/F</harm>
                </measure>
@@ -84,7 +83,7 @@
 <note xml:id="n19" pname="g" oct="4" dur="1">
 <verse n="1"><syl eol="1" wordpos="t">new.</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Csus4</harm>
+                  <harm staff="1" tstamp="1" place="above">C7</harm>
                   <harm staff="1" tstamp="3" place="above">C7/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">C7/E</harm>
@@ -131,7 +130,7 @@
 <note xml:id="n31" pname="e" oct="4" dur="2">
 <verse n="1"><syl eol="1" wordpos="t">er,</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Am7/F</harm>
+                  <harm staff="1" tstamp="1" place="above">Am7/C</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Am7/F</harm>
                </measure>
 <sb/>
@@ -184,8 +183,7 @@
 <note xml:id="n47" pname="e" oct="4" dur="4">
 <verse n="1"><syl wordpos="m" con="d">i</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Csus4</harm>
-                  <harm staff="1" tstamp="3" place="above">C7</harm>
+                  <harm staff="1" tstamp="1" place="above">C7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">C9</harm>
                </measure>

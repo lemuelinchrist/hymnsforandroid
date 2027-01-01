@@ -56,8 +56,8 @@
 <note xml:id="n13" pname="a" oct="4" dur="1">
 <verse n="1"><syl wordpos="t">my;</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Dsus4</harm>
-                  <harm staff="1" tstamp="3" place="above">D7/F♯</harm>
+                  <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="3" place="above">D/F♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">D7/F♯</harm>
                </measure>
@@ -188,6 +188,7 @@
 <verse n="1"><syl wordpos="t">ing</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">C</harm>
+                  <harm staff="1" tstamp="3" place="above">C/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Cmaj7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Am7</harm>
                </measure>
@@ -240,7 +241,8 @@
 <verse n="1"><syl wordpos="t">sen</syl></verse></note>
 </layer></staff>
 <tie startid="#n59" endid="#n60"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
+               </measure>
 <measure n="18"><staff n="1"><layer n="1">
 <note xml:id="n62" pname="a" oct="4" dur="4">
 <verse n="1"><syl>us</syl></verse></note>
@@ -255,8 +257,8 @@
 <verse n="1"><syl>To</syl></verse></note>
 </layer></staff>
 <tie startid="#n64" endid="#n65"/>
-                  <harm staff="1" tstamp="1" place="above">Dsus4</harm>
-                  <harm staff="1" tstamp="3" place="above">D7/F♯</harm>
+                  <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="3" place="above">D/F♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">D7/F♯</harm>
                </measure>
@@ -281,7 +283,8 @@
 <note xml:id="n72" pname="a" oct="4" dur="1">
 <verse n="1"><syl>sons,</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">D/F♯</harm>
+                  <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="3" place="above">D/F♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D/F♯</harm>
                </measure>
 <sb/>
@@ -340,8 +343,8 @@
 <note xml:id="n88" pname="a" oct="4" dur="1">
 <verse n="1"><syl>One.</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Dsus4</harm>
-                  <harm staff="1" tstamp="3" place="above">D7/F♯</harm>
+                  <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="3" place="above">D/F♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">D7/F♯</harm>
                </measure>
@@ -377,8 +380,8 @@
 <verse n="1"><syl>We’re</syl></verse></note>
 </layer></staff>
 <tie startid="#n96" endid="#n97"/>
-                  <harm staff="1" tstamp="1" place="above">Dsus4</harm>
-                  <harm staff="1" tstamp="3" place="above">D7/F♯</harm>
+                  <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="3" place="above">D/F♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">D7/F♯</harm>
                </measure>
@@ -403,7 +406,8 @@
 <note xml:id="n104" pname="a" oct="4" dur="1">
 <verse n="1"><syl wordpos="t">sess.</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">D/F♯</harm>
+                  <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="3" place="above">D/F♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D/F♯</harm>
                </measure>
 <sb/>

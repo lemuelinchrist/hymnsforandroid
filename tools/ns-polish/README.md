@@ -6,9 +6,10 @@ in `app/src/main/assets/sheetMei/{NS,CH,BF}*.mei`:
 - **Hard**: computed live by `tools/web/src/enrich.js` on every 1-staff melody lead sheet (bass walks,
   secondary dominants, color extensions like `m9`/`9`/`13`/`maj7`/`add9`/`7sus4`, plagal tags).
   Static `<harm type="hard">` overrides in `hard/<id>.txt` are kept for `NS`/`CH`.
-- **Medium** (default `<harm>`): clean harmony preserving the song's chord skeleton with Pachelbel
-  descending bass lines and smooth 1st/2nd triad inversions (no added `maj7`, `m7`, `9`/`13`, or
-  secondary dominants; `NS`/`CH` keep their existing `medium/<id>.txt`).
+- **Medium** (default `<harm>`): clean harmony preserving the song's original chord skeleton with
+  Pachelbel descending bass lines and smooth 1st/2nd triad inversions and bass walks (no invented chord
+  roots, no added `maj7`, `9`/`13`, `sus4`, or secondary dominants; `NS`/`CH` allow warm diatonic `m7`s
+  and store Medium in `medium/<id>.txt`).
 - **Easy**: computed live in the viewer by `tools/web/src/simplify.js` (no bass walks, simple
   dominant sevenths only, 1–2 strum slots per bar, or one per beat where the beat is long).
 

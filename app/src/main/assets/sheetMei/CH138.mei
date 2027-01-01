@@ -107,7 +107,7 @@
 <note xml:id="n33" pname="g" oct="4" dur="8">
 <verse n="1"><syl wordpos="m" con="d">le</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">A7</harm>
+                  <harm staff="1" tstamp="1" place="above">A7/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A7/E</harm>
                </measure>
 <sb/>
@@ -152,7 +152,7 @@
 <note xml:id="n47" pname="d" oct="4" dur="4">
 <verse n="1"><syl>And</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">G/D</harm>
+                  <harm staff="1" tstamp="1" place="above">D/A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G/D</harm>
                </measure>
 <measure n="12"><staff n="1"><layer n="1">
@@ -188,7 +188,6 @@
 <note xml:id="n58" pname="g" oct="4" dur="2">
 <verse n="1"><syl wordpos="t">jah,</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">A7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A7</harm>
                </measure>
 <measure n="15"><staff n="1"><layer n="1">
@@ -197,8 +196,7 @@
 <note xml:id="n60" pname="e" oct="4" dur="2">
 <verse n="1"><syl>is</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">D/A</harm>
-                  <harm staff="1" tstamp="3" place="above">A7</harm>
+                  <harm staff="1" tstamp="1" place="above">A7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D/A</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">A7</harm>
                </measure>

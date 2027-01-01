@@ -96,7 +96,7 @@
 <verse n="1"><syl eol="1" wordpos="t">ly.</syl></verse></note>
 </layer></staff>
 <tie startid="#n23" endid="#n24"/>
-                  <harm staff="1" tstamp="1" place="above">Fmaj7</harm>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Fmaj7</harm>
                </measure>
 <sb/>
@@ -174,6 +174,7 @@
 </layer></staff>
 <slur startid="#n41" endid="#n42"/>
                   <harm staff="1" tstamp="1" place="above">C</harm>
+                  <harm staff="1" tstamp="3" place="above">C/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">A7/C♯</harm>
                </measure>
@@ -203,7 +204,7 @@
 <note xml:id="n52" pname="d" oct="4" dur="2">
 <verse n="1"><syl eol="1">come,</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Dm7/C</harm>
+                  <harm staff="1" tstamp="1" place="above">Dm7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Dm7/C</harm>
                </measure>
 <measure n="16"><staff n="1"><layer n="1">
@@ -216,6 +217,7 @@
 <verse n="1"><syl>who</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">F</harm>
+                  <harm staff="1" tstamp="3" place="above">F/A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Fmaj7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Dm7</harm>
                </measure>

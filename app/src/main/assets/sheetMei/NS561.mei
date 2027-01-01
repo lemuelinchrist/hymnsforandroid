@@ -92,7 +92,7 @@
 <note xml:id="n22" pname="a" oct="4" dur="4">
 <verse n="1"><syl>my</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">A♭maj7</harm>
+                  <harm staff="1" tstamp="1" place="above">A♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A♭maj7</harm>
                </measure>
 <measure n="8"><staff n="1"><layer n="1">
@@ -108,14 +108,14 @@
 <note xml:id="n25" pname="g" oct="4" dur="4">
 <verse n="1"><syl>what</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">A♭maj7</harm>
+                  <harm staff="1" tstamp="1" place="above">A♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A♭maj7</harm>
                </measure>
 <measure n="10"><staff n="1"><layer n="1">
 <note xml:id="n26" pname="f" oct="4" dur="2" dots="1">
 <verse n="1"><syl eol="1">love!</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">B♭/D</harm>
+                  <harm staff="1" tstamp="1" place="above">B♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">B♭/D</harm>
                </measure>
 <sb/>
@@ -127,7 +127,8 @@
 <note xml:id="n29" pname="g" oct="4" dur="4">
 <verse n="1"><syl>though</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">B♭/D</harm>
+               </measure>
 <measure n="12"><staff n="1"><layer n="1">
 <beam>
 <note xml:id="n30" pname="a" oct="4" dur="8">
@@ -149,7 +150,7 @@
 <note xml:id="n35" pname="g" oct="4" dur="4">
 <verse n="1"><syl wordpos="i" con="d">Him</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">A♭maj7</harm>
+                  <harm staff="1" tstamp="1" place="above">A♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A♭maj7</harm>
                </measure>
 <measure n="14"><staff n="1"><layer n="1">
@@ -304,7 +305,7 @@
 <verse n="1"><syl eol="1">heart</syl></verse></note>
 </layer></staff>
 <tie startid="#n69" endid="#n70"/>
-                  <harm staff="1" tstamp="1" place="above">A♭maj7</harm>
+                  <harm staff="1" tstamp="1" place="above">A♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A♭maj7</harm>
                </measure>
 <measure n="30"><staff n="1"><layer n="1">

@@ -162,7 +162,7 @@
 <verse n="1"><syl>of</syl></verse></note>
 <note xml:id="n41" pname="a" oct="4" dur="4"/>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="1" place="above">D/F♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Dmaj7</harm>
                </measure>
 <sb/>
@@ -344,7 +344,7 @@
 <note xml:id="n98" pname="a" oct="4" dur="4">
 <verse n="1"><syl wordpos="i" con="d">di</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">A7</harm>
+                  <harm staff="1" tstamp="1" place="above">A/C♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A7</harm>
                </measure>
 <measure n="32"><staff n="1"><layer n="1">
@@ -356,7 +356,6 @@
 </layer></staff>
 <slur startid="#n99" endid="#n100"/>
                   <harm staff="1" tstamp="1" place="above">A7</harm>
-                  <harm staff="1" tstamp="3" place="above">A7/C♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A13</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">A7/C♯</harm>
                </measure>

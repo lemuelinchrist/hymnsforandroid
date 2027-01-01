@@ -32,7 +32,7 @@
 <note xml:id="n6" pname="e" oct="4" dur="2" dots="1">
 <verse n="1"><syl>made</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">A♭7/C</harm>
+                  <harm staff="1" tstamp="1" place="above">A♭/C</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A♭7/C</harm>
                </measure>
 <measure n="4"><staff n="1"><layer n="1">
@@ -101,7 +101,7 @@
 <verse n="1"><syl wordpos="i" con="d">Je</syl></verse></note>
 </beam>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">E♭7</harm>
+                  <harm staff="1" tstamp="1" place="above">E♭7/G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">E♭7</harm>
                </measure>
 <sb/>
@@ -120,7 +120,7 @@
 <note xml:id="n27" pname="e" oct="4" dur="2" dots="1">
 <verse n="1"><syl>made</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">A♭7/C</harm>
+                  <harm staff="1" tstamp="1" place="above">A♭/C</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A♭7/C</harm>
                </measure>
 <measure n="12"><staff n="1"><layer n="1">
@@ -183,7 +183,7 @@
 <note xml:id="n42" pname="a" oct="4" dur="2" dots="1">
 <verse n="1"><syl>you!</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">A♭/C</harm>
+                  <harm staff="1" tstamp="1" place="above">A♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A♭7/C</harm>
                </measure>
 <sb/>
@@ -195,7 +195,8 @@
 <verse n="1"><syl wordpos="i" con="d">Je</syl></verse></note>
 </layer></staff>
 <slur startid="#n43" endid="#n44"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">A♭/C</harm>
+               </measure>
 <measure n="19"><staff n="1"><layer n="1">
 <note xml:id="n46" pname="e" oct="4" dur="4">
 <verse n="1"><syl wordpos="m" con="d">ho</syl></verse></note>
@@ -269,7 +270,7 @@
 <verse n="1"><syl wordpos="i" con="d">Je</syl></verse></note>
 </layer></staff>
 <slur startid="#n62" endid="#n63"/>
-                  <harm staff="1" tstamp="1" place="above">A♭</harm>
+                  <harm staff="1" tstamp="1" place="above">A♭/C</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A♭6</harm>
                </measure>
 <measure n="27"><staff n="1"><layer n="1">

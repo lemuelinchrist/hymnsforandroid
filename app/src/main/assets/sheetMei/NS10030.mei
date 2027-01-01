@@ -33,7 +33,8 @@
 <note xml:id="n7" pname="d" oct="4" dur="4">
 <verse n="1"><syl wordpos="i" con="d">Be</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">G/B</harm>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
+                  <harm staff="1" tstamp="3" place="above">G/B</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G/B</harm>
                </measure>
 <measure n="3"><staff n="1"><layer n="1">
@@ -48,7 +49,7 @@
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">Am7</harm>
                   <harm staff="1" tstamp="3" place="above">Em7</harm>
-                  <harm staff="1" tstamp="4" place="above">Fmaj7</harm>
+                  <harm staff="1" tstamp="4" place="above">F</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Am7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Em7</harm>
                   <harm staff="1" tstamp="4" place="above" type="hard">Fmaj7</harm>
@@ -164,7 +165,7 @@
 </layer></staff>
 <slur startid="#n36" endid="#n37"/>
                   <harm staff="1" tstamp="1" place="above">C</harm>
-                  <harm staff="1" tstamp="3" place="above">G7</harm>
+                  <harm staff="1" tstamp="3" place="above">G7/B</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">G13</harm>
                </measure>
@@ -231,7 +232,7 @@
 <verse n="1"><syl>that</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">C</harm>
-                  <harm staff="1" tstamp="3" place="above">G7</harm>
+                  <harm staff="1" tstamp="3" place="above">G7/B</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">G13</harm>
                </measure>
@@ -250,7 +251,7 @@
 </layer></staff>
 <slur startid="#n57" endid="#n58"/>
                   <harm staff="1" tstamp="1" place="above">Am7/G</harm>
-                  <harm staff="1" tstamp="3" place="above">Fmaj7</harm>
+                  <harm staff="1" tstamp="3" place="above">F</harm>
                   <harm staff="1" tstamp="4" place="above">G7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Am7/G</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Fmaj7</harm>

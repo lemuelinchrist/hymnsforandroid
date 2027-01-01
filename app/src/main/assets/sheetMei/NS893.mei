@@ -281,8 +281,7 @@
 <note xml:id="n72" pname="d" oct="4" dur="4" dots="1">
 <verse n="1"><syl eol="1" wordpos="t">ness!</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Gsus4</harm>
-                  <harm staff="1" tstamp="4" place="above">G7</harm>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G7sus4</harm>
                   <harm staff="1" tstamp="4" place="above" type="hard">G7</harm>
                </measure>
@@ -350,7 +349,7 @@
 <tie startid="#n89" endid="#n90"/>
 <tie startid="#n90" endid="#n91"/>
 <slur startid="#n88" endid="#n91"/>
-                  <harm staff="1" tstamp="1" place="above">C7/E</harm>
+                  <harm staff="1" tstamp="1" place="above">C/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C7/E</harm>
                </measure>
 <sb/>
@@ -439,7 +438,7 @@
 <note xml:id="n115" pname="c" oct="4" dur="4" dots="1"/>
 </layer></staff>
 <tie startid="#n114" endid="#n115"/>
-                  <harm staff="1" tstamp="1" place="above">C7/E</harm>
+                  <harm staff="1" tstamp="1" place="above">C/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C7/E</harm>
                </measure>
 <measure n="33"><staff n="1"><layer n="1">

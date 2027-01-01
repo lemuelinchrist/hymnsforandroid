@@ -67,7 +67,8 @@
 <note xml:id="n15" pname="e" oct="4" dur="4">
 <verse n="1"><syl>yet</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">C</harm>
+               </measure>
 <measure n="8"><staff n="1"><layer n="1">
 <beam>
 <note xml:id="n16" pname="d" oct="4" dur="8">
@@ -182,7 +183,8 @@
 <verse n="1"><syl>be</syl></verse></note>
 </layer></staff>
 <slur startid="#n39" endid="#n40"/>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">C</harm>
+               </measure>
 <measure n="20"><staff n="1"><layer n="1">
 <beam>
 <note xml:id="n42" pname="d" oct="4" dur="8"/>
@@ -281,7 +283,7 @@
 <note xml:id="n63" pname="a" oct="4" dur="4">
 <verse n="1"><syl>were</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">F</harm>
+                  <harm staff="1" tstamp="1" place="above">F/A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Fmaj7</harm>
                </measure>
 <measure n="30"><staff n="1"><layer n="1">
@@ -303,7 +305,7 @@
 <note xml:id="n68" pname="g" oct="4" dur="4">
 <verse n="1"><syl>to</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">C</harm>
+                  <harm staff="1" tstamp="1" place="above">C/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Cmaj7</harm>
                </measure>
 <measure n="32"><staff n="1"><layer n="1">
@@ -360,7 +362,7 @@
 <note xml:id="n80" pname="a" oct="4" dur="4">
 <verse n="1"><syl>much</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">F</harm>
+                  <harm staff="1" tstamp="1" place="above">F/A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Fmaj7</harm>
                </measure>
 <measure n="38"><staff n="1"><layer n="1">
@@ -402,7 +404,7 @@
 <note xml:id="n88" pname="f" oct="4" dur="4">
 <verse n="1"><syl>been</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">F/A</harm>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">F/A</harm>
                </measure>
 <measure n="43"><staff n="1"><layer n="1">

@@ -87,8 +87,8 @@
 <verse n="1"><syl>He’s)</syl></verse><verse n="2"><syl>He’s)</syl></verse><verse n="3"><syl wordpos="t">ly)</syl></verse></note>
 </beam>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Dsus4</harm>
-                  <harm staff="1" tstamp="3" place="above">D7/F♯</harm>
+                  <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="3" place="above">D/F♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">D7/F♯</harm>
                </measure>
@@ -162,7 +162,7 @@
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">G</harm>
                   <harm staff="1" tstamp="2" place="above">C/G</harm>
-                  <harm staff="1" tstamp="4" place="above">G/B</harm>
+                  <harm staff="1" tstamp="4" place="above">G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G</harm>
                   <harm staff="1" tstamp="2" place="above" type="hard">C/G</harm>
                   <harm staff="1" tstamp="4" place="above" type="hard">G/B</harm>
@@ -190,7 +190,8 @@
 <verse n="1"><syl>Our</syl></verse></note>
 </beam>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
+               </measure>
 <measure n="10"><staff n="1"><layer n="1">
 <note xml:id="n52" pname="e" oct="4" dur="4">
 <verse n="1"><syl wordpos="i" con="d">serv</syl></verse></note>
@@ -237,7 +238,7 @@
 <verse n="1"><syl>works.</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">A7</harm>
-                  <harm staff="1" tstamp="3" place="above">D7</harm>
+                  <harm staff="1" tstamp="3" place="above">D</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">D7</harm>
                </measure>

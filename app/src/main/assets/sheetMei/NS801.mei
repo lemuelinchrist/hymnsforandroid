@@ -37,7 +37,7 @@
 <verse n="1"><syl>walk,</syl></verse></note>
 </layer></staff>
 <tie startid="#n9" endid="#n10"/>
-                  <harm staff="1" tstamp="1" place="above">A</harm>
+                  <harm staff="1" tstamp="1" place="above">A/C♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Amaj7</harm>
                </measure>
 <measure n="3"><staff n="1"><layer n="1">
@@ -56,7 +56,7 @@
 <verse n="1"><syl wordpos="i" con="d">School</syl></verse></note>
 </layer></staff>
 <tie startid="#n14" endid="#n15"/>
-                  <harm staff="1" tstamp="1" place="above">A/C♯</harm>
+                  <harm staff="1" tstamp="1" place="above">A/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A/C♯</harm>
                </measure>
 <scoreDef meter.count="2" meter.unit="4"/>
@@ -66,7 +66,7 @@
 <note xml:id="n18" pname="e" oct="4" dur="4">
 <verse n="1"><syl>and</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">A7/C♯</harm>
+                  <harm staff="1" tstamp="1" place="above">A/C♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A7/C♯</harm>
                </measure>
 <sb/>
@@ -156,7 +156,7 @@
 <verse n="1"><syl>walk,</syl></verse></note>
 </layer></staff>
 <tie startid="#n42" endid="#n43"/>
-                  <harm staff="1" tstamp="1" place="above">A</harm>
+                  <harm staff="1" tstamp="1" place="above">A/C♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Amaj7</harm>
                </measure>
 <measure n="11"><staff n="1"><layer n="1">
@@ -175,7 +175,7 @@
 <verse n="1"><syl wordpos="i" con="d">School</syl></verse></note>
 </layer></staff>
 <tie startid="#n47" endid="#n48"/>
-                  <harm staff="1" tstamp="1" place="above">A/C♯</harm>
+                  <harm staff="1" tstamp="1" place="above">A/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A/C♯</harm>
                </measure>
 <scoreDef meter.count="2" meter.unit="4"/>
@@ -185,7 +185,7 @@
 <note xml:id="n51" pname="e" oct="4" dur="4">
 <verse n="1"><syl>and</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">A7/C♯</harm>
+                  <harm staff="1" tstamp="1" place="above">A/C♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A7/C♯</harm>
                </measure>
 <sb/>
@@ -240,8 +240,7 @@
 <note xml:id="n65" pname="e" oct="4" dur="2" dots="1"/>
 <rest xml:id="r66" dur="4"/>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">E7</harm>
-                  <harm staff="1" tstamp="3" place="above">A7/C♯</harm>
+                  <harm staff="1" tstamp="1" place="above">E/G♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">E7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">A7/C♯</harm>
                </measure>
@@ -264,6 +263,7 @@
 <verse n="1"><syl wordpos="t">lous,</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="3" place="above">D/F♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Dmaj7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Bm7</harm>
                </measure>
@@ -322,6 +322,7 @@
 </layer></staff>
 <tie startid="#n85" endid="#n86"/>
                   <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="3" place="above">D/F♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Dmaj7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Bm7</harm>
                </measure>
@@ -366,6 +367,7 @@
 <verse n="1"><syl>to</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="3" place="above">D/F♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Dmaj7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Bm7</harm>
                </measure>

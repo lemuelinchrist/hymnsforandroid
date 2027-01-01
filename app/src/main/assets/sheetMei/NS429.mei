@@ -36,7 +36,7 @@
 <note xml:id="n9" pname="c" oct="4" dur="8">
 <verse n="1"><syl>of</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Fmaj7</harm>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
                   <harm staff="1" tstamp="3" place="above">G7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Fmaj7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">G13</harm>
@@ -246,6 +246,7 @@
 <verse n="1"><syl wordpos="m" con="d">ri</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">Dm7</harm>
+                  <harm staff="1" tstamp="2" place="above">Dm7</harm>
                   <harm staff="1" tstamp="3" place="above">G7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Dm7</harm>
                   <harm staff="1" tstamp="2" place="above" type="hard">Dm7</harm>

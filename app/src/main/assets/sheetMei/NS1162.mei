@@ -27,8 +27,7 @@
 <tie startid="#n6" endid="#n7"/>
 <tie startid="#n7" endid="#n8"/>
 <slur startid="#n5" endid="#n8"/>
-                  <harm staff="1" tstamp="1" place="above">D</harm>
-                  <harm staff="1" tstamp="3" place="above">D/F♯</harm>
+                  <harm staff="1" tstamp="1" place="above">D/F♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Dmaj7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">D/F♯</harm>
                </measure>
@@ -46,8 +45,8 @@
 <verse n="1"><syl wordpos="t">ing</syl></verse></note>
 </layer></staff>
 <slur startid="#n11" endid="#n12"/>
-                  <harm staff="1" tstamp="1" place="above">Gmaj7</harm>
-                  <harm staff="1" tstamp="3" place="above">A7</harm>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
+                  <harm staff="1" tstamp="3" place="above">A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Gmaj7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">A7</harm>
                </measure>
@@ -68,7 +67,7 @@
 <note xml:id="n18" pname="b" oct="4" dur="4">
 <verse n="1"><syl>of</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Bm7</harm>
+                  <harm staff="1" tstamp="1" place="above">D</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Bm7</harm>
                </measure>
 <measure n="6"><staff n="1"><layer n="1">
@@ -190,7 +189,7 @@
 <verse n="1"><syl wordpos="m" con="d">a</syl></verse></note>
 </beam>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Gmaj7</harm>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Gmaj7</harm>
                </measure>
 <measure n="14"><staff n="1"><layer n="1">
@@ -294,7 +293,7 @@
 <note xml:id="n80" pname="g" oct="4" dur="4">
 <verse n="1"><syl wordpos="m" con="d">ery</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Gmaj7</harm>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Gmaj7</harm>
                </measure>
 <measure n="22"><staff n="1"><layer n="1">
@@ -428,7 +427,7 @@
 <verse n="1"><syl wordpos="t">ful</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">E7</harm>
-                  <harm staff="1" tstamp="3" place="above">A7</harm>
+                  <harm staff="1" tstamp="3" place="above">A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">E7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">A7</harm>
                </measure>

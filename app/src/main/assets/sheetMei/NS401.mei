@@ -132,7 +132,7 @@
 </beam>
 </layer></staff>
 <tie startid="#n32" endid="#n33"/>
-                  <harm staff="1" tstamp="1" place="above">A♭maj7</harm>
+                  <harm staff="1" tstamp="1" place="above">A♭</harm>
                   <harm staff="1" tstamp="3" place="above">B♭7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A♭maj7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">B♭13</harm>
@@ -177,7 +177,8 @@
 <note xml:id="n46" pname="b" oct="4" dur="2"/>
 </layer></staff>
 <tie startid="#n45" endid="#n46"/>
-                  <harm staff="1" tstamp="1" place="above">E♭/G</harm>
+                  <harm staff="1" tstamp="1" place="above">E♭</harm>
+                  <harm staff="1" tstamp="3" place="above">E♭/G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">E♭7/G</harm>
                </measure>
 <measure n="10"><staff n="1"><layer n="1">
@@ -269,7 +270,7 @@
 </beam>
 </layer></staff>
 <tie startid="#n67" endid="#n68"/>
-                  <harm staff="1" tstamp="1" place="above">A♭maj7</harm>
+                  <harm staff="1" tstamp="1" place="above">A♭</harm>
                   <harm staff="1" tstamp="3" place="above">B♭7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A♭maj7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">B♭13</harm>

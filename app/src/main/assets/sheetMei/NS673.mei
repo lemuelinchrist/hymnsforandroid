@@ -236,7 +236,8 @@
 <note xml:id="n65" pname="f" oct="4" dur="4">
 <verse n="1"><syl>the</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">Dm</harm>
+               </measure>
 <measure n="18"><staff n="1"><layer n="1">
 <note xml:id="n66" pname="g" oct="4" dur="1">
 <verse n="1"><syl wordpos="i" con="d">in</syl></verse></note>
@@ -372,7 +373,8 @@
 <note xml:id="n102" pname="a" oct="4" dur="4">
 <verse n="1"><syl wordpos="i" con="d">re</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">Dm</harm>
+               </measure>
 <measure n="30"><staff n="1"><layer n="1">
 <note xml:id="n103" pname="b" oct="4" dur="1">
 <verse n="1"><syl wordpos="t">deemed,</syl></verse></note>
@@ -426,7 +428,6 @@
 </layer></staff>
 <tie startid="#n115" endid="#n116"/>
                   <harm staff="1" tstamp="1" place="above">Gm7</harm>
-                  <harm staff="1" tstamp="3" place="above">Gm7/B♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Gm7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Gm7/B♭</harm>
                </measure>
@@ -463,7 +464,8 @@
 <note xml:id="n125" pname="a" oct="4" dur="4">
 <verse n="1"><syl>the</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">Dm</harm>
+               </measure>
 <measure n="38"><staff n="1"><layer n="1">
 <note xml:id="n126" pname="b" oct="4" dur="1">
 <verse n="1"><syl wordpos="i" con="d">en</syl></verse></note>
@@ -548,7 +550,8 @@
 <note xml:id="n147" pname="g" oct="4" dur="4">
 <verse n="1"><syl wordpos="i" con="d">to</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">Dm</harm>
+               </measure>
 <measure n="46"><staff n="1"><layer n="1">
 <note xml:id="n148" pname="a" oct="4" dur="2">
 <verse n="1"><syl wordpos="t">day</syl></verse></note>
@@ -727,7 +730,6 @@
 </layer></staff>
 <tie startid="#n195" endid="#n196"/>
                   <harm staff="1" tstamp="1" place="above">Gm7</harm>
-                  <harm staff="1" tstamp="3" place="above">Gm7/B♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Gm7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Gm7/B♭</harm>
                </measure>
@@ -764,7 +766,8 @@
 <note xml:id="n205" pname="a" oct="4" dur="4">
 <verse n="1"><syl>the</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">Dm</harm>
+               </measure>
 <measure n="62"><staff n="1"><layer n="1">
 <note xml:id="n206" pname="b" oct="4" dur="1">
 <verse n="1"><syl>day</syl></verse></note>

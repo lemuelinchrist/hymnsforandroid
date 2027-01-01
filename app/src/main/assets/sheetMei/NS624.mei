@@ -96,7 +96,8 @@
 <verse n="1"><syl>I</syl></verse></note>
 </tuplet>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">C</harm>
+               </measure>
 <measure n="9"><staff n="1"><layer n="1">
 <note xml:id="n29" pname="g" oct="4" dur="8">
 <verse n="1"><syl>ate</syl></verse></note>
@@ -128,7 +129,7 @@
 </beam>
 </layer></staff>
 <tie startid="#n38" endid="#n39"/>
-                  <harm staff="1" tstamp="1" place="above">F</harm>
+                  <harm staff="1" tstamp="1" place="above">F/A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Fmaj7</harm>
                </measure>
 <sb/>

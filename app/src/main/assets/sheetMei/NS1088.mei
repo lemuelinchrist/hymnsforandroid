@@ -36,7 +36,8 @@
 <tie startid="#n7" endid="#n8"/>
 <slur startid="#n7" endid="#n9"/>
 <tie startid="#n10" endid="#n11"/>
-                  <harm staff="1" tstamp="1" place="above">F/A</harm>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
+                  <harm staff="1" tstamp="3" place="above">F/A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">F/A</harm>
                </measure>
 <measure n="3"><staff n="1"><layer n="1">
@@ -66,7 +67,7 @@
 <verse n="1"><syl>our</syl></verse></note>
 </layer></staff>
 <tie startid="#n17" endid="#n18"/>
-                  <harm staff="1" tstamp="1" place="above">E♭maj7</harm>
+                  <harm staff="1" tstamp="1" place="above">E♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">E♭maj7</harm>
                </measure>
 <measure n="6"><staff n="1"><layer n="1">
@@ -93,8 +94,8 @@
 <measure n="8"><staff n="1"><layer n="1">
 <note xml:id="n25" pname="c" oct="4" dur="1"/>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Fsus4</harm>
-                  <harm staff="1" tstamp="3" place="above">F7/A</harm>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
+                  <harm staff="1" tstamp="3" place="above">F/A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">F7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">F7/A</harm>
                </measure>
@@ -113,7 +114,7 @@
 </beam>
 </layer></staff>
 <tie startid="#n30" endid="#n31"/>
-                  <harm staff="1" tstamp="1" place="above">B♭maj7</harm>
+                  <harm staff="1" tstamp="1" place="above">B♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">B♭maj7</harm>
                </measure>
 <measure n="10"><staff n="1"><layer n="1">
@@ -130,7 +131,8 @@
 <tie startid="#n33" endid="#n34"/>
 <slur startid="#n33" endid="#n35"/>
 <tie startid="#n36" endid="#n37"/>
-                  <harm staff="1" tstamp="1" place="above">F/A</harm>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
+                  <harm staff="1" tstamp="3" place="above">F/A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">F/A</harm>
                </measure>
 <measure n="11"><staff n="1"><layer n="1">
@@ -152,7 +154,7 @@
 <note xml:id="n41" pname="d" oct="4" dur="1">
 <verse n="1"><syl>all</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">E♭maj7</harm>
+                  <harm staff="1" tstamp="1" place="above">E♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">E♭maj7</harm>
                </measure>
 <measure n="14"><staff n="1"><layer n="1">
@@ -228,7 +230,7 @@
 </beam>
 </layer></staff>
 <tie startid="#n59" endid="#n60"/>
-                  <harm staff="1" tstamp="1" place="above">B♭</harm>
+                  <harm staff="1" tstamp="1" place="above">B♭/D</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">B♭maj7</harm>
                </measure>
 <sb/>
@@ -256,7 +258,7 @@
 </beam>
 </layer></staff>
 <tie startid="#n67" endid="#n68"/>
-                  <harm staff="1" tstamp="1" place="above">F7</harm>
+                  <harm staff="1" tstamp="1" place="above">F/A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">F13</harm>
                </measure>
 <measure n="23"><staff n="1"><layer n="1">
@@ -295,7 +297,7 @@
 </beam>
 </layer></staff>
 <tie startid="#n75" endid="#n76"/>
-                  <harm staff="1" tstamp="1" place="above">B♭</harm>
+                  <harm staff="1" tstamp="1" place="above">B♭/D</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">B♭maj7</harm>
                </measure>
 <measure n="27"><staff n="1"><layer n="1">
@@ -424,8 +426,7 @@
 </layer></staff>
 <tie startid="#n105" endid="#n106"/>
 <tie startid="#n109" endid="#n110"/>
-                  <harm staff="1" tstamp="1" place="above">E♭/F</harm>
-                  <harm staff="1" tstamp="3" place="above">F7</harm>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">E♭/F</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">F7</harm>
                </measure>
@@ -520,8 +521,7 @@
 </layer></staff>
 <tie startid="#n131" endid="#n132"/>
 <tie startid="#n132" endid="#n133"/>
-                  <harm staff="1" tstamp="1" place="above">E♭/F</harm>
-                  <harm staff="1" tstamp="3" place="above">F</harm>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">E♭/F</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">F</harm>
                </measure>
@@ -530,7 +530,7 @@
 <note xml:id="n133" pname="a" oct="4" dur="2" dots="1"/>
 <rest xml:id="r134" dur="4"/>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">F7</harm>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">F7</harm>
                </measure>
 <measure n="46"><staff n="1"><layer n="1">
@@ -541,6 +541,7 @@
 <verse n="1"><syl wordpos="i" con="d">Co</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">E♭</harm>
+                  <harm staff="1" tstamp="3" place="above">E♭/G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">E♭</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Cm7</harm>
                </measure>

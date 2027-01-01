@@ -77,7 +77,8 @@
 <note xml:id="n20" pname="e" oct="4" dur="4">
 <verse n="1"><syl wordpos="t">ly,</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">Em</harm>
+               </measure>
 <measure n="6"><staff n="1"><layer n="1">
 <note xml:id="n21" pname="b" oct="4" dur="4">
 <verse n="1"><syl>to</syl></verse></note>
@@ -198,7 +199,6 @@
 </layer></staff>
 <tie startid="#n53" endid="#n54"/>
                   <harm staff="1" tstamp="1" place="above">Am7</harm>
-                  <harm staff="1" tstamp="3" place="above">Am7/C</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Am7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Am7/C</harm>
                </measure>

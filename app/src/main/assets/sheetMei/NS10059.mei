@@ -40,7 +40,6 @@
 <slur startid="#n6" endid="#n7"/>
 <tie startid="#n8" endid="#n9"/>
                   <harm staff="1" tstamp="1" place="above">D</harm>
-                  <harm staff="1" tstamp="3" place="above">D/C♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Dadd9</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Dmaj7/C♯</harm>
                </measure>
@@ -103,7 +102,8 @@
 </beam>
 </layer></staff>
 <tie startid="#n22" endid="#n23"/>
-                  <harm staff="1" tstamp="1" place="above">D/F♯</harm>
+                  <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="3" place="above">D/F♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D/F♯</harm>
                </measure>
 <measure n="10"><staff n="1"><layer n="1">
@@ -216,7 +216,7 @@
 <measure n="20"><staff n="1"><layer n="1">
 <note xml:id="n47" pname="e" oct="5" dur="1"/>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">A7</harm>
+                  <harm staff="1" tstamp="1" place="above">A/C♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A7</harm>
                </measure>
 <measure n="21"><staff n="1"><layer n="1">
@@ -239,7 +239,7 @@
 <note xml:id="n53" pname="d" oct="5" dur="4">
 <verse n="1"><syl wordpos="i" con="d">at</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">G</harm>
+                  <harm staff="1" tstamp="1" place="above">G/B</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Gmaj7</harm>
                </measure>
 <measure n="23"><staff n="1"><layer n="1">

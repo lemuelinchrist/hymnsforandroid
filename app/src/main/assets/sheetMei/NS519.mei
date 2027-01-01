@@ -26,7 +26,7 @@
 <note xml:id="n7" pname="d" oct="4" dur="2">
 <verse n="1"><syl>laws</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">D7/F♯</harm>
+                  <harm staff="1" tstamp="1" place="above">D/F♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D7/F♯</harm>
                </measure>
 <measure n="3"><staff n="1"><layer n="1">
@@ -63,7 +63,8 @@
 <note xml:id="n18" pname="e" oct="4" dur="4">
 <verse n="1"><syl wordpos="m" con="d">e</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">D</harm>
+               </measure>
 <measure n="6"><staff n="1"><layer n="1">
 <note xml:id="n19" pname="f" oct="4" dur="4" dots="1">
 <verse n="1"><syl wordpos="m" con="d">nant</syl></verse></note>
@@ -159,7 +160,8 @@
 <note xml:id="n46" pname="a" oct="4" dur="4">
 <verse n="1"><syl wordpos="t">est</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">D/A</harm>
+                  <harm staff="1" tstamp="1" place="above">D</harm>
+                  <harm staff="1" tstamp="3" place="above">A/C♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D/A</harm>
                </measure>
 <measure n="14"><staff n="1"><layer n="1">
@@ -252,7 +254,7 @@
 <note xml:id="n74" pname="a" oct="4" dur="4">
 <verse n="1"><syl>a</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">D/A</harm>
+                  <harm staff="1" tstamp="1" place="above">D</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">D/A</harm>
                </measure>
 <measure n="22"><staff n="1"><layer n="1">
@@ -299,7 +301,8 @@
 <note xml:id="n88" pname="c" oct="5" dur="4">
 <verse n="1"><syl>New</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">A</harm>
+               </measure>
 <measure n="26"><staff n="1"><layer n="1">
 <note xml:id="n89" pname="b" oct="4" dur="4" dots="1">
 <verse n="1"><syl wordpos="i" con="d">Tes</syl></verse></note>

@@ -35,7 +35,6 @@
 <note xml:id="n10" pname="f" oct="4" dur="4">
 <verse n="1"><syl wordpos="t">dren,⠀*</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Dm7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Dm7</harm>
                </measure>
 <sb/>
@@ -48,8 +47,8 @@
 <note xml:id="n14" pname="a" oct="4" dur="8">
 <verse n="1"><syl>your</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Csus4</harm>
-                  <harm staff="1" tstamp="3" place="above">C7/E</harm>
+                  <harm staff="1" tstamp="1" place="above">C</harm>
+                  <harm staff="1" tstamp="3" place="above">C/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">C7/E</harm>
                </measure>

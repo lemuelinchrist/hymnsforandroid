@@ -24,7 +24,7 @@
 <note xml:id="n6" pname="g" oct="4" dur="4"/>
 </layer></staff>
 <slur startid="#n5" endid="#n6"/>
-                  <harm staff="1" tstamp="1" place="above">C7/E</harm>
+                  <harm staff="1" tstamp="1" place="above">C/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C7/E</harm>
                </measure>
 <measure n="3"><staff n="1"><layer n="1">
@@ -149,7 +149,7 @@
 </layer></staff>
 <slur startid="#n33" endid="#n34"/>
 <slur startid="#n35" endid="#n36"/>
-                  <harm staff="1" tstamp="1" place="above">Fmaj7</harm>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Fmaj7</harm>
                </measure>
 <measure n="15"><staff n="1"><layer n="1">
@@ -159,7 +159,7 @@
 <verse n="1"><syl wordpos="t">cy’s</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">Gsus4</harm>
-                  <harm staff="1" tstamp="2" place="above">G7</harm>
+                  <harm staff="1" tstamp="2" place="above">G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Gsus4</harm>
                   <harm staff="1" tstamp="2" place="above" type="hard">G7</harm>
                </measure>
@@ -179,7 +179,8 @@
 <verse n="1"><syl>While</syl></verse></note>
 </layer></staff>
 <slur startid="#n41" endid="#n42"/>
-                  <harm staff="1" tstamp="1" place="above">C/E</harm>
+                  <harm staff="1" tstamp="1" place="above">C</harm>
+                  <harm staff="1" tstamp="2" place="above">C/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C7/E</harm>
                </measure>
 <measure n="18"><staff n="1"><layer n="1">
@@ -208,8 +209,7 @@
 <note xml:id="n49" pname="f" oct="4" dur="4"/>
 </layer></staff>
 <slur startid="#n48" endid="#n49"/>
-                  <harm staff="1" tstamp="1" place="above">Gsus4</harm>
-                  <harm staff="1" tstamp="2" place="above">G7</harm>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G7sus4</harm>
                   <harm staff="1" tstamp="2" place="above" type="hard">G7</harm>
                </measure>
@@ -260,7 +260,7 @@
 <note xml:id="n60" pname="b" oct="4" dur="4"/>
 </layer></staff>
 <slur startid="#n59" endid="#n60"/>
-                  <harm staff="1" tstamp="1" place="above">G7</harm>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
                   <harm staff="1" tstamp="2" place="above">C/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G7</harm>
                   <harm staff="1" tstamp="2" place="above" type="hard">C7/E</harm>
@@ -291,8 +291,7 @@
 <note xml:id="n67" pname="f" oct="4" dur="4"/>
 </layer></staff>
 <slur startid="#n66" endid="#n67"/>
-                  <harm staff="1" tstamp="1" place="above">Gsus4</harm>
-                  <harm staff="1" tstamp="2" place="above">G7</harm>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G7sus4</harm>
                   <harm staff="1" tstamp="2" place="above" type="hard">G7</harm>
                </measure>
@@ -317,7 +316,7 @@
 </layer></staff>
 <slur startid="#n70" endid="#n71"/>
 <slur startid="#n72" endid="#n73"/>
-                  <harm staff="1" tstamp="1" place="above">Fmaj7</harm>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Fmaj7</harm>
                </measure>
 <measure n="31"><staff n="1"><layer n="1">
@@ -327,7 +326,7 @@
 <verse n="1"><syl>I</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">Gsus4</harm>
-                  <harm staff="1" tstamp="2" place="above">G7</harm>
+                  <harm staff="1" tstamp="2" place="above">G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Gsus4</harm>
                   <harm staff="1" tstamp="2" place="above" type="hard">G7</harm>
                </measure>

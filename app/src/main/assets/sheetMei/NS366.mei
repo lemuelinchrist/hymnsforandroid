@@ -40,8 +40,7 @@
 <verse n="1"><syl eol="1" wordpos="t">der</syl></verse></note>
 </layer></staff>
 <tie startid="#n10" endid="#n11"/>
-                  <harm staff="1" tstamp="1" place="above">C/G</harm>
-                  <harm staff="1" tstamp="3" place="above">G</harm>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C/G</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">G</harm>
                </measure>
@@ -53,7 +52,8 @@
 <note xml:id="n13" pname="e" oct="4" dur="4">
 <verse n="1"><syl>I’d</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
+               </measure>
 <measure n="6"><staff n="1"><layer n="1">
 <note xml:id="n14" pname="f" oct="4" dur="2" dots="1">
 <verse n="1"><syl wordpos="i" con="d">whol</syl></verse></note>
@@ -94,7 +94,8 @@
 <note xml:id="n23" pname="b" oct="4" dur="4">
 <verse n="1"><syl>in</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">C</harm>
+               </measure>
 <measure n="10"><staff n="1"><layer n="1">
 <note xml:id="n24" pname="c" oct="5" dur="2" dots="1">
 <verse n="1"><syl>word</syl></verse></note>

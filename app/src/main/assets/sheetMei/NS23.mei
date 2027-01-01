@@ -44,7 +44,7 @@
 <measure n="4"><staff n="1"><layer n="1">
 <note xml:id="n11" pname="b" oct="3" dur="1"/>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Bm7/A</harm>
+                  <harm staff="1" tstamp="1" place="above">D/A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Bm7/A</harm>
                </measure>
 <sb/>
@@ -91,6 +91,7 @@
 </beam>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">A7</harm>
+                  <harm staff="1" tstamp="3" place="above">A7/C♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A7</harm>
                </measure>
 <sb/>
@@ -149,7 +150,7 @@
 <verse n="1"><syl>is</syl></verse></note>
 </beam>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">F♯7</harm>
+                  <harm staff="1" tstamp="1" place="above">F♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">F♯7</harm>
                </measure>
 <sb/>
@@ -163,7 +164,6 @@
 <verse n="1"><syl>she</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">G</harm>
-                  <harm staff="1" tstamp="3" place="above">G/F♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Gmaj7/F♯</harm>
                </measure>
@@ -210,7 +210,6 @@
 <verse n="1"><syl>the</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">G</harm>
-                  <harm staff="1" tstamp="3" place="above">G/F♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Gmaj7/F♯</harm>
                </measure>

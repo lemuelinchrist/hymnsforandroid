@@ -110,7 +110,7 @@
 <note xml:id="n32" pname="g" oct="4" dur="4">
 <verse n="1"><syl>my</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">G7</harm>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G7</harm>
                </measure>
 <measure n="10"><staff n="1"><layer n="1">
@@ -220,7 +220,7 @@
 </layer></staff>
 <dir startid="#r60" place="above" staff="1"><rend rend="box" fontweight="bold">Chorus</rend></dir>
                   <harm staff="1" tstamp="1" place="above">Cm</harm>
-                  <harm staff="1" tstamp="3" place="above">Cm/B♭</harm>
+                  <harm staff="1" tstamp="3" place="above">Cm7/B♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Cm</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Cm/B♭</harm>
                </measure>
@@ -273,7 +273,8 @@
 <note xml:id="n77" pname="c" oct="5" dur="4">
 <verse n="1"><syl>a</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Cm7/B♭</harm>
+                  <harm staff="1" tstamp="1" place="above">Cm</harm>
+                  <harm staff="1" tstamp="3" place="above">Cm7/B♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Cm7/B♭</harm>
                </measure>
 <measure n="23"><staff n="1"><layer n="1">
@@ -325,7 +326,8 @@
 <note xml:id="n91" pname="c" oct="5" dur="4">
 <verse n="1"><syl>the</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Cm7/B♭</harm>
+                  <harm staff="1" tstamp="1" place="above">Cm</harm>
+                  <harm staff="1" tstamp="3" place="above">Cm7/B♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Cm7/B♭</harm>
                </measure>
 <measure n="27"><staff n="1"><layer n="1">
@@ -371,7 +373,7 @@
 <note xml:id="n104" pname="g" oct="4" dur="4">
 <verse n="1"><syl>who</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Cm7/B♭</harm>
+                  <harm staff="1" tstamp="1" place="above">Cm</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Cm7/B♭</harm>
                </measure>
 <measure n="31"><staff n="1"><layer n="1">
@@ -388,7 +390,7 @@
 <verse n="1"><syl>in</syl></verse></note>
 </layer></staff>
 <tie startid="#n107" endid="#n108"/>
-                  <harm staff="1" tstamp="1" place="above">G7</harm>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G7</harm>
                </measure>
 <measure n="32"><staff n="1"><layer n="1">

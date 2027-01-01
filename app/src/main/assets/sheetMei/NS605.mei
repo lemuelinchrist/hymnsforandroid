@@ -37,8 +37,7 @@
 </beam>
 </layer></staff>
 <tie startid="#n10" endid="#n11"/>
-                  <harm staff="1" tstamp="1" place="above">E♭</harm>
-                  <harm staff="1" tstamp="3" place="above">E♭/G</harm>
+                  <harm staff="1" tstamp="1" place="above">E♭/G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">E♭maj7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">E♭/G</harm>
                </measure>
@@ -53,7 +52,7 @@
 <note xml:id="n15" pname="b" oct="3" dur="4">
 <verse n="1"><syl eol="1" wordpos="t">ing?</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">A♭maj7</harm>
+                  <harm staff="1" tstamp="1" place="above">A♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A♭maj7</harm>
                </measure>
 <measure n="4"><staff n="1"><layer n="1">
@@ -97,7 +96,7 @@
 <verse n="1"><syl>With</syl></verse></note>
 </layer></staff>
 <tie startid="#n25" endid="#n26"/>
-                  <harm staff="1" tstamp="1" place="above">A♭maj7</harm>
+                  <harm staff="1" tstamp="1" place="above">A♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A♭maj7</harm>
                </measure>
 <measure n="6"><staff n="1"><layer n="1">
@@ -182,7 +181,7 @@
 <slur startid="#n49" endid="#n50"/>
 <tie startid="#n51" endid="#n52"/>
 <tie startid="#n54" endid="#n55"/>
-                  <harm staff="1" tstamp="1" place="above">A♭maj7</harm>
+                  <harm staff="1" tstamp="1" place="above">A♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A♭maj7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Fm7</harm>
                </measure>
@@ -215,6 +214,7 @@
 </layer></staff>
 <tie startid="#n61" endid="#n62"/>
                   <harm staff="1" tstamp="1" place="above">A♭</harm>
+                  <harm staff="1" tstamp="3" place="above">A♭/C</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A♭maj7</harm>
                </measure>
 <measure n="13"><staff n="1"><layer n="1">
@@ -228,8 +228,7 @@
 <note xml:id="n66" pname="g" oct="4" dur="4">
 <verse n="1"><syl eol="1" wordpos="t">ing,</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">A♭/B♭</harm>
-                  <harm staff="1" tstamp="3" place="above">B♭7</harm>
+                  <harm staff="1" tstamp="1" place="above">B♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">A♭/B♭</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">B♭7</harm>
                </measure>
@@ -297,8 +296,7 @@
 <verse n="1"><syl>He’s</syl></verse></note>
 </layer></staff>
 <slur startid="#n85" endid="#n86"/>
-                  <harm staff="1" tstamp="1" place="above">E♭/B♭</harm>
-                  <harm staff="1" tstamp="3" place="above">B♭</harm>
+                  <harm staff="1" tstamp="1" place="above">B♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">E♭/B♭</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">B♭</harm>
                </measure>
@@ -366,8 +364,7 @@
 <tie startid="#n104" endid="#n105"/>
 <slur startid="#n104" endid="#n106"/>
 <tie startid="#n108" endid="#n109"/>
-                  <harm staff="1" tstamp="1" place="above">E♭/B♭</harm>
-                  <harm staff="1" tstamp="3" place="above">B♭7</harm>
+                  <harm staff="1" tstamp="1" place="above">B♭</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">E♭/B♭</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">B♭7</harm>
                </measure>

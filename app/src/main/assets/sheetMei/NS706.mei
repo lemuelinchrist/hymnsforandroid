@@ -66,7 +66,7 @@
 </beam>
 </layer></staff>
 <tie startid="#n20" endid="#n21"/>
-                  <harm staff="1" tstamp="1" place="above">Cmaj7</harm>
+                  <harm staff="1" tstamp="1" place="above">C</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Cmaj7</harm>
                </measure>
 <measure n="4"><staff n="1"><layer n="1">
@@ -138,7 +138,7 @@
 </beam>
 </layer></staff>
 <tie startid="#n41" endid="#n42"/>
-                  <harm staff="1" tstamp="1" place="above">Cmaj7</harm>
+                  <harm staff="1" tstamp="1" place="above">C</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Cmaj7</harm>
                </measure>
 <measure n="8"><staff n="1"><layer n="1">
@@ -165,7 +165,7 @@
 <note xml:id="n48" pname="d" oct="4" dur="4" dots="1">
 <verse n="1"><syl eol="1" wordpos="t">sion,</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Gmaj7</harm>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Gmaj7</harm>
                </measure>
 <measure n="10"><staff n="1"><layer n="1">
@@ -197,6 +197,7 @@
 <verse n="1"><syl eol="1">pray.</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">C</harm>
+                  <harm staff="1" tstamp="3" place="above">C/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Cmaj7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Am7</harm>
                </measure>
@@ -231,7 +232,7 @@
 <note xml:id="n67" pname="d" oct="4" dur="4" dots="1">
 <verse n="1"><syl eol="1">Lord,</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Gmaj7</harm>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Gmaj7</harm>
                </measure>
 <measure n="14"><staff n="1"><layer n="1">
@@ -263,6 +264,7 @@
 <verse n="1"><syl eol="1" wordpos="t">day,</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">C</harm>
+                  <harm staff="1" tstamp="3" place="above">C/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Cmaj7</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Am7</harm>
                </measure>
@@ -368,7 +370,7 @@
 <note xml:id="n107" pname="d" oct="4" dur="4" dots="1">
 <verse n="1"><syl eol="1">me.</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Gmaj7</harm>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Gmaj7</harm>
                </measure>
 <sb/>

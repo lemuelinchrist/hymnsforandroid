@@ -31,7 +31,7 @@
 <note xml:id="n5" pname="g" oct="4" dur="2" dots="1">
 <verse n="1"><syl>me,</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">E/G♯</harm>
+                  <harm staff="1" tstamp="1" place="above">E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">E/G♯</harm>
                </measure>
 <sb/>
@@ -42,7 +42,8 @@
 <note xml:id="n8" pname="g" oct="4" dur="4">
 <verse n="1"><syl>of</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">E/G♯</harm>
+               </measure>
 <measure n="6"><staff n="1"><layer n="1">
 <note xml:id="n9" pname="a" oct="4" dur="2" dots="1">
 <verse n="1"><syl>man,</syl></verse></note>
@@ -77,7 +78,7 @@
 <note xml:id="n16" pname="f" oct="4" dur="4">
 <verse n="1"><syl>your</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">B7</harm>
+                  <harm staff="1" tstamp="1" place="above">B7/D♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">B7</harm>
                </measure>
 <measure n="10"><staff n="1"><layer n="1">
@@ -183,7 +184,8 @@
 <note xml:id="n38" pname="e" oct="4" dur="4">
 <verse n="1"><syl>How</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">B</harm>
+               </measure>
 <measure n="22"><staff n="1"><layer n="1">
 <note xml:id="n39" pname="c" oct="5" dur="2" dots="1">
 <verse n="1"><syl>sweet</syl></verse></note>
@@ -217,7 +219,6 @@
 <verse n="1"><syl>taste!</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">E</harm>
-                  <harm staff="1" tstamp="3" place="above">E/D♯</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">E</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Emaj7/D♯</harm>
                </measure>
@@ -270,7 +271,7 @@
 <note xml:id="n57" pname="g" oct="4" dur="4">
 <verse n="1"><syl>and</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Amaj7</harm>
+                  <harm staff="1" tstamp="1" place="above">A</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Amaj7</harm>
                </measure>
 <measure n="31"><staff n="1"><layer n="1">

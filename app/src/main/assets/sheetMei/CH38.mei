@@ -44,7 +44,7 @@
 </beam>
 </layer></staff>
 <tie startid="#n12" endid="#n13"/>
-                  <harm staff="1" tstamp="1" place="above">C</harm>
+                  <harm staff="1" tstamp="1" place="above">C/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Cmaj7</harm>
                </measure>
 <measure n="4"><staff n="1"><layer n="1">
@@ -71,7 +71,7 @@
 <verse n="1"><syl wordpos="i" con="d">a</syl></verse><verse n="2"><syl wordpos="i" con="d">a</syl></verse></note>
 </beam>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">G7</harm>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G9</harm>
                </measure>
 <measure n="6"><staff n="1"><layer n="1">
@@ -185,7 +185,8 @@
 <note xml:id="n53" pname="a" oct="4" dur="4">
 <verse n="1"><syl>loves</syl></verse><verse n="2"><syl>loves</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
+               </measure>
 <measure n="14"><staff n="1"><layer n="1">
 <note xml:id="n54" pname="g" oct="4" dur="2" dots="1">
 <verse n="1"><syl eol="1">man;</syl></verse><verse n="2"><syl>me;</syl></verse></note>
@@ -247,7 +248,7 @@
 <note xml:id="n69" pname="e" oct="4" dur="2" dots="1">
 <verse n="1"><syl eol="1" wordpos="t">ers</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">C</harm>
+                  <harm staff="1" tstamp="1" place="above">C/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Cmaj7</harm>
                </measure>
 <measure n="19"><staff n="1"><layer n="1">
@@ -295,7 +296,8 @@
 <note xml:id="n83" pname="a" oct="4" dur="4">
 <verse n="1"><syl>loves</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
+               </measure>
 <measure n="22"><staff n="1"><layer n="1">
 <note xml:id="n84" pname="g" oct="4" dur="2" dots="1">
 <verse n="1"><syl eol="1">man;</syl></verse></note>

@@ -24,7 +24,7 @@
 <note xml:id="n6" pname="g" oct="4" dur="4">
 <verse n="1"><syl wordpos="t">ness</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">C</harm>
+                  <harm staff="1" tstamp="1" place="above">C/E</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Cmaj7</harm>
                </measure>
 <measure n="3"><staff n="1"><layer n="1">
@@ -52,7 +52,8 @@
 <note xml:id="n12" pname="g" oct="4" dur="4">
 <verse n="1"><syl>And</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Am7/G</harm>
+                  <harm staff="1" tstamp="1" place="above">Am7</harm>
+                  <harm staff="1" tstamp="3" place="above">Am7/G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Am7/G</harm>
                </measure>
 <measure n="6"><staff n="1"><layer n="1">
@@ -88,7 +89,8 @@
 <note xml:id="n21" pname="d" oct="4" dur="4">
 <verse n="1"><syl>His</syl></verse></note>
 </layer></staff>
-</measure>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
+               </measure>
 <measure n="10"><staff n="1"><layer n="1">
 <note xml:id="n22" pname="e" oct="4" dur="2" dots="1">
 <verse n="1"><syl wordpos="i" con="d">full</syl></verse></note>
@@ -123,7 +125,8 @@
 <note xml:id="n29" pname="g" oct="4" dur="4">
 <verse n="1"><syl>And</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Am7/G</harm>
+                  <harm staff="1" tstamp="1" place="above">Am7</harm>
+                  <harm staff="1" tstamp="3" place="above">Am7/G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Am7/G</harm>
                </measure>
 <measure n="14"><staff n="1"><layer n="1">
@@ -132,7 +135,7 @@
 <note xml:id="n31" pname="e" oct="4" dur="4">
 <verse n="1"><syl wordpos="i" con="d">up</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Fmaj7</harm>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Fmaj7</harm>
                </measure>
 <measure n="15"><staff n="1"><layer n="1">
@@ -211,8 +214,7 @@
 <note xml:id="n46" pname="b" oct="4" dur="4">
 <verse n="1"><syl wordpos="t">sus</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Gsus4</harm>
-                  <harm staff="1" tstamp="3" place="above">G7</harm>
+                  <harm staff="1" tstamp="1" place="above">G</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G7sus4</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">G7</harm>
                </measure>
@@ -220,7 +222,7 @@
 <note xml:id="n47" pname="b" oct="4" dur="1">
 <verse n="1"><syl>Christ.</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">G7/B</harm>
+                  <harm staff="1" tstamp="1" place="above">G/B</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">G7/B</harm>
                </measure>
 <sb/>
@@ -229,7 +231,6 @@
 <verse n="1"><syl>Grace</syl></verse></note>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">C</harm>
-                  <harm staff="1" tstamp="3" place="above">C/B</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">C</harm>
                   <harm staff="1" tstamp="3" place="above" type="hard">Cmaj7/B</harm>
                </measure>
@@ -239,7 +240,6 @@
 <note xml:id="n50" pname="g" oct="4" dur="4">
 <verse n="1"><syl wordpos="i" con="d">re</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Am7</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Am7</harm>
                </measure>
 <measure n="28"><staff n="1"><layer n="1">
@@ -265,7 +265,7 @@
 <note xml:id="n55" pname="e" oct="4" dur="4">
 <verse n="1"><syl>through</syl></verse></note>
 </layer></staff>
-                  <harm staff="1" tstamp="1" place="above">Fmaj7</harm>
+                  <harm staff="1" tstamp="1" place="above">F</harm>
                   <harm staff="1" tstamp="1" place="above" type="hard">Fmaj7</harm>
                </measure>
 <measure n="31"><staff n="1"><layer n="1">
