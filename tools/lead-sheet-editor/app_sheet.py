@@ -262,17 +262,25 @@ def compare(a, b):
 def words_to_start(mei):
     """Many sheets have the word of a tied note under its second half (the "Lamb" of NS39, bar 4: 1,497 times in the app's sheets). The word goes to the
     start of the note, where it is sung. Not when the first half still belongs to the word before (a slur leads to it) or has a word itself.
+    So with a slur whose only word stands under a later note of it (the "you" of NS3, bar 15: 608 times): the word goes to the slur's first note.
     -> (the text, {the note that had the word: the note that has it now})"""
     note = re.compile(r'<(note|rest|space|mRest|mSpace)\b[^>]*?(?:/>|>.*?</\1>)', re.S); a, b = mei.find('<section>'), mei.rfind('</section>')
     order = [(attr(m.group(0), 'xml:id'), m.group(0)) for m in note.finditer(mei, max(a, 0), b)]; at = {i: k for k, (i, _) in enumerate(order)}
     def pairs(tag): return [(at[x], at[y]) for x, y in ((attr(t, 'startid')[1:], attr(t, 'endid')[1:]) for t in re.findall(r'<%s\b[^>]*/>' % tag, mei) if attr(t, 'startid') and attr(t, 'endid')) if x in at and y in at]
     def pitch(k): return attr(order[k][1], 'pname'), attr(order[k][1], 'oct')
     ties = {y for x, y in pairs('tie') if x == y - 1 and pitch(x) == pitch(y)}; slurs = pairs('slur'); moved = {}
+    def bare(k): return '<verse' not in order[k][1]
+    def led(k): return any(x < k <= y for x, y in slurs)
+    for x, y in sorted(slurs):
+        sung = [k for k in range(x, y + 1) if not bare(k)]
+        if len(sung) != 1 or sung[0] == x or any(order[k][1].startswith(('<rest', '<mRest')) for k in range(x, sung[0])): continue
+        while x in ties and bare(x): x -= 1   # the slur's first note is itself held on from the bar before
+        if bare(x) and not led(x) and order[x][0] not in moved.values(): moved[order[sung[0]][0]] = order[x][0]
     for k in sorted(ties):
-        if '<verse' not in order[k][1]: continue
+        if bare(k) or order[k][0] in moved: continue
         h = k - 1
-        while h in ties and '<verse' not in order[h][1]: h -= 1
-        if '<verse' not in order[h][1] and not any(x < h <= y for x, y in slurs): moved[order[k][0]] = order[h][0]
+        while h in ties and bare(h): h -= 1
+        if bare(h) and not led(h) and order[h][0] not in moved.values(): moved[order[k][0]] = order[h][0]
     if not moved: return mei, moved
     words = {to: ''.join(re.findall(r'\s*<verse\b.*?</verse>', order[at[i]][1], re.S)) for i, to in moved.items()}
     def put(m):

@@ -5,7 +5,7 @@
 const fs = require('fs'), os = require('os'), path = require('path'), assert = require('assert'), {spawn, execFileSync} = require('child_process'), {chromium} = require(process.env.PW || 'playwright');
 const REPO = path.join(__dirname, '../..'), T = fs.mkdtempSync(path.join(os.tmpdir(), 'lead-')), PORT = 8790 + (process.pid % 100), A = 'app/src/main/assets/', U = `http://127.0.0.1:${PORT}/`, pics = process.argv[2];
 for (const d of [A + 'sheetMei', A + 'sheetLyrics', 'tools/ns-polish/hard', 'tools/ns-polish/medium', 'tools/ns-polish/orig', 'root']) fs.mkdirSync(path.join(T, d), {recursive: true});
-const IDS = ['NS1', 'NS10016', 'NS143', 'NS49', 'NS39', 'NS732', 'BF577', 'E12', 'BF484', 'BF163', 'BF526', 'NS42'];
+const IDS = ['NS1', 'NS10016', 'NS143', 'NS49', 'NS39', 'NS732', 'BF577', 'E12', 'BF484', 'BF163', 'BF526', 'NS42', 'NS3'];
 const sheet = (i, root = T) => path.join(root, A, 'sheetMei', i + '.mei'), read = (i) => fs.readFileSync(sheet(i), 'utf8'), was = {};
 // the sheets as they were in this commit: those of the app go on changing
 const orig = (i) => was[i] || (was[i] = execFileSync('git', ['show', '550c9aa3a:' + A + 'sheetMei/' + i + '.mei'], {cwd: REPO, encoding: 'utf8', maxBuffer: 1e8}));
@@ -97,6 +97,11 @@ let n = 0;
       await p.waitForFunction(() => /nothing to save/.test(document.getElementById('toast').textContent) || !document.getElementById('toapp').hidden); assert.ok(!await p.isVisible('#toapp'), h + ': ' + await p.textContent('#toappList'));
       if (!/^bass\/(bcc|alt)\/x$/.test(h)) assert.ok(await p.evaluate(() => !!window.leadSheet.sheet().acc), h + ' has no piano part on the page');
     }
+  });
+  await test('a slur whose word stands under its second note in the app (NS3, bar 15, "you") is drawn where the app has it', async () => {
+    await type('NS3'); await opened('NS3'); const r = await p.evaluate(() => { const L = window.leadSheet, n = L.sheet().notes, k = n.findIndex((x) => x.w && x.w[0] === 'you'), m = L.mei(), ids = [...m.matchAll(/<(?:note|rest) xml:id="([^"]+)"/g)].map((x) => x[1]); L.select(k);
+      return {here: [n[k - 1].w[0], n[k].p, n[k].d, n[k + 1].p, n[k + 1].w[0], n[k + 2].w[0]], slurs: [...m.matchAll(/<slur startid="#([^"]+)" endid="#([^"]+)"/g)].map((x) => [ids.indexOf(x[1]), ids.indexOf(x[2])]), k}; });
+    assert.deepEqual(r.here, ['in', 71, 2, 69, '', 'and']); assert.ok(r.slurs.some((x) => x[0] === r.k && x[1] === r.k + 1), JSON.stringify(r)); assert.ok(!r.slurs.some((x) => x[0] === r.k - 1)); await shot('slur');
   });
   await test('a change made while the page reads the file again is kept', async () => {
     await type('NS42'); await opened('NS42'); let late = 0;

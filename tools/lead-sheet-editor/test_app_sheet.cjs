@@ -30,6 +30,15 @@ def facts(t):
     ends={}
     for e in sc.iter(N+'ending'):
         for j,m in enumerate(e.findall(N+'measure')): ends[m]=(e.get('label'),j==0)
+    # a slur with one word, and that not under its first note: the word is the first note's (or that of the note tied to it)
+    el=list(sc.iter(N+'note'));has=lambda k:any(''.join(v.itertext()).strip() for v in el[k].iter(N+'verse'));every=[e for e in sc.iter() if e.tag in(N+'note',N+'rest',N+'mRest')]
+    so={e:k for k,e in enumerate(every)};before={y:x[-1] for y,x in ties.items()};no={e.get(X):k for k,e in enumerate(el)}
+    for a,b in sorted((no[s.get('startid')[1:]],no[s.get('endid')[1:]]) for s in sc.iter(N+'slur') if (s.get('startid') or '')[1:] in no and (s.get('endid') or '')[1:] in no):
+        w=[k for k in range(a,b+1) if has(k)]
+        if len(w)!=1 or w[0]==a or so[el[w[0]]]-so[el[a]]!=w[0]-a: continue
+        while not has(a) and no.get(before.get(el[a].get(X)))==a-1 and (el[a].get('pname'),el[a].get('oct'))==(el[a-1].get('pname'),el[a-1].get('oct')): a-=1
+        if has(a) or any(no.get((s.get('startid') or '')[1:],9e9)<a<=no.get((s.get('endid') or '')[1:],-1) for s in sc.iter(N+'slur')): continue
+        for v in list(el[w[0]].findall(N+'verse')): el[w[0]].remove(v); el[a].append(v)
     out=[];t0=0;last={};song=[];ms=list(sc.iter(N+'measure'));info={}
     nn={x.get(X):k for k,x in enumerate(sc.iter(N+'note'))};sl=[(nn.get(s.get('startid')[1:],9e9),nn.get(s.get('endid')[1:],-1)) for s in sc.iter(N+'slur') if s.get('startid') and s.get('endid')]
     for bi,m in enumerate(ms):

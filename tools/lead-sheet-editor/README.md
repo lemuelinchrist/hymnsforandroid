@@ -38,7 +38,7 @@ Type a number in **Open** at the top left (**O** goes there; `NS49`, `ns 49`, al
 **Save to app** puts the changes into the app's sheet. First it lists them bar by bar (chords as *from → to*); nothing is written before the second
 **Save to app**. Only the bars that differ are written new: the others, the further stanzas, and the ids of the notes stay as they were (translations hang their words on
 those ids: when some would lose their words, or a new sung note has none in them, it refuses). Many of the app's sheets have
-the word of a tied note under its second half; the editor puts it at the note's start, and so does Save to app, in the translations too. The chords are the sheet's Medium chords; when they change, the written-out Hard chords (`<harm type="hard">`
+the word of a tied note under its second half, or that of a slur under a later note of it; the editor puts it at the start, and so does Save to app, in the translations too. The chords are the sheet's Medium chords; when they change, the written-out Hard chords (`<harm type="hard">`
 and `tools/ns-polish/*/<id>.txt`) go, and the apps make Hard from the new ones (`enrich.js`). It warns when the app's sheet was changed after the draft was begun;
 **Versions → Start again from the app's sheet** then opens the new one and keeps the draft in the list. The former app sheet stays in the song's folder (`app-<time>.mei`), and every
 save is a line in `temp/transcribe/app-saves.tsv`. It does not commit anything and does not touch the database: a changed key or time has to follow there. The first sheet of a song
