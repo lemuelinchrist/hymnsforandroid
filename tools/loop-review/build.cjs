@@ -64,7 +64,7 @@ const titles = Object.fromEntries(execFileSync('sqlite3', ['-separator', '\t', '
       if (v.away) why.push(`it ends on ${v.end}, not on its home chord ${v.home}`);
       if (base.sec > 1.8) why.push(`${base.sec} seconds of waiting before it starts again`);
       if (base.sec <= 0.6) why.push(base.sec <= 0.05 ? 'no pause at all to breathe' : `only ${base.sec} seconds to breathe`);
-      const suggest = v.away && has(3) ? 3 : base.sec > 1.8 && has(4) ? 4 : !v.attacks && options.some((o) => o.pick === 5 && o.sec >= 0.3) ? 5 : one && has(3) ? 3 : base.sec <= 0.05 && has(4) ? 4 : 1;
+      const suggest = v.away && has(3) ? 3 : base.sec > 1.8 && has(4) ? 4 : !v.attacks && options.some((o) => o.pick === 5 && o.sec >= 0.7) ? 5 : one && has(3) ? 3 : base.sec <= 0.05 && has(4) ? 4 : 1;
       out.push({id, title: titles[id] || '', bpm: base.bpm, bar: v.bar, why, suggest, start: r.start, options, md5: crypto.createHash('md5').update(mei).digest('hex')});
       console.log(id, `${base.bars} bars ${base.sec}s`, '->', suggest, '|', options.map((o) => `${o.pick}:${o.bars}b/${o.sec}s${o.chord ? ' ' + [o, ...o.others].map((x) => x.chord).join(',') : ''}`).join('  '));
     }

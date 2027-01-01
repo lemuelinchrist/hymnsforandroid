@@ -61,7 +61,7 @@ function variants(mei) {
     put({pick: 2, name: 'Breathe', text: `one more bar: ${h ? 'the last note held on, then a rest' : 'a rest'}`, mei: before + withTies(filled, m.tie) + m.text + tail});
   }
 
-  const first = harms[0], lead = minor ? [[K(4) + '7'], [K(2) + 'm'], [K(2) + 'm', K(4) + '7']] : [[K(2) + 'm7'], [K(1) + '7'], [K(2) + 'm7', K(1) + '7'], [K(-1)]];
+  const first = harms[0], lead = minor ? [[K(4) + '7'], [K(2) + 'm'], [K(2) + 'm', K(4) + '7']] : [[K(1) + '7'], [K(2) + 'm7'], [K(2) + 'm7', K(1) + '7'], [K(-1)]];
   if (!away) {
     const cs = lead.map((c) => c.map(pretty)).sort((a, b) => (root(a[0]) === root(first)) - (root(b[0]) === root(first)));
     for (const h of holds) for (const c of cs) {
@@ -99,7 +99,7 @@ function variants(mei) {
   };
   if (!away && oldRight !== 'rptend') {
     const half = 1 + (count === 3 ? 2 : Math.ceil(count / 2)), own = (/<harm\b[^>]*>([^<]*)<\/harm>/.exec(last) || [])[1] || home;
-    const whole = lead.map((c) => c.map(pretty)), split = lead.filter((c) => c.length === 1).map((c) => [own, pretty(c[0])]);
+    const whole = lead.map((c) => c.map(pretty)), split = lead.filter((c) => c.length === 1).map((c) => [own, pretty(c[0])]).filter((c) => c[0] !== c[1]);
     for (const short of [shorter(), null].filter((x, k) => x || k)) {   // the last note a beat shorter, for a breath; where that upsets the upbeat, as it is
     const text2 = (short ? last.replace(layer, () => short) : last).replace(/<harm\b[^>]*>[^<]*<\/harm>\s*/g, ''), ids = [...text2.matchAll(/xml:id="([^"]+)"/g)].map((m) => m[1]);
     const copy = text2.replace(/(xml:id="|(?:startid|endid|plist)="#)([^"]+)"/g, (t, a, id) => (ids.includes(id) ? `${a}${id}l"` : t));
@@ -113,7 +113,7 @@ function variants(mei) {
     }
   }
 
-  if (!attacks && all.length > 2) put({pick: 4, name: 'Shorter', text: 'the last bar is left out while Loop is on', mei: before + open(last, {type: 'end', right: 'end'}) + tail});
+  if (!attacks && all.length > 2 && oldRight !== 'rptend') put({pick: 4, name: 'Shorter', text: 'the last bar is left out while Loop is on', mei: before + open(last, {type: 'end', right: 'end'}) + tail});
   const cut = shorter();
   if (cut) put({pick: 4, name: 'Shorter', text: 'the last note stops a beat earlier', mei: before + last.replace(layer, () => cut) + tail});
   return {home, end, first, away, bar, attacks, options: out};
