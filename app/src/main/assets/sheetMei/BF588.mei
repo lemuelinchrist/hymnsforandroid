@@ -90,8 +90,10 @@
 <measure n="27"><staff n="1"><layer n="1"><rest xml:id="n112" dur="2"/><beam><note xml:id="n113" dur="8" pname="g" oct="4"><verse n="1"><syl wordpos="i" con="d">Naz</syl></verse></note><note xml:id="n114" dur="8" pname="f" oct="4" accid.ges="s"><verse n="1"><syl wordpos="m" con="d">a</syl></verse></note><note xml:id="n115" dur="8" pname="f" oct="4" accid.ges="s"/><note xml:id="n116" dur="8" pname="g" oct="4"><verse n="1"><syl eol="1" wordpos="t">rites.</syl></verse></note></beam></layer></staff><slur startid="#n114" endid="#n115"/><tie startid="#n116" endid="#n117"/>
                   <harm staff="1" tstamp="1" place="above">D</harm>
                </measure>
-<measure n="28" right="end"><staff n="1"><layer n="1"><note xml:id="n117" dur="4" pname="g" oct="4"/><rest xml:id="n118" dur="4"/><rest xml:id="n119" dur="2"/></layer></staff>
+<measure n="28"><staff n="1"><layer n="1"><note xml:id="n117" dur="4" pname="g" oct="4"/><rest xml:id="n118" dur="4"/><rest xml:id="n119" dur="2"/></layer></staff>
                   <harm staff="1" tstamp="1" place="above">G</harm>
                </measure>
+<measure n="29" type="loop" right="rptend"><staff n="1"><layer n="1"><rest xml:id="lrlr0" dur="1"/></layer></staff><harm staff="1" tstamp="1" place="above">D7</harm></measure>
+<measure n="29" type="end" right="end"><staff n="1"><layer n="1"><rest xml:id="lrer0" dur="1"/></layer></staff><harm staff="1" tstamp="1" place="above">G</harm></measure>
 </section>
 </score></mdiv></body></music></mei>

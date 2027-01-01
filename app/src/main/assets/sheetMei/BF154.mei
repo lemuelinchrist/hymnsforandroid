@@ -57,10 +57,12 @@
                   <harm staff="1" tstamp="1" place="above">D</harm>
                   <harm staff="1" tstamp="3" place="above">D/F♯</harm>
                </measure>
-<measure n="16" right="end"><staff n="1"><layer n="1"><rest xml:id="n56" dur="2"/><rest xml:id="n57" dur="2"/></layer></staff>
+<measure n="16" type="loop" right="rptend"><staff n="1"><layer n="1"><rest xml:id="n56" dur="2"/><rest xml:id="n57" dur="2"/></layer></staff>
                   <harm staff="1" tstamp="1" place="above">G</harm>
                   <harm staff="1" tstamp="3" place="above">A7</harm>
                </measure>
+<measure n="16" type="end" right="end"><staff n="1"><layer n="1"><rest xml:id="n56e" dur="2"/><rest xml:id="n57e" dur="2"/></layer></staff>
+                  <harm staff="1" tstamp="1" place="above">D</harm></measure>
 </section>
 </score></mdiv></body>
 <back><div type="verses">

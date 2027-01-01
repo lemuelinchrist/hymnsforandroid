@@ -326,11 +326,13 @@
 <tie startid="#n78" endid="#n79"/>
                   <harm staff="1" tstamp="1" place="above">B♭/F</harm>
                </measure>
-<measure n="40" right="end"><staff n="1"><layer n="1">
+<measure n="40"><staff n="1"><layer n="1">
 <note xml:id="n79" pname="f" oct="4" dur="1"/>
 </layer></staff>
                   <harm staff="1" tstamp="1" place="above">F</harm>
                </measure>
+<measure n="41" type="loop" right="rptend"><staff n="1"><layer n="1"><rest xml:id="lrlr0" dur="1"/></layer></staff><harm staff="1" tstamp="1" place="above">C7</harm></measure>
+<measure n="41" type="end" right="end"><staff n="1"><layer n="1"><rest xml:id="lrer0" dur="1"/></layer></staff><harm staff="1" tstamp="1" place="above">F</harm></measure>
 </section></score></mdiv></body>
 <back><div type="verses">
 <lg label="2."><l>If there’s less of earth joy,</l><l>Give, Lord, more of heaven.</l><l>Let the spirit praise Thee,</l><l>Though the heart be riven;</l><l>If sweet earthly ties, Lord,</l><l>Break at Thy decree,</l><l>Let the tie that binds us,</l><l>Closer, sweeter, be.</l></lg>

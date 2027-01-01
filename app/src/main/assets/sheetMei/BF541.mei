@@ -93,7 +93,9 @@
                   <harm staff="1" tstamp="1" place="above">D</harm>
                   <harm staff="1" tstamp="3" place="above">E7</harm>
                </measure>
-<measure n="24" right="end"><staff n="1"><layer n="1"><note xml:id="n106" dur="2" dots="1" pname="a" oct="4"><verse n="1"><syl>Him</syl></verse></note><rest xml:id="n107" dur="4"/></layer></staff>
+<measure n="24" type="loop" right="rptend"><staff n="1"><layer n="1"><note xml:id="n106l" dur="2" dots="1" pname="a" oct="4"><verse n="1"><syl>Him</syl></verse></note><rest xml:id="n107l" dur="4"/></layer></staff>
+                  <harm staff="1" tstamp="1" place="above">A</harm><harm staff="1" tstamp="3" place="above">E7</harm></measure>
+<measure n="24" type="end" right="end"><staff n="1"><layer n="1"><note xml:id="n106" dur="2" dots="1" pname="a" oct="4"><verse n="1"><syl>Him</syl></verse></note><rest xml:id="n107" dur="4"/></layer></staff>
                   <harm staff="1" tstamp="1" place="above">A</harm>
                </measure>
 </section>

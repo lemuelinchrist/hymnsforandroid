@@ -37,6 +37,7 @@
 <measure n="29"><staff n="1"><layer n="1"><note xml:id="n66" dur="2" pname="g" oct="4"><verse n="1"><syl eol="1">earth.</syl></verse></note><note xml:id="n67" dur="4" pname="e" oct="4"><verse n="1"><syl wordpos="i" con="d">A</syl></verse></note></layer></staff><harm staff="1" place="above" tstamp="1">C</harm></measure>
 <measure n="30"><staff n="1"><layer n="1"><note xml:id="n68" dur="4" pname="d" oct="4"><verse n="1"><syl wordpos="t">men</syl></verse></note><note xml:id="n69" dur="8" pname="e" oct="4"><verse n="1"><syl>and</syl></verse></note><note xml:id="n70" dur="4" pname="d" oct="4"><verse n="1"><syl wordpos="i" con="d">a</syl></verse></note><note xml:id="n71" dur="8" pname="c" oct="4"/></layer></staff><harm staff="1" place="above" tstamp="1">G</harm><slur startid="#n70" endid="#n71"/></measure>
 <measure n="31"><staff n="1"><layer n="1"><note xml:id="n72" dur="2" dots="1" pname="c" oct="4"><verse n="1"><syl eol="1" wordpos="t">men.</syl></verse></note></layer></staff><harm staff="1" place="above" tstamp="1">C</harm></measure>
-<measure n="32" right="end"><staff n="1"><layer n="1"><rest xml:id="n73" dur="2" dots="1"/></layer></staff><harm staff="1" place="above" tstamp="1">C</harm></measure>
+<measure n="32" type="loop" right="rptend"><staff n="1"><layer n="1"><rest xml:id="n73l" dur="2" dots="1"/></layer></staff><harm staff="1" tstamp="1" place="above">G7</harm></measure>
+<measure n="32" type="end" right="end"><staff n="1"><layer n="1"><rest xml:id="n73" dur="2" dots="1"/></layer></staff><harm staff="1" place="above" tstamp="1">C</harm></measure>
 </section>
 </score></mdiv></body></music></mei>

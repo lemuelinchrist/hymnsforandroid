@@ -347,10 +347,15 @@
 <measure n="26"><staff n="1"><layer n="1">
 <note xml:id="n103" pname="e" oct="4" dur="1"/>
 </layer></staff>
-<tie startid="#n103" endid="#n104"/>
+<tie startid="#n103" endid="#n104l"/><tie startid="#n103" endid="#n104"/>
                   <harm staff="1" tstamp="1" place="above">A♭/E♭</harm>
                </measure>
-<measure n="27" right="end"><staff n="1"><layer n="1">
+<measure n="27" type="loop" right="rptend"><staff n="1"><layer n="1">
+<note xml:id="n104l" pname="e" oct="4" dur="2" dots="1"/>
+<rest xml:id="r105l" dur="4"/>
+</layer></staff>
+                  <harm staff="1" tstamp="1" place="above">E♭</harm><harm staff="1" tstamp="3" place="above">B♭7</harm></measure>
+<measure n="27" type="end" right="end"><staff n="1"><layer n="1">
 <note xml:id="n104" pname="e" oct="4" dur="2" dots="1"/>
 <rest xml:id="r105" dur="4"/>
 </layer></staff>

@@ -64,7 +64,9 @@
                   <harm staff="1" tstamp="1" place="above">A7</harm>
                   <harm staff="1" tstamp="3" place="above">A7/C♯</harm>
                </measure>
-<measure n="19" right="end"><staff n="1"><layer n="1"><note xml:id="n44" dur="1" pname="d" oct="4"><verse n="1"><syl eol="1">You.</syl></verse></note></layer></staff>
+<measure n="19" type="loop" right="rptend"><staff n="1"><layer n="1"><note xml:id="n44l" dur="1" pname="d" oct="4"><verse n="1"><syl eol="1">You.</syl></verse></note></layer></staff>
+                  <harm staff="1" tstamp="1" place="above">D</harm><harm staff="1" tstamp="3" place="above">A7</harm></measure>
+<measure n="19" type="end" right="end"><staff n="1"><layer n="1"><note xml:id="n44" dur="1" pname="d" oct="4"><verse n="1"><syl eol="1">You.</syl></verse></note></layer></staff>
                   <harm staff="1" tstamp="1" place="above">D</harm>
                </measure>
 </section>

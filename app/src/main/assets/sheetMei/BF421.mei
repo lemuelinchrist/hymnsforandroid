@@ -224,12 +224,17 @@
 <note xml:id="n66" pname="f" oct="4" dur="2" dots="1"/>
 </layer></staff>
 <tie startid="#n65" endid="#n66"/>
-<tie startid="#n66" endid="#n67"/>
-<slur startid="#n64" endid="#n67"/>
+<tie startid="#n66" endid="#n67l"/><tie startid="#n66" endid="#n67"/>
+<slur startid="#n64" endid="#n67l"/><slur startid="#n64" endid="#n67"/>
                   <harm staff="1" tstamp="1" place="above">F</harm>
                   <harm staff="1" tstamp="3" place="above">B♭/F</harm>
                </measure>
-<measure n="16" right="end"><staff n="1"><layer n="1">
+<measure n="16" type="loop" right="rptend"><staff n="1"><layer n="1">
+<note xml:id="n67l" pname="f" oct="4" dur="2" dots="1"/>
+<rest xml:id="r68l" dur="4"/>
+</layer></staff>
+                  <harm staff="1" tstamp="1" place="above">F</harm><harm staff="1" tstamp="3" place="above">C7</harm></measure>
+<measure n="16" type="end" right="end"><staff n="1"><layer n="1">
 <note xml:id="n67" pname="f" oct="4" dur="2" dots="1"/>
 <rest xml:id="r68" dur="4"/>
 </layer></staff>

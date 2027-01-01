@@ -235,12 +235,17 @@
 <verse n="1"><syl eol="1">all.</syl></verse></note>
 <note xml:id="n69" pname="e" oct="4" dur="2" dots="1"/>
 </layer></staff>
-<tie startid="#n69" endid="#n70"/>
-<slur startid="#n68" endid="#n70"/>
+<tie startid="#n69" endid="#n70l"/><tie startid="#n69" endid="#n70"/>
+<slur startid="#n68" endid="#n70l"/><slur startid="#n68" endid="#n70"/>
                   <harm staff="1" tstamp="1" place="above">E♭</harm>
                   <harm staff="1" tstamp="3" place="above">A♭/E♭</harm>
                </measure>
-<measure n="20" right="end"><staff n="1"><layer n="1">
+<measure n="20" type="loop" right="rptend"><staff n="1"><layer n="1">
+<note xml:id="n70l" pname="e" oct="4" dur="2"/>
+<rest xml:id="r71l" dur="2"/>
+</layer></staff>
+                  <harm staff="1" tstamp="1" place="above">E♭</harm><harm staff="1" tstamp="3" place="above">B♭7</harm></measure>
+<measure n="20" type="end" right="end"><staff n="1"><layer n="1">
 <note xml:id="n70" pname="e" oct="4" dur="2"/>
 <rest xml:id="r71" dur="2"/>
 </layer></staff>

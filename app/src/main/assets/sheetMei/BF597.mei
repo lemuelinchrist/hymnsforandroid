@@ -117,9 +117,11 @@
                   <harm staff="1" tstamp="1" place="above">C</harm>
                   <harm staff="1" tstamp="3" place="above">D</harm>
                </measure>
-<measure n="39" right="end"><staff n="1"><layer n="1"><note xml:id="n136" dur="1" pname="g" oct="4"/></layer></staff>
+<measure n="39"><staff n="1"><layer n="1"><note xml:id="n136" dur="1" pname="g" oct="4"/></layer></staff>
                   <harm staff="1" tstamp="1" place="above">G</harm>
-               </measure>
+               <tie startid="#n136" endid="#lrln"/><tie startid="#n136" endid="#lren"/></measure>
+<measure n="40" type="loop" right="rptend"><staff n="1"><layer n="1"><note xml:id="lrln" dur="2" pname="g" oct="4"/><rest xml:id="lrlr0" dur="2"/></layer></staff><harm staff="1" tstamp="1" place="above">Am7</harm><harm staff="1" tstamp="3" place="above">D7</harm></measure>
+<measure n="40" type="end" right="end"><staff n="1"><layer n="1"><note xml:id="lren" dur="2" pname="g" oct="4"/><rest xml:id="lrer0" dur="2"/></layer></staff><harm staff="1" tstamp="1" place="above">G</harm></measure>
 </section>
 </score>
 </mdiv></body>
