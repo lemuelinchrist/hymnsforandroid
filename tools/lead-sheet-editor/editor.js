@@ -11,6 +11,7 @@
   var scope = 'song', scopeFor = -1;
   var undo = [], redo = [], dirty = false, saving = false, saveTimer = null, changed = {};
   var lh = null, rh = null, leadMei = '', pianoMei = '', sentPiano = null, drawnBars = [];
+  var rec = '', isDraft = false, inApp = false;   // the recording that is played ('' the one in the song's folder); whether the song has a draft here, a sheet in the app
   var ceUi = null, clip = null, toastTimer = null, toldPattern = false, heardIdx = -1;
   var prefs = {counts: true, left: true, keys: true, zoom: 1, metro: false, loop: false, speed: 1, mel: true, acc: true, tone: 'piano', follow: true, theme: ''};
   try { var saved = JSON.parse(localStorage.getItem('leadSheetEditor') || '{}'); Object.keys(prefs).forEach(function (k) { if (typeof saved[k] === typeof prefs[k]) prefs[k] = saved[k]; }); } catch (e) {}
@@ -450,11 +451,29 @@
   // ---- the recording beside the sheet
   // sheet.sync: [[sixteenths from the first note, seconds in the recording], ...], places set by ear; between two of
   // them time runs evenly, outside them at the sheet's tempo.
+  // A recording of HymnsLibrary has its own places (sheet.syncs[its id]); sheet.sync are those of the file in the song's folder.
+  function syncs() { return (rec ? (sheet.syncs || {})[rec] : sheet.sync) || []; }
+  function setSyncs(a) {
+    if (!rec) { if (a) sheet.sync = a; else delete sheet.sync; return; }
+    var all = Object.assign({}, sheet.syncs); if (a) all[rec] = a; else delete all[rec];
+    if (Object.keys(all).length) sheet.syncs = all; else delete sheet.syncs;
+  }
+  function chooseRec(id) {   // which recording is played: the one chosen last for this song, else the first
+    rec = id; $('audio').pause(); $('audio').src = '/audio' + q() + (id ? '&rec=' + encodeURIComponent(id) : ''); $('audio').playbackRate = +$('recRate').value || 1;
+    $('recWhich').value = id; recPanel();
+  }
+  function recChoices(j) {
+    var box = $('recWhich'), all = (j.audio ? [{id: '', name: 'The recording in the song’s folder'}] : []).concat(j.recordings || []), last = null;
+    box.innerHTML = all.map(function (r) { return '<option value="' + M.esc(r.id) + '">' + M.esc(r.name) + '</option>'; }).join('');
+    box.hidden = !all.length; box.disabled = all.length < 2; $('audiocard').hidden = !all.length;
+    try { last = localStorage.getItem('leadSheetRec:' + song); } catch (e) {}
+    if (all.length) chooseRec(all.some(function (r) { return r.id === last; }) ? last : all[0].id); else { rec = ''; $('audio').removeAttribute('src'); }
+  }
   function unit() { return 60 / (sheet.tempo || 90) / 4; }
   function clock() { return M.tempoClock(M.tempoInOrder(M.tempoChanges(sheet), [[0, M.total(sheet.notes)]])); }
   function syncPoints() {
-    var a = (sheet.sync || []).filter(function (x) { return x && x.length === 2; }).slice().sort(function (x, y) { return x[0] - y[0]; });
-    if (!a.length && hintStart != null) { var i = 0; while (i < sheet.notes.length - 1 && M.isRest(sheet.notes[i])) i++; a = [[timeOf(i, sheet.notes), hintStart]]; }
+    var a = syncs().filter(function (x) { return x && x.length === 2; }).slice().sort(function (x, y) { return x[0] - y[0]; });
+    if (!a.length && hintStart != null && !rec) { var i = 0; while (i < sheet.notes.length - 1 && M.isRest(sheet.notes[i])) i++; a = [[timeOf(i, sheet.notes), hintStart]]; }
     return a.length ? a : [[0, 0]];
   }
   function secondsAt(t) {
@@ -473,8 +492,8 @@
   }
   function recPanel() {
     if ($('audiocard').hidden || !sheet) return;
-    var n = (sheet.sync || []).length;
-    $('syncInfo').textContent = n ? n + (n === 1 ? ' place' : ' places') + ' set by ear' : hintStart != null ? 'The start is taken from the transcription' : 'Not set: the recording is taken to start with the first note';
+    var n = syncs().length;
+    $('syncInfo').textContent = n ? n + (n === 1 ? ' place' : ' places') + ' set by ear' : hintStart != null && !rec ? 'The start is taken from the transcription' : 'Not set: the recording is taken to start with the first note';
     $('syncClear').hidden = !n; $('follow').classList.toggle('on', prefs.follow);
     recBar();
   }
@@ -486,7 +505,7 @@
     $('recPlay').textContent = au.paused ? '▶' : '❚❚';
     var box = $('recMarks'), html = '';
     if (dur && sheet) {
-      syncPoints().forEach(function (p) { if (p[1] > 0 || (sheet.sync || []).length) html += '<i style="left:' + (p[1] / dur * 100) + '%" title="Set by ear"></i>'; });
+      syncPoints().forEach(function (p) { if (p[1] > 0 || syncs().length) html += '<i style="left:' + (p[1] / dur * 100) + '%" title="Set by ear"></i>'; });
       var s = secondsAt(selTime()); if (s >= 0 && s <= dur) html += '<i class="sel" style="left:' + (s / dur * 100) + '%" title="The chosen note"></i>';
     }
     box.innerHTML = html;
@@ -549,15 +568,18 @@
   function save() {
     if (saving || !dirty) return;
     saving = true; dirty = false;
-    var lead = leadMei, piano = pianoMei;
-    fetch('/api/sheet' + q() + '&rev=' + rev, {method: 'PUT', body: JSON.stringify(sheet)})
+    var lead = leadMei, piano = pianoMei, mine = song, at = q(), title = sheet.title;   // (another song may be open when the answer comes)
+    fetch('/api/sheet' + at + '&rev=' + rev, {method: 'PUT', body: JSON.stringify(sheet)})
       .then(function (r) { return r.json().then(function (j) { return {code: r.status, j: j}; }); })
       .then(function (r) {
         saving = false;
+        if (r.code === 200 && song !== mine) { option(mine, title); fetch('/api/mei' + at, {method: 'PUT', body: lead}).catch(function () {}); if (dirty) save(); return; }
+        if (song !== mine) { toast('The last change to ' + mine + ' was not saved: ' + (r.j.error || r.code)); if (dirty) save(); return; }
         if (r.code === 200) {
-          rev = r.j.rev; if (dirty) save(); else status('Saved ' + now());
-          fetch('/api/mei' + q(), {method: 'PUT', body: lead}).catch(function () {});   // leadsheet.mei beside it
-          if (piano !== sentPiano) { sentPiano = piano; fetch('/api/mei' + q() + '&kind=piano', {method: 'PUT', body: piano}).catch(function () {}); }   // piano.mei, or none
+          rev = r.j.rev; if (!isDraft) { isDraft = true; option(song, title); }
+          if (dirty) save(); else status('Saved ' + now());
+          fetch('/api/mei' + at, {method: 'PUT', body: lead}).catch(function () {});   // leadsheet.mei beside it
+          if (piano !== sentPiano) { sentPiano = piano; fetch('/api/mei' + at + '&kind=piano', {method: 'PUT', body: piano}).catch(function () {}); }   // piano.mei, or none
         }
         else if (r.code === 409) load(true, 'The file was changed elsewhere at the same moment: that version is shown, your last change was not saved');
         else status('Not saved: ' + (r.j.error || r.code), 'warn');
@@ -565,8 +587,13 @@
   }
   function tidy(s) { s.time = s.time || [4, 4]; s.notes = M.fixTriplets(s.notes || []); s.pickup = s.pickup || 0; M.pinDirs(s); if (!Array.isArray(s.left) || !s.left.length) delete s.left; if (!Array.isArray(s.voice2) || !s.voice2.length) delete s.voice2; return s; }
   function load(keepSel, why) {
+    var mine = song;
     return fetch('/api/sheet' + q()).then(function (r) { return r.json(); }).then(function (j) {
-      if (!j.sheet) { status(j.error || 'No sheet', 'warn'); return; }
+      if (mine !== song) return;   // another one was opened meanwhile
+      if (j.blocked) { block(song, j.error); return; }
+      if (!j.sheet) { status(j.error || 'No sheet', 'warn'); if (!sheet) block(song, j.error || 'No sheet'); return; }
+      $('blocked').hidden = true; document.body.classList.remove('none'); isDraft = !!j.draft; inApp = !!j.inApp; $('toappBtn').hidden = !inApp;
+      if (j.hands) withHands(j.sheet, j.hands);
       var old = sheet; sheet = tidy(j.sheet); rev = j.rev; dirty = false; hintStart = typeof j.start === 'number' ? j.start : null;
       changed = {};
       if (old && keepSel) {   // what changed in the file: compared from the front and from the back
@@ -577,9 +604,9 @@
         undo.push(JSON.stringify(old)); redo = [];
       } else { undo = []; redo = []; sel = anchor = 0; setHand('n'); sentPiano = null; }
       fields(); render();
-      if (j.audio) { $('audiocard').hidden = false; if (!keepSel) $('audio').src = '/audio' + q(); } else $('audiocard').hidden = true;
+      if (!keepSel) recChoices(j);
       recPanel();
-      status(why || (keepSel ? 'Updated from the file ' + now() : 'Loaded'), why ? 'warn' : '');
+      status(why || (keepSel ? 'Updated from the file ' + now() : isDraft ? 'Your draft' : 'From the app'), why ? 'warn' : '');
     });
   }
   function poll() {
@@ -982,10 +1009,11 @@
     else if (a === 'follow') { prefs.follow = !prefs.follow; keep(); recPanel(); follow(); }
     else if (a === 'syncset') {
       var sec = Math.round($('audio').currentTime * 100) / 100, t = selTime();
-      edit(function () { sheet.sync = (sheet.sync || []).filter(function (x) { return x[0] !== t; }).concat([[t, sec]]).sort(function (x, y) { return x[0] - y[0]; }); });
+      edit(function () { setSyncs(syncs().filter(function (x) { return x[0] !== t; }).concat([[t, sec]]).sort(function (x, y) { return x[0] - y[0]; })); });
       toast('Set: this note is at ' + sec.toFixed(2) + ' s of the recording. Two or more places make it follow closely.');
     }
-    else if (a === 'syncclear') { if (sheet.sync) edit(function () { delete sheet.sync; }); }
+    else if (a === 'syncclear') { if (syncs().length) edit(function () { setSyncs(null); }); }
+    else if (a === 'toapp') toApp(false); else if (a === 'toappwrite') toApp(true); else if (a === 'toappclose') $('toapp').hidden = true;
   }
   function toggles() {
     var on = function (id, v) { $(id).classList.toggle('on', !!v); };
@@ -1127,8 +1155,9 @@
 
     document.addEventListener('keydown', function (e) {
       var t = e.target.tagName, k = e.key, ctrl = e.ctrlKey || e.metaKey, done = true;
-      if (k === 'Escape') { if (!$('help').hidden) $('help').hidden = true; else if (t !== 'INPUT' && t !== 'TEXTAREA' && sheet) { anchor = sel; head = -1; mark(); } return; }
-      if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT' || !sheet) return;
+      if (k === 'Escape') { if (!$('toapp').hidden) $('toapp').hidden = true; else if (!$('help').hidden) $('help').hidden = true; else if (t !== 'INPUT' && t !== 'TEXTAREA' && sheet) { anchor = sel; head = -1; mark(); } return; }
+      if (t !== 'INPUT' && t !== 'TEXTAREA' && !ctrl && !e.altKey && (k === 'o' || k === 'O')) { e.preventDefault(); $('find').focus(); $('find').select(); return; }
+      if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT' || !sheet || !$('toapp').hidden) return;
       var chordKeys = e.altKey && !ctrl && hand === 'n';   // Alt and a key: chords
       if (ctrl && k.toLowerCase() === 'z') act(e.shiftKey ? 'redo' : 'undo');
       else if (ctrl && k.toLowerCase() === 'y') act('redo');
@@ -1172,11 +1201,19 @@
     var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(render, 200); });
     window.addEventListener('beforeunload', function (e) { if (dirty || saving) { save(); e.preventDefault(); e.returnValue = ''; } });
     $('song').addEventListener('change', function () { open($('song').value); });
+    $('recWhich').addEventListener('change', function () { try { localStorage.setItem('leadSheetRec:' + song, $('recWhich').value); } catch (e) {} chooseRec($('recWhich').value); });
+    $('find').addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { $('find').value = ''; $('find').blur(); }
+      else if (e.key === 'Enter' && $('find').value.trim()) { e.preventDefault(); find($('find').value.trim()); }
+    });
+    $('toapp').addEventListener('click', function (e) { if (e.target === $('toapp')) $('toapp').hidden = true; });
     fetch('/api/list').then(function (r) { return r.json(); }).then(function (songs) {
-      songs.forEach(function (s) { var o = document.createElement('option'); o.value = s.song; o.textContent = s.title + ' (' + s.song + ')'; $('song').appendChild(o); });
+      songs.forEach(function (s) { option(s.song, s.title); });
       var want = new URLSearchParams(location.search).get('song');
-      if (!songs.length) { status('No leadsheet.json found: make one with from_musicxml.py', 'warn'); return; }
-      open(songs.some(function (s) { return s.song === want; }) ? want : songs[0].song);
+      if (songs.some(function (s) { return s.song === want; })) open(want);
+      else if (want) find(want);
+      else if (songs.length) open(songs[0].song);
+      else { block('', 'Type a hymn’s number at the top, like NS1, and press Enter.'); $('find').focus(); }
     });
     setInterval(poll, 1500);
   }
@@ -1185,6 +1222,11 @@
     var box = $('versions'); box.innerHTML = '<div class="empty">Looking…</div>';
     fetch('/api/history' + q()).then(function (r) { return r.json(); }).then(function (names) {
       box.innerHTML = names.length ? '' : '<div class="empty">No earlier versions yet: one is kept at every save.</div>';
+      if (inApp && isDraft) {
+        var f = document.createElement('button'); f.innerHTML = 'Start again from the app’s sheet<small>this draft stays in the list below</small>';
+        f.onclick = function () { fetch('/api/fresh' + q(), {method: 'POST', body: '{}'}).then(function () { dirty = false; open(song); toast('The app’s sheet is open. Your draft is among the Versions.'); }); };
+        box.appendChild(f);
+      }
       names.slice(0, 60).forEach(function (v) {
         var m = /^(\d{4})(\d\d)(\d\d)-(\d\d)(\d\d)(\d\d)$/.exec(v), b = document.createElement('button');
         var when = m ? new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]) : null;
@@ -1199,6 +1241,64 @@
         box.appendChild(b);
       });
     }).catch(function () { box.innerHTML = '<div class="empty">The server does not answer.</div>'; });
+  }
+  // ---- any hymn by its number: its draft, else the app's sheet (server.py find); a four-part sheet is never shown
+  function option(id, title) {
+    if (Array.prototype.some.call($('song').options, function (o) { return o.value === id; })) return;
+    var o = document.createElement('option'); o.value = id; o.textContent = title + ' (' + id + ')'; $('song').appendChild(o); if (id === song) $('song').value = id;
+  }
+  function block(name, why) {
+    sheet = null; song = ''; dirty = false; $('audio').pause(); $('audiocard').hidden = true; $('song').value = '';
+    $('blockedTitle').textContent = name ? name + ' is not opened here' : 'Lead sheet editor'; $('blockedText').textContent = why; $('blocked').hidden = false; document.body.classList.add('none');
+  }
+  function find(text) {
+    if (dirty || saving) { save(); setTimeout(function () { find(text); }, 200); return; }
+    fetch('/api/find?q=' + encodeURIComponent(text)).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.song) { toast(j.error); if (!sheet) block('', j.error); return; }
+      $('find').value = ''; $('find').blur(); open(j.song);
+      if (j.asked) toast(j.asked + ' is sung to ' + j.song + '’s sheet, so that one is open.');
+    }).catch(function () { status('The server does not answer', 'warn'); });
+  }
+  // the piano part a sheet of the app starts with ("guitar/folk/8 rh=1:beat") as the page's acc and rh, and back ('' for a pattern of one's own)
+  function withHands(s, text) {
+    var m = /^(\w+)\/(\w+)\/(\w+)(?:\s+rh=([012]):(\w+))?$/.exec(text), fam = m && M.styles(s).find(function (f) { return f.id === m[1]; }), kind = fam && fam.kinds.find(function (k) { return k.id === m[2]; });
+    var r = kind && (kind.rhythms.find(function (x) { return x.id === m[3]; }) || kind.rhythms.find(function (x) { return m[3] === 'beat' && x.rate === M.beatLen(s); }));
+    if (!r) return;
+    s.acc = {pat: r.pat, rate: r.rate, low: r.low, style: m[1] + '/' + m[2]};
+    STYLE_FLAGS.forEach(function (k) { if (r[k] != null) s.acc[k] = copy(r[k]); });
+    if (+m[4]) s.rh = {add: +m[4], on: m[5]};
+  }
+  function handsOf(s) {
+    var a = s.acc, p = a && a.pat && a.style ? a.style.split('/') : null, fam = p && M.styles(s).find(function (f) { return f.id === p[0]; }), kind = fam && fam.kinds.find(function (k) { return k.id === p[1]; });
+    var r = kind && kind.rhythms.find(function (x) { return x.rate === a.rate && x.pat === a.pat; });
+    return r ? a.style + '/' + r.id + (s.rh && s.rh.add ? ' rh=' + s.rh.add + ':' + (s.rh.on || 'chord') : '') : '';
+  }
+  // Save to app: first what would change, bar by bar, then (write) it is written
+  var WORDS = {'taken out': 'this bar is taken out', 'new': 'a new bar'};
+  function toApp(write) {
+    if (!sheet) return;
+    if (dirty || saving) { if (!saving) save(); setTimeout(function () { toApp(write); }, 150); return; }
+    fetch('/api/app' + q()).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.sheet) { toast(j.error || 'The app’s sheet could not be read.'); return; }
+      var h = handsOf(sheet), b = copy(j.sheet); if (j.hands) { withHands(b, j.hands); if (handsOf(b) === h) h = ''; }   // (the same part under another name)
+      return fetch('/api/toapp' + q(), {method: 'POST', body: JSON.stringify({base: M.toMei(tidy(j.sheet)), cur: M.toMei(sheet), md5: j.md5, hands: h, write: write})}).then(function (r) { return r.json(); }).then(shown);
+    }).catch(function () { toast('The server does not answer.'); });
+    function shown(r) {
+      if (!r.changes) { $('toapp').hidden = true; toast(r.error || 'It could not be saved.'); return; }
+      if (r.written) {
+        $('toapp').hidden = true; status('In the app ' + now());
+        toast(song + ' is in the app’s sheets now.' + (r.database ? ' Its key or time changed: tell Claude, the hymn’s page shows it too.' : '') + ' Claude still has to commit it.'); return;
+      }
+      if (!r.changes.length) { $('toapp').hidden = true; toast('The app’s sheet is already like this one: nothing to save.'); return; }
+      $('toappTitle').textContent = 'What changes in ' + song;
+      $('toappNote').hidden = !r.note; $('toappNote').textContent = r.note || '';
+      $('toappList').innerHTML = r.changes.map(function (c) {
+        return '<div><b>' + (c.bar ? 'Bar ' + M.esc(c.bar) : 'Song') + '</b><span>' + c.what.map(function (w) { return M.esc(WORDS[w] || w); }).join(', ') +
+          (c.from || c.to ? '<small>' + (c.from ? M.esc(c.from) + ' → ' : '') + M.esc(c.to || '') + '</small>' : '') + '</span></div>';
+      }).join('');
+      $('toappMore').textContent = r.error || (r.hard ? 'The app makes this song’s Hard chords from your chords from now on.' : '');
+      $('toappWrite').hidden = !!r.error; $('toapp').hidden = false; (r.error ? $('toappClose') : $('toappWrite')).focus();
+    }
   }
   function open(name) {
     if (dirty) save();

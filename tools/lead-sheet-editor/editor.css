@@ -37,7 +37,9 @@ kbd { background: var(--raised); border: 1px solid var(--line); border-bottom-wi
 /* ---- the bars at the top */
 #top { display: flex; gap: 8px; align-items: center; padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--line); }
 .brand { color: var(--accent); display: flex; }
-#song { max-width: 230px; }
+#find { width: 108px; font-weight: 600; }
+#song { max-width: 200px; }
+#recWhich { max-width: 270px; } #recWhich[hidden] { display: none; }
 #title { flex: 0 1 300px; min-width: 120px; font-weight: 600; border-color: transparent; background: transparent; font-size: 15px; }
 #title:hover { border-color: var(--line); } #title:focus { background: var(--paper); }
 .pill { font-size: 12px; color: var(--muted); padding: 3px 10px; border-radius: 999px; background: var(--raised); white-space: nowrap; }
@@ -174,6 +176,18 @@ html #keys .k.sound { background: var(--play); border-color: var(--play); }
 /* ---- help and messages */
 #help { position: fixed; inset: 0; background: rgba(20, 18, 14, .45); z-index: 50; display: grid; place-items: center; padding: 20px; }
 #help[hidden] { display: none; }
+/* a sheet that is not opened: the message covers everything but the field to open another one */
+#blocked { position: fixed; inset: 50px 0 0; background: var(--bg); z-index: 40; display: grid; place-items: center; padding: 20px; text-align: center; }
+#blocked[hidden] { display: none; } #blocked > div { max-width: 520px; } #blocked h2 { margin: 0 0 10px; } #blocked p { color: var(--muted); line-height: 1.5; margin: 0; }
+body.none #top > :not(.brand):not(#find):not(#song):not(.grow) { visibility: hidden; }
+/* Save to app: what would change */
+#toapp { position: fixed; inset: 0; background: rgba(20, 18, 14, .45); z-index: 50; display: grid; place-items: center; padding: 20px; }
+#toapp[hidden] { display: none; }
+#toapp .sheet { background: var(--panel); border-radius: 14px; box-shadow: var(--shadow); padding: 20px 24px; max-width: 560px; width: 100%; max-height: 86vh; display: flex; flex-direction: column; }
+#toapp h2 { margin: 0 0 10px; font-size: 18px; } #toapp p { margin: 8px 0; font-size: 13px; line-height: 1.45; } #toapp p:empty { display: none; }
+#toappNote { color: var(--warn); font-weight: 600; } #toappNote[hidden] { display: none; }
+#toappList { overflow: auto; font-size: 14px; } #toappList div { display: flex; gap: 12px; padding: 5px 0; border-top: 1px solid var(--line); } #toappList b { flex: 0 0 74px; font-weight: 600; } #toappList small { color: var(--muted); display: block; }
+#toapp .row { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
 #help .sheet { background: var(--panel); border-radius: 14px; box-shadow: var(--shadow); padding: 22px 26px; max-width: 1000px; width: 100%; max-height: 90vh; overflow: auto; position: relative; }
 #help h2 { margin: 0 0 12px; font-size: 18px; } #help h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 8px; }
 #help .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; } #help p { margin: 0 0 7px; font-size: 13px; }
@@ -188,7 +202,7 @@ html #keys .k.sound { background: var(--play); border-color: var(--play); }
 }
 @media print {
   html, body { height: auto; } body { display: block; overflow: visible; background: #fff; }
-  #top, #setup, #tools, #side, #dock, #toast, #help { display: none !important; }
+  #top, #setup, #tools, #side, #dock, #toast, #help, #blocked, #toapp { display: none !important; }
   main { display: block; } #paperwrap { padding: 0; overflow: visible; } #paper { box-shadow: none; padding: 0; max-width: none; background: #fff; }
   #paper h1 { color: #000; } #music svg { fill: #000; color: #000; }
   #music g.sel, #music g.sel *, #music g.selsoft, #music g.selsoft *, #music g.changed, #music g.changed *, #music g.noted, #music g.noted *,

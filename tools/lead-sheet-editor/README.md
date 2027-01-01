@@ -14,11 +14,34 @@ what anyone else wrote into it.
 python3 tools/lead-sheet-editor/server.py                # http://localhost:8777/ ; --host (another device: this computer's own address, no password), --port, --root (default temp/transcribe)
 /home/lemue/venvs/transcribe/bin/python tools/lead-sheet-editor/from_musicxml.py temp/transcribe/<song>   # sheet.musicxml -> leadsheet.json
 node tools/lead-sheet-editor/test_music.js               # the tests of the logic (music.js)
+node tools/lead-sheet-editor/test_app_sheet.cjs          # every lead sheet of the app opened, changed and put back (app_sheet.py); ids as arguments for a few
+PW=$(npm root -g)/playwright node tools/lead-sheet-editor/test_page.cjs   # the page in a browser, on copies of a few sheets
 ```
 
 The server only listens on this computer (127.0.0.1) and needs nothing but Python 3. `from_musicxml.py` needs music21
 (the transcribe venv has it); it does not replace a `leadsheet.json` that exists unless `--force` is given, since the
 file may hold hand edits. The page draws with the app's own Verovio (`app/src/main/assets/viewer/verovio-toolkit-wasm.js`).
+
+## Any hymn by its number, and Save to app
+
+Type a number in **Open** at the top left (**O** goes there; `NS49`, `ns 49`, also `?song=NS49` in the address) and press Enter.
+
+- A song with a draft in `temp/transcribe/<id>/` opens as that draft. Any other opens from **the app's sheet**
+  (`app/src/main/assets/sheetMei/<id>.mei`), read by `app_sheet.py`; its folder is made with the first change, so looking at a song leaves
+  nothing behind. A hymn sung to another one's sheet (BF65 to NS143's) opens that sheet and says so.
+- **Its recordings** are those of `tools/youtube-monitor/recordings.tsv` that are in `HymnsLibrary` (beside this repository, or `HYMNS_LIB`),
+  played from there without a copy: sung ones first, then instrumental and piano. With several, choose in the list in the recording bar; the page
+  remembers the choice, and the places set with *This note is here* belong to one recording (`syncs`). A `source.*` in the song's folder comes first.
+- **Four-part sheets are not shown**, and the server does not write them, so they are never changed by accident. A few lead sheets do not open either,
+  and the page says why: the key or time changes in the middle, a second voice, uneven triplets, or only chords.
+
+**Save to app** puts the changes into the app's sheet. First it lists them bar by bar (chords as *from → to*); nothing is written before the second
+**Save to app**. Only the bars that differ are written new: the others, the further stanzas, and the ids of the notes stay as they were (translations hang their words on
+those ids: when some would lose their words, it refuses). The chords are the sheet's Medium chords; when they change, the written-out Hard chords (`<harm type="hard">`
+and `tools/ns-polish/*/<id>.txt`) go, and the apps make Hard from the new ones (`enrich.js`). It warns when the app's sheet was changed after the draft was begun;
+**Versions → Start again from the app's sheet** then opens the new one and keeps the draft in the list. The former app sheet stays in the song's folder (`app-<time>.mei`), and every
+save is a line in `temp/transcribe/app-saves.tsv`. It does not commit anything and does not touch the database: a changed key or time has to follow there. The first sheet of a song
+is still imported by hand (`finish_mei.py`).
 
 ## The page
 
@@ -58,12 +81,12 @@ file may hold hand edits. The page draws with the app's own Verovio (`app/src/ma
 ### 1. Open the sheet
 
 1. Start the server (first command above) and leave its window open. It prints the address.
-2. Open http://localhost:8777/ in the browser. The list at the top left chooses among the songs that have a
-   `leadsheet.json`; the address keeps the choice (`?song=<folder>`), so it can be bookmarked.
-3. A song that is not in the list has no `leadsheet.json` yet: make it with `from_musicxml.py` (second command above)
+2. Open http://localhost:8777/ in the browser and type the hymn's number (see above). The list beside it has the songs with
+   a draft; the address keeps the choice (`?song=<id>`), so it can be bookmarked.
+3. A new transcription has no sheet in the app: make its `leadsheet.json` with `from_musicxml.py` (second command above)
    and reload the page.
 
-The top right always says where the sheet stands: `Loaded`, `Saving…`, `Saved 9:41:07 PM`, or
+The top right always says where the sheet stands: `From the app` or `Your draft`, `Saving…`, `Saved 9:41:07 PM`, or
 `Updated from the file …` when someone else changed it. A red message there means the change was **not** saved (the
 server is not running, or the file was changed at the same moment).
 

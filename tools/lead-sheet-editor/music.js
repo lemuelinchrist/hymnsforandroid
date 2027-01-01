@@ -106,7 +106,8 @@
     return a;
   }
   function scalePcs(sheet) { var t = mod12(fifths(sheet) * 7); return [0, 2, 4, 5, 7, 9, 11].map(function (x) { return (t + x) % 12; }); }
-  function spell(sheet, p, other) {   // by the key: sharps in sharp keys; `other` writes it the other way
+  function spell(sheet, p, other) {   // by the key: sharps in sharp keys; `other` writes it the other way, or as it says ('e1': E sharp, 'c-1': C flat)
+    if (typeof other === 'string') { var al = +other.slice(1), na = NATURAL[LETTERS.indexOf(other[0])]; if (na != null && mod12(na + al) === mod12(p)) return {pname: other[0], alter: al, oct: Math.floor((p - al) / 12) - 1}; }
     var flat = fifths(sheet) < 0; if (other) flat = !flat;
     var s = (flat ? FLAT : SHARP)[mod12(p)];
     return {pname: s[0], alter: s[1], oct: Math.floor((p - s[1]) / 12) - 1};
@@ -239,7 +240,7 @@
     if (isRest(n) && n.hide) m.hide = true;
     if (cross && !isRest(n)) {
       m.tie = true;
-      if (n.e && hand !== 'l') m.e = true;
+      if (n.e && hand !== 'l') m.e = n.e;
     }
     list.splice(idx + 1, 0, m);
     n.d = leftD;
@@ -269,6 +270,27 @@
     if (notes[k].only === kind) delete notes[k].only; else notes[k].only = kind;
     return k;
   }
+  // ---- repeat signs and 1st/2nd endings: by bar number in sheet.bars, or on a bar's first note (n.bar, as sheets from the app have them:
+  // app_sheet.py), so that they go with the music when bars before it come or go. -> {bar number: {rptstart, rptend, ending, label, right, dirs}}
+  // (dirs: words over that bar that belong to no note, as in sheet.dirs but without the bar)
+  function barMeta(sheet) {
+    var out = {}, k, any = false;
+    for (k in sheet.bars || {}) out[k] = sheet.bars[k];
+    var on = null, off, bar, last = 0;
+    sheet.notes.forEach(function (n, i) {
+      if (!n.bar) return;
+      if (!on) { on = onsets(sheet.notes); off = gridOff(sheet); bar = barLen(sheet); }
+      var b = Math.floor((on[i] + off) / bar) + 1, o = out[b] = Object.assign({}, out[b]); any = true;
+      for (var x in n.bar) o[x] = x === 'dirs' && o[x] ? o[x].concat(n.bar[x]) : n.bar[x];
+      if (b > last) last = b;
+    });
+    if (any) for (k = 2; k < last; k++) {   // a bar put into the middle of an ending belongs to it
+      if (out[k] && out[k].ending) continue;
+      var a = out[k - 1], z = k + 1; while (z < last && !(out[z] && out[z].ending)) z++;
+      if (a && a.ending && !a.rptend && out[z] && out[z].ending === a.ending) out[k] = Object.assign({}, out[k], {ending: a.ending, label: a.label});
+    }
+    return out;
+  }
   // The note that note i is tied to: the one before it, but for the first note of the second ending the one before both endings.
   function noteBefore(notes, i) {
     var f = -1;
@@ -281,7 +303,7 @@
   function handOn(gone, to) {
     if (!to) return;
     var mark = to.mark, bpm = to.bpm;
-    gone.forEach(function (n) { if (n !== to) { if (!to.only && n.only) to.only = n.only; if (!to.mark && n.mark) mark = n.mark; if (!to.bpm && n.bpm) bpm = n.bpm; } });
+    gone.forEach(function (n) { if (n !== to) { if (!to.only && n.only) to.only = n.only; if (n.bar) to.bar = Object.assign({}, n.bar, to.bar, n.bar.dirs && to.bar && to.bar.dirs ? {dirs: n.bar.dirs.concat(to.bar.dirs)} : null); if (!to.mark && n.mark) mark = n.mark; if (!to.bpm && n.bpm) bpm = n.bpm; } });
     if (mark) to.mark = mark; if (bpm) to.bpm = bpm;
   }
   // Moves the marker and the tempo change of note i to the note before or after (dir -1, 1); one that is there changes places.
@@ -407,7 +429,8 @@
     sheet.tempo = Math.max(20, Math.min(320, Math.round((sheet.tempo || 90) * factor)));
     sheet.notes.forEach(function (n) { if (n.bpm) n.bpm = Math.max(20, Math.min(320, Math.round(n.bpm * factor))); });
     if (Array.isArray(sheet.sync)) sheet.sync = sheet.sync.map(function (x) { return [Math.round(x[0] * factor), x[1]]; });
-    var hasBarMeta = (sheet.bars && Object.keys(sheet.bars).length) || (sheet.dirs && sheet.dirs.length);
+    for (var rec in sheet.syncs || {}) sheet.syncs[rec] = sheet.syncs[rec].map(function (x) { return [Math.round(x[0] * factor), x[1]]; });
+    var hasBarMeta = Object.keys(barMeta(sheet)).length || (sheet.dirs && sheet.dirs.length);
     return {ok: true, warn: hasBarMeta ? 'Note lengths scaled — check repeat barlines and directions' : ''};
   }
 
@@ -462,7 +485,7 @@
       put(idx, isRest(n), len(n)); placed += len(n);
     });
     if (minTotal > placed) put(-1, true, minTotal - placed);   // the other hand goes on longer
-    var lastBm = (sheet.bars && (sheet.bars[bars.length] || sheet.bars[String(bars.length)])) || {};
+    var lastBm = barMeta(sheet)[bars.length] || {};
     if (sheet.pickup > 0 && sheet.pickup < bar && lastBm.rptend && pos === bar - sheet.pickup && cur.items.length) {
       cur.items.forEach(function (it) { it.pos += bar - pos; });
       cur.len = pos;   // exact closing complement of the upbeat pickup (no trailing rest pad)
@@ -472,7 +495,7 @@
 
   function endGrid(sheet) {
     var bar = barLen(sheet), off = gridOff(sheet), raw = total(sheet.notes) + off;
-    var nBars = Math.ceil(raw / bar), bm = (sheet.bars && (sheet.bars[nBars] || sheet.bars[String(nBars)])) || {};
+    var nBars = Math.ceil(raw / bar), bm = barMeta(sheet)[nBars] || {};
     if (sheet.pickup > 0 && sheet.pickup < bar && bm.rptend && raw % bar === bar - sheet.pickup) return raw;
     return nBars * bar;
   }
@@ -1741,7 +1764,7 @@
       var c = {p: isRest(e) ? null : (Array.isArray(e.p) ? e.p.slice() : e.p), d: Math.min(z, b) - Math.max(s, a)};
       if (!isRest(e) && (s < a || e.tie)) c.tie = true;
       if (!isRest(e) && s >= a && e.w) c.w = e.w.slice();
-      if (!isRest(e) && e.e) c.e = true;
+      if (!isRest(e) && e.e) c.e = e.e;
       if (isRest(e) && e.hide) c.hide = true;
       out.push(c);
     });
@@ -1783,16 +1806,19 @@
         if (it.tp === 1) layer += '<tuplet num="3" numbase="2" num.visible="true" bracket.visible="true">' + (it.v < 4 && b.items.slice(k, k + 3).every(function (x) { return !x.rest; }) ? '<beam>' : '');
         if (beamable && withNext && !withPrev) { layer += '<beam>'; open = true; }
         var d = DUR[it.v], attrs = ' xml:id="' + it.id + '" dur="' + d[0] + '"' + (d[1] ? ' dots="1"' : '');
-        if (it.rest) layer += '<' + (it.idx >= 0 && events[it.idx] && events[it.idx].hide ? 'space' : 'rest') + attrs + '/>';
-        else {
+        if (it.rest) {
+          layer += '<' + (it.idx >= 0 && events[it.idx] && events[it.idx].hide ? 'space' : 'rest') + attrs + '/>';
+          if (o.lead && !o.voice2 && it.idx >= 0 && events[it.idx].fermata && piecesOf[it.idx][piecesOf[it.idx].length - 1] === it.id) extra += '<fermata staff="1" place="above" startid="#' + it.id + '"/>';
+        } else {
           var n = events[it.idx], ps = psOf(it.idx), many = ps.length > 1, chord = o.lead ? chordOf[it.idx] : o.chordAt ? o.chordAt(it.pos) : spanAt(bi * bar + it.pos);
           var ids = piecesOf[it.idx], first = ids[0] === it.id, at = ids.indexOf(it.id), verses = '';
           if (first && o.lead && n.w) n.w.forEach(function (w, vi) {
             if (!w) return;
-            var goes = /-$/.test(w), text = w.replace(/-$/, ''), before = false;
+            var goes = /-$/.test(w), text = w.replace(/-$/, ''),   // (a hyphen that is printed, "life-giving", is a U+2011 at the end)
+              before = false;
             for (var j = it.idx - 1; j >= 0; j--) { var pw = events[j].w && events[j].w[vi]; if (pw) { before = /-$/.test(pw); break; } }
             var wp = goes ? (before ? 'm' : 'i') : (before ? 't' : '');
-            verses += '<verse n="' + (vi + 1 + (o.verseOffset || 0)) + '"><syl' + (wp ? ' wordpos="' + wp + '"' : '') + (goes ? ' con="d"' : '') + '>' + esc(text) + '</syl></verse>';
+            verses += '<verse n="' + (vi + 1 + (o.verseOffset || 0)) + '"><syl' + (wp ? ' wordpos="' + wp + '"' : '') + (goes ? ' con="d"' : '') + '>' + esc(text.replace(/\u2011$/, '-')) + '</syl></verse>';
           });
           if (first && o.countLine) verses += '<verse n="' + o.countLine + '" xml:id="cv' + it.idx + '"><syl>.</syl></verse>';   // room for the counting
           var inner = '';
@@ -1879,7 +1905,7 @@
       (sheet.time[0] === 4 && sheet.time[1] === 4 ? '" meter.sym="common' : '') + '" midi.bpm="' + (sheet.tempo || 90) + '">' +
       (left ? '<staffGrp symbol="brace" bar.thru="true"><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/><staffDef n="2" lines="5" clef.shape="F" clef.line="4"/></staffGrp>'
         : '<staffGrp><staffDef n="1" lines="5" clef.shape="G" clef.line="2"/></staffGrp>') + '</scoreDef>\n<section>\n';
-    var barMeta = sheet.bars || {}, dirs1 = {}, ends = endings(sheet, bars.length);
+    var metas = barMeta(sheet), dirs1 = {}, ends = endings(sheet, bars.length);
     function idOf(i, last) { var id = null; bars.forEach(function (b) { b.items.forEach(function (it) { if (it.idx === i && (last || !id)) id = it.id; }); }); return id; }
     notes.forEach(function (n, i) {   // the first note of the second ending, held on from before the first one
       var from = noteBefore(notes, i);
@@ -1887,7 +1913,9 @@
       bars.forEach(function (b, bi) { if (b.items.some(function (it) { return it.idx === from && it.id === idOf(from, true); })) one[bi].extra += '<tie startid="#' + idOf(from, true) + '" endid="#' + idOf(i) + '"/>'; });
     });
     if (opt.flags) Object.keys(ends).forEach(function (bi) { if (ends[bi].first) dirs1[bi] = '<dir staff="1" place="above" tstamp="1"><rend rend="box">Loop ' + (ends[bi].kind === 'loop' ? 'on' : 'off') + '</rend></dir>'; });
-    (sheet.dirs || []).forEach(function (d) {
+    var words = sheet.dirs || [];
+    Object.keys(metas).forEach(function (b) { (metas[b].dirs || []).forEach(function (d) { words = words.concat(Object.assign({bar: +b}, d)); }); });
+    words.forEach(function (d) {
       var bi = (d.bar | 0) - 1;
       if (bi < 0 || bi >= bars.length) return;
       var ts = d.beat != null ? d.beat : 1;
@@ -1896,7 +1924,7 @@
     });
     var openEnd = 0;
     bars.forEach(function (b, bi) {
-      var bm = barMeta[bi + 1] || barMeta[String(bi + 1)] || {};
+      var bm = metas[bi + 1] || {};
       var endN = bm.ending | 0, only = ends[bi];
       if (openEnd && endN !== openEnd) { x += '</ending>\n'; openEnd = 0; }
       if (endN && endN !== openEnd) { x += '<ending n="' + endN + '" label="' + esc(bm.label || (endN + '.')) + '">\n'; openEnd = endN; }
@@ -2310,7 +2338,7 @@
 
   function hasRepeats(sheet) {
     if (sheet.playOrder && typeof sheet.playOrder === 'string' && sheet.playOrder.trim()) return true;
-    var bm = sheet.bars || {};
+    var bm = barMeta(sheet);
     return Object.keys(bm).some(function (k) { var b = bm[k]; return b && (b.rptstart || b.rptend || b.ending); }) || hasEndings(sheet);
   }
 
@@ -2322,7 +2350,7 @@
       var custom = expandPlayOrder(sheet.playOrder, nBars);
       if (custom) return custom.filter(played);
     }
-    var bm = sheet.bars || {};
+    var bm = barMeta(sheet);
     if (!hasRepeats(sheet)) return null;
     var order = [], start = 0, repeating = false, prevEnding = 0, i = 0, guard = 0, done = {};
     while (i < nBars && guard++ < nBars * 4 + 10) {

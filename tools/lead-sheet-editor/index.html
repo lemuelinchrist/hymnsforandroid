@@ -9,7 +9,8 @@
 <body class="hand-n">
 <header id="top">
   <div class="brand" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 17.5V5.2l10-2v11.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="6.3" cy="17.6" rx="3" ry="2.3" fill="currentColor"/><ellipse cx="16.3" cy="15" rx="3" ry="2.3" fill="currentColor"/></svg></div>
-  <select id="song" title="The song to work on"></select>
+  <input type="text" id="find" placeholder="Open: NS1" title="Type a hymn's number and press Enter: its sheet comes from the app, its recording from HymnsLibrary (O)" autocomplete="off" spellcheck="false">
+  <select id="song" title="The songs with a draft here"></select>
   <input type="text" id="title" placeholder="Title" title="Title">
   <span class="grow"></span>
   <span id="status" class="pill">Loading…</span>
@@ -29,6 +30,7 @@
       <button data-act="midi">MIDI<small>what is on the page now</small></button>
     </div>
   </div>
+  <button data-act="toapp" id="toappBtn" class="primary" title="Put your changes into the app's sheet: you see what would change first">Save to app</button>
   <button data-act="help" class="round" title="Keys and help (?)">?</button>
   <button data-act="theme" class="round" title="Light or dark">◐</button>
 </header>
@@ -207,6 +209,7 @@
     <div class="recrow">
       <button data-act="recplay" id="recPlay" class="primary" title="Play or pause the recording where it is">▶</button>
       <button data-act="recfrom" title="Play the recording from the chosen note (P)">▶ From this note</button>
+      <select id="recWhich" title="Which recording to hear" hidden></select>
       <select id="recRate" title="Speed of the recording (the pitch stays)"><option value="1">1×</option><option value="0.75">¾×</option><option value="0.5">½×</option></select>
       <button data-act="follow" id="follow" class="toggle" title="Show in the sheet where the recording is">Follow</button>
       <button data-act="recnote" title="Choose the note the recording is at">Go to this note</button>
@@ -235,7 +238,7 @@
         <p><kbd>Tab</kbd> next bar · <kbd>Shift Tab</kbd> the bar before · <kbd>Home</kbd> <kbd>End</kbd></p>
         <p><kbd>Space</kbd> play / stop · <kbd>L</kbd> loop · <kbd>M</kbd> click · <kbd>P</kbd> the recording from here</p>
         <p><kbd>Ctrl Z</kbd> undo · <kbd>Ctrl Y</kbd> redo · <kbd>Ctrl C</kbd> <kbd>X</kbd> <kbd>V</kbd> copy, cut, paste notes</p>
-        <p><kbd>?</kbd> this page</p>
+        <p><kbd>O</kbd> open another hymn by its number · <kbd>?</kbd> this page</p>
       </div>
       <div>
         <h3>Notes (and a written-out left hand)</h3>
@@ -255,6 +258,16 @@
         <p>The keyboard below only plays a note: it never changes the sheet</p>
       </div>
     </div>
+  </div>
+</div>
+<div id="blocked" hidden><div><h2 id="blockedTitle"></h2><p id="blockedText"></p></div></div>
+<div id="toapp" hidden>
+  <div class="sheet">
+    <h2 id="toappTitle"></h2>
+    <p id="toappNote" hidden></p>
+    <div id="toappList"></div>
+    <p id="toappMore"></p>
+    <div class="row"><button data-act="toappclose" id="toappClose">Not now</button><button data-act="toappwrite" id="toappWrite" class="primary">Save to app</button></div>
   </div>
 </div>
 <div id="toast" hidden></div>
