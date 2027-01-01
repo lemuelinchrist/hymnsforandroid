@@ -19,6 +19,7 @@ import com.lemuelinchrist.android.hymns.dao.HymnsDao;
 import com.lemuelinchrist.android.hymns.entities.Hymn;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 
 /**
@@ -32,7 +33,7 @@ public class SimilarTuneButton extends ContentComponent<ImageButton> {
     public SimilarTuneButton(Hymn hymn, Fragment parentFragment, ImageButton imageButton) {
         super(hymn, parentFragment, imageButton);
 
-        SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context);
+        final SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context);
 
         if(!sharedPreferences.getBoolean("similarTune",false) || hymn.getTune()==null || hymn.getTune().isEmpty()) {
             imageButton.setVisibility(View.GONE);
@@ -44,7 +45,9 @@ public class SimilarTuneButton extends ContentComponent<ImageButton> {
                 HymnsDao hymnsDao = new HymnsDao(context);
                 hymnsDao.open();
                 try {
-                    relatedHymns = hymnsDao.getHymnsWithSimilarTune(SimilarTuneButton.this.hymn);
+                    // the same list as the "Also sung to this tune" card
+                    relatedHymns = hymnsDao.getSameTuneHymns(SimilarTuneButton.this.hymn,
+                            sharedPreferences.getStringSet("disableLanguages", new HashSet<>()));
                 } finally {
                     hymnsDao.close();
                 }

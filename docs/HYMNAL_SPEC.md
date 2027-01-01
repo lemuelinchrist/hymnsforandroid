@@ -145,7 +145,7 @@ toolbar, stanza numbers, chorus text and the button bar; *night* = Material 200,
 | 30 | `POY` | Portuguese Youth | `#33691E` | `#7CB342` | left | yes | 140 |
 | 31 | `POL` | Polish | `#5E35B1` | `#B39DDB` | left | yes | 424 |
 
-¹ "Big" = a language hymnal (as opposed to the BF/NS/CH song collections). Used only by Similar Tune (§7.5).
+¹ "Big" = a language hymnal (as opposed to the BF/NS/CH song collections). Describes the book only; no feature depends on it since v5.20.
 
 Chinese lyrics (`C`, `CS`, `Z`, `ZS`) write the second-person pronoun for God (the Lord, the Father, the Spirit) as 祢 and for a person as 你 (a sinner, a fellow believer, the singer's own soul, Satan or death, and Christ speaking to us); 祂 is God in the third person and 它 a thing. The simplified books follow the traditional ones character by character. The search form does not fold 祢 into 你.
 
@@ -507,16 +507,14 @@ the lines until their recordings' titles are checked.
 
 Hidden when the setting is off or the hymn has no tune. On tap:
 
-1. Candidates = hymns in enabled books that have a non-empty key **and** tune, matching the tune with the Music-tab
-   filter (§9.3) using the tune code as the filter text — in practice `tune LIKE '<tune>%'` (same tune or a longer
-   tune starting with it), ordered by tune.
-2. For each candidate (fully assembled, §5.1):
-   - if its book is not "big" (BF/NS/CH) **or** it is in the current hymn's book → keep it;
-   - else if it has a related hymn in the current hymn's book → keep that related hymn instead;
-   - else keep the candidate itself (fallback).
-   De-duplicate by Hymn ID; remove the current hymn.
+1. Find every hymn with exactly this tune code (`hymns.tune`, or a row of `hymn_tunes`), whether or not it has a key
+   (translated books have none), and group them by family (parent hymn and its translations), without the current
+   hymn's own family.
+2. Take one hymn of each family: the one in the current hymn's book; else the family's main hymn if its book is
+   enabled; else the first related hymn in an enabled book; else none. Current book first, then book order, then number.
+   This is the list of the "Also sung to this tune" card.
 3. If the result has one or more entries → dialog "Go to hymn with similar tune" listing `<ID> - <first stanza line>`;
-   tap opens it. Otherwise toast "Sorry! No Hymn with similar tune available".
+   tap opens it. Otherwise toast "Sorry! No hymn with a similar tune available".
 
 ### 7.6 Share
 
@@ -1233,7 +1231,7 @@ Listed so a rebuild chooses on purpose. "Keep" = users rely on it; "Fix" = proba
 | 4 | ~~All Lyrics ignores disabled books.~~ | Done in v5.7: Search leaves hidden books out (§9.3). |
 | 5 | Hymn Numbers' word filter ignores 1–2 letter words after the first; `LIKE` is accent- and (non-ASCII) case-sensitive. | Done for the Search tab in v5.7 (search form, §9.5); Hymn Numbers only matches digits. |
 | 6 | ~~Similar Tune needs **two** other hymns before it shows a list (one match → "No Hymn with similar tune").~~ | Fixed: shows the list for ≥1. |
-| 7 | Similar Tune uses a prefix match on the tune code, so a longer tune starting with the same digits counts as similar. | Decide (exact match is stricter). |
+| 7 | ~~Similar Tune uses a prefix match on the tune code, so a longer tune starting with the same digits counts as similar.~~ | Done in v5.20: exact match, the same list as the "Also sung to this tune" card (§7.5). |
 | 8 | History only records swiped-to hymns if they were opened deliberately or a button was tapped. | Keep (avoids flooding history while browsing). |
 | 9 | ~~Copy keeps `<i>`/`<u>` tags in the clipboard text.~~ | Done in v5.8: Share/Copy strip all markup (§7.6). |
 | 10 | ~~Stanza labels like `copyright`, `chorusverse`, `-` are shown verbatim as the stanza number.~~ | Fixed for `-` (hidden) and `copyright` (styled as a note when non-empty, skipped when blank). |

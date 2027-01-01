@@ -200,19 +200,6 @@ public class HymnsDao {
     static final String CATEGORY_LIST = "select _id, hymn_group, no, first_stanza_line, new_tune, main_category, sub_category from "
             + HYMNS_WITH_PARENTS + " where hymn_group = ? order by CAST(no as decimal)";
 
-    private Cursor getByKeyOrTune(String filter) {
-        String sql = QueryBuilder.newInstance(context, "hymns")
-                .excludeNullOnColumn("key")
-                .excludeNullOnColumn("tune")
-                .excludeDisabledHymnGroups()
-                .addFilter("first_stanza_line", filter)
-                .addStricterFilter("key", filter)
-                .addStricterFilter("tune", filter)
-                .orderBy("tune")
-                .build();
-        return database.rawQuery(sql, null);
-    }
-
     /** The links of one kind ("piano") of a hymn, in order, from the link table: {label, url}. Not its parent's. */
     public ArrayList<String[]> getLinks(String hymnId, String kind) {
         ArrayList<String[]> links = new ArrayList<>();
@@ -557,38 +544,6 @@ public class HymnsDao {
             }
         }
         return null;
-    }
-
-    public List<Hymn> getHymnsWithSimilarTune(Hymn targetHymn) {
-        ArrayList<Hymn> hymns = new ArrayList<>();
-        if(targetHymn.getTune()==null || targetHymn.getTune().isEmpty()) {
-            return hymns;
-        }
-        try (Cursor cursor = getByKeyOrTune(targetHymn.getTune())) {
-            int idCol = cursor.getColumnIndex("_id");
-            while (cursor.moveToNext()) {
-                String hymnId = cursor.getString(idCol);
-                Hymn hymn = get(hymnId);
-                if (hymn == null) continue;
-                // only the current Hymn Group and non Big Hymns can be added to list
-                if(!hymn.getHymnGroup().isBigHymnLanguage() || hymn.getHymnGroup().equals(targetHymn.getHymnGroup())) {
-                    if(!hymns.contains(hymn)) {
-                        hymns.add(hymn);
-                    }
-                } else {
-                    String relatedHymnId = hymn.getRelatedHymnOf(targetHymn.getHymnGroup());
-                    if(relatedHymnId!=null) {
-                        Hymn related = get(relatedHymnId);
-                        if (related != null) hymn = related;
-                    }
-                    if(!hymns.contains(hymn)) {
-                        hymns.add(hymn);
-                    }
-                }
-            }
-        }
-        hymns.remove(targetHymn);
-        return hymns;
     }
 
     /**

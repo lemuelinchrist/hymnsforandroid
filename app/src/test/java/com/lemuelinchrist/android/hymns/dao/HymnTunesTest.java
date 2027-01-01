@@ -2,6 +2,7 @@ package com.lemuelinchrist.android.hymns.dao;
 
 import android.content.Context;
 import androidx.test.core.app.ApplicationProvider;
+import com.lemuelinchrist.android.hymns.HymnGroup;
 import com.lemuelinchrist.android.hymns.entities.Hymn;
 import com.lemuelinchrist.android.hymns.entities.HymnTune;
 import org.junit.After;
@@ -11,7 +12,9 @@ import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import static org.junit.Assert.*;
 
@@ -129,5 +132,24 @@ public class HymnTunesTest {
         assertNotNull(e8);
         assertFalse(e8.hasMultipleTunes());
         assertEquals(1, e8.getAllTunes().size());
+    }
+
+    // translated books have tunes but no key: the list must not depend on the key (S, POR, RUS, ...)
+    @Test
+    public void sameTuneIsFoundWithOnlyATranslatedBookEnabled() {
+        for (HymnGroup only : new HymnGroup[]{HymnGroup.S, HymnGroup.POR, HymnGroup.RUS}) {
+            Set<String> disabled = new HashSet<>();
+            for (HymnGroup g : HymnGroup.values()) if (g != only) disabled.add(g.name());
+            int found = 0;
+            for (int no = 1; no <= 100; no++) {
+                Hymn hymn = dao.get(only.name() + no);
+                if (hymn == null) continue;
+                List<Hymn> same = dao.getSameTuneHymns(hymn, disabled);
+                if (!same.isEmpty()) found++;
+                assertFalse(hymn.getHymnId() + " lists itself", same.contains(hymn));
+                for (Hymn other : same) assertEquals(hymn.getHymnId(), only, other.getHymnGroup());
+            }
+            assertTrue(only + ": only " + found + " of the first 100 hymns have others", found > 20);
+        }
     }
 }
