@@ -59,17 +59,20 @@ let n = 0;
     await p.click('#toappBtn'); await p.waitForSelector('#toapp:not([hidden])'); assert.equal(await p.$$eval('#toappList div', (d) => d.length), 1); assert.match(await p.textContent('#toappList'), /chords.*→.*A9/); await shot('save');
     await p.click('#toappClose'); assert.equal(read('NS49'), orig('NS49'));
     await p.click('#toappBtn'); await p.waitForSelector('#toapp:not([hidden])'); await p.click('#toappWrite'); await p.waitForFunction(() => /^In the app/.test(document.getElementById('status').textContent));
-    const bars = (t) => t.match(/<measure\b[\s\S]*?<\/measure>/g).map((m) => m.replace(/\s*<harm[^>]*type="hard"[^>]*>[^<]*<\/harm>/g, '').replace(/\n/g, '')), x = bars(orig('NS49')), y = bars(read('NS49'));
+    const bars = (t) => t.match(/<measure\b[\s\S]*?<\/measure>/g).map((m) => m.replace(/\s*<harm[^>]*type="hard"[^>]*>[^<]*<\/harm>/g, '').replace(/\s*<verse[\s\S]*?<\/verse>/g, '').replace(/><\/note>/g, '/>').replace(/\n/g, '')), x = bars(orig('NS49')), y = bars(read('NS49'));
     assert.equal(x.filter((m, k) => m !== y[k]).length, 1); assert.ok(/source">Hymns For Android</.test(read('NS49'))); assert.ok(!/type="hard"/.test(read('NS49')));
     for (const k of ['hard', 'medium']) assert.ok(!fs.existsSync(path.join(T, 'tools/ns-polish', k, 'NS49.txt')));
     assert.match(fs.readFileSync(path.join(T, 'root/app-saves.tsv'), 'utf8'), /NS49\tbars \d+\tchords/);
     await p.click('#toappBtn'); await p.waitForFunction(() => /nothing to save/.test(document.getElementById('toast').textContent));
   });
   await test('an ending for the loop, made with the buttons, goes into NS39', async () => {
+    fs.writeFileSync(path.join(T, A, 'sheetLyrics/S8.json'), JSON.stringify({hymn: 'S8', parent: 'NS39', syl: Object.fromEntries([...orig('NS39').matchAll(/<note xml:id="([^"]+)"[^>]*(?<!\/)>(?:(?!<\/note>)[\s\S])*?<verse n="1"/g)].map((m) => [m[1], m[1]]))}));
     await type('NS39'); await opened('NS39');
-    await p.evaluate(() => { const L = window.leadSheet, s = L.sheet(); L.select(s.notes.length - 1); L.act('endstop'); L.act('before'); }); await saved();
+    assert.deepEqual(await p.evaluate(() => { const n = window.leadSheet.sheet().notes, k = n.findIndex((x) => x.w && x.w[0] === 'Lamb'); return [n[k].d, n[k + 1].tie, n[k + 1].d, n[k + 1].w[0]]; }), [2, true, 4, '']);   // its word is under the second half in the app
+    await p.evaluate(() => { const L = window.leadSheet, s = L.sheet(); L.select(s.notes.length - 1); L.act('endstop'); }); await saved();
     await p.evaluate(() => { const L = window.leadSheet, s = L.sheet(), k = s.notes.findIndex((n) => n.only); L.select(k); }); await shot('ending');
-    await p.click('#toappBtn'); await p.waitForSelector('#toapp:not([hidden])'); await p.click('#toappWrite'); await p.waitForFunction(() => /^In the app/.test(document.getElementById('status').textContent)); assert.match(read('NS39'), /type="end"/);
+    await p.click('#toappBtn'); await p.waitForSelector('#toapp:not([hidden])'); assert.ok(await p.isVisible('#toappWrite'), await p.textContent('#toappMore')); await p.click('#toappWrite'); await p.waitForFunction(() => /^In the app/.test(document.getElementById('status').textContent)); assert.match(read('NS39'), /type="end"/);
+    assert.match(read('NS39'), /xml:id="n14"[^>]*>\s*<verse n="1"><syl>Lamb/); const s8 = JSON.parse(fs.readFileSync(path.join(T, A, 'sheetLyrics/S8.json'))).syl; assert.equal(s8.n14, 'n15'); assert.ok(!('n15' in s8));   // the translation's words go along
   });
   await test('the app\'s sheet changed meanwhile: a warning; "Start again" opens the app\'s and keeps the draft among the versions', async () => {
     fs.writeFileSync(sheet('NS39'), read('NS39').replace(/midi\.bpm="\d+"/, 'midi.bpm="77"'));
@@ -78,7 +81,7 @@ let n = 0;
     assert.ok(!fs.existsSync(path.join(folder('NS39'), 'leadsheet.json'))); assert.ok(fs.readdirSync(path.join(folder('NS39'), 'leadsheet.history')).length > 1);
   });
   await test('a translation that hangs its words on a note that goes: refused', async () => {
-    fs.writeFileSync(path.join(T, A, 'sheetLyrics/S9.json'), JSON.stringify({hymn: 'S9', parent: 'NS10016', syl: Object.fromEntries([...orig('NS10016').matchAll(/<note xml:id="([^"]+)"[^>]*>(?:(?!<\/note>)[\s\S])*?<verse n="1"/g)].map((m) => [m[1], 'x']))}));
+    fs.writeFileSync(path.join(T, A, 'sheetLyrics/S9.json'), JSON.stringify({hymn: 'S9', parent: 'NS10016', syl: Object.fromEntries([...orig('NS10016').matchAll(/<note xml:id="([^"]+)"[^>]*(?<!\/)>(?:(?!<\/note>)[\s\S])*?<verse n="1"/g)].map((m) => [m[1], 'x']))}));
     await type('NS10016'); await opened('NS10016'); await p.evaluate(() => { window.leadSheet.select(3); window.leadSheet.act('del'); window.leadSheet.act('before'); }); await saved();
     await p.click('#toappBtn'); await p.waitForSelector('#toapp:not([hidden])'); assert.match(await p.textContent('#toappMore'), /S9/); assert.ok(!await p.isVisible('#toappWrite')); await p.click('#toappClose'); assert.equal(read('NS10016'), orig('NS10016'));
   });

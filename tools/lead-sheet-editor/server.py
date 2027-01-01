@@ -121,19 +121,25 @@ def recordings(name):
     return out
 
 
-def translations_hurt(name, new):
-    """The translations that hang their words on this sheet's notes (sheetLyrics/<id>.json) and would lose some: [ids]"""
-    if not LYRICS.is_dir(): return []
+def translations(name, new, moved):
+    """The translations that hang their words on this sheet's notes (sheetLyrics/<id>.json). moved: {note: the note its word went to}
+    -> ([ids that would lose words], {file: its new text, where words move along})"""
+    if not LYRICS.is_dir(): return [], {}
     r = subprocess.run(['grep', '-rlE', '"parent": ?"%s"' % re.escape(name), str(LYRICS)], capture_output=True, text=True)
     have = set(re.findall(r'xml:id="([^"]+)"', new)); sung = {m.group(1) for m in re.finditer(r'<note\b[^>]*xml:id="([^"]+)"[^>]*(?<!/)>(?:(?!</note>).)*<verse n="1"', new, re.S)}
-    out = []
+    out, files = [], {}
+    def along(v):
+        if isinstance(v, dict): return {moved[k] if k in moved and moved[k] not in v else k: x for k, x in v.items()}
+        return [moved[k] if isinstance(k, str) and k in moved and moved[k] not in v else k for k in v] if isinstance(v, list) else v
     for f in r.stdout.split('\n'):
         if not f: continue
-        w = json.loads(Path(f).read_text(encoding='utf-8')); used = set()
+        was = json.loads(Path(f).read_text(encoding='utf-8')); used = set()
+        w = {k: along(v) if k in ('syl', 'syl2', 'labels', 'eol', 'dirs') else v for k, v in was.items()}
+        if w != was: files[f] = json.dumps(w, ensure_ascii=False, separators=(',', ':'))
         for k in ('syl', 'labels', 'eol', 'dirs'):
             v = w.get(k); used |= set(v) if isinstance(v, (dict, list)) and all(isinstance(x, str) for x in v) else set()
         if used - have or sung - set(w.get('syl') or {}): out.append(Path(f).stem)
-    return sorted(out)
+    return sorted(out), files
 
 
 SAVING = threading.Lock()
@@ -148,7 +154,7 @@ def save_to_app(name, d, ask_):
     changes = r['changes'] + ([{'bar': '', 'what': ['piano part'], 'from': was or '–', 'to': hands}] if hands and hands != was else [])
     if not changes: return 200, {'changes': []}
     new = app_sheet.ours(new, hands if hands != was else None)
-    hurt = translations_hurt(name, new)
+    hurt, files = translations(name, new, r['words'])
     chordfiles = [f for f in (POLISH / k / (name + '.txt') for k in ('hard', 'medium', 'orig')) if f.is_file()] if r['chords'] else []
     origin = d / 'origin.mei'
     note = ''
@@ -157,7 +163,7 @@ def save_to_app(name, d, ask_):
         else:
             with open(origin, encoding='utf-8', newline='') as x:
                 if x.read() != text: note = 'The app\'s sheet was changed after this draft was begun. Look at the list: those changes would go.'
-    out = {'changes': changes, 'hard': bool(r['chords'] and 'type="hard"' in text), 'note': note}
+    out = {'changes': changes, 'hard': bool(r['chords'] and 'type="hard"' in text), 'note': note, 'words': len(r['words'])}
     if hurt: out['error'] = 'The words of %d translation%s (%s) hang on notes that this would take away or add. Ask Claude to do this one.' % (len(hurt), '' if len(hurt) == 1 else 's', ', '.join(hurt[:6]))
     if hurt or not ask_.get('write'): return 200, out
     d.mkdir(parents=True, exist_ok=True); stamp = time.strftime('%Y%m%d-%H%M%S')
@@ -165,6 +171,7 @@ def save_to_app(name, d, ask_):
     f = SHEETS / (name + '.mei'); tmp = d / 'app.tmp'
     with open(tmp, 'w', encoding='utf-8', newline='') as x: x.write(new)
     shutil.copyfile(tmp, origin); shutil.copyfile(tmp, f); tmp.unlink()
+    for x, t in files.items(): Path(x).write_text(t, encoding='utf-8')
     for x in chordfiles: x.unlink()   # the Hard and Medium chords written out for the old ones: the apps make Hard from the sheet's chords
     keys = [c for c in changes if c['what'][0] in ('key', 'time')]
     with open(Handler.root / 'app-saves.tsv', 'a', encoding='utf-8') as x:   # for whoever commits: what was saved, and what else has to follow

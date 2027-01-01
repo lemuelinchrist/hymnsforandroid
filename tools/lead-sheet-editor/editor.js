@@ -1296,7 +1296,8 @@
         return '<div><b>' + (c.bar ? 'Bar ' + M.esc(c.bar) : 'Song') + '</b><span>' + c.what.map(function (w) { return M.esc(WORDS[w] || w); }).join(', ') +
           (c.from || c.to ? '<small>' + (c.from ? M.esc(c.from) + ' → ' : '') + M.esc(c.to || '') + '</small>' : '') + '</span></div>';
       }).join('');
-      $('toappMore').textContent = r.error || (r.hard ? 'The app makes this song’s Hard chords from your chords from now on.' : '');
+      $('toappMore').textContent = r.error || [r.words ? r.words + (r.words === 1 ? ' word moves' : ' words move') + ' from the second half of a tied note to its start.' : '',
+        r.hard ? 'The app makes this song’s Hard chords from your chords from now on.' : ''].filter(Boolean).join(' ');
       $('toappWrite').hidden = !!r.error; $('toapp').hidden = false; (r.error ? $('toappClose') : $('toappWrite')).focus();
     }
   }

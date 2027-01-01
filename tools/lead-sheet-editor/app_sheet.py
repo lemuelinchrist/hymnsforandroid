@@ -39,7 +39,7 @@ def read(mei, key=None):
     """key: the hymn's key as the database has it ("E Minor"), which says major or minor."""
     if is_four_part(mei): raise NotHere('This sheet has four voices. The editor only opens lead sheets (one melody with chords), so that a four-part sheet is never changed by accident.', 'voices')
     if re.search(r'<identifier type="kind">\s*chords', mei): raise NotHere('This hymn has only words and chords in the app, no notes, so there is no sheet to edit.')
-    root = ET.fromstring(mei); score = root.find('.//' + NS + 'score')
+    root = ET.fromstring(words_to_start(mei)[0]); score = root.find('.//' + NS + 'score')
     if any(l.get('n') not in (None, '1') for l in score.iter(NS + 'layer')): raise NotHere('This sheet has a second voice under the melody, which the editor cannot keep apart.')
     defs = list(score.iter(NS + 'scoreDef')); sd = defs[0]
     for d in defs[1:]:
@@ -172,7 +172,7 @@ def read(mei, key=None):
             b['d'] += n['d']; b['_id'] = n.get('_id')
             if n.get('fermata'): b['fermata'] = True
             continue
-        if n.get('tie') and any(n['w']): n.pop('tie')   # a word on a tied note: it is sung again
+        if n.get('tie') and any(n['w']): n.pop('tie')   # a word on both halves of a tied note: it is sung again
         out.append(n)
     for n in out:
         for k in [k for k in n if k[0] == '_']: del n[k]
@@ -259,6 +259,30 @@ def compare(a, b):
     return out + ([('equal', i, len(a), j, len(b))] if e else [])
 
 
+def words_to_start(mei):
+    """Many sheets have the word of a tied note under its second half (the "Lamb" of NS39, bar 4: 1,497 times in the app's sheets). The word goes to the
+    start of the note, where it is sung. Not when the first half still belongs to the word before (a slur leads to it) or has a word itself.
+    -> (the text, {the note that had the word: the note that has it now})"""
+    note = re.compile(r'<(note|rest|space|mRest|mSpace)\b[^>]*?(?:/>|>.*?</\1>)', re.S); a, b = mei.find('<section>'), mei.rfind('</section>')
+    order = [(attr(m.group(0), 'xml:id'), m.group(0)) for m in note.finditer(mei, max(a, 0), b)]; at = {i: k for k, (i, _) in enumerate(order)}
+    def pairs(tag): return [(at[x], at[y]) for x, y in ((attr(t, 'startid')[1:], attr(t, 'endid')[1:]) for t in re.findall(r'<%s\b[^>]*/>' % tag, mei) if attr(t, 'startid') and attr(t, 'endid')) if x in at and y in at]
+    def pitch(k): return attr(order[k][1], 'pname'), attr(order[k][1], 'oct')
+    ties = {y for x, y in pairs('tie') if x == y - 1 and pitch(x) == pitch(y)}; slurs = pairs('slur'); moved = {}
+    for k in sorted(ties):
+        if '<verse' not in order[k][1]: continue
+        h = k - 1
+        while h in ties and '<verse' not in order[h][1]: h -= 1
+        if '<verse' not in order[h][1] and not any(x < h <= y for x, y in slurs): moved[order[k][0]] = order[h][0]
+    if not moved: return mei, moved
+    words = {to: ''.join(re.findall(r'\s*<verse\b.*?</verse>', order[at[i]][1], re.S)) for i, to in moved.items()}
+    def put(m):
+        t = m.group(0); i = attr(t, 'xml:id')
+        if i in moved: return re.sub(r'\s*<verse\b.*?</verse>', '', t, flags=re.S)
+        if i in words: return t[:-2] + '>' + words[i] + '</note>' if t.endswith('/>') else t[:-7] + words[i] + '</note>'
+        return t
+    return mei[:a] + note.sub(put, mei[a:b]) + mei[b:], moved
+
+
 def merge(app, base, cur):
     """-> {'mei': the new text, 'changes': [{'bar', 'what', 'from', 'to'}], 'chords': whether a chord changed, 'lost': the ids that are gone}"""
     nl = '\r\n' if '\r\n' in app else '\n'; app = app.replace('\r\n', '\n')
@@ -292,8 +316,10 @@ def merge(app, base, cur):
     if 'meter.count' in top or 'meter.unit' in top: changes.append({'bar': '', 'what': ['time'], 'from': '%s/%s' % (hb['meter.count'], hb['meter.unit']), 'to': '%s/%s' % (hc['meter.count'], hc['meter.unit'])})
     chords = lambda fs: [re.findall(r'<harm\b[^>]*tstamp="([^"]*)"[^>]*>([^<]*)<', f) for f in fs]
     moved = chords(bface) != chords(cface) or len(bface) != len(cface)
-    res = {'mei': app if nl == '\n' else app.replace('\n', nl), 'changes': changes, 'chords': moved, 'lost': set()}
+    res = {'mei': app if nl == '\n' else app.replace('\n', nl), 'changes': changes, 'chords': moved, 'lost': set(), 'words': {}}
     if not changes: return res
+    app, res['words'] = words_to_start(app)   # as read() does: a bar that stays must not miss the word a bar written new has given it
+    a0, a1 = app.index('<section>'), app.rindex('</section>'); old = [(m.start(), m.end(), m.group(0)) for m in MEASURE.finditer(app, a0, a1)]
 
     # the ids: a note of the editor's sheet keeps the id of the app's note at the same place of the same bar
     used = set(re.findall(r'xml:id="([^"]+)"', app)); ids, fresh = {}, 0
@@ -380,7 +406,8 @@ def dress(new, old, per):
         def back(m, d=d, at=at): return d if abs((float(m.group(1)) - 1) * per - at) < 0.5 else m.group(0)
         new = re.sub(r'<dir\b[^>]*tstamp="([^"]*)"[^>]*><rend rend="box"[^>]*>%s</rend></dir>' % re.escape(text), back, new)
     hard = ''.join(re.findall(r'<harm\b[^>]*\btype="[^"]*"[^>]*>[^<]*</harm>', old))
-    return new.replace('</measure>', hard + '</measure>')
+    away = ''.join(t for t in re.findall(r'<(?:tie|slur)\b[^>]*/>', old) if attr(t, 'startid') and attr(t, 'startid')[1:] not in order)   # a tie between notes of other bars (NS1002)
+    return new.replace('</measure>', away + hard + '</measure>')
 
 
 def tidy_refs(mei):

@@ -30,7 +30,8 @@ def facts(t):
     ends={}
     for e in sc.iter(N+'ending'):
         for j,m in enumerate(e.findall(N+'measure')): ends[m]=(e.get('label'),j==0)
-    out=[];t0=0;last={};song=[];ms=list(sc.iter(N+'measure'))
+    out=[];t0=0;last={};song=[];ms=list(sc.iter(N+'measure'));info={}
+    nn={x.get(X):k for k,x in enumerate(sc.iter(N+'note'))};sl=[(nn.get(s.get('startid')[1:],9e9),nn.get(s.get('endid')[1:],-1)) for s in sc.iter(N+'slur') if s.get('startid') and s.get('endid')]
     for bi,m in enumerate(ms):
         st={};pos=0.0;at={};words=[];ferm=[];spell=[]
         def go(el,q=1.0):
@@ -46,8 +47,11 @@ def facts(t):
                         w=[(v.get('n'),re.sub(r'\\s+',' ',''.join(v.find(N+'syl').itertext())).strip(),v.find(N+'syl').get('wordpos') in('i','m')) for v in e.iter(N+'verse') if v.find(N+'syl') is not None]
                         w=[x for x in w if x[1]]
                         src=[x for x in ties.get(e.get(X),[]) if x in last and last[x][1]==p]
+                        h=last[src[-1]] if src else None
+                        if w and h and h is song[-1] and abs(h[0]+h[2]-t0-pos)<.1 and not info[id(h)][2] and not any(a<info[id(h)][3]<=b for a,b in sl):   # the word of a tied note under its second half: it is the note's
+                            info[id(h)][0].extend((info[id(h)][1],)+x for x in w); info[id(h)][2]=True; w=[]
                         if src and not w: last[src[-1]][2]+=d; last[e.get(X)]=last[src[-1]]
-                        else: spell.append((round(pos,2),e.get('pname'),alt)); n=[round(t0+pos,2),p,d]; song.append(n); last[e.get(X)]=n
+                        else: spell.append((round(pos,2),e.get('pname'),alt)); n=[round(t0+pos,2),p,d]; song.append(n); last[e.get(X)]=n; info[id(n)]=[words,round(pos,2),bool(w),nn[e.get(X)]]
                         words.extend((round(pos,2),)+x for x in w)
                     pos+=d
                 elif g=='tuplet': go(e,q*int(e.get('numbase'))/int(e.get('num')))
@@ -87,10 +91,10 @@ for i,x in json.load(open(sys.argv[2])).items():
             m=A.merge(t,x['base'],cur)
             bars=lambda s:[re.sub(r'\\s+n="[^"]*"','',y,count=1) for y in A.MEASURE.findall(s)]
             norm=lambda s:re.sub(r'\\s*<harm[^>]*type="hard"[^>]*>[^<]*</harm>|\\n','',s)
-            p,q=[norm(y) for y in bars(t)],[norm(y) for y in bars(m['mei'])]; same=sum(z[2] for z in difflib.SequenceMatcher(None,p,q,autojunk=False).get_matching_blocks())
+            p,q=[norm(y) for y in bars(A.words_to_start(t)[0])],[norm(y) for y in bars(m['mei'])]; same=sum(z[2] for z in difflib.SequenceMatcher(None,p,q,autojunk=False).get_matching_blocks())
             if touch is not None and len(p)-same>touch: bad.append(how+': %d bars written new, %d expected: %s'%(len(p)-same,touch,[c['bar'] for c in m['changes']]))
             f,g=facts(m['mei']),facts(cur)
-            if f['song']!=g['song'] or f['ferm']!=g['ferm'] or f['head']!=g['head'] or len(f['bars'])!=len(g['bars']): bad.append(how+': notes, head or number of bars')
+            if f['song']!=g['song'] or f['ferm']!=g['ferm'] or f['head']!=g['head'] or len(f['bars'])!=len(g['bars']): bad.append(how+': notes, head or number of bars %s'%str(next(((u,v) for u,v in zip(f['song'],g['song']) if u!=v),(f['head'],g['head'],f['ferm']==g['ferm']))))
             for k,(u,v) in enumerate(zip(f['bars'],g['bars'])):
                 for w in ('words','chords','signs','tempo','lines'):
                     if u[w]!=v[w]: bad.append(how+', bar %d %s: %s | %s'%(k+1,w,str(u[w])[:120],str(v[w])[:120]))
@@ -101,7 +105,7 @@ for i,x in json.load(open(sys.argv[2])).items():
             for w in ('<label>','eol="1"'):
                 if how!='bar out' and t[:t.find('<back>')].count(w)!=m['mei'][:m['mei'].find('<back>')].count(w): bad.append(how+': %s %d -> %d'%(w,t.count(w),m['mei'].count(w)))
             if rest(t)!=rest(m['mei']): bad.append('the head or the other stanzas changed')
-            gone=[y for y in m['lost'] if re.search(r'xml:id="%s"[^>]*>\\s*<verse'%y,t)]
+            gone=[y for y in m['lost'] if re.search(r'xml:id="%s"[^>]*>\\s*<verse'%y,A.words_to_start(t)[0])]
             if gone and how!='bar out': bad.append(how+': ids with words lost %s'%gone[:3])
     except Exception as e: bad.append('%s %s'%(type(e).__name__,e))
     if bad: print(i,'; '.join(bad[:4]),'(%d in all)'%len(bad) if len(bad)>4 else '')
