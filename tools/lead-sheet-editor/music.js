@@ -2342,10 +2342,10 @@
     return Object.keys(bm).some(function (k) { var b = bm[k]; return b && (b.rptstart || b.rptend || b.ending); }) || hasEndings(sheet);
   }
 
-  // The editor plays the sheet once: with the ending for that (see endings), not the loop's.
-  function expandBars(sheet, nBars) {
+  // Played once, the sheet has the ending for that (see endings), not the loop's; round and round (loop) the other way.
+  function expandBars(sheet, nBars, loop) {
     var ends = endings(sheet, nBars);
-    function played(i) { return !(ends[i] && ends[i].kind === 'loop'); }
+    function played(i) { return !(ends[i] && ends[i].kind === (loop ? 'end' : 'loop')); }
     if (sheet.playOrder) {
       var custom = expandPlayOrder(sheet.playOrder, nBars);
       if (custom) return custom.filter(played);
@@ -2370,7 +2370,8 @@
   }
 
   // ---- what to play: {mel: [{t, d, p, i}], fill: [{t, d, ps, i}], left: [{t, d, ps, i}], pad: [{t, d, ps}], total},
-  // t and d in sixteenths. opt.ordered: expand sheet.playOrder into repeated playback order.
+  // t and d in sixteenths. opt.ordered: expand sheet.playOrder into repeated playback order;
+  // opt.loop: with the ending that leads back to the beginning.
   function playList(sheet, opt) {
     opt = opt || {};
     var notes = sheet.notes, tm = timing(notes), on = tm.map(function (x) { return x.t; }), mel = [], left = [], pad = [], fill = [], fills = rightHand(sheet);
@@ -2442,7 +2443,7 @@
     var tot = Math.max(total(notes), v2n ? total(v2n) : 0, lh ? total(lh.events) : 0);
     if (opt.ordered && hasRepeats(sheet)) {
       var nBars = Math.ceil((tot + off0) / bar);
-      var ord = expandBars(sheet, nBars);
+      var ord = expandBars(sheet, nBars, opt.loop);
       if (ord) {
         var bRange = function (bi) {
           var s = bi === 0 ? 0 : (pick ? pick + (bi - 1) * bar : bi * bar);

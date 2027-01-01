@@ -676,26 +676,76 @@
       })(g % bar === 0);
     }
     ev.sort(function (a, b) { return a.t - b.t; });
+    sounding(ev, {from: from, to: Math.max(from + 1, to), loop: loop, unit: unit() / prefs.speed, clock: clk});
+  }
+  function sounding(ev, o) {   // plays the events and lights up what sounds
     $('play').textContent = '■ Stop'; $('play').classList.add('sounding');
-    S.play({events: ev, from: from, to: Math.max(from + 1, to), loop: loop, unit: unit() / prefs.speed, clock: clk,
+    S.play({events: ev, from: o.from, to: o.to, loop: o.loop || !!o.steady, steady: o.steady, unit: o.unit, clock: o.clock,
       onEvent: function (e) {
         document.querySelectorAll('#music .playing.h' + e.hand).forEach(function (x) { x.classList.remove('playing', 'h' + e.hand); });
         els(e.hand, e.i).forEach(function (x) { x.classList.add('playing', 'h' + e.hand); });
-        if (prefs.keys) light(e.ps, (clk.at(e.t + e.d) - clk.at(e.t)) * unit() / prefs.speed * 900);
+        if (prefs.keys) light(e.ps, (o.clock.at(e.t + e.d) - o.clock.at(e.t)) * o.unit * 900);
       },
       onEnd: function () {
         document.querySelectorAll('#music .playing').forEach(function (x) { x.classList.remove('playing', 'hn', 'hv', 'hl'); });
         $('play').textContent = '▶ Play'; $('play').classList.remove('sounding');
       }});
   }
+  // Loop: the whole song round and round, made by the web app's own player (piano.js scoreOf), so that the place where it starts again sounds as
+  // it will in the apps: the loop's ending, the rests laid over each other, the upbeat with its chords. The first round starts at the chosen
+  // note. A left hand that the apps have no name for (written out, or changed on the way) is the editor's own.
+  var app = null;
+  function loopSong(from) {
+    if (!app) { import('/piano.js').then(function (m) { app = m; if (!S.playing()) loopSong(from); }).catch(function () { toast('The player for the loop could not be loaded.'); }); return; }
+    var hands = handsOf(sheet), m = /^(\w+)\/(\w+)\/(\w+)(?:\s+rh=([012]):(\w+))?$/.exec(hands), tone = prefs.tone;
+    var own = !!(lh || rh) && (!m || !!sheet.left || sheet.notes.some(function (n) { return n.lh || n.h; }));
+    var choice = m && !own ? {lh: {family: m[1], kind: m[2], rhythm: m[3], oct: 0, pedal: !!(sheet.acc && sheet.acc.pedal)}, rh: {add: +m[4] || 0, on: m[5] || 'chord'}} : null;
+    var score = app.scoreOf(new DOMParser().parseFromString(leadMei, 'text/xml'), choice, {hands: !!choice, loop: true});
+    if (!score || !score.events.length) { toast('There is nothing to play yet.'); return; }
+    var lap = score.loop ? score.loop.lapLen : score.length + score.loopGap, clk = score.clock || M.tempoClock([]);
+    var pl = M.playList(sheet, {ordered: true, loop: true}), mine = [];
+    pl.left.forEach(function (l) {   // the left hand on the page lights up; it sounds only when it is the editor's own
+      mine.push({t: l.t / 4, d: l.d / 4, show: true, hand: 'l', i: l.i, ps: l.ps, fire: function (when, sec) {
+        if (!own || !prefs.acc) return;
+        l.notes.forEach(function (x) {
+          var s = sec / l.d * x.dur * 0.98;
+          if (l.inst === 'guitar') S.guitar(x.p, when + x.off, s, x.vel / 127, {mute: l.mute, pluck: l.pluck}); else S.note(x.p, when + x.off, s, x.vel / 127 * VOL, tone);
+        });
+      }});
+    });
+    if (own) pl.fill.forEach(function (f) { mine.push({t: f.t / 4, d: f.d / 4, fire: function (when, sec) { if (prefs.acc) f.ps.forEach(function (p, k) { S.note(p, when + k * (f.roll || 0), sec * 0.96, f.vels[k] / 127 * VOL, tone); }); }}); });
+    if (prefs.metro) {   // a click on every beat; an upbeat counts to the bar after it
+      var beat = M.beatLen(sheet) / 4, bars = score.barAt, up = M.gridOff(sheet) > 0;
+      bars.forEach(function (b, k) {
+        var end = k + 1 < bars.length ? bars[k + 1].q : lap, c = up && k === 0 ? end - Math.floor((end - b.q) / beat + 1e-6) * beat : b.q, one = !(up && k === 0);
+        for (; c < Math.min(end, lap) - 1e-6; c += beat, one = false) (function (strong) { mine.push({t: c, d: 0.25, fire: function (when) { S.click(when, strong); }}); })(one);
+      });
+    }
+    mine = mine.filter(function (e) { return e.t < lap - 1e-6; });
+    function heard(e) {
+      var id = null; (e.ids || []).some(function (x) { return (id = /^([nv])(\d+)/.exec(x)); });
+      var tune = e.hand === 'm';
+      return {t: e.q, d: e.d, show: tune && !!id, hand: id && id[1], i: id && +id[2], ps: [e.note], fire: function (when, sec) {
+        if (!(tune ? prefs.mel : prefs.acc)) return;
+        if (e.inst === 'guitar') S.guitar(e.note, when + (e.off || 0), sec * 0.97, e.vel / 127, {mute: e.mute, pluck: e.pluck});
+        else S.note(e.note, when + (e.off || 0), sec * 0.97, e.vel / 127 * VOL, e.hand === 'c' ? 'soft' : tone);
+      }};
+    }
+    function round(list) { return list.filter(function (e) { return !(own && e.hand !== 'm'); }).map(heard).concat(mine).sort(function (a, b) { return a.t - b.t; }); }
+    var q = 0, i = indexAt(sheet.notes, from);
+    if (i < sheet.notes.length - 1) for (; i < sheet.notes.length; i++) {   // where the chosen note is, else the next one that is played in the loop
+      var at = Object.keys(score.idQ).find(function (x) { return x === 'n' + i || x.indexOf('n' + i + '_') === 0; }); if (at) { q = score.idQ[at]; break; }
+    }
+    if (q > lap - 0.25) q = 0;
+    sounding(round(score.loop ? score.loop.first : score.events), {from: q, to: lap, steady: round(score.loop ? score.loop.steady : score.events), unit: unit() * 4 / prefs.speed, clock: clk});
+  }
   function play() {
     if (S.playing()) { stopPlay(); return; }
     var a = list(), many = hi() > lo(), from = timeOf(lo(), a), end = Math.max(M.total(sheet.notes), sheet.voice2 ? M.total(sheet.voice2) : 0, lh ? M.total(lh.events) : 0);   // lh: the left hand may go on longer
     if (!$('audio').paused) $('audio').pause();
-    if (prefs.loop) {
-      if (many) startPlay(from, timeOf(hi() + 1, a), true);
-      else { var pl = place(from); startPlay(pl.start, Math.min(pl.end, end), true); }
-    } else startPlay(!many && sel >= a.length - 1 ? 0 : from, many ? timeOf(hi() + 1, a) : end, false, false, !many && M.hasRepeats(sheet));
+    if (prefs.loop && many) startPlay(from, timeOf(hi() + 1, a), true);
+    else if (prefs.loop) loopSong(from);
+    else startPlay(!many && sel >= a.length - 1 ? 0 : from, many ? timeOf(hi() + 1, a) : end, false, false, !many && M.hasRepeats(sheet));
   }
 
   // ---- actions
@@ -860,20 +910,20 @@
         var at = g.at; delete L[at].tp; for (var k = 0; k < 3; k++) L[at + k].d = g.W; sel = anchor = at; head = -1;
       });
       else {
-        var at = lo(), cnt = hi() - lo() + 1, three = cnt === 3, S;
+        var at = lo(), cnt = hi() - lo() + 1, three = cnt === 3, len3;
         if (cnt !== 1 && !three) { toast('Choose one note (it becomes three in its time) or three notes'); return; }
         if (three) {
-          S = L[at].d + L[at + 1].d + L[at + 2].d;
-          if (!M.TRIP[S]) { var w = L[at].d; S = w === 2 || w === 4 || w === 8 ? 2 * w : 0; }
-        } else S = n.d;
-        if (!M.TRIP[S]) { toast('A triplet takes a quarter, half or whole note\'s time: make the note one of those first'); return; }
+          len3 = L[at].d + L[at + 1].d + L[at + 2].d;
+          if (!M.TRIP[len3]) { var w = L[at].d; len3 = w === 2 || w === 4 || w === 8 ? 2 * w : 0; }
+        } else len3 = n.d;
+        if (!M.TRIP[len3]) { toast('A triplet takes a quarter, half or whole note\'s time: make the note one of those first'); return; }
         edit(function () {
           if (!three) {
             var m1 = blank(L[at]), m2 = blank(L[at]);
             m1.d = m2.d = 1; if (M.isRest(L[at])) { m1.p = null; m2.p = null; delete m1.w; delete m2.w; }
             L.splice(at + 1, 0, m1, m2);
           }
-          var sp = M.tripSplit(S);
+          var sp = M.tripSplit(len3);
           L[at].tp = true; L[at].d = sp[0]; L[at + 1].d = sp[1]; L[at + 2].d = sp[2];
           sel = anchor = at; head = -1;
         });

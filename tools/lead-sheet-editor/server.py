@@ -30,7 +30,7 @@ PIANO = REPO / 'tools/web/vendor/piano'
 GUITAR = REPO / 'tools/web/vendor/guitar'
 AUDIO = ('source.mp3', 'source.ogg', 'source.m4a', 'source.wav')
 PAGE = {'/': 'index.html', '/index.html': 'index.html', '/editor.js': 'editor.js', '/music.js': 'music.js', '/sound.js': 'sound.js',
-        '/editor.css': 'editor.css'}
+        '/editor.css': 'editor.css', '/piano.js': '../web/src/piano.js'}   # piano.js: the web app's player of a sheet, for Loop
 TYPES = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
          '.json': 'application/json', '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.m4a': 'audio/mp4'}
 

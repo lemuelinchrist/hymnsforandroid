@@ -64,7 +64,7 @@ is still imported by hand (`finish_mei.py`).
   builder and a card for each hand.
 - **Two endings**, when a song that loops needs another last bar than one that stops: write both bars at the end of the sheet, choose a note
   in the first and press **Ending: Loop on**, then one in the second and press **Loop off** (the same button again takes the mark away). The
-  apps play and show only the one that fits; the editor shows both, each with its box, and plays the one for the end. The mark is `only`
+  apps play and show only the one that fits; the editor shows both, each with its box, and plays the one for the end, or with **Loop** the one for the loop. The mark is `only`
   (`loop` or `end`) on the bar's first note; **Tie** on the second ending's first note ties it to the note before both endings.
 - **Markers and tempo changes** sit on a note, as a chord does: choose the note and fill in **Marker** (a boxed word over the
   sheet: Chorus, Stanza 2, Ending) or **Tempo** (the song goes at this ♩ from this note on, drawn as "♩ = 146"; the tempo at
@@ -98,8 +98,9 @@ server is not running, or the file was changed at the same moment).
    down without changing the pitch.
 2. Press **Space** (or **▶ Play**): the sheet plays from the chosen note, and the note being played turns green. Space
    again stops it. Clicking a note also sounds it once.
-3. **Loop** (L) repeats the bar of the chosen note, or the notes chosen (Shift ← → or Shift click chooses several),
-   until Space. **Click** (M) adds a click on every beat. The speed can be halved; **Organ** in place of Piano holds
+3. **Loop** (L) plays the whole song round and round, from the chosen note on, until Space. It is the web app's own player
+   (`tools/web/src/piano.js`), so the place where the song starts again sounds as in the apps, with the **Loop on** ending.
+   With several notes chosen (Shift ← → or Shift click) only those are repeated. **Click** (M) adds a click on every beat. The speed can be halved; **Organ** in place of Piano holds
    every note at full strength for its whole length, which shows wrong lengths better.
 
 **Where the recording is.** The page knows the tempo and, from the transcription, where the singing starts; that is

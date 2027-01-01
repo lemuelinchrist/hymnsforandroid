@@ -5,7 +5,7 @@
 const fs = require('fs'), os = require('os'), path = require('path'), assert = require('assert'), {spawn} = require('child_process'), {chromium} = require(process.env.PW || 'playwright');
 const REPO = path.join(__dirname, '../..'), T = fs.mkdtempSync(path.join(os.tmpdir(), 'lead-')), PORT = 8790 + (process.pid % 100), A = 'app/src/main/assets/', U = `http://127.0.0.1:${PORT}/`, pics = process.argv[2];
 for (const d of [A + 'sheetMei', A + 'sheetLyrics', 'tools/ns-polish/hard', 'tools/ns-polish/medium', 'tools/ns-polish/orig', 'root']) fs.mkdirSync(path.join(T, d), {recursive: true});
-const IDS = ['NS1', 'NS10016', 'NS143', 'NS49', 'NS39', 'NS732', 'BF577', 'E12'];
+const IDS = ['NS1', 'NS10016', 'NS143', 'NS49', 'NS39', 'NS732', 'BF577', 'E12', 'BF484', 'BF163', 'BF526'];
 const sheet = (i, root = T) => path.join(root, A, 'sheetMei', i + '.mei'), read = (i) => fs.readFileSync(sheet(i), 'utf8'), orig = (i) => fs.readFileSync(sheet(i, REPO), 'utf8');
 IDS.forEach((i) => fs.copyFileSync(sheet(i, REPO), sheet(i)));
 for (const k of ['hard', 'medium']) fs.writeFileSync(path.join(T, 'tools/ns-polish', k, 'NS49.txt'), 'x');
@@ -95,6 +95,30 @@ let n = 0;
       await p.waitForFunction(() => /nothing to save/.test(document.getElementById('toast').textContent) || !document.getElementById('toapp').hidden); assert.ok(!await p.isVisible('#toapp'), h + ': ' + await p.textContent('#toappList'));
       if (!/^bass\/(bcc|alt)\/x$/.test(h)) assert.ok(await p.evaluate(() => !!window.leadSheet.sheet().acc), h + ' has no piano part on the page');
     }
+  });
+  await test('Loop plays the whole song round and round as the apps do: from the chosen note, with the loop\'s ending, the same notes at the same time', async () => {
+    for (const id of ['BF484', 'BF163', 'BF526', 'BF577', 'NS10016']) {   // two endings; an upbeat in a whole bar; a strum; a bar that leads back; no piano part
+      await type(id); await opened(id);
+      const r = await p.evaluate(async () => {
+        const L = window.leadSheet, D = window.LeadSound, {scoreOf} = await import('/piano.js'), s = L.sheet(), got = [], lit = [], real = {note: D.note, guitar: D.guitar, play: D.play}; s.tempo = 400; let o = null;
+        D.note = (pi, when) => got.push([pi, when]); D.guitar = (pi, when) => got.push([pi, when]); D.play = (x) => { o = x; const on = x.onEvent; x.onEvent = (e) => { lit.push(e.hand + e.i); on(e); }; return real.play(x); };
+        if (!document.getElementById('loop').classList.contains('on')) L.act('loop');
+        let k = s.notes.length - 1; for (let c = 0; c < 6 || s.notes[k].p == null || s.notes[k].tie; k--) if (s.notes[k].p != null) c++;
+        L.select(k); got.length = 0; L.act('play'); for (let w = 0; w < 80 && !lit.some((x) => x === 'n' + s.notes.findIndex((y, j) => j > 2 && y.p != null && !y.tie)); w++) await new Promise((f) => setTimeout(f, 100)); L.act('play'); Object.assign(D, real);
+        const doc = new DOMParser().parseFromString(L.mei(), 'text/xml'), h = s.acc && s.acc.style ? s.acc.style.split('/') : null, rate = s.acc && s.acc.rate;
+        const kind = h && window.LeadSheet.styles(s).find((f) => f.id === h[0]).kinds.find((x) => x.id === h[1]), choice = h ? {lh: {family: h[0], kind: h[1], rhythm: kind.rhythms.find((x) => x.rate === rate).id, oct: 0, pedal: false}, rh: {add: (s.rh || {}).add || 0, on: (s.rh || {}).on || 'chord'}} : null;
+        const w = scoreOf(doc, choice, {hands: !!choice, loop: true}), lap = w.loop ? w.loop.lapLen : w.length + w.loopGap, one = w.loop ? w.loop.first : w.events, two = w.loop ? w.loop.steady : w.events, q0 = w.idQ['n' + k], at = w.clock ? w.clock.at : (x) => x;
+        const due = one.filter((e) => e.q >= q0 - 1e-6).map((e) => [e.note, (at(e.q) - at(q0)) * .15 + (e.off || 0)]).concat(two.map((e) => [e.note, (at(lap) - at(q0) + at(e.q)) * .15 + (e.off || 0)]));
+        return {got, due, lit, n: s.notes.length, k, only: s.notes.map((x, i) => [x.only, i]).filter((x) => x[0]), ended: !D.playing()};
+      });
+      const t0 = r.got[0][1] - r.due[0][1], key = (x) => x[0] * 1e6 + Math.round(x[1] * 100), near = (x, l) => l.some((y) => y[0] === x[0] && Math.abs(y[1] - x[1]) < 0.02), got = r.got.map((x) => [x[0], x[1] - t0]), last = Math.max(...got.map((x) => x[1]));
+      const more = got.filter((x) => !near(x, r.due)), less = r.due.filter((x) => x[1] < last - 0.05 && !near(x, got)); assert.ok(got.length > 15, id + ' played ' + got.length);
+      assert.ok(!more.length && !less.length, id + ': ' + more.length + ' notes the app does not play, ' + less.length + ' it does: ' + JSON.stringify([more.slice(0, 3), less.slice(0, 3)]));
+      const tune = r.lit.filter((x) => x[0] === 'n').map((x) => +x.slice(1)), turn = tune.findIndex((x, j) => j && x < tune[j - 1]); assert.equal(tune[0], r.k); assert.ok(turn > 0 && tune[turn] < 3, id + ' goes back to the first note: ' + tune);
+      if (r.only.length === 2) { const [a, b] = r.only; assert.deepEqual([a[0], b[0]], ['loop', 'end']); assert.ok(!tune.some((x) => x >= b[1]), id + ' ends for the loop: ' + tune); }
+      assert.ok(r.ended, id + ' still plays after stop: ' + r.lit);
+    }
+    await p.evaluate(() => { const L = window.leadSheet; L.select(2); L.act('loop'); });
   });
   assert.deepEqual(errors.filter((e) => !/403|404/.test(e)), []);
   console.log(n + ' tests passed'); await b.close();
