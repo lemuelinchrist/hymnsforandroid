@@ -64,7 +64,8 @@ is still imported by hand (`finish_mei.py`).
   builder and a card for each hand.
 - **Two endings**, when a song that loops needs another last bar than one that stops: write both bars at the end of the sheet, choose a note
   in the first and press **Ending: Loop on**, then one in the second and press **Loop off** (the same button again takes the mark away). The
-  apps play and show only the one that fits; the editor shows both, each with its box, and plays the one for the end, or with **Loop** the one for the loop. The mark is `only`
+  apps play and show only the one that fits; the editor shows both, each with its box, and plays the one for the end, or with **Loop** the one for the loop. The quick way: mark
+  the last bar, press **Duplicate bar** (Ctrl D), which makes a copy for the other case, and change the copy. The mark is `only`
   (`loop` or `end`) on the bar's first note; **Tie** on the second ending's first note ties it to the note before both endings.
 - **Markers and tempo changes** sit on a note, as a chord does: choose the note and fill in **Marker** (a boxed word over the
   sheet: Chorus, Stanza 2, Ending) or **Tempo** (the song goes at this ♩ from this note on, drawn as "♩ = 146"; the tempo at
@@ -163,6 +164,8 @@ A long note that crosses a bar line is still one note here: give it its whole le
 - **A line that comes again**: choose its notes (Shift →, or Shift click on the last one), **Ctrl C**, click the note it
   should follow, **Ctrl V**. The notes come with their chords and without their words, since a repeated line is mostly
   sung to other words. Ctrl X cuts, Esc goes back to one chosen note.
+- **The same bar again**: click a note in it (or choose notes in several bars) and press **Ctrl D** (**Duplicate bar**). The copy comes right
+  after it with its words, chords and left hand; markers, tempo changes and repeat signs stay with the first (`M.copyBars`).
 
 ### 6. Words
 

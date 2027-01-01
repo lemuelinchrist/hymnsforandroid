@@ -270,6 +270,47 @@
     if (notes[k].only === kind) delete notes[k].only; else notes[k].only = kind;
     return k;
   }
+  // Puts a copy of the bars that the notes i..j of `list` lie in right after them: notes, words and chords, with the same time of the left hand
+  // and of voice 2 (a last note longer than a bar: all the bars it is held through). What stands there once stays with the first: marker, tempo change, comment, repeat signs. Copied whole, an ending gets a
+  // copy for the other case (`only`), if there is none yet. -> {t: where the copy begins (sixteenths), bars, only}, or null for the upbeat
+  function copyBars(sheet, list, i, j) {
+    var off = gridOff(sheet), bar = barLen(sheet), at = onsets(list);
+    var b0 = Math.floor((at[i] + off) / bar), b1 = Math.floor((at[j] + off) / bar);
+    for (var q = j; q < list.length && at[q] + off < (b1 + 1) * bar; q++) if (len(list[q]) > bar) b1 = Math.floor((at[q] + off + len(list[q]) - 1) / bar);
+    var from = b0 * bar - off, to = (b1 + 1) * bar - off, n = b1 - b0 + 1;
+    if (from < 0) return null;
+    var all = total(sheet.notes), ends = endings(sheet, Math.ceil((Math.max(all, to) + off) / bar)), a = ends[b0], z = ends[b1], other = '';
+    if (a && z && a.first && z.last && a.kind === z.kind) {
+      other = a.kind === 'loop' ? 'end' : 'loop';
+      if (sheet.notes.some(function (x) { return x.only === other; })) other = '';
+    }
+    function cut(L, t, hand) {   // -> the index of the note that begins at t; one held over t is split there
+      var on = onsets(L), k = 0;
+      while (k < L.length && on[k] < t) k++;
+      if (k && on[k - 1] + len(L[k - 1]) > t) splitNote(sheet, L, k - 1, hand);
+      return k;
+    }
+    [[sheet.notes, 'n'], [sheet.left, 'l'], [sheet.voice2, 'v']].forEach(function (x) {
+      var L = x[0], have = L && L.length ? total(L) : 0;
+      if (!have || have <= from) return;
+      if (have < to) L.push({p: null, d: to - have});
+      var k0 = cut(L, from, x[1]), k1 = cut(L, to, x[1]), c = JSON.parse(JSON.stringify(L.slice(k0, k1)));
+      c.forEach(function (m) { delete m.mark; delete m.bpm; delete m.c; delete m.bar; delete m.only; });
+      if (x[1] === 'n' && other) c[0].only = other;
+      Array.prototype.splice.apply(L, [k1, 0].concat(c));
+    });
+    // what is kept by its place moves on with the music after the copy
+    function later(s) { return s.map(function (y) { return y[0] >= to ? [y[0] + n * bar, y[1]] : y; }); }
+    if (Array.isArray(sheet.sync)) sheet.sync = later(sheet.sync);
+    for (var rec in sheet.syncs || {}) sheet.syncs[rec] = later(sheet.syncs[rec]);
+    if (sheet.bars) { var bars = {}; for (var k in sheet.bars) bars[+k > b1 + 1 ? +k + n : k] = sheet.bars[k]; sheet.bars = bars; }
+    (sheet.dirs || []).forEach(function (d) { if (d.bar > b1 + 1) d.bar += n; });
+    // the order of the bars counts the two endings as one (expandBars): only a plain copy is played beside the first
+    if (sheet.playOrder && !other) sheet.playOrder = sheet.playOrder.replace(/(\d+)(?:\s*-\s*(\d+))?/g, function (m, x, y) {
+      var s = +x > b1 + 1 ? +x + n : +x, e = +(y || x) >= b1 + 1 ? +(y || x) + n : +(y || x); return s === e ? '' + s : s + '-' + e;
+    });
+    return {t: to, bars: n, only: other};
+  }
   // ---- repeat signs and 1st/2nd endings: by bar number in sheet.bars, or on a bar's first note (n.bar, as sheets from the app have them:
   // app_sheet.py), so that they go with the music when bars before it come or go. -> {bar number: {rptstart, rptend, ending, label, right, dirs}}
   // (dirs: words over that bar that belong to no note, as in sheet.dirs but without the bar)
@@ -2347,8 +2388,9 @@
     var ends = endings(sheet, nBars);
     function played(i) { return !(ends[i] && ends[i].kind === (loop ? 'end' : 'loop')); }
     if (sheet.playOrder) {
-      var custom = expandPlayOrder(sheet.playOrder, nBars);
-      if (custom) return custom.filter(played);
+      var there = []; for (var h = 0; h < nBars; h++) if (played(h)) there.push(h);   // it counts the bars as the apps do: with one of the two endings
+      var custom = expandPlayOrder(sheet.playOrder, there.length);
+      if (custom) return custom.map(function (x) { return there[x]; });
     }
     var bm = barMeta(sheet);
     if (!hasRepeats(sheet)) return null;
@@ -2496,7 +2538,7 @@
     splitChord: splitChord, composeChord: composeChord, trChord: trChord, chordInfo: chordInfo, chordPitches: chordPitches,
     tonicPc: tonicPc, fifths: fifths, keyAlter: keyAlter, scalePcs: scalePcs, spell: spell, spellInChord: spellInChord, noteName: noteName, keyChords: keyChords,
     barLen: barLen, beatLen: beatLen, gridOff: gridOff, meter: meter, onsets: onsets, total: total, tied: tied, splitNote: splitNote, scaleDurations: scaleDurations,
-    handOn: handOn, hasEndings: hasEndings, endings: endings, markEnding: markEnding, noteBefore: noteBefore, moveMark: moveMark, pinDirs: pinDirs, tempoChanges: tempoChanges, tempoInOrder: tempoInOrder, tempoClock: tempoClock, pieces: pieces, layout: layout,
+    handOn: handOn, hasEndings: hasEndings, endings: endings, markEnding: markEnding, copyBars: copyBars, noteBefore: noteBefore, moveMark: moveMark, pinDirs: pinDirs, tempoChanges: tempoChanges, tempoInOrder: tempoInOrder, tempoClock: tempoClock, pieces: pieces, layout: layout,
     chordSpans: chordSpans, chordFit: chordFit, parsePattern: parsePattern, patternText: patternText, voicing: voicing, styles: styles,
     findStyle: findStyle, styleName: styleName, rightHand: rightHand, fillUnder: fillUnder, chordsOnBeat: chordsOnBeat,
     accompany: accompany, accompanyOn: accompanyOn, barMei: barMei, leftHand: leftHand, sliceEvents: sliceEvents, replaceRange: replaceRange,

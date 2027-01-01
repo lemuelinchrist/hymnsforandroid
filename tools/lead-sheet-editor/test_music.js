@@ -769,6 +769,24 @@ const verovio = require(vfile);
     const h = {title: 'Held', key: 'G', mode: 'major', time: [4, 4], tempo: 120, pickup: 0, notes: [{p: 67, d: 24, w: ['Thee']}, {p: null, d: 8}]};
     assert.strictEqual(M.markEnding(h, 1, 'loop'), 1); assert.deepStrictEqual(h.notes.map(n => [n.d, !!n.tie, n.only || '']), [[16, false, ''], [8, true, 'loop'], [8, false, '']], 'a note over the bar line is split there');
   });
+  test('Duplicate bar: notes, words, chords and left hand; an ending gets a copy for the other case', () => {
+    const s = {title: 'Copy', key: 'C', mode: 'major', time: [4, 4], tempo: 120, pickup: 4, sync: [[4, 1], [20, 3]], notes: [{p: 60, d: 4, w: ['Lord']},
+      {p: 64, d: 8, w: ['free'], ch: 'C', mark: 'Chorus', bpm: 90, c: 'x', bar: {rptstart: true}}, {p: 65, d: 16, w: ['now']}, {p: 62, d: 8, w: ['to'], ch: 'G'}, {p: 60, d: 12, w: ['me.'], ch: 'C'}], left: [{p: [48], d: 36}, {p: [43], d: 12}]};
+    assert.strictEqual(M.copyBars(s, s.notes, 0, 0), null, 'not the upbeat'); assert.strictEqual(s.notes.length, 5);
+    assert.deepStrictEqual(M.copyBars(s, s.notes, 1, 1), {t: 20, bars: 1, only: ''});
+    assert.deepStrictEqual(s.notes.map(n => [n.p, n.d, !!n.tie, n.ch || '', (n.w || [''])[0]]), [[60, 4, false, '', 'Lord'], [64, 8, false, 'C', 'free'], [65, 8, false, '', 'now'], [64, 8, false, 'C', 'free'], [65, 8, false, '', 'now'], [65, 8, true, '', ''], [62, 8, false, 'G', 'to'], [60, 12, false, 'C', 'me.']]);
+    assert.deepStrictEqual(Object.keys(s.notes[3]).sort(), ['ch', 'd', 'p', 'w'], 'marker, tempo, comment and repeat sign stay with the first');
+    assert.deepStrictEqual(s.sync, [[4, 1], [36, 3]]); assert.strictEqual(M.total(s.left), 64);
+    M.markEnding(s, 7, 'end'); assert.deepStrictEqual(M.copyBars(s, s.notes, 7, 7), {t: 68, bars: 1, only: 'loop'}, 'the last bar is filled up, its copy is for the loop');
+    assert.deepStrictEqual(s.notes.slice(-4).map(n => [n.p, n.d, n.only || '']), [[60, 12, 'end'], [null, 4, ''], [60, 12, 'loop'], [null, 4, '']]);
+    assert.ok(tk.loadData(M.toMei(s)) && M.toMei(s).includes('type="loop"') && M.toMei(s).includes('type="end"'));
+    assert.strictEqual(M.copyBars(s, s.notes, 9, 9).only, '', 'both are there: a longer ending'); assert.strictEqual(s.notes.filter(n => n.only).length, 2);
+    const h = {title: 'Held', key: 'C', mode: 'major', time: [4, 4], tempo: 120, pickup: 0, notes: [{p: 60, d: 16, w: ['a']}, {p: 60, d: 32, w: ['b'], only: 'end'}]};
+    assert.deepStrictEqual(M.copyBars(h, h.notes, 1, 1), {t: 48, bars: 2, only: 'loop'}, 'a note held through two bars comes whole');
+    const o = {title: 'Order', key: 'C', mode: 'major', time: [4, 4], tempo: 120, pickup: 0, playOrder: '1-2, 1, 3', notes: [60, 62, 64].map(p => ({p, d: 16, w: ['a']}))};
+    M.copyBars(o, o.notes, 0, 0); assert.strictEqual(o.playOrder, '1-3, 1-2, 4'); M.markEnding(o, 3, 'end'); M.copyBars(o, o.notes, 3, 3); assert.strictEqual(o.playOrder, '1-3, 1-2, 4');
+    assert.deepStrictEqual([M.expandBars(o, 5), M.expandBars(o, 5, true)], [[0, 1, 2, 0, 1, 3], [0, 1, 2, 0, 1, 4]], 'the order of the bars ends with the ending that fits');
+  });
   test('Flowing on a 4/4 sheet in long notes: one figure over two written bars', () => {
   const rh = M.styles({time: [4, 4]}).find((f) => f.id === 'dynamic').kinds.find((x) => x.id === 'adaptive').rhythms[0];
   const run = (bpm) => {   // 16 bars, a chord for two bars each; onsets a second in the left hand (the ending left out)

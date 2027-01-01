@@ -2,12 +2,14 @@
 // The editor in a browser, on copies of a few sheets of the app (nothing of the app or of temp/ is touched):
 //   PW=$(npm root -g)/playwright node tools/lead-sheet-editor/test_page.cjs [folder for pictures]
 'use strict';
-const fs = require('fs'), os = require('os'), path = require('path'), assert = require('assert'), {spawn} = require('child_process'), {chromium} = require(process.env.PW || 'playwright');
+const fs = require('fs'), os = require('os'), path = require('path'), assert = require('assert'), {spawn, execFileSync} = require('child_process'), {chromium} = require(process.env.PW || 'playwright');
 const REPO = path.join(__dirname, '../..'), T = fs.mkdtempSync(path.join(os.tmpdir(), 'lead-')), PORT = 8790 + (process.pid % 100), A = 'app/src/main/assets/', U = `http://127.0.0.1:${PORT}/`, pics = process.argv[2];
 for (const d of [A + 'sheetMei', A + 'sheetLyrics', 'tools/ns-polish/hard', 'tools/ns-polish/medium', 'tools/ns-polish/orig', 'root']) fs.mkdirSync(path.join(T, d), {recursive: true});
-const IDS = ['NS1', 'NS10016', 'NS143', 'NS49', 'NS39', 'NS732', 'BF577', 'E12', 'BF484', 'BF163', 'BF526'];
-const sheet = (i, root = T) => path.join(root, A, 'sheetMei', i + '.mei'), read = (i) => fs.readFileSync(sheet(i), 'utf8'), orig = (i) => fs.readFileSync(sheet(i, REPO), 'utf8');
-IDS.forEach((i) => fs.copyFileSync(sheet(i, REPO), sheet(i)));
+const IDS = ['NS1', 'NS10016', 'NS143', 'NS49', 'NS39', 'NS732', 'BF577', 'E12', 'BF484', 'BF163', 'BF526', 'NS42'];
+const sheet = (i, root = T) => path.join(root, A, 'sheetMei', i + '.mei'), read = (i) => fs.readFileSync(sheet(i), 'utf8'), was = {};
+// the sheets as they were in this commit: those of the app go on changing
+const orig = (i) => was[i] || (was[i] = execFileSync('git', ['show', '550c9aa3a:' + A + 'sheetMei/' + i + '.mei'], {cwd: REPO, encoding: 'utf8', maxBuffer: 1e8}));
+IDS.forEach((i) => fs.writeFileSync(sheet(i), orig(i)));
 for (const k of ['hard', 'medium']) fs.writeFileSync(path.join(T, 'tools/ns-polish', k, 'NS49.txt'), 'x');
 const srv = spawn('python3', [path.join(__dirname, 'server.py'), '--port', PORT, '--root', path.join(T, 'root')], {env: Object.assign({}, process.env, {LEAD_SHEET_APP: T}), stdio: ['ignore', 'ignore', 'inherit']});
 let n = 0;
@@ -95,6 +97,22 @@ let n = 0;
       await p.waitForFunction(() => /nothing to save/.test(document.getElementById('toast').textContent) || !document.getElementById('toapp').hidden); assert.ok(!await p.isVisible('#toapp'), h + ': ' + await p.textContent('#toappList'));
       if (!/^bass\/(bcc|alt)\/x$/.test(h)) assert.ok(await p.evaluate(() => !!window.leadSheet.sheet().acc), h + ' has no piano part on the page');
     }
+  });
+  await test('a change made while the page reads the file again is kept', async () => {
+    await type('NS42'); await opened('NS42'); let late = 0;
+    await p.route(/api\/rev/, (r) => r.fulfill({json: {rev: 'another'}})); await p.route(/api\/sheet/, async (r) => { if (r.request().method() !== 'GET') return r.continue(); const a = await r.fetch(); late++; await new Promise((f) => setTimeout(f, 700)); await r.fulfill({response: a}).catch(() => {}); });
+    for (let k = 0; k < 100 && !late; k++) await p.waitForTimeout(50);
+    assert.ok(late, 'the page asks for the sheet'); const sung = () => window.leadSheet.sheet().notes.find((x) => x.p != null).p, was = await p.evaluate(sung); await p.evaluate(() => { const L = window.leadSheet; L.select(L.sheet().notes.findIndex((x) => x.p != null)); L.act('octup'); }); await p.waitForTimeout(1500);
+    assert.equal(await p.evaluate(sung), was + 12); await p.unroute(/api\/rev/); await p.unroute(/api\/sheet/); await p.evaluate(() => window.leadSheet.act('undo')); await saved(); await p.waitForTimeout(900);
+  });
+  await test('Duplicate bar: the last bar marked Loop off, one press, and the copy is the one for Loop on; undo takes it back', async () => {
+    await type('NS42'); await opened('NS42');
+    const r = await p.evaluate(() => { const L = window.leadSheet, n0 = L.sheet().notes.length; L.select(n0 - 1); L.act('endstop'); const from = L.state().sel, k = n0 - from; L.select(n0 - 1);
+      document.dispatchEvent(new KeyboardEvent('keydown', {key: 'd', ctrlKey: true, bubbles: true, cancelable: true})); const s = L.sheet().notes, f = (x) => x.map((y) => [y.p, y.d, y.ch || '', (y.w || [''])[0]]);
+      return {k, grew: s.length - n0, a: f(s.slice(from, from + k)), b: f(s.slice(from + k)), only: [s[from].only, s[from + k].only], sel: L.state().sel - from, toast: document.getElementById('toast').textContent, boxes: (L.mei().match(/type="(loop|end)"/g) || []).length}; });
+    assert.equal(r.grew, r.k); assert.deepEqual(r.a, r.b); assert.deepEqual(r.only, ['end', 'loop']); assert.equal(r.sel, r.k); assert.match(r.toast, /Loop on/); assert.equal(r.boxes, 2); await shot('duplicate');
+    await p.evaluate(() => { const L = window.leadSheet; L.act('undo'); L.select(0); }); assert.equal(await p.evaluate(() => window.leadSheet.sheet().notes.filter((x) => x.only).length), 1);
+    await p.click('button[data-act=copybar]'); const u = await p.evaluate(() => [window.leadSheet.sheet().pickup, document.getElementById('toast').textContent]); assert.match(u[1], u[0] ? /upbeat/ : /^Bar copied$/);
   });
   await test('Loop plays the whole song round and round as the apps do: from the chosen note, with the loop\'s ending, the same notes at the same time', async () => {
     for (const id of ['BF484', 'BF163', 'BF526', 'BF577', 'NS10016']) {   // two endings; an upbeat in a whole bar; a strum; a bar that leads back; no piano part

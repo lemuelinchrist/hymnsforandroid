@@ -586,10 +586,10 @@
       }).catch(function () { saving = false; dirty = true; status('Not saved: is the server running?', 'warn'); });
   }
   function tidy(s) { s.time = s.time || [4, 4]; s.notes = M.fixTriplets(s.notes || []); s.pickup = s.pickup || 0; M.pinDirs(s); if (!Array.isArray(s.left) || !s.left.length) delete s.left; if (!Array.isArray(s.voice2) || !s.voice2.length) delete s.voice2; return s; }
-  function load(keepSel, why) {
+  function load(keepSel, why, held) {   // held: the revision the page had when it asked; a change made since then is not written over
     var mine = song;
     return fetch('/api/sheet' + q()).then(function (r) { return r.json(); }).then(function (j) {
-      if (mine !== song) return;   // another one was opened meanwhile
+      if (mine !== song || (held !== undefined && (dirty || saving || rev !== held))) return;   // another one was opened meanwhile, or this one changed
       if (j.blocked) { block(song, j.error); return; }
       if (!j.sheet) { status(j.error || 'No sheet', 'warn'); if (!sheet) block(song, j.error || 'No sheet'); return; }
       $('blocked').hidden = true; document.body.classList.remove('none'); isDraft = !!j.draft; inApp = !!j.inApp; $('toappBtn').hidden = !inApp;
@@ -611,8 +611,9 @@
   }
   function poll() {
     if (!song || dirty || saving) return;
+    var mine = song, held = rev;
     fetch('/api/rev' + q()).then(function (r) { return r.json(); }).then(function (j) {
-      if (j.rev && j.rev !== rev && !dirty && !saving) load(true);
+      if (j.rev && j.rev !== rev && rev === held && song === mine && !dirty && !saving) load(true, '', held);
     }).catch(function () { status('The server does not answer', 'warn'); });
   }
   function fields() {
@@ -892,6 +893,13 @@
         if (!L.length) at = 0;
         L.splice(at, 0, m); sel = anchor = at; head = -1;
       });
+    }
+    else if (a === 'copybar') {
+      if (!n) return;
+      if (timeOf(lo(), L) < M.barLen(sheet) - M.gridOff(sheet) && M.gridOff(sheet)) { toast('The upbeat is not a whole bar: choose a note in another bar'); return; }
+      var done;
+      edit(function () { done = M.copyBars(sheet, L, lo(), hi()); sel = anchor = indexAt(L, done.t); head = -1; });
+      toast((done.bars > 1 ? done.bars + ' bars' : 'Bar') + ' copied' + (done.only ? ', the copy for Loop ' + (done.only === 'loop' ? 'on' : 'off') : ''));
     }
     else if (a === 'endloop' || a === 'endstop') {
       if (hand === 'n' && n) edit(function () { sel = anchor = M.markEnding(sheet, sel, a === 'endloop' ? 'loop' : 'end'); });
@@ -1214,6 +1222,7 @@
       else if (ctrl && k.toLowerCase() === 'c') copyNotes(false);
       else if (ctrl && k.toLowerCase() === 'x') copyNotes(true);
       else if (ctrl && k.toLowerCase() === 'v') paste();
+      else if (ctrl && k.toLowerCase() === 'd') act('copybar');
       else if (ctrl && k.toLowerCase() === 'a') { anchor = 0; sel = list().length - 1; mark(); }
       else if (k === '?') act('help');
       else if (chordKeys && e.shiftKey && (k === 'ArrowLeft' || k === 'ArrowRight')) shiftWord(k === 'ArrowRight' ? 1 : -1);
