@@ -1822,7 +1822,8 @@
   // One hand as MEI: for every bar the content of its layer and what follows the staves (ties, slurs, chord symbols).
   function voiceMei(sheet, bars, events, o) {
     var ka = keyAlter(sheet), bar = barLen(sheet), beat = sheet.time[1] === 8 && sheet.time[0] % 3 === 0 ? 6 : 4;
-    var hasWords = o.lead && events.some(function (n) { return n.w && n.w[0]; });
+    function sung(n) { return !!(n.w && n.w.some(Boolean)); }   // in any verse: an echo has its words in the second row only
+    var hasWords = o.lead && events.some(sung);
     var piecesOf = {};   // event index -> its piece ids in order
     bars.forEach(function (b) { b.items.forEach(function (it) { if (it.idx >= 0) (piecesOf[it.idx] = piecesOf[it.idx] || []).push(it.id); }); });
     function spanAt(g) { if (!o.spans) return null; for (var k = o.spans.length - 1; k >= 0; k--) if (o.spans[k].g <= g) return g < o.spans[k].end ? o.spans[k].info : null; return null; }
@@ -1859,7 +1860,7 @@
               before = false;
             for (var j = it.idx - 1; j >= 0; j--) { var pw = events[j].w && events[j].w[vi]; if (pw) { before = /-$/.test(pw); break; } }
             var wp = goes ? (before ? 'm' : 'i') : (before ? 't' : '');
-            verses += '<verse n="' + (vi + 1 + (o.verseOffset || 0)) + '"><syl' + (wp ? ' wordpos="' + wp + '"' : '') + (goes ? ' con="d"' : '') + '>' + esc(text.replace(/\u2011$/, '-')) + '</syl></verse>';
+            verses += '<verse n="' + (vi + 1 + (o.verseOffset || 0)) + '"><syl' + (wp ? ' wordpos="' + wp + '"' : '') + (goes && !/[-\u2011]$/.test(text) ? ' con="d"' : '') + '>' + esc(text.replace(/\u2011$/, '-')) + '</syl></verse>';
           });
           if (first && o.countLine) verses += '<verse n="' + o.countLine + '" xml:id="cv' + it.idx + '"><syl>.</syl></verse>';   // room for the counting
           var inner = '';
@@ -1880,9 +1881,9 @@
           if (many) layer += '<chord' + attrs + '>' + inner + verses + '</chord>';
           if (o.lead && !o.voice2 && n.fermata && at === ids.length - 1) extra += '<fermata staff="1" place="above" startid="#' + it.id + '"/>';   // on the last of its tied pieces
           // a note without a syllable is sung on the syllable before it: a slur from that note to the last such note
-          if (first && hasWords && n.w && n.w[0]) {
+          if (first && hasWords && sung(n)) {
             var last = it.idx;
-            while (last + 1 < events.length && events[last + 1].p != null && !events[last + 1].only && !(events[last + 1].w && events[last + 1].w[0])) last++;
+            while (last + 1 < events.length && events[last + 1].p != null && !events[last + 1].only && !sung(events[last + 1])) last++;
             var slurred = false; for (var q = it.idx + 1; q <= last; q++) if (!tied(events, q)) slurred = true;   // ties alone need no slur
             if (slurred) extra += '<slur startid="#' + it.id + '" endid="#' + piecesOf[last][0] + '"/>';
           }

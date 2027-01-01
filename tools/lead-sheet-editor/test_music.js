@@ -769,6 +769,11 @@ const verovio = require(vfile);
     const h = {title: 'Held', key: 'G', mode: 'major', time: [4, 4], tempo: 120, pickup: 0, notes: [{p: 67, d: 24, w: ['Thee']}, {p: null, d: 8}]};
     assert.strictEqual(M.markEnding(h, 1, 'loop'), 1); assert.deepStrictEqual(h.notes.map(n => [n.d, !!n.tie, n.only || '']), [[16, false, ''], [8, true, 'loop'], [8, false, '']], 'a note over the bar line is split there');
   });
+  test('an echo with words in the second row only has no slur over it; a printed hyphen is not drawn twice', () => {
+    const s = {title: 'Echo', key: 'C', mode: 'major', time: [4, 4], tempo: 120, pickup: 0, notes: [{p: 60, d: 4, w: ['me!', '']}, {p: 62, d: 4, w: ['', '(Have']}, {p: 64, d: 4, w: ['', 'mer-']}, {p: 65, d: 4, w: ['', 'cy)']},
+      {p: 60, d: 4, w: ['earth--', '']}, {p: 62, d: 4, w: ['friends', '']}, {p: 64, d: 4, w: ['', '']}, {p: null, d: 4}]}, m = M.toMei(s);
+    assert.strictEqual((m.match(/<slur /g) || []).length, 1, 'only over the last syllable and its second note'); assert.ok(m.includes('<syl wordpos="i">earth-</syl>') && m.includes('con="d">mer<'));
+  });
   test('Duplicate bar: notes, words, chords and left hand; an ending gets a copy for the other case', () => {
     const s = {title: 'Copy', key: 'C', mode: 'major', time: [4, 4], tempo: 120, pickup: 4, sync: [[4, 1], [20, 3]], notes: [{p: 60, d: 4, w: ['Lord']},
       {p: 64, d: 8, w: ['free'], ch: 'C', mark: 'Chorus', bpm: 90, c: 'x', bar: {rptstart: true}}, {p: 65, d: 16, w: ['now']}, {p: 62, d: 8, w: ['to'], ch: 'G'}, {p: 60, d: 12, w: ['me.'], ch: 'C'}], left: [{p: [48], d: 36}, {p: [43], d: 12}]};

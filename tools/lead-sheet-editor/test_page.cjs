@@ -110,6 +110,19 @@ let n = 0;
     assert.ok(late, 'the page asks for the sheet'); const sung = () => window.leadSheet.sheet().notes.find((x) => x.p != null).p, was = await p.evaluate(sung); await p.evaluate(() => { const L = window.leadSheet; L.select(L.sheet().notes.findIndex((x) => x.p != null)); L.act('octup'); }); await p.waitForTimeout(1500);
     assert.equal(await p.evaluate(sung), was + 12); await p.unroute(/api\/rev/); await p.unroute(/api\/sheet/); await p.evaluate(() => window.leadSheet.act('undo')); await saved(); await p.waitForTimeout(900);
   });
+  await test('another song opened while the last change is still being saved: nothing is lost; a button that changes nothing takes no step of Undo', async () => {
+    await type('NS42'); await opened('NS42'); await saved().catch(() => {});
+    await p.route(/api\/sheet/, async (r) => { if (r.request().method() === 'PUT') await new Promise((f) => setTimeout(f, 700)); await r.continue().catch(() => {}); });
+    const at = () => window.leadSheet.sheet().notes.find((x) => x.p != null).p, was = await p.evaluate(at), up = () => { const L = window.leadSheet; L.select(L.sheet().notes.findIndex((x) => x.p != null)); L.act('octup'); };
+    await p.evaluate(up); await p.waitForTimeout(650); await p.evaluate(() => window.leadSheet.act('sharp')); await type('NS3'); await opened('NS3'); await p.unroute(/api\/sheet/);
+    assert.equal(JSON.parse(fs.readFileSync(path.join(folder('NS42'), 'leadsheet.json'))).notes.find((x) => x.p != null).p, was + 13);
+    await type('NS42'); await opened('NS42'); await p.evaluate(() => { const L = window.leadSheet, k = L.sheet().notes.findIndex((x) => x.p != null); L.select(k); L.act('octdown'); L.select(L.sheet().notes.findIndex((x) => x.p == null)); L.act('sharp'); L.act('flat'); L.act('undo'); });
+    assert.equal(await p.evaluate(at), was + 13); await p.evaluate(() => { const L = window.leadSheet; L.select(L.sheet().notes.findIndex((x) => x.p != null)); L.act('octdown'); L.act('flat'); }); await saved();
+  });
+  await test('Save to app warns when the song no longer fills its bars', async () => {
+    await p.evaluate(() => { const L = window.leadSheet; L.select(9); L.act('after'); }); await saved(); await p.click('#toappBtn'); await p.waitForSelector('#toapp:not([hidden])'); assert.match(await p.textContent('#toappNote'), /middle of a bar/); await p.click('#toappClose');
+    await p.evaluate(() => window.leadSheet.act('undo')); await saved();
+  });
   await test('Duplicate bar: the last bar marked Loop off, one press, and the copy is the one for Loop on; undo takes it back', async () => {
     await type('NS42'); await opened('NS42');
     const r = await p.evaluate(() => { const L = window.leadSheet, n0 = L.sheet().notes.length; L.select(n0 - 1); L.act('endstop'); const from = L.state().sel, k = n0 - from; L.select(n0 - 1);

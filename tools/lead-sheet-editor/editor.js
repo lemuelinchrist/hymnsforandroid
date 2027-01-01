@@ -12,7 +12,7 @@
   var undo = [], redo = [], dirty = false, saving = false, saveTimer = null, changed = {};
   var lh = null, rh = null, leadMei = '', pianoMei = '', sentPiano = null, drawnBars = [];
   var rec = '', isDraft = false, inApp = false;   // the recording that is played ('' the one in the song's folder); whether the song has a draft here, a sheet in the app
-  var ceUi = null, clip = null, toastTimer = null, toldPattern = false, heardIdx = -1;
+  var ceUi = null, clip = null, toastTimer = null, opening = '', toldPattern = false, heardIdx = -1;
   var prefs = {counts: true, left: true, keys: true, zoom: 1, metro: false, loop: false, speed: 1, mel: true, acc: true, tone: 'piano', follow: true, theme: ''};
   try { var saved = JSON.parse(localStorage.getItem('leadSheetEditor') || '{}'); Object.keys(prefs).forEach(function (k) { if (typeof saved[k] === typeof prefs[k]) prefs[k] = saved[k]; }); } catch (e) {}
   function keep() { try { localStorage.setItem('leadSheetEditor', JSON.stringify(prefs)); } catch (e) {} }
@@ -557,9 +557,12 @@
 
   // ---- every change goes through edit(): undo step, redraw, save
   function edit(fn, keepRedo) {
-    undo.push(JSON.stringify(sheet)); if (undo.length > 300) undo.shift();
+    var was = JSON.stringify(sheet);
+    fn(); M.fixTriplets(sheet.notes);
+    if (JSON.stringify(sheet) === was) { render(); return; }   // nothing changed: no step for Undo
+    undo.push(was); if (undo.length > 300) undo.shift();
     if (!keepRedo) redo = [];
-    fn(); M.fixTriplets(sheet.notes); changed = {}; touch();
+    changed = {}; touch();
   }
   function touch() { dirty = true; render(); status('Saving…', 'busy'); clearTimeout(saveTimer); saveTimer = setTimeout(save, 500); }
   function status(text, kind) { $('status').textContent = text; $('status').className = 'pill' + (kind ? ' ' + kind : ''); }
@@ -1339,9 +1342,13 @@
     if (dirty || saving) { if (!saving) save(); setTimeout(function () { toApp(write); }, 150); return; }
     fetch('/api/app' + q()).then(function (r) { return r.json(); }).then(function (j) {
       if (!j.sheet) { toast(j.error || 'The app’s sheet could not be read.'); return; }
-      var h = handsOf(sheet), b = copy(j.sheet); if (j.hands) { withHands(b, j.hands); if (handsOf(b) === h) h = ''; }   // (the same part under another name)
-      return fetch('/api/toapp' + q(), {method: 'POST', body: JSON.stringify({base: M.toMei(tidy(j.sheet)), cur: M.toMei(sheet), md5: j.md5, hands: h, write: write})}).then(function (r) { return r.json(); }).then(shown);
+      var h = handsOf(sheet), b = copy(j.sheet), left = rest(sheet); if (left === rest(b)) left = 0; if (j.hands) { withHands(b, j.hands); if (handsOf(b) === h) h = ''; }   // (the same part under another name)
+      return fetch('/api/toapp' + q(), {method: 'POST', body: JSON.stringify({base: M.toMei(tidy(j.sheet)), cur: M.toMei(sheet), md5: j.md5, hands: h, write: write})}).then(function (r) { return r.json(); }).then(function (r) {
+        if (left && r.changes) r.note = ['The song now ends in the middle of a bar: a note is too long or too short somewhere, and every bar after it is shifted. Look at the first bar in the list.', r.note].filter(Boolean).join(' ');
+        shown(r);
+      });
     }).catch(function () { toast('The server does not answer.'); });
+    function rest(s) { return (M.total(s.notes) + M.gridOff(s)) % M.barLen(s); }
     function shown(r) {
       if (!r.changes) { $('toapp').hidden = true; toast(r.error || 'It could not be saved.'); return; }
       if (r.written) {
@@ -1355,13 +1362,19 @@
         return '<div><b>' + (c.bar ? 'Bar ' + M.esc(c.bar) : 'Song') + '</b><span>' + c.what.map(function (w) { return M.esc(WORDS[w] || w); }).join(', ') +
           (c.from || c.to ? '<small>' + (c.from ? M.esc(c.from) + ' → ' : '') + M.esc(c.to || '') + '</small>' : '') + '</span></div>';
       }).join('');
-      $('toappMore').textContent = r.error || [r.words ? r.words + (r.words === 1 ? ' word moves' : ' words move') + ' from the second half of a tied note to its start.' : '',
+      $('toappMore').textContent = r.error || [r.words ? r.words + (r.words === 1 ? ' word moves' : ' words move') + ' to the start of the tied or slurred note.' : '',
         r.hard ? 'The app makes this song’s Hard chords from your chords from now on.' : ''].filter(Boolean).join(' ');
       $('toappWrite').hidden = !!r.error; $('toapp').hidden = false; (r.error ? $('toappClose') : $('toappWrite')).focus();
     }
   }
-  function open(name) {
-    if (dirty) save();
+  function open(name, tries) {
+    if (dirty || saving) {   // first the last change of this song: one made while a save was under way would be lost
+      if (!saving) save();
+      opening = name;
+      if ((tries | 0) < 60) { setTimeout(function () { if (opening === name) open(name, (tries | 0) + 1); }, 50); return; }
+      toast('The last change to ' + song + ' could not be saved: is the server running?'); $('song').value = song; return;
+    }
+    opening = '';
     stopPlay(); $('audio').pause(); song = name; $('song').value = name; history.replaceState(null, '', '?song=' + encodeURIComponent(name)); sheet = null; load(false);
   }
   // for the console and for tests
