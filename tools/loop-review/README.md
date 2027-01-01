@@ -13,6 +13,7 @@ The apps play a song round and round. This page lets you hear only the place whe
 From `hymnsforandroid/`, with the web app built (`python3 tools/web/build.py`) and served on port 8091:
 
 ```bash
+PW=$(npm root -g)/playwright node tools/loop-review/survey.cjs BF                                  # which songs of a book are one bar short of whole phrases
 PW=$(npm root -g)/playwright node tools/loop-review/build.cjs temp/loop-review BF336 BF497     # makes data.json: every option as a whole sheet
 python3 tools/loop-review/serve.py temp/loop-review                                            # http://localhost:8778/
 python3 tools/loop-review/apply.py temp/loop-review [--write]                                    # the answers into sheetMei/
