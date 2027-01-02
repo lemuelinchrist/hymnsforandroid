@@ -18007,7 +18007,7 @@ INSERT INTO hymns VALUES('BF675',NULL,NULL,NULL,'The believers’ enjoyment and 
 INSERT INTO hymns VALUES('BF676',NULL,NULL,NULL,'Whenever God’s people exalt Christ','BF','C Major','Banner Song',NULL,'676','2011 Winter - Crystallisation-Study of Psalms (2) Banner 1','4/4','5534512343212222',NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF677',NULL,NULL,NULL,'To take God as our habitation','BF','F Major','Banner Song',NULL,'677','2011 Winter - Crystallisation-Study of Psalms (2) Banner 2','4/4','1712676715171267',NULL,'Psalms 90:1; 91:9,',NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF678',NULL,NULL,NULL,'God’s heart is set on Zion,','BF','C Major','Banner Song',NULL,'678','2011 Winter - Crystallisation-Study of Psalms (2) Banner 3',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
-INSERT INTO hymns VALUES('BF679',NULL,NULL,NULL,'The praise in the Psalms,','BF','C Major','Banner Song',NULL,'679','2011 Winter - Crystallisation-Study of Psalms (2) Banner 4',NULL,NULL,NULL,NULL,NULL,NULL,NULL);
+INSERT INTO hymns VALUES('BF679',NULL,NULL,'Hallelujah! Hallelujah!','The praise in the Psalms','BF','C Major','Banner Song',NULL,'679','2011 Winter - Crystallisation-Study of Psalms (2) Banner 4','3/4','5533342543123432171',NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF680',NULL,NULL,NULL,'We need a vision to see that','BF','Eb Major','Banner Song',NULL,'680','2012 Winter - Crystallisation-Study of Daniel & Zechariah Banner 1','4/4','1233212171236712',NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF681',NULL,NULL,NULL,'The overcomers as the shining stars','BF','G Major','Banner Song',NULL,'681','2012 Winter - Crystallisation-Study of Daniel & Zechariah Banner 2','4/4','5155566654535155',NULL,NULL,NULL,NULL,NULL);
 INSERT INTO hymns VALUES('BF682',NULL,NULL,NULL,'In His heavenly ministry','BF','Eb Major','Banner Song',NULL,'682','2012 Winter - Crystallisation-Study of Daniel & Zechariah Banner 4','4/4','1511232123232217',NULL,NULL,NULL,NULL,NULL);
@@ -120124,7 +120124,7 @@ INSERT INTO link VALUES(185334,'BF660','soundcloud','Living Stream Ministry','ht
 INSERT INTO link VALUES(185335,'BF661','soundcloud','Living Stream Ministry','https://soundcloud.com/ken-moses-nugas-772246920/crystallization-567776311',1,'Training Banner Songs',NULL,'Living Stream Ministry','Crystallization-Study of the Psalms (1)--Banner Song 2');
 INSERT INTO link VALUES(185336,'NS618','soundcloud','Living Stream Ministry','https://soundcloud.com/ken-moses-nugas-772246920/crystallization-37828206',2,'Training Banner Songs',NULL,'Living Stream Ministry','Crystallization-Study of the Psalms (1)--Banner Song 3');
 INSERT INTO link VALUES(185337,'BF662','soundcloud','Living Stream Ministry','https://soundcloud.com/ken-moses-nugas-772246920/crystallization-935945324',1,'Training Banner Songs',NULL,'Living Stream Ministry','Crystallization-Study of the Psalms (1)--Banner Song 4');
-INSERT INTO link VALUES(185338,'BF661','soundcloud','Living Stream Ministry','https://soundcloud.com/ken-moses-nugas-772246920/crystallization-712206152',2,'Training Banner Songs',NULL,'Living Stream Ministry','Crystallization-Study of the Psalms (1)--Banner Song 2 (Alternate Tune)');
+INSERT INTO link VALUES(185338,'BF661','soundcloud','Living Stream Ministry (Alternate Tune)','https://soundcloud.com/ken-moses-nugas-772246920/crystallization-712206152',2,'Training Banner Songs',NULL,'Living Stream Ministry','Crystallization-Study of the Psalms (1)--Banner Song 2 (Alternate Tune)');
 INSERT INTO link VALUES(185339,'BF663','soundcloud','Living Stream Ministry','https://soundcloud.com/ken-moses-nugas-772246920/crystallization-88372433',1,'Training Banner Songs',NULL,'Living Stream Ministry','Crystallization-study of the Minor Prophets--Banner Song 1');
 INSERT INTO link VALUES(185340,'BF664','soundcloud','Living Stream Ministry','https://soundcloud.com/ken-moses-nugas-772246920/crystallization-960082162',1,'Training Banner Songs',NULL,'Living Stream Ministry','Crystallization-study of the Minor Prophets--Banner Song 2');
 INSERT INTO link VALUES(185341,'BF584','soundcloud','Living Stream Ministry','https://soundcloud.com/ken-moses-nugas-772246920/crystallization-992656945',2,'Training Banner Songs',NULL,'Living Stream Ministry','Crystallization-study of the Minor Prophets--Banner Song 3');
@@ -121008,6 +121008,7 @@ INSERT INTO hymn_tunes VALUES('E907','E135','alternate',1,'117544353542132','Moz
 INSERT INTO hymn_tunes VALUES('E916','E155','alternate',1,'11176712235627','St. Bees');
 INSERT INTO hymn_tunes VALUES('E926','E533','alternate',1,'5123355444433262','Cambridge');
 INSERT INTO hymn_tunes VALUES('NS118','NS118_a1','alternate',1,'1232355176765317',NULL);
+INSERT INTO hymn_tunes VALUES('BF661','BF661_a1','alternate',1,'5543345565567144',NULL);
 INSERT INTO hymn_tunes VALUES('CH206','BF51','new',1,'111176712333',NULL);
 INSERT INTO hymn_tunes VALUES('E1008','BF430','new',1,'12333215123332132',NULL);
 INSERT INTO hymn_tunes VALUES('E1040','BF434','new',1,'3333334443244445432321',NULL);

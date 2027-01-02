@@ -202,3 +202,7 @@ Its alto, tenor and bass were written for this app from the sheet's chords; it p
 **E152 borrows E114's sheet for *Hyfrydol* (2026-12-24).** It was the New Tune BF631 with a sheet of its own; the melody is E114's and E1258's
 note for note, so BF631 was removed (the number has another song since 2026-12-30). E114's first line has one syllable less, so `overrides/E152.txt` has `@split n7`: "far" takes the second
 note of that slur.
+
+**BF661 has an alternate tune from a second recording (2027-01-02).** `sheetMei/BF661_a1.mei` is in G and 4/4, the main sheet in A and 3/4. Its
+singers repeat "as the King", so the words under its notes differ there from the lyrics page. BF679 is the other case: it sings NS799's tune, but
+with other syllables in each stanza, so it has its own sheet and only shares NS799's tune code; each hymn is listed under "Also sung to this tune" of the other.
