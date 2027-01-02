@@ -3,7 +3,7 @@ BEGIN TRANSACTION;
 CREATE TABLE SEQUENCE (SEQ_NAME VARCHAR(50) NOT NULL, SEQ_COUNT NUMBER(19), PRIMARY KEY (SEQ_NAME));
 INSERT INTO SEQUENCE VALUES('SEQ_GEN',X'3530');
 INSERT INTO SEQUENCE VALUES('stanza',434994);
-INSERT INTO SEQUENCE VALUES('link',186219);
+INSERT INTO SEQUENCE VALUES('link',186228);
 INSERT INTO SEQUENCE VALUES('related',X'36323439');
 CREATE TABLE IF NOT EXISTS "hymns" (
 	 "_id" VARCHAR NOT NULL,
@@ -119215,7 +119215,6 @@ INSERT INTO link VALUES(183806,'S343','youtube','NYCYPCD','https://www.youtube.c
 INSERT INTO link VALUES(183807,'NS721','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/christ-has-proclaimed-the-jubilee',2,'The Year of Jubilee',NULL,'Melody of Lilies','Christ Has Proclaimed the Jubilee (official lyric video)');
 INSERT INTO link VALUES(183808,'NS869','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/there-is-no-other-way-to-reach-the-high-peak',1,'There Is No Other Way to Reach the High Peak (Banner Song)',NULL,'Melody of Lilies','There Is No Other Way to Reach the High Peak (Banner Song)');
 INSERT INTO link VALUES(183809,'NS972','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/love-prevails',1,'Love Prevails',NULL,'Melody of Lilies','Love Prevails');
-INSERT INTO link VALUES(183810,'NS1025','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/a-spirit-of-love',1,'Love Prevails',NULL,'Melody of Lilies','A Spirit of Love');
 INSERT INTO link VALUES(183811,'NS1065','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/one-day-all-knees-will-bow',1,'I''m Your Vessel',NULL,'Melody of Lilies','One Day All Knees Will Bow');
 INSERT INTO link VALUES(183813,'NS598','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/draw-me-this-morning',1,'I''m Your Vessel',NULL,'Melody of Lilies','Draw Me This Morning');
 INSERT INTO link VALUES(183814,'NS619','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/o-morning-star',2,NULL,NULL,'Melody of Lilies','O Morning Star!');
@@ -119228,18 +119227,15 @@ INSERT INTO link VALUES(183820,'NS1058','soundcloud','Melody of Lilies','https:/
 INSERT INTO link VALUES(183821,'NS279','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/definition-of-love',1,'Love Prevails',NULL,'Melody of Lilies','Definition of Love');
 INSERT INTO link VALUES(183822,'BF582','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/trust-in-the-lord',1,'Treasure Within',NULL,'Melody of Lilies','Trust in the Lord');
 INSERT INTO link VALUES(183823,'NS723','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/great-searchings-of-heart',2,'Showers of Blessing',NULL,'Melody of Lilies','Great Searchings of Heart');
-INSERT INTO link VALUES(183824,'NS975','youtube','Melody of Lilies','https://www.youtube.com/watch?v=TXo-papSbHs',1,'Love Prevails',NULL,'Melody of Lilies','A Spirit of Love');
 INSERT INTO link VALUES(183825,'NS784','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/a-spiritual-vision',1,'A Spiritual Vision',NULL,'Melody of Lilies','A Spiritual Vision');
 INSERT INTO link VALUES(183826,'NS808','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/blessing-to-my-family',1,'Showers of Blessing',NULL,'Melody of Lilies','Blessing to My Family');
 INSERT INTO link VALUES(183827,'NS977','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/christ-is-the-tree-of-life-1',2,'Christ Is the Tree of Life',NULL,'Melody of Lilies','Christ Is the Tree of Life');
 INSERT INTO link VALUES(183828,'NS791','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/crazy-lover-of-the-lord',1,'You Are the Way',NULL,'Melody of Lilies','Crazy Lover of the Lord');
 INSERT INTO link VALUES(183829,'NS812','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/dont-say-oh-no',1,'Showers of Blessing',NULL,'Melody of Lilies','"Don''t Say, ""Oh No!"""');
 INSERT INTO link VALUES(183830,'NS970','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/forever-love',1,'Love Prevails',NULL,'Melody of Lilies','Forever Love');
-INSERT INTO link VALUES(183831,'NS783','youtube','Melody of Lilies','https://www.youtube.com/watch?v=xT35lawLVII',2,'Banner Songs',NULL,'Melody of Lilies','God As Our Potter');
 INSERT INTO link VALUES(183832,'BF588','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/god-desires-nazarites',1,'Formed into an Army—Numbers Banner Songs',NULL,'Melody of Lilies','God Desires Nazarites (03)');
 INSERT INTO link VALUES(183833,'NS870','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/gods-economy-is-to-work-himself-into-us',1,'God''s Economy Is to Work Himself into Us (Banner Song)',NULL,'Melody of Lilies','God''s Economy Is to Work Himself into Us');
 INSERT INTO link VALUES(183835,'BF589','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/grant-me-your-mercy',1,'Treasure Within',NULL,'Melody of Lilies','Grant Me Your Mercy');
-INSERT INTO link VALUES(183836,'NS1047','youtube','Melody of Lilies','https://www.youtube.com/watch?v=SueTwfUXKNg',1,'I''m Your Vessel',NULL,'Melody of Lilies','I''m Your Vessel');
 INSERT INTO link VALUES(183837,'NS843','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/if-we-have-the-lords-presence',1,'If We Have the Lord''s Presence (Banner Song)',NULL,'Melody of Lilies','If We Have the Lord''s Presence');
 INSERT INTO link VALUES(183838,'BF592','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/inherited-by-birth',1,'Treasure Within',NULL,'Melody of Lilies','Inherited by Birth');
 INSERT INTO link VALUES(183839,'NS863','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/jehovah-is-a-great-god',1,'Jehovah Is a Great God',NULL,'Melody of Lilies','Jehovah Is a Great God');
@@ -119249,24 +119245,16 @@ INSERT INTO link VALUES(183842,'BF595','soundcloud','Melody of Lilies','https://
 INSERT INTO link VALUES(183843,'BF596','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/lord-i-turn-my-heart',1,'Treasure Within',NULL,'Melody of Lilies','Lord, I Turn My Heart');
 INSERT INTO link VALUES(183844,'BF597','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/lord-i-want-to-know-you',1,'Treasure Within',NULL,'Melody of Lilies','Lord, I Want to Know You');
 INSERT INTO link VALUES(183845,'NS1053','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/make-us-like-daniel',1,'I''m Your Vessel',NULL,'Melody of Lilies','Make Us Like Daniel');
-INSERT INTO link VALUES(183846,'CH216','youtube','Melody of Lilies','https://www.youtube.com/watch?v=yukzJToiufw',1,'Books of the Bible Songs',NULL,'Melody of Lilies','New Testament Books of the Bible');
-INSERT INTO link VALUES(183847,'CH215','youtube','Melody of Lilies','https://www.youtube.com/watch?v=JRQSwmKTMQ8',1,'Books of the Bible Songs',NULL,'Melody of Lilies','Old Testament Books of the Bible');
 INSERT INTO link VALUES(183848,'BF599','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/partners-of-christ',1,'Formed into an Army—Numbers Banner Songs',NULL,'Melody of Lilies','Partners of Christ (04)');
 INSERT INTO link VALUES(183849,'BF601','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/the-highest-point',1,'Treasure Within',NULL,'Melody of Lilies','The Highest Point');
-INSERT INTO link VALUES(183850,'NS869','youtube','Melody of Lilies','https://www.youtube.com/watch?v=BwH6Zc7Lxwo',2,'Banner Songs',NULL,'Melody of Lilies','There Is No Other Way to Reach the High Peak');
 INSERT INTO link VALUES(183851,'NS971','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/universal-love',1,'Love Prevails',NULL,'Melody of Lilies','Universal Love');
 INSERT INTO link VALUES(183852,'BF602','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/we-must-come',1,'Treasure Within',NULL,'Melody of Lilies','We Must Come');
 INSERT INTO link VALUES(183853,'NS788','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/you-are-the-way',1,'You Are the Way',NULL,'Melody of Lilies','You Are the Way');
-INSERT INTO link VALUES(183854,'NS974','youtube','Melody of Lilies','https://www.youtube.com/watch?v=hwFCJ360eO4',1,'Love Prevails',NULL,'Melody of Lilies','You Love Them');
 INSERT INTO link VALUES(183855,'NS542','youtube','Melody of Lilies','https://www.youtube.com/watch?v=QNWYeO7qBzk',2,NULL,NULL,'Melody of Lilies','Consecrated One (original demo)');
-INSERT INTO link VALUES(183857,'NS884','youtube','Melody of Lilies','https://www.youtube.com/watch?v=-lLdL1X2xF0',1,NULL,NULL,'Melody of Lilies','I Choose to Remain');
 INSERT INTO link VALUES(183858,'NS948','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/look-away-unto-jesus-5',1,'Look Away Unto Jesus',NULL,'Melody of Lilies','Look Away unto Jesus');
-INSERT INTO link VALUES(183859,'NS897','youtube','Melody of Lilies','https://www.youtube.com/watch?v=-UCLR_H6VGQ',1,NULL,NULL,'Melody of Lilies','Make Me an Overcomer');
 INSERT INTO link VALUES(183860,'NS903','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/this-he-said-concerning-the-spirit-john-739',1,'Scripture Songs',NULL,'Melody of Lilies','This He Said Concerning the Spirit—John 7:39');
 INSERT INTO link VALUES(183861,'BF608','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/wretched-man-that-i-am',1,'Treasure Within',NULL,'Melody of Lilies','Wretched Man That I Am');
 INSERT INTO link VALUES(183862,'BF613','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/treasure-within',1,'Treasure Within',NULL,'Melody of Lilies','Treasure Within');
-INSERT INTO link VALUES(183863,'BF615','youtube','Melody of Lilies','https://www.youtube.com/watch?v=6VeJD0r70Vw',1,'Love Prevails',NULL,'Melody of Lilies','Mercy unto Me');
-INSERT INTO link VALUES(183864,'NS1068','youtube','Melody of Lilies','https://www.youtube.com/watch?v=XVTjQRw3J2I',1,'I''m Your Vessel',NULL,'Melody of Lilies','O Lord!');
 INSERT INTO link VALUES(183866,'E48','soundcloud',NULL,'https://soundcloud.com/hymnstream/we-bless-thee-god-and-father',1,'Jesus, Lover of My Soul',NULL,'Sisters 2005','We Bless Thee God and Father');
 INSERT INTO link VALUES(183875,'E166','soundcloud',NULL,'https://soundcloud.com/hymnstream/praise-to-the-lord-the-1',4,'Jesus, Lover of My Soul',NULL,'Sisters 2005','Praise to the Lord, the Almighty');
 INSERT INTO link VALUES(183879,'E210','soundcloud',NULL,'https://soundcloud.com/hymnstream/ive-found-a-friend-in-jesus-1',2,'Keep Spreading, Lord',NULL,'Stephen & Joseph','I''ve Found a Friend in Jesus');
@@ -120931,6 +120919,15 @@ INSERT INTO link VALUES(186216,'NS538','soundcloud','Singing & Psalming','https:
 INSERT INTO link VALUES(186217,'NS537','soundcloud','Singing & Psalming','https://soundcloud.com/sarahsandlin/jude-120-21',2,NULL,NULL,'Singing & Psalming','But You, Beloved');
 INSERT INTO link VALUES(186218,'BF438','soundcloud','Singing & Psalming','https://soundcloud.com/sarahsandlin/hymn-543',3,NULL,NULL,'Singing & Psalming','I Give My Heart to Thee');
 INSERT INTO link VALUES(186219,'NS335','soundcloud','Singing & Psalming','https://soundcloud.com/sarahsandlin/for-im-persuaded-to-believe',2,NULL,NULL,'Singing & Psalming','For I''m Persuaded to Believe');
+INSERT INTO link VALUES(186220,'NS975','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/a-spirit-of-love',1,'Love Prevails',NULL,'Melody of Lilies','A Spirit of Love');
+INSERT INTO link VALUES(186221,'NS1047','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/im-your-vessel',1,'I''m Your Vessel',NULL,'Melody of Lilies','I''m Your Vessel');
+INSERT INTO link VALUES(186222,'CH216','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/new-testament-books-of-the-bible',1,'Books of the Bible Songs',NULL,'Melody of Lilies','New Testament Books of the Bible');
+INSERT INTO link VALUES(186223,'CH215','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/old-testament-books-of-the-bible',1,'Books of the Bible Songs',NULL,'Melody of Lilies','Old Testament Books of the Bible');
+INSERT INTO link VALUES(186224,'NS974','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/you-love-them',1,'Love Prevails',NULL,'Melody of Lilies','You Love Them');
+INSERT INTO link VALUES(186225,'NS884','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/i-choose-to-remain',1,NULL,NULL,'Melody of Lilies','I Choose to Remain');
+INSERT INTO link VALUES(186226,'NS897','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/make-me-an-overcomer',1,NULL,NULL,'Melody of Lilies','Make Me an Overcomer');
+INSERT INTO link VALUES(186227,'BF615','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/mercy-unto-me',1,'Love Prevails',NULL,'Melody of Lilies','Mercy unto Me');
+INSERT INTO link VALUES(186228,'NS1068','soundcloud','Melody of Lilies','https://soundcloud.com/melodyoflilies/o-lord',1,'I''m Your Vessel',NULL,'Melody of Lilies','O Lord!');
 CREATE TABLE IF NOT EXISTS "hymn_tunes" (
     "hymn_id" TEXT NOT NULL,
     "sheet" TEXT NOT NULL,
