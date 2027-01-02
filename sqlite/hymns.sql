@@ -118167,7 +118167,6 @@ INSERT INTO link VALUES(182658,'BF438','soundcloud','NYCYPCD','https://soundclou
 INSERT INTO link VALUES(182659,'NS328','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/these-are-they-who-follow-the-lamb',1,'O Jesus Most Desired',NULL,'NYCYPCD','These are They Who Follow the Lamb');
 INSERT INTO link VALUES(182660,'NS120','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/seek-ye-first-the-kingdom-of-god',1,'O Jesus Most Desired',NULL,'NYCYPCD','Seek Ye First');
 INSERT INTO link VALUES(182661,'E1222','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/sing-aloud-your-praises',1,'I Love Thy Kingdom, Lord!',NULL,'NYCYPCD','Sing Aloud Your Praises');
-INSERT INTO link VALUES(182662,'E1360','youtube','NYCYPCD','https://www.youtube.com/watch?v=tdro3HqpmfQ',1,'Fill Me Now!',NULL,'NYCYPCD','Fill Me Now!');
 INSERT INTO link VALUES(182663,'NS10052','youtube','Howard Higashi','https://www.youtube.com/watch?v=oRP-lXV_b9o',2,'Lord, Keep My Heart',NULL,'NYCYPCD','Lord, Keep My Heart (Reprise)');
 INSERT INTO link VALUES(182664,'NS957','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/he-loves-them-to-the-uttermost',1,'A Master of Dreams',NULL,'NYCYPCD','He Loved Them to the Uttermost');
 INSERT INTO link VALUES(182665,'E885','soundcloud','NYCYPCD','https://soundcloud.com/nycypcd/fight-the-battle-in-the-body',1,'A Master of Dreams',NULL,'NYCYPCD','Fight the Battle in the Body');
